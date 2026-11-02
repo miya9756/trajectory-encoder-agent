@@ -1,0 +1,93 @@
+\section{Complete method catalogue}
+\label{app:method-catalogue}
+
+The advertised \texttt{trajectory\_codec.api.METHODS} tuple contains
+30 identifiers. Several names select a search policy or a reversible storage
+variant of the same representation. This catalogue follows the implementation;
+it does not imply that every method belongs to an agent profile.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule
+\textbf{Method identifier} & \textbf{Distinguishing behaviour} \\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Method identifier} & \textbf{Distinguishing behaviour (continued)} \\
+\midrule
+\endhead
+\midrule
+\multicolumn{2}{r}{\emph{Continued on the next page}} \\
+\endfoot
+\bottomrule
+\endlastfoot
+\multicolumn{2}{@{}l}{\textbf{Dense coordinates and predictive residuals}} \\
+\texttt{raw} & Visible source coordinates; uncompressed packet payload. \\
+\texttt{raw-zstd} & Exact visible source coordinates compressed with Zstd. \\
+\texttt{raw-shuffle-zstd} & Exact float bytes grouped by byte position before Zstd; inverse byte shuffle restores originals. \\
+\texttt{quantized} & Quantized visible coordinates; decoded source-dtype position error is checked, with raw fallback when needed. \\
+\texttt{delta} & First differences of quantized visible observations, reset per track; integer prefix sums invert the predictor. \\
+\texttt{delta2} & Second differences of quantized visible observations, reset per track; two integer prefix sums invert the predictor. \\
+\texttt{field-predict} & Seed-centred displacements, Morton track ordering and a joint track--time difference predictor; stores seeds and permutation. \\
+\texttt{delta2-shuffle} & Reversible byte shuffle of second-difference integer residuals before entropy coding. \\
+\texttt{adaptive-delta} & Per-track choice of order zero, one or two using a log-magnitude proxy; stores the chosen mode. \\
+\texttt{auto-predict} & Seven-way predictive tournament using a compressed candidate-packet proxy; common timestamps and visibility are added by the outer API. \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Time-aware piecewise polynomials}} \\
+\texttt{rdp-linear} & Recursive worst decoded-error splitting with constant/linear spans; error uses original timestamps, not perpendicular geometric distance. \\
+\texttt{greedy-linear} & Repeatedly selects the farthest admitted constant/linear span in the finite interval family. \\
+\texttt{greedy-mixed} & Farthest admitted span, choosing the lowest passing degree from zero through three. \\
+\texttt{split-cubic} & Recursive mixed-degree fitting; rejected intervals split at the cubic fit's worst sample, with midpoint fallback. \\
+\texttt{dp-linear} & Shortest path through admitted constant/linear spans; minimizes additive pre-entropy bytes. \\
+\texttt{dp-mixed} & Shortest path through admitted degree-zero to degree-three spans; minimizes additive pre-entropy bytes. \\
+\texttt{dp-count} & Mixed-degree shortest path: minimize span count first, then pre-entropy bytes; stored-control count can differ. \\
+\texttt{grouped-sparse} & Fits once, groups complete records by stored control count, then orders motion; inverse permutation preserves original track identities. \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Transforms and optional scientific compressors}} \\
+\texttt{dct} & Quantized cosine-prefix residuals around a time-linear endpoint trend, independently per visible run; raw fallback. \\
+\texttt{pca} & Bounded-block low-rank float32 factors plus quantized corrections against those stored factors; compressed-payload proxy chooses rank or raw mode. \\
+\texttt{zfp} & Optional ZFP on the dense tensor; visibility masks survive, and decoded audits control tolerance retries or raw fallback. \\
+\texttt{zfp-delta} & ZFP of anchor-relative dense values; the name denotes per-track centring, not temporal differences. \\
+\texttt{zfp-auto} & Five native tolerances compete after decoded audits; a compressed candidate-packet proxy includes an explicit raw witness. \\
+\texttt{zfp-delta-auto} & Same five-tolerance audited tournament after per-track anchor subtraction. \\
+\addlinespace
+\multicolumn{2}{@{}l}{\textbf{Shared spatial models and packet tournaments}} \\
+\texttt{spatial-anchors} & Shared local anchor motion plus compressed per-track corrections formed against the serialized, decoded predictor. \\
+\texttt{spatial-basis} & Shared low-rank motion curves, serialized spatial weights and compressed corrections against the decoded model. \\
+\texttt{affine-field} & Shared time-varying translation/affine coefficients per bounded spatial tile plus per-track corrections. \\
+\texttt{rigid-groups} & Bounded motion groups share rigid transforms; serialized predictors receive per-track corrections and compete against fallback representations. \\
+\texttt{auto-spatiotemporal} & Bounded codec tournament returns the smallest passing complete packet; default profile tries six families. \\
+\texttt{auto-grouped} & Up to six packet profiles compete, retaining the previous Auto packet unchanged as an exact witness. \\
+\end{longtable}
+\endgroup
+
+\paragraph{Additional dispatched variants.}
+The following two identifiers are accepted by the API dispatcher but are absent
+from the advertised \texttt{METHODS} tuple and the CLI agent profiles.
+
+\begingroup
+\small
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.16}
+\begin{longtable}{@{}p{.28\linewidth}p{.66\linewidth}@{}}
+\toprule
+\textbf{Extra identifier} & \textbf{Distinguishing behaviour} \\
+\midrule
+\texttt{dp-mixed-lp} & Small research extension: coordinatewise minimax LP handles augment audited least-squares candidates before the same finite-catalogue DP. \\
+\texttt{spatial-anchors-blend} & Explicit blended-anchor variant; stores predictor weights and corrections against decoded anchors. \\
+\bottomrule
+\end{longtable}
+\endgroup
+
+\paragraph{Layers rather than new geometric models.}
+Temporal \texttt{storage\_layout} options---absolute, byte shuffle, control
+differences and grouped run-seed differences---are reversible integer layouts.
+They do not change the reconstructed curve. Optional coverage loss is an outer
+wrapper that removes whole tracks only under an explicit nonzero budget;
+\texttt{coverage-subset} is its stored decoder identifier, not an advertised
+geometric method. All ZFP variants require the optional \texttt{zfpy} dependency.
+The LP extension is capped at eight tracks and 64 frames and remains outside
+the high-throughput selector profiles.

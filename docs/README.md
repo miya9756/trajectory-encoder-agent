@@ -1,0 +1,17 @@
+# Documentation
+
+Start with the [usage guide](guides/README.md) to compress a field, or the [illustrated codec guide](codec-guide/README.md) to understand the representations and agent workflow.
+
+| Topic | Guide |
+| --- | --- |
+| Install and run | [Inputs, commands, resource limits and saved outputs](guides/README.md) |
+| Understand the method | [Illustrated report, LaTeX source and reusable diagrams](codec-guide/README.md) |
+| Choose an encoder | [Finite profiles, pilot selection, full-field audits and coverage](encoder-selection.md) |
+| Watch trajectories | [Local archive player and offline previews](trajectory-player.md) |
+| Try spline playback | [GrowFields WebGL demo and provenance](demos/growfields/README.md) |
+| Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
+| Contribute or reproduce | [Tests, builds and CI](development/README.md) |
+
+Historical reports and raw evidence remain at their original paths so saved hashes, citations and reproduction commands keep working.
+
+[Project overview](../README.md)

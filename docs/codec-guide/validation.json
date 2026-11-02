@@ -1,0 +1,21 @@
+{
+  "status": "pass",
+  "pdf_sha256": "91f90e80e6aa8ec3e3185b6110ad9514d9a29d51600649143c8696b2a56624b4",
+  "pages": 16,
+  "public_method_labels": 30,
+  "additional_dispatched_labels": 2,
+  "diagram_plates": 8,
+  "source_hashes_and_output_hashes_verified": true,
+  "no_clipped_text_by_page_bounds": true,
+  "all_pages_rendered_with": "system Poppler",
+  "factual_review": "independent temporal/transform and spatial/selector code reviews passed",
+  "resource_limits": {
+    "affinity": [
+      0
+    ],
+    "hard_address_space_bytes": 2147483648,
+    "cpu_seconds": 120,
+    "wall_seconds": 150,
+    "peak_self_rss_mib": 148.76953125
+  }
+}
