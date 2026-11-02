@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "built",
-  "snapshot_commit": "16468b47906cb6c56d75d3d29ec377cf055ce90c",
+  "snapshot_commit": null,
   "advertised_methods": [
     "raw",
     "raw-zstd",
@@ -29,6 +29,7 @@
     "spatial-anchors",
     "spatial-basis",
     "affine-field",
+    "control-field",
     "grouped-sparse",
     "rigid-groups",
     "auto-spatiotemporal",
@@ -39,21 +40,25 @@
     "spatial-anchors-blend"
   ],
   "source_sha256": {
-    "docs/codec-guide/codec-guide.tex": "8d6c45b02e31bfd471ed2e36eca5c557d5c62a0566a2b42c8134cbf126b33f51",
-    "docs/codec-guide/parts/method-catalogue.tex": "821da271640b3a0056a609dd92e1613ba8def1f12f9ddf29876df33b9bb8df24",
+    "docs/codec-guide/codec-guide.tex": "487a3742d0c2bc946fd8eb983a3285851941017439a704e180c3c2ef207e7ecc",
+    "docs/codec-guide/parts/method-catalogue.tex": "893986ccc9c90b8cb7ed24b0498c12ae0c68d7218c6274703921f81d2b4d260b",
     "trajectory_agent/web/growfields/report.json": "75fc168b4d9fdcb159f2aeedead520fc01f3b5463ebad0c941bf900a2ab677b4",
-    "docs/encoder-selection.md": "72e351c4e5764783a204550955a94e18bb45bf8553f25f4617f42ef8747df6b6",
-    "AGENTS.md": "2a4fa368a30a5ca730a3c896f6aa2d6d063cd16436a108e3ac53e471e02ead81",
+    "docs/encoder-selection.md": "018a8016d26c7a40f28b88cd4d6eb086fd30b603aaf150732245439d96bd2f4a",
+    "AGENTS.md": "70e9ffc5e2ced320ac8fd283573e8c75253f470de18f9eb0c5fb543faa211f75",
     "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
     "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
     "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
-    "trajectory_codec/api.py": "7c0a09d4bf580789c9119f5f90ebea7cdc461df29cbea216de2e3516fce0b5af",
+    "trajectory_codec/api.py": "112cc58ead910b91e8e67ddfe0354bcf9d5aa28e45e5e56973cad5853e0fb1c0",
     "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
     "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
     "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
     "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
     "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
     "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+    "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+    "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
     "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
     "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
     "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
@@ -71,7 +76,7 @@
     "scripts/build_codec_guide.py": "e11868eb529b77b0d45a4e942ee01f65cf173d8b511330b34530f1b174b371dc"
   },
   "output_sha256": {
-    "codec-guide.pdf": "91f90e80e6aa8ec3e3185b6110ad9514d9a29d51600649143c8696b2a56624b4",
+    "codec-guide.pdf": "84058bb95b8a7fb959fdd9ea1adc30f4b5ff8207d0de7225a7904ab1b3efd621",
     "figures/01-contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
     "figures/02-predictive.svg": "93d4c29f5ba0fe25f72a6dc309fb673776e349bc6a035a58677f19980077f9d0",
     "figures/03-temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
@@ -98,7 +103,7 @@
     "hard_address_space_bytes": 2147483648,
     "cpu_seconds": 120,
     "wall_seconds": 150,
-    "peak_self_rss_mib": 148.76953125
+    "peak_self_rss_mib": 148.96484375
   },
-  "elapsed_seconds": 4.464311104267836
+  "elapsed_seconds": 6.200195326004177
 }

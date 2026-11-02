@@ -1,8 +1,10 @@
 # Trajectory visualization
 
-[Documentation](README.md) · [GrowFields spline/WebGL demo](demos/growfields/README.md)
+[Documentation](README.md) · [GrowFields spline/WebGL demo](demos/growfields/README.md) · [Fixed-topology surface viewer](demos/cloth/README.md)
 
 The player shows trajectory points and gap-aware trails at their original timestamps, with 2D pan, 3D orbit, zoom, time scrubbing and playback. It needs no images or depth maps. Use the native player for compressed `.trc` archives, or the separate [GrowFields demo](demos/growfields/README.md) for browser-side decoding and stored-spline slow-motion playback.
+
+For cloth or other fully observed, fixed-topology mesh caches, the separate [mesh workflow](demos/cloth/README.md) retains triangle connectivity and provides a WebGL2 surface viewer with overlay and position-error views. Its `MVIEW001` offline comparison contains dense original/decoded display positions, not native compressed controls. Its linear frame interpolation, byte accounting and limits are documented there; it does not replace the gap-aware trajectory player.
 
 ## Open a native archive
 

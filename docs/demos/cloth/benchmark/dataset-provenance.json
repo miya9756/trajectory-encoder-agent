@@ -1,0 +1,52 @@
+{
+  "schema": 1,
+  "dataset": "ClothTransformer",
+  "repository": "YuCrazing/ClothTransformer-dataset",
+  "revision": "46fed64ce734db67c004c46ed38703e5f6419f24",
+  "dataset_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset",
+  "official_project_url": "https://yucrazing.github.io/clothtransformer/",
+  "official_card_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/raw/46fed64ce734db67c004c46ed38703e5f6419f24/README.md",
+  "dataset_card_sha256": "cfe5b8c645fe05edcf7d5d5e6b12dbeb0b23ed1fe27a22ffec6d2412ebdcdfbc",
+  "license": "CC BY 4.0 per official dataset card; underlying geometry/assets retain their applicable terms",
+  "license_reference": "https://creativecommons.org/licenses/by/4.0/",
+  "underlying_asset_facts": [
+    "Human body collider assets have their own SMPL terms referenced by the card.",
+    "Make-It-Animatable motion generation is identified as Apache 2.0.",
+    "Sewing-pattern garment data is identified as CC BY 4.0.",
+    "Objaverse collider metadata carries object-specific Creative Commons licenses under its collection terms."
+  ],
+  "coordinate_unit": "world units; no physical calibration assumed",
+  "up_axis": "y",
+  "frames_per_sequence": 240,
+  "timestep_seconds": 0.016666666666666666,
+  "source_position_schema": "float32 (240,vertices,3), fixed source vertex identity",
+  "source_topology_schema": "int32 (faces,3), one fixed connectivity array",
+  "preparation": "Transpose to C-order (vertices,240,3), preserve all vertices and source float32 bits; float64 times arange(240)/60 and all-true boolean visibility.",
+  "selection_sha256": "3c46cef6f19ba754b683ebe7d5f65e53a15854ae2c47081f0e48194bba96bcce",
+  "selected_npz_bytes": 171493558,
+  "charged_metadata_snapshot_bytes": 303082,
+  "metadata_snapshots": [
+    {
+      "path": "metadata/dataset-card.md",
+      "bytes": 7559,
+      "sha256": "cfe5b8c645fe05edcf7d5d5e6b12dbeb0b23ed1fe27a22ffec6d2412ebdcdfbc"
+    },
+    {
+      "path": "metadata/repo-info.json",
+      "bytes": 286923,
+      "sha256": "888b8a0db9b556c93c2d7f49af682efcc211421d85c0b1af5056fdcc1aa4083e"
+    },
+    {
+      "path": "metadata/root-tree.json",
+      "bytes": 836,
+      "sha256": "3df7cc83006eacaacbccbf899d927e0da5eab4541e272aa81a1e6e4ea901e9f6"
+    },
+    {
+      "path": "metadata/selected-paths-info.json",
+      "bytes": 7764,
+      "sha256": "140be852d87b66d516049e13ba38824dea92ca40d1a60c10e70dc867a5d8a25c"
+    }
+  ],
+  "metadata_accounting": "A reproduction uses packaged metadata facts without downloading them again. The original metadata snapshot bytes are conservatively charged once against the same total download cap; actual new HTTP body bytes are reported separately.",
+  "raw_arrays_packaged": false
+}

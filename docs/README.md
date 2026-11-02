@@ -9,6 +9,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Choose an encoder | [Finite profiles, pilot selection, full-field audits and coverage](encoder-selection.md) |
 | Watch trajectories | [Local archive player and offline previews](trajectory-player.md) |
 | Try spline playback | [GrowFields WebGL demo and provenance](demos/growfields/README.md) |
+| Compress a mesh cache | [Fixed-topology cloth workflow, algorithms and surface viewer](demos/cloth/README.md) |
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
 | Contribute or reproduce | [Tests, builds and CI](development/README.md) |
 

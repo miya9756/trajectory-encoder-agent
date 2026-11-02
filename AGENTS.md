@@ -4,6 +4,8 @@ This repository focuses on dense-trajectory encoder selection and compression. `
 
 For requests to compress or choose an encoder for a field, use [.agents/skills/choose-trajectory-encoder/SKILL.md](.agents/skills/choose-trajectory-encoder/SKILL.md) and consult [docs/encoder-selection.md](docs/encoder-selection.md). Selection is a measured finite workflow. Do not describe it as an external LLM service or as an optimizer over all possible codecs.
 
+For a bounded fully visible fixed-topology mesh cache, also read [docs/demos/cloth/README.md](docs/demos/cloth/README.md). The mesh CLI compares complete small fields with exact connectivity; its 3/7/11-policy profiles are separate from the generic pilot profiles. Do not silently drop mesh vertices or present decoded comparison-export bytes as native compressed bytes.
+
 ## Contracts to preserve
 
 - Keep full track identities, source timestamps, source dtype and visibility by default. Audit errors after decoding and source-dtype casting, at every original visible sample.

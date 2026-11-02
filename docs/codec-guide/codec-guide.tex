@@ -27,8 +27,8 @@
 \newcommand{\plate}[3]{\begin{center}\includegraphics[width=\linewidth]{figures/#1.pdf}\par\small\color{muted}\textbf{Figure #2.} #3\end{center}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single,rulecolor=\color{muted!30},backgroundcolor=\color{teal!3},aboveskip=8pt,belowskip=8pt}
 \title{\color{ink}An Illustrated Guide to\\Dense-Trajectory Compression\\[5pt]\large Codecs, discrete choices, and the selection agent}
-\author{Trajectory Encoder Agent project\\\small Implementation snapshot: \code{16468b4}}
-\date{Technical note, version 1.0\quad\textbullet\quad2 November 2026}
+\author{Trajectory Encoder Agent project\\\small Cloth-study working tree; exact source hashes in build manifest}
+\date{Technical note, version 1.1\quad\textbullet\quad2 November 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -43,7 +43,7 @@ complete packets from a bounded candidate list, then freshly decodes and audits
 the chosen policy on every final batch. A measured GrowFields bake illustrates
 the result: a 177,001-byte browser trajectory bundle replaces 3,771,741 bytes of
 dense playback records, with full observation coverage and maximum sample-time
-position error below 0.5 source units. The document covers all 30 advertised
+position error below 0.5 source units. The document covers all 31 advertised
 method names and two additional research variants; it documents an implementation,
 not a claim of universally optimal compression.
 \end{abstract}
@@ -322,6 +322,15 @@ lets a field decline expensive motion sharing. Residuals can use dense delta
 or temporally sparse coding, so spatial and temporal compression are directly
 composable: share the common motion, then describe what each track still needs.
 
+\textbf{Control fields.} \code{control-field} places a small virtual lattice
+around the decoded seed bounds. Bilinear or trilinear weights are determined
+by each seed; constant axes disappear, leaving at most eight control curves.
+Visibility-weighted least squares proposes shared motion, then the saved
+control curves are decoded before forming per-track corrections. Seed-only
+and residual alternatives compete. This is a bounded lattice predictor, not
+a reproduction of a geometric cage construction. It is an explicit API
+candidate; the standard agent profiles below are unchanged.
+
 \textbf{Inner costs are not all the same objective.} Several spatial model
 searches use compressed local-component proxies that omit common outer times
 and masks. Those are useful bounded search heuristics; they do not prove that
@@ -562,7 +571,7 @@ rejections, full-byte accounting and independent decoded audits.
 
 \begin{thebibliography}{9}\raggedright
 \bibitem{implementation} Trajectory Encoder Agent, implementation source,
-snapshot \code{16468b4}. Core files: \code{trajectory_codec/api.py},
+cloth-study source tree (fingerprinted in the accompanying build manifest). Core files: \code{trajectory_codec/api.py},
 \code{baselines.py}, \code{temporal.py}, \code{_temporal_kernels.py},
 \code{temporal_lp.py}, \code{temporal_layout.py}, \code{grouped_sparse.py},
 \code{ordering.py}, \code{affine_field.py}, \code{spatial_anchors.py},

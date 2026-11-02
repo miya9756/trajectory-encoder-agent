@@ -1,0 +1,297 @@
+{
+  "status": "pass",
+  "python": {
+    "full_suite_tests": 319,
+    "optional_skips": 7,
+    "seconds": 80.078,
+    "command": "python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240",
+    "local_http_tests": "Run with localhost socket access"
+  },
+  "additional_report_contracts": {
+    "tests": 6,
+    "status": "pass",
+    "scope": "Bounded measured-source ZIP verification and optional snapshot claims"
+  },
+  "javascript": {
+    "tests": 38,
+    "skips": 0,
+    "files": [
+      "player.test.mjs",
+      "browser-codec.test.mjs",
+      "growfields-webgl.test.mjs",
+      "mesh-player.test.mjs"
+    ],
+    "command": "node --jitless --no-expose-wasm --max-old-space-size=256 tests/<file>"
+  },
+  "cross_runtime": {
+    "status": "pass",
+    "checks": [
+      {
+        "slug": "garment",
+        "all_four_arrays_bit_identical": true,
+        "sha256": {
+          "reference": "f4898868cac7ec50b0bb627cf064ef3b34aae2d04f828da779f645edca7d8372",
+          "decoded": "6741a89224d075f8f3443c9dad1886475f073943ba4fa3aa2357d65cf2b4ad24",
+          "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+          "triangles": "0b12d9d7db97d6748403ef1143af0fc587fb91fd60968989935ab4005721599d"
+        },
+        "display_audit": {
+          "max": 0.0005010482912507458,
+          "rms": 0.0002919370260710878,
+          "vertices": 3111,
+          "frames": 240,
+          "samples": 746640
+        },
+        "byte_shuffle": 4
+      },
+      {
+        "slug": "grasp",
+        "all_four_arrays_bit_identical": true,
+        "sha256": {
+          "reference": "fcfa887a7fb2d6963477bca095475d42298f491957ec197514f841e68d43889c",
+          "decoded": "a74231129b49a5029e8edc284abb9c6fc5f2d7b3ad1bb8b9b36644189cd8dd94",
+          "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+          "triangles": "4e4df8d1652a468512fe9a45e47d5022abf0011391b410c0f360a6b8483e7a24"
+        },
+        "display_audit": {
+          "max": 0.0005400221079240475,
+          "rms": 0.00028178708201741833,
+          "vertices": 4000,
+          "frames": 240,
+          "samples": 960000
+        },
+        "byte_shuffle": 4
+      },
+      {
+        "slug": "collision",
+        "all_four_arrays_bit_identical": true,
+        "sha256": {
+          "reference": "e613eb191cf341820305e896ae78c36b02fd1bfe9a8fb30ef0d9c4037f41fcf4",
+          "decoded": "b87d4bfbec7e9017312047b9a4f559e0bf7eb2e9dbc6797b11c95c953b4b117a",
+          "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+          "triangles": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c"
+        },
+        "display_audit": {
+          "max": 0.0007071016850507524,
+          "rms": 0.00027143519862459875,
+          "vertices": 3600,
+          "frames": 240,
+          "samples": 864000
+        },
+        "byte_shuffle": 4
+      }
+    ]
+  },
+  "post_study": {
+    "schema": 1,
+    "status": "pass",
+    "scope": "Post-study preflight/resource/publication guards; no numerical policy or packet-format changes. Four representative real complete archives are byte-identical to frozen measurements.",
+    "changed_core_files": {
+      "trajectory_agent/mesh.py": {
+        "measured_sha256": "ddbbdc3cc584d3dd21532b1dcce817f5661029e4ac9ac0524a637295b6e778c8",
+        "current_sha256": "6026fb9dfe9efe7e871dc66271ea5d16707acd78a89c3cb2678236887930a0bd"
+      },
+      "trajectory_codec/mesh_archive.py": {
+        "measured_sha256": "54e8e4a16c835514ecb5ddb86b13fe5f81490e9a48e4520e86f9548630594ddd",
+        "current_sha256": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed"
+      }
+    },
+    "byte_identity_checks": [
+      {
+        "sample_id": "garment_anim_all__sim_00023",
+        "label": "mesh-graph",
+        "archive_sha256": "953e11baeba092c9b619e9ff0e04a911c3bd355c4cdcf3f99c4267c968a26261",
+        "complete_bytes": 1029450,
+        "max_error": 0.0005010482912507458,
+        "epsilon": 0.0005326158518756933,
+        "byte_identical": true
+      },
+      {
+        "sample_id": "grasp_all_case1__sim_00437",
+        "label": "temporal",
+        "archive_sha256": "b2bd4c90fb319607cdcc1bc54e14d5c814243c9c04e3ffa0ff864bf90898327a",
+        "complete_bytes": 1634353,
+        "max_error": 0.0005400221079240475,
+        "epsilon": 0.0005400227042167744,
+        "byte_identical": true
+      },
+      {
+        "sample_id": "collision_all_static_1k__sim_00759",
+        "label": "delta",
+        "archive_sha256": "e4f591fb24f7b5006dfc5823b3c542cfed0cd01fb4cfae856d78acb8fce0fffd",
+        "complete_bytes": 442286,
+        "max_error": 0.0006641385486840616,
+        "epsilon": 0.0007071067811865476,
+        "byte_identical": true
+      },
+      {
+        "sample_id": "garment_anim_all__sim_00023",
+        "label": "control",
+        "archive_sha256": "d9a5df5b7df93bf7c8e6ae56e64fbbdab3645cb30eda68016f905737a9a64c75",
+        "complete_bytes": 1254529,
+        "max_error": 0.0005060054586709271,
+        "epsilon": 0.0005326158518756933,
+        "byte_identical": true
+      }
+    ],
+    "pages": [
+      {
+        "slug": "garment",
+        "name": "Garment 23",
+        "sample_id": "garment_anim_all__sim_00023",
+        "method": "mesh-graph",
+        "native_bytes": 1029450,
+        "ratio": 8.776639953373161,
+        "preview_bytes": 9046733,
+        "html_bytes": 12103937,
+        "epsilon": 0.0005326158518756933,
+        "max_error": 0.0005010482912507458
+      },
+      {
+        "slug": "grasp",
+        "name": "Grasp 437",
+        "sample_id": "grasp_all_case1__sim_00437",
+        "method": "greedy-mixed",
+        "native_bytes": 1634353,
+        "ratio": 7.10689306410549,
+        "preview_bytes": 16048757,
+        "html_bytes": 21439973,
+        "epsilon": 0.0005400227042167744,
+        "max_error": 0.0005400221079240475
+      },
+      {
+        "slug": "collision",
+        "name": "Collision 759",
+        "sample_id": "collision_all_static_1k__sim_00759",
+        "method": "greedy-mixed",
+        "native_bytes": 371850,
+        "ratio": 28.112045179507867,
+        "preview_bytes": 10681935,
+        "html_bytes": 14284216,
+        "epsilon": 0.0007071067811865476,
+        "max_error": 0.0007071016850507525
+      }
+    ],
+    "measured_source_zip_sha256": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836"
+  },
+  "data_preparation": {
+    "status": "passed",
+    "scope": "reproduction helper only; no new network requests or raw data copied into repository",
+    "tests": {
+      "command": "python -m unittest discover -s tests -p test_cloth_data_prepare.py -q",
+      "count": 5,
+      "elapsed_seconds": 0.077
+    },
+    "existing_data_cli_verify": {
+      "status": "verified",
+      "samples": 9,
+      "raw_source_hashes_checked": 9,
+      "prepared_file_hashes_checked": 36,
+      "all_original_vertices_and_frames_verified": true,
+      "actual_new_download_bytes": 0,
+      "original_manifest_sha256": "88d6690402d4a60cf01ed68c29427617b7d1eeee1d3a5bbd85090ff4d7bc8782",
+      "original_ledger_sha256": "608bce9386e87cbb347997a4d47e68272e81f5493c5b5b0dbace0a1f6322df1f",
+      "original_preparation_elapsed_seconds": 1.1803306466899812,
+      "verification_elapsed_seconds": 1.9310676879249513,
+      "actual_received_npz_bytes": 171493558,
+      "actual_received_metadata_bytes": 303082,
+      "charged_metadata_snapshot_bytes": 303082,
+      "charged_download_bytes": 171796640
+    },
+    "source_files": {
+      "scripts/prepare_cloth_data.py": "bf85c633e94a4a67b635298ab39ba604397104f18aa51821b38bff3515fc73fc",
+      "tests/test_cloth_data_prepare.py": "7e936fa9f9cc6036372095a07a7bcf7e202397dbe06dab716d24c5cc4d73322e",
+      "docs/demos/cloth/benchmark/frozen-selection.json": "3c46cef6f19ba754b683ebe7d5f65e53a15854ae2c47081f0e48194bba96bcce",
+      "docs/demos/cloth/benchmark/source-files.json": "78a1a3377532f609782b577d7eb2969214a0e3801ebe1c5d15e187e5f19ae7be",
+      "docs/demos/cloth/benchmark/dataset-provenance.json": "6bf1c5c9a37d0d464bc09e17005299c26e414c2d3cd505cfca35603c1334e496"
+    }
+  },
+  "wheel": {
+    "status": "pass",
+    "wheel": "/home/mingyang/Documents/Codex/2026-10-27/i-s/outputs/cloth-mesh-wheel/trajectory_encoder_agent-0.3.0-py3-none-any.whl",
+    "verified_files": [
+      "trajectory_agent/mesh.py",
+      "trajectory_codec/control_field.py",
+      "trajectory_codec/mesh_archive.py",
+      "trajectory_codec/mesh_graph.py",
+      "trajectory_codec/mesh_metrics.py",
+      "trajectory_agent/web/mesh/index.html",
+      "trajectory_agent/web/mesh/mesh.css",
+      "trajectory_agent/web/mesh/mesh.js",
+      "trajectory_agent/web/mesh/codec.js"
+    ],
+    "entry_point": "trajectory-mesh = trajectory_agent.mesh:main"
+  },
+  "browser": {
+    "status": "pass",
+    "surface": "local HTTP preview in in-app browser",
+    "sequences": [
+      "Garment 23",
+      "Grasp 437",
+      "Collision 759"
+    ],
+    "checks": [
+      "WebGL surface rendering",
+      "independent display audit",
+      "native and preview byte scopes",
+      "source-frame overlay and heatmap",
+      "fractional-time slow playback",
+      "play/pause and scrubbing",
+      "orbit/zoom"
+    ],
+    "console_errors_observed": 0,
+    "self_contained_html_build_verified": true,
+    "direct_file_navigation_verified": false,
+    "direct_file_limitation": "The in-app browser permits HTTP(S) navigation only; no file-protocol workaround was attempted."
+  },
+  "resource_limits": {
+    "affinity": "one CPU core",
+    "hard_address_space_bytes": 2147483648,
+    "benchmark_child_cpu_seconds": 90,
+    "benchmark_child_wall_seconds": 120,
+    "cumulative_benchmark_wall_cap_seconds": 3600,
+    "native_archive_cap_bytes": 805306368,
+    "download_cap_bytes": 268435456
+  },
+  "pdf": {
+    "cloth": {
+      "pages": 8,
+      "pdf_sha256": "7fa9ab18ab27142ae928fc5d9ba546da39b86f44ed2d513a395074c1cfd8a9a7",
+      "all_pages_rendered_with": "/usr/bin/pdftoppm",
+      "contact_sheet": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/pdf-qa/final-cloth/contact.png",
+      "no_text_outside_page_bounds": true
+    },
+    "guide": {
+      "pages": 16,
+      "pdf_sha256": "84058bb95b8a7fb959fdd9ea1adc30f4b5ff8207d0de7225a7904ab1b3efd621",
+      "all_pages_rendered_with": "/usr/bin/pdftoppm",
+      "contact_sheet": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/pdf-qa/final-guide/contact.png",
+      "no_text_outside_page_bounds": true
+    },
+    "visual_review": "All pages inspected in contact sheets; critical equations, tables and final provenance page checked at larger size; no clipping/overlap."
+  },
+  "artifact_sha256": {
+    "report-summary.json": "cbabaa8bf1eab02b973b8e87f48809c345bf884d9ff2edad5ec75ec2851b9e3c",
+    "post-study-validation.json": "1103af01ec60ac42d79afe38d4da239c42d84574b05059cb2e9453a63d94dc74",
+    "cloth-mesh-report.tex": "b898a23cd778a7c6ba6268166f067707d3027f48429e0eb088cd723068f54198",
+    "cross-runtime-validation.json": "491fe799aed4f0baf68ccb40fe2f29a68ded247c663c071456f26e57c685ba04",
+    "cloth-mesh-report.pdf": "7fa9ab18ab27142ae928fc5d9ba546da39b86f44ed2d513a395074c1cfd8a9a7",
+    "report-provenance.json": "5561728bcd88f34100d2dc896c83ead473345dfe335de02248cf936a361597ca",
+    "report.html": "e3be1259727ba5c53cfe1dd91db15f253b2eaf07ba56ea8b67f899711dbd1224",
+    "measured-source.zip": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836",
+    "figures/02-per-clip-bytes.png": "c92f085e276f31bf84faa1d7cc481e174a098849e4091ba1588877568456ef18",
+    "figures/mesh-methods.png": "75103b9aaeadfee3c2ce3d49a33a29d1c059dba5b9e5f40d7dd004da0b2965a7",
+    "figures/01-rate-distortion.svg": "c1b5ff5d4f404194f800ccae2ec07520c524f836c79caa8210a49aef4ac5e7f9",
+    "figures/05-normal-quality.png": "c09456e45d6739e3101f34b8ab79f445418f96cf61c73933ec63eccb159b54b6",
+    "figures/04-selection-matrix.svg": "09ab7291dd50006a9533e44090fa57fb4053682a81ff92bfa1058032589a91aa",
+    "figures/01-rate-distortion.png": "6b57d74f3ab54b8345dc26d343aa14e02dfaa2b01f17b504dd374cf9d0c291d2",
+    "figures/04-selection-matrix.png": "b66a2a685e105d92ddcaa6f95fe350d134ab04dd2ea6a993c688f42d7d5e062e",
+    "figures/05-normal-quality.svg": "b82e65b879dd247aeae51c4fea0e301ca860cc68665517902683fd9fc61657c5",
+    "figures/mesh-methods.svg": "fa383ea1a5f5fbc1d440ceb5580c773030fd88f47eeede0f4719837116ebefac",
+    "figures/03-runtime-memory.svg": "a4385f42f51437f520e3546eb8a53fd354e619eb888a170188f54493165cacc6",
+    "figures/03-runtime-memory.png": "569764f5f17bfa9d6bb98b44579ad5fdce9fc64ca4aba73c1eae9abb64d44150",
+    "figures/02-per-clip-bytes.svg": "6112ef4f016ea2f0e10825adeb0d92d908ba8d6fc3c23f6316ef33dc6ecf013d",
+    "evidence/calibration.json": "31aea229eb019a9ba4076e6d932fb406e4b35c1153ad4b749379ac1a9580c44a",
+    "evidence/evaluation.json": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0"
+  }
+}

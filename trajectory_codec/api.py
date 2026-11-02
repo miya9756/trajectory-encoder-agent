@@ -13,7 +13,7 @@ TEMPORAL = ('rdp-linear','greedy-linear','greedy-mixed','split-cubic','dp-linear
 TRANSFORMS = ('dct','pca','zfp','zfp-delta')
 EXTRA = ('delta2-shuffle','adaptive-delta','auto-predict')
 ZFP_TUNED = ('zfp-auto','zfp-delta-auto')
-SPATIOTEMPORAL = ('spatial-anchors','spatial-basis','affine-field')
+SPATIOTEMPORAL = ('spatial-anchors','spatial-basis','affine-field','control-field')
 GROUPED = ('grouped-sparse','rigid-groups')
 METHODS = BASELINES + TEMPORAL + TRANSFORMS + EXTRA + ZFP_TUNED + SPATIOTEMPORAL + GROUPED + ('auto-spatiotemporal','auto-grouped')
 DEFAULT_WORK_BYTES = 256 << 20
@@ -50,6 +50,8 @@ def workspace_bound(shape, method):
     base = n*128 + M*T*32 + T*16 + (8 << 20)
     if method in GROUPED or method in ('auto-grouped','coverage-subset'):
         base += n*256 + M*T*32 + ((M+127)//128)*32768
+    if method == 'control-field':
+        base += n*128 + T*(1 << D)**2*32 + ((M+127)//128)*32768
     if method == 'dct':
         base += min(T, 256)**2*16
     if method == 'pca':
@@ -106,6 +108,9 @@ def _backend(method):
     if method == 'rigid-groups':
         from . import rigid_groups
         return rigid_groups
+    if method == 'control-field':
+        from . import control_field
+        return control_field
     if method in SPATIOTEMPORAL or method=='spatial-anchors-blend':
         if method.startswith('spatial-anchors'):
             from . import spatial_anchors

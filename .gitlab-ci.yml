@@ -19,6 +19,7 @@ codec-and-agent-tests:
   script:
     - python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
     - python -m trajectory_agent --help
+    - python -m trajectory_agent.mesh --help
 
 player-browser-contracts:
   stage: test
@@ -27,6 +28,7 @@ player-browser-contracts:
     - node --max-old-space-size=256 tests/player.test.mjs
     - node --max-old-space-size=256 tests/browser-codec.test.mjs
     - node --max-old-space-size=256 tests/growfields-webgl.test.mjs
+    - node --max-old-space-size=256 tests/mesh-player.test.mjs
 
 build-static-player:
   stage: build

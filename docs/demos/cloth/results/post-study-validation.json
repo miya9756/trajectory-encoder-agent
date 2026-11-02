@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Post-study preflight/resource/publication guards; no numerical policy or packet-format changes. Four representative real complete archives are byte-identical to frozen measurements.",
+  "changed_core_files": {
+    "trajectory_agent/mesh.py": {
+      "measured_sha256": "ddbbdc3cc584d3dd21532b1dcce817f5661029e4ac9ac0524a637295b6e778c8",
+      "current_sha256": "6026fb9dfe9efe7e871dc66271ea5d16707acd78a89c3cb2678236887930a0bd"
+    },
+    "trajectory_codec/mesh_archive.py": {
+      "measured_sha256": "54e8e4a16c835514ecb5ddb86b13fe5f81490e9a48e4520e86f9548630594ddd",
+      "current_sha256": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed"
+    }
+  },
+  "byte_identity_checks": [
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "label": "mesh-graph",
+      "archive_sha256": "953e11baeba092c9b619e9ff0e04a911c3bd355c4cdcf3f99c4267c968a26261",
+      "complete_bytes": 1029450,
+      "max_error": 0.0005010482912507458,
+      "epsilon": 0.0005326158518756933,
+      "byte_identical": true
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "label": "temporal",
+      "archive_sha256": "b2bd4c90fb319607cdcc1bc54e14d5c814243c9c04e3ffa0ff864bf90898327a",
+      "complete_bytes": 1634353,
+      "max_error": 0.0005400221079240475,
+      "epsilon": 0.0005400227042167744,
+      "byte_identical": true
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "label": "delta",
+      "archive_sha256": "e4f591fb24f7b5006dfc5823b3c542cfed0cd01fb4cfae856d78acb8fce0fffd",
+      "complete_bytes": 442286,
+      "max_error": 0.0006641385486840616,
+      "epsilon": 0.0007071067811865476,
+      "byte_identical": true
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "label": "control",
+      "archive_sha256": "d9a5df5b7df93bf7c8e6ae56e64fbbdab3645cb30eda68016f905737a9a64c75",
+      "complete_bytes": 1254529,
+      "max_error": 0.0005060054586709271,
+      "epsilon": 0.0005326158518756933,
+      "byte_identical": true
+    }
+  ],
+  "pages": [
+    {
+      "slug": "garment",
+      "name": "Garment 23",
+      "sample_id": "garment_anim_all__sim_00023",
+      "method": "mesh-graph",
+      "native_bytes": 1029450,
+      "ratio": 8.776639953373161,
+      "preview_bytes": 9046733,
+      "html_bytes": 12103937,
+      "epsilon": 0.0005326158518756933,
+      "max_error": 0.0005010482912507458
+    },
+    {
+      "slug": "grasp",
+      "name": "Grasp 437",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "method": "greedy-mixed",
+      "native_bytes": 1634353,
+      "ratio": 7.10689306410549,
+      "preview_bytes": 16048757,
+      "html_bytes": 21439973,
+      "epsilon": 0.0005400227042167744,
+      "max_error": 0.0005400221079240475
+    },
+    {
+      "slug": "collision",
+      "name": "Collision 759",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "method": "greedy-mixed",
+      "native_bytes": 371850,
+      "ratio": 28.112045179507867,
+      "preview_bytes": 10681935,
+      "html_bytes": 14284216,
+      "epsilon": 0.0007071067811865476,
+      "max_error": 0.0007071016850507525
+    }
+  ],
+  "measured_source_zip_sha256": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836"
+}

@@ -1,0 +1,59 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "slug": "garment",
+      "all_four_arrays_bit_identical": true,
+      "sha256": {
+        "reference": "f4898868cac7ec50b0bb627cf064ef3b34aae2d04f828da779f645edca7d8372",
+        "decoded": "6741a89224d075f8f3443c9dad1886475f073943ba4fa3aa2357d65cf2b4ad24",
+        "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+        "triangles": "0b12d9d7db97d6748403ef1143af0fc587fb91fd60968989935ab4005721599d"
+      },
+      "display_audit": {
+        "max": 0.0005010482912507458,
+        "rms": 0.0002919370260710878,
+        "vertices": 3111,
+        "frames": 240,
+        "samples": 746640
+      },
+      "byte_shuffle": 4
+    },
+    {
+      "slug": "grasp",
+      "all_four_arrays_bit_identical": true,
+      "sha256": {
+        "reference": "fcfa887a7fb2d6963477bca095475d42298f491957ec197514f841e68d43889c",
+        "decoded": "a74231129b49a5029e8edc284abb9c6fc5f2d7b3ad1bb8b9b36644189cd8dd94",
+        "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+        "triangles": "4e4df8d1652a468512fe9a45e47d5022abf0011391b410c0f360a6b8483e7a24"
+      },
+      "display_audit": {
+        "max": 0.0005400221079240475,
+        "rms": 0.00028178708201741833,
+        "vertices": 4000,
+        "frames": 240,
+        "samples": 960000
+      },
+      "byte_shuffle": 4
+    },
+    {
+      "slug": "collision",
+      "all_four_arrays_bit_identical": true,
+      "sha256": {
+        "reference": "e613eb191cf341820305e896ae78c36b02fd1bfe9a8fb30ef0d9c4037f41fcf4",
+        "decoded": "b87d4bfbec7e9017312047b9a4f559e0bf7eb2e9dbc6797b11c95c953b4b117a",
+        "times": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+        "triangles": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c"
+      },
+      "display_audit": {
+        "max": 0.0007071016850507524,
+        "rms": 0.00027143519862459875,
+        "vertices": 3600,
+        "frames": 240,
+        "samples": 864000
+      },
+      "byte_shuffle": 4
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "schema": 1,
+  "status": "split-frozen-before-encoding",
+  "repository": "YuCrazing/ClothTransformer-dataset",
+  "revision": "46fed64ce734db67c004c46ed38703e5f6419f24",
+  "seed": "trajectory-cloth-v1-20261102",
+  "selection": "For each scenario: rank all nonshowcase NPZ paths by SHA256(seed|path); rank0 calibration, ranks1and2 evaluation. File sizes are used only to enforce the fixed total download cap, never compression scores.",
+  "excluded_author_showcases": [
+    "sims_collision_all_static_1k/sim_00524.npz",
+    "sims_garment_anim_all/sim_00005.npz",
+    "sims_grasp_all_case1/sim_00524.npz"
+  ],
+  "budget": {
+    "max_cumulative_download_bytes": 268435456,
+    "max_sequences": 9,
+    "one_cpu": true,
+    "hard_address_space_bytes": 2147483648
+  },
+  "samples": [
+    {
+      "path": "sims_garment_anim_all/sim_00054.npz",
+      "split": "calibration",
+      "scenario": "sims_garment_anim_all",
+      "rank": 0,
+      "sample_rank_sha256": "019aa88adf983c41c1738677067596073be847dab3b55214ec48bc233e45005c"
+    },
+    {
+      "path": "sims_garment_anim_all/sim_00023.npz",
+      "split": "evaluation",
+      "scenario": "sims_garment_anim_all",
+      "rank": 1,
+      "sample_rank_sha256": "05a930a8c563cdf2ddd3338e81585743e4311574176a6f6abcfff8716183715f"
+    },
+    {
+      "path": "sims_garment_anim_all/sim_00022.npz",
+      "split": "evaluation",
+      "scenario": "sims_garment_anim_all",
+      "rank": 2,
+      "sample_rank_sha256": "0af09c33d179d0c5e100c9f997c19622ea1381dbc07f7b55da40b9911e57fb7d"
+    },
+    {
+      "path": "sims_grasp_all_case1/sim_00575.npz",
+      "split": "calibration",
+      "scenario": "sims_grasp_all_case1",
+      "rank": 0,
+      "sample_rank_sha256": "014c7dcbd03ce8c2182329e90ce8ebd8eb6c984baf734544582e8c9d94ec8958"
+    },
+    {
+      "path": "sims_grasp_all_case1/sim_00437.npz",
+      "split": "evaluation",
+      "scenario": "sims_grasp_all_case1",
+      "rank": 1,
+      "sample_rank_sha256": "0158ca7cb105902f798b10ac01b153fbae2c30f63b4d88cfdda827152789d063"
+    },
+    {
+      "path": "sims_grasp_all_case1/sim_00855.npz",
+      "split": "evaluation",
+      "scenario": "sims_grasp_all_case1",
+      "rank": 2,
+      "sample_rank_sha256": "01982fb4300a8391888834afcf499bdd4c405eb749b9971691cb6600b53885e3"
+    },
+    {
+      "path": "sims_collision_all_static_1k/sim_00265.npz",
+      "split": "calibration",
+      "scenario": "sims_collision_all_static_1k",
+      "rank": 0,
+      "sample_rank_sha256": "00740eb44df5c69893ae37ac2a86cbeaa393e6e276298f59d9955bb3458e519e"
+    },
+    {
+      "path": "sims_collision_all_static_1k/sim_00759.npz",
+      "split": "evaluation",
+      "scenario": "sims_collision_all_static_1k",
+      "rank": 1,
+      "sample_rank_sha256": "00807168680accd0e82a4a726679115d1421301fd5d2128158922abaeaebd4ee"
+    },
+    {
+      "path": "sims_collision_all_static_1k/sim_00204.npz",
+      "split": "evaluation",
+      "scenario": "sims_collision_all_static_1k",
+      "rank": 2,
+      "sample_rank_sha256": "009fa0cd213e44bec563ad9532ce3d69fd3a5ddd86346bd4d74f76ef1fbe7efc"
+    }
+  ]
+}

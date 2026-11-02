@@ -47,6 +47,10 @@ Dense delta stores quantized sample differences and can win on short or noisy tr
 
 The PLAS-inspired option is a bounded CPU heuristic, distinct from the upstream PLAS implementation. It works inside small auxiliary grids, preserves every track by default and stores the inverse identity information. It does not truncate arbitrary tails to obtain a square.
 
+The generic codec registry also exposes `control-field` for an explicit candidate list. It fits shared virtual corner-control motion with implicit bilinear/trilinear weights and stores decoder-referenced trajectory corrections. It has not been added to the generic 3/5/9-policy profiles. A coarse spatial predictor is a proposal; its complete measured bytes and final decoded audit decide whether it helps.
+
+For a small fully observed fixed-topology mesh, use the separate [mesh workflow](demos/cloth/README.md). It compares every configured policy on the **complete mesh**, with lossless faces counted once, rather than extrapolating from a pilot. Its mesh-specific profiles contain 3/7/11 policies and include the mesh-only `mesh-graph` reference; these profile names and counts are independent of the generic profiles above. The graph reference uses whole-mesh topology context while native policies retain bounded track packets, a distinction recorded in the benchmark evidence.
+
 ## What a pilot trial measures
 
 For each candidate, the selector encodes the same pilot tiles, counts complete packets, decodes them freshly and audits the retained original samples. Header bytes, permutations, seeds, shared model parameters, nested residual packets and optional coverage metadata all count.

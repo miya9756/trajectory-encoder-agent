@@ -2,7 +2,7 @@
 \label{app:method-catalogue}
 
 The advertised \texttt{trajectory\_codec.api.METHODS} tuple contains
-30 identifiers. Several names select a search policy or a reversible storage
+31 identifiers. Several names select a search policy or a reversible storage
 variant of the same representation. This catalogue follows the implementation;
 it does not imply that every method belongs to an agent profile.
 
@@ -58,6 +58,7 @@ it does not imply that every method belongs to an agent profile.
 \texttt{spatial-anchors} & Shared local anchor motion plus compressed per-track corrections formed against the serialized, decoded predictor. \\
 \texttt{spatial-basis} & Shared low-rank motion curves, serialized spatial weights and compressed corrections against the decoded model. \\
 \texttt{affine-field} & Shared time-varying translation/affine coefficients per bounded spatial tile plus per-track corrections. \\
+\texttt{control-field} & Seed-derived bilinear/trilinear lattice weights, at most eight shared control curves, and corrections against the decoded model. \\
 \texttt{rigid-groups} & Bounded motion groups share rigid transforms; serialized predictors receive per-track corrections and compete against fallback representations. \\
 \texttt{auto-spatiotemporal} & Bounded codec tournament returns the smallest passing complete packet; default profile tries six families. \\
 \texttt{auto-grouped} & Up to six packet profiles compete, retaining the previous Auto packet unchanged as an exact witness. \\
@@ -91,3 +92,15 @@ wrapper that removes whole tracks only under an explicit nonzero budget;
 geometric method. All ZFP variants require the optional \texttt{zfpy} dependency.
 The LP extension is capped at eight tracks and 64 frames and remains outside
 the high-throughput selector profiles.
+
+\paragraph{Separate fixed-topology mesh workflow.}
+The mesh selector additionally accepts \texttt{mesh-graph}, a mesh-only
+reference representation. It predicts quantized positions along a deterministic
+forest of actual triangle edges, then takes temporal integer differences and
+compresses the result. The complete packet includes faces and timestamps.
+It is outside the generic method tuple: it requires three-dimensional,
+fully visible, fixed-connectivity meshes and uses whole-field context within
+explicit small-mesh caps. Other mesh candidates use bounded 128-track packets.
+The mesh selector measures complete fields, whereas the general trajectory
+agent described in Section~\ref{sec:agent} uses bounded pilots. See the separate
+cloth technical report for the frozen comparison protocol and results.

@@ -1,0 +1,229 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=21mm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,graphicx,booktabs,array,tabularx,longtable,xcolor,fancyhdr}
+\definecolor{teal}{HTML}{087F81}\definecolor{ink}{HTML}{173349}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal]{hyperref}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small Trajectory Encoder Agent}\fancyhead[R]{\small Cloth mesh study}\fancyfoot[C]{\thepage}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}\newcommand{\eps}{\varepsilon}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\plot}[2]{\begin{center}\includegraphics[width=\linewidth]{figures/#1.png}\\[-1pt]\small #2\end{center}}
+\title{\color{ink}Bounded Compression of Cloth Mesh Trajectories\\\large Shared control motion, temporal sparsity, and a topology reference}
+\author{Trajectory Encoder Agent project}\date{Technical experiment, 2 November 2026}
+\begin{document}\maketitle
+\begin{abstract}
+We evaluate complete position-and-connectivity archives for fixed-topology cloth
+simulations. A shared control-lattice predictor is combined with decoder-referenced
+temporal corrections. A separate topology-aware integer reference uses a BFS
+forest of actual mesh edges. All candidates preserve vertex identities, source
+timestamps and face connectivity, and are freshly decoded before maximum
+Euclidean error is checked at every original vertex sample. A fixed full-field
+codec tournament compares complete archive bytes under isolated CPU, memory and
+time limits. This experiment evaluates the configured alternatives on a frozen
+simulation split; it makes no claim of state-of-the-art mesh compression.
+\end{abstract}
+\textbf{Status: Complete held-out experiment.} 3 calibration and 6 disjoint held-out clips; 180/180 planned evaluation trials passed.
+At relative epsilon 0.0005, the selected complete archives total 5.182 MB, 12.29$\times$ smaller than raw geometry and 29.58\% fewer bytes than delta.
+The raw denominator is float32 XYZ plus float64 timestamps and one uint32
+triangle array; velocities, colliders, textures and redundant source NPZ fields
+are excluded. The same geometry content is counted for every representation.
+\plot{01-rate-distortion}{Aggregate held-out ratios. A missing candidate point means not all clips passed; failed bytes are never counted as zero.}
+\clearpage
+\section{Representation and decoder-referenced corrections}
+Let $X_{ik}\in\mathbb R^3$ be vertex $i$ at original time $t_k$. A static
+connectivity array is stored exactly. For each bounded native block, decoded
+first-visible seeds $s_i$ define a normalized bounding box. Only nonconstant
+axes participate. The multilinear corner weights are
+\[
+ W_{ic}=\prod_{a\in A}u_{ia}^{c_a}(1-u_{ia})^{1-c_a},\qquad
+ W_{ic}\ge0,\quad\sum_cW_{ic}=1.
+\]
+At most eight virtual displacement-control curves are needed in 3D. They are
+fitted by visibility-weighted least squares and encoded as quantized
+piecewise Bezier polynomials. The actual decoded predictor is
+\[
+ P_i(t)=s_i+\sum_cW_{ic}[\widetilde C_c(t)-\widetilde C_c(t_0)],\quad
+ R_i(t)=X_i(t)-P_i(t),\quad
+ \widehat X_i(t)=\operatorname{cast}_{source}[P_i(t)+\widehat R_i(t)].
+\]
+The encoder serializes and decodes the seed/control model before constructing
+corrections. A seed-only witness competes with the lattice; local component
+proxies guide model proposals, while outer comparisons count complete archives.
+This is a cage-inspired bilinear/trilinear lattice, not a reproduction of
+closed-cage mean-value-coordinate mesh compression.
+
+\textbf{A topology-aware reference.} A deterministic BFS forest follows actual
+triangle edges. For quantized coordinates $z_{ik}=\operatorname{round}[(X_{ik}-o)/q]$,
+store parent differences $d_{ik}=z_{ik}-z_{p(i),k}$, retaining root values.
+First/second temporal differences of $d$ are entropy-coded. Integer integration
+and tree traversal invert these transforms exactly; loss comes only from the
+audited coordinate quantization. With $q=1.9\eps/\sqrt3$, ideal grid rounding
+has a 0.95$\eps$ Euclidean bound before source casting. Actual decoded positions
+are checked, and a complete raw witness remains available.
+\plot{mesh-methods}{Conceptual representation diagram, distinct from all measured performance plots.}
+\clearpage
+\section{Frozen data, budgets and comparison scope}
+The official ClothTransformer simulation data include garments, robotic
+grasping and cloth/object collisions. Each prepared clip retains every vertex
+and all 240 original frames at 60 Hz. Coordinates are world units, Y-up; no
+millimetre/metre calibration is assumed. Source identifiers were ranked by a
+fixed hash before scoring, with author showcase clips excluded. Calibration
+and evaluation source hashes are disjoint.
+
+For each clip, $L=\norm{\max_iX_i(t_0)-\min_iX_i(t_0)}_2$ is the initial-frame
+bounding-box diagonal and $\eps=rL$. The animated full-sequence extent is not
+used to choose epsilon. Every final archive must satisfy
+\[
+ \max_{i,k}\norm{X_{ik}-\widehat X_{ik}}_2\le\eps
+\]
+after source-dtype decoding, with exact times and connectivity and full coverage.
+Calibration ratios: 0.0005. Evaluation ratios: 0.0001, 0.0005, 0.001.
+\begin{center}\small\begin{tabularx}{\linewidth}{@{}l X@{}}\toprule Policy&Frozen method/options\\\midrule
+Lossless&raw-zstd \{\}\\
+Delta&delta \{\}\\
+Delta2&delta2 \{\}\\
+Temporal&greedy-mixed \{"storage\_layout": "auto"\}\\
+Grouped motion&grouped-sparse \{"ordering\_mode": "motion", "storage\_layout": "auto"\}\\
+Affine&affine-field \{\}\\
+Shared basis&spatial-basis \{\}\\
+Control lattice&control-field \{\}\\
+Rigid groups&rigid-groups \{\}\\
+PCA&pca \{\}\\
+Mesh graph&mesh-graph \{\}\\
+\bottomrule\end{tabularx}\end{center}
+Native point policies use independent 128-track packets, then lossless topology
+wrapping. The mesh-graph reference instead uses one whole-field graph. This
+different model context is explicit and can itself explain a storage gain.
+No published specialist mesh codec is reproduced in this comparison.
+
+Each candidate runs in a fresh one-CPU subprocess: 2 GiB address space, 256 MiB
+packet-work setting, 90 CPU seconds and 120 wall seconds. A tiny warm-up is recorded
+separately but remains inside process budgets. Policies with any calibration
+budget failure are excluded before evaluation. The cumulative 3,600-second
+experiment and 768 MiB archive caps include calibration debits.
+\clearpage
+\section{Aggregate storage at matched maximum position budgets}
+\plot{01-rate-distortion}{Raw geometry divided by complete archive bytes; all held-out cases must pass for an aggregate value.}
+\begin{center}\small\begin{tabular}{@{}lrrr@{}}\toprule Policy&r=0.0001&r=0.0005&r=0.001\\\midrule
+Lossless&1.44&1.44&1.44\\
+Delta&5.56&8.65&10.72\\
+Delta2&6.27&9.26&11.03\\
+Temporal&7.14&11.75&14.97\\
+Grouped motion&6.93&11.24&14.16\\
+Affine&5.79&9.43&12.55\\
+Shared basis&6.07&10.09&13.44\\
+Control lattice&5.66&9.25&12.37\\
+PCA&4.03&5.95&7.29\\
+Mesh graph&7.08&10.74&12.94\\
+Prior point-codec best&7.24&11.84&15.06\\
+Full-field tournament&7.67&12.29&15.76\\
+\bottomrule\end{tabular}\end{center}
+Temporal coding wins 12 evaluated settings and mesh graph wins 6. The control lattice wins 0. It remains an explicit candidate; this study does not justify adding it to generic default profiles.
+
+``Prior point-codec best'' is a per-case finite minimum over passing evaluated
+point codecs, excluding the new control-lattice and mesh-graph methods. The
+full-field tournament includes both new methods. It chooses
+\[
+ c^*=\arg\min_{c\in\mathcal C_{pass}}|\operatorname{archive}(c,X,F,t,\eps)|.
+\]
+Exact complete packets are witnesses. This is a measured full-field choice,
+not the generic trajectory agent's sampled pilot recommendation, and not an
+optimum over all possible encoders or mesh representations.
+\clearpage
+\section{Per-case storage and selections}
+\plot{02-per-clip-bytes}{At the middle epsilon, compare delta, the best prior evaluated point policy, the control lattice and the whole-field graph reference.}
+\plot{04-selection-matrix}{Winning complete archive by case and relative position budget. Equal-byte ties follow the recorded candidate order.}
+\clearpage
+\section{Costs and surface quality beyond the position bound}
+\plot{03-runtime-memory}{Single measured passes at the middle epsilon. Whole-child peak RSS includes warm-up, decoding and audits.}
+\plot{05-normal-quality}{Normal p95 and orientation-change measurements are supplementary outcomes, not selection constraints.}
+Tiny warm-up does not guarantee all real-input readonly/writable Numba signatures
+or allocation paths are already compiled. Times can include remaining
+specialization, filesystem and cache effects. No steady-state speedup is claimed.
+Normal percentiles exclude faces degenerate in either sequence. Whole-child RSS
+is an isolated process peak, not a separately measured intrinsic codec allocation.
+\clearpage
+\section{Matched-quality held-out outcomes}
+\begin{center}\small\begin{tabular}{@{}l r l r r r r@{}}\toprule
+Clip&$r$&Winner&kB&$E_{max}/\eps$&Normal p95&Flips\\\midrule
+Garment 23&0.0001&Mesh graph&1,562.2&0.944&0.61&3\\
+Garment 23&0.0005&Mesh graph&1,029.5&0.941&3.04&345\\
+Garment 23&0.001&Temporal&827.7&1.000&4.49&197\\
+Garment 22&0.0001&Mesh graph&998.3&0.947&0.41&0\\
+Garment 22&0.0005&Mesh graph&644.2&0.945&2.03&0\\
+Garment 22&0.001&Mesh graph&527.8&0.944&4.09&0\\
+Grasp 437&0.0001&Mesh graph&2,461.4&0.946&0.55&0\\
+Grasp 437&0.0005&Temporal&1,634.4&1.000&2.18&0\\
+Grasp 437&0.001&Temporal&1,204.3&1.000&4.23&0\\
+Grasp 855&0.0001&Temporal&1,348.7&1.000&0.42&0\\
+Grasp 855&0.0005&Temporal&766.4&1.000&1.98&0\\
+Grasp 855&0.001&Temporal&602.9&1.000&3.65&0\\
+Collision 759&0.0001&Temporal&593.4&1.000&0.44&0\\
+Collision 759&0.0005&Temporal&371.9&1.000&2.06&0\\
+Collision 759&0.001&Temporal&300.7&1.000&3.85&0\\
+Collision 204&0.0001&Temporal&1,335.3&1.000&0.56&0\\
+Collision 204&0.0005&Temporal&736.1&1.000&2.71&0\\
+Collision 204&0.001&Temporal&576.0&1.000&5.18&0\\
+\bottomrule\end{tabular}\end{center}
+Each successful row retains all original vertices, source frame times and face
+indices. Error is in source world units at original samples. Mesh-normal angles
+compare corresponding faces; zero-area faces are counted separately. A low
+position error does not automatically establish low normal error on small or
+thin triangles.
+
+\textbf{Vertex-to-surface position implication.} On a fixed triangle, source
+and decoded positions with the same barycentric coordinates satisfy
+\[
+ \left\|\sum_{j=0}^{2}\lambda_jv_j-\sum_{j=0}^{2}\lambda_j\widehat v_j\right\|_2
+ \le\sum_{j=0}^{2}\lambda_j\norm{v_j-\widehat v_j}_2\le\eps,
+ \qquad\lambda_j\ge0,\quad\sum_j\lambda_j=1.
+\]
+Thus retaining connectivity and vertex identities transports the sampled
+vertex-position certificate to corresponding piecewise-linear triangle
+positions. It does not certify derivatives, normals, intermediate continuous
+times, nonintersection or preservation of collision-free contact.
+\clearpage
+\section{Failures, identities and reproducibility}
+Evaluation exclusions from calibration budgets: Rigid groups. 1 attempted trial failures are retained in the HTML and raw evidence.
+\begin{center}\footnotesize\begin{tabularx}{\linewidth}{@{}l l X@{}}\toprule Split/policy&Status&Recorded reason\\\midrule
+calibration/rigid&budget\_failure&Child exited with code-9; no row record\\
+\bottomrule\end{tabularx}\end{center}
+Failed/partial bytes are not zero-byte successes, and an incomplete run
+receives no completed held-out headline. Matching before/after code hashes,
+fixed input hashes and exact protocol identities are checked by the report
+builder; it opens no source vertex arrays and runs no codec.
+
+\textbf{Dataset.} \url{https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset}.
+Revision: \path{46fed64ce734db67c004c46ed38703e5f6419f24}.
+Prepared-data manifest SHA-256: \path{88d6690402d4a60cf01ed68c29427617b7d1eeee1d3a5bbd85090ff4d7bc8782}.
+Source data are attributed to the official ClothTransformer dataset; its card
+specifies CC BY 4.0 with underlying asset terms retained. No raw third-party
+geometry arrays are redistributed in this report or repository.
+
+\textbf{Saved evidence.} The output evidence/calibration.json and
+evidence/evaluation.json are byte-for-byte copies of the input measurements.
+report-summary.json contains derived tables; report-provenance.json records
+all input/output/source fingerprints. The recorded source identities identify
+the actual configured methods, not an unspecified future version.
+The accompanying \path{measured-source.zip} preserves the exact recorded
+core, verified against every recorded source filename and SHA-256. This snapshot
+distinguishes the measured version from any later released input guards or
+resource-argument plumbing; the current checkout can have different hashes.
+
+\textbf{Rebuild from the project root.}
+\begin{verbatim}
+python scripts/build_cloth_report.py \
+  --calibration CAL/report.json --evaluation EVAL/report.json \
+  --output-dir outputs/cloth-report \
+  --measured-source /path/to/measured-source.zip
+cd outputs/cloth-report
+latexmk -pdf -interaction=nonstopmode -halt-on-error \
+  cloth-mesh-report.tex
+\end{verbatim}
+The figure builder writes PNG and reusable SVG assets. PDF compilation is a
+separate document step. This experiment compares the listed finite alternatives
+on one frozen simulation split; published dynamic-mesh methods such as cage
+compression, V-DMC and neural 4D codecs require separate matched-quality studies.
+\end{document}

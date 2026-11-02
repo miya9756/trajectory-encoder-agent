@@ -32,6 +32,7 @@ For your own data, supply a C-order `.npy` array shaped `(tracks, frames, 2 or 3
 | [Encoder selection](docs/encoder-selection.md) | Candidate profiles, audits, optional coverage loss and agent skill |
 | [Trajectory player](docs/trajectory-player.md) | Local archive viewer and portable offline previews |
 | [GrowFields demo](docs/demos/growfields/README.md) | WebGL spline playback, build commands and measured results |
+| [Fixed-topology meshes](docs/demos/cloth/README.md) | Complete-mesh codec selection, cloth study and offline surface comparison |
 | [Benchmarks](docs/benchmarks/README.md) | Historical comparisons and corpus storage estimates |
 | [Development](docs/development/README.md) | Tests, report builds, CI and source provenance |
 

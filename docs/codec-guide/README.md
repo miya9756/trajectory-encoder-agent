@@ -1,6 +1,6 @@
 # Illustrated codec guide
 
-The [16-page technical note](codec-guide.pdf) explains the representations, temporal discrete optimization, decoded error contract and encoder-selection workflow. It includes a catalogue of all 30 public method names and the two extra dispatched research variants.
+The [technical note](codec-guide.pdf) explains the representations, temporal discrete optimization, decoded error contract and encoder-selection workflow. It includes a catalogue of all 31 public method names and the two extra dispatched research variants.
 
 The PDF is intended for reading equations and explanations together. Standalone vector figures can be reused in the README, slides or a browser. Their examples are schematic; the GrowFields measurement table in the report uses saved full-bake evidence.
 
@@ -33,3 +33,5 @@ python scripts/build_codec_guide.py --output-dir outputs/codec-guide
 The builder uses one CPU, a 2 GiB address-space cap and explicit CPU/wall limits. It generates the PDF, reusable SVG/PDF figures, PNG previews and a source-fingerprint manifest. It runs no training or compression benchmarks. The documented implementation snapshot remains identified in the report and manifest.
 
 [Selection policy details](../encoder-selection.md) · [Documentation index](../README.md)
+
+The cloth-study update adds the `control-field` lattice predictor and distinguishes the separate [fixed-topology mesh workflow](../demos/cloth/README.md) from the generic trajectory selector. Source fingerprints identify the exact build.

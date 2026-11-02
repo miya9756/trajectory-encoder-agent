@@ -1,0 +1,93 @@
+{
+  "builder_sha256": "dfbd187f3a3a45008c0fd55d465b9536da0a424b0711e6c85b30834ccb0bcd67",
+  "calibration_protocol_sha256": "b740cd434e83d74345c058ba93355b5a5cb7cad8446d78aec83b546138010fc0",
+  "code_source_sha256": {
+    "benchmarks/cloth_mesh.py": "eb23d6a4b4f9874beda5751d805d178e6b7399513fd514a8ef621398c16d85bc",
+    "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+    "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+    "trajectory_agent/cli.py": "889c436bbe4dc8893b251c18ac2b9ba71d02bbb74ef370343921fbd1e81e78e4",
+    "trajectory_agent/mesh.py": "ddbbdc3cc584d3dd21532b1dcce817f5661029e4ac9ac0524a637295b6e778c8",
+    "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+    "trajectory_agent/selection.py": "18a0540a81ff164ad89d2bec5b53258396b31a3c9c4e1f021f8572a6eb22cbb1",
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "112cc58ead910b91e8e67ddfe0354bcf9d5aa28e45e5e56973cad5853e0fb1c0",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/mesh_archive.py": "54e8e4a16c835514ecb5ddb86b13fe5f81490e9a48e4520e86f9548630594ddd",
+    "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+    "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c"
+  },
+  "concept_figure": "Optional separately rendered schematic, not a performance measurement",
+  "elapsed_seconds": 3.2084204740822315,
+  "evaluation_protocol_sha256": "df562f7e06aa38d843688fc409cf24b28826fc325cc3e6798a7209f8ba80af3a",
+  "input_reports": {
+    "calibration": {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/calibration/report.json",
+      "sha256": "31aea229eb019a9ba4076e6d932fb406e4b35c1153ad4b749379ac1a9580c44a"
+    },
+    "evaluation": {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/evaluation/report.json",
+      "sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0"
+    }
+  },
+  "measured_source": {
+    "compressed_bytes": 139842,
+    "path": "measured-source.zip",
+    "raw_bytes": 453465,
+    "sha256": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836",
+    "source_files": 32,
+    "verified_against": "code_source_sha256"
+  },
+  "measurements": "Saved full-field tournament records only; no encoder or raw source array opened",
+  "output_sha256": {
+    "cloth-mesh-report.tex": "b898a23cd778a7c6ba6268166f067707d3027f48429e0eb088cd723068f54198",
+    "evidence/calibration.json": "31aea229eb019a9ba4076e6d932fb406e4b35c1153ad4b749379ac1a9580c44a",
+    "evidence/evaluation.json": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+    "figures/01-rate-distortion.png": "6b57d74f3ab54b8345dc26d343aa14e02dfaa2b01f17b504dd374cf9d0c291d2",
+    "figures/01-rate-distortion.svg": "c1b5ff5d4f404194f800ccae2ec07520c524f836c79caa8210a49aef4ac5e7f9",
+    "figures/02-per-clip-bytes.png": "c92f085e276f31bf84faa1d7cc481e174a098849e4091ba1588877568456ef18",
+    "figures/02-per-clip-bytes.svg": "6112ef4f016ea2f0e10825adeb0d92d908ba8d6fc3c23f6316ef33dc6ecf013d",
+    "figures/03-runtime-memory.png": "569764f5f17bfa9d6bb98b44579ad5fdce9fc64ca4aba73c1eae9abb64d44150",
+    "figures/03-runtime-memory.svg": "a4385f42f51437f520e3546eb8a53fd354e619eb888a170188f54493165cacc6",
+    "figures/04-selection-matrix.png": "b66a2a685e105d92ddcaa6f95fe350d134ab04dd2ea6a993c688f42d7d5e062e",
+    "figures/04-selection-matrix.svg": "09ab7291dd50006a9533e44090fa57fb4053682a81ff92bfa1058032589a91aa",
+    "figures/05-normal-quality.png": "c09456e45d6739e3101f34b8ab79f445418f96cf61c73933ec63eccb159b54b6",
+    "figures/05-normal-quality.svg": "b82e65b879dd247aeae51c4fea0e301ca860cc68665517902683fd9fc61657c5",
+    "figures/mesh-methods.png": "75103b9aaeadfee3c2ce3d49a33a29d1c059dba5b9e5f40d7dd004da0b2965a7",
+    "figures/mesh-methods.svg": "fa383ea1a5f5fbc1d440ceb5580c773030fd88f47eeede0f4719837116ebefac",
+    "measured-source.zip": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836",
+    "report-summary.json": "cbabaa8bf1eab02b973b8e87f48809c345bf884d9ff2edad5ec75ec2851b9e3c",
+    "report.html": "e3be1259727ba5c53cfe1dd91db15f253b2eaf07ba56ea8b67f899711dbd1224"
+  },
+  "prepared_data_manifest_sha256": "88d6690402d4a60cf01ed68c29427617b7d1eeee1d3a5bbd85090ff4d7bc8782",
+  "resource_limits": {
+    "affinity": [
+      0
+    ],
+    "cpu_seconds": 90,
+    "hard_address_space_bytes": 2147483648,
+    "one_cpu": true,
+    "peak_rss_mib": 141.68359375
+  },
+  "schema": 1,
+  "source_and_data_protocols_match": true,
+  "status": "complete"
+}

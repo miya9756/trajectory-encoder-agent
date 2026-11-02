@@ -1,0 +1,74 @@
+[
+  {
+    "path": "sims_garment_anim_all/sim_00054.npz",
+    "size": 24876544,
+    "lfs": {
+      "oid": "c108db8bb660b75ee77e0c7e307cc03cd2a9ec6f6271ae2f0293cf1f0e978b67",
+      "size": 24876544
+    }
+  },
+  {
+    "path": "sims_garment_anim_all/sim_00023.npz",
+    "size": 26233162,
+    "lfs": {
+      "oid": "8811cbf61435fa72aa4411b0e26878ba9ab6dc683de9d83cf8a8ca959e841fc3",
+      "size": 26233162
+    }
+  },
+  {
+    "path": "sims_garment_anim_all/sim_00022.npz",
+    "size": 25425135,
+    "lfs": {
+      "oid": "ea7b559df1210bc48f71aaeba85261e3270af35a1dd4cd82f90b6a5c54666663",
+      "size": 25425135
+    }
+  },
+  {
+    "path": "sims_grasp_all_case1/sim_00575.npz",
+    "size": 17702817,
+    "lfs": {
+      "oid": "ac325f8b5d31dfc82aea4b96d10f56bf25dcdfbfe47f9b42e1d218548cf7fb77",
+      "size": 17702817
+    }
+  },
+  {
+    "path": "sims_grasp_all_case1/sim_00437.npz",
+    "size": 18437353,
+    "lfs": {
+      "oid": "ecf6aebfda18f47ec13e26a72c64165da871a68140516d0fe872c93d2cc440f5",
+      "size": 18437353
+    }
+  },
+  {
+    "path": "sims_grasp_all_case1/sim_00855.npz",
+    "size": 15768864,
+    "lfs": {
+      "oid": "5b045f054b21fbc8704433c7f9ce5ab2a02dcea96d30cf43221002296adb1fea",
+      "size": 15768864
+    }
+  },
+  {
+    "path": "sims_collision_all_static_1k/sim_00265.npz",
+    "size": 14960176,
+    "lfs": {
+      "oid": "8825ffffce4d5c77bacc1fc013713606a62e8667900ccdd1112130adade9bc76",
+      "size": 14960176
+    }
+  },
+  {
+    "path": "sims_collision_all_static_1k/sim_00759.npz",
+    "size": 12637585,
+    "lfs": {
+      "oid": "6053c33dd13b6c7b437b4505eb3b7a8a5c14ba30b1b5ce2018898e694b824416",
+      "size": 12637585
+    }
+  },
+  {
+    "path": "sims_collision_all_static_1k/sim_00204.npz",
+    "size": 15451922,
+    "lfs": {
+      "oid": "f5c27f3505052de2351d05219805f08f8b7e838af6e8491fd227448660d0f121",
+      "size": 15451922
+    }
+  }
+]
