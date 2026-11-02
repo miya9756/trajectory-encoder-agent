@@ -1,0 +1,37 @@
+{
+  "status": "pass",
+  "new_tests": 13,
+  "optional_author_runtime_required_for_tests": false,
+  "author_smoke": "All three layouts verified with real unmodified full-q4-TCR executable",
+  "study": {
+    "status": "complete",
+    "calibration_trials": 9,
+    "evaluation_trials": 18,
+    "passing_trials": 27,
+    "source_unchanged": true,
+    "archive_bytes_and_sha_verified": true,
+    "layouts_frozen_before_evaluation": true,
+    "source_sha256_unchanged": true
+  },
+  "tvmc": {
+    "status": "dependency_blocked_component_passed",
+    "full_compression_result": false
+  },
+  "existing_commit": "72dd0fe",
+  "pushed": false,
+  "visual_review": "Four-panel PNG inspected; labels, legend and captions have no overlap.",
+  "artifact_sha256": {
+    "README.md": "a03d43fcf38fc5ea661ee6fe899198fe86d3ac12c2c05a28b6d6a73c68c4af68",
+    "comparison.svg": "c4471a2a2eb0b6bb00a19651987b3a088f351cb299816305c7c11643620b3873",
+    "comparison.png": "09aa31a2647fbe0e1b2e9446409e6fe4cfe7dc683854d3b43ff0a3b8ef5c989b",
+    "report.html": "7640b1d9fe6a503535e9f7a62648d31e725d40d19c374f7149591d619350a357",
+    "build-provenance.json": "e11afb682679a58967de08d8d4612a6a7c2206cee9a295b7ff1a083a03f83ecb",
+    "summary.json": "bcb0c3c59866341904504c24dacb420533982296d378b80d53fd75ab4c1a57f7",
+    "measured-source.zip": "cb6e7b5435f41d6faef37837bf7dd36010e2241f2f4bc4e2c37ff32d65b73a38",
+    "snapshot-provenance.json": "0a132ed410ff9f0a0e07116289e6962998e9f0856dfbfbd2dd6afe3406eb5f68",
+    "evidence/native.json": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+    "evidence/author.json": "5b9b61ff1805862c29987a3db1ffe7f2de4fd42d6e99ed2bfb4ad65facd8b241",
+    "evidence/tvmc.json": "a4bf61c18b01785fecbb707d6fae1cfe6852cdd28d82bb51c61cff674aa20f90",
+    "evidence/hpez.json": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496"
+  }
+}

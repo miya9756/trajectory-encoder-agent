@@ -1,0 +1,289 @@
+{
+  "schema": 1,
+  "status": "full_pipeline_dependency_blocked_component_passed",
+  "paper": {
+    "title": "TVMC: Time-Varying Mesh Compression Using Volume-Tracked Reference Meshes",
+    "venue": "ACM Multimedia Systems Conference 2025 (MMSys 2025)",
+    "doi": "10.1145/3712676.3714440",
+    "author_pdf": "https://sinrg.org/papers/mmsys-2025-paper.pdf",
+    "repository": "https://github.com/SINRG-Lab/TVMC",
+    "commit": "9f4c3f3e2058381ca1609dd2ff4fefb89e387bef"
+  },
+  "scope": "Attempt to run the actual author implementation under fixed resource/dependency-download caps. No full native TVMC encode/decode, complete bytestream or comparative storage/distortion result was produced.",
+  "preflight": {
+    "schema": 1,
+    "status": "dependency_blocked",
+    "scope": "Local author-pipeline dependency preflight only; no full TVMC bitstream or comparative codec performance was produced",
+    "paper": "https://doi.org/10.1145/3712676.3714440",
+    "repository": "https://github.com/SINRG-Lab/TVMC",
+    "reference_pin": "9f4c3f3e2058381ca1609dd2ff4fefb89e387bef",
+    "source_root": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source",
+    "source_identities": {
+      "README.md": {
+        "bytes": 10332,
+        "sha256": "9a034f4f7dc233eab3d3bce885591944a22c2cdf7e9ec97425eaacc54b98c56e"
+      },
+      "LICENSE.md": {
+        "bytes": 8800,
+        "sha256": "38c565c73fc7873a7e481faeea522f301773fee439c02147ed6c1fa4c27bfbaa"
+      },
+      "arap-volume-tracking/Client/Client.csproj": {
+        "bytes": 2081,
+        "sha256": "e512ba943fc855ccbf6d508e9c2189834b559ee22bcce87aacfa8d839b13d44b"
+      },
+      "arap-volume-tracking/Framework/Framework.csproj": {
+        "bytes": 305,
+        "sha256": "5991b7bff94f4f77f2f9cdb07ff18f867816baec8958080f678d1c6fdb9a70d6"
+      },
+      "tvm-editing/TVMEditor.Test/TVMEditor.Test.csproj": {
+        "bytes": 15008,
+        "sha256": "6d379f39560975d60c0d06de5d9ae0e4acb77e83ae57eb0a4048c98b8b9e267b"
+      },
+      "tvm-editing/TVMEditor/TVMEditor.csproj": {
+        "bytes": 362,
+        "sha256": "eaa19d827d49489f83d73c9630a0a1623b84a3ea59f8660e5a42827c7038ddd5"
+      },
+      "TVMC/get_reference_center.py": {
+        "bytes": 4244,
+        "sha256": "5c8affb99f2aa2af35ac9f86dd0b04c643635c0664cb8d9e792b952952b92554"
+      },
+      "TVMC/get_displacements.py": {
+        "bytes": 6447,
+        "sha256": "eed8fd784cbfd19aedea5a6b93acb26ffd8ef2294bc3de769180234f3d8f401d"
+      },
+      "TVMC/evaluation.py": {
+        "bytes": 19537,
+        "sha256": "76644fc07de92fda79fb67cd5f45b8b18dba1b18c541ab01b5b62e5a5728d585"
+      }
+    },
+    "missing_source_entries": [],
+    "inventory": {
+      "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]",
+      "executables": {
+        "dotnet": null,
+        "mono": null,
+        "mcs": null,
+        "csc": null,
+        "draco_encoder": null,
+        "draco_decoder": null,
+        "cmake": "/usr/bin/cmake",
+        "g++": "/usr/bin/g++"
+      },
+      "python_modules": {
+        "numpy": true,
+        "scipy": true,
+        "sklearn": true,
+        "open3d": false,
+        "trimesh": true
+      }
+    },
+    "missing_dependencies": [
+      "dotnet",
+      "draco_encoder",
+      "draco_decoder",
+      "open3d"
+    ],
+    "attempts": [
+      {
+        "name": "tracking-build",
+        "argv": [
+          "dotnet",
+          "build",
+          "-c",
+          "release",
+          "--no-restore"
+        ],
+        "cwd": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/arap-volume-tracking",
+        "status": "entry_point_failed",
+        "returncode": 127,
+        "seconds": 0.002439834177494049,
+        "stderr_tail": "bash: line 1: exec: dotnet: not found\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "0a33cd25a6060a073310ead625c81d25eadc51abd31f5c3f20ce599833d3d475"
+      },
+      {
+        "name": "editor-build",
+        "argv": [
+          "dotnet",
+          "build",
+          "TVMEditor.sln",
+          "--configuration",
+          "Release",
+          "--no-incremental",
+          "--no-restore"
+        ],
+        "cwd": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/tvm-editing",
+        "status": "entry_point_failed",
+        "returncode": 127,
+        "seconds": 0.002085932996124029,
+        "stderr_tail": "bash: line 1: exec: dotnet: not found\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "0a33cd25a6060a073310ead625c81d25eadc51abd31f5c3f20ce599833d3d475"
+      },
+      {
+        "name": "reference-help",
+        "argv": [
+          "/media/disk1/anaconda3/bin/python",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC/get_reference_center.py",
+          "--help"
+        ],
+        "cwd": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC",
+        "status": "entry_point_failed",
+        "returncode": 1,
+        "seconds": 0.09171871654689312,
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC/get_reference_center.py\", line 6, in <module>\n    import open3d as o3d\nModuleNotFoundError: No module named 'open3d'\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "d3517368552401b543ab400e7af275d20a6b24c8fcf72d78ac64b56167ff2f6a"
+      },
+      {
+        "name": "evaluation-help",
+        "argv": [
+          "/media/disk1/anaconda3/bin/python",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC/evaluation.py",
+          "--help"
+        ],
+        "cwd": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC",
+        "status": "entry_point_failed",
+        "returncode": 1,
+        "seconds": 0.026462644804269075,
+        "stderr_tail": "Traceback (most recent call last):\n  File \"/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/TVMC/evaluation.py\", line 2, in <module>\n    import open3d as o3d\nModuleNotFoundError: No module named 'open3d'\n",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "24565bc713c3a62955595a70caea97877473d5d497f9c558fd93b56e7d3a1ddc"
+      }
+    ],
+    "resources": {
+      "affinity": [
+        0
+      ],
+      "hard_address_space_bytes": 2147483648,
+      "per_entry_cpu_seconds": 90,
+      "per_entry_wall_seconds": 120,
+      "child_peak_rss_mib": 51.3828125
+    },
+    "compressed_bytes": null,
+    "compression_ratio": null,
+    "installs_or_downloads_performed": false,
+    "notes": [
+      "Author code includes CPU tracking paths; GPU is not mandatory when CPU modes are selected.",
+      "TVMC paper does not strictly require watertight input; open-surface behavior must be measured rather than assumed.",
+      "TVMC remeshes and evaluates geometric surface distortion, so unchanged original vertex identities are not its output contract.",
+      "The upstream license describes noncommercial academic/internal-research terms; source and binaries stay outside the project."
+    ]
+  },
+  "component": {
+    "schema": 1,
+    "status": "pass",
+    "scope": "Only TVMC reference-center MDS stage on three author-provided precomputed 1000-center frames. Not volume tracking, mesh compression, a complete bytestream or native decoder; no comparative storage/quality claim.",
+    "source_commit": "9f4c3f3e2058381ca1609dd2ff4fefb89e387bef",
+    "source_sha256": "5c8affb99f2aa2af35ac9f86dd0b04c643635c0664cb8d9e792b952952b92554",
+    "adapted_sha256": "3b24de6af0b511bb221297fa567c5eed1a04141670aa845007420d4d05c2b000",
+    "adaptation": "Removed only unused Open3D import and Open3D version print; all numerical operations, n_init=6/max_iter=300 and input-center count are unchanged. Authored binary centers are converted exactly to float64 text for the script.",
+    "argv": [
+      "/media/disk1/anaconda3/bin/python",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/reference-component/get_reference_center_without_unused_open3d.py",
+      "--dataset",
+      "pentagonal_prism",
+      "--num_frames",
+      "3",
+      "--num_centers",
+      "1000",
+      "--centers_dir",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/reference-component/xyz",
+      "--random_state",
+      "0"
+    ],
+    "returncode": 0,
+    "wall_seconds": 39.41356035741046,
+    "inputs": [
+      {
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/tvm-editing/TVMEditor.Test/Data/pent/centers/mesh_000res_1000_000.bin",
+        "sha256": "c81d3aff16d3fdca0be64ebf4cc4dd55a06f63ad2e1e33d55cebfe5e2bd21de2",
+        "points": 1000,
+        "converted_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/reference-component/xyz/centers_000.xyz",
+        "numeric_conversion_exact": true
+      },
+      {
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/tvm-editing/TVMEditor.Test/Data/pent/centers/mesh_000res_1000_001.bin",
+        "sha256": "9251101f29a3866d582c2474482a0acfe1a95af21bf84c35b3745c9d0f459070",
+        "points": 1000,
+        "converted_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/reference-component/xyz/centers_001.xyz",
+        "numeric_conversion_exact": true
+      },
+      {
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/source/tvm-editing/TVMEditor.Test/Data/pent/centers/mesh_000res_1000_002.bin",
+        "sha256": "475b2e649af671584453b9db33bf70afe7426eb12adf52b00047db2124dc8097",
+        "points": 1000,
+        "converted_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-tvmc/reference-component/xyz/centers_002.xyz",
+        "numeric_conversion_exact": true
+      }
+    ],
+    "limits": {
+      "affinity": [
+        0
+      ],
+      "hard_address_space_bytes": 2147483648,
+      "child_cpu_seconds": 90,
+      "child_wall_seconds": 120,
+      "max_single_output_file_bytes": 67108864
+    },
+    "compressed_bytes": null,
+    "compression_ratio": null,
+    "reference_center_shape": [
+      1000,
+      3
+    ],
+    "output_sha256": "bc2ef50f17aecfe12151841aac70dbd7e00d7cab2357f358a2a27896e710966b",
+    "output_bytes": 25215814,
+    "child_peak_rss_mib": 245.7265625
+  },
+  "dependency_download_budget": {
+    "cap_bytes": 33554432,
+    "received_bytes": 15442895,
+    "all_requests_logged_in": "download-ledger.json",
+    "normal_dotnet7_sdk": {
+      "url": "https://builds.dotnet.microsoft.com/dotnet/Sdk/7.0.410/dotnet-sdk-7.0.410-linux-x64.tar.gz",
+      "version": "7.0.410",
+      "bytes": 218499912,
+      "downloaded_body_bytes": 0
+    },
+    "open3d_018_cp311_wheel": {
+      "filename": "open3d-0.18.0-cp311-cp311-manylinux_2_27_x86_64.whl",
+      "url": "https://files.pythonhosted.org/packages/5c/ba/a4c5986951344f804b5cbd86f0a87d9ea5969e8d13f1e8913e2d8276e0d8/open3d-0.18.0-cp311-cp311-manylinux_2_27_x86_64.whl",
+      "bytes": 399717600,
+      "downloaded_body_bytes": 0
+    },
+    "decision": "Each inspected standard dependency artifact exceeds the entire fixed 32 MiB dependency/source-download budget by itself. No SDK, runtime or package wheel was downloaded or installed, and the budget was not silently increased."
+  },
+  "compatibility": {
+    "topology_audit": "cloth-topology-audit.json",
+    "cloth_open_surfaces": true,
+    "cloth_boundary_edge_range": [
+      102,
+      236
+    ],
+    "not_a_rejection_reason": "The TVMC paper explicitly states it does not strictly require fully watertight meshes; open-surface suitability requires an empirical full run.",
+    "cpu_supported": true,
+    "cpu_source": "https://github.com/SINRG-Lab/TVMC/blob/9f4c3f3e2058381ca1609dd2ff4fefb89e387bef/arap-volume-tracking/Client/Program.cs#L334-L371",
+    "cpu_config": "Mode.process / process, without preprocessVG_GPU or preprocessPC_GPU flags. The original C# code selects CPU voxelization and Lloyd preprocessing in this mode.",
+    "geometry_scope": "TVMC addresses time-varying topology through reference remeshing/subdivision. It does not promise unchanged input vertex identities, unlike the existing native fixed-topology codec contracts.",
+    "quality_scope": "The paper evaluates D1/D2 PSNR and geometric RMSE. A future matched experiment must compute common independent surface metrics, complete bytes and source frame rates; published 30-fps Mbps must not be compared directly with a 60-Hz byte ratio."
+  },
+  "standalone_decoder_audit": {
+    "status": "requires_resolution_before_fair_complete_packet_benchmark",
+    "source": "https://github.com/SINRG-Lab/TVMC/blob/9f4c3f3e2058381ca1609dd2ff4fefb89e387bef/TVMC/evaluation.py#L323-L399",
+    "facts": [
+      "The released evaluator reads original uncompressed displacement TXT arrays during reconstruction.",
+      "It loads the original uncompressed decimated_reference_mesh.obj as well as its decoded .drc reconstruction.",
+      "It uses nearest-neighbor lookup against these original arrays to reorder decoded point-cloud displacements/reference vertices.",
+      "Its byte accounting counts reference/displacement .drc files."
+    ],
+    "implication": "Do not label .drc-only totals a self-contained native codec result unless the mappings can be recovered from transmitted data or the necessary auxiliary mapping/data bytes are included and freshly decoded in an input-isolated directory. This is a released-code audit limitation, not a conclusion that the published algorithm is invalid."
+  },
+  "license": {
+    "source": "https://github.com/SINRG-Lab/TVMC/blob/9f4c3f3e2058381ca1609dd2ff4fefb89e387bef/LICENSE.md",
+    "sha256": "38c565c73fc7873a7e481faeea522f301773fee439c02147ed6c1fa4c27bfbaa",
+    "summary": "Northeastern University notice limits the released TVMC package to noncommercial academic/internal research. Upstream source, compiled binaries and raw fixtures were kept outside the project Git tree; no license grant for redistribution is inferred."
+  },
+  "compressed_bytes": null,
+  "compression_ratio": null
+}

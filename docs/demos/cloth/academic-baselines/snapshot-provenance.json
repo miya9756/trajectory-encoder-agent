@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "archive": "measured-source.zip",
+  "sha256": "cb6e7b5435f41d6faef37837bf7dd36010e2241f2f4bc4e2c37ff32d65b73a38",
+  "source_files": 28,
+  "matches_recorded_source_hashes": true,
+  "scope": "First-party wrapper/audit code and project codecs only; author HPEZ/TVMC source and binaries are external"
+}

@@ -2,7 +2,7 @@
 
 A baked cloth or soft-body cache is a dense trajectory field with a useful extra structure: the same triangle mesh connects the same vertex identities at every frame. This workflow compares complete geometry archives for a bounded mesh, preserves every vertex and frame, and renders the reconstructed surface in an offline WebGL2 page.
 
-[Algorithm and diagrams](algorithm.md) · [Measured study and report](results/README.md) · [General trajectory workflow](../../guides/README.md)
+[Algorithm and diagrams](algorithm.md) · [Measured study and report](results/README.md) · [Academic baselines and TVMC audit](academic-baselines/README.md) · [General trajectory workflow](../../guides/README.md)
 
 ## Try a synthetic mesh
 

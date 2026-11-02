@@ -1,0 +1,79 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "paper": {
+    "title": "High-performance Effective Scientific Error-bounded Lossy Compression with Auto-tuned Multi-component Interpolation",
+    "venue": "PACMMOD 2(1), SIGMOD2024",
+    "doi": "10.1145/3639259",
+    "preprint": "https://arxiv.org/abs/2311.12133"
+  },
+  "implementation": {
+    "repository": "https://github.com/szcompressor/QoZ",
+    "branch": "2.0",
+    "commit": "a506cb0b1599f810c6f56e75edfdc418f9fd226f",
+    "commit_date": "2025-06-07T16:22:52Z",
+    "upstream_archive_sha256": "78d0f42dd9a05ab2f4ed6df7fdf334a170a1780e5933874d909ffa6e9624c896",
+    "received_bytes": 4487003,
+    "upstream_files_bit_unchanged": 163,
+    "changed_upstream_files": [],
+    "cmake_generated_header": "source/include/QoZ/version.hpp",
+    "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-hpez/author/build/test/qoz",
+    "binary_sha256": "6872d6ce5083e0108c4f9c6b41306c4481b089d0ca49d3081557d15aeeb497da",
+    "version": "2.0.0.0",
+    "full_policy": [
+      "-q",
+      "4"
+    ],
+    "chosen_objective": [
+      "-T",
+      "CR"
+    ],
+    "optional_GSL_found": false,
+    "OpenMP_available": true,
+    "bundled_zstd_version": "1.4.5",
+    "bundled_zstd_library_sha256": "eac285216fccf69a63f024b35ec8acb22c24fe3f0093a59de76c0dc37a141583"
+  },
+  "license": {
+    "path": "source/copyright-and-BSD-license.txt",
+    "sha256": "2c9f8e957647cd94b44d2d6fe42f22a183003b42b00f1a20bd5c0afc418216ff",
+    "type": "BSD-style with acknowledgment",
+    "redistribution_acknowledgment": "This product includes software produced by UChicago Argonne, LLC under Contract No. DE-AC02-06CH11357 with the Department of Energy."
+  },
+  "commands": {
+    "compress_2d": "qoz -f -i input.f32 -z output.qoz -2 T N -M ABS DELTA -q 4 -T CR",
+    "decompress_2d": "qoz -f -z output.qoz -o decoded.f32 -2 T N",
+    "dimension_order": "Fastest-varying axis first; C-order [N,T] => -2 T N, C-order [3,N,T] => -3 T N 3"
+  },
+  "caveats": {
+    "decode_dimensions_required": "The author decoder loads a local Config copy; qoz output-count metadata is not returned. Supply matching dimensions on decode or the CLI writes zero bytes despite exit code0. No author-source patch is necessary.",
+    "bitstream_reproducibility": "Repeated tiny synthetic inputs produced12838 vs12840byte streams with identical decoded output and identical70byte outer Config trailer; root cause not established. Record actual passing stream bytes and SHA.",
+    "specialist_mesh_codec": false
+  },
+  "resources": {
+    "fetch_cap_bytes": 67108864,
+    "build_hard_address_space_bytes": 2147483648,
+    "build_affinity": [
+      0
+    ],
+    "build_cpu_cap_seconds": 600,
+    "build_wall_cap_seconds": 900,
+    "build_seconds": 61.82533009489998,
+    "observed_build_child_hwm_mib": 1039.91796875,
+    "current_disk_bytes": 39878895,
+    "disk_cap_bytes": 268435456
+  },
+  "toolchain": {
+    "cmake": "cmake version 3.22.1\n\nCMake suite maintained and supported by Kitware (kitware.com/cmake).",
+    "g++": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "gcc": "gcc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0\nCopyright (C) 2021 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.",
+    "runtime_libraries": "linux-vdso.so.1 (0x00007ffce9bf4000)\n\tlibgomp.so.1 => /lib/x86_64-linux-gnu/libgomp.so.1 (0x000079f8b8ce3000)\n\tlibzstd.so => /home/mingyang/Documents/Codex/2026-10-27/i-s/work/academic-baseline-hpez/author/build/zstd/libzstd.so (0x000079f8b870f000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x000079f8b8400000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x000079f8b8319000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000079f8b86ef000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000079f8b8000000)\n\t/lib64/ld-linux-x86-64.so.2 (0x000079f8b8d4d000)"
+  },
+  "evidence": [
+    "source-provenance.json",
+    "build-provenance.json",
+    "smoke-no-dimensions-validation.json",
+    "smoke-validation.json",
+    "repeat-validation.json",
+    "cr-smoke-validation.json"
+  ]
+}
