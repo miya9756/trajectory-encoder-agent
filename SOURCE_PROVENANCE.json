@@ -1,0 +1,31 @@
+{
+  "source_project": "fit-outline",
+  "base_commit": "0a2198d7183be99b249404f3ba8d89f0a1500ebd",
+  "kind": "focused extraction including tested grouped-codec extension",
+  "codec_sha256": {
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "7c0a09d4bf580789c9119f5f90ebea7cdc461df29cbea216de2e3516fce0b5af",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c"
+  },
+  "notes": [
+    "No original trajectory arrays copied; frozen reports and prepared-data fingerprints only.",
+    "No upstream license was present in the source checkout; no new licensing terms assigned."
+  ]
+}

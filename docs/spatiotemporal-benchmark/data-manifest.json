@@ -1,0 +1,5486 @@
+{
+  "version": 1,
+  "experiment": "spatiotemporal-new-holdout",
+  "selection_frozen_sha256": "04d8df6fff2e7c6fcb9fd5a4867463e9355d8b45a8cae9f1b7debd92f9b2ba25",
+  "prior_data_directory": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-codec/data",
+  "prior_manifest_sha256": "c1cc516df19356d0467db1c1316b937547a47ba96d71c9731f524e2baeeaffc9",
+  "selection": {
+    "selection_version": 1,
+    "rule": "Direct files only; ascending SHA256(UTF8(dataset+\"/\"+filename)); reuse old6 calibration. New Kubric ranks[521:527] exclude prior3cal+6held+512million; 3D ranks[3:5] exclude prior1cal+2held. No content/motion/success filtering.",
+    "prior_selection_sha256": "2f51c47500d75601a0d8f408e486f51661a0371f836b5428c806cc894738c40c",
+    "datasets": {
+      "kubric": {
+        "inventory_count": 11000,
+        "calibration": [
+          "6416.npy",
+          "5837.npy",
+          "4861.npy"
+        ],
+        "prior_calibration": [
+          "6416.npy",
+          "5837.npy",
+          "4861.npy"
+        ],
+        "prior_heldout": [
+          "7788.npy",
+          "7322.npy",
+          "5350.npy",
+          "7058.npy",
+          "9428.npy",
+          "5905.npy"
+        ],
+        "prior_million": [
+          "3199.npy",
+          "1963.npy",
+          "2906.npy",
+          "6788.npy",
+          "2159.npy",
+          "3607.npy",
+          "327.npy",
+          "1682.npy",
+          "1024.npy",
+          "6826.npy",
+          "3796.npy",
+          "4644.npy",
+          "5562.npy",
+          "3625.npy",
+          "4184.npy",
+          "3871.npy",
+          "400.npy",
+          "1929.npy",
+          "8949.npy",
+          "2190.npy",
+          "7590.npy",
+          "3055.npy",
+          "7541.npy",
+          "3884.npy",
+          "1492.npy",
+          "8401.npy",
+          "10952.npy",
+          "3467.npy",
+          "4212.npy",
+          "9335.npy",
+          "1283.npy",
+          "7862.npy",
+          "5686.npy",
+          "8943.npy",
+          "1700.npy",
+          "2483.npy",
+          "10826.npy",
+          "10215.npy",
+          "10837.npy",
+          "3262.npy",
+          "8969.npy",
+          "7937.npy",
+          "3799.npy",
+          "2687.npy",
+          "4812.npy",
+          "10668.npy",
+          "9205.npy",
+          "9588.npy",
+          "111.npy",
+          "3472.npy",
+          "6939.npy",
+          "8299.npy",
+          "6295.npy",
+          "1977.npy",
+          "5894.npy",
+          "2248.npy",
+          "9833.npy",
+          "7931.npy",
+          "8620.npy",
+          "1505.npy",
+          "6645.npy",
+          "6194.npy",
+          "8126.npy",
+          "2511.npy",
+          "10257.npy",
+          "9415.npy",
+          "673.npy",
+          "10943.npy",
+          "8041.npy",
+          "4238.npy",
+          "4967.npy",
+          "1156.npy",
+          "5566.npy",
+          "9387.npy",
+          "8848.npy",
+          "8107.npy",
+          "7980.npy",
+          "10201.npy",
+          "8826.npy",
+          "3413.npy",
+          "3694.npy",
+          "4052.npy",
+          "4071.npy",
+          "3008.npy",
+          "1304.npy",
+          "727.npy",
+          "8597.npy",
+          "4558.npy",
+          "154.npy",
+          "8320.npy",
+          "5300.npy",
+          "3678.npy",
+          "3280.npy",
+          "7010.npy",
+          "5946.npy",
+          "8611.npy",
+          "9119.npy",
+          "8992.npy",
+          "10064.npy",
+          "2460.npy",
+          "1990.npy",
+          "8407.npy",
+          "6960.npy",
+          "4843.npy",
+          "10422.npy",
+          "2043.npy",
+          "10510.npy",
+          "3001.npy",
+          "5597.npy",
+          "2489.npy",
+          "1515.npy",
+          "6590.npy",
+          "6296.npy",
+          "3002.npy",
+          "3043.npy",
+          "7623.npy",
+          "8906.npy",
+          "2172.npy",
+          "5739.npy",
+          "10804.npy",
+          "4321.npy",
+          "3917.npy",
+          "2293.npy",
+          "1142.npy",
+          "8693.npy",
+          "4654.npy",
+          "8189.npy",
+          "883.npy",
+          "10126.npy",
+          "2497.npy",
+          "6417.npy",
+          "1651.npy",
+          "719.npy",
+          "2959.npy",
+          "6123.npy",
+          "4520.npy",
+          "1471.npy",
+          "8359.npy",
+          "9092.npy",
+          "10240.npy",
+          "3744.npy",
+          "2242.npy",
+          "2731.npy",
+          "9026.npy",
+          "7063.npy",
+          "10905.npy",
+          "8139.npy",
+          "2984.npy",
+          "3447.npy",
+          "2528.npy",
+          "10209.npy",
+          "2698.npy",
+          "9267.npy",
+          "9576.npy",
+          "356.npy",
+          "6887.npy",
+          "3035.npy",
+          "7458.npy",
+          "5653.npy",
+          "8916.npy",
+          "5362.npy",
+          "6580.npy",
+          "2417.npy",
+          "1569.npy",
+          "5011.npy",
+          "1720.npy",
+          "3485.npy",
+          "9009.npy",
+          "7761.npy",
+          "5765.npy",
+          "6803.npy",
+          "7498.npy",
+          "3600.npy",
+          "2533.npy",
+          "3145.npy",
+          "4049.npy",
+          "319.npy",
+          "7431.npy",
+          "8324.npy",
+          "6440.npy",
+          "10893.npy",
+          "10547.npy",
+          "9482.npy",
+          "10648.npy",
+          "115.npy",
+          "10646.npy",
+          "421.npy",
+          "10080.npy",
+          "8260.npy",
+          "10447.npy",
+          "9022.npy",
+          "262.npy",
+          "9431.npy",
+          "525.npy",
+          "9945.npy",
+          "2879.npy",
+          "4148.npy",
+          "6419.npy",
+          "6542.npy",
+          "8218.npy",
+          "8637.npy",
+          "5760.npy",
+          "4840.npy",
+          "10171.npy",
+          "5618.npy",
+          "1768.npy",
+          "4040.npy",
+          "6743.npy",
+          "3872.npy",
+          "3645.npy",
+          "2291.npy",
+          "3695.npy",
+          "3747.npy",
+          "4096.npy",
+          "6863.npy",
+          "2010.npy",
+          "5606.npy",
+          "8193.npy",
+          "5468.npy",
+          "7408.npy",
+          "3552.npy",
+          "882.npy",
+          "1033.npy",
+          "2249.npy",
+          "5742.npy",
+          "7234.npy",
+          "9851.npy",
+          "4469.npy",
+          "9705.npy",
+          "7983.npy",
+          "196.npy",
+          "5986.npy",
+          "6653.npy",
+          "7967.npy",
+          "5209.npy",
+          "10411.npy",
+          "575.npy",
+          "1235.npy",
+          "3309.npy",
+          "7676.npy",
+          "1671.npy",
+          "3440.npy",
+          "1981.npy",
+          "4011.npy",
+          "9491.npy",
+          "7706.npy",
+          "102.npy",
+          "7085.npy",
+          "10095.npy",
+          "10964.npy",
+          "9754.npy",
+          "2962.npy",
+          "183.npy",
+          "1188.npy",
+          "9248.npy",
+          "535.npy",
+          "3028.npy",
+          "3271.npy",
+          "8569.npy",
+          "8724.npy",
+          "3998.npy",
+          "3448.npy",
+          "8300.npy",
+          "8087.npy",
+          "1031.npy",
+          "8008.npy",
+          "9207.npy",
+          "1867.npy",
+          "5155.npy",
+          "1160.npy",
+          "2863.npy",
+          "2439.npy",
+          "4789.npy",
+          "4682.npy",
+          "4559.npy",
+          "5745.npy",
+          "7734.npy",
+          "10092.npy",
+          "10165.npy",
+          "10464.npy",
+          "5655.npy",
+          "461.npy",
+          "9190.npy",
+          "4272.npy",
+          "7665.npy",
+          "10963.npy",
+          "7633.npy",
+          "5315.npy",
+          "3019.npy",
+          "396.npy",
+          "587.npy",
+          "4333.npy",
+          "6722.npy",
+          "6518.npy",
+          "5778.npy",
+          "2685.npy",
+          "4817.npy",
+          "3016.npy",
+          "9741.npy",
+          "9173.npy",
+          "10313.npy",
+          "8410.npy",
+          "8246.npy",
+          "7449.npy",
+          "4014.npy",
+          "9524.npy",
+          "8153.npy",
+          "3951.npy",
+          "7592.npy",
+          "2552.npy",
+          "7070.npy",
+          "2002.npy",
+          "10788.npy",
+          "7591.npy",
+          "6611.npy",
+          "852.npy",
+          "10344.npy",
+          "9437.npy",
+          "1705.npy",
+          "973.npy",
+          "7388.npy",
+          "9677.npy",
+          "8822.npy",
+          "3074.npy",
+          "7911.npy",
+          "4818.npy",
+          "8120.npy",
+          "9231.npy",
+          "1000.npy",
+          "9785.npy",
+          "3178.npy",
+          "4464.npy",
+          "10005.npy",
+          "6691.npy",
+          "7595.npy",
+          "406.npy",
+          "411.npy",
+          "2510.npy",
+          "7389.npy",
+          "4314.npy",
+          "2049.npy",
+          "1455.npy",
+          "4700.npy",
+          "3383.npy",
+          "8303.npy",
+          "2167.npy",
+          "10880.npy",
+          "851.npy",
+          "4415.npy",
+          "9358.npy",
+          "9659.npy",
+          "9983.npy",
+          "10087.npy",
+          "3366.npy",
+          "8217.npy",
+          "8814.npy",
+          "958.npy",
+          "3445.npy",
+          "5017.npy",
+          "3059.npy",
+          "5436.npy",
+          "342.npy",
+          "2684.npy",
+          "539.npy",
+          "5107.npy",
+          "7379.npy",
+          "8337.npy",
+          "835.npy",
+          "2023.npy",
+          "3430.npy",
+          "5969.npy",
+          "9378.npy",
+          "3856.npy",
+          "10286.npy",
+          "1245.npy",
+          "1237.npy",
+          "7119.npy",
+          "3608.npy",
+          "4670.npy",
+          "4926.npy",
+          "4889.npy",
+          "9129.npy",
+          "7454.npy",
+          "1167.npy",
+          "10598.npy",
+          "5909.npy",
+          "5251.npy",
+          "83.npy",
+          "8316.npy",
+          "7772.npy",
+          "4765.npy",
+          "868.npy",
+          "374.npy",
+          "6696.npy",
+          "5288.npy",
+          "8832.npy",
+          "8757.npy",
+          "7260.npy",
+          "9510.npy",
+          "4216.npy",
+          "4016.npy",
+          "10072.npy",
+          "9466.npy",
+          "8613.npy",
+          "10184.npy",
+          "5609.npy",
+          "5542.npy",
+          "6702.npy",
+          "4692.npy",
+          "1144.npy",
+          "1468.npy",
+          "5469.npy",
+          "1112.npy",
+          "6543.npy",
+          "10614.npy",
+          "2508.npy",
+          "4872.npy",
+          "2160.npy",
+          "8431.npy",
+          "7496.npy",
+          "4241.npy",
+          "10918.npy",
+          "9494.npy",
+          "1302.npy",
+          "2724.npy",
+          "329.npy",
+          "7138.npy",
+          "5212.npy",
+          "2739.npy",
+          "1688.npy",
+          "2596.npy",
+          "3152.npy",
+          "7840.npy",
+          "9526.npy",
+          "3340.npy",
+          "523.npy",
+          "5074.npy",
+          "6436.npy",
+          "2138.npy",
+          "211.npy",
+          "6315.npy",
+          "2226.npy",
+          "9403.npy",
+          "9065.npy",
+          "7795.npy",
+          "2537.npy",
+          "3076.npy",
+          "10395.npy",
+          "4162.npy",
+          "2264.npy",
+          "5285.npy",
+          "7722.npy",
+          "4283.npy",
+          "7309.npy",
+          "7319.npy",
+          "7465.npy",
+          "8648.npy",
+          "6970.npy",
+          "2072.npy",
+          "8166.npy",
+          "10983.npy",
+          "5025.npy",
+          "1426.npy",
+          "8594.npy",
+          "127.npy",
+          "8663.npy",
+          "2964.npy",
+          "4966.npy",
+          "5550.npy",
+          "608.npy",
+          "6313.npy",
+          "8979.npy",
+          "8864.npy",
+          "582.npy",
+          "10778.npy",
+          "8211.npy",
+          "4984.npy",
+          "8135.npy",
+          "6643.npy",
+          "806.npy",
+          "8206.npy",
+          "4447.npy",
+          "10269.npy",
+          "6792.npy",
+          "5989.npy",
+          "8283.npy",
+          "8184.npy",
+          "8847.npy",
+          "8636.npy",
+          "888.npy",
+          "10096.npy",
+          "8991.npy",
+          "7153.npy",
+          "10654.npy",
+          "4938.npy",
+          "9918.npy",
+          "8598.npy",
+          "3964.npy",
+          "6926.npy",
+          "7097.npy",
+          "3854.npy",
+          "8134.npy",
+          "6282.npy",
+          "3551.npy",
+          "4964.npy",
+          "7147.npy",
+          "7176.npy",
+          "5230.npy",
+          "4970.npy",
+          "10917.npy",
+          "9087.npy",
+          "891.npy"
+        ],
+        "heldout_rank_start_zero_based": 521,
+        "heldout": [
+          "5330.npy",
+          "8496.npy",
+          "1849.npy",
+          "9968.npy",
+          "1995.npy",
+          "5064.npy"
+        ]
+      },
+      "adt": {
+        "inventory_count": 8,
+        "calibration": [
+          "Apartment_release_clean_seq131_0.npz"
+        ],
+        "prior_calibration": [
+          "Apartment_release_clean_seq131_0.npz"
+        ],
+        "prior_heldout": [
+          "Apartment_release_clean_seq131_3.npz",
+          "Apartment_release_clean_seq131_4.npz"
+        ],
+        "prior_million": [],
+        "heldout_rank_start_zero_based": 3,
+        "heldout": [
+          "Apartment_release_clean_seq131_6.npz",
+          "Apartment_release_clean_seq131_7.npz"
+        ]
+      },
+      "pstudio": {
+        "inventory_count": 156,
+        "calibration": [
+          "football_20.npz"
+        ],
+        "prior_calibration": [
+          "football_20.npz"
+        ],
+        "prior_heldout": [
+          "tennis_2.npz",
+          "football_4.npz"
+        ],
+        "prior_million": [],
+        "heldout_rank_start_zero_based": 3,
+        "heldout": [
+          "juggle_13.npz",
+          "softball_9.npz"
+        ]
+      },
+      "drivetrack": {
+        "inventory_count": 2457,
+        "calibration": [
+          "tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ.npz"
+        ],
+        "prior_calibration": [
+          "tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ.npz"
+        ],
+        "prior_heldout": [
+          "tapvid3d_4967385055468388261_720_000_740_000_1_F-XaWFCPshkfABVxhKE-yQ.npz",
+          "tapvid3d_13862220583747475906_1260_000_1280_000_1_JicYkyQC676denZwPYusVQ.npz"
+        ],
+        "prior_million": [],
+        "heldout_rank_start_zero_based": 3,
+        "heldout": [
+          "tapvid3d_9110125340505914899_380_000_400_000_1_2kjraGVrk8IeXReDvR1xkA.npz",
+          "tapvid3d_17642771458376274038_2080_000_2100_000_1_lD_6syyqW932BNQFD-Mtlw.npz"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "name": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "calibration/kubric-6416.npz",
+      "source_filename": "6416.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/6416.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 40670,
+      "total_samples": 49152,
+      "valid_fraction": 0.8274332682291666,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 8482,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "467f0f8f9923830acf5f27fe370ed0e10e24ec3f66ea9fb57da0af49d6c9352b",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "reused_original_calibration": true,
+      "prepared_sha256": "8b2b31bccb3e6a96801d1a5031f8b4bbfd69073c17d5e5127591372ff41648df"
+    },
+    {
+      "name": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "calibration/kubric-5837.npz",
+      "source_filename": "5837.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/5837.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 34583,
+      "total_samples": 49152,
+      "valid_fraction": 0.7035929361979166,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 14569,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "2967c118300984b1cd7afafc4d93f43e330a69782011bdaef6cae0245f451f41",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "reused_original_calibration": true,
+      "prepared_sha256": "6f1b2e8d4b56b3e621b57b04c649f6199610330de53aa987609fa57e34294004"
+    },
+    {
+      "name": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "calibration/kubric-4861.npz",
+      "source_filename": "4861.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/4861.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 35243,
+      "total_samples": 49152,
+      "valid_fraction": 0.7170206705729166,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 13909,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "0c6b4f509844c58fcfb3040e32d141dca4ed58904687a5bfa186307c6855f4a1",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "reused_original_calibration": true,
+      "prepared_sha256": "8851dda478366bf0e264b158063dc7b85812947c49667800ba645a36c7a7831e"
+    },
+    {
+      "name": "kubric-5330",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-5330.npz",
+      "prepared_sha256": "92ba8dbbe4a93e17b2eb1af66d1d440ae312bbe12405500e351b00cf950987f0",
+      "reused_original_calibration": false,
+      "source_filename": "5330.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/5330.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "6e0cdd69fc622b4e564c2bf25823df9eb26d6eaaec388f19547e1638b2cbfc93",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 40171,
+      "total_samples": 49152,
+      "valid_fraction": 0.8172810872395834,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 8981,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "d58f2f24944ac929b25811a983531dda8df0de3663f42cffba9e30039f1b639e",
+      "reference_positions_sha256": "0ad5158d6633d47cf3f5add92f86c30cc3c8252fce14e378c2fdab8ced91d154"
+    },
+    {
+      "name": "kubric-8496",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-8496.npz",
+      "prepared_sha256": "d857c9ddaf094168a29f2b92d07d324e559cf860bebb8ed935bc1ebc2902d99f",
+      "reused_original_calibration": false,
+      "source_filename": "8496.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/8496.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "13e56d79d38f10562058e5d8ff304ea384930701e2f468c70d33e17b2ffdc45a",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 40757,
+      "total_samples": 49152,
+      "valid_fraction": 0.8292032877604166,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 8395,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "d5f3c5065d00bb5d3a78fc0a7730c99bc932b2255f19174d8fbe29f1810a2325",
+      "reference_positions_sha256": "891bdd8600732776cc78d9bb23afd46db8afbaebb21c7c446e7a1de64679f681"
+    },
+    {
+      "name": "kubric-1849",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-1849.npz",
+      "prepared_sha256": "f663e8634280f1d503832135fd9c4198ff7ee323492359be241a7f3ea96cacd5",
+      "reused_original_calibration": false,
+      "source_filename": "1849.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/1849.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "51b2fabd655424f6de2d9ef84ef960e0a7cb94f179d8583445cfb4c17a52c98b",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 44578,
+      "total_samples": 49152,
+      "valid_fraction": 0.9069417317708334,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 4574,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "5197d143c740e39f1aa4ecce21fb45192b66d116f882b4ee2915051b7c062a69",
+      "reference_positions_sha256": "87bed537f156898496fecdf65bb730dfb8a879ea46f8aa66c6fbc6f614e3256b"
+    },
+    {
+      "name": "kubric-9968",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-9968.npz",
+      "prepared_sha256": "9a9023fdd95fd52d605d5bbe5d42203a00835522eb97189f6ad0ad4321edb0b8",
+      "reused_original_calibration": false,
+      "source_filename": "9968.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/9968.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "0f5cc20911293974fe7b512cb20582c6f4dc09529047598a23d7f0b3e76bc60e",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 41656,
+      "total_samples": 49152,
+      "valid_fraction": 0.8474934895833334,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 7496,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "76b4e1effb376def3fbb2530dbae0a75a321a5383a4af24511df5f7e1923e195",
+      "reference_positions_sha256": "aa71b50bfc3e68df0d4690349dad79a6983135bb8dd632c62193e450d0e55d7b"
+    },
+    {
+      "name": "kubric-1995",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-1995.npz",
+      "prepared_sha256": "7d6724399eac8f1c048d4595538977b80ad595c670b617cae2f258e025109493",
+      "reused_original_calibration": false,
+      "source_filename": "1995.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/1995.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "0603e0afbef6ea2b50e3ca559d3e2b10541177f44c9c4a48426067c7456a0e83",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 41847,
+      "total_samples": 49152,
+      "valid_fraction": 0.85137939453125,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 7305,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "7d0cd10867ff06b7ee13494c4eaf24bfc884b0c8b6ee445a7242ad67ee1e110f",
+      "reference_positions_sha256": "06df3b9bbef0634db8a5c8ea5a9376666378ed63db3971d52bc5f0b93a833738"
+    },
+    {
+      "name": "kubric-5064",
+      "dataset": "kubric",
+      "split": "heldout",
+      "units": "pixels",
+      "tolerances": [
+        0.1,
+        0.5,
+        1.0
+      ],
+      "prepared_file": "heldout/kubric-5064.npz",
+      "prepared_sha256": "3f90d8393893fb3acfa03a0e1d5945f493e22a1cb6b0160eb3418bfd9b61b2b3",
+      "reused_original_calibration": false,
+      "source_filename": "5064.npy",
+      "source_path": "/media/disk1/datasets/kubric/movi_f/ground_truth/5064.npy",
+      "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+      "source_sha256": "bb91a7b6c0d6e78ed84512b4feb95cb6d52982c31d0bae67bc8269d1b51c4dff",
+      "source_bytes": 589952,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        2048,
+        24,
+        2
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "input channels are x_pixels,y_pixels,visible; not XYZ",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "valid_samples": 36610,
+      "total_samples": 49152,
+      "valid_fraction": 0.7448323567708334,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 12542,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "51fe8418e8ae86cc4451bc1d8f63b114864f9a01eaee9d080e88858996c48421",
+      "reference_positions_sha256": "1a3128c3bd2768026c6d8c6bd1aa32fea619f27749245785105d8fc3d934e586"
+    },
+    {
+      "name": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "calibration/adt-Apartment_release_clean_seq131_0.npz",
+      "source_filename": "Apartment_release_clean_seq131_0.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/adt/Apartment_release_clean_seq131_0.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_bytes": 33776832,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        825,
+        300,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 3.5950369274005545e-07,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "valid_samples": 160066,
+      "total_samples": 247500,
+      "valid_fraction": 0.6467313131313132,
+      "empty_tracks": 1,
+      "invisible_finite_samples": 87434,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "c8445aa8d0918aa244f77ea5a1fa6071480a890aa5ae65e394000c83b1fb6480",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "reused_original_calibration": true,
+      "prepared_sha256": "4f7c52d650bbfa1f2fc938d99b8eba614b4a34b874d19d80c4948fcf0b026b80"
+    },
+    {
+      "name": "adt-Apartment_release_clean_seq131_6",
+      "dataset": "adt",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/adt-Apartment_release_clean_seq131_6.npz",
+      "prepared_sha256": "df0ee62126cb42ffd7bf93195c282d0fe94d3e198b2b0b0f60ea88ac53e165c0",
+      "reused_original_calibration": false,
+      "source_filename": "Apartment_release_clean_seq131_6.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/adt/Apartment_release_clean_seq131_6.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "3859579dbf35383dad496a479ebaa87c04ed72f11664d4f2c3d63327c546154c",
+      "source_bytes": 34173384,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        923,
+        300,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 4.7468827326447334e-07,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 923,
+      "frames": 300,
+      "dimensions": 3,
+      "valid_samples": 82958,
+      "total_samples": 276900,
+      "valid_fraction": 0.299595521849043,
+      "empty_tracks": 1,
+      "invisible_finite_samples": 193942,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "e8e864d9d4f279e5ea85475941e9af48001b4d5a52d44dc9dd735713a7d88b25",
+      "reference_positions_sha256": "01b8fb3cade095016afd101ae8a4069c4831b85fcf242eb8e31635ab138462dd"
+    },
+    {
+      "name": "adt-Apartment_release_clean_seq131_7",
+      "dataset": "adt",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/adt-Apartment_release_clean_seq131_7.npz",
+      "prepared_sha256": "7236a2cf3baaed7e41c172cdbd90bfd013ffec3a2d3e93f1ce3a5b222d31558e",
+      "reused_original_calibration": false,
+      "source_filename": "Apartment_release_clean_seq131_7.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/adt/Apartment_release_clean_seq131_7.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "eca56d8abde53a4e313e930b8fdab8f20f2fe10d127c38f4570bd84a04fafd7a",
+      "source_bytes": 36371700,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        957,
+        300,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 3.1365783963854517e-07,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 957,
+      "frames": 300,
+      "dimensions": 3,
+      "valid_samples": 95352,
+      "total_samples": 287100,
+      "valid_fraction": 0.3321212121212121,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 191748,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "c5f653f6fa6700c26c9145ff133582f9f1916c87bc3679c232b05ecd3c1bb371",
+      "reference_positions_sha256": "ab2ad28841d6582afeeec9b5c376f8448161a5e75dc61882387c928de5283468"
+    },
+    {
+      "name": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "calibration/pstudio-football_20.npz",
+      "source_filename": "football_20.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/pstudio/football_20.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_bytes": 6895758,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        299,
+        150,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "valid_samples": 35193,
+      "total_samples": 44850,
+      "valid_fraction": 0.7846822742474916,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 9657,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "9c3fcd92f5dc66cc3c38db3c1d761aa1a7f28dbf70154fbd3dfe053fb811f3a9",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "reused_original_calibration": true,
+      "prepared_sha256": "c61e4b44a1aaa3c4db30d5386855924935c8d2f5bab2713961392efe223dc368"
+    },
+    {
+      "name": "pstudio-juggle_13",
+      "dataset": "pstudio",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/pstudio-juggle_13.npz",
+      "prepared_sha256": "865224acfd6c6f00e6fd36d240492193e2063b1e12067f3d1ef3cc9567f6b9a3",
+      "reused_original_calibration": false,
+      "source_filename": "juggle_13.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/pstudio/juggle_13.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "11c1fd5817282f50c09d116e1a9c4531191f55c52d53f196e68af4c6d41728a4",
+      "source_bytes": 4568946,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        236,
+        150,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 236,
+      "frames": 150,
+      "dimensions": 3,
+      "valid_samples": 29419,
+      "total_samples": 35400,
+      "valid_fraction": 0.831045197740113,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 5981,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "9b713266246de38c9ada720b4aa818819defa544d1fb76ae2e162c5f669cfe6d",
+      "reference_positions_sha256": "88d92b91d66ee209b2a7da33bbd80a2335fb1ae2bc2fede7e9a040d8ab2bbe40"
+    },
+    {
+      "name": "pstudio-softball_9",
+      "dataset": "pstudio",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/pstudio-softball_9.npz",
+      "prepared_sha256": "0e1025f3151478280845f2e6c3b35122aec00683de6dbfceadaa365d65934f6a",
+      "reused_original_calibration": false,
+      "source_filename": "softball_9.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/pstudio/softball_9.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "64bcaeb967403951ff0c021eef3719261b85521e683250b79028e4d643641da0",
+      "source_bytes": 6542268,
+      "source_position_dtype": "<f4",
+      "source_shape_tracks_frames_dimensions": [
+        364,
+        150,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 0.0,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 364,
+      "frames": 150,
+      "dimensions": 3,
+      "valid_samples": 40524,
+      "total_samples": 54600,
+      "valid_fraction": 0.7421978021978022,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 14076,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "05a3ff4e3aa8d3ca21bdfe5fbe283a924d1aa5fc4df897811a5c843fef976dd8",
+      "reference_positions_sha256": "bb674a416400816df5169ae7706de11e208922b1e6a5da56fbd927a3bbd3e14b"
+    },
+    {
+      "name": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "calibration/drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ.npz",
+      "source_filename": "tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/drivetrack/tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_bytes": 120445580,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        256,
+        199,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 9.559080924776772e-07,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "valid_samples": 50835,
+      "total_samples": 50944,
+      "valid_fraction": 0.9978603957286433,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 109,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "efbc047da0b4d8408aecd3ba79936c1b931f8d6b2363bec3857c4bbfa2611839",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "reused_original_calibration": true,
+      "prepared_sha256": "5ebd96175a5f1b1811a74705b61739f7bc0ce8bb917b2c6a3c6361bfeb0b6087"
+    },
+    {
+      "name": "drivetrack-tapvid3d_9110125340505914899_380_000_400_000_1_2kjraGVrk8IeXReDvR1xkA",
+      "dataset": "drivetrack",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/drivetrack-tapvid3d_9110125340505914899_380_000_400_000_1_2kjraGVrk8IeXReDvR1xkA.npz",
+      "prepared_sha256": "078cd8ef1d707a7d1b40f9bc38d8e731f4550778b1bc5d96c6ffdbd6c56958bc",
+      "reused_original_calibration": false,
+      "source_filename": "tapvid3d_9110125340505914899_380_000_400_000_1_2kjraGVrk8IeXReDvR1xkA.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/drivetrack/tapvid3d_9110125340505914899_380_000_400_000_1_2kjraGVrk8IeXReDvR1xkA.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "72690ee0a12aabb20081610edaad369e90584dc925e23f7d5515d7d84be74062",
+      "source_bytes": 13116116,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        256,
+        41,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 9.549029486651727e-07,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 256,
+      "frames": 41,
+      "dimensions": 3,
+      "valid_samples": 10120,
+      "total_samples": 10496,
+      "valid_fraction": 0.9641768292682927,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 376,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "13a7d15a82cfc84abc906c4168088a5f1a3af5d2af1a1e89e8ba6196be5213ef",
+      "reference_positions_sha256": "53f91dc2c6c71c9b831002e9a74e75c45024aac318dd21eda708938ab8826701"
+    },
+    {
+      "name": "drivetrack-tapvid3d_17642771458376274038_2080_000_2100_000_1_lD_6syyqW932BNQFD-Mtlw",
+      "dataset": "drivetrack",
+      "split": "heldout",
+      "units": "meters",
+      "tolerances": [
+        0.001,
+        0.01,
+        0.05
+      ],
+      "prepared_file": "heldout/drivetrack-tapvid3d_17642771458376274038_2080_000_2100_000_1_lD_6syyqW932BNQFD-Mtlw.npz",
+      "prepared_sha256": "5c98fb2ff2fe1ab4881f4a639d426dc06dec6ee38323a7a8deb5fdbfa5b9c476",
+      "reused_original_calibration": false,
+      "source_filename": "tapvid3d_17642771458376274038_2080_000_2100_000_1_lD_6syyqW932BNQFD-Mtlw.npz",
+      "source_path": "/media/disk1/datasets/tapvid3d_dataset/drivetrack/tapvid3d_17642771458376274038_2080_000_2100_000_1_lD_6syyqW932BNQFD-Mtlw.npz",
+      "source_uri": "https://github.com/google-deepmind/tapnet/tree/main/tapnet/tapvid3d",
+      "source_sha256": "17ee4833db81a358a8679901d12e9d1dddec3c97fcc0c7b9c8cf1ce2682c226b",
+      "source_bytes": 106254396,
+      "source_position_dtype": "<f8",
+      "source_shape_tracks_frames_dimensions": [
+        256,
+        198,
+        3
+      ],
+      "reference_dtype": "float32",
+      "reference_conversion": "IEEE float32 nearest; codec error is against this explicit reference",
+      "reference_rounding_max_visible_euclidean": 1.909762158131457e-06,
+      "coordinate_contract": "tracks_XYZ is camera-coordinate XYZ in meters; visibility separate",
+      "time_units": "frame_index",
+      "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
+      "tracks": 256,
+      "frames": 198,
+      "dimensions": 3,
+      "valid_samples": 48063,
+      "total_samples": 50688,
+      "valid_fraction": 0.9482125946969697,
+      "empty_tracks": 0,
+      "invisible_finite_samples": 2625,
+      "nonfinite_invisible_samples": 0,
+      "visible_mask_sha256": "5113391895d3a1c31d196b63b927f337f83d74f8bc46e0944defe222ca0b4e45",
+      "reference_positions_sha256": "8f78c49677d9cf5fe6e5b9cab26382f2479f5ce92effc04c7dac5e8588ad410a"
+    }
+  ],
+  "source_hash_disjointness": {
+    "new_holdout_unique": true,
+    "new_holdout_vs_prior_quality": true,
+    "new_holdout_vs_prior_million": true
+  },
+  "million_scale": {
+    "dataset": "kubric",
+    "source_uri": "https://huggingface.co/datasets/16lemoing/movi_f",
+    "selection_disjoint_from_quality_clips": true,
+    "clip_count": 512,
+    "tracks": 1048576,
+    "sources": [
+      {
+        "source_filename": "3199.npy",
+        "source_sha256": "45a7824f158fade9d8a848cb8b19a0e7277558df51c63a839f3b6a451add2bc6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1963.npy",
+        "source_sha256": "19d3a828bc0ba97dbad78e5978857fae39369399a5bdeb0c98c2c4180bed66ae",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2906.npy",
+        "source_sha256": "0960ffe0bfd1ef6ada9cb3db20563a695720dc1cd2435027d0bc7ce92abfcf71",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6788.npy",
+        "source_sha256": "1a9d84741afff62fbf19c90ae3831ad5b6c85048db30782a9d18ad81720a6174",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2159.npy",
+        "source_sha256": "9436f237e8a90485ac8ce7a9cfa5d0f61b2454eabc57d6502f10584f47a37657",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3607.npy",
+        "source_sha256": "a64dd13d62eb481f67fde8a66fd6e93df1f57340db3d385e678df29a07f744cc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "327.npy",
+        "source_sha256": "93faedb9a29d6e93494d7d2f1c9a8c7d1e42841b31d925deb76fa2bc0104ea68",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1682.npy",
+        "source_sha256": "7ad0890007f5a7ef3b1943b80726fc4e7e658cb6765ce0401ecc51ba465f7b69",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1024.npy",
+        "source_sha256": "3f488681eec97047b9595b93427274854db6dd732fc1633264a6b8e5069c9979",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6826.npy",
+        "source_sha256": "2e27f18d3de8b24822e7fdff4dcf9481900e5b16f8c0425b4f24f0948990f0b1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3796.npy",
+        "source_sha256": "84cc3230afc2609339c972a8c2759b24beda5af927d3f8b7c5351a841f950180",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4644.npy",
+        "source_sha256": "88783c47589602c93dfd1cccb3626b6ae2fb6c70950fee2d6cf558a7c30a83b8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5562.npy",
+        "source_sha256": "1d15ad4ca01208491a9ba45e22b9f188988e25dfe8f3cc9b5cb8fdf67dc73d2f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3625.npy",
+        "source_sha256": "48534020b780f46a5615c0543c6e552224bbb4b8c9f98de4a91262bff5335e3f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4184.npy",
+        "source_sha256": "0616ed0206e4e1da8b4a982baa8b44bd7553f64e8f2a9b4f1e2eee26da64e6cc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3871.npy",
+        "source_sha256": "6a315942dd78fbffcb75bd1a1b5e0310ced0467ef24301e51c5bb14f0ff38312",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "400.npy",
+        "source_sha256": "187764d39746fd358b78189c9d4102714d53b7db896e671d7334947cf866e070",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1929.npy",
+        "source_sha256": "b5f8863469e95543d9bf91eae2619a0a05a958477739d9b4b406119bb15e3530",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8949.npy",
+        "source_sha256": "7487fac80477aabffe7be45dcf873e87c3a0176d809878a7bc794c37bfd05018",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2190.npy",
+        "source_sha256": "fedbfbb5f83a297c05f2bdd52166973af1840fa6f8948078e7b858946326517a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7590.npy",
+        "source_sha256": "5b0418177f9d4962379881fc59a080889989aeb8996a2eaa17004557f056dd02",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3055.npy",
+        "source_sha256": "e53516cf9e731bd8e45ee624536db3888601eb2284d5a7cf8e1a3ca1e4bc511c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7541.npy",
+        "source_sha256": "47423d9f2a2ba621832b3fd99e2a82f6e49df589726f000d02be51a5470ed889",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3884.npy",
+        "source_sha256": "4984c9e7dde0d9d114b32f5f184db0f3016afe1351b8f04d9a404e007c1727b2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1492.npy",
+        "source_sha256": "bda69773e67d3499c43977b64b0a7e787c95877aae830f6f8a1e68293ff4312e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8401.npy",
+        "source_sha256": "b8f94b0e2698eb24e78c2da999c52928b6ff70f9489d8c4d1ed8e300dfdaefa3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10952.npy",
+        "source_sha256": "2f9889e9cf144bcea5ba40de1b1a9e593833c789d02f7921a0f88a633cfede82",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3467.npy",
+        "source_sha256": "a94599a288fecd25c20fad08072c5d90778eddcdb343abfb27ac85e9f02ea8e6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4212.npy",
+        "source_sha256": "67da50e1abc37d8423687f065bb0182ce5c86e5ef398ad037b4bf99f44018c30",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9335.npy",
+        "source_sha256": "f750feaa9848165add2f29330d56693b05c490df57b4559204fbe742e6dc69f4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1283.npy",
+        "source_sha256": "153d153805de17807136d0f46916507d5338e41cb7873d5cffc7847efd692862",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7862.npy",
+        "source_sha256": "9614bb3dadf72ed42f13c04bb07865f03b3cc17479942c2b1d65c6749f3aedab",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5686.npy",
+        "source_sha256": "0f3e0a8056052eaa0806657bd989319f2b4931813a5cb110d0075c3f7655f915",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8943.npy",
+        "source_sha256": "d7a64f3c1cb3146689810fc7a37f3f47919cef0f71ffc05048b0c4ab9bae53bb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1700.npy",
+        "source_sha256": "69634e575c5aae53e2fcc35c80ef24bceca27af284d839595a0baf4734fec1c8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2483.npy",
+        "source_sha256": "7d40299079adf662df25c65e06c08d3134bd14960b23218be7d1e66ad91291e9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10826.npy",
+        "source_sha256": "71c265e142168024f9ad8e3c7691e4ab82da6b509c086cfaf2acda56e0f8bc49",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10215.npy",
+        "source_sha256": "279af7d68b9ddd8bda05d446f26006533cda0c355ed37c5b0adfa6edc9467d6a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10837.npy",
+        "source_sha256": "9f3a7057bd484fce40b95540daa238f1cf2a4c4c54ba2460646819b88ceb4fd2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3262.npy",
+        "source_sha256": "aa9cf49bfd49a5f252914f5f05204fd420b69c7da53aee16abe2782121e7db51",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8969.npy",
+        "source_sha256": "eae345806464da960d9f7ec98df320cfc4cd49b2c2155f9248de7d79c4848d3b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7937.npy",
+        "source_sha256": "30c9040c6e6b8ce97d78113db646ff2b304828033d09e5eb2e1de553b413c395",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3799.npy",
+        "source_sha256": "430368d2ab331b08bc23671bfba7f7caff901b83437d363ed075a6d7a1fd8711",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2687.npy",
+        "source_sha256": "53e468e6efe6db72e433edc2d51fff8858d329ccd09a99f86b6f4577ff5d76a3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4812.npy",
+        "source_sha256": "a8a2be862b34cc956dfaa96eafceb355824bcc9c822f1c9a52d3bb969ad4b24d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10668.npy",
+        "source_sha256": "66e357e371f34bd5b8b172e42a3131a22ec123a3360fe5158b8dda40de03520e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9205.npy",
+        "source_sha256": "1a1648f303f1bd0157374b053fb2999668359a7a465dfabd9cb1dca04c8a27fe",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9588.npy",
+        "source_sha256": "c80e154b7a17ce93a6f862733eba76a0db851638f2772565fccfa5e2f53c8357",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "111.npy",
+        "source_sha256": "07473125e611cfc896f1eebe5c2856219d463a8e0622a2304ca0b65bae77ca43",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3472.npy",
+        "source_sha256": "669e30f4916ec3e063cf8855742f5038fae07013be9f30de0f79551603ab27b3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6939.npy",
+        "source_sha256": "ca2f1bf009948bb9b5448e4fee59482f28436fda0951bd02da465babe9e854a1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8299.npy",
+        "source_sha256": "0e11980dc98a1068c1655c9f99be2b6f4452722fbee3ea5ca4675e031edced87",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6295.npy",
+        "source_sha256": "2460104770db78f6af5a8320e5ef3c87f8636cee91bc6d80b627180d4270bc82",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1977.npy",
+        "source_sha256": "2d0ecc9af9aeb646a1cb8b6562c40f7ac2e7371ca775dc9df0bd49f0416103cb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5894.npy",
+        "source_sha256": "e9c28f46563d828662eeed02ed955183575c8909e06ad052da5fe658cddeb607",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2248.npy",
+        "source_sha256": "ae06b96a320b0b4a94333d0647c3ec6490887b12346d50a388cdea5ad72f571d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9833.npy",
+        "source_sha256": "6c65eb4c63dc2368d1658204940a7d96a397b8d7697d44cd9024d4de043ca7f2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7931.npy",
+        "source_sha256": "05163293b409f97d4a7d4b1bb1b00fd3e7ef5674133fda8ff9654c2f8503fc8f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8620.npy",
+        "source_sha256": "a02bd7b8c5bf49cbe80483f9bd06406b7a1d8708a715f0d9d0c29dcde095ed9b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1505.npy",
+        "source_sha256": "d01e79c75c048f15455a5dd4487a2b5c695b0187709ae1cca28940f6f2e517d6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6645.npy",
+        "source_sha256": "8f3337ac04b8d831f2e8bfa860dd4ce9dc70d8e1440b9687e92c9a7b34e7ef5d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6194.npy",
+        "source_sha256": "428774295e153234bc4930d2b5912f5eaa64036108db21bb02205cc94e77b79b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8126.npy",
+        "source_sha256": "76daa5f7d135091cd656f5e6cdb98ac75a7ec6fbfb32701f89d40b3d50518a11",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2511.npy",
+        "source_sha256": "d9292b65c176ab1589c0747ee11f2b4be1fa7f322d7f0135cd9e43bbdbd7b765",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10257.npy",
+        "source_sha256": "2e04c9403c51f0b4cf6e58e9eaa21f11c72f60fd41ecef11493354f5554595d6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9415.npy",
+        "source_sha256": "d2cd92e6dc24ba2ab0d128ed240460db83f0c22a396ea696c651e6d5a751ede3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "673.npy",
+        "source_sha256": "c2b48e44753b47063248d4b2862fae8d1766eb679c378343f7fc12dd5a3f7d52",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10943.npy",
+        "source_sha256": "ee06c3dd0e9397ff8ff587f907e28d9a2666ee8f2d9bafb218323a75363d8c3b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8041.npy",
+        "source_sha256": "6085cf30597d5e487471409b6be299595c8c3b262881d63cdf18c6ba72cf2d2b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4238.npy",
+        "source_sha256": "4d16f9e4417857e4708a56a62817f38ced70d1386b9f3a5c8d735ced1fa1aa43",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4967.npy",
+        "source_sha256": "bd7a638bb3596dd24c409d32dddfb5183ee217df4ac5d785c2c745026688ab86",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1156.npy",
+        "source_sha256": "1897c9711c76c3fcd215b6aff7f70fc1357f1956dd2fdc8656f0c4cbf9e84582",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5566.npy",
+        "source_sha256": "ca79afc414d1c21f59e198b73a4baf5c6feaea72d0d06211ef0788e1a3efeb1b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9387.npy",
+        "source_sha256": "4908d1b43784c5ac23498996124bacbb04964093b91c7c2d2e5dc197c50e897a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8848.npy",
+        "source_sha256": "f07dbdda1749ec0898640909439e3287d5b6c906474d369630ab99d31d34e886",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8107.npy",
+        "source_sha256": "5916b56dc64d9af48d5c8425101a06b6d5334192ad365da6d3df49ecc99828cd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7980.npy",
+        "source_sha256": "20ec72d9bea4aa1f74adad2e158a3bc4f8d86588bb3abb0944f3fa2609c22e46",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10201.npy",
+        "source_sha256": "a40f2d76d73a29665bcd9bccb00d9695228313e419e17ecba95444eb302fd38a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8826.npy",
+        "source_sha256": "9791ed2ba81ad2c92cfb766ccfa34764ea38f85ac2720d7b9b22d3e493c65d9e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3413.npy",
+        "source_sha256": "1a62e604977582c0147810a8b83b0810d70169f2ac08328e0bf752abcbe98a5d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3694.npy",
+        "source_sha256": "a6735b82c275b06f9b3e8bc8ce291118d5e14cf330b74a8cdc8d826dab4f6d0f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4052.npy",
+        "source_sha256": "ff4f6310c56801300e8d754d395f05371da612010d49b55f5975b537f594b322",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4071.npy",
+        "source_sha256": "0c5eb22c8c67e0561134141210de8bc54a375a0583e0342ea7b8a854a6c2efe7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3008.npy",
+        "source_sha256": "7f4c76654d33666223fb7f29a9c79e592e1209bbecf41ac6fd664f8548eb25e1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1304.npy",
+        "source_sha256": "c194e949a108b89948fa905f1016b009d7fa618d426b76e93aeffda940ab5c7f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "727.npy",
+        "source_sha256": "c5f68ba32cae85e273fbb55e6f7ad5e486043274a551fd68ab1d27f62cc52500",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8597.npy",
+        "source_sha256": "bed42fe3ac826440cce978452898929ad7c19d70690995a3abaabde519890b92",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4558.npy",
+        "source_sha256": "36cf973306807f24ae71185bfcc48c36e0f4173beff4aa44dc8840bbfc450d44",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "154.npy",
+        "source_sha256": "946eb79f17b6dc64b3b92283d5d9253f865aa5b7afd2431585c5b3ee8bf27e86",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8320.npy",
+        "source_sha256": "5a334b0cccc80007a1c495192fd24cc7b2d0306d70947eb8e0d26366080246d0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5300.npy",
+        "source_sha256": "168756f1cdde3623029a7fc5731cbd7e99daa4e754ea0bb4497a76cbc94d7f1c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3678.npy",
+        "source_sha256": "f068a38244fb168cbc730bc79a897f7e0384278870a97c061071e295fed1bb39",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3280.npy",
+        "source_sha256": "bf74628354f43d7aff34cfb9b0d0d026b37e9471d4ffa6ee912c2c93f9204cf1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7010.npy",
+        "source_sha256": "ea8b9269660b5843d2b4c6dee35021854682d73b20a6d6802227b4e50d2c4c7d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5946.npy",
+        "source_sha256": "6671583d85d6d36ab86946d2234dd2a1174d5083d6eae91c6d9a8e2426c48e10",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8611.npy",
+        "source_sha256": "2b369d9304c42dea8adc636a3544da6ad61f8fc8d4ecc198b1eb552902f4e773",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9119.npy",
+        "source_sha256": "6ea316c1ce39d5feb86bf5290926e04d729db8a7257c19a5f789a8159b12507f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8992.npy",
+        "source_sha256": "355fa02e8717252f16170fbe243fc09f530ea9ac7fac5cc5cb8c55d55c1e3b4f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10064.npy",
+        "source_sha256": "c003d3e48cff577b9d0941fa2871fce145214f96e34789c62f5f1fcb404f1e32",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2460.npy",
+        "source_sha256": "4df24afd9dad844716a2894e56faf1fa439bd0ab7450f2c92477fb78d2af288c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1990.npy",
+        "source_sha256": "7cbfb572ec21f76dae8ef084e2f657a5b7cd21da3f1e73a9ee6a53914fb86e67",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8407.npy",
+        "source_sha256": "a85dba20f3992a96d1e7f26627be1e44768c2c0f19f85d07c33227112c4b1be2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6960.npy",
+        "source_sha256": "78689fc9269f3843fb9d0a50c59d7ca898ae2de01616e2860ac140563e5ec8d8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4843.npy",
+        "source_sha256": "bb23e1809e79d3aadd0336e799f31e4ed58f0dd3c0b57d9510034ecaf956c190",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10422.npy",
+        "source_sha256": "966072bad704a7de4a3b88343b17a93645d26f558e1a068231c79066af4d842e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2043.npy",
+        "source_sha256": "e4e22fbcdf31518dda1a23d48ad056148503f924257a42397b6c4223ffc78174",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10510.npy",
+        "source_sha256": "440d43ba4d928ff82e6f7d199e12593d2d39a64807638b484243e129c6e57c84",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3001.npy",
+        "source_sha256": "61e2c42b8dc0c8ea6dfafee09d1be50742dec766f36d386ec5d808655b8e5cc6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5597.npy",
+        "source_sha256": "8e26f40fae945cc5dbad9ea99d19e4ff6cd0f75226a95380b82c1f9753bbf7ee",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2489.npy",
+        "source_sha256": "084caefe9e5f50c61156a30812e64b3cb123b5ef75bdfffcb22668bfb217f080",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1515.npy",
+        "source_sha256": "cf64a61c7c9e3e3df6e51d989c29de6f70e5975ce227b4baeec14f97d9b0c2b0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6590.npy",
+        "source_sha256": "22ca1429ca131fad67cc1e16c6d518a39d3238bfd0ed6335c44ac670a608dd84",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6296.npy",
+        "source_sha256": "f51add4fef0628c56187dcbbe07171f826a5b6ddf9e8acee997cf6936002cf58",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3002.npy",
+        "source_sha256": "437b18566e64d9a9b37fcca1eef3129f194ca99a7b7b34e1a66f8fa56c3e7ebd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3043.npy",
+        "source_sha256": "61e01b86c5d854d95f9ee2914091bd1620f4af6e0691081a1fb7d5dc2d5c0d43",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7623.npy",
+        "source_sha256": "26b1a57aef68f8730a23942662c402b18e2686784894e1e541758217aa68f47e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8906.npy",
+        "source_sha256": "f05d407aba5e2d234e811f387410746cd736a731b56a0c20830b93f7217f5ec1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2172.npy",
+        "source_sha256": "437a16e3159685fb7d65c930de4cf36887d50a2e704a5bf36c710e3ee4b5363d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5739.npy",
+        "source_sha256": "da650aaf0fd776b1365b737348dd263346f41408976f04a60d5f99a1fc96ca9f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10804.npy",
+        "source_sha256": "e411c869073a292686a511e7aa6c7bf28602b1e5a740a7c3bcc6f6a94ef8d1a1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4321.npy",
+        "source_sha256": "e340798ca935eae1a069a87709a8615341bcdadd26f4a984b987de423b4fd4cb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3917.npy",
+        "source_sha256": "dc57c48a31403fd47af8dac725be08995881d87b3f1c3debf02981097a9eb8b1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2293.npy",
+        "source_sha256": "2661a6ca6a344e09e6a2ce083dd54b31aca519a94ad4ee2f480ccdfbf7d688d7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1142.npy",
+        "source_sha256": "85bba0f88aede7091d361e9e7ffbb6c8e61480519a4b0c752cd95a0ffbc446df",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8693.npy",
+        "source_sha256": "fc19d83c73e68b52f38a5552bc3dd36fd291d4b2ebf008bde0e309ea54c4561a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4654.npy",
+        "source_sha256": "18a3b8a9548ebd954254e7bc8fb9fa82fad261a33ea659ae127ecdc18d3c42e3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8189.npy",
+        "source_sha256": "6c4866613f5dd1d90d35cc60b42b4a1b672e8942d663bb490fedc29df810a3a9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "883.npy",
+        "source_sha256": "52d943a1403bb818105e1e07a3f5d79dc2188ae303a3904a673bcecc169a5148",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10126.npy",
+        "source_sha256": "0b328c2539c701d8d9e9c3ca6df82f408f80fd658a8174a6852c1cf782764ebe",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2497.npy",
+        "source_sha256": "d6e319bec063176a02a87ce448b698de6200a6a459b763a51694fd329d253ed7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6417.npy",
+        "source_sha256": "80a3b61231f88ca2b5e13cdf98c958d1b62fa5767f9d78ea5f41ef54a63d9b04",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1651.npy",
+        "source_sha256": "72e67039d2959f55c97ef0903cea1d45e2f0890b9672ecf5b2fcdd49c5e1b7ff",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "719.npy",
+        "source_sha256": "bd437217d6d63782994438a82345c0b60f0284f58f131e8495a6e68569b35403",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2959.npy",
+        "source_sha256": "355400bf9957c969faf7dfa1cbeeefea960eebbab19c0f256b4aee1798af82bf",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6123.npy",
+        "source_sha256": "26811d268365b2f4888f0e2f410b9ed4cae4b5191846c03326b2359d1ae3a8b1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4520.npy",
+        "source_sha256": "df9f34f8fdca16cf74b9a4fe5b704c0f2583c25db0b5678f836fd5209c29c7a6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1471.npy",
+        "source_sha256": "9383dbb071f8b155d9e1429c82723162ecbd8dd0902d0d97aee30a9ba5d0e9dc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8359.npy",
+        "source_sha256": "b70010c99e4606991e551cd8bae0dd0baa5998aa45ca8efcf9d63e5269c71fb7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9092.npy",
+        "source_sha256": "517de19477a640d7af12c48db148d533c60b096a6083b1b5408ebf0f3d0089b9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10240.npy",
+        "source_sha256": "1ee514bccd1be4756dd8335b71f7713290b0234a27aca10710b1f6db64daa68d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3744.npy",
+        "source_sha256": "b2b86264c4681ebb5131d0dc57b7d0379bf84b4b898c385bf8c1b52689ef2474",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2242.npy",
+        "source_sha256": "119097f95399b0d000a9323f8a94e3bd6f0fe5100d2fc360f8cdef2716a53af8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2731.npy",
+        "source_sha256": "a43fb9d8f87a5a41be3c194b59f65c77297ddb12d7a6aaf046f104f1dee30299",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9026.npy",
+        "source_sha256": "b2d97c478fb09774ea3189f4e5101ea4112841fb05757a9958819ff52c6e18c6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7063.npy",
+        "source_sha256": "8adbaf9f6e05dfa58e7b98eaf41d1711bb3aa2f17b7c29b0304b90827b4deb58",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10905.npy",
+        "source_sha256": "6440a7f7974dca9b95a9a3beb521ab673a248ef289534f173f9b67ad7553aa5a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8139.npy",
+        "source_sha256": "567f61745a92738c153e487bcebf7a3545c65b7dd768092d20b5bd1ca87b49f3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2984.npy",
+        "source_sha256": "49a67604c66e7275c03e0554c871d11e7316ec2360bc1ba637ac34b0d40e01c3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3447.npy",
+        "source_sha256": "ff528668d2f48bafd655155267cf973a6feab91b497ede5b5cc791fe68e44585",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2528.npy",
+        "source_sha256": "79b79dba06ec58150854229971314275af214fe6aa4751e74c45cd379d97d871",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10209.npy",
+        "source_sha256": "2d8e8dd4455b91c420f9aefa70d9e4291aca6af3fe3d157bcba3f0c9f2a59182",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2698.npy",
+        "source_sha256": "923f948c2024552a09cb8e13149d60d46261f1f303e519692b54d8239d1f32fb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9267.npy",
+        "source_sha256": "d8c21c80f4c9cabf0515ce8138378160b7e5b13bcb354c06deafd17a5e0ba325",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9576.npy",
+        "source_sha256": "21a5a3160d4463d785ba2f804e499edd2eee779b0d659828f9d417151a7a1ece",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "356.npy",
+        "source_sha256": "1704575d13e4bb630c675ee59e0b7cf12af1f089d9b97cff64c3bc5c3ed340e6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6887.npy",
+        "source_sha256": "40432f5d381940b91085b3b4b5ee04b5cc42d2a2a838b36ef7b3c4b3ce8c35b1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3035.npy",
+        "source_sha256": "723c8c90783ec385539fc11fb247f9ce07d845ea26c61f69159f5dbc069ec73d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7458.npy",
+        "source_sha256": "c03176c05e200fb312e680559652417b184eb415cadde195523eeb107271167f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5653.npy",
+        "source_sha256": "3d4063fca6007c89bbe91a13dc095538400cde7fbb50d4bca3a18913d4a6d2b2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8916.npy",
+        "source_sha256": "7f8aa79ebbb10cdeaaaa23c038cf9775163159d2c9dbc9d00bd3856c0011877d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5362.npy",
+        "source_sha256": "cbc31705fcc8cb80fb051fcda4e60fe5e2577554b54db9f54d6583b6aa250e6d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6580.npy",
+        "source_sha256": "39a00628f472a5fbf0a8bac751e23df306b8b27522511ae1fee6bde7beaed758",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2417.npy",
+        "source_sha256": "7bc012e8cabc4f07ef39af58a4d973880e0d22dee4f944f2662a468e5eb4f9ee",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1569.npy",
+        "source_sha256": "8c2d2bdb3cc9c7c096299e141b8119d9729b55a8fa8d6a5c271f73c7a0b482ca",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5011.npy",
+        "source_sha256": "a88c871dd451952002df4af50dcbbb4df112dcefd1587a2683eed9f126300d61",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1720.npy",
+        "source_sha256": "d66f59a0007e4537ca111a67e896941b842124e269755deec2c2549c6fcc4e40",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3485.npy",
+        "source_sha256": "fa9b5138a648d9c8011693659b3415dca94244f4162a3928b114bb313f700d4b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9009.npy",
+        "source_sha256": "42b4252e1fd32700cbd8f5daa946b70497495f926317629e3851cd4e8df97a05",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7761.npy",
+        "source_sha256": "cbf3c923e41ac2517e86436d68d1cedc06a8bd49cf7405dcefd68b362c679a5a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5765.npy",
+        "source_sha256": "da230387713df0cddf6ba8a5e504a3fc49e566d09b1fe9bc7f91782c15d2ea12",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6803.npy",
+        "source_sha256": "c102b616f6bfe6361bd6a78d737efbd51cbc76c0532acc9c5f83227b1406b0cf",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7498.npy",
+        "source_sha256": "2911a2ac1d35258147b08ef6ebee70e93e31fd4391b69722f4e2a775ea7d8406",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3600.npy",
+        "source_sha256": "c49a8bb83b6b1850e768c16379c23b0dc57397865faa8efaad8918795c5026a2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2533.npy",
+        "source_sha256": "88041d54ecb1f400f267e9611ae1fd47e25c00a7de6534ab40112a5b09e090af",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3145.npy",
+        "source_sha256": "674e28ae735b20cfd4639ee820e11f9f648ac1085d8f925bbb9952ac0c2527ba",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4049.npy",
+        "source_sha256": "bd59f79d46712262d4d7fa0955383516236b577e8da542e3347630190ea0f27e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "319.npy",
+        "source_sha256": "f6122cb8469a87d1ecf2d60b243d2dddaa677c5be8f16ac91ecf45b81198fc0f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7431.npy",
+        "source_sha256": "90cf6ad4f3ebc80200142e7e489e50f83b86591e12f09244e5c58700644f12dd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8324.npy",
+        "source_sha256": "bf8fda6771a338deace63b83ec3afc0c86c9324ba1b79a2a505a12a0016f57ca",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6440.npy",
+        "source_sha256": "78f7ee36d08db620f235cd85c97cb41770d57d570a006b9901995ef52a59327f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10893.npy",
+        "source_sha256": "5db2ffaddceb57182959e957ebed931b313cd10c3093c16b9c633639c03e8f9f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10547.npy",
+        "source_sha256": "02e9889928244568e42c0753a0ce732d28a6a6217d9c7701ab514aa2cf31991a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9482.npy",
+        "source_sha256": "0f6f8072044647c43b8243fbaf97a96d3bf25c0cbfef592a37fd7ab2159a4cf0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10648.npy",
+        "source_sha256": "7fc1cefecd4f21bac4e3009c927cc30d8ed077bf53005ad8ae568f39bf0d38bc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "115.npy",
+        "source_sha256": "413ea04e00f9213c3b3d40ebb083684f9d7374a24a633deb48cb9ac21648cf09",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10646.npy",
+        "source_sha256": "80f31151db9e4ee07e29f7ecdd1c4959f63201ca7edaab97217bfccfc7229407",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "421.npy",
+        "source_sha256": "1c107a042728c88493dff0aa062c08db394cb826e31da556d59cbda953066926",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10080.npy",
+        "source_sha256": "9c1d0d4d1b29e4a5809bd9826489dc864da3d975cb10913c00ab0c7f4f3214a5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8260.npy",
+        "source_sha256": "75061a5930bacba426508eb495cd04b0d92f2ac1b65a556dc6a218a4d97907eb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10447.npy",
+        "source_sha256": "045c2367c1f96d8c89d3360372c847bed384be5e70fb047e6b1d65880890b392",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9022.npy",
+        "source_sha256": "9f96e92bea64757dafb5daa7547615fd4c32c7dac8a0b1c73671b870243e135d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "262.npy",
+        "source_sha256": "61fccb1db6a4d01ee32ac8ad1a3148e38c10cdc530b6873b0a0aafe40d7cc5b8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9431.npy",
+        "source_sha256": "aaa42511861002796fa9045d2d1af88b24624fde0792e37f45989f797197c75f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "525.npy",
+        "source_sha256": "0c99f0c682ead46246141a0e909d70dc85cc346cee63132244a437cf7be9d2b4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9945.npy",
+        "source_sha256": "0bf9de9d523ee82ed4e2ac74f3388dcd9c8ae767300dd420c835504a27b2b115",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2879.npy",
+        "source_sha256": "07d358355b07725c6669c66e80409b65f3bd8d116e45ca7e1d3ec093cc8e9bcc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4148.npy",
+        "source_sha256": "d7b12be44c57d6e4b203a7ac8fde193e69bedee0292559543bda2ed0bf5b9e12",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6419.npy",
+        "source_sha256": "eccffb12fe9a5aadc876c8423095260dcf25925f2d0d663db429ce60bf5912a4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6542.npy",
+        "source_sha256": "63390a8a17939829f721e8b65d85580fa65ded1e9de38720efae8dc6bbe57f95",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8218.npy",
+        "source_sha256": "9f4788c6e09ebbbac41170037478c8eb41ffe46ef0630c440a47252bcb53b483",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8637.npy",
+        "source_sha256": "61963d39950aff137b4d378c375bae9f7ebe0c0f47ae81f346144baa27944da0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5760.npy",
+        "source_sha256": "730e795dbbc7530cfda7f32d135a133e168477de4e77613abc57f992b012f451",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4840.npy",
+        "source_sha256": "7a1aca10cafd71a169b78a8450766c9a2d070142c0fd3b9a01cd3d5f34aad4d1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10171.npy",
+        "source_sha256": "4b31832e5186f0e2dffbcfadbb571e5eeb95d0c437c67fa5b41332527fc69b7f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5618.npy",
+        "source_sha256": "6c271b4a1edf8f94fac14447a2638f6b470448c2972c4e552671417a12780ad6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1768.npy",
+        "source_sha256": "1cad27d4dc90b003c8afebd7fdc5e5ab98c9127edf304a288598a796005988bc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4040.npy",
+        "source_sha256": "0661e7c434e8229c9fbe49d217aa5165c37cdd809c3ae24690554aff7809e616",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6743.npy",
+        "source_sha256": "2093339e8c3651d391a377bfa7c16f756a6d4bb3ed138e169bbfc0071a8f2321",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3872.npy",
+        "source_sha256": "8f04725f3b3d736ee333a947c3d45a1d0ee64f61b33165d3fbe1d1cf69e949fb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3645.npy",
+        "source_sha256": "8186cceccd393f7e48720b3330c5371fe24fd1d6046295acd09a09f8a1465021",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2291.npy",
+        "source_sha256": "bebe9e28ea59dda6b8225db4adde69460650a1ac97424b00ca4be22d30934581",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3695.npy",
+        "source_sha256": "fe3cd772c2c920fc9eb7c8b2de35d03df633e89caeecec8f81df5b5a92e313ed",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3747.npy",
+        "source_sha256": "e3e200fe180d5e7c6835239268a51996a2f70f277d2029f711f7a64b214387dc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4096.npy",
+        "source_sha256": "b1187d956e36418c31523c4cad534b969a818674d52a229194f8e1fd158a9f3a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6863.npy",
+        "source_sha256": "65e48db545c271f919512a0cf725cbfea5bed4f340a752e79a14852cc42655b3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2010.npy",
+        "source_sha256": "0228288ec20f978717ee25e8684c9cdabfab5707e615e49c9641476226adaf07",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5606.npy",
+        "source_sha256": "868950427f22dd31dac7b8c9f7691e9e830598665e36285ec310f5e2905587a0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8193.npy",
+        "source_sha256": "5d21887bb4e0d7ac789c1489f073802698af868175aed953577ea620c11ce5e8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5468.npy",
+        "source_sha256": "35473b0d3aedc44178611780a1805f8b79e96e04356f68b65782fa85f19f81be",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7408.npy",
+        "source_sha256": "ed3c4bd1bd3920a3496c373ecd7f1ef6937221f54e93fe71c6abf4e11e603808",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3552.npy",
+        "source_sha256": "1e525a58e1cd06f80fdb03a8cd3d99440a6879729ad58f72ff136a76def7a67c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "882.npy",
+        "source_sha256": "7cced706de4d915abb8ebbebaa90771aa5a32c1c6bd7e20682e9df5541413353",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1033.npy",
+        "source_sha256": "593297e0073308707cdecc8088d2f194cfe3e68c0807a9f38f473d67aef98e1a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2249.npy",
+        "source_sha256": "fab185be9df1779bbd9b4d15bf358ebfb38b80fa8e7f4d174b84d235f2e395b2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5742.npy",
+        "source_sha256": "1420a6398b26d265c38e4a131af3046ce8dc6f096ac8971e470cee300943f581",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7234.npy",
+        "source_sha256": "1afd231fb7874daeae38282442c75354692ef7b98456b0e1544130d78b2d26ef",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9851.npy",
+        "source_sha256": "8a9daa990ac925c0cba8cc2a7ddece4e145155a23d74f8da47e60d2522afbd33",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4469.npy",
+        "source_sha256": "69c22c1d812b01e06cdee0141ec4cb45408d36ec6da447bfaf16c875bce6d51e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9705.npy",
+        "source_sha256": "d6964e61dec1048350de74facd58069b59f999ef5fd8589733a603d731189efa",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7983.npy",
+        "source_sha256": "94246516d24bb952a52df1b19442de2b46cd44eab24ca7db0218d048b78570d3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "196.npy",
+        "source_sha256": "f074531d79ad1e7a64d32de8d8fd11e93477fd7395c4c4c42e20bf9f9e902770",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5986.npy",
+        "source_sha256": "73c268ba8fd702c560c44c75f9730f45496408cc26c499bc20fd8d7aa81663c4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6653.npy",
+        "source_sha256": "81f8df82d50aa4efb2645f4a82f9f7dffcc1890c7e93f805762574853ee41fe1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7967.npy",
+        "source_sha256": "5a65d61d4491115effe2c3b662effceb96c98caefed7f6b8081d1596d3714883",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5209.npy",
+        "source_sha256": "de4df031321932888690785adf4a7f7d6414a42015b00bfd2a1963c43a4217af",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10411.npy",
+        "source_sha256": "ef86e0fdc93f8488b0daa58bcd2ab1b667ffeabc6f5507bda4dfc68535d713c1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "575.npy",
+        "source_sha256": "3dead7229c6611a3f9607077b9c9925b783e649be6d226f2f85f96d7497124cd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1235.npy",
+        "source_sha256": "94183c6cb4c2bac1e7203cdc2e776967523b7b397d29efc718e5493cbd5458c8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3309.npy",
+        "source_sha256": "defe3d8d0b90c6398eb5c9b9886b5d5349e098e67c849bfada9d27261e1a520b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7676.npy",
+        "source_sha256": "34a5c4c987b55677b6f2a32ce51914ed92e680b68a8da77d2b8fad23f8b50712",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1671.npy",
+        "source_sha256": "605e646ee68a856107b418c31ac7c5cb08cade5284683f3bbc2112edd8cff7d5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3440.npy",
+        "source_sha256": "1c05853050407373cb38b70e67c0457a265344cf8a7c8a5277c482463bbf4be2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1981.npy",
+        "source_sha256": "09ab23e3f99b9cbd6e3f110c9998d8e03c5f5c379e8363b4d92579a19d77767b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4011.npy",
+        "source_sha256": "389fa9c1ba1591e2791c7b502c5d521f230c2637cd0ec271b8242f540fadb16f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9491.npy",
+        "source_sha256": "27f505be45c99233809600a3300d39bc68038ef4bd6f5e82ba11256d0c59612d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7706.npy",
+        "source_sha256": "ff517be3301dce7cac60f9c8531fee45692ec6b8a0ed39600cbfc3f0d1a05d02",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "102.npy",
+        "source_sha256": "ae45fa19712bd8130818909e299cdf1cfac409df16264d6650a78bc4951a52c5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7085.npy",
+        "source_sha256": "5d3af43863754c248aa8233bc9786f2c5f520f37e68b6564c443b6153311b9cc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10095.npy",
+        "source_sha256": "bf913afaf0ad08bf8667388393c4480a80b622642930441d98f47a8eff0b748a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10964.npy",
+        "source_sha256": "716aaabe58373bc2e3e395daf7127c1f0b5ee3d2df04271b59e8c08ce5e72937",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9754.npy",
+        "source_sha256": "31f077bc902fbe93691d93f9a4b757e3dc28ee51399357abd0dbee743eb8f555",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2962.npy",
+        "source_sha256": "07b7f56106fd738a3b6419254c05bfd30c14d989324caafea514e3b84e7326d5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "183.npy",
+        "source_sha256": "9cfbbd5d945ff941c3d7c3110f92f17c281cf5d9d7bf6cfa13a1fd8b7bb19a6d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1188.npy",
+        "source_sha256": "8e7b3c6914afa690a3e0c8147188813a99c540e9748aa86a8db158cb02ee0d1a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9248.npy",
+        "source_sha256": "39b0e866d076ea4666da72138ceaa6df990d03483476f969dfa4cd7803779cba",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "535.npy",
+        "source_sha256": "b4e3df97d76d2696e0598e7c893de44493ec89cffd05765ee27fd905ba4b1c44",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3028.npy",
+        "source_sha256": "3132422c7ed90341a823bd373890185051d0db5c91e07c76a35d76dd908cde04",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3271.npy",
+        "source_sha256": "19dd097e6f27c6e2f10d9806829cf5a09644fde15137d1fb484342431d659e57",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8569.npy",
+        "source_sha256": "d680708a1358766e56d0a2a1cfa94953a9fbf56ef6e19c0cf056d21ac943fb30",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8724.npy",
+        "source_sha256": "3bce8b9d275bd212ad3039019b45b402df985e5aa8104cd880d269c03a75c332",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3998.npy",
+        "source_sha256": "b15b2fc789984cdbf9ac62341be96d342532837d879b7227741774c47957fdfc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3448.npy",
+        "source_sha256": "311a9af143ec7b87b55dc680f2d05528e3f163a8cadc7277f029cb7775c41784",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8300.npy",
+        "source_sha256": "962362f1f8a2a28108a7061b2da2609cc2eb19e58c4a9bff9eee73753a0f3b78",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8087.npy",
+        "source_sha256": "869f2e7e704394de506d113ef8def5782ed4179308a4f93a7b7ce7c87d24d807",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1031.npy",
+        "source_sha256": "605c259b6e77e9ad62b9a6c7ccb51d5af9276cdcdba3a67fc4cb9a5beaab8ba2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8008.npy",
+        "source_sha256": "1bc3b40c6168ef8a53825380565514d88507d5f9a8d10c7b251dd55609ffc63e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9207.npy",
+        "source_sha256": "a1561764105cf227ce90157e67d0c7b45effa546f0d8098f720ffb4ef512fd6a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1867.npy",
+        "source_sha256": "8b5812093014433033cd62cf1c2c2ea0e43a81cb208a5d0506f0b6cac43b6d21",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5155.npy",
+        "source_sha256": "1aa3c4a1910a4a5de4bf250bf7c49e5562117e0a273aaefd5ba0ffc9f18b3675",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1160.npy",
+        "source_sha256": "d6ef2f5f0ae1600bc45fcb8cb5f018185845017d65a7cdfd557891be94a3157f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2863.npy",
+        "source_sha256": "3b45679d3bdfe5cc0f7624cd441a5e35f517d0f238ced0b430f12310c90539be",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2439.npy",
+        "source_sha256": "76e44f0cb3400cef989704b8b49299c1fba27d50f43a77fb5a679ec871527d41",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4789.npy",
+        "source_sha256": "dfac0e139e39c9e9a852f5051f1002c6860d6c1509519022d614cba6d3ba338e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4682.npy",
+        "source_sha256": "e207443a56e11c78f9597ab91c733bb27c3a7db0aaff243bd0ef3074ee505bac",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4559.npy",
+        "source_sha256": "9d94dfa9ccf1469d2975a58621969ec68e861a2d51d1f34c43dc8d1e2348b496",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5745.npy",
+        "source_sha256": "d4d63de402063b9971e9b26773a5f1b7cfd293871e4c98c4bf9d7051903ac195",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7734.npy",
+        "source_sha256": "508bb95028454dc806c87d07ed10e7beb989c9f9e3b9713b368e8c4dfef1cddc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10092.npy",
+        "source_sha256": "65ac8f28151fb80bdcbfd4cf603d97af6d02625e443854ca6dcbc61ab26426a5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10165.npy",
+        "source_sha256": "56b3c408ef3b2209081b527853a7059e99d5ab478ee3308d9ef09eb95e0ee2cd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10464.npy",
+        "source_sha256": "fdaa352509d9c00f5af2fcfa0cc31993b42dc838df021ad57dfda96454bd4232",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5655.npy",
+        "source_sha256": "d7037637b815543c74a5efaa1e36e53fd3fba25ea16e8b77e7f99681ad006de5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "461.npy",
+        "source_sha256": "18449de1dea01117e1fcd6564b429ee7031c291ba8d8e13c35ac715a262eb1ed",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9190.npy",
+        "source_sha256": "42581ceccbc3c2b80210894ae50936ce7da60e393b411ec6147fab7c47e38a0a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4272.npy",
+        "source_sha256": "f68e34d663986538a2e0471b501ab0c70c7ba5bd7919275b7bc6a172034e28a0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7665.npy",
+        "source_sha256": "a9989db1188fb68b49d93eccb2b1b027ed6345cacfbdfbcdde4973c6ea9332bd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10963.npy",
+        "source_sha256": "4ec08273fdcc3199382a233530351176f7c668495105661e69845a21480badde",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7633.npy",
+        "source_sha256": "2d66ee4f44703d9abe6137104b068bc59db616fc09b325c2f2e5e169264ec41a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5315.npy",
+        "source_sha256": "290290fa1e7bf83a0b0be7eb0a48c8320d7806ade4a8bbd86f6874a252316f8d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3019.npy",
+        "source_sha256": "ee9d47bde4e732cd9f477853d39e5e02968d22c7dd2245c3a4b67a9665163693",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "396.npy",
+        "source_sha256": "a9a602620b757a731b5c3d15f0c933e742c66a98c479204481e04a5d84498263",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "587.npy",
+        "source_sha256": "e630a9319eb1bdcb8024b20a7c6486d20ebc9a09a3fef6e614762596e474cf88",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4333.npy",
+        "source_sha256": "99bcca0f6f54391303240f672c543b44c045c05f5913899c7b004fa3ccc1a545",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6722.npy",
+        "source_sha256": "e1f8552ab5218b6de9c6f5299c18628a0a131c234d473351c052501d4998e216",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6518.npy",
+        "source_sha256": "cb25831a3109d6b5d407c7951a5fdb1c97db7e8b888611b203d499f28f5a5257",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5778.npy",
+        "source_sha256": "93fe612e9c78682f54ecc18c31beab06dab4b3c0eda6cb03b81c654c22a31f78",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2685.npy",
+        "source_sha256": "d68ed32c77f77ee6d9e40ce62fc734a117f9d229fa2f8a59ad2aa92da8f7dd70",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4817.npy",
+        "source_sha256": "7de2498f45c88d8cc5f121f5b045d6bd83fd9fa94005e26b315a0d0e71b6877a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3016.npy",
+        "source_sha256": "8d80cd3d3a5ab0c80a58c68fefc9be90fe8cc38f8ea1b0c52f658cfe9cf4b7ae",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9741.npy",
+        "source_sha256": "6360c83f8100a82f0335f7a48b6055d28eb181c32601eae3e034beeea77a0adf",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9173.npy",
+        "source_sha256": "975870dd36bbfdcd0538d09dd269f26a084a77324fda893976777eec4623cb6a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10313.npy",
+        "source_sha256": "3cd083cf69f38bd5fc7ae69b7382a8ff9ac0728d4b40ae033995ed371fe27f5e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8410.npy",
+        "source_sha256": "7ac83b36a03692f18b3fc9c3d57a96e2c99828c75ad6984645b102a26930624c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8246.npy",
+        "source_sha256": "527c2c2dabcc9ea31069b2960ae700f34485b12c09efa8acbe7df3347d002f00",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7449.npy",
+        "source_sha256": "c083f072cb762f3dd8c57f2925f48fc11c49fa0ec8ecc8601d9ddf57a6446c5b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4014.npy",
+        "source_sha256": "7f33a6cd3a0bb2203f87a386c7b88a6803f3085995bbba194d0312ff8c675c96",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9524.npy",
+        "source_sha256": "424cc36e3a5ffc77cf0f508d6a93922a426ed88d44b14136e75884255c7a05ef",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8153.npy",
+        "source_sha256": "974efd636c00d260f8b33fe13fea6ac193c1424113f3e4a2a36baac72a01eccb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3951.npy",
+        "source_sha256": "565580af83aa662eb2be7f84aa1d5be1ae18ab43a167f7fe4ec55ff40dd5b01f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7592.npy",
+        "source_sha256": "bb6d0c71fd6fa4aa94e9df43ffa05611b4b53676fc6522806046c081081321af",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2552.npy",
+        "source_sha256": "930cc8f688884760289fd98223dbea02f23bdbac7c6b15dfcbbd963150904766",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7070.npy",
+        "source_sha256": "083b72a441f2cad4793818321caa0bd6f436bcffee1c328dcdac6f23987f96e5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2002.npy",
+        "source_sha256": "b6a16e587edb0d6bebfbb3303abb4b9df46c5e7a9d1346e3522bc0cd39704e0e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10788.npy",
+        "source_sha256": "ced21293ed88616509ffba55de48b5d75e6b9fdb33a8751f9d2284f43614dbe9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7591.npy",
+        "source_sha256": "ea6b8d0ec4fae25685c06d77940d4d580622dc35fcbaeb30b27062bdce04c129",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6611.npy",
+        "source_sha256": "be0816eee1120aff3658759cee2a2f151accfe5a9b6946d5ed390e555485de9e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "852.npy",
+        "source_sha256": "309d525379101f81e39bf0ae88c00bdc540f37c131005b2a8b352de64c6603cb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10344.npy",
+        "source_sha256": "fb2239b178582357d13084910a94bdea9584fdb78e421c3d10f175d99a3db3eb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9437.npy",
+        "source_sha256": "f0a8b99302e0e326145e2ad02193d99eb7e741d91b158e6b9a5ae5c19a170df9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1705.npy",
+        "source_sha256": "d4b230c20025b251644675a98d2a498d4f9b6e1a7eb3697bd5ff971199477acb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "973.npy",
+        "source_sha256": "89491ded49d0a89a181cc3dd18be96c127cc3eabad2a96f40d39e126e28cdc35",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7388.npy",
+        "source_sha256": "b1a08b80f6bea39d93e548836b0ef41055223016dd958579c9043319117341e3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9677.npy",
+        "source_sha256": "05fe6a0071d373b9691988de6d294fa4744ebf358cacc33fc1dcdb5a46248b6f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8822.npy",
+        "source_sha256": "ab6ad72e403c3cabe7e2185de31c12129ba7b01aec7d0cdd3700053ba32c2423",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3074.npy",
+        "source_sha256": "5f5e3789241dbd4adb0a2973da22c740796c82baf5c9a0e37557ac79be75b04e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7911.npy",
+        "source_sha256": "376ee4db1534cc767c6a4c48bc882c6c48c3f60afbc9748725bf5e0811e91c1a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4818.npy",
+        "source_sha256": "5566462192902933bfb5f5d797041ac27d3b76c12a9fcd88b9f329ae9670ba2b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8120.npy",
+        "source_sha256": "5fb019226fcc5a4f1dbcfb727352ae1e3d7542c12fb51e9085e14fc27f7132c0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9231.npy",
+        "source_sha256": "3b26f65147a1e140b0f99c4a31aa2d22fc250a8931045404aac050fdb5159361",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1000.npy",
+        "source_sha256": "58ac9986fefcb95a850b88ef5b7250b0ab5c5cf0f5f389281cec70db342b3f31",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9785.npy",
+        "source_sha256": "e62ea9f900340bde7e27f3e2b4beaf323debb968845413e51ede9bfcde319997",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3178.npy",
+        "source_sha256": "b6388b4f33593121a423112eb4d1aa9d7eb1365dbc89efcbffc9e889ccd5e93f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4464.npy",
+        "source_sha256": "4769ce104bd6d839068fb72302f56e9c9212c2a6b6f64bcf6a6f0c626db66309",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10005.npy",
+        "source_sha256": "67abef25d1dae832c94c9a00b7084687fcefbea9650026cda6caddfcc952df65",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6691.npy",
+        "source_sha256": "0af3e39f7e5e947d4dbea93a9d8de7ccf4adb1c956291e215f167f81d3ae0611",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7595.npy",
+        "source_sha256": "dd1a8c7aac37428af382abfc9b700bddda06ae87d2c4739e38b6275643a9ff33",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "406.npy",
+        "source_sha256": "1ba90a42c67a95b5bd844fb5d05c5fc70ece64d16296d7e3a3c25701046898a7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "411.npy",
+        "source_sha256": "fcb4474333f2e8b6f8d3a1b5600abff4713b07be0808e792fc31b30ec3365c96",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2510.npy",
+        "source_sha256": "6980e817620bbcd7ac68f64d0b5459cd76f65950064fc06fef4c1c23bdb9444a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7389.npy",
+        "source_sha256": "6039d5808fb030a816e386ce3c14b7732be0f26849dd2911c255dac87f83c58d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4314.npy",
+        "source_sha256": "4a37940b25b2dbb5a3aa86184c09a1f09651a06bfa9ca555fa8c5d0e03c999b4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2049.npy",
+        "source_sha256": "99ee55fd44eb68ede02a73c0f4819a428d14f23abbcfe9bd3fc9486cef1b1744",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1455.npy",
+        "source_sha256": "f3fee88a966ee3a358cb0f6f31337d719524dc02a6a9c3ee81609cdd00e312e7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4700.npy",
+        "source_sha256": "ff90a32ff2e8055b4641464a1ef7fc4849d4cac4f9ff51cf22eba84baf53c85a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3383.npy",
+        "source_sha256": "ad55f6ce9a013c8f1c5d69f3a1fe251cd0bb8167ad66949e2bcaebceae53f521",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8303.npy",
+        "source_sha256": "93b540d30e3a0baff498d0d4b3791d0cfcea65df10cf485247f29a17b230aaa8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2167.npy",
+        "source_sha256": "76d9ceb5c577526f97eecd7176798500c3aea25ecb646662f0645839ca502e6d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10880.npy",
+        "source_sha256": "0789ec9532465b7b29dc69a932f6d1ee9e1bbbfaa888d4e109d1c2b7e7f87233",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "851.npy",
+        "source_sha256": "f2159478c88b16147b8bf18297b75fe4c808139f9c9d4a27703ddd3598c5e587",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4415.npy",
+        "source_sha256": "83cd439635b82db2b34228fb40f1391b9603094d6823ad8b3acee96f58590eb0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9358.npy",
+        "source_sha256": "4779003d04574cb493d50da2e17b79b0ed52afb99957700b1cafbdd3837041db",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9659.npy",
+        "source_sha256": "28bcf2ada0661f2624ffe0b7597542ef12961215599b1dab106d0100556acc44",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9983.npy",
+        "source_sha256": "bc479d9c2a69414ae6578543e717bd8bd64a3632a5bb11637e45d4bb17a1493c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10087.npy",
+        "source_sha256": "eafc82ec066c9639660d8e3d0c2a5b4f192a2d72b38ca540ab1b83ee76ce4a76",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3366.npy",
+        "source_sha256": "fac008fbe33a72242da85045ed3e3b9688a2576ad8e8a691c780a26e3e615238",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8217.npy",
+        "source_sha256": "646d9f9ab7f8d77b73385286b5090f4ccdcf994e4f268100e58fe42848961676",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8814.npy",
+        "source_sha256": "0d5bb12806fd038e00c2905fe3a6964b398398564375b8b3bab059fbe3a6aa57",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "958.npy",
+        "source_sha256": "f4ec925b5899f5f3ac3f6fe32da985aaffd4fd5530effd4dc01af48721c4be8c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3445.npy",
+        "source_sha256": "fd500e0d01de5205227c768876f3b5bced83764518cf15735059abcf579dd00c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5017.npy",
+        "source_sha256": "5b3c3118ba845c2256601e4b3789db16ff586bca776510b14706dd52572fd033",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3059.npy",
+        "source_sha256": "2d5aa1c8536320563021e0dd577afa629f3fb5a8c76984cbaa2c9c97172e54d5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5436.npy",
+        "source_sha256": "a49b91697ed7bd7df4945ca6f38e5d282f074641fff8614e39d7ad10117a6620",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "342.npy",
+        "source_sha256": "51f8778598dd2afcb8708f6919c9cc4540f7fafe17aec0c92fd264a848a247c3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2684.npy",
+        "source_sha256": "80c3725f75d6cc8e1d89768f6ab7fbbcead8ae40a25966a543511789be1d7ad1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "539.npy",
+        "source_sha256": "6ba125a4f216d419f75b08b5e44a2fa1334882eac95c0f580ecf4cec0963d11c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5107.npy",
+        "source_sha256": "ee2686b43248e430b61f18700899ee59bbba401986592d4b7f91dec91205bfab",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7379.npy",
+        "source_sha256": "cfcb483f656b6df3e57ba1601c0ee9a4830977e7e68869dae0b21c9b708063fc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8337.npy",
+        "source_sha256": "7f9ad364023345c59e6353cebc8777aee570370a5f59e0ec342ff2a2dab0a1dd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "835.npy",
+        "source_sha256": "c421fb46da317b6915165722e30cbf8477784d78387207d6eb0187725f101e86",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2023.npy",
+        "source_sha256": "7786180672e4f892f3e6a8e2727e1efa2c0e985b3dbc1a735f715bd7ed68af65",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3430.npy",
+        "source_sha256": "1684ff1213189ee7f3332541053e9ec79f0516c315fb9b5de7c9c2a54035fef4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5969.npy",
+        "source_sha256": "4066bb2807aa02a98305b070eb481e7d733281a30400d0b193af1cc819e523cc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9378.npy",
+        "source_sha256": "33952455c5235e9383cc369095138476e8b8a1526a9afd9e3f16a396a0199110",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3856.npy",
+        "source_sha256": "4b976b3913e77da90b758a260e31982494d5a0a1af9c2877bf67fef09073ff61",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10286.npy",
+        "source_sha256": "b3459a88d9f85ec7b5992a836b4de10aac0abbf8e93059552306a8da56932048",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1245.npy",
+        "source_sha256": "d4ae0b17f3c7eca5d690706d51923a6cea54540294728f1b76d48e52e5d6504e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1237.npy",
+        "source_sha256": "21809a9782b234bf08c62d0ea9ade00cdd2bc63a4fc07d7220f24e92ff98be34",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7119.npy",
+        "source_sha256": "44938e55786e0f394544ed021c4b1e9146d824f37113f01ce6147098c6fc5fac",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3608.npy",
+        "source_sha256": "1c6d829923a72c20d68183b4ffcb20630e2e391f33d5180297ec700886722c33",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4670.npy",
+        "source_sha256": "83a8239af0260333493a198814f234caaeb8bbf71b546ac37ef093fa71626dca",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4926.npy",
+        "source_sha256": "a826bfde9bb8a015cdbbd0adf160070192f6b8925214050f69358576a374b60b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4889.npy",
+        "source_sha256": "c25a0eb4994cd5117ddf6f3e21868b63b17b136f7185470facff6ff6c5c3ef10",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9129.npy",
+        "source_sha256": "dfa5c7d52fb98786270ed2309c14fd1e645303abac6123b63295d7a79802d859",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7454.npy",
+        "source_sha256": "2f2f22127b21bcfc46cf536a3eb72a38fb37e6a049ecf1d03e8e14e5d5e78701",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1167.npy",
+        "source_sha256": "c13ac062f13981b37fd4b159883376533bb08a5c210125ba30df9fac4a1cae11",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10598.npy",
+        "source_sha256": "04a1aa98d87ac8caadad6d602639232e9797a34d51df1fce494aeaf95458299c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5909.npy",
+        "source_sha256": "8fd9ee1a05fce879645d49361ade6ac8a3cdc77a2bd0407971f7902930527588",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5251.npy",
+        "source_sha256": "517ff325aff83972304bb92224a91c66421bce52c55f67aa822c7d61c2c7e8eb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "83.npy",
+        "source_sha256": "43af979acc82f95060bf4ba88a403f5017a77f9a25863575c0ef18b5173fb7ee",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8316.npy",
+        "source_sha256": "2464fc0f53863d8f6dd9d27bd14343b819d382a3fbaee924d99941410d3ec8b1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7772.npy",
+        "source_sha256": "5c1eecba28f53f0912b69a992133662cbf15e385b41fd3cc4ee38cb7cbbdb489",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4765.npy",
+        "source_sha256": "e3bd453bfa0a4d29c6b2939731371cd8c8a7449569a1a0b21edeb6f88d013e28",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "868.npy",
+        "source_sha256": "cecf7fa34229734eb58076866d798c42a66015567ff2ff1bec5628345f14eb58",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "374.npy",
+        "source_sha256": "bc4cd17a27fe00a8e5f303eaae8c73cb09d0595db2cfaca4b7ab6ad2f3192c85",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6696.npy",
+        "source_sha256": "4f52af5247baf284759c610db9153efb7596f8531a50df3cf34b80a45d3e7f3f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5288.npy",
+        "source_sha256": "86dd78d217e547490beca0e737b496eb3abfc2bac8065bab512ebc43deacfc16",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8832.npy",
+        "source_sha256": "3a73758f000e90264469f486fa3eb9dd948bce4b7c3037605edf9d796c081fb9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8757.npy",
+        "source_sha256": "2a0fae85c5002c470077b99d4059a30f0c1c16d869f40ac796a48bb527d3ef7b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7260.npy",
+        "source_sha256": "7fb801782b17731faf9070c24a2fe9cb2bc3e82c081ed452a5fb0479e7487a4b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9510.npy",
+        "source_sha256": "ed66b09dc812f20ce0b2948eaf68bdee202350e86e913e9dea502c726b05a5d6",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4216.npy",
+        "source_sha256": "aad1caef0498639890f1bcf1ca19bdb411cd493de1f43f95cb3a2594c0d123fc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4016.npy",
+        "source_sha256": "c05fcce1dbf9a26726ad1c2276f4254f2c1736d290dee7c8fd8c519f8f395a0e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10072.npy",
+        "source_sha256": "d7abada58f7ceed1da3d7a9d3e2814f1ad6540db43169d27c61549db2cc95453",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9466.npy",
+        "source_sha256": "7004471ecda9a972f13c6341f4500345138a41f2654e752a3b7077fe969ec447",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8613.npy",
+        "source_sha256": "6d70db4d377b67f8463ff4bb501992446d68e07f549f6c2ad51203b8505f98c3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10184.npy",
+        "source_sha256": "c4711d231adaa42140931f9de6169867edd9e3db396665a1a5d9a9c471d19ac0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5609.npy",
+        "source_sha256": "e168bce46ac7c5289c618314f5302e333ff0ee5d60210537df72686b8d3abdaa",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5542.npy",
+        "source_sha256": "13b3b693d0d0cbb139f5968dd502c45b96d3c0e71a20b45d1a84fc27893487c8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6702.npy",
+        "source_sha256": "6a8fe100b6f895f8dbdc31a2cd8473b3853dfc68c8e79ceb3b827c293fe0bd53",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4692.npy",
+        "source_sha256": "00eecdbf5b2e4ae81b94561686aa4b1bb82804bab1f7d6d65d0868583ad279cb",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1144.npy",
+        "source_sha256": "ea1f24aefdd884d8a1f876cf2588537efe531dd5b2a23aa8a1ffdb3d905d084d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1468.npy",
+        "source_sha256": "b9ca1aa028e8fab96b1fb545ce0f480e7dc79160ef5bb1c501afab9456de65f8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5469.npy",
+        "source_sha256": "75c2c4dab718a12bf788d81b49f7541f016497198f88bedb6c1a3ef203f695ef",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1112.npy",
+        "source_sha256": "454e9bc83b4b16cb12100b9afeb460b9d2980bb6d191471b0192e7c282a1c194",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6543.npy",
+        "source_sha256": "7c0e94dc7649bda23db81cfb24350dc0f2116150dbb2015b7285396a8cb7cffc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10614.npy",
+        "source_sha256": "1b0f7dfc78b3ca1de0dd47355edebdb930026526312ad7ac54c250255a6b84ac",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2508.npy",
+        "source_sha256": "c281d65798b1a7be50563470e0c5ad6d6a79a0dec9c1c93e9c4c69f23b3dd1f7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4872.npy",
+        "source_sha256": "3b2ff1f9a73af9d375661c40d116b8e240496a55de5c8aa71ad384aa9fb5fb2e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2160.npy",
+        "source_sha256": "dd83432e6586aab32bd625480985ea8716aeb6e1a991208dc3f9f3df10c32d4d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8431.npy",
+        "source_sha256": "25e54a136f54f00603878f0b0c3ea7bf0ee0bdf222797983da2b5a3bfdcc2460",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7496.npy",
+        "source_sha256": "5c6084c424a00cf0eb3bf1b735c0c12b7d2d8ef60c2565c3fb95f690b496a8f1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4241.npy",
+        "source_sha256": "4f0a88d7157c0052863945781260b4e1cd82800693e85ce5ab16ec55da5e1326",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10918.npy",
+        "source_sha256": "ba9898cb323fef78c3e4934d57209375295d8555f9c795e7c332f2dc6d93bf37",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9494.npy",
+        "source_sha256": "832311082cb18fe92aa2c044e18dae24b54e2bd9f71cb49ec6c9fff569a39763",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1302.npy",
+        "source_sha256": "22cb109f019a64a4c694bcd620f8ef4ed85e79eed0348ac185872e2795ca9411",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2724.npy",
+        "source_sha256": "824590e8e8f53b882ce465ec432ce00d9f851ac5da6859a4c2f3709a2383f389",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "329.npy",
+        "source_sha256": "c0fb1c1b707bbe8ec1c7435b819b211aa3ae0a67442f89a846baea4e856ca368",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7138.npy",
+        "source_sha256": "4232c630fab7aa97d88a039603140b7d12410f5fd17693277fe7f87d3a6de065",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5212.npy",
+        "source_sha256": "ab15a6a7b21ce80dc7ea115e44cb06bd0f7805bf0ca68f9a0015067e6c8c4a44",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2739.npy",
+        "source_sha256": "780c807ad424bccf58d9401601863e6430c8374a8f4af187e47a1283210f8b63",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1688.npy",
+        "source_sha256": "5469c1d658247e5913b49b3c9d7124f812de267a81185d29309f2fd91bef2338",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2596.npy",
+        "source_sha256": "c104883b6fa3bb067f26c8a7bc58cef3fc0831e659f1dff05aa039337832367c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3152.npy",
+        "source_sha256": "856bd6ee90d0898a647dbad120876c6454a7eb586f74d76a2044189984172998",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7840.npy",
+        "source_sha256": "06d835cdb8a507bc48a9f0f55f388743e32ee6fdc0a178c2e89b5b13a366d254",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9526.npy",
+        "source_sha256": "484ebcdc042d6f096adc47314b7d23944a63373fd1830b354756e7bfadcc6b70",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3340.npy",
+        "source_sha256": "e062456b7ae6b09b4e72be72d54c13e36622168d7774024554f99c9e28988dab",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "523.npy",
+        "source_sha256": "c63fb7ed639b7dd29f14a361f2e088275cba0fea6f8e796d623ca5737171ea97",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5074.npy",
+        "source_sha256": "f05c5483c462211a89dcb61c9132e646a58e029d0e5b2d796f28df346deaf8d3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6436.npy",
+        "source_sha256": "28225499e761f6353603dea36797bf51dca5689746f6767f2e8b2feb44d2f803",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2138.npy",
+        "source_sha256": "41a550fb01dae71703eebcf71c17263f7a26996a925f39ee22e0a42ef947f7f0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "211.npy",
+        "source_sha256": "06ea0399606664b832c0b1f5acb9d8987c40a99c2519f071be643ec7d40d067a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6315.npy",
+        "source_sha256": "a961c96ee34f8bc344d081a8264cc093e79e0b9aaba26a7f95ce88f7b84e123f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2226.npy",
+        "source_sha256": "03f135bc70d55763f711d2f4e8b8fa1809c8b9988ba54f082c9f226dfd0145a0",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9403.npy",
+        "source_sha256": "45f0549a14660a6db03a1ea8b71da36f610f08f31dfb0aedef2e7760549099b9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9065.npy",
+        "source_sha256": "3b8f48692b514d72d4a9f0aff38b774274d041159f635444daf7a45c158e18c2",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7795.npy",
+        "source_sha256": "095974dd50ec15830d0f961c8ea17aae0a950d3bd9364abfaccc09d18a21a89e",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2537.npy",
+        "source_sha256": "0ea0610df15ce6de7318d66a48d3a81ab2db4cbde2453112b7cc394f939f5468",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3076.npy",
+        "source_sha256": "37cbe01312507c6816cd2758ecef58380640037732787d7ce8d1dfec117be629",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10395.npy",
+        "source_sha256": "c3b4b214cca4d64f85fff00f31b691fe7b1d60237df31556c17dcc489af7df08",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4162.npy",
+        "source_sha256": "e76fbeb689f24efa5a10739cb120ec5aeb9d9886c6f7ecae2023c4110cbe7827",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2264.npy",
+        "source_sha256": "2cb68880321e1b4db0e44423a74619dd9b2dc8eef51e2c07362fb89212b3d73b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5285.npy",
+        "source_sha256": "897e1bee4532d24de2a686c01734e9856e8a288a976587fc353d2aa9fa106bfa",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7722.npy",
+        "source_sha256": "d5395e25da6a609f547bc5215fd6956ff6d780c78de42d6608a34e2b99a2ac00",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4283.npy",
+        "source_sha256": "f5c416b319b01e5428f0192a3f69a4243532588ad275a41e934498303fcc0151",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7309.npy",
+        "source_sha256": "b44bda0ac37cb448ef375d5e89dcba6b0a2da25722f8fa3c743b21e9cae49539",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7319.npy",
+        "source_sha256": "6e01b500ed44f28247035922f6a31a192be046fdc349c2eb4590ca4d16d493b3",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7465.npy",
+        "source_sha256": "2e2fd2012b901f3bc7bd36b4f38888df65b64bc3b3a82bd074a07e931380724a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8648.npy",
+        "source_sha256": "d07cc97b534afb1c6e0e84229708b71463791b638e8db8b941be43b10c873659",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6970.npy",
+        "source_sha256": "54ea3cca802e6766150b82f934f32bb920628fd3a175fd47123f672e0935da26",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2072.npy",
+        "source_sha256": "3b8f75dfc0fbb318fbfcf53ef46f00c579346774b78cbfb97a8592cc060132c7",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8166.npy",
+        "source_sha256": "5ac2835ff62f74e2dfb57d545d55100b2133d29ae7429d77a120ca4dea63cccd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10983.npy",
+        "source_sha256": "9d337e397984b206e66bc103dd0e1d4ac4c16516e7e59c5a1efd42a8c308f272",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5025.npy",
+        "source_sha256": "dbeac369bb3b1c806d14ce625eec67e0980f9a8646f6083c3abe02d9f9a774da",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "1426.npy",
+        "source_sha256": "84e1ff4ff97ec00916aa8416cb8124a31ed806ac49671fbd96a84aa3d80ae264",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8594.npy",
+        "source_sha256": "36b23b8675e1d8f672332bc7f5d38898453d9aa2823ecb0aa049db4af6cdf046",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "127.npy",
+        "source_sha256": "877ac41aed22f3da8b0f13750c01930ee00503a1162ac3cb56952ca1406193f1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8663.npy",
+        "source_sha256": "a6a3cb54601d34dae51e8c283a7050159f49ab21a57087ddfba9fa2ccef0c333",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "2964.npy",
+        "source_sha256": "47db5e31cf83870f042e9d5891fb1715d0b0299c2e6affbc8685dbaa7e190332",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4966.npy",
+        "source_sha256": "9d11c177b342dadd3d2e4372f9a8d8f939f71ad456f53c5f2c59aa1279a9f66d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5550.npy",
+        "source_sha256": "d6e3371f6415b36395958e1e2941fb8ede7f6d7c177ab1fe3d04d37b77d514f8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "608.npy",
+        "source_sha256": "0d01fd29fb47dba72036c0a7f33785a5aba3c05ab6b0a1bf0a062915bfa6ae6c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6313.npy",
+        "source_sha256": "fb1a2ddfd98f59992496a7ad9ead3a7067976745bd1b0617b1c1e138ddd0a9e5",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8979.npy",
+        "source_sha256": "13670417a156734caca5c5e75cdcb4dcbae4e19152eb0cd76c261a64a664d637",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8864.npy",
+        "source_sha256": "766b47ce71df203c3f09a0dc607c8a4482a4d4bc88f7b1bd7f9da4d10852ee22",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "582.npy",
+        "source_sha256": "6da173e5a72f4890ef7940a98ecd62de4e136466887135320ff5f0c67e3f7396",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10778.npy",
+        "source_sha256": "7c95fe509c39c1f67482b96be6946680ec294e83f52bdeb7bc361768050d18e9",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8211.npy",
+        "source_sha256": "fa6d153c9116e353b82c0c38bcebfe993d7afb5dabbf6ecd86e26cd4b756f7c4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4984.npy",
+        "source_sha256": "cb0564bdb485be4e29621715460eb19ada9a2f173dc1d16d13fe406563ad9752",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8135.npy",
+        "source_sha256": "b5f2cb5bb6e7185e56da4d100db4e969d816f5faef952918f9c5e231d9db7922",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6643.npy",
+        "source_sha256": "625dbff44f80bb9c32fda33bca46abdd2543e95b2ee36f95436dd6e5b864e703",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "806.npy",
+        "source_sha256": "fc18301c8106627a55ff992abd1e172d83f14a947fd8a2f5f844da6d3ed047dd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8206.npy",
+        "source_sha256": "d87fd5edbc6379b9226a2d7c55b02bf88780022908b95676603ad342a7f38654",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4447.npy",
+        "source_sha256": "33d79e8f7fb508ff38f0726be2f3736ea3e85b169dd39949ddda4bacaeaa700a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10269.npy",
+        "source_sha256": "844a5188fb9e225ac92468841dbe1f3db4fce9a27d0219cbdfbd4a8fba4e8420",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6792.npy",
+        "source_sha256": "43b4df85cf291329433ad2ab6608331676c9511c38fcf5676cef11c24908a479",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5989.npy",
+        "source_sha256": "7ce0fa38128a5472990ff510ef12f91704d7a94e2ea324cf1fb4cef8e4f213dc",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8283.npy",
+        "source_sha256": "6ccc91ad892dfb50fe8a72d7beae5d54135eff4866032f02c9fc30aa975485b4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8184.npy",
+        "source_sha256": "5d00fbb58943736a071cc1f049e9c2fc5ccc9806d07a1cde64a1adb8ca43997a",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8847.npy",
+        "source_sha256": "0855dd31559eb266aa6ce591893a8d99c2c6a48653100e09064d3951ccde2a37",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8636.npy",
+        "source_sha256": "ec5cbe74fe9ca49632d0723ce02c8b91342ec0505c003be8a32546056b688136",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "888.npy",
+        "source_sha256": "0d6c68b39f076bcc6478f2c057bb1dfee107e7fdecb90aee42d76e44d85df906",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10096.npy",
+        "source_sha256": "0d5ed5b8ac0751bba8afe20ae4d43ed531b5127504484e5d3cb892c0811475fd",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8991.npy",
+        "source_sha256": "6046ce68e35744d96d73fb596bb048775e9cd5a70e9152d90003cd841be4dc3c",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7153.npy",
+        "source_sha256": "38b2850881363dbee0ba453901ae3ae818efd11de776c6eae75f94263d04a39f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10654.npy",
+        "source_sha256": "74bd40a6384b17bde0700a4301f54f8f0e6fa8f40d6abbaefe9af280bae1b3b4",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4938.npy",
+        "source_sha256": "89deab655b9246efca5689de20d5509b82b54a7d5a5d39536992936da5bec77b",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9918.npy",
+        "source_sha256": "3784ed7533622ce4a14e0e5997c27e2a21036d157cb240d031ca49577d05be83",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8598.npy",
+        "source_sha256": "ac011bdce386f99dd5241ed3e686106000a7902d82c81db6692c387f0abcde96",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3964.npy",
+        "source_sha256": "f7ccce67d6618fd65c52f860c8aae27583d4c72be1f4ace1aab452738ccb2f24",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6926.npy",
+        "source_sha256": "32947befae06c167dc2465c2a9919fd2e56fb7af07e24bfe40350db266c87107",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7097.npy",
+        "source_sha256": "d898c9a86ffe404b8c38338429cce87d1cfd68a15584c6cb1f6ab82e36fef606",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3854.npy",
+        "source_sha256": "37a44a43d726c6140ae2334307814a22ac8ba69212e3cb823236c6d28d538743",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "8134.npy",
+        "source_sha256": "e69c33eb6e74509da91301dc04dbc89941014a704c8596f014386d95a913b7a8",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "6282.npy",
+        "source_sha256": "1aa6891dbdf1ce14d692942140ee31dcea910e2b6e602e8949d1f53abb115e1d",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "3551.npy",
+        "source_sha256": "6f802fec9ed3c5e980dc15cbaf460f4e1f3dbf4ba164dd2bb0777b437731e9d1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4964.npy",
+        "source_sha256": "f3a3aad32adc73753bb4e7032a344b572a014e15cd30431516b5fbfa1cf1b271",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7147.npy",
+        "source_sha256": "85c716e4f7b15e196074fe1164ca1aad7f9e1fcd247cee1d0f88d55d92e87ea1",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "7176.npy",
+        "source_sha256": "1b8d5203de46f7d645897702b94dd5e72dd456d4304f3dad811aa643e61cb304",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "5230.npy",
+        "source_sha256": "09fe440d798e98ca7e65319a1387289e87d738cb6d985775306d222a2b911b49",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "4970.npy",
+        "source_sha256": "1c04dea7e697225a19d0cad6516d3d6140e1a4691a6353c0ffbaf1712a2ff8ed",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "10917.npy",
+        "source_sha256": "6564f091311920f51f3f39a3394657d6bd1914f80f3cbf182337f2356e297a57",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "9087.npy",
+        "source_sha256": "caa7ffddaee1e9a3dc550ddf7c1ccf8ade09f4414f3056d7813aa00bb2d524ae",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      },
+      {
+        "source_filename": "891.npy",
+        "source_sha256": "7cee89dc9c7b98cad04a58f3afb7db3d1cf0ebc7064254da6b8d8ebc66021d5f",
+        "source_bytes": 589952,
+        "tracks": 2048,
+        "frames": 24,
+        "dimensions": 2
+      }
+    ]
+  },
+  "reference_policy": "all tracks, all frames; float32 coordinates; source visibility preserved exactly; distortion only source-visible finite samples; frame-index times",
+  "holdout_policy": "New source IDs remain unseen by all codec evaluations until frozen calibration options are written.",
+  "redistribution": "Do not redistribute prepared real NPZ files; only identities, code, and results."
+}

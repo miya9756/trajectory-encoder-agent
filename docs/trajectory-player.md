@@ -1,0 +1,11 @@
+# Trajectory visualization
+
+Use `python -m trajectory_agent.player serve --archive-dir DIR --port 8767` and open the printed localhost URL. Choose a native `.trc` archive or open a file through the browser. The player renders only trajectory points and paths, preserving original sample times and leaving visibility gaps unconnected.
+
+Choose a packet to explore another track window. Each loaded preview samples whole track rows uniformly when necessary; its IDs remain stable through time. The side panel distinguishes the full field, packet window, displayed subset, coverage and float32 display conversion. The codec's source-dtype sample-error contract precedes this visualization conversion. The player can check archive structure and reconstruction metadata; it has no original uncompressed reference with which to independently remeasure compression error.
+
+The server is single-threaded and binds only `127.0.0.1`. Defaults are one core, 2 GiB hard address space, 256 MiB packet work, 60 seconds per request and 3,600 total process CPU seconds. The preview is bounded to 1,024 tracks, 4,096 frames and 262,144 positions, with an 8 MiB portable-file limit. The seek-only native index is bounded to 100,000 packets. Directory listings are capped at 128 entries and report omitted files; use explicit file opening for another archive. Upload disk use is capped at 512 MiB in total, while the browser's upload limit is 256 MiB. Closing the server cleans up its upload spool.
+
+Export a selected packet with `python -m trajectory_agent.player export field.trc -o preview.tview --packet 0 --max-tracks 512`. `TVIEW001` is a portable, uncompressed visualization window: a bounded JSON header, original float64 timestamps, float32 positions, covered/source masks and retained-track flags. Original IDs, coverage statistics and measured cast error are in its header. It is separate from the compressed storage format and does not replace the complete field.
+
+Build an offline player with `python scripts/build_player.py --output public --standalone trajectory-player.html`. Its scripts, styles and synthetic demo are embedded, so the resulting HTML can open from disk. Open exported `.tview` files through its file button; native compressed archives use the local decoder above. No original third-party arrays are included in the bundled synthetic demo.

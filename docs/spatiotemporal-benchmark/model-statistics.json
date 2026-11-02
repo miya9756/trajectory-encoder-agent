@@ -1,0 +1,391 @@
+[
+  {
+    "stage": "heldout",
+    "dataset": "kubric",
+    "method": "spatial-anchors",
+    "counts": {
+      "active_tracks": 8620,
+      "anchor_control_points": 871,
+      "anchor_curves": 142,
+      "anchor_raw_vectors": 0,
+      "raw_source_vectors": 0,
+      "residual_dense_vectors": 154973,
+      "residual_spline_control_points": 1574,
+      "trials": 1046,
+      "zero_tracks": 3668
+    },
+    "modes": {
+      "selected:k0-assign-seed-only": 43,
+      "selected:k2-assign-motion": 3,
+      "selected:k2-assign-spatial": 8,
+      "selected:k4-assign-motion": 10,
+      "selected:k4-assign-spatial": 14,
+      "selected:k4-blend-spatial": 2,
+      "residual_modes:residual-delta": 84,
+      "residual_modes:residual-greedy-mixed": 4,
+      "selected:k1-assign-motion": 6,
+      "selected:k1-assign-spatial": 10,
+      "residual_modes:zero": 8
+    },
+    "selected_methods": {
+      "spatial-anchors": 6
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "kubric",
+    "method": "spatial-basis",
+    "counts": {
+      "active_tracks": 9622,
+      "blocks": 96,
+      "fallback_trials": 96,
+      "model_trials": 288,
+      "rejected_trials": 0,
+      "shared_basis_curves": 38,
+      "shared_model_tracks": 1920,
+      "svd_attempts": 96,
+      "svd_failures": 0,
+      "zero_tracks": 2666
+    },
+    "modes": {
+      "selected_rank:0": 81,
+      "selected_rank:2": 8,
+      "selected_rank:4": 5,
+      "selected_rank:1": 2
+    },
+    "selected_methods": {
+      "spatial-basis": 6
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "kubric",
+    "method": "affine-field",
+    "counts": {
+      "active_tracks": 10150,
+      "trials": 288,
+      "zero_tracks": 2138
+    },
+    "modes": {
+      "selected:seed": 80,
+      "selected:affine": 14,
+      "selected:translation": 2
+    },
+    "selected_methods": {
+      "affine-field": 6
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "kubric",
+    "method": "auto-spatiotemporal",
+    "counts": {
+      "active_tracks": 1980,
+      "trials": 48,
+      "zero_tracks": 68
+    },
+    "modes": {
+      "selected:affine": 5,
+      "selected:seed": 11
+    },
+    "selected_methods": {
+      "delta": 5,
+      "affine-field": 1
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "adt",
+    "method": "spatial-anchors",
+    "counts": {
+      "active_tracks": 1793,
+      "anchor_control_points": 1638,
+      "anchor_curves": 44,
+      "anchor_raw_vectors": 0,
+      "raw_source_vectors": 0,
+      "residual_dense_vectors": 11134,
+      "residual_spline_control_points": 25072,
+      "trials": 175,
+      "zero_tracks": 86
+    },
+    "modes": {
+      "selected:k1-assign-motion": 3,
+      "selected:k1-assign-spatial": 3,
+      "selected:k2-assign-spatial": 1,
+      "selected:k4-assign-motion": 3,
+      "selected:k4-blend-motion": 3,
+      "selected:k4-blend-spatial": 2,
+      "residual_modes:residual-greedy-mixed": 15,
+      "selected:k4-assign-spatial": 1,
+      "residual_modes:residual-delta": 1
+    },
+    "selected_methods": {
+      "spatial-anchors": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "adt",
+    "method": "spatial-basis",
+    "counts": {
+      "active_tracks": 1868,
+      "blocks": 16,
+      "fallback_trials": 16,
+      "model_trials": 48,
+      "rejected_trials": 0,
+      "shared_basis_curves": 40,
+      "shared_model_tracks": 1879,
+      "svd_attempts": 16,
+      "svd_failures": 0,
+      "zero_tracks": 11
+    },
+    "modes": {
+      "selected_rank:1": 2,
+      "selected_rank:2": 9,
+      "selected_rank:4": 5
+    },
+    "selected_methods": {
+      "spatial-basis": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "adt",
+    "method": "affine-field",
+    "counts": {
+      "active_tracks": 1854,
+      "trials": 48,
+      "zero_tracks": 25
+    },
+    "modes": {
+      "selected:seed": 13,
+      "selected:translation": 3
+    },
+    "selected_methods": {
+      "affine-field": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "adt",
+    "method": "auto-spatiotemporal",
+    "counts": {
+      "active_tracks": 1868,
+      "blocks": 16,
+      "fallback_trials": 16,
+      "model_trials": 48,
+      "rejected_trials": 0,
+      "shared_basis_curves": 40,
+      "shared_model_tracks": 1879,
+      "svd_attempts": 16,
+      "svd_failures": 0,
+      "zero_tracks": 11
+    },
+    "modes": {
+      "selected_rank:1": 2,
+      "selected_rank:2": 9,
+      "selected_rank:4": 5
+    },
+    "selected_methods": {
+      "spatial-basis": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "pstudio",
+    "method": "spatial-anchors",
+    "counts": {
+      "active_tracks": 586,
+      "anchor_control_points": 265,
+      "anchor_curves": 11,
+      "anchor_raw_vectors": 0,
+      "raw_source_vectors": 0,
+      "residual_dense_vectors": 0,
+      "residual_spline_control_points": 8817,
+      "trials": 55,
+      "zero_tracks": 14
+    },
+    "modes": {
+      "selected:k1-assign-motion": 1,
+      "selected:k1-assign-spatial": 2,
+      "residual_modes:residual-greedy-mixed": 5,
+      "selected:k4-assign-motion": 1,
+      "selected:k4-blend-spatial": 1
+    },
+    "selected_methods": {
+      "spatial-anchors": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "pstudio",
+    "method": "spatial-basis",
+    "counts": {
+      "active_tracks": 600,
+      "blocks": 5,
+      "fallback_trials": 5,
+      "model_trials": 15,
+      "rejected_trials": 0,
+      "shared_basis_curves": 8,
+      "shared_model_tracks": 492,
+      "svd_attempts": 5,
+      "svd_failures": 0,
+      "zero_tracks": 0
+    },
+    "modes": {
+      "selected_rank:1": 2,
+      "selected_rank:0": 1,
+      "selected_rank:2": 1,
+      "selected_rank:4": 1
+    },
+    "selected_methods": {
+      "spatial-basis": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "pstudio",
+    "method": "affine-field",
+    "counts": {
+      "active_tracks": 600,
+      "trials": 15,
+      "zero_tracks": 0
+    },
+    "modes": {
+      "selected:seed": 3,
+      "selected:translation": 2
+    },
+    "selected_methods": {
+      "affine-field": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "pstudio",
+    "method": "auto-spatiotemporal",
+    "counts": {
+      "active_tracks": 598,
+      "anchor_control_points": 50,
+      "anchor_curves": 2,
+      "anchor_raw_vectors": 0,
+      "raw_source_vectors": 0,
+      "residual_dense_vectors": 0,
+      "residual_spline_control_points": 3205,
+      "trials": 4,
+      "zero_tracks": 2,
+      "blocks": 3,
+      "fallback_trials": 3,
+      "model_trials": 9,
+      "rejected_trials": 0,
+      "shared_basis_curves": 6,
+      "shared_model_tracks": 256,
+      "svd_attempts": 3,
+      "svd_failures": 0
+    },
+    "modes": {
+      "selected:k1-assign-motion": 2,
+      "residual_modes:residual-greedy-mixed": 2,
+      "selected_rank:0": 1,
+      "selected_rank:2": 1,
+      "selected_rank:4": 1
+    },
+    "selected_methods": {
+      "spatial-anchors": 1,
+      "spatial-basis": 1
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "drivetrack",
+    "method": "spatial-anchors",
+    "counts": {
+      "active_tracks": 500,
+      "anchor_control_points": 272,
+      "anchor_curves": 4,
+      "anchor_raw_vectors": 0,
+      "raw_source_vectors": 0,
+      "residual_dense_vectors": 4884,
+      "residual_spline_control_points": 2697,
+      "trials": 38,
+      "zero_tracks": 12
+    },
+    "modes": {
+      "selected:k1-assign-motion": 4,
+      "residual_modes:residual-delta": 1,
+      "residual_modes:residual-greedy-mixed": 3
+    },
+    "selected_methods": {
+      "spatial-anchors": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "drivetrack",
+    "method": "spatial-basis",
+    "counts": {
+      "active_tracks": 446,
+      "blocks": 4,
+      "fallback_trials": 4,
+      "model_trials": 12,
+      "rejected_trials": 0,
+      "shared_basis_curves": 7,
+      "shared_model_tracks": 512,
+      "svd_attempts": 4,
+      "svd_failures": 0,
+      "zero_tracks": 66
+    },
+    "modes": {
+      "selected_rank:1": 3,
+      "selected_rank:4": 1
+    },
+    "selected_methods": {
+      "spatial-basis": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "drivetrack",
+    "method": "affine-field",
+    "counts": {
+      "active_tracks": 375,
+      "trials": 12,
+      "zero_tracks": 137
+    },
+    "modes": {
+      "selected:seed": 1,
+      "selected:translation": 2,
+      "selected:affine": 1
+    },
+    "selected_methods": {
+      "affine-field": 2
+    }
+  },
+  {
+    "stage": "heldout",
+    "dataset": "drivetrack",
+    "method": "auto-spatiotemporal",
+    "counts": {
+      "active_tracks": 309,
+      "blocks": 2,
+      "fallback_trials": 2,
+      "model_trials": 6,
+      "rejected_trials": 0,
+      "shared_basis_curves": 5,
+      "shared_model_tracks": 256,
+      "svd_attempts": 2,
+      "svd_failures": 0,
+      "zero_tracks": 203,
+      "trials": 6
+    },
+    "modes": {
+      "selected_rank:1": 1,
+      "selected_rank:4": 1,
+      "selected:affine": 1,
+      "selected:translation": 1
+    },
+    "selected_methods": {
+      "spatial-basis": 1,
+      "affine-field": 1
+    }
+  }
+]

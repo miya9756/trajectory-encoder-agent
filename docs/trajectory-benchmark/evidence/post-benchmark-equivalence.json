@@ -1,0 +1,11 @@
+{
+  "changed_sources": [
+    {
+      "file": "trajectory_codec/temporal_lp.py",
+      "benchmark_sha256": "316dd3c864b2e742bc00cb82e4820fd972b7416295031f5da34746c89a15bb42",
+      "current_sha256": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d"
+    }
+  ],
+  "measured_methods_unchanged": true,
+  "explanation": "Only the optional unmeasured LP backend received a serial HiGHS scheduler compatibility fix after formal measurement. All 23 measured codec modules and common API/container/runner/dataset code are unchanged. Its separate host LP pilot was rerun with identical actual packet hashes, sizes, stats, and errors."
+}

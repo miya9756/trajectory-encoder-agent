@@ -1,0 +1,323 @@
+"""Sample-time trajectory compression with explicit resource and error contracts."""
+from __future__ import annotations
+
+from dataclasses import dataclass
+import math
+
+import numpy as np
+
+from . import baselines, container
+
+BASELINES = baselines.METHODS
+TEMPORAL = ('rdp-linear','greedy-linear','greedy-mixed','split-cubic','dp-linear','dp-mixed','dp-count')
+TRANSFORMS = ('dct','pca','zfp','zfp-delta')
+EXTRA = ('delta2-shuffle','adaptive-delta','auto-predict')
+ZFP_TUNED = ('zfp-auto','zfp-delta-auto')
+SPATIOTEMPORAL = ('spatial-anchors','spatial-basis','affine-field')
+GROUPED = ('grouped-sparse','rigid-groups')
+METHODS = BASELINES + TEMPORAL + TRANSFORMS + EXTRA + ZFP_TUNED + SPATIOTEMPORAL + GROUPED + ('auto-spatiotemporal','auto-grouped')
+DEFAULT_WORK_BYTES = 256 << 20
+
+
+@dataclass(frozen=True)
+class TrajectoryRecord:
+    positions: np.ndarray
+    times: np.ndarray
+    valid: np.ndarray
+    metadata: dict
+    retained_tracks: np.ndarray | None = None
+    source_valid: np.ndarray | None = None
+
+
+def _shape(shape):
+    if (not isinstance(shape, (list, tuple)) or len(shape) != 3
+            or any(type(n) is not int or n < 1 for n in shape)
+            or shape[2] not in (2, 3)):
+        raise ValueError('Expected a nonempty (tracks, frames, 2 or 3) array')
+    return tuple(shape)
+
+
+def workspace_bound(shape, method):
+    """Conservative per-packet working allocation estimate, excluding caller input.
+
+    Streaming limits the packet shape. A process address-space limit in the CLI
+    additionally bounds native libraries/JIT, whose allocations are not governed
+    by this estimate. This estimate is deliberately not a claimed RSS theorem.
+    """
+    M,T,D = _shape(list(shape))
+    n = M*T*D
+    # Dense models, source conversion, packing copies, decode and audit temporaries.
+    base = n*128 + M*T*32 + T*16 + (8 << 20)
+    if method in GROUPED or method in ('auto-grouped','coverage-subset'):
+        base += n*256 + M*T*32 + ((M+127)//128)*32768
+    if method == 'dct':
+        base += min(T, 256)**2*16
+    if method == 'pca':
+        base += min(M, 256)*T*D*64
+    return base
+
+
+def _inputs(X, times, valid):
+    X = np.asarray(X)
+    _shape(list(X.shape))
+    if X.dtype not in (np.dtype('float32'), np.dtype('float64')):
+        raise ValueError('Positions must be float32 or float64')
+    M,T,D = X.shape
+    times = np.arange(T, dtype=np.float64) if times is None else np.asarray(times, dtype=np.float64)
+    if times.shape != (T,) or not np.all(np.isfinite(times)) or not np.all(np.diff(times) > 0):
+        raise ValueError('Times must be finite, strictly increasing, and match frames')
+    finite = np.all(np.isfinite(X), axis=2)
+    if valid is None:
+        valid = finite
+    else:
+        valid = np.asarray(valid)
+        if valid.dtype != np.dtype('bool') or valid.shape != (M,T):
+            raise ValueError('Validity must be a boolean (tracks, frames) array')
+        if np.any(valid & ~finite):
+            raise ValueError('A visible position is not finite')
+    return X, times, valid
+
+
+def audit(reference, reconstructed, valid, epsilon):
+    """Fresh Euclidean errors on visible original samples (no curve-time claim)."""
+    if np.shape(reference) != np.shape(reconstructed) or np.shape(valid) != np.shape(reference)[:2]:
+        raise ValueError('Audit shapes differ')
+    a = np.asarray(reference)[valid].astype(np.float64)
+    b = np.asarray(reconstructed)[valid].astype(np.float64)
+    error = np.hypot.reduce(a-b,axis=1)
+    if len(error):
+        maximum = float(np.max(error))
+        rms = float(maximum*np.sqrt(np.mean((error/maximum)**2))) if maximum else 0.0
+        p99 = float(np.percentile(error, 99))
+    else:
+        maximum = rms = p99 = 0.0
+    return dict(max_error=maximum, rms_error=rms, p99_error=p99,
+                passed=bool(np.all(np.isfinite(error)) and maximum <= epsilon),
+                visible_samples=int(len(error)))
+
+
+def _backend(method):
+    if method == 'coverage-subset':
+        from . import coverage
+        return coverage
+    if method == 'grouped-sparse':
+        from . import grouped_sparse
+        return grouped_sparse
+    if method == 'rigid-groups':
+        from . import rigid_groups
+        return rigid_groups
+    if method in SPATIOTEMPORAL or method=='spatial-anchors-blend':
+        if method.startswith('spatial-anchors'):
+            from . import spatial_anchors
+            return spatial_anchors
+        if method=='spatial-basis':
+            from . import spatial_basis
+            return spatial_basis
+        from . import affine_field
+        return affine_field
+    if method in BASELINES:
+        return baselines
+    if method in EXTRA:
+        from . import predictive_extra
+        return predictive_extra
+    if method in ZFP_TUNED:
+        from . import zfp_tuned
+        return zfp_tuned
+    if method == 'dp-mixed-lp':
+        from . import temporal_lp
+        return temporal_lp
+    if method in TEMPORAL:
+        from . import temporal
+        return temporal
+    if method in TRANSFORMS:
+        from . import transforms
+        return transforms
+    raise ValueError('Unknown trajectory method: '+str(method))
+
+
+def encode(X, times=None, valid=None, epsilon=0.5, method='delta2', *, threads=1,
+           max_work_bytes=DEFAULT_WORK_BYTES, verify=True, **options):
+    """Encode one bounded packet. CLI streams packets for arbitrarily many tracks.
+
+    Error is max Euclidean distance at visible original sample times. Invalid
+    coordinates are intentionally absent. ``verify=False`` requires the caller
+    to perform a fresh decode and audit, as the benchmark does.
+    """
+    if not isinstance(threads, int) or isinstance(threads, bool) or not 1 <= threads <= 8:
+        raise ValueError('threads must be an integer in [1,8]')
+    if not isinstance(max_work_bytes, int) or max_work_bytes < (1 << 20):
+        raise ValueError('max_work_bytes must be an integer of at least 1 MiB')
+    # Check sizes before allocating finite masks or converted copies.
+    shape = np.shape(X)
+    need = workspace_bound(shape, method)
+    if method in TEMPORAL and options.get('storage_layout','absolute') != 'absolute':
+        need += math.prod(shape)*256
+    if options.get('drop_fraction',0):
+        need += math.prod(shape)*384
+    if need > max_work_bytes:
+        raise MemoryError(f'Estimated packet workspace {need} exceeds budget {max_work_bytes}; stream smaller track batches')
+    if not np.isfinite(epsilon) or epsilon <= 0:
+        raise ValueError('epsilon must be positive and finite')
+    X,times,valid = _inputs(X,times,valid)
+    drop_fraction = options.pop('drop_fraction', 0.)
+    if (not isinstance(drop_fraction,(int,float,np.number)) or isinstance(drop_fraction,(bool,np.bool_))
+            or not np.isfinite(drop_fraction) or not 0 <= drop_fraction <= .25):
+        raise ValueError('drop_fraction must be finite and in [0,0.25]')
+    if drop_fraction:
+        from . import coverage
+        packet = coverage.encode_subset(X,times,valid,float(epsilon),method,
+                                        drop_fraction=float(drop_fraction),threads=threads,
+                                        max_work_bytes=max_work_bytes,encode_options=options)
+        if verify:
+            restored = decode(packet,max_work_bytes=max_work_bytes,threads=threads)
+            if np.any(restored.valid & ~valid) or not audit(X,restored.positions,restored.valid,float(epsilon))['passed']:
+                raise ValueError('Coverage packet failed retained-source audit')
+        return packet
+    if method == 'auto-grouped':
+        max_trials = options.pop('max_trials', 6)
+        if type(max_trials) is not int or not 1 <= max_trials <= 6 or options:
+            raise ValueError('auto-grouped accepts max_trials in [1,6]')
+        # Exact complete packets compete; the old automatic selector remains
+        # an unchanged witness, so new storage/model overhead cannot regress it.
+        profiles = (
+            ('auto-spatiotemporal', {}),
+            ('greedy-mixed', {'storage_layout':'auto'}),
+            ('grouped-sparse', {'storage_layout':'auto', 'ordering_mode':'motion'}),
+            ('grouped-sparse', {'storage_layout':'auto', 'ordering_mode':'plas'}),
+            ('rigid-groups', {'ordering':'motion'}),
+            ('rigid-groups', {'ordering':'plas'}),
+        )
+        best = None
+        for candidate, profile in profiles[:max_trials]:
+            try:
+                packet = encode(X,times,valid,epsilon,candidate,threads=threads,
+                                max_work_bytes=max_work_bytes,verify=True,**profile)
+            except (ValueError,MemoryError,FloatingPointError,OverflowError):
+                continue
+            if best is None or len(packet) < len(best):
+                best = packet
+        if best is None:
+            raise ValueError('No grouped compression candidate satisfied the contract')
+        return best
+    if method=='auto-spatiotemporal':
+        candidates=tuple(options.pop('candidates',('delta','field-predict','greedy-mixed','spatial-anchors','affine-field','spatial-basis')))
+        default_options={'spatial-anchors':dict(anchor_counts=(1,),selectors=('motion',),blend=False)}
+        candidate_options=options.pop('candidate_options',{m:default_options[m] for m in candidates if m in default_options})
+        allowed=set(BASELINES+TEMPORAL+SPATIOTEMPORAL+GROUPED)
+        if (options or not 1<=len(candidates)<=7 or len(set(candidates))!=len(candidates)
+                or any(m not in allowed for m in candidates) or not isinstance(candidate_options,dict)
+                or any(k not in candidates or not isinstance(v,dict) for k,v in candidate_options.items())):
+            raise ValueError('Invalid bounded spatiotemporal candidate profile')
+        best=None
+        for candidate in candidates:
+            try:
+                packet=encode(X,times,valid,epsilon,candidate,threads=threads,max_work_bytes=max_work_bytes,
+                              verify=True,**candidate_options.get(candidate,{}))
+            except (ValueError,MemoryError,FloatingPointError,OverflowError):
+                continue
+            if best is None or len(packet)<len(best):best=packet
+        if best is None:
+            best=encode(X,times,valid,epsilon,'raw-zstd',threads=threads,
+                        max_work_bytes=max_work_bytes,verify=True)
+        # The selected codec's exact packet is returned, so selector metadata
+        # cannot erase a measured gain. Profiles/trial time live in run evidence.
+        return best
+    backend = _backend(method)
+    storage_layout = options.pop('storage_layout', 'absolute')
+    if storage_layout not in ('absolute','auto','absolute-shuffle','delta','delta-shuffle','spatial-delta','spatial-delta-shuffle'):
+        raise ValueError('Unknown temporal storage layout')
+    if storage_layout != 'absolute' and method not in TEMPORAL + ('grouped-sparse',):
+        raise ValueError('Storage layouts require a temporal or grouped-sparse codec')
+    if storage_layout.startswith('spatial-') and method != 'grouped-sparse':
+        raise ValueError('Spatial control prediction requires grouped-sparse ordering')
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(limits=1):
+        kwargs = dict(options)
+        if method in TRANSFORMS or method in TEMPORAL or method in EXTRA or method in ZFP_TUNED or method in SPATIOTEMPORAL or method in GROUPED or method=='spatial-anchors-blend' or method == 'dp-mixed-lp':
+            kwargs['max_work_bytes'] = max_work_bytes
+        if method in TEMPORAL or method in SPATIOTEMPORAL or method in GROUPED or method=='spatial-anchors-blend' or method == 'dp-mixed-lp':
+            kwargs['threads'] = threads
+            if method in TEMPORAL or method == 'dp-mixed-lp':
+                kwargs.setdefault('quantization_ratio',1.0)
+        arrays, details = backend.encode(X,times,valid,float(epsilon),method=method,**kwargs)
+    if any(name.startswith('_') for name in arrays):
+        raise ValueError('Backend used a reserved array name')
+    arrays = dict(arrays, _times=times, _valid=np.packbits(valid.ravel(),bitorder='little'))
+    metadata = dict(schema=1,method=method,shape=list(X.shape),dtype=X.dtype.str,
+                    epsilon=float(epsilon),details=details)
+    blob = container.pack(arrays,metadata,compression='none' if method=='raw' else 'zstd',level=3)
+    if storage_layout != 'absolute':
+        from . import temporal_layout
+        layout_valid = valid[arrays['track_order']] if details.get('track_ordered') else valid
+        found = storage_layout == 'auto'
+        for name, candidate_arrays, candidate_details in temporal_layout.layout_candidates(
+                arrays, details, layout_valid, max_work_bytes=max_work_bytes):
+            if storage_layout != 'auto' and name != storage_layout:
+                continue
+            candidate_meta = dict(metadata, details=candidate_details)
+            packet = container.pack(candidate_arrays,candidate_meta,compression='zstd',level=3)
+            if storage_layout != 'auto' or len(packet) < len(blob):
+                blob = packet
+            found = True
+        if not found:
+            # Unrepresentable integer differences retain the safe original.
+            blob = container.pack(arrays,metadata,compression='zstd',level=3)
+    if verify:
+        restored = decode(blob,max_work_bytes=max_work_bytes,threads=threads)
+        measured = audit(X,restored.positions,valid,float(epsilon))
+        if not measured['passed']:
+            raise ValueError(f'Decoded error {measured["max_error"]} exceeds epsilon {epsilon}')
+    return blob
+
+
+def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
+    """Decode a bounded packet, validating size before allocating output arrays."""
+    if not isinstance(threads,int) or not 1 <= threads <= 8:
+        raise ValueError('threads must be in [1,8]')
+    info = container.packet_info(blob)
+    meta = info['metadata']
+    if not isinstance(meta,dict) or meta.get('schema') != 1:
+        raise ValueError('Unsupported trajectory schema')
+    if not isinstance(meta.get('details'),dict):
+        raise ValueError('Malformed trajectory backend metadata')
+    shape = _shape(meta['shape'])
+    method = meta['method']
+    if meta.get('details',{}).get('shape') != list(shape):
+        raise ValueError('Backend dimensions differ from packet dimensions')
+    if method == 'coverage-subset' and (meta['details'].get('epsilon') != meta.get('epsilon')
+            or meta['details'].get('source_dtype') != meta.get('dtype')
+            or meta['details'].get('coverage') != meta.get('coverage')):
+        raise ValueError('Coverage summary differs from outer packet contract')
+    need = workspace_bound(shape,method)
+    if method in TEMPORAL and 'storage_layout' in meta.get('details',{}):
+        need += math.prod(shape)*256
+    if need > max_work_bytes:
+        raise MemoryError('Decoded packet exceeds working-memory budget')
+    dtype = np.dtype(meta['dtype'])
+    if dtype not in (np.dtype('float32'),np.dtype('float64')):
+        raise ValueError('Unsupported position dtype')
+    arrays,meta = container.unpack(blob,max_bytes=max_work_bytes)
+    M,T,D = shape
+    packed = arrays.pop('_valid')
+    times = arrays.pop('_times')
+    if packed.dtype != np.uint8 or packed.shape != ((M*T+7)//8,):
+        raise ValueError('Malformed visibility array')
+    if times.dtype != np.dtype('<f8') or times.shape != (T,) or not np.all(np.isfinite(times)) or not np.all(np.diff(times)>0):
+        raise ValueError('Malformed timestamp array')
+    valid = np.unpackbits(packed,bitorder='little',count=M*T).reshape(M,T).astype(bool)
+    from threadpoolctl import threadpool_limits
+    with threadpool_limits(limits=1):
+        kwargs = dict(max_work_bytes=max_work_bytes,threads=threads) if method in TEMPORAL or method in SPATIOTEMPORAL or method in GROUPED or method in ('coverage-subset','spatial-anchors-blend','dp-mixed-lp') else {}
+        positions = _backend(method).decode(arrays,meta['details'],times,valid,**kwargs)
+    if np.shape(positions) != shape:
+        raise ValueError('Backend decoded incorrect dimensions')
+    with np.errstate(over='ignore',invalid='ignore'):
+        positions = np.asarray(positions,dtype=dtype)
+    if not np.all(np.isfinite(positions[valid])):
+        raise ValueError('Decoded visible positions are not finite')
+    positions[~valid] = np.nan
+    retained = (np.unpackbits(arrays['retained'],bitorder='little',count=M).astype(bool)
+                if method == 'coverage-subset' else None)
+    source_valid = (np.unpackbits(arrays['source_valid'],bitorder='little',count=M*T).reshape(M,T).astype(bool)
+                    if method == 'coverage-subset' else None)
+    return TrajectoryRecord(positions,times,valid,meta,retained,source_valid)

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GrowFields · Baked motion / compression study</title>
+  <link rel="stylesheet" href="./growfields.css">
+</head>
+<body>
+  <header class="masthead"><a class="brand" href="#viewer"><span class="brand-icon" aria-hidden="true">⌁</span>GrowFields<span> / baked motion</span></a><div class="masthead-right"><span class="engine-badge" id="engine">WEBGL2</span><a href="https://joaquin-gajardo.github.io/growfields/" target="_blank" rel="noopener">Original project ↗</a></div></header>
+  <main class="workspace" id="viewer">
+    <aside class="sidebar">
+      <span class="eyebrow">A TRAJECTORY COMPRESSION STUDY</span>
+      <h1>Growth,<br><em>ready to play.</em></h1>
+      <p class="intro">Baked point trajectories, reconstructed from compressed records in your browser.</p>
+      <div class="source-status" id="source-status">Waiting for a verified trajectory bundle.</div>
+      <h2 id="sequence-name">No sequence loaded</h2>
+      <div class="source-description" id="source-description">The demo will identify its actual data source, sampling and units here. It does not substitute a procedural plant for a released model result.</div>
+      <label class="open-button" for="bundle-file">Open browser bundle <span aria-hidden="true">＋</span></label><input id="bundle-file" type="file" accept=".btrj,.bin" hidden>
+      <div class="section-rule"></div>
+      <div class="section-heading"><span class="eyebrow">01 / REPRESENTATION</span><span class="small-badge" id="codec-name">—</span></div>
+      <div class="modes" role="group" aria-label="Position representation"><button class="active" data-mode="decoded" aria-pressed="true">Decoded</button><button data-mode="raw" aria-pressed="false" disabled>Baked</button><button data-mode="overlay" aria-pressed="false" disabled>Overlay</button><button data-mode="error" aria-pressed="false" disabled>Error</button></div>
+      <p class="micro" id="mode-note">Decoded positions come from the encoded browser bundle. Original baked positions are optional comparison data.</p>
+      <label class="field-label" for="error-scale">Comparison displacement</label><select id="error-scale" disabled><option value="1">Actual scale · 1×</option><option value="10">Magnify difference · 10×</option><option value="100">Magnify difference · 100×</option></select>
+      <div class="section-rule"></div>
+      <span class="eyebrow">02 / DISPLAY</span>
+      <div class="control-row"><label for="point-cap">Points per frame</label><select id="point-cap"><option>2000</option><option selected>5000</option><option>10000</option><option>20000</option></select></div>
+      <div class="control-row"><label for="interpolation">Playback</label><select id="interpolation" disabled><option value="spline" selected>Stored spline</option><option value="samples">Baked samples</option></select></div>
+      <div class="range-label"><label for="trail">History</label><output id="trail-value">8 samples</output></div><input id="trail" type="range" min="0" max="120" value="8">
+      <div class="range-label"><label for="point-size">Point radius</label><output id="point-size-value">2 px</output></div><input id="point-size" type="range" min="1" max="6" step="0.5" value="2">
+      <label class="check"><input id="show-grid" type="checkbox" checked> Reference plane</label><label class="check"><input id="show-trails" type="checkbox" checked> Trajectory trails</label><label class="check"><input id="loop" type="checkbox" checked> Loop growth</label>
+      <button id="reset" class="secondary-button">Reset view <span aria-hidden="true">⌖</span></button>
+      <div class="section-rule"></div><span class="eyebrow">ORGAN IDENTITIES</span><div id="organ-legend" class="organ-legend"><span class="micro">Colours follow the source organ labels.</span></div>
+    </aside>
+    <section class="main-panel" aria-label="WebGL trajectory view">
+      <div class="viewer-header"><div><span class="eyebrow">BAKED TRAJECTORIES · STABLE POINT IDENTITIES</span><h2 id="view-title">A field in motion.</h2></div><span class="view-tag" id="view-tag">DECODED</span></div>
+      <div class="canvas-wrap" id="canvas-wrap"><canvas id="scene" tabindex="0" aria-label="WebGL plant trajectories. Drag to rotate, shift-drag to pan, scroll to zoom. Space toggles playback; arrow keys step through samples."></canvas><div id="empty" class="empty"><span class="empty-icon" aria-hidden="true">⌁</span><h3>Bring the baked trajectories.</h3><p>Open a browser bundle, or load the packaged study.</p></div><div id="loading" class="loading" hidden><span></span>Decoding trajectory records…</div><div class="view-hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</div><div class="axis-legend" aria-hidden="true"><span>X</span><span>Y</span><span>Z</span></div></div>
+      <div class="playback"><button id="play" class="play" aria-label="Play growth" disabled>▶</button><div class="timeline"><div class="time-label"><span id="time-label">Time —</span><span id="frame-label">Sample —</span></div><input id="time" type="range" min="0" max="0" value="0" disabled aria-label="Growth sample"><div class="time-ends"><span id="time-start">—</span><span id="time-end">—</span></div></div><label class="speed-label" for="speed">SPEED<select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label></div>
+      <div class="viewer-bottom"><span id="render-info">Bounded preview · no remote rendering service</span><span id="cycle-note">1× = one interval in 12 seconds</span></div>
+      <p id="spline-note" class="micro">Spline playback; accuracy is audited at baked samples.</p>
+      <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+      <section class="storage-section" aria-label="Measured storage and fidelity"><div class="storage-heading"><div><span class="eyebrow">03 / STORAGE + FIDELITY</span><h2>What did we actually save?</h2></div><span id="measurement-badge" class="small-badge">AWAITING MEASUREMENTS</span></div><div class="metric-grid"><div class="metric"><span>Baked position records</span><strong id="raw-bytes">—</strong><small id="raw-detail">XYZ + visibility + timestamps</small></div><div class="metric featured"><span>Compressed native archive</span><strong id="native-bytes">—</strong><small id="ratio">Measured on the same trajectories</small></div><div class="metric"><span>Browser playback bundle</span><strong id="browser-bytes">—</strong><small id="download-detail">Comparison download shown separately</small></div></div><div class="fidelity-grid"><div><span>Maximum position error</span><strong id="max-error">—</strong></div><div><span>RMS position error</span><strong id="rms-error">—</strong></div><div><span>Position budget ε</span><strong id="epsilon">—</strong></div><div><span>Tracks / samples retained</span><strong id="coverage">—</strong></div></div><p class="measurement-note" id="measurement-note">Storage and error values will come from the same audited bake. This page does not infer a GrowFields compression gain from unrelated trajectories.</p></section>
+    </section>
+  </main>
+  <footer><div><span class="eyebrow">SOURCE + SCOPE</span><p id="provenance-note">GrowFields by Gajardo et al. models plant growth with organ-conditioned neural fields. This independent playback study concerns baked trajectories and their storage, rather than reproducing the paper's training or evaluation.</p></div><p><a href="https://joaquin-gajardo.github.io/growfields/" target="_blank" rel="noopener">GrowFields project ↗</a><a href="https://github.com/Joaquin-Gajardo/growfields" target="_blank" rel="noopener">Author code ↗</a><span id="resource-note">WebGL2 · ≤20,000 points/frame · ≤65,536 trail segments · ≤30 fps</span></p></footer>
+  <script type="module" src="./growfields.js"></script>
+</body>
+</html>

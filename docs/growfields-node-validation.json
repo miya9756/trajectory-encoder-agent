@@ -1,0 +1,17 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "test": "player.test.mjs",
+      "returncode": 0
+    },
+    {
+      "test": "browser-codec.test.mjs",
+      "returncode": 0
+    },
+    {
+      "test": "growfields-webgl.test.mjs",
+      "returncode": 0
+    }
+  ]
+}

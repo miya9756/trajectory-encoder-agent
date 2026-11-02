@@ -1,0 +1,2074 @@
+{
+  "calibration_only": true,
+  "profile_totals": [
+    {
+      "bytes": 334353,
+      "cpu_byte_pareto": true,
+      "encode_cpu_seconds": 3.8399269999999994,
+      "encode_seconds": 3.84033262450248,
+      "model_trials_per_block": 4,
+      "profile": "default4"
+    },
+    {
+      "bytes": 334354,
+      "cpu_byte_pareto": false,
+      "encode_cpu_seconds": 4.583025999999993,
+      "encode_seconds": 4.583401538897306,
+      "model_trials_per_block": 5,
+      "profile": "rank8-5"
+    },
+    {
+      "bytes": 333872,
+      "cpu_byte_pareto": true,
+      "encode_cpu_seconds": 6.133234999999992,
+      "encode_seconds": 6.133913860656321,
+      "model_trials_per_block": 7,
+      "profile": "two-budgets7"
+    },
+    {
+      "bytes": 334355,
+      "cpu_byte_pareto": false,
+      "encode_cpu_seconds": 5.932288999999994,
+      "encode_seconds": 5.933175030630082,
+      "model_trials_per_block": 7,
+      "profile": "two-weight-types7"
+    },
+    {
+      "bytes": 333875,
+      "cpu_byte_pareto": false,
+      "encode_cpu_seconds": 10.296761999999998,
+      "encode_seconds": 10.298400877974927,
+      "model_trials_per_block": 13,
+      "profile": "combined13"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "default4",
+      "options": {
+        "basis_method": "greedy-mixed",
+        "block_size": 128,
+        "model_error_factors": [
+          0.5
+        ],
+        "ranks": [
+          1,
+          2,
+          4
+        ],
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ],
+        "seed_quantization_ratio": 1.0,
+        "weight_modes": [
+          "int16"
+        ]
+      },
+      "options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "total_model_trials_per_block": 4
+    },
+    {
+      "id": "rank8-5",
+      "options": {
+        "basis_method": "greedy-mixed",
+        "block_size": 128,
+        "model_error_factors": [
+          0.5
+        ],
+        "ranks": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ],
+        "seed_quantization_ratio": 1.0,
+        "weight_modes": [
+          "int16"
+        ]
+      },
+      "options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "total_model_trials_per_block": 5
+    },
+    {
+      "id": "two-budgets7",
+      "options": {
+        "basis_method": "greedy-mixed",
+        "block_size": 128,
+        "model_error_factors": [
+          0.25,
+          0.5
+        ],
+        "ranks": [
+          1,
+          2,
+          4
+        ],
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ],
+        "seed_quantization_ratio": 1.0,
+        "weight_modes": [
+          "int16"
+        ]
+      },
+      "options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "total_model_trials_per_block": 7
+    },
+    {
+      "id": "two-weight-types7",
+      "options": {
+        "basis_method": "greedy-mixed",
+        "block_size": 128,
+        "model_error_factors": [
+          0.5
+        ],
+        "ranks": [
+          1,
+          2,
+          4
+        ],
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ],
+        "seed_quantization_ratio": 1.0,
+        "weight_modes": [
+          "int16",
+          "float32"
+        ]
+      },
+      "options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "total_model_trials_per_block": 7
+    },
+    {
+      "id": "combined13",
+      "options": {
+        "basis_method": "greedy-mixed",
+        "block_size": 128,
+        "model_error_factors": [
+          0.25,
+          0.5
+        ],
+        "ranks": [
+          1,
+          2,
+          4
+        ],
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ],
+        "seed_quantization_ratio": 1.0,
+        "weight_modes": [
+          "int16",
+          "float32"
+        ]
+      },
+      "options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "total_model_trials_per_block": 13
+    }
+  ],
+  "protocol": "All6 old calibration files/all tracks/all valid samples; frozen middle epsilon per dataset. One global profile minimizes SUM of actual complete level3 Zstd packet bytes. Any failure disqualifies the profile. Exact byte ties prefer fewer allowed model trials, then profile ID. Encoding timings include every internal model/residual trial; single warm measurement per row, exploratory timing only. Pareto CPU/bytes is diagnostic, not an alternate selection rule.",
+  "resource_limits": {
+    "active_cpu_cores": 1,
+    "address_space_bytes": 2147483648,
+    "blas_threads": 1,
+    "codec_threads": 1,
+    "cpu_affinity": [
+      14
+    ],
+    "cpu_seconds": 280,
+    "max_packet_work_bytes": 268435456,
+    "wall_seconds": 280
+  },
+  "resource_observed": {
+    "cpu_seconds": 50.042987000000004,
+    "max_rss_bytes": 404275200,
+    "seconds": 50.07425136305392
+  },
+  "rows": [
+    {
+      "active_tracks": 822,
+      "bytes": 115383,
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "decode_cpu_seconds": 0.027581999999995332,
+      "decode_seconds": 0.027587472926825285,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 1.738657,
+      "encode_seconds": 1.7387974779121578,
+      "epsilon": 0.01,
+      "frames": 300,
+      "full_operation_seconds": 1.7859903769567609,
+      "header_bytes": 893,
+      "max_error": 0.009499634500231263,
+      "mode_histogram": {
+        "residual:greedy-mixed": 7
+      },
+      "p99_error": 0.009093795386982921,
+      "packet_sha256": "75bf8a10d29a03ce6ef7d9b6fee14c571f265ecc27b8de64b118d6289ff6a504",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "rms_error": 0.004713931293432868,
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "shared_basis_curves": 20,
+      "shared_model_blocks": 7,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 21,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "status": "pass",
+      "tracks": 825,
+      "uncompressed_payload_bytes": 366079,
+      "units": "meters",
+      "visible_samples": 160066,
+      "zero_tracks": 2
+    },
+    {
+      "active_tracks": 822,
+      "bytes": 115383,
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "decode_cpu_seconds": 0.02771900000000116,
+      "decode_seconds": 0.027725324034690857,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 2.144043,
+      "encode_seconds": 2.1442048749886453,
+      "epsilon": 0.01,
+      "frames": 300,
+      "full_operation_seconds": 2.1914559439755976,
+      "header_bytes": 893,
+      "max_error": 0.009499634500231263,
+      "mode_histogram": {
+        "residual:greedy-mixed": 7
+      },
+      "p99_error": 0.009093795386982921,
+      "packet_sha256": "1a9164085c6d50c0cee62b9136c0ba8a72c1baa17ea13397e158052edfd39d9b",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "rms_error": 0.004713931293432868,
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "shared_basis_curves": 20,
+      "shared_model_blocks": 7,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 28,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "status": "pass",
+      "tracks": 825,
+      "uncompressed_payload_bytes": 366079,
+      "units": "meters",
+      "visible_samples": 160066,
+      "zero_tracks": 2
+    },
+    {
+      "active_tracks": 822,
+      "bytes": 115383,
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "decode_cpu_seconds": 0.027393,
+      "decode_seconds": 0.02739774202927947,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 2.8979970000000037,
+      "encode_seconds": 2.8982633389532566,
+      "epsilon": 0.01,
+      "frames": 300,
+      "full_operation_seconds": 2.9447820712812245,
+      "header_bytes": 893,
+      "max_error": 0.009499634500231263,
+      "mode_histogram": {
+        "residual:greedy-mixed": 7
+      },
+      "p99_error": 0.009093795386982921,
+      "packet_sha256": "7e4fe43a3dd34d0493ba12977d129b58885d05e87f566b7ec2af2e808dda8d97",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "rms_error": 0.004713931293432868,
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "shared_basis_curves": 20,
+      "shared_model_blocks": 7,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 42,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "status": "pass",
+      "tracks": 825,
+      "uncompressed_payload_bytes": 366079,
+      "units": "meters",
+      "visible_samples": 160066,
+      "zero_tracks": 2
+    },
+    {
+      "active_tracks": 822,
+      "bytes": 115383,
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "decode_cpu_seconds": 0.02746400000000193,
+      "decode_seconds": 0.02747100591659546,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 2.7813010000000027,
+      "encode_seconds": 2.7816159478388727,
+      "epsilon": 0.01,
+      "frames": 300,
+      "full_operation_seconds": 2.8272397690452635,
+      "header_bytes": 893,
+      "max_error": 0.009499634500231263,
+      "mode_histogram": {
+        "residual:greedy-mixed": 7
+      },
+      "p99_error": 0.009093795386982921,
+      "packet_sha256": "7e4fe43a3dd34d0493ba12977d129b58885d05e87f566b7ec2af2e808dda8d97",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "rms_error": 0.004713931293432868,
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "shared_basis_curves": 20,
+      "shared_model_blocks": 7,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 42,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "status": "pass",
+      "tracks": 825,
+      "uncompressed_payload_bytes": 366079,
+      "units": "meters",
+      "visible_samples": 160066,
+      "zero_tracks": 2
+    },
+    {
+      "active_tracks": 822,
+      "bytes": 115383,
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "decode_cpu_seconds": 0.027206999999997095,
+      "decode_seconds": 0.027211755979806185,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 4.987109,
+      "encode_seconds": 4.9881579941138625,
+      "epsilon": 0.01,
+      "frames": 300,
+      "full_operation_seconds": 5.0334357330575585,
+      "header_bytes": 893,
+      "max_error": 0.009499634500231263,
+      "mode_histogram": {
+        "residual:greedy-mixed": 7
+      },
+      "p99_error": 0.009093795386982921,
+      "packet_sha256": "ae879807fbf23220f4c43f797f7507289a6fcc6f9e6a2a6de655928266ce12c6",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "05ec85853d0a69b34f4163c18098bdcc923d5bc848a721c3152d7cf81374729f",
+      "rms_error": 0.004713931293432868,
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "shared_basis_curves": 20,
+      "shared_model_blocks": 7,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 84,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "status": "pass",
+      "tracks": 825,
+      "uncompressed_payload_bytes": 366079,
+      "units": "meters",
+      "visible_samples": 160066,
+      "zero_tracks": 2
+    },
+    {
+      "active_tracks": 154,
+      "bytes": 13501,
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "decode_cpu_seconds": 0.006578000000004636,
+      "decode_seconds": 0.006582201924175024,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.682029,
+      "encode_seconds": 0.6821622648276389,
+      "epsilon": 0.01,
+      "frames": 199,
+      "full_operation_seconds": 0.6943413917906582,
+      "header_bytes": 885,
+      "max_error": 0.009981972793479175,
+      "mode_histogram": {
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.008706719702106718,
+      "packet_sha256": "a92567fc31c4e47bdffd1529d2d23755ec075494c7a3e73cbd74735945a4f446",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "rms_error": 0.004181303660998102,
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 6,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "status": "pass",
+      "tracks": 256,
+      "uncompressed_payload_bytes": 47225,
+      "units": "meters",
+      "visible_samples": 50835,
+      "zero_tracks": 102
+    },
+    {
+      "active_tracks": 154,
+      "bytes": 13501,
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "decode_cpu_seconds": 0.0062769999999972015,
+      "decode_seconds": 0.006281631998717785,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.7182940000000002,
+      "encode_seconds": 0.718397140968591,
+      "epsilon": 0.01,
+      "frames": 199,
+      "full_operation_seconds": 0.7302071889862418,
+      "header_bytes": 885,
+      "max_error": 0.009981972793479175,
+      "mode_histogram": {
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.008706719702106718,
+      "packet_sha256": "f78118ea6dda18a62c4e25d5da606eb544c84b4c5beade02fe8462eb39f449c7",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "rms_error": 0.004181303660998102,
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 8,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "status": "pass",
+      "tracks": 256,
+      "uncompressed_payload_bytes": 47225,
+      "units": "meters",
+      "visible_samples": 50835,
+      "zero_tracks": 102
+    },
+    {
+      "active_tracks": 154,
+      "bytes": 13082,
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "decode_cpu_seconds": 0.006196000000002755,
+      "decode_seconds": 0.006199508905410767,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.8487839999999949,
+      "encode_seconds": 0.8489166218787432,
+      "epsilon": 0.01,
+      "frames": 199,
+      "full_operation_seconds": 0.8604038790799677,
+      "header_bytes": 886,
+      "max_error": 0.009981972793479175,
+      "mode_histogram": {
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.008490723237358002,
+      "packet_sha256": "a1286072fa51836a871354d5bc196e41e76a8ae4d4776030e61579d52b74280c",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "rms_error": 0.004150127904596905,
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 12,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "status": "pass",
+      "tracks": 256,
+      "uncompressed_payload_bytes": 45090,
+      "units": "meters",
+      "visible_samples": 50835,
+      "zero_tracks": 102
+    },
+    {
+      "active_tracks": 154,
+      "bytes": 13502,
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "decode_cpu_seconds": 0.006444000000001893,
+      "decode_seconds": 0.006447135005146265,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.8356939999999966,
+      "encode_seconds": 0.8357486678287387,
+      "epsilon": 0.01,
+      "frames": 199,
+      "full_operation_seconds": 0.847751724999398,
+      "header_bytes": 886,
+      "max_error": 0.009981972793479175,
+      "mode_histogram": {
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.008706719702106718,
+      "packet_sha256": "fdfb135e306d42afd47b1e7cabfb737927cfdf07de2a34939d8c0df0f7864aa9",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "rms_error": 0.004181303660998102,
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 12,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "status": "pass",
+      "tracks": 256,
+      "uncompressed_payload_bytes": 47225,
+      "units": "meters",
+      "visible_samples": 50835,
+      "zero_tracks": 102
+    },
+    {
+      "active_tracks": 154,
+      "bytes": 13082,
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "decode_cpu_seconds": 0.006210000000002935,
+      "decode_seconds": 0.006211923900991678,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 1.140221000000004,
+      "encode_seconds": 1.140385097824037,
+      "epsilon": 0.01,
+      "frames": 199,
+      "full_operation_seconds": 1.1518643428571522,
+      "header_bytes": 886,
+      "max_error": 0.009981972793479175,
+      "mode_histogram": {
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.008490723237358002,
+      "packet_sha256": "043caf1e077af7f6287075092756d67f5ab8b07bd90fcf7aaec4e023f999f052",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "3131bbe355f721bd4309397c62dec889192f497feefbe57b10cef6c30b5e3a7a",
+      "rms_error": 0.004150127904596905,
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 24,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "status": "pass",
+      "tracks": 256,
+      "uncompressed_payload_bytes": 45090,
+      "units": "meters",
+      "visible_samples": 50835,
+      "zero_tracks": 102
+    },
+    {
+      "active_tracks": 2039,
+      "bytes": 64640,
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008486999999995248,
+      "decode_seconds": 0.008490777108818293,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.35737900000000167,
+      "encode_seconds": 0.35740136867389083,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.3704674239270389,
+      "header_bytes": 884,
+      "max_error": 0.4747933886590803,
+      "mode_histogram": {
+        "residual:delta": 15,
+        "residual:greedy-mixed": 1
+      },
+      "p99_error": 0.4182019849669578,
+      "packet_sha256": "953acb07d305596374c1ac140883a334e142c9e831bfe458b82a37c7a125eff0",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "rms_error": 0.251197418859512,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 314970,
+      "units": "pixels",
+      "visible_samples": 35243,
+      "zero_tracks": 9
+    },
+    {
+      "active_tracks": 2039,
+      "bytes": 64640,
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008333000000000368,
+      "decode_seconds": 0.008335446938872337,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.43667399999999645,
+      "encode_seconds": 0.4366970593109727,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.4496262539178133,
+      "header_bytes": 884,
+      "max_error": 0.4747933886590803,
+      "mode_histogram": {
+        "residual:delta": 15,
+        "residual:greedy-mixed": 1
+      },
+      "p99_error": 0.4182019849669578,
+      "packet_sha256": "b4954fa6f6d1c0e0eaaeebec9ab6fdef4662f7760d836dc99878d58977b7086b",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "rms_error": 0.251197418859512,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 64,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 314970,
+      "units": "pixels",
+      "visible_samples": 35243,
+      "zero_tracks": 9
+    },
+    {
+      "active_tracks": 2039,
+      "bytes": 64640,
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008288000000000295,
+      "decode_seconds": 0.008291210979223251,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5992239999999924,
+      "encode_seconds": 0.5993091790005565,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.6122299409471452,
+      "header_bytes": 884,
+      "max_error": 0.4747933886590803,
+      "mode_histogram": {
+        "residual:delta": 15,
+        "residual:greedy-mixed": 1
+      },
+      "p99_error": 0.4182019849669578,
+      "packet_sha256": "0d42646f7a187e3efc65ead7a4b759d5333afad3e393140bedbb5ead1afd7c5d",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "rms_error": 0.251197418859512,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 314970,
+      "units": "pixels",
+      "visible_samples": 35243,
+      "zero_tracks": 9
+    },
+    {
+      "active_tracks": 2039,
+      "bytes": 64640,
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.00823899999999611,
+      "decode_seconds": 0.00824154494330287,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5833390000000023,
+      "encode_seconds": 0.5834000427275896,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.5961758741177619,
+      "header_bytes": 884,
+      "max_error": 0.4747933886590803,
+      "mode_histogram": {
+        "residual:delta": 15,
+        "residual:greedy-mixed": 1
+      },
+      "p99_error": 0.4182019849669578,
+      "packet_sha256": "0d42646f7a187e3efc65ead7a4b759d5333afad3e393140bedbb5ead1afd7c5d",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "rms_error": 0.251197418859512,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 314970,
+      "units": "pixels",
+      "visible_samples": 35243,
+      "zero_tracks": 9
+    },
+    {
+      "active_tracks": 2039,
+      "bytes": 64641,
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008379999999995391,
+      "decode_seconds": 0.00838317908346653,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 1.0594070000000002,
+      "encode_seconds": 1.0595218460075557,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 1.072531376965344,
+      "header_bytes": 885,
+      "max_error": 0.4747933886590803,
+      "mode_histogram": {
+        "residual:delta": 15,
+        "residual:greedy-mixed": 1
+      },
+      "p99_error": 0.4182019849669578,
+      "packet_sha256": "5de8d655e37ee683d62fea62f47a1a0df6a8c49c7018506972394f3be1635964",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "27287d43ebb634c50b4605a08994598fb2c02f8ab7fd4fda24306a6527b7163d",
+      "rms_error": 0.251197418859512,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 192,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 314970,
+      "units": "pixels",
+      "visible_samples": 35243,
+      "zero_tracks": 9
+    },
+    {
+      "active_tracks": 1812,
+      "bytes": 56452,
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.00790699999999589,
+      "decode_seconds": 0.007911473978310823,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.3441609999999997,
+      "encode_seconds": 0.3441899078898132,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.3564601195976138,
+      "header_bytes": 886,
+      "max_error": 0.4966726576742274,
+      "mode_histogram": {
+        "residual:delta": 16
+      },
+      "p99_error": 0.41894664887581656,
+      "packet_sha256": "bc564f47cfd2a7f42b4c56d815eb30e80bf0bd1b16675ce152cabce79dfb1e75",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "rms_error": 0.25119111082947626,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 298505,
+      "units": "pixels",
+      "visible_samples": 34583,
+      "zero_tracks": 236
+    },
+    {
+      "active_tracks": 1812,
+      "bytes": 56452,
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.007859000000003391,
+      "decode_seconds": 0.00786173390224576,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.4120810000000006,
+      "encode_seconds": 0.41210240591317415,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.4243621928617358,
+      "header_bytes": 886,
+      "max_error": 0.4966726576742274,
+      "mode_histogram": {
+        "residual:delta": 16
+      },
+      "p99_error": 0.41894664887581656,
+      "packet_sha256": "c9f7f8356c28092b9355eef3b3eb3c48d1818629d71b10ec420911ef916fffb1",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "rms_error": 0.25119111082947626,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 64,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 298505,
+      "units": "pixels",
+      "visible_samples": 34583,
+      "zero_tracks": 236
+    },
+    {
+      "active_tracks": 1812,
+      "bytes": 56452,
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.007874999999998522,
+      "decode_seconds": 0.007877633906900883,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5675050000000041,
+      "encode_seconds": 0.5675966157577932,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.5798729727976024,
+      "header_bytes": 886,
+      "max_error": 0.4966726576742274,
+      "mode_histogram": {
+        "residual:delta": 16
+      },
+      "p99_error": 0.41894664887581656,
+      "packet_sha256": "0fa2916dc4445b67a49fee81dbfde2525637fc3417d95e44625ac390634c6995",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "rms_error": 0.25119111082947626,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 298505,
+      "units": "pixels",
+      "visible_samples": 34583,
+      "zero_tracks": 236
+    },
+    {
+      "active_tracks": 1812,
+      "bytes": 56452,
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.007902000000001408,
+      "decode_seconds": 0.007905378006398678,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5542589999999947,
+      "encode_seconds": 0.5543227880261838,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.5665984279476106,
+      "header_bytes": 886,
+      "max_error": 0.4966726576742274,
+      "mode_histogram": {
+        "residual:delta": 16
+      },
+      "p99_error": 0.41894664887581656,
+      "packet_sha256": "0fa2916dc4445b67a49fee81dbfde2525637fc3417d95e44625ac390634c6995",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "rms_error": 0.25119111082947626,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 298505,
+      "units": "pixels",
+      "visible_samples": 34583,
+      "zero_tracks": 236
+    },
+    {
+      "active_tracks": 1812,
+      "bytes": 56453,
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.007824999999996862,
+      "decode_seconds": 0.007828776724636555,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.9861019999999954,
+      "encode_seconds": 0.9862501416355371,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.9984223679639399,
+      "header_bytes": 887,
+      "max_error": 0.4966726576742274,
+      "mode_histogram": {
+        "residual:delta": 16
+      },
+      "p99_error": 0.41894664887581656,
+      "packet_sha256": "b03c3c2e4a533549edc3342d268beab1ca63d718794987dd427bbf6a07cf61f5",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "10319b22afe81613a4d79cff1a20b26958d22c64cb5f3a417335d747585edcc5",
+      "rms_error": 0.25119111082947626,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 192,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 298505,
+      "units": "pixels",
+      "visible_samples": 34583,
+      "zero_tracks": 236
+    },
+    {
+      "active_tracks": 2048,
+      "bytes": 62753,
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008321999999999719,
+      "decode_seconds": 0.00832388224080205,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.38070899999999597,
+      "encode_seconds": 0.38073803717270494,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.39362042490392923,
+      "header_bytes": 884,
+      "max_error": 0.46525625675679483,
+      "mode_histogram": {
+        "residual:delta": 14,
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.4163536699335835,
+      "packet_sha256": "d840c84eb2ae5bb2bb89c59af8c19c5c0f68effb7980087997a3e43524ac1ca7",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "rms_error": 0.24400621208010653,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 342563,
+      "units": "pixels",
+      "visible_samples": 40670,
+      "zero_tracks": 0
+    },
+    {
+      "active_tracks": 2048,
+      "bytes": 62753,
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008563999999999794,
+      "decode_seconds": 0.008566325064748526,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.45712199999999825,
+      "encode_seconds": 0.4571480699814856,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.47030574129894376,
+      "header_bytes": 884,
+      "max_error": 0.46525625675679483,
+      "mode_histogram": {
+        "residual:delta": 14,
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.4163536699335835,
+      "packet_sha256": "f7edd1faba14fc903d1c8e3b6caf4603a1312eb15594c291e64f922c13dd3e32",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "rms_error": 0.24400621208010653,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 64,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 342563,
+      "units": "pixels",
+      "visible_samples": 40670,
+      "zero_tracks": 0
+    },
+    {
+      "active_tracks": 2048,
+      "bytes": 62753,
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008471999999997593,
+      "decode_seconds": 0.008473917841911316,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.6509149999999977,
+      "encode_seconds": 0.651001407764852,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.6640737848356366,
+      "header_bytes": 884,
+      "max_error": 0.46525625675679483,
+      "mode_histogram": {
+        "residual:delta": 14,
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.4163536699335835,
+      "packet_sha256": "cb4d88b6b082a58b85c51b16f56306cb468c4631c6d5db40d393bd80b3a9cd55",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "rms_error": 0.24400621208010653,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 342563,
+      "units": "pixels",
+      "visible_samples": 40670,
+      "zero_tracks": 0
+    },
+    {
+      "active_tracks": 2048,
+      "bytes": 62753,
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008456999999999937,
+      "decode_seconds": 0.008460022043436766,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.6298869999999965,
+      "encode_seconds": 0.6302207121625543,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 0.643261631950736,
+      "header_bytes": 884,
+      "max_error": 0.46525625675679483,
+      "mode_histogram": {
+        "residual:delta": 14,
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.4163536699335835,
+      "packet_sha256": "cb4d88b6b082a58b85c51b16f56306cb468c4631c6d5db40d393bd80b3a9cd55",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "rms_error": 0.24400621208010653,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 96,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 342563,
+      "units": "pixels",
+      "visible_samples": 40670,
+      "zero_tracks": 0
+    },
+    {
+      "active_tracks": 2048,
+      "bytes": 62754,
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "decode_cpu_seconds": 0.008572999999998387,
+      "decode_seconds": 0.008576129097491503,
+      "dimensions": 2,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 1.136254000000001,
+      "encode_seconds": 1.1363417822867632,
+      "epsilon": 0.5,
+      "frames": 24,
+      "full_operation_seconds": 1.1495289141312242,
+      "header_bytes": 885,
+      "max_error": 0.46525625675679483,
+      "mode_histogram": {
+        "residual:delta": 14,
+        "residual:greedy-mixed": 2
+      },
+      "p99_error": 0.4163536699335835,
+      "packet_sha256": "e52f6a92604bee55638c6ccfe8d9f6c15af5784d0d9670fca03889f27485b953",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "b584adfa52b5e5eacc83403fb7132ede7fe800d74a7c0ea34609220a36ddec31",
+      "rms_error": 0.24400621208010653,
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "shared_basis_curves": 0,
+      "shared_model_blocks": 0,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 192,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "status": "pass",
+      "tracks": 2048,
+      "uncompressed_payload_bytes": 342563,
+      "units": "pixels",
+      "visible_samples": 40670,
+      "zero_tracks": 0
+    },
+    {
+      "active_tracks": 298,
+      "bytes": 21624,
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "decode_cpu_seconds": 0.006553999999994176,
+      "decode_seconds": 0.006558937951922417,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.3369920000000022,
+      "encode_seconds": 0.33704356802627444,
+      "epsilon": 0.01,
+      "frames": 150,
+      "full_operation_seconds": 0.34795950073748827,
+      "header_bytes": 892,
+      "max_error": 0.009498550651119283,
+      "mode_histogram": {
+        "residual:greedy-mixed": 3
+      },
+      "p99_error": 0.009150564419901764,
+      "packet_sha256": "96fa84881ceb9f9afb6714fb2535db98ba1208aee8386d7118c3b1fb50ee3c5e",
+      "passed": true,
+      "profile": "default4",
+      "profile_options_sha256": "2025fa4ccd8428631f6203e2d8f402682b06385ac2894cbb69f1844583d80972",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "rms_error": 0.004910351967291337,
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "shared_basis_curves": 4,
+      "shared_model_blocks": 2,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 9,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "2": 2
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 4,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "status": "pass",
+      "tracks": 299,
+      "uncompressed_payload_bytes": 81148,
+      "units": "meters",
+      "visible_samples": 35193,
+      "zero_tracks": 1
+    },
+    {
+      "active_tracks": 298,
+      "bytes": 21625,
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "decode_cpu_seconds": 0.006534999999999513,
+      "decode_seconds": 0.006538334768265486,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.41481199999999774,
+      "encode_seconds": 0.414851987734437,
+      "epsilon": 0.01,
+      "frames": 150,
+      "full_operation_seconds": 0.42581706680357456,
+      "header_bytes": 893,
+      "max_error": 0.009498550651119283,
+      "mode_histogram": {
+        "residual:greedy-mixed": 3
+      },
+      "p99_error": 0.009150564419901764,
+      "packet_sha256": "78a1ac562b4eb5c69f92c43c6b5add114bbf8793db8625178b7ac9365c28b951",
+      "passed": true,
+      "profile": "rank8-5",
+      "profile_options_sha256": "9e6720a4dc38edf59d32a7cb64e4ca090e4afcf3da03a711da08ee75e9f6bd6e",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "rms_error": 0.004910351967291337,
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "shared_basis_curves": 4,
+      "shared_model_blocks": 2,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 12,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "2": 2
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 4,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "status": "pass",
+      "tracks": 299,
+      "uncompressed_payload_bytes": 81148,
+      "units": "meters",
+      "visible_samples": 35193,
+      "zero_tracks": 1
+    },
+    {
+      "active_tracks": 298,
+      "bytes": 21562,
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "decode_cpu_seconds": 0.006554999999998756,
+      "decode_seconds": 0.006559592206031084,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5688099999999991,
+      "encode_seconds": 0.5688266973011196,
+      "epsilon": 0.01,
+      "frames": 150,
+      "full_operation_seconds": 0.5798118347302079,
+      "header_bytes": 899,
+      "max_error": 0.009499913368225298,
+      "mode_histogram": {
+        "residual:greedy-mixed": 3
+      },
+      "p99_error": 0.009159037796956943,
+      "packet_sha256": "f7f4260ee86c4f6444b3f26a234acf396dfde6e84b26328521465a65803eba66",
+      "passed": true,
+      "profile": "two-budgets7",
+      "profile_options_sha256": "58742d953e1c4d68d4fc8a194448817db38fdf6e4760a2c9252ce5d42ed7ebdb",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "rms_error": 0.004887213992245586,
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 18,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "status": "pass",
+      "tracks": 299,
+      "uncompressed_payload_bytes": 81330,
+      "units": "meters",
+      "visible_samples": 35193,
+      "zero_tracks": 1
+    },
+    {
+      "active_tracks": 298,
+      "bytes": 21625,
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "decode_cpu_seconds": 0.006456000000007123,
+      "decode_seconds": 0.00645808782428503,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.5478090000000009,
+      "encode_seconds": 0.5478668720461428,
+      "epsilon": 0.01,
+      "frames": 150,
+      "full_operation_seconds": 0.5587226767092943,
+      "header_bytes": 893,
+      "max_error": 0.009498550651119283,
+      "mode_histogram": {
+        "residual:greedy-mixed": 3
+      },
+      "p99_error": 0.009150564419901764,
+      "packet_sha256": "1489bdc1858a88c6d951429f9d6d819ec200f230e4fd2570898041f7ca39a39b",
+      "passed": true,
+      "profile": "two-weight-types7",
+      "profile_options_sha256": "834f8e53018e23855f61ffeed9341317192c0f8e78a43f989053695939c8ea5c",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "rms_error": 0.004910351967291337,
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "shared_basis_curves": 4,
+      "shared_model_blocks": 2,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 18,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "2": 2
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 4,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "status": "pass",
+      "tracks": 299,
+      "uncompressed_payload_bytes": 81148,
+      "units": "meters",
+      "visible_samples": 35193,
+      "zero_tracks": 1
+    },
+    {
+      "active_tracks": 298,
+      "bytes": 21562,
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "decode_cpu_seconds": 0.006523999999998864,
+      "decode_seconds": 0.006526981946080923,
+      "dimensions": 3,
+      "dtype": "<f4",
+      "encode_cpu_seconds": 0.9876689999999968,
+      "encode_seconds": 0.9877440161071718,
+      "epsilon": 0.01,
+      "frames": 150,
+      "full_operation_seconds": 0.9986772467382252,
+      "header_bytes": 899,
+      "max_error": 0.009499913368225298,
+      "mode_histogram": {
+        "residual:greedy-mixed": 3
+      },
+      "p99_error": 0.009159037796956943,
+      "packet_sha256": "de9ded4a734fa135feaf39874fe1f34b9758f44a390e16570cca7155ff7be98f",
+      "passed": true,
+      "profile": "combined13",
+      "profile_options_sha256": "56fe98e8927792b0a38c22a05c0c5d66d2b24c3accdfe26dde54fdb229eb5f57",
+      "reference_positions_sha256": "d201fff97b4b15a1bf029a7abd1cc0fcee36411752f495da7c6108011612dc45",
+      "rms_error": 0.004887213992245586,
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "shared_basis_curves": 3,
+      "shared_model_blocks": 2,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "split": "calibration",
+      "stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 36,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "status": "pass",
+      "tracks": 299,
+      "uncompressed_payload_bytes": 81330,
+      "units": "meters",
+      "visible_samples": 35193,
+      "zero_tracks": 1
+    }
+  ],
+  "schema": 1,
+  "selected_options": {
+    "basis_method": "greedy-mixed",
+    "block_size": 128,
+    "model_error_factors": [
+      0.25,
+      0.5
+    ],
+    "ranks": [
+      1,
+      2,
+      4
+    ],
+    "residual_methods": [
+      "delta",
+      "greedy-mixed"
+    ],
+    "seed_quantization_ratio": 1.0,
+    "weight_modes": [
+      "int16"
+    ]
+  },
+  "selected_profile_id": "two-budgets7",
+  "separate_warmup": {
+    "cpu_seconds": 18.603712,
+    "seconds": 18.625436983071268
+  },
+  "source_hashes_unchanged": true,
+  "source_sha256": {
+    "_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "api.py": "18a314972cff106b8474718e4c0595252f612a947cbdb71e70864faf8d2203dc",
+    "baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "hybrid_common.py": "0bf0a1691bad9e7b1e4d6e932aceb6bc7595d01232c7a7305f0e7a022a6f7540",
+    "spatial_basis.py": "f6d30a555d62f461cdb4f95f83eec17c9e07a19c1c639636f57aa1d22f7afc8a",
+    "temporal.py": "7f6a89f15133a86a622bcb1684544c5881d5a6fabbe13bf8a021d47d099488df"
+  },
+  "status": "complete",
+  "versions": {
+    "numba": "0.64.0",
+    "numpy": "1.24.3",
+    "scipy": "1.11.1",
+    "threadpoolctl": "3.5.0",
+    "zstandard": "0.23.0"
+  }
+}

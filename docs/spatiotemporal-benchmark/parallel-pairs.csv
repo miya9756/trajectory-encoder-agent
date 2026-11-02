@@ -1,0 +1,3 @@
+dataset,decode_speedup_8_over_1,eight_thread_cpu_seconds,eight_thread_decode_seconds,eight_thread_encode_seconds,eight_thread_peak_rss_bytes,encode_speedup_8_over_1,epsilon,method,one_thread_cpu_seconds,one_thread_decode_seconds,one_thread_encode_seconds,one_thread_peak_rss_bytes,same_work_verified,split,units
+kubric,1.0028972672120315,5.108662999999894,1.4925653846003115,1.9682494914159179,217436160,1.0009786573890267,0.5,delta,5.119650000000065,1.4968897453509271,1.9701757333241403,217554944,True,million_scale,pixels
+kubric,0.9894480981572441,194.69541600000005,7.857419899664819,112.36030129808933,217436160,1.0846210954462778,0.5,spatial-anchors,131.25153699999996,7.774509176146239,121.86835307860747,217554944,True,million_scale,pixels

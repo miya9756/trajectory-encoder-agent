@@ -1,0 +1,14 @@
+{
+  "python_tests": 240,
+  "python_skipped_optional_zfp": 7,
+  "python_source_unchanged": true,
+  "browser_parser_tests": 8,
+  "browser_parser_passed": true,
+  "static_player_scrubbing_verified": true,
+  "native_trc_browser_open_verified": true,
+  "multipacket_float64_native_open_verified": true,
+  "portable_preview_preserves_global_ids_and_nonuniform_times": true,
+  "bounded_one_packet_browser_cache": true,
+  "static_html": "trajectory-web-player.html",
+  "native_server_loopback": true
+}

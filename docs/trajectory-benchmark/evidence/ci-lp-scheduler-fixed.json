@@ -1,0 +1,25 @@
+{
+  "base_array_bytes": 82,
+  "degrees": [
+    2
+  ],
+  "epsilon": 0.07,
+  "improved_and_audited": true,
+  "lp": {
+    "accepted": 1,
+    "calls": 6,
+    "optimal_calls": 6,
+    "replaced_arcs": 1,
+    "trials": 3,
+    "truncated": false
+  },
+  "lp_array_bytes": 61,
+  "max_error": 0.06589204588935632,
+  "max_rss_bytes": 338333696,
+  "milp_success": true,
+  "mode": "fixed",
+  "numpy": "2.4.6",
+  "scipy": "1.17.1",
+  "source_sha256": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+  "wall_seconds": 15.566128353122622
+}

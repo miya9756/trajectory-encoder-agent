@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+*.nb[ci]
+*.egg-info/
+build/
+dist/
+.venv/
+.cache/
+trajectory-agent-run/
+*.run/
+*.trc
+*.partial
+example-data/
+public/

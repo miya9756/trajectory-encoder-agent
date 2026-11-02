@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "exact_saved_model_replay": true,
+  "visible_positions": 236045,
+  "shape": [
+    2981,
+    97,
+    3
+  ],
+  "maximum_replay_difference": 0.0,
+  "birth_masks_and_organ_ids_verified": true,
+  "all_official_code_and_artifact_hashes_match": true,
+  "unit_interpretation": "original dataset coordinate units; consistent with mm but not explicitly calibrated in PLY metadata"
+}

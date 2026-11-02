@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Trajectory Encoder Agent · Player</title>
+  <link rel="stylesheet" href="./player.css">
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#player" aria-label="Trajectory Player home"><span class="brand-mark" aria-hidden="true">⌁</span><span>Trajectory<span class="brand-secondary"> / player</span></span></a>
+    <div class="header-right"><span class="local-badge"><i></i> LOCAL WORKSPACE</span><a href="#about">How it works ↗</a></div>
+  </header>
+  <main class="workspace" id="player">
+    <aside class="sidebar">
+      <div class="section-heading"><span class="eyebrow">01 / SOURCE</span><button id="refresh" class="icon-button" aria-label="Refresh archive list" title="Refresh archive list">↻</button></div>
+      <h1>Motion, unpacked.</h1>
+      <p class="intro">Explore encoded fields at their original sample times.</p>
+      <label class="field-label" for="archive">Available archives</label>
+      <select id="archive"><option value="">Connecting to local decoder…</option></select>
+      <div class="open-row"><button id="open-file" class="button primary" type="button">Open file <span aria-hidden="true">＋</span></button><input id="file" type="file" accept=".trc,.tview" hidden></div>
+      <p class="micro" id="connection">Native .trc files use the local Python server. Uploads ≤256 MiB; larger archives open from its directory. Portable .tview previews ≤8 MiB also open offline.</p>
+
+      <div class="divider"></div>
+      <span class="eyebrow">02 / VIEW WINDOW</span>
+      <div class="two-columns">
+        <div><label class="field-label" for="packet">Packet <span id="packet-count"></span></label><input id="packet" type="number" min="1" value="1" step="1" disabled></div>
+        <div><label class="field-label" for="max-tracks">Track cap</label><select id="max-tracks"><option>128</option><option selected>512</option><option>1024</option></select></div>
+      </div>
+      <div class="stats" id="stats">
+        <div><span>Archive size</span><strong id="stat-bytes">—</strong></div>
+        <div><span>Field / visible window</span><strong id="stat-tracks">—</strong></div>
+        <div><span>Frames · dimensions</span><strong id="stat-shape">—</strong></div>
+        <div><span>ε · source units</span><strong id="stat-epsilon">—</strong></div>
+        <div><span>Encoder</span><strong id="stat-codec">—</strong></div>
+        <div><span>Coverage</span><strong id="stat-coverage">—</strong></div>
+      </div>
+      <div class="notice" id="window-note">Open an archive to inspect a bounded window. Original track identities and visibility gaps are preserved.</div>
+
+      <div class="divider"></div>
+      <span class="eyebrow">03 / DISPLAY</span>
+      <div class="segmented" role="group" aria-label="Render mode"><button data-mode="both" class="active" aria-pressed="true">Points + paths</button><button data-mode="points" aria-pressed="false">Points</button><button data-mode="paths" aria-pressed="false">Paths</button></div>
+      <div class="range-label"><label for="trail">Trail length</label><output id="trail-value">60 samples</output></div>
+      <input id="trail" type="range" min="0" max="500" value="60">
+      <div class="range-label"><label for="point-size">Point size</label><output id="point-value">2.5 px</output></div>
+      <input id="point-size" type="range" min="1" max="6" step="0.5" value="2.5">
+      <label class="check"><input id="show-grid" type="checkbox" checked> Reference grid</label>
+      <label class="check"><input id="loop" type="checkbox" checked> Loop playback</label>
+      <button id="reset-camera" class="button subtle">Reset camera <span aria-hidden="true">⌖</span></button>
+    </aside>
+
+    <section class="viewer" aria-label="Interactive trajectory view">
+      <div class="canvas-header"><div><span class="eyebrow">TRAJECTORY FIELD</span><h2 id="view-name">No archive loaded</h2></div><span id="dimension-badge" class="badge">2D / 3D</span></div>
+      <div class="canvas-wrap" id="canvas-wrap">
+        <canvas id="scene" aria-label="Trajectory positions and trails. Drag to rotate in 3D, shift-drag to pan, scroll to zoom." tabindex="0"></canvas>
+        <div id="empty-state" class="empty-state"><div class="empty-orbits" aria-hidden="true"><i></i><i></i><i></i><b>•</b></div><h3>A field of possibilities.</h3><p>Choose an encoded archive or open a portable preview.</p></div>
+        <div id="busy" class="busy" hidden><span></span><p>Decoding bounded packet…</p></div>
+        <div class="view-corner" id="view-corner">Drag to orbit · Shift + drag to pan · Scroll to zoom</div>
+        <div class="axis-legend" aria-hidden="true"><span class="axis-x">X</span><span class="axis-y">Y</span><span class="axis-z">Z</span></div>
+      </div>
+      <div class="playback">
+        <button id="play" class="play-button" aria-label="Play" disabled>▶</button>
+        <div class="scrubber"><div class="time-labels"><span id="time-current">t = —</span><span id="frame-current">sample — / —</span></div><input id="timeline" type="range" min="0" max="0" value="0" disabled aria-label="Current sample"><div class="time-endpoints"><span id="time-first">—</span><span id="time-last">—</span></div></div>
+        <label class="speed-label" for="speed" title="1× advances one source timestamp unit per wall-clock second.">Speed<select id="speed"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+      </div>
+      <div class="viewer-footer"><span id="render-note">Stable color = original track identity</span><span class="preview-badge">FLOAT32 DISPLAY PREVIEW</span></div>
+      <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
+    </section>
+  </main>
+  <footer id="about" class="about"><span class="eyebrow">BEHIND THE VIEW</span><p>The local server decodes one compressed packet at a time. The player retains one preview, bounds displayed samples, and draws only when the view changes. Display coordinates use float32; the codec's error contract is audited in the stored source dtype. The view shows original observations without filling visibility gaps or interpolating between sample times. At 1×, playback advances one source timestamp unit per second.</p><code>python -m trajectory_agent.player serve --archive-dir /path/to/archives</code></footer>
+  <script type="module" src="./player.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+{
+  "status": "pass",
+  "checks": [
+    {
+      "label": "site-tests",
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_site_build.py",
+        "-v"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.16731891594827175,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 2,
+      "cpu_seconds_limit": 60
+    },
+    {
+      "label": "skill-tests",
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "skills/fit-outline-tune/scripts/test_inspect_run.py",
+        "--repo",
+        ".",
+        "-v"
+      ],
+      "returncode": 0,
+      "wall_seconds": 6.078301327768713,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 2,
+      "cpu_seconds_limit": 90
+    },
+    {
+      "label": "node-tests",
+      "command": [
+        "/home/mingyang/.nvm/versions/node/v22.17.0/bin/node",
+        "--max-old-space-size=256",
+        "tests/sketch-engine.test.js"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.2677951049990952,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 8,
+      "cpu_seconds_limit": 60
+    },
+    {
+      "label": "build-site",
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "scripts/build_site.py",
+        "--output",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-grouped/site"
+      ],
+      "returncode": 0,
+      "wall_seconds": 0.11758649675175548,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 2,
+      "cpu_seconds_limit": 60
+    },
+    {
+      "label": "report-builder",
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "scripts/build_grouped_report.py",
+        "--evidence-dir",
+        "docs/trajectory-grouped-benchmark",
+        "--checkout",
+        ".",
+        "--output-dir",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-grouped/reproduced-report"
+      ],
+      "returncode": 0,
+      "wall_seconds": 1.3197587188333273,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 2,
+      "cpu_seconds_limit": 60
+    },
+    {
+      "label": "final-static-build",
+      "returncode": 0,
+      "files": 130,
+      "affinity": [
+        14
+      ],
+      "address_space_limit_gib": 2
+    }
+  ],
+  "final_assets_byte_identical": true,
+  "final_report_builder_sha256": "66d84432038891e59d5d0ecee4af26a5f49e44954ee9ba8baf5a3e44eb009093",
+  "final_assets": {
+    "trajectory-grouped-improvement-report.html": "dce8891a255182221ce1edb4795ad268f08553ad8ff0cf285faa2b3fbaf3b68f",
+    "trajectory-grouped-comparison.png": "aec666e8b6b5906dfa9745c0f72da1b9a5c200e490dba53620847dc42d1e12b7",
+    "trajectory-grouped-comparison.svg": "cbb234e24d926fcc4d8c42ca4cd150e006c7264433735701ca3e5e52078b785d",
+    "trajectory-grouped-aggregates.csv": "76b250de56d3fc3ea9525cd453c9ae93ba5e1e343ee38fd648ea90805665cf1c"
+  }
+}

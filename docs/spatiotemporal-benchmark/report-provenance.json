@@ -1,0 +1,35 @@
+{
+  "report_source_sha256": "4161098d5052e87d618df8d3f87a684443703cc3bc6155c3a16cd412e98b85a6",
+  "inputs": [
+    {
+      "label": "calibration",
+      "path": "../results/calibration-ready.json",
+      "sha256": "7c2568963d5785741fbb31d3bf773a4450200e683ba74d864332d86824b8b0fb"
+    },
+    {
+      "label": "heldout",
+      "path": "../results/heldout.json",
+      "sha256": "c3b4c1b05717cb97c31f5033ed24b71175888a81bf23ae755daec7304f34541a"
+    },
+    {
+      "label": "synthetic",
+      "path": "../results/synthetic.json",
+      "sha256": "bca4eb5b7886f9b119c954de1662505bcafa2c5821334b8b26943f4a34dc50cf"
+    },
+    {
+      "label": "scale1",
+      "path": "../results/million-1.json",
+      "sha256": "f581ab2e1220294b8fa4717a63f9d9bd0618b88a7a0a1f1d4bb3cbcb13ae7553"
+    },
+    {
+      "label": "scale8",
+      "path": "../results/million-8.json",
+      "sha256": "bec8b906563a7b021f8a032a70b23da6832ab91a9abe359f2d70de80119c4139"
+    }
+  ],
+  "report_sha256": "3ef2cfcbb5f5aa62a88a8f505692bdbee0e72d973a73ffd294527c4451f11221",
+  "blind_results_present": true,
+  "full_report_eligible": true,
+  "stage": "heldout",
+  "issues": []
+}

@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "renderer": "webgl2",
+  "gpu_attribute_bytes": 4234112,
+  "browser_decode_verified": true,
+  "actual_bake_shape": [
+    2981,
+    97,
+    3
+  ],
+  "stored_spline_verified_between_samples": true,
+  "observed_sample_time": 0.011128,
+  "observed_baked_bracket": [
+    1,
+    2
+  ],
+  "quarter_speed_playback_verified": true,
+  "source_error_scope": "original visible baked timestamps",
+  "intermediate_error_bound_certified": false
+}

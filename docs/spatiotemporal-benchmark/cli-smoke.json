@@ -1,0 +1,179 @@
+{
+  "cases": [
+    {
+      "archive_bytes": 3765,
+      "archive_sha256": "49b93b41ea45afc655218ae898324f214fd438bd603c3ad32cfa0855cb7f6d79",
+      "commands": [
+        {
+          "cli_metrics": {
+            "bytes": 3765,
+            "output": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/2d.trc",
+            "peak_rss_mib": 339.515625,
+            "seconds": 0.46954911993816495,
+            "tracks": 19
+          },
+          "operation": "encode",
+          "returncode": 0,
+          "wall_seconds": 0.6171444728970528
+        },
+        {
+          "cli_metrics": {
+            "output": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/2d-decoded.npy",
+            "peak_rss_mib": 339.515625,
+            "seconds": 0.00612451508641243,
+            "times": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/2d-decoded.times.npy",
+            "tracks": 19,
+            "valid": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/2d-decoded.valid.npy"
+          },
+          "operation": "decode",
+          "returncode": 0,
+          "wall_seconds": 0.08632698794826865
+        }
+      ],
+      "dimensions": 2,
+      "dtype": "<f4",
+      "epsilon": 0.015,
+      "identity": {
+        "batch_tracks": 8,
+        "dtype": "<f4",
+        "shape": [
+          19,
+          45,
+          2
+        ],
+        "version": 1
+      },
+      "max_error": 0.013912282975427985,
+      "original_dtype_preserved": true,
+      "original_valid_samples": 694,
+      "packet_shapes": [
+        [
+          8,
+          45,
+          2
+        ],
+        [
+          8,
+          45,
+          2
+        ],
+        [
+          3,
+          45,
+          2
+        ]
+      ],
+      "packets": 3,
+      "passed": true,
+      "selected_codecs": {
+        "delta": 3
+      },
+      "shape": [
+        19,
+        45,
+        2
+      ],
+      "source_sha256": "e6e8b2bce351373b1f0d5c00f8d7ecb18f091b9c6a5ffb40f6c6358eef1c221b",
+      "timestamps_bit_exact": true,
+      "visibility_exact": true
+    },
+    {
+      "archive_bytes": 6733,
+      "archive_sha256": "c8e728cd56d964a78c16c2be531e49e7a844f4ce2b46b74600c6c000b82d231b",
+      "commands": [
+        {
+          "cli_metrics": {
+            "bytes": 6733,
+            "output": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/3d.trc",
+            "peak_rss_mib": 339.515625,
+            "seconds": 0.48520252387970686,
+            "tracks": 19
+          },
+          "operation": "encode",
+          "returncode": 0,
+          "wall_seconds": 0.6308439900167286
+        },
+        {
+          "cli_metrics": {
+            "output": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/3d-decoded.npy",
+            "peak_rss_mib": 339.515625,
+            "seconds": 0.006110587157309055,
+            "times": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/3d-decoded.times.npy",
+            "tracks": 19,
+            "valid": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/spatiotemporal-codec/cli-smoke-synthetic/3d-decoded.valid.npy"
+          },
+          "operation": "decode",
+          "returncode": 0,
+          "wall_seconds": 0.08642492815852165
+        }
+      ],
+      "dimensions": 3,
+      "dtype": "<f8",
+      "epsilon": 0.003,
+      "identity": {
+        "batch_tracks": 8,
+        "dtype": "<f8",
+        "shape": [
+          19,
+          67,
+          3
+        ],
+        "version": 1
+      },
+      "max_error": 0.0027339303236331896,
+      "original_dtype_preserved": true,
+      "original_valid_samples": 1038,
+      "packet_shapes": [
+        [
+          8,
+          67,
+          3
+        ],
+        [
+          8,
+          67,
+          3
+        ],
+        [
+          3,
+          67,
+          3
+        ]
+      ],
+      "packets": 3,
+      "passed": true,
+      "selected_codecs": {
+        "delta": 3
+      },
+      "shape": [
+        19,
+        67,
+        3
+      ],
+      "source_sha256": "c060716cbec104636d86d024bd7872c32ab59ffd5e1c32156580e7118c38f5e1",
+      "timestamps_bit_exact": true,
+      "visibility_exact": true
+    }
+  ],
+  "limits": {
+    "address_space_bytes": 2147483648,
+    "codec_threads": 1,
+    "codec_work_bytes": 67108864,
+    "cpu_affinity": [
+      14
+    ],
+    "cpu_seconds_per_process": 60,
+    "external_wall_seconds_per_process": 60
+  },
+  "protocol": "Actual CLI auto-spatiotemporal encode/decode in separate one-thread processes; coherent2Dfloat32 and3Dfloat64, gaps/emptytracks/singleton/irregulartimes; batch8 forces3 packets each; decoded file audited against original source dtype, exact timestamps and masks.",
+  "resource_observed": {
+    "child_cpu_seconds": 1.395468,
+    "child_max_rss_bytes": 356007936,
+    "largest_process_max_rss_bytes": 356007936,
+    "own_cpu_seconds": 19.717899999999997,
+    "own_max_rss_bytes": 356007936
+  },
+  "schema": 1,
+  "status": "pass",
+  "synthetic_only": true
+}

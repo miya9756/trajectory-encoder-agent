@@ -1,0 +1,48 @@
+{
+  "status": "frozen",
+  "calibration_only": true,
+  "frozen_at_utc": "2026-11-01T13:27:54.205471+00:00",
+  "selection_frozen_sha256": "04d8df6fff2e7c6fcb9fd5a4867463e9355d8b45a8cae9f1b7debd92f9b2ba25",
+  "methods": [
+    "delta",
+    "spatial-anchors"
+  ],
+  "options_sha256": "d03b1955bfc5cbd9f9ec7b660deb6af0526a088e4b22e49aa7f18b2169656f2b",
+  "source_hashes_at_freeze": {
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "18a314972cff106b8474718e4c0595252f612a947cbdb71e70864faf8d2203dc",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "d686f836f54f2300844cc1797c2df1cc85cff8e8f5677da76de593a5b19133a6",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/hybrid_common.py": "0bf0a1691bad9e7b1e4d6e932aceb6bc7595d01232c7a7305f0e7a022a6f7540",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "7f6a89f15133a86a622bcb1684544c5881d5a6fabbe13bf8a021d47d099488df",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c"
+  },
+  "profile": "scale",
+  "acceptance": {
+    "all_decoded_error_time_mask_checks_pass": true,
+    "minimum_gain_over_per_clip_old_five_oracle_in_one_whole_real_group": 1.1111111111111112,
+    "middle_tolerances": {
+      "pixels": 0.5,
+      "meters": 0.01
+    },
+    "must_use_shared_modes": true,
+    "million_tracks_both_1_8_workers_and_identical_packets": true,
+    "AS_limit_bytes": 2147483648,
+    "packet_workspace_bytes": 268435456,
+    "max_cpus": 8,
+    "minimum_fraction_saved": 0.1,
+    "reference": "sum_per_clip_min_old_five",
+    "genuine_shared_modes": true
+  },
+  "calibration_decision": "Balanced default basis: fastest profile within 1 percent of minimum summed calibration bytes; two-budget basis saves 0.144 percent bytes for 60 percent extra encoding time. Broad anchors standalone; one-anchor motion selector in automatic and million-scale profiles. No blind evaluation before this freeze.",
+  "source_refrozen_at_utc": "2026-11-01T13:30:44.293932+00:00",
+  "post_calibration_resource_fixes": "Anchor guard precedes tiled finite-source validation; affine linear algebra BLAS1; reject incorrect nested seed shapes before float64 expansion; anchor and affine reserve per-block serialized overhead before work. Fitting/search and valid packet bytes unchanged. No blind fitting before this freeze."
+}

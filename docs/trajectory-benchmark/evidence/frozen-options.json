@@ -1,0 +1,30 @@
+{
+  "rdp-linear": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "greedy-linear": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "greedy-mixed": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "split-cubic": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "dp-linear": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "dp-mixed": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "dp-count": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  }
+}

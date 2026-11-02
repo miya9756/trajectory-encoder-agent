@@ -1,0 +1,66 @@
+{
+  "status": "pass",
+  "baked_sample_js_audit": {
+    "max_error": 0.4999882129245536,
+    "rms_error": 0.26675122005713614,
+    "p99_error": 0.48234056086332205,
+    "passed": true,
+    "visible_samples": 236045,
+    "seconds": 0.52063765283674,
+    "all_tracks_and_sample_times_preserved": true,
+    "original_organ_labels_preserved": true,
+    "decoder": "same codec.js ES module with real DecompressionStream(gzip)",
+    "shape": [
+      2981,
+      97,
+      3
+    ],
+    "browser_bytes": 177001,
+    "dtype": "float32"
+  },
+  "raw_reference_js_audit": {
+    "max_error": 0.0,
+    "rms_error": 0.0,
+    "p99_error": 0.0,
+    "passed": true,
+    "visible_samples": 236045,
+    "seconds": 0.5849651605822146,
+    "all_tracks_and_sample_times_preserved": true,
+    "original_organ_labels_preserved": true,
+    "decoder": "same codec.js ES module with real DecompressionStream(gzip)",
+    "shape": [
+      2981,
+      97,
+      3
+    ],
+    "browser_bytes": 2604837,
+    "dtype": "float32"
+  },
+  "continuous_playback": {
+    "kind": "stored-spline",
+    "test_times": [
+      0.125,
+      2.5416666666666665,
+      7.875
+    ],
+    "comparison": "Independent de Casteljau evaluation of the same stored native controls",
+    "max_absolute_float32_reference_difference": 0.0,
+    "original_birth_and_visibility_intervals_preserved": true,
+    "output_buffers_and_result_reused": true,
+    "error_bound_between_original_samples": null
+  },
+  "previous_decoder_sha256": "eb2e90c7722bfa784ebd9ced3ec426baf27931e27af43df109f3078f720af031",
+  "current_decoder_sha256": "f14f30fd26741f29ce32db10608fc88eb7958803c2fe6b49b2d61e6cf3894b23",
+  "compressed_native_and_browser_numeric_payloads_unchanged": true,
+  "output_sha256": {
+    "growth.btrj": "4d1033d2c9012873f25ff1c66b7c0c6021591f96d43327bc8395262a9c5e7f69",
+    "reference.btrj": "362e3f6fa2b9d6b388dddbbc349519cf4cff270bc8a6d72a703638ab1f877d9a",
+    "selected.trc": "249114aaa0570788e2b368432a3acf07924b91afbcfbabab121a249795d4199f",
+    "organ_ids.u32": "c92a1cc1bd51624277c2effc8fc5ed215e12791880754384b8a77c6741edbd92"
+  },
+  "python_cross_runtime_tests": 12,
+  "node_only_codec_tests": 8,
+  "one_cpu": true,
+  "hard_address_space_bytes": 2147483648,
+  "elapsed_seconds": 2.6192706716246903
+}

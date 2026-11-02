@@ -1,0 +1,34 @@
+Fit Outline spatiotemporal evidence, 2026-11-01
+
+The acceptance target and settings were frozen before fresh holdout encoding.
+Primary: nine codecs, twelve fresh clips, all three tolerances: 324/324 passes.
+Synthetic: fifteen diagnostics, separate from real claims: 135/135 passes.
+Scale: 512 distinct real clips, 1,048,576 tracks, 19,973,950 visible positions,
+complete encode/decode/audit at both one and eight workers. Every source file
+was freshly hashed in each scale run; one/eight packet bytes match exactly.
+
+No third-party raw trajectories are included. Data identities are recorded.
+Run at the repository root with the source datasets installed:
+  python -m benchmarks.spatiotemporal.datasets --help
+  python -m benchmarks.spatiotemporal.harness run --help
+  python -m benchmarks.spatiotemporal.harness validate --help
+See protocol.md for explicit preparation and validation commands.
+Quality and scale use the separately frozen option/config JSON pairs.
+The scale profile uses fast anchors; standalone quality anchors use broad search.
+
+Report reproduction from these result files:
+  python -m benchmarks.spatiotemporal.report --input calibration=calibration.json --input heldout=heldout.json --input synthetic=synthetic.json --input scale1=million-1.json --input scale8=million-8.json --acceptance acceptance.json --output report.html --assets figures --plots
+
+Sizes count complete self-contained packets, excluding optional archive framing
+(8-byte length per packet plus one stream header, excluded equally). Accuracy
+is Euclidean error at visible original sample times after source-dtype casting;
+invisible positions decode to NaN. No continuous-time guarantee is made.
+The quality reference sums each clip's best packet among five older families;
+this is not a state-of-the-art comparison with every external compressor. The
+prior 23-method study's heldout source-group winners are all in these five.
+
+The basis profile study is calibration-only. Seven trials saved 0.144% bytes
+for 60% more encoding time; the balanced four-trial profile was retained before
+the fresh test. Development results are excluded from heldout summaries.
+CSV line endings and SVG trailing whitespace are normalized for Git. Formal
+input JSON bytes are unchanged. evidence-manifest.json hashes distributed files.

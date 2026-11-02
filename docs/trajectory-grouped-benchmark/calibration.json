@@ -1,0 +1,1760 @@
+{
+  "schema": 1,
+  "status": "complete",
+  "frozen_config": {
+    "schema": 1,
+    "split": "calibration",
+    "profile": "ablation",
+    "profiles": [
+      [
+        "delta",
+        "delta",
+        {}
+      ],
+      [
+        "sparse",
+        "greedy-mixed",
+        {}
+      ],
+      [
+        "sparse-layout",
+        "greedy-mixed",
+        {
+          "storage_layout": "auto"
+        }
+      ],
+      [
+        "grouped-motion",
+        "grouped-sparse",
+        {
+          "storage_layout": "auto",
+          "ordering_mode": "motion"
+        }
+      ],
+      [
+        "grouped-plas",
+        "grouped-sparse",
+        {
+          "storage_layout": "auto",
+          "ordering_mode": "plas"
+        }
+      ],
+      [
+        "rigid-motion",
+        "rigid-groups",
+        {
+          "ordering": "motion"
+        }
+      ],
+      [
+        "rigid-plas",
+        "rigid-groups",
+        {
+          "ordering": "plas"
+        }
+      ]
+    ],
+    "batch_tracks": 128,
+    "error_budgets": "0.5 pixel / 0.01 meter; synthetic 0.005 units",
+    "code_sha256": {
+      "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+      "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+      "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+      "trajectory_codec/api.py": "7c0a09d4bf580789c9119f5f90ebea7cdc461df29cbea216de2e3516fce0b5af",
+      "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+      "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+      "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+      "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+      "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+      "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+      "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+      "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+      "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+      "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+      "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+      "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+      "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+      "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+      "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+      "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c"
+    },
+    "benchmark_sha256": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+    "data_manifest_sha256": "7fdf213566cd874b93db590106c84cf604efe958724770f2a34f913b3ee61878"
+  },
+  "frozen_config_sha256": "3186bf56147015d1e1d3b6459bfc75c62e51d2b667aa3e0bd4a5ea6229cca486",
+  "environment": {
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]",
+    "packages": {
+      "numpy": "1.24.3",
+      "numba": "0.64.0",
+      "zstandard": "0.23.0",
+      "threadpoolctl": "3.5.0"
+    },
+    "cpu_model": "Intel(R) Core(TM) i9-14900K"
+  },
+  "resource_controls": {
+    "affinity": [
+      14
+    ],
+    "threads": 1,
+    "blas_threads": 1,
+    "hard_address_space_bytes": 2147483648,
+    "cpu_seconds": 600,
+    "wall_seconds": 630,
+    "packet_work_bytes": 268435456
+  },
+  "rows": [
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 72099,
+      "encode_seconds": 0.013387873768806458,
+      "decode_seconds": 0.01159381726756692,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4734911460981454,
+      "squared_error_sum": 3059.2763771611085,
+      "selected_codecs": {
+        "delta": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.2742661880403168,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 90060,
+      "encode_seconds": 0.04164032032713294,
+      "decode_seconds": 0.014978422317653894,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999601673912134,
+      "squared_error_sum": 1130.3463926630618,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 14132,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16671270189542908,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 16,
+      "encoded_bytes": 73153,
+      "encode_seconds": 0.09438292775303125,
+      "decode_seconds": 0.05609537614509463,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999601673912134,
+      "squared_error_sum": 1130.3463926630618,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 14132,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16671270189542908,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 88186,
+      "encode_seconds": 0.1221673246473074,
+      "decode_seconds": 0.05010252678766847,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999601673912134,
+      "squared_error_sum": 1130.3463926630618,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 14132,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16671270189542908,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 90015,
+      "encode_seconds": 0.19281125580891967,
+      "decode_seconds": 0.04865394299849868,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999601673912134,
+      "squared_error_sum": 1130.3463926630618,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 14132,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16671270189542908,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 104892,
+      "encode_seconds": 3.306058751884848,
+      "decode_seconds": 0.024153499864041805,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4505628000828865,
+      "squared_error_sum": 2655.769453587296,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 16
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.255539534592096,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 106764,
+      "encode_seconds": 3.347926561255008,
+      "decode_seconds": 0.024081343784928322,
+      "source_visible_samples": 40670,
+      "retained_visible_samples": 40670,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4505628000828865,
+      "squared_error_sum": 2655.769453587296,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 16
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.255539534592096,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 63237,
+      "encode_seconds": 0.012990888208150864,
+      "decode_seconds": 0.011012820526957512,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.47008296690850504,
+      "squared_error_sum": 2616.524296548242,
+      "selected_codecs": {
+        "delta": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.27506228953094125,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 100736,
+      "encode_seconds": 0.040432853158563375,
+      "decode_seconds": 0.014534317422658205,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999433435065053,
+      "squared_error_sum": 926.2851542503865,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 16696,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16365942442012427,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 16,
+      "encoded_bytes": 81992,
+      "encode_seconds": 0.09247643826529384,
+      "decode_seconds": 0.05739759840071201,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999433435065053,
+      "squared_error_sum": 926.2851542503865,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 16696,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16365942442012427,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 99237,
+      "encode_seconds": 0.12187002971768379,
+      "decode_seconds": 0.0606195661239326,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999433435065053,
+      "squared_error_sum": 926.2851542503865,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 16696,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16365942442012427,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 100787,
+      "encode_seconds": 0.2233566651120782,
+      "decode_seconds": 0.05929465312510729,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4999433435065053,
+      "squared_error_sum": 926.2851542503865,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 16696,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.16365942442012427,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 91528,
+      "encode_seconds": 2.912232451606542,
+      "decode_seconds": 0.024568232242017984,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4948326156898266,
+      "squared_error_sum": 1824.6883501679695,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 9,
+        "translation-4": 4,
+        "translation-1": 1,
+        "translation-2": 2
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 630,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.22970106950326127,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 92747,
+      "encode_seconds": 2.9655946898274124,
+      "decode_seconds": 0.02476465469226241,
+      "source_visible_samples": 34583,
+      "retained_visible_samples": 34583,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4948326156898266,
+      "squared_error_sum": 1824.540342358039,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 9,
+        "translation-4": 4,
+        "translation-1": 1,
+        "translation-2": 2
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 630,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.2296917533256027,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 68556,
+      "encode_seconds": 0.013079190626740456,
+      "decode_seconds": 0.011495176237076521,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4730837333126406,
+      "squared_error_sum": 2639.137146761675,
+      "selected_codecs": {
+        "delta": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.2736494280985644,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 16,
+      "encoded_bytes": 90000,
+      "encode_seconds": 0.03315467340871692,
+      "decode_seconds": 0.014706052839756012,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.49996429274880405,
+      "squared_error_sum": 1308.5577805372754,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 13068,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.19269037285228321,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 16,
+      "encoded_bytes": 76123,
+      "encode_seconds": 0.08955466514453292,
+      "decode_seconds": 0.048125680070370436,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.49996429274880405,
+      "squared_error_sum": 1308.5577805372754,
+      "selected_codecs": {
+        "greedy-mixed": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 13068,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.19269037285228321,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 92206,
+      "encode_seconds": 0.11988572170957923,
+      "decode_seconds": 0.05318251671269536,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.49996429274880405,
+      "squared_error_sum": 1308.5577805372754,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 13068,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.19269037285228321,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 93826,
+      "encode_seconds": 0.2047392181120813,
+      "decode_seconds": 0.05729555990546942,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.49996429274880405,
+      "squared_error_sum": 1308.5577805372754,
+      "selected_codecs": {
+        "grouped-sparse": 16
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 13068,
+      "top_level_temporal_packets": 16,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.19269037285228321,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 16,
+      "encoded_bytes": 99928,
+      "encode_seconds": 3.4542706413194537,
+      "decode_seconds": 0.02485140599310398,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.44860854922911647,
+      "squared_error_sum": 2288.590871662129,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 16
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 9,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.2548282933997875,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "units": "pixels",
+      "shape": [
+        2048,
+        24,
+        2
+      ],
+      "epsilon": 0.5,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 16,
+      "encoded_bytes": 101938,
+      "encode_seconds": 3.4640015717595816,
+      "decode_seconds": 0.023988638073205948,
+      "source_visible_samples": 35243,
+      "retained_visible_samples": 35243,
+      "source_nonempty_tracks": 2048,
+      "retained_nonempty_tracks": 2048,
+      "max_error": 0.4492813678466641,
+      "squared_error_sum": 2287.777233128237,
+      "selected_codecs": {
+        "rigid-groups": 16
+      },
+      "selected_models": {
+        "seed-0": 16
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 9,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.25478299116751374,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 7,
+      "encoded_bytes": 258234,
+      "encode_seconds": 0.021767438855022192,
+      "decode_seconds": 0.015620410442352295,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009434442955202002,
+      "squared_error_sum": 4.806319721208562,
+      "selected_codecs": {
+        "delta": 7
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005479699998523922,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 7,
+      "encoded_bytes": 193426,
+      "encode_seconds": 0.3986873631365597,
+      "decode_seconds": 0.01761134061962366,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009999993032581488,
+      "squared_error_sum": 4.650155036011423,
+      "selected_codecs": {
+        "greedy-mixed": 7
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 30531,
+      "top_level_temporal_packets": 7,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005389942971628824,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 7,
+      "encoded_bytes": 147687,
+      "encode_seconds": 0.4437101543880999,
+      "decode_seconds": 0.02914983732625842,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009999993032581488,
+      "squared_error_sum": 4.650155036011423,
+      "selected_codecs": {
+        "greedy-mixed": 7
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 30531,
+      "top_level_temporal_packets": 7,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005389942971628824,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 7,
+      "encoded_bytes": 162131,
+      "encode_seconds": 0.5850502685643733,
+      "decode_seconds": 0.040067271795123816,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009999993032581488,
+      "squared_error_sum": 4.650155036011423,
+      "selected_codecs": {
+        "grouped-sparse": 7
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 30531,
+      "top_level_temporal_packets": 7,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005389942971628824,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 7,
+      "encoded_bytes": 164551,
+      "encode_seconds": 0.6797658987343311,
+      "decode_seconds": 0.03671466698870063,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009999993032581488,
+      "squared_error_sum": 4.650155036011423,
+      "selected_codecs": {
+        "grouped-sparse": 7
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 30531,
+      "top_level_temporal_packets": 7,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005389942971628824,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 7,
+      "encoded_bytes": 160933,
+      "encode_seconds": 12.191404504235834,
+      "decode_seconds": 0.0439753201790154,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009899602276406546,
+      "squared_error_sum": 3.350034437743738,
+      "selected_codecs": {
+        "rigid-groups": 7
+      },
+      "selected_models": {
+        "rigid-2": 1,
+        "rigid-1": 2,
+        "seed-0": 4
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 224,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.004574831361873098,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "units": "meters",
+      "shape": [
+        825,
+        300,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 7,
+      "encoded_bytes": 161419,
+      "encode_seconds": 12.201472094282508,
+      "decode_seconds": 0.044118459802120924,
+      "source_visible_samples": 160066,
+      "retained_visible_samples": 160066,
+      "source_nonempty_tracks": 824,
+      "retained_nonempty_tracks": 824,
+      "max_error": 0.009899602276406546,
+      "squared_error_sum": 3.350034437743738,
+      "selected_codecs": {
+        "rigid-groups": 7
+      },
+      "selected_models": {
+        "rigid-2": 1,
+        "rigid-1": 2,
+        "seed-0": 4
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 224,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.004574831361873098,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 3,
+      "encoded_bytes": 44677,
+      "encode_seconds": 0.00539120938628912,
+      "decode_seconds": 0.004083538427948952,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.009329588849533478,
+      "squared_error_sum": 1.0636136263531515,
+      "selected_codecs": {
+        "delta": 3
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.0054974818163363495,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 3,
+      "encoded_bytes": 28856,
+      "encode_seconds": 0.06529133440926671,
+      "decode_seconds": 0.004815961234271526,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.00999991945033631,
+      "squared_error_sum": 0.9648885959722535,
+      "selected_codecs": {
+        "greedy-mixed": 3
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 4847,
+      "top_level_temporal_packets": 3,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005236130259685105,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 3,
+      "encoded_bytes": 25120,
+      "encode_seconds": 0.07619707519188523,
+      "decode_seconds": 0.01396655896678567,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.00999991945033631,
+      "squared_error_sum": 0.9648885959722535,
+      "selected_codecs": {
+        "greedy-mixed": 3
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 4847,
+      "top_level_temporal_packets": 3,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005236130259685105,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 3,
+      "encoded_bytes": 28604,
+      "encode_seconds": 0.08434022916480899,
+      "decode_seconds": 0.013910697307437658,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.00999991945033631,
+      "squared_error_sum": 0.9648885959722535,
+      "selected_codecs": {
+        "grouped-sparse": 3
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 4847,
+      "top_level_temporal_packets": 3,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005236130259685105,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 3,
+      "encoded_bytes": 29369,
+      "encode_seconds": 0.10969587322324514,
+      "decode_seconds": 0.013649951666593552,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.00999991945033631,
+      "squared_error_sum": 0.9648885959722535,
+      "selected_codecs": {
+        "grouped-sparse": 3
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 4847,
+      "top_level_temporal_packets": 3,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005236130259685105,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 3,
+      "encoded_bytes": 33218,
+      "encode_seconds": 2.37977235019207,
+      "decode_seconds": 0.017277823761105537,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.009498839235461121,
+      "squared_error_sum": 0.867009327954006,
+      "selected_codecs": {
+        "rigid-groups": 3
+      },
+      "selected_models": {
+        "seed-0": 3
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 1,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.004963451016258123,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "units": "meters",
+      "shape": [
+        299,
+        150,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 3,
+      "encoded_bytes": 33399,
+      "encode_seconds": 2.3857987001538277,
+      "decode_seconds": 0.017212849110364914,
+      "source_visible_samples": 35193,
+      "retained_visible_samples": 35193,
+      "source_nonempty_tracks": 299,
+      "retained_nonempty_tracks": 299,
+      "max_error": 0.009498839235461121,
+      "squared_error_sum": 0.867009327954006,
+      "selected_codecs": {
+        "rigid-groups": 3
+      },
+      "selected_models": {
+        "seed-0": 3
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 1,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.004963451016258123,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "delta",
+      "method": "delta",
+      "options": {},
+      "packets": 2,
+      "encoded_bytes": 69329,
+      "encode_seconds": 0.006004432216286659,
+      "decode_seconds": 0.0041710129007697105,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009455483543412295,
+      "squared_error_sum": 1.5332007199588404,
+      "selected_codecs": {
+        "delta": 2
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005491842748571171,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse",
+      "method": "greedy-mixed",
+      "options": {},
+      "packets": 2,
+      "encoded_bytes": 174208,
+      "encode_seconds": 0.4508370799012482,
+      "decode_seconds": 0.005370628088712692,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009999581748201418,
+      "squared_error_sum": 1.4814383400085376,
+      "selected_codecs": {
+        "greedy-mixed": 2
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 29304,
+      "top_level_temporal_packets": 2,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005398341766983361,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "sparse-layout",
+      "method": "greedy-mixed",
+      "options": {
+        "storage_layout": "auto"
+      },
+      "packets": 2,
+      "encoded_bytes": 82791,
+      "encode_seconds": 0.46491032326593995,
+      "decode_seconds": 0.013923066668212414,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009999581748201418,
+      "squared_error_sum": 1.4814383400085376,
+      "selected_codecs": {
+        "greedy-mixed": 2
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 29304,
+      "top_level_temporal_packets": 2,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005398341766983361,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-motion",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "motion"
+      },
+      "packets": 2,
+      "encoded_bytes": 82349,
+      "encode_seconds": 0.4736017254181206,
+      "decode_seconds": 0.01385604590177536,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009999581748201418,
+      "squared_error_sum": 1.4814383400085376,
+      "selected_codecs": {
+        "grouped-sparse": 2
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 29304,
+      "top_level_temporal_packets": 2,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005398341766983361,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "grouped-plas",
+      "method": "grouped-sparse",
+      "options": {
+        "storage_layout": "auto",
+        "ordering_mode": "plas"
+      },
+      "packets": 2,
+      "encoded_bytes": 81503,
+      "encode_seconds": 0.48343358002603054,
+      "decode_seconds": 0.013907359912991524,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009999581748201418,
+      "squared_error_sum": 1.4814383400085376,
+      "selected_codecs": {
+        "grouped-sparse": 2
+      },
+      "selected_models": {},
+      "top_level_temporal_control_vectors": 29304,
+      "top_level_temporal_packets": 2,
+      "zero_residual_tracks": 0,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.005398341766983361,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-motion",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "motion"
+      },
+      "packets": 2,
+      "encoded_bytes": 18332,
+      "encode_seconds": 1.2895734263584018,
+      "decode_seconds": 0.009821224957704544,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009780810156185088,
+      "squared_error_sum": 0.6946018599278578,
+      "selected_codecs": {
+        "rigid-groups": 2
+      },
+      "selected_models": {
+        "rigid-1": 1,
+        "translation-1": 1
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 145,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.0036964646472968745,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "units": "meters",
+      "shape": [
+        256,
+        199,
+        3
+      ],
+      "epsilon": 0.01,
+      "label": "rigid-plas",
+      "method": "rigid-groups",
+      "options": {
+        "ordering": "plas"
+      },
+      "packets": 2,
+      "encoded_bytes": 18483,
+      "encode_seconds": 1.2994386502541602,
+      "decode_seconds": 0.009901325684040785,
+      "source_visible_samples": 50835,
+      "retained_visible_samples": 50835,
+      "source_nonempty_tracks": 256,
+      "retained_nonempty_tracks": 256,
+      "max_error": 0.009780810156185088,
+      "squared_error_sum": 0.6946018599278578,
+      "selected_codecs": {
+        "rigid-groups": 2
+      },
+      "selected_models": {
+        "rigid-1": 1,
+        "translation-1": 1
+      },
+      "top_level_temporal_control_vectors": 0,
+      "top_level_temporal_packets": 0,
+      "zero_residual_tracks": 145,
+      "full_coverage": true,
+      "passed": true,
+      "rms_error": 0.0036964646472968745,
+      "track_coverage": 1.0,
+      "sample_coverage": 1.0
+    }
+  ],
+  "single_timed_pass": true,
+  "time_scope": "Encode includes configured search/internal checks; fresh decode/audit/loading and warmup separate.",
+  "quality_scope": "No samples dropped in strict rows. Drop5 rows constrain error only on retained original samples.",
+  "holdout_scope": "Re-evaluation of the previous frozen holdout; not newly unseen data.",
+  "warmup_seconds": 0.23740050895139575,
+  "all_retained_audits_passed": true,
+  "total_wall_seconds": 58.498225193005055,
+  "process_peak_rss_bytes": 229756928,
+  "total_cpu_seconds": 58.938632,
+  "code_end_sha256": {
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "7c0a09d4bf580789c9119f5f90ebea7cdc461df29cbea216de2e3516fce0b5af",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c"
+  },
+  "code_unchanged": true
+}

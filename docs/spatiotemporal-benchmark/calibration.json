@@ -1,0 +1,5444 @@
+{
+  "benchmark_version": 1,
+  "split": "calibration",
+  "methods": [
+    "delta",
+    "field-predict",
+    "greedy-mixed",
+    "dp-mixed",
+    "pca",
+    "spatial-anchors",
+    "spatial-basis",
+    "affine-field",
+    "auto-spatiotemporal"
+  ],
+  "experiment": "spatiotemporal-new-holdout",
+  "frozen_config": null,
+  "frozen_config_sha256": null,
+  "all_registered_methods": false,
+  "resource_controls": {
+    "threads": 1,
+    "cpu_affinity": [
+      0
+    ],
+    "blas_threads": 1,
+    "memory_budget_bytes": 2147483648,
+    "address_space_hard_limit_enabled": true,
+    "address_space_rlimit": [
+      2147483648,
+      2147483648
+    ],
+    "cpu_seconds_budget": 180,
+    "cpu_rlimit": [
+      181,
+      186
+    ],
+    "wall_seconds_budget": 240.0,
+    "max_packet_work_bytes": 268435456,
+    "rss_budget_policy": "stop after completed operation if process peak RSS exceeds budget; optional RLIMIT_AS prevents address-space over-allocation"
+  },
+  "hardware": {
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]",
+    "cpu_model": "Intel(R) Core(TM) i9-14900K",
+    "logical_cpus": 26,
+    "packages": {
+      "numpy": "1.24.3",
+      "scipy": "1.11.1",
+      "numba": "0.64.0",
+      "llvmlite": "0.46.0",
+      "zstandard": "0.23.0",
+      "zfpy": "1.0.1",
+      "threadpoolctl": "3.5.0"
+    }
+  },
+  "source_hashes_start": {
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "18a314972cff106b8474718e4c0595252f612a947cbdb71e70864faf8d2203dc",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "d686f836f54f2300844cc1797c2df1cc85cff8e8f5677da76de593a5b19133a6",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/hybrid_common.py": "0bf0a1691bad9e7b1e4d6e932aceb6bc7595d01232c7a7305f0e7a022a6f7540",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "7f6a89f15133a86a622bcb1684544c5881d5a6fabbe13bf8a021d47d099488df",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+    "benchmarks/spatiotemporal/run.py": "567927793a7a4a99001544e47baf7dca1851c2d27f89db4515287c45c2751de2",
+    "benchmarks/spatiotemporal/datasets.py": "be0ada911cd7abd5ea348e9d8915cd0e018e75c491ca4fd6016bb4fa79f85f1c",
+    "benchmarks/trajectory/datasets.py": "d824c4804b245c98a9d5581bae4bb734488e8d5e810c304a6c4fed9a777c531c"
+  },
+  "manifest_sha256": "7fdf213566cd874b93db590106c84cf604efe958724770f2a34f913b3ee61878",
+  "options": {
+    "greedy-mixed": {
+      "quantization_ratio": 1.0,
+      "max_span": 64
+    },
+    "dp-mixed": {
+      "quantization_ratio": 1.0,
+      "max_span": 64
+    },
+    "auto-spatiotemporal": {
+      "candidates": [
+        "delta",
+        "field-predict",
+        "greedy-mixed",
+        "spatial-anchors",
+        "affine-field",
+        "spatial-basis"
+      ],
+      "candidate_options": {
+        "spatial-anchors": {
+          "block_size": 128,
+          "anchor_counts": [
+            1
+          ],
+          "selectors": [
+            "motion"
+          ],
+          "blend": false,
+          "seed_quantization_ratio": 1.0,
+          "residual_methods": [
+            "delta",
+            "greedy-mixed"
+          ]
+        },
+        "spatial-basis": {
+          "block_size": 128,
+          "ranks": [
+            1,
+            2,
+            4
+          ],
+          "weight_modes": [
+            "int16"
+          ],
+          "model_error_factors": [
+            0.5
+          ],
+          "basis_method": "greedy-mixed",
+          "seed_quantization_ratio": 1.0,
+          "residual_methods": [
+            "delta",
+            "greedy-mixed"
+          ]
+        },
+        "affine-field": {
+          "block_size": 128,
+          "degrees": [
+            0,
+            1
+          ],
+          "model_factor": 0.5,
+          "seed_quantization_ratio": 1.0,
+          "residual_methods": [
+            "delta",
+            "greedy-mixed"
+          ]
+        },
+        "greedy-mixed": {
+          "quantization_ratio": 1.0,
+          "max_span": 64
+        }
+      }
+    },
+    "spatial-anchors": {
+      "block_size": 128,
+      "anchor_counts": [
+        1,
+        2,
+        4
+      ],
+      "selectors": [
+        "motion",
+        "spatial"
+      ],
+      "blend": null,
+      "seed_quantization_ratio": 1.0,
+      "residual_methods": [
+        "delta",
+        "greedy-mixed"
+      ]
+    },
+    "spatial-basis": {
+      "block_size": 128,
+      "ranks": [
+        1,
+        2,
+        4
+      ],
+      "weight_modes": [
+        "int16"
+      ],
+      "model_error_factors": [
+        0.5
+      ],
+      "basis_method": "greedy-mixed",
+      "seed_quantization_ratio": 1.0,
+      "residual_methods": [
+        "delta",
+        "greedy-mixed"
+      ]
+    },
+    "affine-field": {
+      "block_size": 128,
+      "degrees": [
+        0,
+        1
+      ],
+      "model_factor": 0.5,
+      "seed_quantization_ratio": 1.0,
+      "residual_methods": [
+        "delta",
+        "greedy-mixed"
+      ]
+    }
+  },
+  "options_file_sha256": "85eec0eb026d3c5b0e1c4e84e089f8cda80700a56e127f1956f7a02c65c170b8",
+  "case_limit": null,
+  "epsilon_override": null,
+  "repeats": 1,
+  "warmup": [
+    {
+      "method": "delta",
+      "status": "passed",
+      "wall_seconds": 0.008304815739393234,
+      "cpu_seconds": 0.007180000000000006,
+      "process_peak_rss_bytes": 61972480
+    },
+    {
+      "method": "field-predict",
+      "status": "passed",
+      "wall_seconds": 0.0013709906488656998,
+      "cpu_seconds": 0.0013709999999999972,
+      "process_peak_rss_bytes": 62185472
+    },
+    {
+      "method": "greedy-mixed",
+      "status": "passed",
+      "wall_seconds": 0.29241603380069137,
+      "cpu_seconds": 0.29240299999999997,
+      "process_peak_rss_bytes": 198438912
+    },
+    {
+      "method": "dp-mixed",
+      "status": "passed",
+      "wall_seconds": 0.0019096070900559425,
+      "cpu_seconds": 0.0019120000000000248,
+      "process_peak_rss_bytes": 198438912
+    },
+    {
+      "method": "pca",
+      "status": "passed",
+      "wall_seconds": 0.009663605131208897,
+      "cpu_seconds": 0.009666000000000063,
+      "process_peak_rss_bytes": 204189696
+    },
+    {
+      "method": "spatial-anchors",
+      "status": "passed",
+      "wall_seconds": 0.011107650119811296,
+      "cpu_seconds": 0.011110000000000009,
+      "process_peak_rss_bytes": 204828672
+    },
+    {
+      "method": "spatial-basis",
+      "status": "passed",
+      "wall_seconds": 0.005832407157868147,
+      "cpu_seconds": 0.005834000000000006,
+      "process_peak_rss_bytes": 205041664
+    },
+    {
+      "method": "affine-field",
+      "status": "passed",
+      "wall_seconds": 0.006391638889908791,
+      "cpu_seconds": 0.006394000000000011,
+      "process_peak_rss_bytes": 205680640
+    },
+    {
+      "method": "auto-spatiotemporal",
+      "status": "passed",
+      "wall_seconds": 0.018467949703335762,
+      "cpu_seconds": 0.018470000000000042,
+      "process_peak_rss_bytes": 205680640
+    }
+  ],
+  "timing_contract": "encode includes backend model selection, quantization and packet entropy coding; decode separate; independent audit separate; process CPU includes all repeats; JIT warmup separate",
+  "loading_seconds": 0.019168758764863014,
+  "raw_reference_seconds": 0.018260437063872814,
+  "rows": [
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4734911460981454,
+      "rms_error": 0.27426618804031677,
+      "p99_error": 0.4424079709163006,
+      "passed": true,
+      "encoded_bytes": 60269,
+      "encoded_sha256": "35634bc4ed7c7ce1bce70932f4b3d239adbe0c2e2a42a1b0a57871b3abb60ce2",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 59796,
+      "uncompressed_payload_bytes": 331696,
+      "compression_ratio": 5.511025568700327,
+      "bytes_per_visible_sample": 1.4819031226948611,
+      "encode_seconds": 0.005114798899739981,
+      "decode_seconds": 0.00304874824360013,
+      "audit_seconds": 0.0033420580439269543,
+      "encode_seconds_repeats": [
+        0.005114798899739981
+      ],
+      "decode_seconds_repeats": [
+        0.00304874824360013
+      ],
+      "audit_seconds_repeats": [
+        0.0033420580439269543
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.011609144974499941,
+      "measurement_cpu_seconds": 0.011611000000000038,
+      "process_peak_rss_bytes": 211607552,
+      "process_virtual_bytes": 520597504
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4734911460981454,
+      "rms_error": 0.27426618804031677,
+      "p99_error": 0.4424079709163006,
+      "passed": true,
+      "encoded_bytes": 75193,
+      "encoded_sha256": "8e872ff661d6f1ecf02508424bfa1baaa540e2e1c9f89c2829af0db011d4a892",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 642,
+      "payload_bytes": 74551,
+      "uncompressed_payload_bytes": 424128,
+      "compression_ratio": 4.417219688002873,
+      "bytes_per_visible_sample": 1.8488566510941726,
+      "encode_seconds": 0.006682103034108877,
+      "decode_seconds": 0.004339287988841534,
+      "audit_seconds": 0.003305490594357252,
+      "encode_seconds_repeats": [
+        0.006682103034108877
+      ],
+      "decode_seconds_repeats": [
+        0.004339287988841534
+      ],
+      "audit_seconds_repeats": [
+        0.003305490594357252
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.014440293423831463,
+      "measurement_cpu_seconds": 0.01443899999999998,
+      "process_peak_rss_bytes": 214376448,
+      "process_virtual_bytes": 523259904
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4996963049919206,
+      "rms_error": 0.16838812008424073,
+      "p99_error": 0.4523868089885027,
+      "passed": true,
+      "encoded_bytes": 67302,
+      "encoded_sha256": "1693828bc973b581b7a029289d5fff4432278bebec62abf1d6c2155e262dcba4",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 921,
+      "payload_bytes": 66381,
+      "uncompressed_payload_bytes": 187847,
+      "compression_ratio": 4.935128227987281,
+      "bytes_per_visible_sample": 1.65483157118269,
+      "encode_seconds": 0.03181200288236141,
+      "decode_seconds": 0.0036360439844429493,
+      "audit_seconds": 0.0031021866016089916,
+      "encode_seconds_repeats": [
+        0.03181200288236141
+      ],
+      "decode_seconds_repeats": [
+        0.0036360439844429493
+      ],
+      "audit_seconds_repeats": [
+        0.0031021866016089916
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          301.1495361328125,
+          265.57208251953125
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.03866766020655632,
+      "measurement_cpu_seconds": 0.03866599999999998,
+      "process_peak_rss_bytes": 215654400,
+      "process_virtual_bytes": 524455936
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.49996845999906964,
+      "rms_error": 0.1676520964592693,
+      "p99_error": 0.4528508454768474,
+      "passed": true,
+      "encoded_bytes": 64549,
+      "encoded_sha256": "05888b1510803780055723f43d44192e0b56f7a29966726b9e5d9b1080af9e19",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 915,
+      "payload_bytes": 63634,
+      "uncompressed_payload_bytes": 181236,
+      "compression_ratio": 5.1456103115462675,
+      "bytes_per_visible_sample": 1.587140398328006,
+      "encode_seconds": 0.07132580410689116,
+      "decode_seconds": 0.003597517032176256,
+      "audit_seconds": 0.003322464879602194,
+      "encode_seconds_repeats": [
+        0.07132580410689116
+      ],
+      "decode_seconds_repeats": [
+        0.003597517032176256
+      ],
+      "audit_seconds_repeats": [
+        0.003322464879602194
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          301.1495361328125,
+          265.57208251953125
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.07838153699412942,
+      "measurement_cpu_seconds": 0.07830599999999999,
+      "process_peak_rss_bytes": 215654400,
+      "process_virtual_bytes": 524455936
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.3988059259545238,
+      "rms_error": 0.22422823724486562,
+      "p99_error": 0.3706532630343849,
+      "passed": true,
+      "encoded_bytes": 109419,
+      "encoded_sha256": "39ec64179ccdb48f6de9eac120bfb27e2cec05f315b895d612dbdc98d9c96216",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1036,
+      "payload_bytes": 108383,
+      "uncompressed_payload_bytes": 688040,
+      "compression_ratio": 3.0355239949186155,
+      "bytes_per_visible_sample": 2.6904106220801576,
+      "encode_seconds": 0.048167373053729534,
+      "decode_seconds": 0.006184631958603859,
+      "audit_seconds": 0.0033484348095953465,
+      "encode_seconds_repeats": [
+        0.048167373053729534
+      ],
+      "decode_seconds_repeats": [
+        0.006184631958603859
+      ],
+      "audit_seconds_repeats": [
+        0.0033484348095953465
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.565685424949238,
+        "quantization_disabled": false,
+        "rank_trials": 40,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "0": 3,
+          "2": 4,
+          "4": 1
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.057845029048621655,
+      "measurement_cpu_seconds": 0.05782799999999999,
+      "process_peak_rss_bytes": 217784320,
+      "process_virtual_bytes": 526311424
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4500617720836839,
+      "rms_error": 0.24441060458083896,
+      "p99_error": 0.41644965419492264,
+      "passed": true,
+      "encoded_bytes": 63528,
+      "encoded_sha256": "1fe04475737ecb8a6781990e2557de6a6c5f96003da8b695ad2a5917f885f072",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k0-assign-seed-only": 14,
+        "k1-assign-spatial": 1,
+        "k2-assign-spatial": 1
+      },
+      "zero_residual_tracks": 4,
+      "active_residual_tracks": 2044,
+      "spatial_stats": {
+        "active_tracks": 2044,
+        "anchor_control_points": 9,
+        "anchor_curves": 3,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 35103,
+        "residual_modes": {
+          "residual-delta": 14,
+          "residual-greedy-mixed": 2
+        },
+        "residual_spline_control_points": 771,
+        "selected": {
+          "k0-assign-seed-only": 14,
+          "k1-assign-spatial": 1,
+          "k2-assign-spatial": 1
+        },
+        "trials": 176,
+        "zero_tracks": 4
+      },
+      "header_bytes": 992,
+      "payload_bytes": 62536,
+      "uncompressed_payload_bytes": 359788,
+      "compression_ratio": 5.228308777232087,
+      "bytes_per_visible_sample": 1.5620358986968281,
+      "encode_seconds": 2.351871130988002,
+      "decode_seconds": 0.014798014890402555,
+      "audit_seconds": 0.0031996993348002434,
+      "encode_seconds_repeats": [
+        2.351871130988002
+      ],
+      "decode_seconds_repeats": [
+        0.014798014890402555
+      ],
+      "audit_seconds_repeats": [
+        0.0031996993348002434
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 2044,
+          "anchor_control_points": 9,
+          "anchor_curves": 3,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 35103,
+          "residual_modes": {
+            "residual-delta": 14,
+            "residual-greedy-mixed": 2
+          },
+          "residual_spline_control_points": 771,
+          "selected": {
+            "k0-assign-seed-only": 14,
+            "k1-assign-spatial": 1,
+            "k2-assign-spatial": 1
+          },
+          "trials": 176,
+          "zero_tracks": 4
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.369980267714709,
+      "measurement_cpu_seconds": 2.369711,
+      "process_peak_rss_bytes": 218423296,
+      "process_virtual_bytes": 526348288
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.46525625675679483,
+      "rms_error": 0.24400621208010653,
+      "p99_error": 0.4163536699335835,
+      "passed": true,
+      "encoded_bytes": 62753,
+      "encoded_sha256": "d840c84eb2ae5bb2bb89c59af8c19c5c0f68effb7980087997a3e43524ac1ca7",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        }
+      },
+      "zero_residual_tracks": 0,
+      "active_residual_tracks": 2048,
+      "spatial_stats": {
+        "active_tracks": 2048,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 0
+      },
+      "header_bytes": 884,
+      "payload_bytes": 61869,
+      "uncompressed_payload_bytes": 342563,
+      "compression_ratio": 5.292878428122958,
+      "bytes_per_visible_sample": 1.542980083599705,
+      "encode_seconds": 0.39027915988117456,
+      "decode_seconds": 0.008584469091147184,
+      "audit_seconds": 0.003075257409363985,
+      "encode_seconds_repeats": [
+        0.39027915988117456
+      ],
+      "decode_seconds_repeats": [
+        0.008584469091147184
+      ],
+      "audit_seconds_repeats": [
+        0.003075257409363985
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 2048,
+          "blocks": 16,
+          "fallback_trials": 16,
+          "model_trials": 48,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "0": 16
+          },
+          "selected_weight_mode": {
+            "none": 16
+          },
+          "shared_basis_curves": 0,
+          "shared_model_tracks": 0,
+          "svd_attempts": 16,
+          "svd_failures": 0,
+          "zero_tracks": 0
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.40204977383837104,
+      "measurement_cpu_seconds": 0.401983,
+      "process_peak_rss_bytes": 218423296,
+      "process_virtual_bytes": 526348288
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.46525625675679483,
+      "rms_error": 0.24400621208010653,
+      "p99_error": 0.4163536699335835,
+      "passed": true,
+      "encoded_bytes": 62535,
+      "encoded_sha256": "bcc974477eb360c3a60f46130de09fabf6c9849d97d10bc3d8a380926141aa40",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "seed": 16
+      },
+      "zero_residual_tracks": 0,
+      "active_residual_tracks": 2048,
+      "spatial_stats": {
+        "active_tracks": 2048,
+        "selected": {
+          "seed": 16
+        },
+        "trials": 48,
+        "zero_tracks": 0
+      },
+      "header_bytes": 703,
+      "payload_bytes": 61832,
+      "uncompressed_payload_bytes": 343763,
+      "compression_ratio": 5.31132965539298,
+      "bytes_per_visible_sample": 1.537619867223998,
+      "encode_seconds": 0.28583225421607494,
+      "decode_seconds": 0.007870202884078026,
+      "audit_seconds": 0.003112137783318758,
+      "encode_seconds_repeats": [
+        0.28583225421607494
+      ],
+      "decode_seconds_repeats": [
+        0.007870202884078026
+      ],
+      "audit_seconds_repeats": [
+        0.003112137783318758
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 2048,
+          "selected": {
+            "seed": 16
+          },
+          "trials": 48,
+          "zero_tracks": 0
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.2969245440326631,
+      "measurement_cpu_seconds": 0.2968630000000001,
+      "process_peak_rss_bytes": 218636288,
+      "process_virtual_bytes": 526348288
+    },
+    {
+      "case": "kubric-6416",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 40670,
+      "total_samples": 49152,
+      "raw_bytes": 332144,
+      "repeats": 1,
+      "source_sha256": "f8860c583d8a1266d8ba3f0c115c5aa5f48b3f6496f81ea836b8988ca2f22dfe",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4734911460981454,
+      "rms_error": 0.27426618804031677,
+      "p99_error": 0.4424079709163006,
+      "passed": true,
+      "encoded_bytes": 60269,
+      "encoded_sha256": "35634bc4ed7c7ce1bce70932f4b3d239adbe0c2e2a42a1b0a57871b3abb60ce2",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 59796,
+      "uncompressed_payload_bytes": 331696,
+      "compression_ratio": 5.511025568700327,
+      "bytes_per_visible_sample": 1.4819031226948611,
+      "encode_seconds": 1.0330129964277148,
+      "decode_seconds": 0.003046024590730667,
+      "audit_seconds": 0.00329813314601779,
+      "encode_seconds_repeats": [
+        1.0330129964277148
+      ],
+      "decode_seconds_repeats": [
+        0.003046024590730667
+      ],
+      "audit_seconds_repeats": [
+        0.00329813314601779
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 1.039469173643738,
+      "measurement_cpu_seconds": 1.0393340000000006,
+      "process_peak_rss_bytes": 223322112,
+      "process_virtual_bytes": 530436096
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.47008296690850504,
+      "rms_error": 0.2750622895309413,
+      "p99_error": 0.4439392747533538,
+      "passed": true,
+      "encoded_bytes": 49742,
+      "encoded_sha256": "f0fa5d0784d8ececab735ea7d1b0fea20cc2a4de2e87ffac1ca6f667fe8d35bf",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 49269,
+      "uncompressed_payload_bytes": 283000,
+      "compression_ratio": 5.698363555948696,
+      "bytes_per_visible_sample": 1.4383367550530608,
+      "encode_seconds": 0.0035795457661151886,
+      "decode_seconds": 0.0027806609869003296,
+      "audit_seconds": 0.0028005093336105347,
+      "encode_seconds_repeats": [
+        0.0035795457661151886
+      ],
+      "decode_seconds_repeats": [
+        0.0027806609869003296
+      ],
+      "audit_seconds_repeats": [
+        0.0028005093336105347
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.009261112660169601,
+      "measurement_cpu_seconds": 0.0092629999999998,
+      "process_peak_rss_bytes": 223322112,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.47008296690850504,
+      "rms_error": 0.2750622895309413,
+      "p99_error": 0.4439392747533538,
+      "passed": true,
+      "encoded_bytes": 74875,
+      "encoded_sha256": "0b213f0a8bf95cc8cdec44e0d22b1ead57604a8a692ad48ea7ec7e05c45c42bc",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 642,
+      "payload_bytes": 74233,
+      "uncompressed_payload_bytes": 424128,
+      "compression_ratio": 3.7856160267111854,
+      "bytes_per_visible_sample": 2.1650811092155107,
+      "encode_seconds": 0.006018599029630423,
+      "decode_seconds": 0.0041344789788126945,
+      "audit_seconds": 0.00277987914159894,
+      "encode_seconds_repeats": [
+        0.006018599029630423
+      ],
+      "decode_seconds_repeats": [
+        0.0041344789788126945
+      ],
+      "audit_seconds_repeats": [
+        0.00277987914159894
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.013048515189439058,
+      "measurement_cpu_seconds": 0.013047000000000253,
+      "process_peak_rss_bytes": 223322112,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4999243112735131,
+      "rms_error": 0.16241243204399025,
+      "p99_error": 0.4567245095054502,
+      "passed": true,
+      "encoded_bytes": 79352,
+      "encoded_sha256": "fa7f3d23af72e9ebc82578d1cfc91da42809f6d1ee9da74acc589f4e044ddf5b",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 920,
+      "payload_bytes": 78432,
+      "uncompressed_payload_bytes": 215385,
+      "compression_ratio": 3.5720334711160397,
+      "bytes_per_visible_sample": 2.294537778677385,
+      "encode_seconds": 0.029906537849456072,
+      "decode_seconds": 0.0036088484339416027,
+      "audit_seconds": 0.0027759899385273457,
+      "encode_seconds_repeats": [
+        0.029906537849456072
+      ],
+      "decode_seconds_repeats": [
+        0.0036088484339416027
+      ],
+      "audit_seconds_repeats": [
+        0.0027759899385273457
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          418.9673767089844,
+          130.6556396484375
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.03642739402130246,
+      "measurement_cpu_seconds": 0.036421999999999954,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4999243112735131,
+      "rms_error": 0.18233080164419768,
+      "p99_error": 0.4728956236004263,
+      "passed": true,
+      "encoded_bytes": 73805,
+      "encoded_sha256": "1fd3fd0e2702419c8e13ab165d4e223a9b7f694a2b300ce6e051ad79a009b48c",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 914,
+      "payload_bytes": 72891,
+      "uncompressed_payload_bytes": 201611,
+      "compression_ratio": 3.840498611205203,
+      "bytes_per_visible_sample": 2.134141051961947,
+      "encode_seconds": 0.07199389720335603,
+      "decode_seconds": 0.0035273870453238487,
+      "audit_seconds": 0.0026829480193555355,
+      "encode_seconds_repeats": [
+        0.07199389720335603
+      ],
+      "decode_seconds_repeats": [
+        0.0035273870453238487
+      ],
+      "audit_seconds_repeats": [
+        0.0026829480193555355
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          418.9673767089844,
+          130.6556396484375
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.07831776374951005,
+      "measurement_cpu_seconds": 0.07831700000000019,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.39828999093529416,
+      "rms_error": 0.19391450427636425,
+      "p99_error": 0.3649176066492407,
+      "passed": true,
+      "encoded_bytes": 77434,
+      "encoded_sha256": "03f7056f9e9fb7407a4d0e09dc002e102d1ad3f4828ca50873b3a0d25d8ba1f0",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1028,
+      "payload_bytes": 76406,
+      "uncompressed_payload_bytes": 578488,
+      "compression_ratio": 3.660510886690601,
+      "bytes_per_visible_sample": 2.2390770031518374,
+      "encode_seconds": 0.041161173954606056,
+      "decode_seconds": 0.005557313095778227,
+      "audit_seconds": 0.0026494311168789864,
+      "encode_seconds_repeats": [
+        0.041161173954606056
+      ],
+      "decode_seconds_repeats": [
+        0.005557313095778227
+      ],
+      "audit_seconds_repeats": [
+        0.0026494311168789864
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.565685424949238,
+        "quantization_disabled": false,
+        "rank_trials": 40,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "0": 6,
+          "1": 2
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.049488991033285856,
+      "measurement_cpu_seconds": 0.0494880000000002,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4966726576742274,
+      "rms_error": 0.22968663210501164,
+      "p99_error": 0.4153005467293535,
+      "passed": true,
+      "encoded_bytes": 55006,
+      "encoded_sha256": "7424eafc35157764e5e8b81203044bf507c417c6978e78b4031a3b35b7139943",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k0-assign-seed-only": 5,
+        "k1-assign-spatial": 1,
+        "k2-assign-spatial": 3,
+        "k4-assign-motion": 3,
+        "k4-assign-spatial": 4
+      },
+      "zero_residual_tracks": 691,
+      "active_residual_tracks": 1357,
+      "spatial_stats": {
+        "active_tracks": 1357,
+        "anchor_control_points": 268,
+        "anchor_curves": 35,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 22418,
+        "residual_modes": {
+          "residual-delta": 16
+        },
+        "residual_spline_control_points": 0,
+        "selected": {
+          "k0-assign-seed-only": 5,
+          "k1-assign-spatial": 1,
+          "k2-assign-spatial": 3,
+          "k4-assign-motion": 3,
+          "k4-assign-spatial": 4
+        },
+        "trials": 176,
+        "zero_tracks": 691
+      },
+      "header_bytes": 1011,
+      "payload_bytes": 53995,
+      "uncompressed_payload_bytes": 254288,
+      "compression_ratio": 5.153037850416318,
+      "bytes_per_visible_sample": 1.5905502703640517,
+      "encode_seconds": 2.2844614549539983,
+      "decode_seconds": 0.01857527019456029,
+      "audit_seconds": 0.0027298233471810818,
+      "encode_seconds_repeats": [
+        2.2844614549539983
+      ],
+      "decode_seconds_repeats": [
+        0.01857527019456029
+      ],
+      "audit_seconds_repeats": [
+        0.0027298233471810818
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 1357,
+          "anchor_control_points": 268,
+          "anchor_curves": 35,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 22418,
+          "residual_modes": {
+            "residual-delta": 16
+          },
+          "residual_spline_control_points": 0,
+          "selected": {
+            "k0-assign-seed-only": 5,
+            "k1-assign-spatial": 1,
+            "k2-assign-spatial": 3,
+            "k4-assign-motion": 3,
+            "k4-assign-spatial": 4
+          },
+          "trials": 176,
+          "zero_tracks": 691
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.305874687153846,
+      "measurement_cpu_seconds": 2.3055889999999994,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4966726576742274,
+      "rms_error": 0.25119111082947626,
+      "p99_error": 0.41894664887581656,
+      "passed": true,
+      "encoded_bytes": 56452,
+      "encoded_sha256": "bc564f47cfd2a7f42b4c56d815eb30e80bf0bd1b16675ce152cabce79dfb1e75",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        }
+      },
+      "zero_residual_tracks": 236,
+      "active_residual_tracks": 1812,
+      "spatial_stats": {
+        "active_tracks": 1812,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 236
+      },
+      "header_bytes": 886,
+      "payload_bytes": 55566,
+      "uncompressed_payload_bytes": 298505,
+      "compression_ratio": 5.021044427123928,
+      "bytes_per_visible_sample": 1.6323627215684007,
+      "encode_seconds": 0.3495001890696585,
+      "decode_seconds": 0.007940977811813354,
+      "audit_seconds": 0.002842842135578394,
+      "encode_seconds_repeats": [
+        0.3495001890696585
+      ],
+      "decode_seconds_repeats": [
+        0.007940977811813354
+      ],
+      "audit_seconds_repeats": [
+        0.002842842135578394
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 1812,
+          "blocks": 16,
+          "fallback_trials": 16,
+          "model_trials": 48,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "0": 16
+          },
+          "selected_weight_mode": {
+            "none": 16
+          },
+          "shared_basis_curves": 0,
+          "shared_model_tracks": 0,
+          "svd_attempts": 16,
+          "svd_failures": 0,
+          "zero_tracks": 236
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.3603928848169744,
+      "measurement_cpu_seconds": 0.3603139999999998,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4966726576742274,
+      "rms_error": 0.25119111082947626,
+      "p99_error": 0.41894664887581656,
+      "passed": true,
+      "encoded_bytes": 56546,
+      "encoded_sha256": "6182e61ea7ca3e8e7eeee5f9f761f47d0a0049437dd2f38e697bd4a3578bed07",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "seed": 16
+      },
+      "zero_residual_tracks": 236,
+      "active_residual_tracks": 1812,
+      "spatial_stats": {
+        "active_tracks": 1812,
+        "selected": {
+          "seed": 16
+        },
+        "trials": 48,
+        "zero_tracks": 236
+      },
+      "header_bytes": 705,
+      "payload_bytes": 55841,
+      "uncompressed_payload_bytes": 299709,
+      "compression_ratio": 5.012697626710996,
+      "bytes_per_visible_sample": 1.635080820056097,
+      "encode_seconds": 0.2873048619367182,
+      "decode_seconds": 0.007177406456321478,
+      "audit_seconds": 0.0028711152262985706,
+      "encode_seconds_repeats": [
+        0.2873048619367182
+      ],
+      "decode_seconds_repeats": [
+        0.007177406456321478
+      ],
+      "audit_seconds_repeats": [
+        0.0028711152262985706
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 1812,
+          "selected": {
+            "seed": 16
+          },
+          "trials": 48,
+          "zero_tracks": 236
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.29746665619313717,
+      "measurement_cpu_seconds": 0.2974009999999998,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-5837",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 34583,
+      "total_samples": 49152,
+      "raw_bytes": 283448,
+      "repeats": 1,
+      "source_sha256": "70e2051849dccc1b910e796c60ca8fcf0c1c651da89c3079a19c224bb1db31bc",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.47008296690850504,
+      "rms_error": 0.2750622895309413,
+      "p99_error": 0.4439392747533538,
+      "passed": true,
+      "encoded_bytes": 49742,
+      "encoded_sha256": "f0fa5d0784d8ececab735ea7d1b0fea20cc2a4de2e87ffac1ca6f667fe8d35bf",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 49269,
+      "uncompressed_payload_bytes": 283000,
+      "compression_ratio": 5.698363555948696,
+      "bytes_per_visible_sample": 1.4383367550530608,
+      "encode_seconds": 0.9799080668017268,
+      "decode_seconds": 0.0028309328481554985,
+      "audit_seconds": 0.002741261851042509,
+      "encode_seconds_repeats": [
+        0.9799080668017268
+      ],
+      "decode_seconds_repeats": [
+        0.0028309328481554985
+      ],
+      "audit_seconds_repeats": [
+        0.002741261851042509
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.9855736936442554,
+      "measurement_cpu_seconds": 0.9854370000000019,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531505152
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4730837333126406,
+      "rms_error": 0.2736494280985644,
+      "p99_error": 0.4404101729073643,
+      "passed": true,
+      "encoded_bytes": 57532,
+      "encoded_sha256": "78e26dbf47009cd98d43f126bb26d463dc7919ccc1387ea88457263174ce6bbd",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 57059,
+      "uncompressed_payload_bytes": 288280,
+      "compression_ratio": 5.018563582006536,
+      "bytes_per_visible_sample": 1.6324376471923503,
+      "encode_seconds": 0.003808496054261923,
+      "decode_seconds": 0.002911119256168604,
+      "audit_seconds": 0.002931094728410244,
+      "encode_seconds_repeats": [
+        0.003808496054261923
+      ],
+      "decode_seconds_repeats": [
+        0.002911119256168604
+      ],
+      "audit_seconds_repeats": [
+        0.002931094728410244
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.009743536822497845,
+      "measurement_cpu_seconds": 0.009745000000000559,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4730837333126406,
+      "rms_error": 0.2736494280985644,
+      "p99_error": 0.4404101729073643,
+      "passed": true,
+      "encoded_bytes": 86212,
+      "encoded_sha256": "2178cb522e9fd53c00b37e1b90dedbbdbcdec6ed2b9fb9cb07d358593506dd3c",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 642,
+      "payload_bytes": 85570,
+      "uncompressed_payload_bytes": 424128,
+      "compression_ratio": 3.3490465364450426,
+      "bytes_per_visible_sample": 2.4462162698975685,
+      "encode_seconds": 0.005912916734814644,
+      "decode_seconds": 0.004245165269821882,
+      "audit_seconds": 0.0029205651953816414,
+      "encode_seconds_repeats": [
+        0.005912916734814644
+      ],
+      "decode_seconds_repeats": [
+        0.004245165269821882
+      ],
+      "audit_seconds_repeats": [
+        0.0029205651953816414
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.013204142916947603,
+      "measurement_cpu_seconds": 0.013203999999998217,
+      "process_peak_rss_bytes": 223748096,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.499924800291652,
+      "rms_error": 0.19397707329351138,
+      "p99_error": 0.46890807032891846,
+      "passed": true,
+      "encoded_bytes": 69459,
+      "encoded_sha256": "5aa0d9e7edcb0b7ed32f7c4a588ff62c4c38106f9a344be33eebf611de676039",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 918,
+      "payload_bytes": 68541,
+      "uncompressed_payload_bytes": 185178,
+      "compression_ratio": 4.156811932219007,
+      "bytes_per_visible_sample": 1.9708594614533383,
+      "encode_seconds": 0.022246203385293484,
+      "decode_seconds": 0.003536183387041092,
+      "audit_seconds": 0.0027123247273266315,
+      "encode_seconds_repeats": [
+        0.022246203385293484
+      ],
+      "decode_seconds_repeats": [
+        0.003536183387041092
+      ],
+      "audit_seconds_repeats": [
+        0.0027123247273266315
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          360.069580078125,
+          81.5823745727539
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.028612256050109863,
+      "measurement_cpu_seconds": 0.02861099999999972,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4998650266218674,
+      "rms_error": 0.19265950818253388,
+      "p99_error": 0.46753558899288933,
+      "passed": true,
+      "encoded_bytes": 67231,
+      "encoded_sha256": "9264fb74468f654d90516b5fb264f522c1092fd8a67d2a04aca35c9416f949f6",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 911,
+      "payload_bytes": 66320,
+      "uncompressed_payload_bytes": 180016,
+      "compression_ratio": 4.294566494623016,
+      "bytes_per_visible_sample": 1.9076412337201714,
+      "encode_seconds": 0.053122217301279306,
+      "decode_seconds": 0.003516864962875843,
+      "audit_seconds": 0.002736144233494997,
+      "encode_seconds_repeats": [
+        0.053122217301279306
+      ],
+      "decode_seconds_repeats": [
+        0.003516864962875843
+      ],
+      "audit_seconds_repeats": [
+        0.002736144233494997
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          360.069580078125,
+          81.5823745727539
+        ],
+        "q": 0.35355339059327373,
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.059488759841769934,
+      "measurement_cpu_seconds": 0.059487000000000734,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.3980281646213147,
+      "rms_error": 0.22427921743782026,
+      "p99_error": 0.37232273825891565,
+      "passed": true,
+      "encoded_bytes": 102342,
+      "encoded_sha256": "bd291ce826ba1ae58cf1c926f2db8ef808956060c376a71bbffe204a244b4141",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1017,
+      "payload_bytes": 101325,
+      "uncompressed_payload_bytes": 586616,
+      "compression_ratio": 2.8212073244611204,
+      "bytes_per_visible_sample": 2.903895809096842,
+      "encode_seconds": 0.04521343903616071,
+      "decode_seconds": 0.005701734684407711,
+      "audit_seconds": 0.003009374253451824,
+      "encode_seconds_repeats": [
+        0.04521343903616071
+      ],
+      "decode_seconds_repeats": [
+        0.005701734684407711
+      ],
+      "audit_seconds_repeats": [
+        0.003009374253451824
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.565685424949238,
+        "quantization_disabled": false,
+        "rank_trials": 40,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "0": 8
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.054067970253527164,
+      "measurement_cpu_seconds": 0.054066999999999865,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4906203832971958,
+      "rms_error": 0.24828037418197454,
+      "p99_error": 0.4187852912419263,
+      "passed": true,
+      "encoded_bytes": 64366,
+      "encoded_sha256": "47ec299f17651fd4538a15ac2299de39a41eee087cd10e8f3d077f21207b48cc",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k0-assign-seed-only": 9,
+        "k1-assign-spatial": 1,
+        "k4-assign-motion": 1,
+        "k4-assign-spatial": 4,
+        "k4-blend-motion": 1
+      },
+      "zero_residual_tracks": 51,
+      "active_residual_tracks": 1997,
+      "spatial_stats": {
+        "active_tracks": 1997,
+        "anchor_control_points": 126,
+        "anchor_curves": 25,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 31795,
+        "residual_modes": {
+          "residual-delta": 15,
+          "residual-greedy-mixed": 1
+        },
+        "residual_spline_control_points": 421,
+        "selected": {
+          "k0-assign-seed-only": 9,
+          "k1-assign-spatial": 1,
+          "k4-assign-motion": 1,
+          "k4-assign-spatial": 4,
+          "k4-blend-motion": 1
+        },
+        "trials": 174,
+        "zero_tracks": 51
+      },
+      "header_bytes": 1036,
+      "payload_bytes": 63330,
+      "uncompressed_payload_bytes": 331770,
+      "compression_ratio": 4.485722275735637,
+      "bytes_per_visible_sample": 1.8263484947365434,
+      "encode_seconds": 2.2485182229429483,
+      "decode_seconds": 0.017428787890821695,
+      "audit_seconds": 0.003003621008247137,
+      "encode_seconds_repeats": [
+        2.2485182229429483
+      ],
+      "decode_seconds_repeats": [
+        0.017428787890821695
+      ],
+      "audit_seconds_repeats": [
+        0.003003621008247137
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 1997,
+          "anchor_control_points": 126,
+          "anchor_curves": 25,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 31795,
+          "residual_modes": {
+            "residual-delta": 15,
+            "residual-greedy-mixed": 1
+          },
+          "residual_spline_control_points": 421,
+          "selected": {
+            "k0-assign-seed-only": 9,
+            "k1-assign-spatial": 1,
+            "k4-assign-motion": 1,
+            "k4-assign-spatial": 4,
+            "k4-blend-motion": 1
+          },
+          "trials": 174,
+          "zero_tracks": 51
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.269065957982093,
+      "measurement_cpu_seconds": 2.2687740000000005,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4747933886590803,
+      "rms_error": 0.251197418859512,
+      "p99_error": 0.4182019849669578,
+      "passed": true,
+      "encoded_bytes": 64640,
+      "encoded_sha256": "953acb07d305596374c1ac140883a334e142c9e831bfe458b82a37c7a125eff0",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        }
+      },
+      "zero_residual_tracks": 9,
+      "active_residual_tracks": 2039,
+      "spatial_stats": {
+        "active_tracks": 2039,
+        "blocks": 16,
+        "fallback_trials": 16,
+        "model_trials": 48,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 16
+        },
+        "selected_weight_mode": {
+          "none": 16
+        },
+        "shared_basis_curves": 0,
+        "shared_model_tracks": 0,
+        "svd_attempts": 16,
+        "svd_failures": 0,
+        "zero_tracks": 9
+      },
+      "header_bytes": 884,
+      "payload_bytes": 63756,
+      "uncompressed_payload_bytes": 314970,
+      "compression_ratio": 4.4667079207920795,
+      "bytes_per_visible_sample": 1.8341230882728485,
+      "encode_seconds": 0.36240115482360125,
+      "decode_seconds": 0.008542383089661598,
+      "audit_seconds": 0.002972243819385767,
+      "encode_seconds_repeats": [
+        0.36240115482360125
+      ],
+      "decode_seconds_repeats": [
+        0.008542383089661598
+      ],
+      "audit_seconds_repeats": [
+        0.002972243819385767
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 2039,
+          "blocks": 16,
+          "fallback_trials": 16,
+          "model_trials": 48,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "0": 16
+          },
+          "selected_weight_mode": {
+            "none": 16
+          },
+          "shared_basis_curves": 0,
+          "shared_model_tracks": 0,
+          "svd_attempts": 16,
+          "svd_failures": 0,
+          "zero_tracks": 9
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.3740411070175469,
+      "measurement_cpu_seconds": 0.37395399999999945,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4747933886590803,
+      "rms_error": 0.251197418859512,
+      "p99_error": 0.4182019849669578,
+      "passed": true,
+      "encoded_bytes": 64669,
+      "encoded_sha256": "591be28c90600488d607faeffc3775b19e2489d4e2076d017e753e3c1da24c9b",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "seed": 16
+      },
+      "zero_residual_tracks": 9,
+      "active_residual_tracks": 2039,
+      "spatial_stats": {
+        "active_tracks": 2039,
+        "selected": {
+          "seed": 16
+        },
+        "trials": 48,
+        "zero_tracks": 9
+      },
+      "header_bytes": 703,
+      "payload_bytes": 63966,
+      "uncompressed_payload_bytes": 316170,
+      "compression_ratio": 4.464704881782616,
+      "bytes_per_visible_sample": 1.8349459467128224,
+      "encode_seconds": 0.26793571282178164,
+      "decode_seconds": 0.00756730604916811,
+      "audit_seconds": 0.002965094055980444,
+      "encode_seconds_repeats": [
+        0.26793571282178164
+      ],
+      "decode_seconds_repeats": [
+        0.00756730604916811
+      ],
+      "audit_seconds_repeats": [
+        0.002965094055980444
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          2048,
+          24,
+          2
+        ],
+        "stats": {
+          "active_tracks": 2039,
+          "selected": {
+            "seed": 16
+          },
+          "trials": 48,
+          "zero_tracks": 9
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.2785740769468248,
+      "measurement_cpu_seconds": 0.2785619999999991,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "kubric-4861",
+      "dataset": "kubric",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.5,
+      "units": "pixels",
+      "threads": 1,
+      "tracks": 2048,
+      "frames": 24,
+      "dimensions": 2,
+      "visible_samples": 35243,
+      "total_samples": 49152,
+      "raw_bytes": 288728,
+      "repeats": 1,
+      "source_sha256": "b2c255517429c4b20a86dadc5c1c25cb3be9e18d6e38b4ca456c67064ea7afd5",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.4730837333126406,
+      "rms_error": 0.2736494280985644,
+      "p99_error": 0.4404101729073643,
+      "passed": true,
+      "encoded_bytes": 57532,
+      "encoded_sha256": "78e26dbf47009cd98d43f126bb26d463dc7919ccc1387ea88457263174ce6bbd",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 473,
+      "payload_bytes": 57059,
+      "uncompressed_payload_bytes": 288280,
+      "compression_ratio": 5.018563582006536,
+      "bytes_per_visible_sample": 1.6324376471923503,
+      "encode_seconds": 0.9597231489606202,
+      "decode_seconds": 0.00289445323869586,
+      "audit_seconds": 0.0029117860831320286,
+      "encode_seconds_repeats": [
+        0.9597231489606202
+      ],
+      "decode_seconds_repeats": [
+        0.00289445323869586
+      ],
+      "audit_seconds_repeats": [
+        0.0029117860831320286
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.67175144212722,
+        "shape": [
+          2048,
+          24,
+          2
+        ]
+      },
+      "measurement_wall_seconds": 0.965626398101449,
+      "measurement_cpu_seconds": 0.9654579999999999,
+      "process_peak_rss_bytes": 224174080,
+      "process_virtual_bytes": 531898368
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009434442955202002,
+      "rms_error": 0.005479699998523921,
+      "p99_error": 0.008320529624479206,
+      "passed": true,
+      "encoded_bytes": 248549,
+      "encoded_sha256": "79d0b97325e10e6cc07d8905dc0b35a1ceee5e228244e232692b1d73e2f10516",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 486,
+      "payload_bytes": 248063,
+      "uncompressed_payload_bytes": 1954130,
+      "compression_ratio": 7.863994624802353,
+      "bytes_per_visible_sample": 1.5527907238264216,
+      "encode_seconds": 0.024156389757990837,
+      "decode_seconds": 0.01692925114184618,
+      "audit_seconds": 0.01642579212784767,
+      "encode_seconds_repeats": [
+        0.024156389757990837
+      ],
+      "decode_seconds_repeats": [
+        0.01692925114184618
+      ],
+      "audit_seconds_repeats": [
+        0.01642579212784767
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.01096965511460289,
+        "shape": [
+          825,
+          300,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.05776395695284009,
+      "measurement_cpu_seconds": 0.05776599999999732,
+      "process_peak_rss_bytes": 245686272,
+      "process_virtual_bytes": 545226752
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009434442955202002,
+      "rms_error": 0.005479699998523921,
+      "p99_error": 0.008320529624479206,
+      "passed": true,
+      "encoded_bytes": 285758,
+      "encoded_sha256": "41e0f7a9fbf31625a34e6708431f8053a8331c7e6923e30729355b40fc81b3eb",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 651,
+      "payload_bytes": 285107,
+      "uncompressed_payload_bytes": 3016538,
+      "compression_ratio": 6.840011478243829,
+      "bytes_per_visible_sample": 1.7852510839278797,
+      "encode_seconds": 0.03749693324789405,
+      "decode_seconds": 0.026769513729959726,
+      "audit_seconds": 0.018204518128186464,
+      "encode_seconds_repeats": [
+        0.03749693324789405
+      ],
+      "decode_seconds_repeats": [
+        0.026769513729959726
+      ],
+      "audit_seconds_repeats": [
+        0.018204518128186464
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.01096965511460289,
+        "shape": [
+          825,
+          300,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.08274677908048034,
+      "measurement_cpu_seconds": 0.08274500000000096,
+      "process_peak_rss_bytes": 267653120,
+      "process_virtual_bytes": 546324480
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009999904683423525,
+      "rms_error": 0.005395182218161082,
+      "p99_error": 0.009723015421428406,
+      "passed": true,
+      "encoded_bytes": 175962,
+      "encoded_sha256": "cbca2bb7f9ced67309e3b28cd588a252ca34b51e2c04408cd01313ec200988fe",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 953,
+      "payload_bytes": 175009,
+      "uncompressed_payload_bytes": 489366,
+      "compression_ratio": 11.108011957127108,
+      "bytes_per_visible_sample": 1.099309035023053,
+      "encode_seconds": 0.4092696961015463,
+      "decode_seconds": 0.015645981300622225,
+      "audit_seconds": 0.016281677410006523,
+      "encode_seconds_repeats": [
+        0.4092696961015463
+      ],
+      "decode_seconds_repeats": [
+        0.015645981300622225
+      ],
+      "audit_seconds_repeats": [
+        0.016281677410006523
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          0.13583822548389435,
+          0.1716012954711914,
+          0.9373272657394409
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.44140564696863294,
+      "measurement_cpu_seconds": 0.44132199999999955,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 544243712
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009999723563079948,
+      "rms_error": 0.0056956368345605565,
+      "p99_error": 0.009784937132809264,
+      "passed": true,
+      "encoded_bytes": 162520,
+      "encoded_sha256": "a2a5119aa2d40dccd57ae1b8ae42e2486c45e0a9abf984a656c1b18900157d35",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 947,
+      "payload_bytes": 161573,
+      "uncompressed_payload_bytes": 451845,
+      "compression_ratio": 12.026753630322421,
+      "bytes_per_visible_sample": 1.0153311758899455,
+      "encode_seconds": 5.2902926271781325,
+      "decode_seconds": 0.015366267878562212,
+      "audit_seconds": 0.01604023016989231,
+      "encode_seconds_repeats": [
+        5.2902926271781325
+      ],
+      "decode_seconds_repeats": [
+        0.015366267878562212
+      ],
+      "audit_seconds_repeats": [
+        0.01604023016989231
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          0.13583822548389435,
+          0.1716012954711914,
+          0.9373272657394409
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 5.321891754865646,
+      "measurement_cpu_seconds": 5.317389,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 544124928
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.007984800546574407,
+      "rms_error": 0.004608767573983696,
+      "p99_error": 0.007008332338517226,
+      "passed": true,
+      "encoded_bytes": 362261,
+      "encoded_sha256": "017d01d043ad45a2bdd38d676a04579d385df5f791eaff5130bf42be57350671",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1047,
+      "payload_bytes": 361214,
+      "uncompressed_payload_bytes": 3907946,
+      "compression_ratio": 5.395524221486718,
+      "bytes_per_visible_sample": 2.2631976809566052,
+      "encode_seconds": 0.2615726017393172,
+      "decode_seconds": 0.024208019021898508,
+      "audit_seconds": 0.01661040587350726,
+      "encode_seconds_repeats": [
+        0.2615726017393172
+      ],
+      "decode_seconds_repeats": [
+        0.024208019021898508
+      ],
+      "audit_seconds_repeats": [
+        0.01661040587350726
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.009237604307034013,
+        "quantization_disabled": false,
+        "rank_trials": 20,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "0": 1,
+          "1": 1,
+          "2": 2
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.30272060818970203,
+      "measurement_cpu_seconds": 0.302700999999999,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 558170112
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009499872114884147,
+      "rms_error": 0.004762372062128916,
+      "p99_error": 0.009062161801644745,
+      "passed": true,
+      "encoded_bytes": 112781,
+      "encoded_sha256": "7b75086d81bb2ad70950dd96189dc0741506aaadb53b928db4ac1c5f838c44e6",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k2-assign-motion": 1,
+        "k4-blend-motion": 3,
+        "k4-blend-spatial": 3
+      },
+      "zero_residual_tracks": 34,
+      "active_residual_tracks": 790,
+      "spatial_stats": {
+        "active_tracks": 790,
+        "anchor_control_points": 1523,
+        "anchor_curves": 26,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 0,
+        "residual_modes": {
+          "residual-greedy-mixed": 7
+        },
+        "residual_spline_control_points": 16970,
+        "selected": {
+          "k2-assign-motion": 1,
+          "k4-blend-motion": 3,
+          "k4-blend-spatial": 3
+        },
+        "trials": 76,
+        "zero_tracks": 34
+      },
+      "header_bytes": 971,
+      "payload_bytes": 111810,
+      "uncompressed_payload_bytes": 359389,
+      "compression_ratio": 17.330827001001943,
+      "bytes_per_visible_sample": 0.7045906063748704,
+      "encode_seconds": 5.352989744860679,
+      "decode_seconds": 0.032351777888834476,
+      "audit_seconds": 0.015550276264548302,
+      "encode_seconds_repeats": [
+        5.352989744860679
+      ],
+      "decode_seconds_repeats": [
+        0.032351777888834476
+      ],
+      "audit_seconds_repeats": [
+        0.015550276264548302
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "stats": {
+          "active_tracks": 790,
+          "anchor_control_points": 1523,
+          "anchor_curves": 26,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 0,
+          "residual_modes": {
+            "residual-greedy-mixed": 7
+          },
+          "residual_spline_control_points": 16970,
+          "selected": {
+            "k2-assign-motion": 1,
+            "k4-blend-motion": 3,
+            "k4-blend-spatial": 3
+          },
+          "trials": 76,
+          "zero_tracks": 34
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 5.401056501083076,
+      "measurement_cpu_seconds": 5.400122,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 558170112
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009499634500231263,
+      "rms_error": 0.004713931293432868,
+      "p99_error": 0.009093795386982921,
+      "passed": true,
+      "encoded_bytes": 115383,
+      "encoded_sha256": "75bf8a10d29a03ce6ef7d9b6fee14c571f265ecc27b8de64b118d6289ff6a504",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        }
+      },
+      "zero_residual_tracks": 2,
+      "active_residual_tracks": 822,
+      "spatial_stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 21,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "header_bytes": 893,
+      "payload_bytes": 114490,
+      "uncompressed_payload_bytes": 366079,
+      "compression_ratio": 16.93999982666424,
+      "bytes_per_visible_sample": 0.7208464008596454,
+      "encode_seconds": 1.80835847184062,
+      "decode_seconds": 0.02750008273869753,
+      "audit_seconds": 0.015029712114483118,
+      "encode_seconds_repeats": [
+        1.80835847184062
+      ],
+      "decode_seconds_repeats": [
+        0.02750008273869753
+      ],
+      "audit_seconds_repeats": [
+        0.015029712114483118
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "stats": {
+          "active_tracks": 822,
+          "blocks": 7,
+          "fallback_trials": 7,
+          "model_trials": 21,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "2": 4,
+            "4": 3
+          },
+          "selected_weight_mode": {
+            "int16": 7
+          },
+          "shared_basis_curves": 20,
+          "shared_model_tracks": 824,
+          "svd_attempts": 7,
+          "svd_failures": 0,
+          "zero_tracks": 2
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 1.8510479941032827,
+      "measurement_cpu_seconds": 1.8507570000000015,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 558170112
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009499966649704417,
+      "rms_error": 0.004937867627780375,
+      "p99_error": 0.009237371492140153,
+      "passed": true,
+      "encoded_bytes": 168458,
+      "encoded_sha256": "ebfbbb621957f85f07a43e246b42efa7f47198072e34f40a130d29d1b4578edf",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "seed": 4,
+        "translation": 3
+      },
+      "zero_residual_tracks": 2,
+      "active_residual_tracks": 822,
+      "spatial_stats": {
+        "active_tracks": 822,
+        "selected": {
+          "seed": 4,
+          "translation": 3
+        },
+        "trials": 21,
+        "zero_tracks": 2
+      },
+      "header_bytes": 722,
+      "payload_bytes": 167736,
+      "uncompressed_payload_bytes": 507441,
+      "compression_ratio": 11.602820881169194,
+      "bytes_per_visible_sample": 1.0524283732960154,
+      "encode_seconds": 2.006837968248874,
+      "decode_seconds": 0.025174566078931093,
+      "audit_seconds": 0.015580262988805771,
+      "encode_seconds_repeats": [
+        2.006837968248874
+      ],
+      "decode_seconds_repeats": [
+        0.025174566078931093
+      ],
+      "audit_seconds_repeats": [
+        0.015580262988805771
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "stats": {
+          "active_tracks": 822,
+          "selected": {
+            "seed": 4,
+            "translation": 3
+          },
+          "trials": 21,
+          "zero_tracks": 2
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.047780480235815,
+      "measurement_cpu_seconds": 2.047400000000003,
+      "process_peak_rss_bytes": 277827584,
+      "process_virtual_bytes": 558170112
+    },
+    {
+      "case": "adt-Apartment_release_clean_seq131_0",
+      "dataset": "adt",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 825,
+      "frames": 300,
+      "dimensions": 3,
+      "visible_samples": 160066,
+      "total_samples": 247500,
+      "raw_bytes": 1954588,
+      "repeats": 1,
+      "source_sha256": "fc16521e1913674ff78eb934151da9cd903d788d243eb6d8e2216ca01523404e",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009499634500231263,
+      "rms_error": 0.004713931293432868,
+      "p99_error": 0.009093795386982921,
+      "passed": true,
+      "encoded_bytes": 115383,
+      "encoded_sha256": "75bf8a10d29a03ce6ef7d9b6fee14c571f265ecc27b8de64b118d6289ff6a504",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        }
+      },
+      "zero_residual_tracks": 2,
+      "active_residual_tracks": 822,
+      "spatial_stats": {
+        "active_tracks": 822,
+        "blocks": 7,
+        "fallback_trials": 7,
+        "model_trials": 21,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "2": 4,
+          "4": 3
+        },
+        "selected_weight_mode": {
+          "int16": 7
+        },
+        "shared_basis_curves": 20,
+        "shared_model_tracks": 824,
+        "svd_attempts": 7,
+        "svd_failures": 0,
+        "zero_tracks": 2
+      },
+      "header_bytes": 893,
+      "payload_bytes": 114490,
+      "uncompressed_payload_bytes": 366079,
+      "compression_ratio": 16.93999982666424,
+      "bytes_per_visible_sample": 0.7208464008596454,
+      "encode_seconds": 5.481856585945934,
+      "decode_seconds": 0.027851306833326817,
+      "audit_seconds": 0.015053916722536087,
+      "encode_seconds_repeats": [
+        5.481856585945934
+      ],
+      "decode_seconds_repeats": [
+        0.027851306833326817
+      ],
+      "audit_seconds_repeats": [
+        0.015053916722536087
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          825,
+          300,
+          3
+        ],
+        "stats": {
+          "active_tracks": 822,
+          "blocks": 7,
+          "fallback_trials": 7,
+          "model_trials": 21,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "2": 4,
+            "4": 3
+          },
+          "selected_weight_mode": {
+            "int16": 7
+          },
+          "shared_basis_curves": 20,
+          "shared_model_tracks": 824,
+          "svd_attempts": 7,
+          "svd_failures": 0,
+          "zero_tracks": 2
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 5.524922655895352,
+      "measurement_cpu_seconds": 5.52355,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009329588849533478,
+      "rms_error": 0.0054974818163363495,
+      "p99_error": 0.008348902173596726,
+      "passed": true,
+      "encoded_bytes": 39181,
+      "encoded_sha256": "ada7f34c5bdc4b29195fa2871a8d841ed1e2f517f8d871c986c7062d76ce581e",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 480,
+      "payload_bytes": 38701,
+      "uncompressed_payload_bytes": 429123,
+      "compression_ratio": 10.96386003420025,
+      "bytes_per_visible_sample": 1.1133179893728866,
+      "encode_seconds": 0.003920819144695997,
+      "decode_seconds": 0.002881137654185295,
+      "audit_seconds": 0.0036211800761520863,
+      "encode_seconds_repeats": [
+        0.003920819144695997
+      ],
+      "decode_seconds_repeats": [
+        0.002881137654185295
+      ],
+      "audit_seconds_repeats": [
+        0.0036211800761520863
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.01096965511460289,
+        "shape": [
+          299,
+          150,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.010505559854209423,
+      "measurement_cpu_seconds": 0.01050799999999441,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009329588849533478,
+      "rms_error": 0.0054974818163363495,
+      "p99_error": 0.008348902173596726,
+      "passed": true,
+      "encoded_bytes": 46991,
+      "encoded_sha256": "396065a449b627e725dea8280aee3f2e1e3d42474f682caad59654fbbfc77cf4",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 645,
+      "payload_bytes": 46346,
+      "uncompressed_payload_bytes": 549791,
+      "compression_ratio": 9.141644144623438,
+      "bytes_per_visible_sample": 1.3352371210183844,
+      "encode_seconds": 0.005523764993995428,
+      "decode_seconds": 0.003908359911292791,
+      "audit_seconds": 0.0036315899342298508,
+      "encode_seconds_repeats": [
+        0.005523764993995428
+      ],
+      "decode_seconds_repeats": [
+        0.003908359911292791
+      ],
+      "audit_seconds_repeats": [
+        0.0036315899342298508
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.01096965511460289,
+        "shape": [
+          299,
+          150,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.013166122138500214,
+      "measurement_cpu_seconds": 0.013151999999998054,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.00999991945033631,
+      "rms_error": 0.005220982895519806,
+      "p99_error": 0.00969077120860343,
+      "passed": true,
+      "encoded_bytes": 23534,
+      "encoded_sha256": "c3bd9c4adc346d8058b8dd0356abb4bcda78df6c86ed0103697abab55356edf3",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 937,
+      "payload_bytes": 22597,
+      "uncompressed_payload_bytes": 82128,
+      "compression_ratio": 18.253378091272204,
+      "bytes_per_visible_sample": 0.6687125280595573,
+      "encode_seconds": 0.06347998697310686,
+      "decode_seconds": 0.003119430970400572,
+      "audit_seconds": 0.003585904836654663,
+      "encode_seconds_repeats": [
+        0.06347998697310686
+      ],
+      "decode_seconds_repeats": [
+        0.003119430970400572
+      ],
+      "audit_seconds_repeats": [
+        0.003585904836654663
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          -0.10790997743606567,
+          0.20191991329193115,
+          1.2860229015350342
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.07027659425511956,
+      "measurement_cpu_seconds": 0.0702749999999952,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009999771089153732,
+      "rms_error": 0.005555115751205211,
+      "p99_error": 0.009726083348995345,
+      "passed": true,
+      "encoded_bytes": 22127,
+      "encoded_sha256": "c85e99b41c6ceaeacfd4d1d56e5c467459e8631a73a17b7b8209d642b5718083",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 931,
+      "payload_bytes": 21196,
+      "uncompressed_payload_bytes": 76528,
+      "compression_ratio": 19.414064265377142,
+      "bytes_per_visible_sample": 0.6287329866734862,
+      "encode_seconds": 1.1080879508517683,
+      "decode_seconds": 0.0031003188341856003,
+      "audit_seconds": 0.0035550366155803204,
+      "encode_seconds_repeats": [
+        1.1080879508517683
+      ],
+      "decode_seconds_repeats": [
+        0.0031003188341856003
+      ],
+      "audit_seconds_repeats": [
+        0.0035550366155803204
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          -0.10790997743606567,
+          0.20191991329193115,
+          1.2860229015350342
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 1.1148314969614148,
+      "measurement_cpu_seconds": 1.1146600000000007,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.007872403502211339,
+      "rms_error": 0.0046026051541575835,
+      "p99_error": 0.007016055056608139,
+      "passed": true,
+      "encoded_bytes": 70878,
+      "encoded_sha256": "5c1f349529f392fb5a6cf04d5bbd27643e27092a52b8db049e3c59f11fe52c8d",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1036,
+      "payload_bytes": 69842,
+      "uncompressed_payload_bytes": 868297,
+      "compression_ratio": 6.060766387313412,
+      "bytes_per_visible_sample": 2.0139800528514193,
+      "encode_seconds": 0.052345987409353256,
+      "decode_seconds": 0.005550704896450043,
+      "audit_seconds": 0.003734937869012356,
+      "encode_seconds_repeats": [
+        0.052345987409353256
+      ],
+      "decode_seconds_repeats": [
+        0.005550704896450043
+      ],
+      "audit_seconds_repeats": [
+        0.003734937869012356
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.009237604307034013,
+        "quantization_disabled": false,
+        "rank_trials": 10,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "1": 1,
+          "4": 1
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.061747887171804905,
+      "measurement_cpu_seconds": 0.06173100000000176,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009497876965104056,
+      "rms_error": 0.005074032870227449,
+      "p99_error": 0.009192240459393104,
+      "passed": true,
+      "encoded_bytes": 20616,
+      "encoded_sha256": "a44d7e4952962fa594848f2e96c173694165375f98f45bf86a87799c99775238",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k1-assign-motion": 1,
+        "k1-assign-spatial": 1,
+        "k4-assign-motion": 1
+      },
+      "zero_residual_tracks": 7,
+      "active_residual_tracks": 292,
+      "spatial_stats": {
+        "active_tracks": 292,
+        "anchor_control_points": 148,
+        "anchor_curves": 6,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 0,
+        "residual_modes": {
+          "residual-greedy-mixed": 3
+        },
+        "residual_spline_control_points": 3781,
+        "selected": {
+          "k1-assign-motion": 1,
+          "k1-assign-spatial": 1,
+          "k4-assign-motion": 1
+        },
+        "trials": 33,
+        "zero_tracks": 7
+      },
+      "header_bytes": 961,
+      "payload_bytes": 19655,
+      "uncompressed_payload_bytes": 83556,
+      "compression_ratio": 20.83697128443927,
+      "bytes_per_visible_sample": 0.5857983121643509,
+      "encode_seconds": 1.1482815137133002,
+      "decode_seconds": 0.007925605867058039,
+      "audit_seconds": 0.0035454961471259594,
+      "encode_seconds_repeats": [
+        1.1482815137133002
+      ],
+      "decode_seconds_repeats": [
+        0.007925605867058039
+      ],
+      "audit_seconds_repeats": [
+        0.0035454961471259594
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "stats": {
+          "active_tracks": 292,
+          "anchor_control_points": 148,
+          "anchor_curves": 6,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 0,
+          "residual_modes": {
+            "residual-greedy-mixed": 3
+          },
+          "residual_spline_control_points": 3781,
+          "selected": {
+            "k1-assign-motion": 1,
+            "k1-assign-spatial": 1,
+            "k4-assign-motion": 1
+          },
+          "trials": 33,
+          "zero_tracks": 7
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 1.159832963719964,
+      "measurement_cpu_seconds": 1.1595020000000034,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009498550651119283,
+      "rms_error": 0.004910351967291337,
+      "p99_error": 0.009150564419901764,
+      "passed": true,
+      "encoded_bytes": 21624,
+      "encoded_sha256": "96fa84881ceb9f9afb6714fb2535db98ba1208aee8386d7118c3b1fb50ee3c5e",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "0": 1,
+          "2": 2
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        }
+      },
+      "zero_residual_tracks": 1,
+      "active_residual_tracks": 298,
+      "spatial_stats": {
+        "active_tracks": 298,
+        "blocks": 3,
+        "fallback_trials": 3,
+        "model_trials": 9,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "0": 1,
+          "2": 2
+        },
+        "selected_weight_mode": {
+          "int16": 2,
+          "none": 1
+        },
+        "shared_basis_curves": 4,
+        "shared_model_tracks": 171,
+        "svd_attempts": 3,
+        "svd_failures": 0,
+        "zero_tracks": 1
+      },
+      "header_bytes": 892,
+      "payload_bytes": 20732,
+      "uncompressed_payload_bytes": 81148,
+      "compression_ratio": 19.86565852756197,
+      "bytes_per_visible_sample": 0.6144403716648197,
+      "encode_seconds": 0.34702758910134435,
+      "decode_seconds": 0.0066329301334917545,
+      "audit_seconds": 0.0036625326611101627,
+      "encode_seconds_repeats": [
+        0.34702758910134435
+      ],
+      "decode_seconds_repeats": [
+        0.0066329301334917545
+      ],
+      "audit_seconds_repeats": [
+        0.0036625326611101627
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "stats": {
+          "active_tracks": 298,
+          "blocks": 3,
+          "fallback_trials": 3,
+          "model_trials": 9,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "0": 1,
+            "2": 2
+          },
+          "selected_weight_mode": {
+            "int16": 2,
+            "none": 1
+          },
+          "shared_basis_curves": 4,
+          "shared_model_tracks": 171,
+          "svd_attempts": 3,
+          "svd_failures": 0,
+          "zero_tracks": 1
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.35740570118650794,
+      "measurement_cpu_seconds": 0.3573159999999973,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009499825533551347,
+      "rms_error": 0.0049816751565836745,
+      "p99_error": 0.009207164991517983,
+      "passed": true,
+      "encoded_bytes": 22071,
+      "encoded_sha256": "b389ad08053e26805b43a8c003806dd69d46dd254514009d17289fbb03bf2d24",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "seed": 2,
+        "translation": 1
+      },
+      "zero_residual_tracks": 1,
+      "active_residual_tracks": 298,
+      "spatial_stats": {
+        "active_tracks": 298,
+        "selected": {
+          "seed": 2,
+          "translation": 1
+        },
+        "trials": 9,
+        "zero_tracks": 1
+      },
+      "header_bytes": 713,
+      "payload_bytes": 21358,
+      "uncompressed_payload_bytes": 83705,
+      "compression_ratio": 19.463322912419013,
+      "bytes_per_visible_sample": 0.6271417611456824,
+      "encode_seconds": 0.3101920201443136,
+      "decode_seconds": 0.00606686482205987,
+      "audit_seconds": 0.00351979723200202,
+      "encode_seconds_repeats": [
+        0.3101920201443136
+      ],
+      "decode_seconds_repeats": [
+        0.00606686482205987
+      ],
+      "audit_seconds_repeats": [
+        0.00351979723200202
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "stats": {
+          "active_tracks": 298,
+          "selected": {
+            "seed": 2,
+            "translation": 1
+          },
+          "trials": 9,
+          "zero_tracks": 1
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.31985629023984075,
+      "measurement_cpu_seconds": 0.3191879999999969,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "pstudio-football_20",
+      "dataset": "pstudio",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 299,
+      "frames": 150,
+      "dimensions": 3,
+      "visible_samples": 35193,
+      "total_samples": 44850,
+      "raw_bytes": 429575,
+      "repeats": 1,
+      "source_sha256": "ea7319acf323f60bbf8b2995df9933548f8f6077f41c7d5c7c0c25a72c1185b2",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009498139432672933,
+      "rms_error": 0.004943872421447509,
+      "p99_error": 0.009158051337210989,
+      "passed": true,
+      "encoded_bytes": 20588,
+      "encoded_sha256": "67b77905c0852a913d7f714fc7e066ce75e511ed4ca9d134a1630ecd53ebb610",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k1-assign-motion": 3
+      },
+      "zero_residual_tracks": 5,
+      "active_residual_tracks": 294,
+      "spatial_stats": {
+        "active_tracks": 294,
+        "anchor_control_points": 68,
+        "anchor_curves": 3,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 0,
+        "residual_modes": {
+          "residual-greedy-mixed": 3
+        },
+        "residual_spline_control_points": 3866,
+        "selected": {
+          "k1-assign-motion": 3
+        },
+        "trials": 6,
+        "zero_tracks": 5
+      },
+      "header_bytes": 916,
+      "payload_bytes": 19672,
+      "uncompressed_payload_bytes": 83631,
+      "compression_ratio": 20.865309889255876,
+      "bytes_per_visible_sample": 0.5850026994004489,
+      "encode_seconds": 0.9623362910933793,
+      "decode_seconds": 0.007681767921894789,
+      "audit_seconds": 0.003521556966006756,
+      "encode_seconds_repeats": [
+        0.9623362910933793
+      ],
+      "decode_seconds_repeats": [
+        0.007681767921894789
+      ],
+      "audit_seconds_repeats": [
+        0.003521556966006756
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          299,
+          150,
+          3
+        ],
+        "stats": {
+          "active_tracks": 294,
+          "anchor_control_points": 68,
+          "anchor_curves": 3,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 0,
+          "residual_modes": {
+            "residual-greedy-mixed": 3
+          },
+          "residual_spline_control_points": 3866,
+          "selected": {
+            "k1-assign-motion": 3
+          },
+          "trials": 6,
+          "zero_tracks": 5
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.9736176920123398,
+      "measurement_cpu_seconds": 0.9734289999999959,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "delta",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009455483543412295,
+      "rms_error": 0.00549184274857117,
+      "p99_error": 0.008307803586886582,
+      "passed": true,
+      "encoded_bytes": 67671,
+      "encoded_sha256": "406d289236cdb430a899fc017c6f25b81a751da743bcd68b96582efacf114fb7",
+      "selected_method": "delta",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 480,
+      "payload_bytes": 67191,
+      "uncompressed_payload_bytes": 617980,
+      "compression_ratio": 9.138803918960855,
+      "bytes_per_visible_sample": 1.3311891413396282,
+      "encode_seconds": 0.0053663067519664764,
+      "decode_seconds": 0.0035829911939799786,
+      "audit_seconds": 0.005402097012847662,
+      "encode_seconds_repeats": [
+        0.0053663067519664764
+      ],
+      "decode_seconds_repeats": [
+        0.0035829911939799786
+      ],
+      "audit_seconds_repeats": [
+        0.005402097012847662
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "delta",
+        "q": 0.01096965511460289,
+        "shape": [
+          256,
+          199,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.014452727045863867,
+      "measurement_cpu_seconds": 0.014454999999998108,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009455483543412295,
+      "rms_error": 0.00549184274857117,
+      "p99_error": 0.008307803586886582,
+      "passed": true,
+      "encoded_bytes": 63581,
+      "encoded_sha256": "89b3dc97e8915cfc01b0b2040c319711c459efd1a3985477aba237536ecc2f52",
+      "selected_method": "field-predict",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 645,
+      "payload_bytes": 62936,
+      "uncompressed_payload_bytes": 623384,
+      "compression_ratio": 9.726679353895031,
+      "bytes_per_visible_sample": 1.250732762860234,
+      "encode_seconds": 0.006947079207748175,
+      "decode_seconds": 0.00480896420776844,
+      "audit_seconds": 0.005358076188713312,
+      "encode_seconds_repeats": [
+        0.006947079207748175
+      ],
+      "decode_seconds_repeats": [
+        0.00480896420776844
+      ],
+      "audit_seconds_repeats": [
+        0.005358076188713312
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "dtype": "<f4",
+        "method": "field-predict",
+        "q": 0.01096965511460289,
+        "shape": [
+          256,
+          199,
+          3
+        ]
+      },
+      "measurement_wall_seconds": 0.0172133669257164,
+      "measurement_cpu_seconds": 0.01719800000000049,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009999475428943111,
+      "rms_error": 0.005406747471092724,
+      "p99_error": 0.009812914465723131,
+      "passed": true,
+      "encoded_bytes": 160258,
+      "encoded_sha256": "2e4964194d674bb5ca2ced12fa490c67458c9b88a39942d9cf1a3f544a60791b",
+      "selected_method": "greedy-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 947,
+      "payload_bytes": 159311,
+      "uncompressed_payload_bytes": 414306,
+      "compression_ratio": 3.8589773989442024,
+      "bytes_per_visible_sample": 3.152513032359595,
+      "encode_seconds": 0.4520828202366829,
+      "decode_seconds": 0.004380460828542709,
+      "audit_seconds": 0.005097000394016504,
+      "encode_seconds_repeats": [
+        0.4520828202366829
+      ],
+      "decode_seconds_repeats": [
+        0.004380460828542709
+      ],
+      "audit_seconds_repeats": [
+        0.005097000394016504
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "greedy-mixed",
+        "objective": "greedy-or-split",
+        "origin": [
+          0.006985918618738651,
+          1.7748792171478271,
+          12.914037704467773
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.4617387312464416,
+      "measurement_cpu_seconds": 0.46170899999999904,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009999713491830185,
+      "rms_error": 0.005753658083102849,
+      "p99_error": 0.009870142618621177,
+      "passed": true,
+      "encoded_bytes": 147598,
+      "encoded_sha256": "57549e42adb8b3a315bc6042116c9b0d9d2eb343f10dcf8a603477d848e8ac56",
+      "selected_method": "dp-mixed",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 941,
+      "payload_bytes": 146657,
+      "uncompressed_payload_bytes": 379329,
+      "compression_ratio": 4.189975473922411,
+      "bytes_per_visible_sample": 2.9034720173109076,
+      "encode_seconds": 2.3369008926674724,
+      "decode_seconds": 0.004285557195544243,
+      "audit_seconds": 0.005035642068833113,
+      "encode_seconds_repeats": [
+        2.3369008926674724
+      ],
+      "decode_seconds_repeats": [
+        0.004285557195544243
+      ],
+      "audit_seconds_repeats": [
+        0.005035642068833113
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "format": "polynomial-runs",
+        "max_span": 64,
+        "method": "dp-mixed",
+        "objective": "pre-entropy-bytes",
+        "origin": [
+          0.006985918618738651,
+          1.7748792171478271,
+          12.914037704467773
+        ],
+        "q": 0.005773502691896258,
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.3463986897841096,
+      "measurement_cpu_seconds": 2.346082999999993,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "pca",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.007824338419776157,
+      "rms_error": 0.004298283076359543,
+      "p99_error": 0.006830689056104682,
+      "passed": true,
+      "encoded_bytes": 49309,
+      "encoded_sha256": "ec839f6ae9cd67b88a01768cf67328c52b4c00a4aa20a5dca6dedfa491898382",
+      "selected_method": "pca",
+      "used_spatial_modes": {},
+      "zero_residual_tracks": null,
+      "active_residual_tracks": null,
+      "spatial_stats": {},
+      "header_bytes": 1029,
+      "payload_bytes": 48280,
+      "uncompressed_payload_bytes": 1234485,
+      "compression_ratio": 12.541970025755948,
+      "bytes_per_visible_sample": 0.9699813120881282,
+      "encode_seconds": 0.06362077966332436,
+      "decode_seconds": 0.007114659063518047,
+      "audit_seconds": 0.0047097839415073395,
+      "encode_seconds_repeats": [
+        0.06362077966332436
+      ],
+      "decode_seconds_repeats": [
+        0.007114659063518047
+      ],
+      "audit_seconds_repeats": [
+        0.0047097839415073395
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 256,
+        "dtype": "<f4",
+        "invalid_fill": "zero-centered-for-spatial-prediction",
+        "max_work_bytes": 268435456,
+        "method": "pca",
+        "q": 0.009237604307034013,
+        "quantization_disabled": false,
+        "rank_trials": 5,
+        "ranks_tried": [
+          0,
+          1,
+          2,
+          4,
+          8
+        ],
+        "selected_ranks": {
+          "1": 1
+        },
+        "selection": "zstd3-payload-proxy-including-raw",
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "version": 1
+      },
+      "measurement_wall_seconds": 0.07555218320339918,
+      "measurement_cpu_seconds": 0.07553699999999708,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009977890072636383,
+      "rms_error": 0.004335296503679807,
+      "p99_error": 0.008782801563236114,
+      "passed": true,
+      "encoded_bytes": 12898,
+      "encoded_sha256": "8c3e19b7687ce2d907ed516d60359786e69716b896aa71dbaa8bd698c8611942",
+      "selected_method": "spatial-anchors",
+      "used_spatial_modes": {
+        "k1-assign-motion": 2
+      },
+      "zero_residual_tracks": 33,
+      "active_residual_tracks": 223,
+      "spatial_stats": {
+        "active_tracks": 223,
+        "anchor_control_points": 291,
+        "anchor_curves": 2,
+        "anchor_raw_vectors": 0,
+        "raw_source_vectors": 0,
+        "residual_dense_vectors": 0,
+        "residual_modes": {
+          "residual-greedy-mixed": 2
+        },
+        "residual_spline_control_points": 1826,
+        "selected": {
+          "k1-assign-motion": 2
+        },
+        "trials": 22,
+        "zero_tracks": 33
+      },
+      "header_bytes": 919,
+      "payload_bytes": 11979,
+      "uncompressed_payload_bytes": 52198,
+      "compression_ratio": 47.94789889905412,
+      "bytes_per_visible_sample": 0.2537228287597128,
+      "encode_seconds": 1.456039683893323,
+      "decode_seconds": 0.007421902846544981,
+      "audit_seconds": 0.005172993987798691,
+      "encode_seconds_repeats": [
+        1.456039683893323
+      ],
+      "decode_seconds_repeats": [
+        0.007421902846544981
+      ],
+      "audit_seconds_repeats": [
+        0.005172993987798691
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-anchors",
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "stats": {
+          "active_tracks": 223,
+          "anchor_control_points": 291,
+          "anchor_curves": 2,
+          "anchor_raw_vectors": 0,
+          "raw_source_vectors": 0,
+          "residual_dense_vectors": 0,
+          "residual_modes": {
+            "residual-greedy-mixed": 2
+          },
+          "residual_spline_control_points": 1826,
+          "selected": {
+            "k1-assign-motion": 2
+          },
+          "trials": 22,
+          "zero_tracks": 33
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 1.4687135983258486,
+      "measurement_cpu_seconds": 1.4685130000000015,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009981972793479175,
+      "rms_error": 0.004181303660998102,
+      "p99_error": 0.008706719702106718,
+      "passed": true,
+      "encoded_bytes": 13501,
+      "encoded_sha256": "a92567fc31c4e47bdffd1529d2d23755ec075494c7a3e73cbd74735945a4f446",
+      "selected_method": "spatial-basis",
+      "used_spatial_modes": {
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        }
+      },
+      "zero_residual_tracks": 102,
+      "active_residual_tracks": 154,
+      "spatial_stats": {
+        "active_tracks": 154,
+        "blocks": 2,
+        "fallback_trials": 2,
+        "model_trials": 6,
+        "rejected_trials": 0,
+        "selected_rank": {
+          "1": 1,
+          "2": 1
+        },
+        "selected_weight_mode": {
+          "int16": 2
+        },
+        "shared_basis_curves": 3,
+        "shared_model_tracks": 256,
+        "svd_attempts": 2,
+        "svd_failures": 0,
+        "zero_tracks": 102
+      },
+      "header_bytes": 885,
+      "payload_bytes": 12616,
+      "uncompressed_payload_bytes": 47225,
+      "compression_ratio": 45.806384712243535,
+      "bytes_per_visible_sample": 0.2655847349267237,
+      "encode_seconds": 0.7255017627030611,
+      "decode_seconds": 0.006507257930934429,
+      "audit_seconds": 0.005062524229288101,
+      "encode_seconds_repeats": [
+        0.7255017627030611
+      ],
+      "decode_seconds_repeats": [
+        0.006507257930934429
+      ],
+      "audit_seconds_repeats": [
+        0.005062524229288101
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "spatial-basis",
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "stats": {
+          "active_tracks": 154,
+          "blocks": 2,
+          "fallback_trials": 2,
+          "model_trials": 6,
+          "rejected_trials": 0,
+          "selected_rank": {
+            "1": 1,
+            "2": 1
+          },
+          "selected_weight_mode": {
+            "int16": 2
+          },
+          "shared_basis_curves": 3,
+          "shared_model_tracks": 256,
+          "svd_attempts": 2,
+          "svd_failures": 0,
+          "zero_tracks": 102
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.7371546197682619,
+      "measurement_cpu_seconds": 0.7369699999999995,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009911170771318516,
+      "rms_error": 0.003525432264411771,
+      "p99_error": 0.007359424335200844,
+      "passed": true,
+      "encoded_bytes": 12356,
+      "encoded_sha256": "8115b9ee5e8a2e47df8d8cea7ab6104ada49556bad0875428e44732229835cfd",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "affine": 2
+      },
+      "zero_residual_tracks": 194,
+      "active_residual_tracks": 62,
+      "spatial_stats": {
+        "active_tracks": 62,
+        "selected": {
+          "affine": 2
+        },
+        "trials": 6,
+        "zero_tracks": 194
+      },
+      "header_bytes": 700,
+      "payload_bytes": 11656,
+      "uncompressed_payload_bytes": 38886,
+      "compression_ratio": 50.051149239236,
+      "bytes_per_visible_sample": 0.24306088324972952,
+      "encode_seconds": 0.6251443489454687,
+      "decode_seconds": 0.006137695163488388,
+      "audit_seconds": 0.004807105753570795,
+      "encode_seconds_repeats": [
+        0.6251443489454687
+      ],
+      "decode_seconds_repeats": [
+        0.006137695163488388
+      ],
+      "audit_seconds_repeats": [
+        0.004807105753570795
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "stats": {
+          "active_tracks": 62,
+          "selected": {
+            "affine": 2
+          },
+          "trials": 6,
+          "zero_tracks": 194
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 0.6361590828746557,
+      "measurement_cpu_seconds": 0.6359679999999983,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    },
+    {
+      "case": "drivetrack-tapvid3d_18136695827203527782_2860_000_2880_000_1_QajVF9R5ICZMpBRmeGsUaQ",
+      "dataset": "drivetrack",
+      "split": "calibration",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "units": "meters",
+      "threads": 1,
+      "tracks": 256,
+      "frames": 199,
+      "dimensions": 3,
+      "visible_samples": 50835,
+      "total_samples": 50944,
+      "raw_bytes": 618432,
+      "repeats": 1,
+      "source_sha256": "dd35068da98c44d879c85f9eaa6957334853f46efb9d178d92247f465eadbeee",
+      "source_hash_verified_this_load": null,
+      "status": "passed",
+      "mask_exact": true,
+      "times_exact": true,
+      "max_error": 0.009911170771318516,
+      "rms_error": 0.003525432264411771,
+      "p99_error": 0.007359424335200844,
+      "passed": true,
+      "encoded_bytes": 12356,
+      "encoded_sha256": "8115b9ee5e8a2e47df8d8cea7ab6104ada49556bad0875428e44732229835cfd",
+      "selected_method": "affine-field",
+      "used_spatial_modes": {
+        "affine": 2
+      },
+      "zero_residual_tracks": 194,
+      "active_residual_tracks": 62,
+      "spatial_stats": {
+        "active_tracks": 62,
+        "selected": {
+          "affine": 2
+        },
+        "trials": 6,
+        "zero_tracks": 194
+      },
+      "header_bytes": 700,
+      "payload_bytes": 11656,
+      "uncompressed_payload_bytes": 38886,
+      "compression_ratio": 50.051149239236,
+      "bytes_per_visible_sample": 0.24306088324972952,
+      "encode_seconds": 2.4712931979447603,
+      "decode_seconds": 0.006115391384810209,
+      "audit_seconds": 0.00476045673713088,
+      "encode_seconds_repeats": [
+        2.4712931979447603
+      ],
+      "decode_seconds_repeats": [
+        0.006115391384810209
+      ],
+      "audit_seconds_repeats": [
+        0.00476045673713088
+      ],
+      "repeat_sizes_equal": true,
+      "backend_details": {
+        "block_size": 128,
+        "method": "affine-field",
+        "shape": [
+          256,
+          199,
+          3
+        ],
+        "stats": {
+          "active_tracks": 62,
+          "selected": {
+            "affine": 2
+          },
+          "trials": 6,
+          "zero_tracks": 194
+        },
+        "v": 1
+      },
+      "measurement_wall_seconds": 2.482241801917553,
+      "measurement_cpu_seconds": 2.481943000000001,
+      "process_peak_rss_bytes": 285405184,
+      "process_virtual_bytes": 552493056
+    }
+  ],
+  "complete_requested_run": true,
+  "full_frozen_split": true,
+  "bounded_stop_reason": null,
+  "cases_loaded": 6,
+  "limited": false,
+  "measurements": 54,
+  "failed_measurements": 0,
+  "total_wall_seconds": 46.31988345691934,
+  "total_cpu_seconds": 46.24807200000001,
+  "process_peak_rss_bytes": 285405184,
+  "process_virtual_bytes": 552493056,
+  "source_hashes_end": {
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "18a314972cff106b8474718e4c0595252f612a947cbdb71e70864faf8d2203dc",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "d686f836f54f2300844cc1797c2df1cc85cff8e8f5677da76de593a5b19133a6",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/hybrid_common.py": "0bf0a1691bad9e7b1e4d6e932aceb6bc7595d01232c7a7305f0e7a022a6f7540",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "7f6a89f15133a86a622bcb1684544c5881d5a6fabbe13bf8a021d47d099488df",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+    "benchmarks/spatiotemporal/run.py": "567927793a7a4a99001544e47baf7dca1851c2d27f89db4515287c45c2751de2",
+    "benchmarks/spatiotemporal/datasets.py": "be0ada911cd7abd5ea348e9d8915cd0e018e75c491ca4fd6016bb4fa79f85f1c",
+    "benchmarks/trajectory/datasets.py": "d824c4804b245c98a9d5581bae4bb734488e8d5e810c304a6c4fed9a777c531c"
+  },
+  "code_changed_during_run": false,
+  "aggregates": [
+    {
+      "dataset": "adt",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 168458,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 11.602820881169194,
+      "max_error_successful_only": 0.009499966649704417,
+      "rms_error_successful_only": 0.004937867627780375,
+      "encode_seconds": 2.006837968248874,
+      "decode_seconds": 0.025174566078931093,
+      "audit_seconds": 0.015580262988805771,
+      "measurement_cpu_seconds": 2.047400000000003,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "adt",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 115383,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 16.93999982666424,
+      "max_error_successful_only": 0.009499634500231263,
+      "rms_error_successful_only": 0.004713931293432868,
+      "encode_seconds": 5.481856585945934,
+      "decode_seconds": 0.027851306833326817,
+      "audit_seconds": 0.015053916722536087,
+      "measurement_cpu_seconds": 5.52355,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "adt",
+      "method": "delta",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 248549,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 7.863994624802353,
+      "max_error_successful_only": 0.009434442955202002,
+      "rms_error_successful_only": 0.005479699998523921,
+      "encode_seconds": 0.024156389757990837,
+      "decode_seconds": 0.01692925114184618,
+      "audit_seconds": 0.01642579212784767,
+      "measurement_cpu_seconds": 0.05776599999999732,
+      "process_peak_rss_bytes": 245686272
+    },
+    {
+      "dataset": "adt",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 162520,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 12.026753630322421,
+      "max_error_successful_only": 0.009999723563079948,
+      "rms_error_successful_only": 0.0056956368345605565,
+      "encode_seconds": 5.2902926271781325,
+      "decode_seconds": 0.015366267878562212,
+      "audit_seconds": 0.01604023016989231,
+      "measurement_cpu_seconds": 5.317389,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "adt",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 285758,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 6.840011478243829,
+      "max_error_successful_only": 0.009434442955202002,
+      "rms_error_successful_only": 0.005479699998523921,
+      "encode_seconds": 0.03749693324789405,
+      "decode_seconds": 0.026769513729959726,
+      "audit_seconds": 0.018204518128186464,
+      "measurement_cpu_seconds": 0.08274500000000096,
+      "process_peak_rss_bytes": 267653120
+    },
+    {
+      "dataset": "adt",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 175962,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 11.108011957127108,
+      "max_error_successful_only": 0.009999904683423525,
+      "rms_error_successful_only": 0.005395182218161082,
+      "encode_seconds": 0.4092696961015463,
+      "decode_seconds": 0.015645981300622225,
+      "audit_seconds": 0.016281677410006523,
+      "measurement_cpu_seconds": 0.44132199999999955,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "adt",
+      "method": "pca",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 362261,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 5.395524221486718,
+      "max_error_successful_only": 0.007984800546574407,
+      "rms_error_successful_only": 0.004608767573983696,
+      "encode_seconds": 0.2615726017393172,
+      "decode_seconds": 0.024208019021898508,
+      "audit_seconds": 0.01661040587350726,
+      "measurement_cpu_seconds": 0.302700999999999,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "adt",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 112781,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 17.330827001001943,
+      "max_error_successful_only": 0.009499872114884147,
+      "rms_error_successful_only": 0.004762372062128916,
+      "encode_seconds": 5.352989744860679,
+      "decode_seconds": 0.032351777888834476,
+      "audit_seconds": 0.015550276264548302,
+      "measurement_cpu_seconds": 5.400122,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "adt",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 825,
+      "visible_samples_successful_only": 160066,
+      "encoded_bytes_successful_only": 115383,
+      "raw_bytes_successful_only": 1954588,
+      "compression_ratio_successful_only": 16.93999982666424,
+      "max_error_successful_only": 0.009499634500231263,
+      "rms_error_successful_only": 0.004713931293432868,
+      "encode_seconds": 1.80835847184062,
+      "decode_seconds": 0.02750008273869753,
+      "audit_seconds": 0.015029712114483118,
+      "measurement_cpu_seconds": 1.8507570000000015,
+      "process_peak_rss_bytes": 277827584
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 12356,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 50.051149239236,
+      "max_error_successful_only": 0.009911170771318516,
+      "rms_error_successful_only": 0.003525432264411771,
+      "encode_seconds": 0.6251443489454687,
+      "decode_seconds": 0.006137695163488388,
+      "audit_seconds": 0.004807105753570795,
+      "measurement_cpu_seconds": 0.6359679999999983,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 12356,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 50.051149239236,
+      "max_error_successful_only": 0.009911170771318516,
+      "rms_error_successful_only": 0.003525432264411771,
+      "encode_seconds": 2.4712931979447603,
+      "decode_seconds": 0.006115391384810209,
+      "audit_seconds": 0.00476045673713088,
+      "measurement_cpu_seconds": 2.481943000000001,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "delta",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 67671,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 9.138803918960855,
+      "max_error_successful_only": 0.009455483543412295,
+      "rms_error_successful_only": 0.00549184274857117,
+      "encode_seconds": 0.0053663067519664764,
+      "decode_seconds": 0.0035829911939799786,
+      "audit_seconds": 0.005402097012847662,
+      "measurement_cpu_seconds": 0.014454999999998108,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 147598,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 4.189975473922411,
+      "max_error_successful_only": 0.009999713491830185,
+      "rms_error_successful_only": 0.005753658083102849,
+      "encode_seconds": 2.3369008926674724,
+      "decode_seconds": 0.004285557195544243,
+      "audit_seconds": 0.005035642068833113,
+      "measurement_cpu_seconds": 2.346082999999993,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 63581,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 9.726679353895031,
+      "max_error_successful_only": 0.009455483543412295,
+      "rms_error_successful_only": 0.00549184274857117,
+      "encode_seconds": 0.006947079207748175,
+      "decode_seconds": 0.00480896420776844,
+      "audit_seconds": 0.005358076188713312,
+      "measurement_cpu_seconds": 0.01719800000000049,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 160258,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 3.8589773989442024,
+      "max_error_successful_only": 0.009999475428943111,
+      "rms_error_successful_only": 0.005406747471092724,
+      "encode_seconds": 0.4520828202366829,
+      "decode_seconds": 0.004380460828542709,
+      "audit_seconds": 0.005097000394016504,
+      "measurement_cpu_seconds": 0.46170899999999904,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "pca",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 49309,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 12.541970025755948,
+      "max_error_successful_only": 0.007824338419776157,
+      "rms_error_successful_only": 0.004298283076359543,
+      "encode_seconds": 0.06362077966332436,
+      "decode_seconds": 0.007114659063518047,
+      "audit_seconds": 0.0047097839415073395,
+      "measurement_cpu_seconds": 0.07553699999999708,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 12898,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 47.94789889905412,
+      "max_error_successful_only": 0.009977890072636383,
+      "rms_error_successful_only": 0.004335296503679807,
+      "encode_seconds": 1.456039683893323,
+      "decode_seconds": 0.007421902846544981,
+      "audit_seconds": 0.005172993987798691,
+      "measurement_cpu_seconds": 1.4685130000000015,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "drivetrack",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 256,
+      "visible_samples_successful_only": 50835,
+      "encoded_bytes_successful_only": 13501,
+      "raw_bytes_successful_only": 618432,
+      "compression_ratio_successful_only": 45.806384712243535,
+      "max_error_successful_only": 0.009981972793479175,
+      "rms_error_successful_only": 0.004181303660998102,
+      "encode_seconds": 0.7255017627030611,
+      "decode_seconds": 0.006507257930934429,
+      "audit_seconds": 0.005062524229288101,
+      "measurement_cpu_seconds": 0.7369699999999995,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "kubric",
+      "method": "affine-field",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 183750,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 4.921469387755102,
+      "max_error_successful_only": 0.4966726576742274,
+      "rms_error_successful_only": 0.24857276895146227,
+      "encode_seconds": 0.8410728289745748,
+      "decode_seconds": 0.022614915389567614,
+      "audit_seconds": 0.008948347065597773,
+      "measurement_cpu_seconds": 0.872825999999999,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 167543,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 5.397539736067756,
+      "max_error_successful_only": 0.4734911460981454,
+      "rms_error_successful_only": 0.2743192120264269,
+      "encode_seconds": 2.972644212190062,
+      "decode_seconds": 0.008771410677582026,
+      "audit_seconds": 0.008951181080192327,
+      "measurement_cpu_seconds": 2.9902290000000025,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "delta",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 167543,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 5.397539736067756,
+      "max_error_successful_only": 0.4734911460981454,
+      "rms_error_successful_only": 0.2743192120264269,
+      "encode_seconds": 0.012502840720117092,
+      "decode_seconds": 0.008740528486669064,
+      "audit_seconds": 0.009073662105947733,
+      "measurement_cpu_seconds": 0.030619000000000396,
+      "process_peak_rss_bytes": 223748096
+    },
+    {
+      "dataset": "kubric",
+      "method": "dp-mixed",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 205585,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 4.398764501301165,
+      "max_error_successful_only": 0.49996845999906964,
+      "rms_error_successful_only": 0.18052425172872213,
+      "encode_seconds": 0.1964419186115265,
+      "decode_seconds": 0.010641769040375948,
+      "audit_seconds": 0.008741557132452726,
+      "measurement_cpu_seconds": 0.2161100000000009,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "field-predict",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 236280,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 3.8273235144743523,
+      "max_error_successful_only": 0.4734911460981454,
+      "rms_error_successful_only": 0.2743192120264269,
+      "encode_seconds": 0.018613618798553944,
+      "decode_seconds": 0.01271893223747611,
+      "audit_seconds": 0.009005934931337833,
+      "measurement_cpu_seconds": 0.04068999999999845,
+      "process_peak_rss_bytes": 223748096
+    },
+    {
+      "dataset": "kubric",
+      "method": "greedy-mixed",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 216113,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 4.184477564977581,
+      "max_error_successful_only": 0.499924800291652,
+      "rms_error_successful_only": 0.1751952534213659,
+      "encode_seconds": 0.08396474411711097,
+      "decode_seconds": 0.010781075805425644,
+      "audit_seconds": 0.008590501267462969,
+      "measurement_cpu_seconds": 0.10369899999999965,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "pca",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 289195,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 3.1270250177216066,
+      "max_error_successful_only": 0.3988059259545238,
+      "rms_error_successful_only": 0.21521717359317416,
+      "encode_seconds": 0.1345419860444963,
+      "decode_seconds": 0.017443679738789797,
+      "audit_seconds": 0.009007240179926157,
+      "measurement_cpu_seconds": 0.16138300000000005,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "spatial-anchors",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 182900,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 4.944341170038272,
+      "max_error_successful_only": 0.4966726576742274,
+      "rms_error_successful_only": 0.24116358548137729,
+      "encode_seconds": 6.8848508088849485,
+      "decode_seconds": 0.05080207297578454,
+      "audit_seconds": 0.008933143690228462,
+      "measurement_cpu_seconds": 6.9440740000000005,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "kubric",
+      "method": "spatial-basis",
+      "epsilon": 0.5,
+      "cases_measured": 3,
+      "passed": 3,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 6144,
+      "visible_samples_successful_only": 110496,
+      "encoded_bytes_successful_only": 183845,
+      "raw_bytes_successful_only": 904320,
+      "compression_ratio_successful_only": 4.918926269411733,
+      "max_error_successful_only": 0.4966726576742274,
+      "rms_error_successful_only": 0.24857276895146227,
+      "encode_seconds": 1.1021805037744343,
+      "decode_seconds": 0.025067829992622137,
+      "audit_seconds": 0.008890343364328146,
+      "measurement_cpu_seconds": 1.1362509999999992,
+      "process_peak_rss_bytes": 224174080
+    },
+    {
+      "dataset": "pstudio",
+      "method": "affine-field",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 22071,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 19.463322912419013,
+      "max_error_successful_only": 0.009499825533551347,
+      "rms_error_successful_only": 0.0049816751565836745,
+      "encode_seconds": 0.3101920201443136,
+      "decode_seconds": 0.00606686482205987,
+      "audit_seconds": 0.00351979723200202,
+      "measurement_cpu_seconds": 0.3191879999999969,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "auto-spatiotemporal",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 20588,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 20.865309889255876,
+      "max_error_successful_only": 0.009498139432672933,
+      "rms_error_successful_only": 0.004943872421447509,
+      "encode_seconds": 0.9623362910933793,
+      "decode_seconds": 0.007681767921894789,
+      "audit_seconds": 0.003521556966006756,
+      "measurement_cpu_seconds": 0.9734289999999959,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "delta",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 39181,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 10.96386003420025,
+      "max_error_successful_only": 0.009329588849533478,
+      "rms_error_successful_only": 0.0054974818163363495,
+      "encode_seconds": 0.003920819144695997,
+      "decode_seconds": 0.002881137654185295,
+      "audit_seconds": 0.0036211800761520863,
+      "measurement_cpu_seconds": 0.01050799999999441,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "dp-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 22127,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 19.414064265377142,
+      "max_error_successful_only": 0.009999771089153732,
+      "rms_error_successful_only": 0.005555115751205211,
+      "encode_seconds": 1.1080879508517683,
+      "decode_seconds": 0.0031003188341856003,
+      "audit_seconds": 0.0035550366155803204,
+      "measurement_cpu_seconds": 1.1146600000000007,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "field-predict",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 46991,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 9.141644144623438,
+      "max_error_successful_only": 0.009329588849533478,
+      "rms_error_successful_only": 0.0054974818163363495,
+      "encode_seconds": 0.005523764993995428,
+      "decode_seconds": 0.003908359911292791,
+      "audit_seconds": 0.0036315899342298508,
+      "measurement_cpu_seconds": 0.013151999999998054,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "greedy-mixed",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 23534,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 18.253378091272204,
+      "max_error_successful_only": 0.00999991945033631,
+      "rms_error_successful_only": 0.005220982895519806,
+      "encode_seconds": 0.06347998697310686,
+      "decode_seconds": 0.003119430970400572,
+      "audit_seconds": 0.003585904836654663,
+      "measurement_cpu_seconds": 0.0702749999999952,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "pca",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 70878,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 6.060766387313412,
+      "max_error_successful_only": 0.007872403502211339,
+      "rms_error_successful_only": 0.0046026051541575835,
+      "encode_seconds": 0.052345987409353256,
+      "decode_seconds": 0.005550704896450043,
+      "audit_seconds": 0.003734937869012356,
+      "measurement_cpu_seconds": 0.06173100000000176,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "spatial-anchors",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 20616,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 20.83697128443927,
+      "max_error_successful_only": 0.009497876965104056,
+      "rms_error_successful_only": 0.005074032870227449,
+      "encode_seconds": 1.1482815137133002,
+      "decode_seconds": 0.007925605867058039,
+      "audit_seconds": 0.0035454961471259594,
+      "measurement_cpu_seconds": 1.1595020000000034,
+      "process_peak_rss_bytes": 285405184
+    },
+    {
+      "dataset": "pstudio",
+      "method": "spatial-basis",
+      "epsilon": 0.01,
+      "cases_measured": 1,
+      "passed": 1,
+      "failed": 0,
+      "status": "passed",
+      "tracks_successful_only": 299,
+      "visible_samples_successful_only": 35193,
+      "encoded_bytes_successful_only": 21624,
+      "raw_bytes_successful_only": 429575,
+      "compression_ratio_successful_only": 19.86565852756197,
+      "max_error_successful_only": 0.009498550651119283,
+      "rms_error_successful_only": 0.004910351967291337,
+      "encode_seconds": 0.34702758910134435,
+      "decode_seconds": 0.0066329301334917545,
+      "audit_seconds": 0.0036625326611101627,
+      "measurement_cpu_seconds": 0.3573159999999973,
+      "process_peak_rss_bytes": 285405184
+    }
+  ]
+}

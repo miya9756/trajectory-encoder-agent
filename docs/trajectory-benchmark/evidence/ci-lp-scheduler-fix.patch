@@ -1,0 +1,26 @@
+--- a/trajectory_codec/temporal_lp.py
++++ b/trajectory_codec/temporal_lp.py
+@@ -49,15 +49,18 @@
+         rhs = np.r_[residual[:, d], -residual[:, d]]
+         state["calls"] += 1
+         with warnings.catch_warnings():
+-            # SciPy forwards these two options to HiGHS despite not listing
+-            # them in its generic wrapper.  They bound the native solver to one
+-            # CPU thread; every solve also has an explicit time limit.
++            # Serial dual simplex with parallel=False uses one active solver
++            # thread.  Do not set the process-global HiGHS ``threads`` option:
++            # a previous scipy.optimize.milp call can already have initialized
++            # its scheduler with another size, making an otherwise valid LP
++            # return status 4 / "Not Set".  Reusing that scheduler requires no
++            # private reset or interference with another solver invocation.
+             warnings.filterwarnings("ignore", category=OptimizeWarning,
+                                     message="Unrecognized options detected.*")
+             result = linprog(objective, A_ub=constraints, b_ub=rhs,
+                              bounds=[(None, None)] * handles + [(0, None)],
+-                             method="highs", options={"time_limit": limits["solve_seconds"],
+-                                                      "threads": 1, "parallel": False})
++                             method="highs-ds", options={"time_limit": limits["solve_seconds"],
++                                                         "parallel": False})
+         if result.x is None or not np.all(np.isfinite(result.x)):
+             return None
+         if result.status == 0:

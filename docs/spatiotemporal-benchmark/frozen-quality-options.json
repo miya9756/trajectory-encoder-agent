@@ -1,0 +1,125 @@
+{
+  "greedy-mixed": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "dp-mixed": {
+    "quantization_ratio": 1.0,
+    "max_span": 64
+  },
+  "auto-spatiotemporal": {
+    "candidates": [
+      "delta",
+      "field-predict",
+      "greedy-mixed",
+      "spatial-anchors",
+      "affine-field",
+      "spatial-basis"
+    ],
+    "candidate_options": {
+      "spatial-anchors": {
+        "block_size": 128,
+        "anchor_counts": [
+          1
+        ],
+        "selectors": [
+          "motion"
+        ],
+        "blend": false,
+        "seed_quantization_ratio": 1.0,
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ]
+      },
+      "spatial-basis": {
+        "block_size": 128,
+        "ranks": [
+          1,
+          2,
+          4
+        ],
+        "weight_modes": [
+          "int16"
+        ],
+        "model_error_factors": [
+          0.5
+        ],
+        "basis_method": "greedy-mixed",
+        "seed_quantization_ratio": 1.0,
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ]
+      },
+      "affine-field": {
+        "block_size": 128,
+        "degrees": [
+          0,
+          1
+        ],
+        "model_factor": 0.5,
+        "seed_quantization_ratio": 1.0,
+        "residual_methods": [
+          "delta",
+          "greedy-mixed"
+        ]
+      },
+      "greedy-mixed": {
+        "quantization_ratio": 1.0,
+        "max_span": 64
+      }
+    }
+  },
+  "spatial-anchors": {
+    "block_size": 128,
+    "anchor_counts": [
+      1,
+      2,
+      4
+    ],
+    "selectors": [
+      "motion",
+      "spatial"
+    ],
+    "blend": null,
+    "seed_quantization_ratio": 1.0,
+    "residual_methods": [
+      "delta",
+      "greedy-mixed"
+    ]
+  },
+  "spatial-basis": {
+    "block_size": 128,
+    "ranks": [
+      1,
+      2,
+      4
+    ],
+    "weight_modes": [
+      "int16"
+    ],
+    "model_error_factors": [
+      0.5
+    ],
+    "basis_method": "greedy-mixed",
+    "seed_quantization_ratio": 1.0,
+    "residual_methods": [
+      "delta",
+      "greedy-mixed"
+    ]
+  },
+  "affine-field": {
+    "block_size": 128,
+    "degrees": [
+      0,
+      1
+    ],
+    "model_factor": 0.5,
+    "seed_quantization_ratio": 1.0,
+    "residual_methods": [
+      "delta",
+      "greedy-mixed"
+    ]
+  }
+}

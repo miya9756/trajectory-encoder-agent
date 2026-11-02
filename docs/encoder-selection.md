@@ -1,0 +1,135 @@
+# Choosing an encoder for a dense trajectory field
+
+The workflow answers a practical question: given this field, a position-error tolerance and a resource budget, which available encoder is worth applying? It measures real representations instead of predicting compression from a descriptive statistic alone.
+
+An external agent can inspect the outputs, choose a profile and invoke the tools. The tools themselves are ordinary deterministic CPU programs. No language model runs inside the compression loop, and no hosted API is required.
+
+## The two decisions
+
+There are two separate decisions:
+
+1. A profile limits the candidate families and therefore the pilot search cost.
+2. The selector chooses the smallest passing complete pilot packet sum among those candidates.
+
+Encoding and decoding times, coverage and resource failures remain visible. The current objective does not hide them inside a weighted score. If an application values latency more than bytes, choose a smaller profile or restrict the candidate list explicitly, then record that constraint. “Balanced” is a candidate budget, not a theorem that a particular latency–storage tradeoff is optimal.
+
+## Input semantics come first
+
+The field has shape `(N, T, D)`, where `D` is 2 or 3. Track rows retain their original identities across time. All tracks share the increasing timestamp vector. A boolean validity mask marks observed positions and may contain gaps or singletons. Without an explicit mask, finite coordinates determine validity.
+
+Epsilon is a maximum Euclidean position error in source coordinate units. It is not a normalized percentage of image size or scene extent. A value of `0.5` pixels and a value of `0.01` meters are different application choices; results using those units should not be pooled into one physical error average.
+
+Every visible source coordinate must be finite. Invalid coordinates can remain NaN. Preserve timestamps, gaps and source `float32`/`float64` dtype rather than resampling a convenient curve and then auditing only its new sample locations.
+
+## Bounded inspection and pilot construction
+
+`inspect` checks the input structure and summarizes a bounded sample. Motion and geometric descriptors can suggest useful candidate families, but neither smooth displacement nor a few stable pair distances certifies that an entire field is rigid.
+
+The selector samples deterministic local track tiles at fixed positions along the track axis. All candidates receive the same sampled original IDs, timestamps and masks. Local tiles preserve some spatial or object coherence that a globally scattered list can destroy. CLI defaults request at most 256 pilot tracks in 128-track tiles, usually two local tiles, with a 65,536-position sample ceiling. The sample ceiling reduces actual track count when necessary; the field is not loaded into RAM merely to choose a codec. Direct library calls keep smaller defaults of 128 tracks and 32-track tiles unless explicitly overridden.
+
+Sampling can miss rare objects or abrupt changes outside the pilot. Record the chosen IDs and preserve the full-field audit step. A pilot containing one rigid object does not prove that all later batches share that motion.
+
+Packet boundaries also affect bytes through header amortization and opportunities for sharing motion. The CLI's requested 128-track pilot width matches its default 128-track final batch. Small fields, long trajectories or the sample cap can still produce smaller pilot packets, and a changed `--batch-tracks` can introduce another mismatch. The decision records `encoding_batch_tracks` and warns about differing pilot packet sizes. Where budgets permit, pass `--tile-tracks` near the final batch width; for a close decision, a separate pilot can provide additional evidence. Keep both runs rather than replacing earlier measurements. The full-field audit alone still does not compare whole-field storage against alternative codecs.
+
+## Candidate families
+
+The available profiles make the search finite:
+
+| Profile | Intended use | Candidate direction |
+| --- | --- | --- |
+| `quick` | Three candidates | Dense delta, temporal sparse with automatic integer layout, motion-ordered knot groups |
+| `balanced` | Five candidates; default | Quick families plus spatial affine prediction and shared rigid groups |
+| `thorough` | Nine candidates | Balanced plus grouped/rigid PLAS-inspired ordering and previous/new Auto alternatives |
+
+The saved plan records the actual candidate methods and options. That list, rather than a broad profile name, is the reproducible specification. The library accepts at most 12 explicit candidates and ensures that a delta baseline is included. Geometry coherence changes trial priority only: all candidates in the chosen profile are measured unless execution is interrupted.
+
+Dense delta stores quantized sample differences and can win on short or noisy trajectories. Temporal sparse fitting replaces redundant samples with polynomial spans. Grouped sparse fitting orders complete records by actual stored control count, including the seeds of visibility runs. Shared affine or rigid models compress motion common to multiple tracks, then store per-track corrections.
+
+The PLAS-inspired option is a bounded CPU heuristic, distinct from the upstream PLAS implementation. It works inside small auxiliary grids, preserves every track by default and stores the inverse identity information. It does not truncate arbitrary tails to obtain a square.
+
+## What a pilot trial measures
+
+For each candidate, the selector encodes the same pilot tiles, counts complete packets, decodes them freshly and audits the retained original samples. Header bytes, permutations, seeds, shared model parameters, nested residual packets and optional coverage metadata all count.
+
+Strict passing candidates must preserve the full original mask and identities, return exact timestamps and source dtype, and satisfy:
+
+```text
+max Euclidean distance(source, decoded) over original visible samples <= epsilon
+```
+
+The plan saves packet bytes, encoding/decoding/audit times, coverage and candidate failures. A failed audit or exhausted budget is not a successful compression result. The winning plan is the smallest complete measured representation among passing candidates. It is not a global optimum over model partitions, pilot choices or unseen parts of the field.
+
+Candidate bytes are deterministic for a fixed source, configuration and software stack. Wall times can vary and are reported as measurements. A single run has no confidence interval; repeat timing when a latency decision depends on a small difference.
+
+## From recommendation to a complete archive
+
+`select` writes a reviewable decision without compressing the whole field. `compress` performs its own selection in a fresh run; it does not yet consume a previous decision file. It applies the selected method/options to bounded full-field batches and freshly decodes and audits every final packet before publication. These packet audits collectively check every retained original sample across the field. The archive is published only after all batches pass; no separate reopened-archive audit is implied.
+
+The pilot's maximum error is not substituted for the final audit. A rigid predictor can work on the pilot and fail elsewhere; the encoder must still meet epsilon on every retained original sample in later batches. Decoder-referenced residuals account for predictor quantization and parameter sparsification before the final source-dtype check. This full-field audit certifies tolerance and coverage, not that the whole-field packet size beats an unmeasured baseline.
+
+The existing codec stream format contains independently checked packets. Full-field RAM use therefore depends on a bounded live batch rather than the total number of tracks. No global pairwise matrix is needed across millions of trajectories.
+
+## Coverage is explicit and optional
+
+Default `drop_fraction=0` retains all observations. A nonzero budget permits removing whole nonempty tracks within each outer batch, up to the supplied fraction. This differs from allowing a larger position error. There is no position prediction for a removed observation; its decoded coordinate is NaN in the original row.
+
+The current coverage policy proposes square-tail removals from initial temporal-control-count buckets. It preserves complete tiles and existing all-invalid identities. The retained subset is re-encoded, so its final knot counts or PLAS-inspired groups need not be square. The policy is a storage heuristic, not a proof that discarded tracks are redundant for a downstream task.
+
+Each proposed subset competes against the exact strict packet, with all wrapper bytes included. If the subset is not strictly smaller, the original strict packet is returned unchanged. A 5% budget may therefore remove no tracks. More importantly, 5% of tracks is not 5% of visible observations when track lifetimes differ.
+
+For every coverage result report both:
+
+```text
+track coverage  = retained nonempty tracks / original nonempty tracks
+sample coverage = retained visible observations / original visible observations
+```
+
+Position error is audited on retained original samples only. The archive stores original visibility and retained identities. The decoded `.valid.npy` is the covered mask; coverage streams also export `.retained.npy` and `.source-valid.npy`. Keep these sidecars with the reconstructed field.
+
+## Resources and stopping conditions
+
+The CLI defaults to one worker, one BLAS thread, a 2 GiB process address-space ceiling, a 256 MiB packet-work setting and 600-second CPU/wall deadlines. Hashing, inspection, candidate trials and full-field encoding share the same process CPU limit and whole-action wall deadline. Pilot tracks, local tile width, pilot sample count and full-field batch size are independently bounded. Process address space and resident memory are different measurements; a whole-job peak is not a per-codec RAM ranking.
+
+The selection library caps a pilot at 512 tracks, each tile at 256 tracks, the pilot at 262,144 position samples, timestamps at 4,096 frames and candidate profiles at 12. The default lower sample budget is 65,536. If it cannot hold one complete trajectory, the call rejects the request; otherwise it reduces sampled track count instead of dropping timestamps. Direct library callers must supply their own hard process limits.
+
+Use a smaller batch or candidate profile when a budget is insufficient. Record that change in a fresh run rather than silently raising limits until a trial succeeds. A plan is incomplete if no candidate passes. A compression run is incomplete if its final full-field audit fails or its deadline prevents completion; preserve its failure evidence rather than claiming a verified archive.
+
+A shared rigid model's search is also finite: small tiles, at most four motion groups, bounded invariant probes, and at most 21 model trials per tile (17 for the default group-count configuration). PLAS-inspired ordering permits at most 256 grid slots and 16 passes. Temporal fitting caps frame count and candidate/sample work. These bounds complement the CLI's process limits.
+
+## Saved evidence and identity
+
+Use a new output directory for every command. Nonempty directories are rejected and archive outputs are never overwritten. `inspect` writes `inspect.json` and `report.html`; `select` writes `decision.json`, `evidence.json` and `report.html`; `compress` adds `summary.json`, including full-field coverage and audit results. The default directory is `trajectory-agent-run` for inspection/selection, or the archive path with its suffix replaced by `.run` for compression.
+
+Handled errors write `failure.json` only inside the run directory created or accepted by that action. An all-candidate rejection preserves the failed plan and its measured candidate rows; it does not assign a winner or count failed partial bytes as a zero-byte success. The selector records its own code and codec hashes at trial start/end and rejects a source change during measurement.
+
+The file workflow computes dataset fingerprints with streamed SHA-256 reads, so hashes do not require a whole-field allocation. The in-memory selection library fingerprints sampled positions, timestamps, mask and original pilot IDs, with an optional caller-provided `data_id`. This is deliberately a sampled fingerprint: it cannot detect an unsampled edit elsewhere in the field. Preserve a versioned source identity or the CLI's whole-file hashes when reproducibility requires that distinction.
+
+Record the Python/package versions and configuration along with the source identity. A reported gain should compare the same prepared data, error budget, coverage contract and outer batch partition. Do not compare a strict packet against a dropped packet as if their fidelity contracts were identical.
+
+## Python entry point
+
+```python
+from trajectory_agent import select_encoder
+
+plan = select_encoder(
+    X, times, valid, epsilon=0.01,
+    profile="balanced",
+    pilot_tracks=256,
+    tile_tracks=128,
+    max_pilot_samples=65536,
+    max_work_bytes=256 << 20,
+    threads=1,
+    drop_fraction=0.0,
+    data_id="my-field-version-1",
+)
+selected_method = plan["selected"]["method"]
+selected_options = plan["selected"]["options"]
+```
+
+The example explicitly requests the CLI-aligned pilot width; these are not the library's smaller defaults. The returned plan is evidence, not a complete archive. Use the streaming CLI for a dense file or apply the selected codec through an equivalently bounded and audited application pipeline.
+
+## Earlier codec evidence
+
+The [bundled report](trajectory-grouped-improvement-report.html) records the previous frozen 12-clip evaluation. At matched 128-track batches and dataset-specific error budgets, the grouped Auto extension reduced total packet bytes by 8.74% versus the previous Auto while increasing encoding time by 5.39×. The heldout job used one CPU core, a hard 2 GiB address-space limit and approximately 232 MiB peak RSS.
+
+Those measurements motivate trying real alternatives and retaining negative results. They are not newly unseen evaluation data, a benchmark of the new pilot selector, or a promised gain on another field. The raw [heldout measurements](trajectory-grouped-benchmark/heldout.json), [calibration measurements](trajectory-grouped-benchmark/calibration.json), [synthetic measurements](trajectory-grouped-benchmark/synthetic.json) and [frozen tests](trajectory-grouped-benchmark/tests.json) remain available for inspection.

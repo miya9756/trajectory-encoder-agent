@@ -1,0 +1,16 @@
+{
+  "frozen_unix_seconds": 1793536528.3136292,
+  "rule": "Calibration-only selection: predictive auto selector, simple delta baseline, greedy mixed spline, DP mixed spline, and lossless Zstd reference. Same fixed five for all 512 distinct scale clips, both worker limits.",
+  "million_methods": [
+    "raw-zstd",
+    "delta",
+    "auto-predict",
+    "greedy-mixed",
+    "dp-mixed"
+  ],
+  "epsilon_pixels": 0.5,
+  "quantization_ratio": 1.0,
+  "max_span": 64,
+  "parameter_study": "parameter-study.json",
+  "split_manifest_sha256": "c1cc516df19356d0467db1c1316b937547a47ba96d71c9731f524e2baeeaffc9"
+}

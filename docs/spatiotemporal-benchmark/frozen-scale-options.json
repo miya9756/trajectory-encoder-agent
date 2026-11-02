@@ -1,0 +1,17 @@
+{
+  "spatial-anchors": {
+    "block_size": 128,
+    "anchor_counts": [
+      1
+    ],
+    "selectors": [
+      "motion"
+    ],
+    "blend": false,
+    "seed_quantization_ratio": 1.0,
+    "residual_methods": [
+      "delta",
+      "greedy-mixed"
+    ]
+  }
+}
