@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "generator_sha256": "e5d614ac0e868df21f3b3058622f6c9a5d1764b06772c5791ce06c3b452606cb",
+  "source_report": "trajectory_agent/web/growfields/report.json",
+  "report_sha256": "75fc168b4d9fdcb159f2aeedead520fc01f3b5463ebad0c941bf900a2ab677b4",
+  "decoder_sha256": "f14f30fd26741f29ce32db10608fc88eb7958803c2fe6b49b2d61e6cf3894b23",
+  "browser_bundle_sha256": "4d1033d2c9012873f25ff1c66b7c0c6021591f96d43327bc8395262a9c5e7f69",
+  "reference_sha256": "362e3f6fa2b9d6b388dddbbc349519cf4cff270bc8a6d72a703638ab1f877d9a",
+  "decoded_audit": {
+    "max_error": 0.4999882129245536,
+    "rms_error": 0.26675122005713614,
+    "visible_samples": 236045
+  },
+  "raw_dense_record_bytes": 3771741,
+  "browser_bundle_bytes": 177001,
+  "raw_to_browser_ratio": 21.309150795758217,
+  "delta_browser_bytes": 241488,
+  "fewer_bytes_than_delta_percent": 26.7040184191347,
+  "browser_exportable_candidates": 6,
+  "plot_time": 8.0,
+  "scope": "One reduced locally trained GrowFields bake; no retraining or re-encoding.",
+  "accounting": "Bundles include headers, identities, times, masks and organ labels; exclude app code/base64/reference. Dense raw records include invisible slots.",
+  "error_scope": "Euclidean position error at all original visible sample times after float32 decoding; no intermediate-time guarantee.",
+  "figures": {
+    "readme-teaser.png": "c3d7ad60042e04c10fe80dc4b24608053d4ab9c6a8afc5e5d82b148cddabdce2",
+    "readme-teaser.svg": "696bec414b09a5a07673dd2bbd1598812962c727d3e1d5f50bb7eb307e2ae997"
+  }
+}

@@ -2,6 +2,12 @@
 
 Bounded, evidence-driven encoder selection for dense trajectory fields. Inspect a field, measure actual encoders on deterministic pilot tiles, choose the smallest passing pilot representation, stream the selected encoder over the field, and audit the reconstructed original samples.
 
+![Trajectory Encoder Agent: the GrowFields bake shrinks from 3.77 MB of dense playback records to a 177 kB browser bundle, 21.31 times smaller and 26.7 percent smaller than dense delta, with all visible samples covered and maximum position error at most 0.5 source units.](docs/assets/readme-teaser.png)
+
+**Measured example: 21.31× smaller, with bounded error and smooth playback.** On a locally trained [GrowFields](https://joaquin-gajardo.github.io/growfields/) bake, 2,981 particles over 97 times use a **177 kB browser trajectory bundle**, **26.7% fewer bytes than dense delta**. All track identities, timestamps, visibility and organ labels are preserved. Maximum position error is **below 0.5 source units (~mm)** across all 236,045 original visible samples; RMS is 0.267. Stored splines support continuous playback without extra frames.
+
+This is one reduced local model, with compression measured against its bake. Bundle sizes include metadata but exclude application code and the optional comparison reference; the error bound applies at original sample times. [Audited measurements](trajectory_agent/web/growfields/report.json) · [Vector figure](docs/assets/readme-teaser.svg) · [Build the figure](scripts/build_readme_teaser.py).
+
 The agentic workflow is a sequence of inspectable tools and saved decisions. It needs no external language model, API key or hosted service. A coding agent can drive the workflow through the included [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md); the Python selector itself is deterministic and finite.
 
 This is a focused project extracted from Fit Outline's trajectory-compression work. It contains the trajectory codecs and encoder-selection workflow. The legacy image-boundary fitter, sketch tools and their website are outside this project's scope. [Source provenance](SOURCE_PROVENANCE.json) records the extraction and codec hashes.
