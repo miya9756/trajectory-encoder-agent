@@ -10,6 +10,7 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 | --- | --- | --- |
 | [GrowFields plant growth](docs/demos/growfields/README.md) | One local bake: 2,981 tracks, 97 times, 236,045 observations | 3.77 MB → 177 kB browser trajectory data, **21.31×**, maximum error ≤ 0.5 source units (~mm) |
 | [Cloth meshes](docs/demos/cloth/morton-lattice/README.md) | Garment animation, grasping and collision: 3 calibration + 6 already-seen evaluation clips, 240 frames each | 63.67 MB → 3.378 MB complete evaluation geometry, **18.85×**, maximum error ≤ 0.05% of each initial bounding-box diagonal |
+| [Components from baselines](docs/demos/cloth/components/README.md) | Same cloth clips and error bounds; 240 bounded trials | Native temporal branch **18.80% smaller**; storage-only portfolio envelope **3.378 → 3.348 MB** at the middle bound |
 | [Mixed 2D/3D trajectories](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) | Historical 12-clip codec comparison: Kubric, ADT, PStudio and DriveTrack | Strict grouped Auto uses **8.74% fewer packet bytes** with **5.39× encoding time** versus previous Auto |
 
 These examples preserve full observation coverage. Storage scopes and coordinate units differ; the linked reports give accounting and provenance. The optional MDZ mesh API is separate from the generic streaming profiles.

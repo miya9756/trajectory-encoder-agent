@@ -268,7 +268,7 @@ def parser():
             s.add_argument('--epsilon',type=float,required=True)
             s.add_argument('--method',default='delta2')
             s.add_argument('--batch-tracks',type=int,default=512)
-            s.add_argument('--storage-layout',choices=('absolute','auto','absolute-shuffle','delta','delta-shuffle','spatial-delta','spatial-delta-shuffle'),default='absolute',
+            s.add_argument('--storage-layout',choices=('absolute','auto','auto-bitplanes','absolute-shuffle','delta','delta-shuffle','spatial-delta','spatial-delta-shuffle','zigzag-bitplanes','delta-zigzag-bitplanes'),default='absolute',
                            help='reversible layout selection for temporal/grouped-sparse methods')
             s.add_argument('--ordering',choices=('motion','morton','plas'),
                            help='grouped/rigid ordering; plas is a fixed-pass CPU heuristic')

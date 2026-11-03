@@ -51,6 +51,8 @@ Compact cards provide IDs, scope, maturity and compatibility. Detailed descripti
 | `trajectory_common.reference_transport` | Common reference envelope and source-audit mechanics; adapters retain native format checks |
 | `trajectory_common.experiment_runtime` | Worker process groups, resource reporting, provenance helpers and trial records |
 | `trajectory_codec.search` | Bounded request-local search graph and reuse of exact successful witnesses |
+| `trajectory_codec.motion_model` | Shared first-party predictor fitting, model decoding and reversible float-word packing |
+| `trajectory_codec.temporal_paths` | Bounded K-best additive path catalogue; complete-packet reranking has its own finite trial budget |
 | `trajectory_codec` | Numerical representations, prediction, reversible layouts and archive codecs |
 | `trajectory_agent` | Inspection, finite policy selection, streaming application and full-field audit |
 | `benchmarks` | Frozen study plans, optional author adapters and experiment-specific analysis |

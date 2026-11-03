@@ -10,6 +10,12 @@ with the unchanged ``absolute`` candidate before selecting a representation.
 ``max_work_bytes`` bounds conservative additional NumPy workspace, excluding
 caller-owned arrays and Python/runtime overhead.  All integer arithmetic that
 can wrap is checked before its result is exposed to the temporal decoder.
+
+Optional zigzag/bit-plane layouts are an independent reversible implementation
+inspired by the bit-transposition stage in PFPL (Fallin et al., IPDPS 2025,
+https://doi.org/10.1109/IPDPS64566.2025.00083; author revision
+36f5aaef42744ed78b4d1525b03a7fb2168b363c). They do not copy PFPL code or
+implement its quantizer, unsigned-difference stage or zero-elimination coder.
 """
 from __future__ import annotations
 
@@ -24,6 +30,8 @@ _I32 = np.iinfo(np.int32)
 _I64 = np.iinfo(np.int64)
 _DTYPES = {"<i4": np.dtype("<i4"), "<i8": np.dtype("<i8")}
 _BLOCK = 4096
+_BITPLANE_NAMES = ("zigzag-bitplanes", "delta-zigzag-bitplanes")
+_BITPLANE_BLOCK_VALUES = 4096
 
 
 def _integer(value):
@@ -210,6 +218,73 @@ def _spatial_difference(controls, offsets):
     return result
 
 
+
+def _bitplane_size(values, dtype):
+    """Full blocks need no padding; only the final <=7 values are padded."""
+    return ((values + 7) // 8) * dtype.itemsize * 8
+
+
+def _bitplane_descriptor(name, original, stored):
+    return dict(v=2, name=name,
+                controls_dtype=original.dtype.newbyteorder("<").str,
+                stored_dtype=stored.dtype.newbyteorder("<").str,
+                controls_shape=list(original.shape),
+                block_values=_BITPLANE_BLOCK_VALUES, bitorder="little",
+                padding="zero-to-eight-values")
+
+
+def _bitplanes(controls):
+    """Zigzag signed words and transpose their bits in bounded scalar blocks.
+
+    No signed subtraction/negation is used. In particular INT64_MIN maps to
+    UINT64_MAX without overflow, and inverse zigzag recovers it exactly.
+    """
+    signed = np.ascontiguousarray(controls, dtype=controls.dtype.newbyteorder("<"))
+    flat = signed.reshape(-1)
+    dtype = signed.dtype
+    unsigned = np.dtype("<u" + str(dtype.itemsize))
+    width = dtype.itemsize * 8
+    result = np.empty(_bitplane_size(flat.size, dtype), np.uint8)
+    at = 0
+    for first in range(0, flat.size, _BITPLANE_BLOCK_VALUES):
+        block = flat[first:first + _BITPLANE_BLOCK_VALUES]
+        # Right-shifting signed negatives provides the all-ones sign mask.
+        words = (block.view(unsigned) << 1) ^ (block >> (width - 1)).view(unsigned)
+        bits = np.unpackbits(words.view(np.uint8).reshape(-1, dtype.itemsize),
+                             axis=1, bitorder="little")
+        packed = np.packbits(bits.T, axis=1, bitorder="little").reshape(-1)
+        result[at:at + packed.size] = packed
+        at += packed.size
+    return result
+
+
+def _unbitplanes(stored, cshape, dtype):
+    """Validate canonical tail padding before reconstructing signed controls."""
+    count = math.prod(cshape)
+    width = dtype.itemsize * 8
+    if stored.dtype != np.uint8 or stored.ndim != 1 or stored.size != _bitplane_size(count, dtype):
+        raise ValueError("invalid bit-plane temporal control bytes")
+    result = np.empty(count, dtype)
+    unsigned = np.dtype("<u" + str(dtype.itemsize))
+    at = 0
+    for first in range(0, count, _BITPLANE_BLOCK_VALUES):
+        length = min(_BITPLANE_BLOCK_VALUES, count - first)
+        plane_bytes = (length + 7) // 8
+        block = stored[at:at + width * plane_bytes].reshape(width, plane_bytes)
+        remainder = length % 8
+        if remainder and np.any(block[:, -1] & np.uint8(255 ^ ((1 << remainder) - 1))):
+            raise ValueError("nonzero bit-plane temporal tail padding")
+        bits = np.unpackbits(block, axis=1, bitorder="little", count=length).T
+        packed = np.packbits(bits, axis=1, bitorder="little")
+        words = np.ascontiguousarray(packed).reshape(-1).view(unsigned)
+        # Unsigned modular arithmetic implements -(words & 1) without signed
+        # overflow, including the full-width odd UINT64_MAX word.
+        sign = np.zeros_like(words) - (words & 1)
+        result[first:first + length] = ((words >> 1) ^ sign).view(dtype)
+        at += width * plane_bytes
+    return result.reshape(cshape)
+
+
 def _check_cumsum(increments, summed):
     """Reject signed prefix overflow before any wrapped value is used."""
     for start in range(1, len(increments), _BLOCK):
@@ -220,15 +295,20 @@ def _check_cumsum(increments, summed):
             raise ValueError("temporal delta cumulative sum overflows int64")
 
 
-def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20):
+def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20,
+                      include_bitplanes=False):
     """Yield validated, reversible alternatives in deterministic tie order.
 
     The original payload is returned unchanged first, so callers can retain
     complete backwards-compatible packets whenever metadata or transforms lose.
     A delta candidate is omitted if an int64 difference is unrepresentable.
     Grouped payloads additionally offer run-seed spatial differences, after the
-    existing four candidates. Raw fallbacks offer only the unchanged candidate.
+    existing four candidates. Opt-in bit-plane layouts follow every historical
+    candidate, preserving their deterministic tie order. Raw fallbacks offer
+    only the unchanged candidate.
     """
+    if type(include_bitplanes) is not bool:
+        raise ValueError("include_bitplanes must be boolean")
     _ordinary(arrays, details, valid, max_work_bytes)
     yield "absolute", arrays, details
     if details["format"] == "raw-fallback":
@@ -239,6 +319,9 @@ def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20):
         _KEY: _descriptor("absolute-shuffle", controls, controls)})
     delta = _difference_controls(controls, arrays["run_controls"])
     if delta is None:
+        if include_bitplanes:
+            yield "zigzag-bitplanes", dict(arrays, controls=_bitplanes(controls)), dict(details, **{
+                _KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)})
         return
     spans = arrays["ends"].copy()
     for r, (start, _) in enumerate(_runs(valid)):
@@ -258,6 +341,11 @@ def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20):
                 _KEY: _descriptor("spatial-delta", controls, spatial)})
             yield "spatial-delta-shuffle", dict(spatial_arrays, controls=_shuffle(spatial)), dict(details, **{
                 _KEY: _descriptor("spatial-delta-shuffle", controls, spatial)})
+    if include_bitplanes:
+        yield "zigzag-bitplanes", dict(arrays, controls=_bitplanes(controls)), dict(details, **{
+            _KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)})
+        yield "delta-zigzag-bitplanes", dict(difference, controls=_bitplanes(delta)), dict(details, **{
+            _KEY: _bitplane_descriptor("delta-zigzag-bitplanes", controls, delta)})
 
 
 def restore(arrays, details, valid, max_work_bytes=256 << 20):
@@ -277,11 +365,19 @@ def restore(arrays, details, valid, max_work_bytes=256 << 20):
         raise ValueError("raw temporal fallback cannot have a storage layout")
     spec = details[_KEY]
     keys = {"v", "name", "controls_dtype", "stored_dtype", "controls_shape"}
+    bitplanes = isinstance(spec, dict) and spec.get("name") in _BITPLANE_NAMES
+    if bitplanes:
+        keys |= {"block_values", "bitorder", "padding"}
     if (not isinstance(spec, dict) or set(spec) != keys or type(spec["v"]) is not int
-            or spec["v"] != 1 or spec["name"] not in _NAMES
+            or spec["v"] != (2 if bitplanes else 1)
+            or spec["name"] not in (_BITPLANE_NAMES if bitplanes else _NAMES)
             or not isinstance(spec["controls_dtype"], str) or spec["controls_dtype"] not in _DTYPES
             or not isinstance(spec["stored_dtype"], str) or spec["stored_dtype"] not in _DTYPES):
         raise ValueError("invalid temporal storage layout descriptor")
+    if bitplanes and (type(spec["block_values"]) is not int
+            or spec["block_values"] != _BITPLANE_BLOCK_VALUES
+            or spec["bitorder"] != "little" or spec["padding"] != "zero-to-eight-values"):
+        raise ValueError("invalid bit-plane temporal packing descriptor")
     cshape = spec["controls_shape"]
     if (not isinstance(cshape, (list, tuple)) or len(cshape) != 2
             or any(not _integer(v) or v < 0 for v in cshape) or cshape[1] != shape[2]):
@@ -291,7 +387,7 @@ def restore(arrays, details, valid, max_work_bytes=256 << 20):
     stored_dtype = _DTYPES[spec["stored_dtype"]]
     name = spec["name"]
     spatial = name.startswith("spatial-delta")
-    delta = name != "absolute-shuffle"
+    delta = name not in ("absolute-shuffle", "zigzag-bitplanes")
     if spatial and details.get("track_ordered") is not True:
         raise ValueError("spatial temporal deltas require a grouped payload")
     if not delta and stored_dtype != original_dtype:
@@ -299,13 +395,18 @@ def restore(arrays, details, valid, max_work_bytes=256 << 20):
     stored = _array(arrays, "controls")
     ends = _array(arrays, "ends")
     _budget(max_work_bytes, shape, cshape[0], ends.size)
-    if name.endswith("shuffle"):
+    if bitplanes:
+        if stored.dtype != np.uint8 or stored.ndim != 1 or stored.size != _bitplane_size(math.prod(cshape), stored_dtype):
+            raise ValueError("invalid bit-plane temporal control bytes")
+    elif name.endswith("shuffle"):
         if stored.dtype != np.uint8 or stored.shape != (stored_dtype.itemsize, math.prod(cshape)):
             raise ValueError("invalid shuffled temporal control bytes")
     elif stored.dtype != stored_dtype or stored.shape != cshape:
         raise ValueError("invalid differenced temporal controls")
     _partition(arrays, shape, valid, cshape[0], spans=delta)
-    if name.endswith("shuffle"):
+    if bitplanes:
+        values = _unbitplanes(stored, cshape, stored_dtype)
+    elif name.endswith("shuffle"):
         values = np.ascontiguousarray(stored.T).reshape(-1).view(stored_dtype).reshape(cshape)
     else:
         values = stored

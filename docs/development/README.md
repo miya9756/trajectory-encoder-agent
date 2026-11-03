@@ -29,6 +29,8 @@ The [round-two final validation](../demos/cloth/round2/evidence/final-tests.json
 
 The Python runner applies process limits and runs test modules sequentially in separate workers, requiring a clean interpreter exit for each. The supervisor tracks cumulative CPU usage and an overall wall deadline, then kills each worker process group. This avoids retaining unrelated native JIT/OpenMP/solver runtimes across the whole suite. `--single-process` remains available for diagnosing cross-module interactions. Two player HTTP tests bind localhost sockets; a restricted environment must permit loopback sockets to run them. They do not contact an external service. Numerical work should use bounded batches and one worker by default. Candidate failures or exhausted budgets belong in the saved evidence; do not silently increase limits to obtain a preferred result.
 
+The [component validation](validation/components-review.json) records the new codec/solver/model checks, browser export, paired archive audits and bounded study identities. The [component report](../demos/cloth/components/README.md) links all 240 original trial records and both frozen source snapshots.
+
 ## Build documentation and figures
 
 ```bash
@@ -54,6 +56,18 @@ python scripts/build_cloth_teaser.py --root . \
 This read-only builder verifies all six selected archive byte counts and hashes, freshly decodes/audits one complete 240-frame clip, then renders one source/decoded frame pair. It uses one CPU and at most 2 GiB concurrent effective address space. Only PNG, SVG and provenance JSON are written to the output directory. An optional external frame cache permits presentation-only camera changes without another full decode; the JSON records that distinction.
 
 The [round-two reference study](../demos/cloth/round2/README.md) adds PFPL, SPERR, Mix-Piece and a same-grammar discrete knot-allocation diagnostic. Its [reproduction guide](../demos/cloth/round2/reproduce.md) rebuilds the scientific figure using only compressed JSON evidence, including separately preserved runtime and validation follow-ups.
+
+Rebuild the component figure and tables from saved external study directories:
+
+```bash
+python scripts/build_component_report.py \
+  --packing /path/to/packing-study --pilot /path/to/pilot-study \
+  --sperr /path/to/sperr-study --models /path/to/models-study \
+  --packing-audit /path/to/packing-pairs.json --model-audit /path/to/model-pairs.json \
+  --output outputs/components
+```
+
+This command recomputes totals and verifies calibration choices from JSON. It runs no encoders and downloads no datasets. [Component reproduction and usage](../demos/cloth/components/reproduce.md) describes the bounded measurement commands and read-only archive-pair audits.
 
 ## Build the local/offline viewers
 

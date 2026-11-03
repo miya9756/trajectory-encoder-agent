@@ -13,7 +13,7 @@ from copy import deepcopy
 
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 
-CATALOGUE_VERSION = 1
+CATALOGUE_VERSION = 2
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -45,7 +45,9 @@ _TEMPORAL_OPTIONS = {
     'max_sample_evaluations': {'type': 'integer', 'default': 1_000_000_000, 'minimum': 1},
     'max_run_samples': {'type': 'integer', 'default': 4096, 'minimum': 1},
     'storage_layout': {'type': 'enum', 'default': 'absolute',
-                       'values': ['absolute', 'auto', 'absolute-shuffle', 'delta', 'delta-shuffle']},
+                       'values': ['absolute', 'auto', 'absolute-shuffle', 'delta', 'delta-shuffle', 'auto-bitplanes',
+                                  'zigzag-bitplanes', 'delta-zigzag-bitplanes'],
+                       'experimental_values': ['auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes']},
 }
 _MESH_LIMITS = {'max_tracks': 8192, 'max_frames': 4096, 'max_position_samples': 1_048_576,
                 'max_faces': 16384, 'default_max_work_bytes': 256 << 20,
@@ -112,7 +114,9 @@ def _native_info(method):
             'ordering_mode': {'default': 'motion', 'values': ['morton', 'motion', 'plas']},
             'plas_passes': {'default': 4, 'maximum': 16},
             'storage_layout': {'default': 'absolute', 'values': ['absolute', 'auto', 'absolute-shuffle',
-                'delta', 'delta-shuffle', 'spatial-delta', 'spatial-delta-shuffle']},
+                'delta', 'delta-shuffle', 'spatial-delta', 'spatial-delta-shuffle',
+                'auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes'],
+                'experimental_values': ['auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes']},
         }
     if method == 'rigid-groups':
         return 'shared-motion', 'trajectory_codec.rigid_groups', {
@@ -187,9 +191,9 @@ def _native_card(method):
     if method == 'auto-grouped':
         card['search'] = dict(kind='composite', default_children=[
             dict(id='trajectory/auto-spatiotemporal', options={}),
-            dict(id='trajectory/greedy-mixed', options={'storage_layout': 'auto'}),
-            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto', 'ordering_mode': 'motion'}),
-            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto', 'ordering_mode': 'plas'}),
+            dict(id='trajectory/greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
+            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
+            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'}),
             dict(id='trajectory/rigid-groups', options={'ordering': 'motion'}),
             dict(id='trajectory/rigid-groups', options={'ordering': 'plas'})])
     elif method == 'auto-spatiotemporal':
@@ -204,13 +208,13 @@ def _native_card(method):
 
 _GENERIC_BASE = [
     dict(label='delta', method='delta', options={}),
-    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto'}),
-    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto', 'ordering_mode': 'motion'}),
+    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
+    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
 ]
 _GENERIC_SHARED = [dict(label='affine', method='affine-field', options={}),
                    dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'})]
 _GENERIC_THOROUGH = [
-    dict(label='grouped-plas', method='grouped-sparse', options={'storage_layout': 'auto', 'ordering_mode': 'plas'}),
+    dict(label='grouped-plas', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'}),
     dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
     dict(label='old-auto', method='auto-spatiotemporal', options={}),
     dict(label='new-auto', method='auto-grouped', options={}),
@@ -219,8 +223,8 @@ _MESH_POLICIES = [
     dict(label='lossless', method='raw-zstd', options={}),
     dict(label='delta', method='delta', options={}),
     dict(label='delta2', method='delta2', options={}),
-    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto'}),
-    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto', 'ordering_mode': 'motion'}),
+    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
+    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
     dict(label='affine', method='affine-field', options={}),
     dict(label='basis', method='spatial-basis', options={}),
     dict(label='control', method='control-field', options={}),
@@ -305,9 +309,15 @@ for suffix, variants, role in (
                     source_required=False, identity='pinned MDZ decoder; stored native witness uses its native decoder'),
                 docs=['docs/demos/cloth/morton-lattice/usage.md', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
     card['limits']['max_configurable_work_bytes'] = 256 << 20
-    card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness',
+    card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness', 'model_storage',
                                                          'max_work_bytes', 'wall_seconds']) if suffix == 'mdz-portfolio' else
-                       dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds']))
+                       dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds'] +
+                            (['model_storage'] if suffix in ('mdz-models','mdz-ordered-models') else [])))
+    if suffix in ('mdz-models','mdz-ordered-models','mdz-portfolio'):
+        card['options']['model_storage'] = dict(
+            default='auto-bitplanes' if suffix=='mdz-portfolio' else 'legacy',
+            values=['legacy','auto-bitplanes'],
+            note='Lossless shared-model packing; all decoded predictor coefficients are unchanged')
     _CARDS[card['id']] = card
 
 _CARDS['pilot/bbsolver'] = dict(
@@ -349,6 +359,28 @@ _CARDS['pilot/native-allocation'] = dict(
     objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
     input_notes=['Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'],
     docs=['docs/demos/cloth/round2/protocol.md'])
+
+# Newly measured components stay explicit; existing generic/mesh profiles are unchanged.
+_card=deepcopy(_CARDS['reference/sperr'])
+_card.update(id='reference/sperr-models',name='sperr-models',kind='experimental-composition',
+    maturity='experimental',family='shared-motion-correction',profiles=['lattice'],
+    entrypoint='benchmarks.sperr_models:encode_candidate',
+    decoder=dict(entrypoint='benchmarks.sperr_models:decode_archive',external=True,source_required=False,
+                 identity='exact pinned SPERR decoder binary SHA256'),
+    objective='first-party decoded lattice prediction plus authored SPERR correction; optional lossless Morton order',
+    options=dict(required=['binary'],optional=['profile','ordering_profile','author_commit','max_work_bytes','wall_seconds'],
+                 ordering_profile=['none','morton']),docs=['docs/demos/cloth/components/README.md'])
+_card['limits']['max_configurable_work_bytes']=256<<20
+_CARDS[_card['id']]=_card
+_card=deepcopy(_CARDS['pilot/native-allocation'])
+_card.update(id='pilot/entropy-paths',name='bounded entropy-aware native paths',
+    entrypoint='benchmarks.knot_paths:encode_candidate',profiles=['entropy-rerank'],
+    objective='bounded K-best additive paths and complete-packet entropy reranking; not entropy-global optimality',
+    options=dict(optional=['profile','k_paths','max_packet_trials','max_work_bytes','wall_seconds'],
+                 k_paths=dict(default=8,values=[1,4,8],maximum=8),max_packet_trials=dict(default=128,maximum=128),
+                 fixed={'quantization_ratio':.5,'storage_layout':'absolute','entropy':'Zstd level 3'}),
+    docs=['docs/demos/cloth/components/README.md'])
+_CARDS[_card['id']]=_card
 
 _PROFILE_MAP = {}
 for name in ('quick', 'balanced', 'thorough'):

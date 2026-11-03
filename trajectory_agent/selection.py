@@ -216,9 +216,9 @@ def recommend_candidates(summary, profile='balanced'):
     if not isinstance(summary, dict) or profile not in ('quick', 'balanced', 'thorough'):
         raise ValueError('profile must be quick, balanced or thorough')
     candidates = [dict(label='delta', method='delta', options={}),
-                  dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto'}),
+                  dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
                   dict(label='grouped-motion', method='grouped-sparse',
-                       options={'storage_layout': 'auto', 'ordering_mode': 'motion'})]
+                       options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'})]
     if profile in ('balanced', 'thorough'):
         shared = [dict(label='affine', method='affine-field', options={}),
                   dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'})]
@@ -229,7 +229,7 @@ def recommend_candidates(summary, profile='balanced'):
             candidates.extend(shared)
     if profile == 'thorough':
         candidates += [dict(label='grouped-plas', method='grouped-sparse',
-                            options={'storage_layout': 'auto', 'ordering_mode': 'plas'}),
+                            options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'}),
                        dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
                        dict(label='old-auto', method='auto-spatiotemporal', options={}),
                        dict(label='new-auto', method='auto-grouped', options={})]

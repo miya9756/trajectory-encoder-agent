@@ -4,6 +4,8 @@ A baked cloth or soft-body cache is a dense trajectory field with a useful extra
 
 [Algorithm and diagrams](algorithm.md) · [Measured study and report](results/README.md) · [MDZ, HRTC and HPEZ comparison](trajectory-baselines/README.md) · [MDZ hybrid pipeline and RD gains](mdz-hybrids/README.md) · [Morton + lattice combination](morton-lattice/README.md) · [PFPL, SPERR, Mix-Piece and knot allocation](round2/README.md) · [Earlier HPEZ and TVMC audit](academic-baselines/README.md) · [General trajectory workflow](../../guides/README.md)
 
+[New component follow-up](components/README.md) compares reversible control/model packing, bounded entropy-aware allocation and lattice + SPERR on the same clips. Current temporal/grouped policies use the expanded lossless layout comparison; the original study snapshots remain unchanged.
+
 ## Try a synthetic mesh
 
 From an installed checkout, use fresh output paths:

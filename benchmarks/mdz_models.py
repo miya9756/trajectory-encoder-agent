@@ -15,6 +15,10 @@ import math
 import time
 
 from benchmarks import mdz_reference as mdz
+# Shared numerical model ownership is independent of the external residual engine.
+from trajectory_codec.motion_model import (fit_model as _fit_model,
+    decode_model as _decode_model, predict as _predict, _compression,
+    _model_metadata, _lowrank_curves)
 
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
 PROFILES = ("translation", "affine", "lattice", "lowrank4")
@@ -44,138 +48,6 @@ def _guard(shape, budget, *, faces=0, packet_bytes=0):
     if need > budget:
         raise MemoryError("Shared MDZ model/packet/audit workspace exceeds budget")
     return need
-
-
-def _compression(blob):
-    from trajectory_codec import container
-    _, size, _ = container.PREFIX.unpack_from(blob)
-    return json.loads(blob[container.PREFIX.size:container.PREFIX.size + size])["compression"]
-
-
-def _model_metadata(shape, profile, count, axes):
-    m = dict(schema=1, kind=MODEL_KIND, shape=list(shape), profile=profile,
-             seed_dtype="<f4", coefficient_dtype="<f8", basis_count=count,
-             storage="lossless-zstd", first_curve_frame_zero=True)
-    if profile == "lowrank4":
-        m.update(rank=min(4, shape[0], 3 * shape[1]),
-                 sketch_width=min(8, shape[0], 3 * shape[1]),
-                 power_passes=2, rng_seed=0)
-    else:
-        m.update(active_axes=axes, rcond=1e-8,
-                 normalization="bbox-corners" if profile == "lattice" else "maximum-abs-centered")
-    return m
-
-
-def _lowrank_curves(X, seed):
-    import numpy as np
-    from threadpoolctl import threadpool_limits
-    n, t, _ = X.shape
-    width, rank = min(8, n, 3 * t), min(4, n, 3 * t)
-    displacement = (X.astype(np.float64) - seed[:, None, :]).reshape(n, 3 * t)
-    with threadpool_limits(limits=1):
-        omega = np.random.default_rng(0).standard_normal((3 * t, width))
-        q, _ = np.linalg.qr(displacement @ omega, mode="reduced")
-        for _ in range(2):
-            q, _ = np.linalg.qr(displacement @ (displacement.T @ q), mode="reduced")
-        # Only the <=8-row projected matrix is passed to SVD.
-        u, singular, vt = np.linalg.svd(q.T @ displacement, full_matrices=False)
-        weights = (q @ u[:, :rank]) * singular[:rank]
-    return weights, vt[:rank].reshape(rank, t, 3)
-
-
-def _fit_model(X, profile):
-    import numpy as np
-    from trajectory_codec import affine_field, container, control_field
-    seed = np.ascontiguousarray(X[:, 0, :], dtype="<f4")
-    decoded_seed = seed.astype(np.float64)
-    arrays = dict(seed=seed)
-    axes = []
-    if profile == "lowrank4":
-        weights, curves = _lowrank_curves(X, decoded_seed)
-        arrays["weights"] = weights
-    else:
-        valid = np.ones(X.shape[:2], bool)
-        if profile in ("translation", "affine"):
-            features, center, scale = affine_field._features(
-                decoded_seed, 0 if profile == "translation" else 1)
-            curves = affine_field._coefficients(X, valid, decoded_seed, features)
-            arrays.update(center=center, scale=scale)
-        else:
-            magnitude, low, span, axes = control_field._normalization(decoded_seed)
-            weights = control_field._weights(decoded_seed, magnitude, low, span, axes)
-            curves = control_field._fit_controls(X, valid, decoded_seed, weights)
-            arrays.update(magnitude=magnitude, low=low, span=span)
-    if curves is None or not np.all(np.isfinite(curves)):
-        raise ValueError("Shared motion least-squares fit failed")
-    curves = np.ascontiguousarray(curves, dtype="<f8")
-    curves[:, 0, :] = 0.0
-    arrays["curves"] = curves
-    model = container.pack(arrays, _model_metadata(X.shape, profile, len(curves), axes), compression="zstd")
-    if len(model) > MAX_MODEL_BYTES:
-        raise MemoryError("Shared motion model exceeds its packet cap")
-    return model
-
-
-def _decode_model(blob, shape, profile, budget):
-    import numpy as np
-    from trajectory_codec import affine_field, container, control_field, mesh_archive
-    if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_MODEL_BYTES:
-        raise ValueError("Expected a bounded shared motion model")
-    info, descriptors = mesh_archive._layout(blob)
-    m = info["metadata"]
-    if (not isinstance(m, dict) or m.get("profile") != profile or _compression(blob) != "zstd"
-            or type(m.get("schema")) is not int or type(m.get("basis_count")) is not int
-            or m.get("first_curve_frame_zero") is not True):
-        raise ValueError("Malformed shared motion model identity")
-    if mdz._shape(m.get("shape")) != tuple(shape):
-        raise ValueError("Shared model shape differs from source identity")
-    if profile == "lowrank4" and any(type(m.get(k)) is not int
-            for k in ("rank", "sketch_width", "power_passes", "rng_seed")):
-        raise ValueError("Malformed low-rank model settings")
-    n, t, _ = shape
-    axes = m.get("active_axes", [])
-    if (not isinstance(axes, list) or any(type(k) is not int or not 0 <= k < 3 for k in axes)
-            or axes != sorted(set(axes)) or (profile != "lattice" and axes)):
-        raise ValueError("Malformed shared lattice axes")
-    count = {"translation": 1, "affine": 4, "lattice": 1 << len(axes),
-             "lowrank4": min(4, n, 3 * t)}[profile]
-    if m != _model_metadata(shape, profile, count, axes):
-        raise ValueError("Shared model settings differ from the frozen profile")
-    expected = {"seed": ((n, 3), np.dtype("<f4"), n * 12),
-                "curves": ((count, t, 3), np.dtype("<f8"), count * t * 24)}
-    if profile == "lowrank4":
-        expected["weights"] = ((n, count), np.dtype("<f8"), n * count * 8)
-    else:
-        for name in (("magnitude", "low", "span") if profile == "lattice" else ("center", "scale")):
-            expected[name] = ((3,), np.dtype("<f8"), 24)
-    raw = sum(row[2] for row in expected.values())
-    if (descriptors != expected or info["uncompressed_payload_bytes"] != raw
-            or raw > MAX_MODEL_BYTES or raw * 4 > budget):
-        raise ValueError("Shared model numerical descriptors differ")
-    arrays, _ = container.unpack(blob, max_bytes=raw)
-    if any(not np.all(np.isfinite(a)) for a in arrays.values()) or np.any(arrays["curves"][:, 0, :] != 0):
-        raise ValueError("Nonfinite shared model or nonzero initial displacement")
-    seed = arrays["seed"].astype(np.float64)
-    if profile in ("translation", "affine"):
-        features, center, scale = affine_field._features(seed, 0 if profile == "translation" else 1)
-        if not np.array_equal(arrays["center"], center) or not np.array_equal(arrays["scale"], scale):
-            raise ValueError("Shared affine normalization differs from decoded seeds")
-    elif profile == "lattice":
-        features = control_field._weights(seed, arrays["magnitude"], arrays["low"], arrays["span"], axes)
-    else:
-        features = arrays["weights"]
-    return arrays, features
-
-
-def _predict(arrays, features):
-    import numpy as np
-    from threadpoolctl import threadpool_limits
-    with threadpool_limits(limits=1), np.errstate(over="ignore", invalid="ignore"):
-        predictor = np.einsum("nk,ktd->ntd", features, arrays["curves"], optimize=True)
-        predictor += arrays["seed"].astype(np.float64)[:, None, :]
-    if not np.all(np.isfinite(predictor)):
-        raise ValueError("Shared motion predictor is nonfinite")
-    return predictor
 
 
 def _metadata(shape, profile, epsilon, digest):
@@ -269,7 +141,7 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
 
 def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
                      author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
-                     wall_seconds=88):
+                     wall_seconds=88, model_storage="legacy"):
     import numpy as np
     from trajectory_codec import api, container, mesh_metrics
     budget = mdz._Budget(wall_seconds)
@@ -279,6 +151,8 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
         raise ValueError("Unknown frozen shared-model MDZ profile")
     if author_commit != AUTHOR_COMMIT:
         raise ValueError("Expected the pinned MDZ author commit")
+    if type(model_storage) is not str or model_storage not in ("legacy", "auto-bitplanes"):
+        raise ValueError("Unknown lossless shared-model storage policy")
     epsilon = float(epsilon)
     residual_epsilon = epsilon * RESIDUAL_FRACTION
     if not math.isfinite(residual_epsilon) or residual_epsilon <= 0:
@@ -287,8 +161,14 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
     binary, digest = mdz._binary(binary)
     budget.remaining()
     started = time.monotonic()
-    model = _fit_model(X, profile)
+    # Preserve the historical two-argument fitting call for the default path.
+    # Opt-in storage changes only reversible float-word layout; corrections
+    # still come from the serialized-and-decoded numerical predictor.
+    model = (_fit_model(X, profile) if model_storage == "legacy" else
+             _fit_model(X, profile, storage=model_storage, max_work_bytes=max_work_bytes))
     arrays, features = _decode_model(model, X.shape, profile, max_work_bytes)
+    model_identity = container.packet_info(model)["metadata"]
+    model_layout = model_identity.get("lossless_layout", {}).get("name", "legacy")
     predictor = _predict(arrays, features)
     residual = np.empty(X.shape, dtype=np.float32)
     with np.errstate(over="ignore", invalid="ignore"):
@@ -335,6 +215,8 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
     metrics = dict(method="Our shared " + profile + " predictor + authored MDZ residual engine",
         profile=profile, layout="shared-motion+planes-tn", author_commit=AUTHOR_COMMIT,
         binary_sha256=digest, complete_bytes=len(blob), model_bytes=len(model),
+        model_storage_requested=model_storage, model_storage=model_layout,
+        model_schema=model_identity["schema"],
         residual_geometry_bytes=len(inner), outer_header_bytes=len(blob) - len(model) - len(inner),
         author_stream_bytes=inner_metrics["author_stream_bytes"],
         raw_coordinate_bytes=int(X.nbytes), raw_geometry_bytes=int(X.nbytes + clock.nbytes + faces.nbytes),
@@ -344,7 +226,8 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
         audit_seconds=audit_seconds, model_fit_seconds=model_seconds, normal_metrics=normals,
         options=dict(residual_profile=RESIDUAL_PROFILE, residual_epsilon=residual_epsilon,
                      residual_fraction=RESIDUAL_FRACTION, basis_count=basis_count,
-                     coefficient_storage="lossless-f64-zstd", seed_storage="lossless-f32-zstd"),
+                     coefficient_storage="lossless-f64-zstd", seed_storage="lossless-f32-zstd",
+                     model_storage_requested=model_storage, model_byte_layout=model_layout),
         residual_audit_max_error=inner_metrics["max_error"],
         residual_audit_rms_error=inner_metrics["rms_error"],
         predictor_origin="Native affine_field/control_field least-squares helpers; our fixed randomized lowrank4 sketch",

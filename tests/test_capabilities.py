@@ -45,7 +45,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 1)
+        self.assertEqual(result['catalogue_version'], 2)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']

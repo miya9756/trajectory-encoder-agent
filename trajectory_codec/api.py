@@ -291,9 +291,9 @@ def _encode_impl(X, times=None, valid=None, epsilon=0.5, method='delta2', *, thr
         # an unchanged witness, so new storage/model overhead cannot regress it.
         profiles = (
             ('auto-spatiotemporal', {}),
-            ('greedy-mixed', {'storage_layout':'auto'}),
-            ('grouped-sparse', {'storage_layout':'auto', 'ordering_mode':'motion'}),
-            ('grouped-sparse', {'storage_layout':'auto', 'ordering_mode':'plas'}),
+            ('greedy-mixed', {'storage_layout':'auto-bitplanes'}),
+            ('grouped-sparse', {'storage_layout':'auto-bitplanes', 'ordering_mode':'motion'}),
+            ('grouped-sparse', {'storage_layout':'auto-bitplanes', 'ordering_mode':'plas'}),
             ('rigid-groups', {'ordering':'motion'}),
             ('rigid-groups', {'ordering':'plas'}),
         )
@@ -334,7 +334,7 @@ def _encode_impl(X, times=None, valid=None, epsilon=0.5, method='delta2', *, thr
         return best
     backend = _backend(method)
     storage_layout = options.pop('storage_layout', 'absolute')
-    if storage_layout not in ('absolute','auto','absolute-shuffle','delta','delta-shuffle','spatial-delta','spatial-delta-shuffle'):
+    if storage_layout not in ('absolute','auto','auto-bitplanes','absolute-shuffle','delta','delta-shuffle','spatial-delta','spatial-delta-shuffle','zigzag-bitplanes','delta-zigzag-bitplanes'):
         raise ValueError('Unknown temporal storage layout')
     if storage_layout != 'absolute' and method not in TEMPORAL + ('grouped-sparse',):
         raise ValueError('Storage layouts require a temporal or grouped-sparse codec')
@@ -359,14 +359,16 @@ def _encode_impl(X, times=None, valid=None, epsilon=0.5, method='delta2', *, thr
     if storage_layout != 'absolute':
         from . import temporal_layout
         layout_valid = valid[arrays['track_order']] if details.get('track_ordered') else valid
-        found = storage_layout == 'auto'
+        automatic = storage_layout in ('auto','auto-bitplanes')
+        bitplanes = storage_layout in ('auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes')
+        found = automatic
         for name, candidate_arrays, candidate_details in temporal_layout.layout_candidates(
-                arrays, details, layout_valid, max_work_bytes=max_work_bytes):
-            if storage_layout != 'auto' and name != storage_layout:
+                arrays, details, layout_valid, max_work_bytes=max_work_bytes, include_bitplanes=bitplanes):
+            if not automatic and name != storage_layout:
                 continue
             candidate_meta = dict(metadata, details=candidate_details)
             packet = container.pack(candidate_arrays,candidate_meta,compression='zstd',level=3)
-            if storage_layout != 'auto' or len(packet) < len(blob):
+            if not automatic or len(packet) < len(blob):
                 blob = packet
             found = True
         if not found:

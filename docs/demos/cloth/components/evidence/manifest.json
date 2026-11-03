@@ -1,0 +1,79 @@
+{
+  "files": {
+    "models-calibration.json.gz": {
+      "stored_sha256": "f612884a017a821a87958cb7e5e19abb9bf71e021d51bc37b61a18773ecd8de5",
+      "uncompressed_sha256": "166c5e39d2091e652b51b77ee87e5a397143610363cfd6b7637303300ed56c04"
+    },
+    "models-pairs": {
+      "path": "models-pairs.json.gz",
+      "stored_sha256": "dba6f9ec14fe235d94341588cae74a9f9cb6ed5326ea3451a371d7ac9fa129f7",
+      "uncompressed_sha256": "407528f9e50595048daf0e05d7892c49615ebc622ca8a9615fa413a94b141175"
+    },
+    "models-protocol.json.gz": {
+      "stored_sha256": "a62542cbe1cfe5d4c652c920939c4c3affe9176e4aab7618c1f4c0ea5a4cc0ce",
+      "uncompressed_sha256": "019da3c97303155675f6ed633106735ff91a69898cc241057774440177d84ea4"
+    },
+    "models-report.json.gz": {
+      "stored_sha256": "aff19b87325c0d8bcf3b7f56d3cf5d199e64623abf4bddb9d99e19aa3b48fdf0",
+      "uncompressed_sha256": "10df6d827a7488061194a4982db6f6e2fc81b102ce08d284a95847225215441b"
+    },
+    "models-source": {
+      "path": "measured-source-models.zip",
+      "sha256": "52d1146e9eb74f1f5b76787876416268e75c4cb95ea708db30e992c0df82ec04"
+    },
+    "packing-calibration.json.gz": {
+      "stored_sha256": "0479b28d096cdf65d48eb133e29589ad40bf87f4322b5b431fec1deacaa3c194",
+      "uncompressed_sha256": "77a589880df47b4650bc8d7dc26c47d1a389328d84fc01522d0d8f61aaec1a55"
+    },
+    "packing-pairs": {
+      "path": "packing-pairs.json.gz",
+      "stored_sha256": "92b1f1711c52ce85b5a6a19f61fa612c6da95e4a05a90d2690d5274a827b2b0b",
+      "uncompressed_sha256": "427a58c0e868582e7649fe781fd72fdcfe72743b60d5a0e185f6a1a229ab9322"
+    },
+    "packing-protocol.json.gz": {
+      "stored_sha256": "a534950ee12c6c60aa075970b03e06a2147b58be2ba93488b388b527693ad233",
+      "uncompressed_sha256": "a7a6800406f794823ad6de04fa7cba952e8b70c6893a81123454e731cc97ea34"
+    },
+    "packing-report.json.gz": {
+      "stored_sha256": "6a7b451c8ced6e0adb3a375112d902f2bced925f3503e7b52e3159bdf68498f9",
+      "uncompressed_sha256": "e1a96d15b8af70d6fcc24d7545ca95197c99e2b9e909ad7cab76dea541575ff1"
+    },
+    "packing-source": {
+      "path": "measured-source.zip",
+      "sha256": "d6178fba6b7fd0faded0f140e8f491d89853a0deb6a4a9648f5b7d7739dde5e6"
+    },
+    "pilot-calibration.json.gz": {
+      "stored_sha256": "ab40ecd696bcdf535c3719c60ed965be883493752c5c9cfe3fcd5aaea20828d3",
+      "uncompressed_sha256": "7be1a8be2ada9f9f8ff254bf15da9eea396888ce04c1cf98b53cc5d4e6fcfdb0"
+    },
+    "pilot-protocol.json.gz": {
+      "stored_sha256": "cc9960a2f52c9d2a2c71f498f32509e2c831ceb5aedf284d0f3391d93e309ada",
+      "uncompressed_sha256": "f5e8b11b664378a879c59cf032af763f67f72ee21bece47fdfc45e473f7c94b3"
+    },
+    "pilot-report.json.gz": {
+      "stored_sha256": "be096e0ecb9ffa4311ebb37ebc7a2d1096c441305912c516fd86a7615346c06b",
+      "uncompressed_sha256": "669853d589ea8cc4bfa871cfe7f1411c0ec7fac393548995a634858bfaa227f9"
+    },
+    "pilot-source": {
+      "path": "measured-source.zip",
+      "sha256": "d6178fba6b7fd0faded0f140e8f491d89853a0deb6a4a9648f5b7d7739dde5e6"
+    },
+    "sperr-calibration.json.gz": {
+      "stored_sha256": "96d58ec56be8663eba3a5b0c466ffb349b52b225714ddc4d5a3f17b56d71bc77",
+      "uncompressed_sha256": "ee1c4fd2866b90b2a949461eb69f7b3517d85e0cbd27f57ce8be67023b6d563f"
+    },
+    "sperr-protocol.json.gz": {
+      "stored_sha256": "211736f8ba9d852467abb4be39568be768a775223cc78adbab65b2df60e43c39",
+      "uncompressed_sha256": "315d99035dd5f81add4ce54b10e9da600a6492b34c9fb1f9852c663cc5382e92"
+    },
+    "sperr-report.json.gz": {
+      "stored_sha256": "54e1d74b9ad3b3d220600d9245d29ed4b85d5046c184b0ee546225cc2561cc94",
+      "uncompressed_sha256": "4048bbd7e21c31b1fc3b5e16259d7c12a224953b514048bb45071fb30d7a8aab"
+    },
+    "sperr-source": {
+      "path": "measured-source.zip",
+      "sha256": "d6178fba6b7fd0faded0f140e8f491d89853a0deb6a4a9648f5b7d7739dde5e6"
+    }
+  },
+  "schema": 1
+}

@@ -49,7 +49,7 @@ def _audit(X, clock, faces, epsilon, blob, binary, budget, work):
 
 
 def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None, ordering_profile=None, combined_profile=None,
-                     native_witness=None, max_work_bytes=256 << 20, wall_seconds=88):
+                     native_witness=None, model_storage='auto-bitplanes', max_work_bytes=256 << 20, wall_seconds=88):
     """Return the smallest passing complete archive and a finite decision record.
 
     Direct MDZ always competes. Optional model/ordering profiles should be frozen
@@ -57,6 +57,7 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
     a fresh full source audit. No extra portfolio wrapper is needed: each mode
     is identified in its existing header. Failures remain in the decision.
     """
+    if model_storage not in ('legacy','auto-bitplanes'):raise ValueError('Unknown lossless shared-model storage policy')
     budget = mdz._Budget(wall_seconds); work = mdz._work(max_work_bytes)
     clock, faces, _ = mdz._inputs(X, times, triangles, epsilon, work)
     binary, digest = mdz._binary(binary)
@@ -81,8 +82,9 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
     for label, module, profile in policies:
         wall, cpu = budget.remaining()
         try:
+            model_options={'model_storage':model_storage} if label in ('model','combined') else {}
             blob, metrics = importlib.import_module(module).encode_candidate(X, clock, faces, epsilon,
-                binary=binary, profile=profile, max_work_bytes=work, wall_seconds=min(wall, cpu))
+                binary=binary, profile=profile, max_work_bytes=work, wall_seconds=min(wall, cpu), **model_options)
             if (not isinstance(blob, bytes) or not 0 < len(blob) <= 42 << 20
                     or not metrics.get("audit_passed") or not metrics.get("full_coverage")
                     or not math.isfinite(metrics["max_error"]) or metrics["max_error"] > epsilon
@@ -98,4 +100,4 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
     blob, metrics, label = best
     return blob, dict(metrics, selected_label=label, candidates=rows,
         selection_rule="Smallest complete passing archive; byte ties retain earlier candidate",
-        external_decoder_required=label != "native-witness", portfolio_wrapper_bytes=0)
+        external_decoder_required=label != "native-witness", portfolio_wrapper_bytes=0, model_storage=model_storage)

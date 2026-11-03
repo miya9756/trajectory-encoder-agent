@@ -95,13 +95,15 @@ def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=
 
 
 def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
-                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage="legacy"):
     import numpy as np
     from trajectory_codec import api,container,mesh_metrics,ordering
     budget=mdz._Budget(wall_seconds); max_work_bytes=model._work(max_work_bytes)
     clock,faces,own=mdz._inputs(X,times,triangles,epsilon,max_work_bytes)
     if profile!=PROFILES[0] or author_commit!=AUTHOR_COMMIT:
         raise ValueError("Expected fixed morton-lattice profile and pinned MDZ author commit")
+    if type(model_storage) is not str or model_storage not in ("legacy","auto-bitplanes"):
+        raise ValueError("Unknown lossless shared-model storage policy")
     binary,digest=mdz._binary(binary); n,t,_=X.shape
     reserve=X.nbytes+ordering.workspace_bound(X.shape)+n*t*2+n*64+faces.nbytes*3+(4<<20)
     nested=max_work_bytes-reserve
@@ -117,9 +119,10 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
     inverse=np.empty(n,np.int32); inverse[order]=np.arange(n,dtype=np.int32)
     ordering_seconds=time.monotonic()-started
     wall,cpu=budget.remaining()
+    model_options={} if model_storage=="legacy" else dict(model_storage=model_storage)
     inner,inner_metrics=model.encode_candidate(np.ascontiguousarray(X[order]),clock,
         np.ascontiguousarray(inverse[faces],dtype="<u4"),float(epsilon),binary=binary,
-        profile="lattice",author_commit=author_commit,max_work_bytes=nested,wall_seconds=min(wall,cpu))
+        profile="lattice",author_commit=author_commit,max_work_bytes=nested,wall_seconds=min(wall,cpu),**model_options)
     budget.remaining()
     metadata=_metadata(X.shape,float(epsilon),digest)
     blob=container.pack(dict(permutation=order,inner=np.frombuffer(inner,np.uint8)),metadata,compression="none")
@@ -141,13 +144,16 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
     metrics=dict(method="Our Morton + lattice composition with authored MDZ residual engine",
         profile=profile,layout="morton+shared-lattice+planes-tn",author_commit=author_commit,
         binary_sha256=digest,complete_bytes=len(blob),inner_complete_bytes=len(inner),
+        model_storage_requested=model_storage,model_storage=inner_metrics.get("model_storage","legacy"),
+        model_schema=inner_metrics.get("model_schema",1),
         permutation_bytes=order.nbytes,outer_header_bytes=len(blob)-len(inner)-order.nbytes,
         raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
         source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(n*t),
         full_coverage=True,audit_passed=True,epsilon=float(epsilon),max_error=quality["max_error"],
         rms_error=quality["rms_error"],ordering_seconds=ordering_seconds,encode_seconds=encode_seconds,
         decode_seconds=decode_seconds,audit_seconds=time.monotonic()-started,normal_metrics=normals,
-        ordering=stats,inner_metrics=inner_metrics,options=dict(ordering_mode="morton",inner_profile="lattice",residual_profile="adp-full"),
+        ordering=stats,inner_metrics=inner_metrics,options=dict(ordering_mode="morton",inner_profile="lattice",residual_profile="adp-full",
+            model_storage_requested=model_storage,model_byte_layout=inner_metrics.get("model_storage","legacy")),
         byte_scope="Complete lattice/MDZ archive, one exact int32 permutation and all outer framing; exact times/topology reside in the inner archive",
         prediction_context="Morton keys from original X; lattice fits X[permutation]; final positions and faces restore original IDs",
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)

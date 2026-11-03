@@ -1,0 +1,215 @@
+{
+  "caveats": [
+    "Pilot allocation is8tracks x64frames, not a full-field rate.",
+    "Storage envelope combines audited historical winners and new candidates; historical total search CPU is unavailable.",
+    "Choices and CPU/storage changes describe this corpus; new fields require measured pilots."
+  ],
+  "choices": {
+    "model_legacy_storage": "legacy",
+    "model_storage": "auto-bitplanes",
+    "native_layout": "auto-bitplanes",
+    "native_legacy_layout": "auto",
+    "pilot_k_paths": 8,
+    "sperr_order": "morton"
+  },
+  "details": "summary.json",
+  "evidence": "evidence/manifest.json",
+  "failed_trials": 0,
+  "lossless_pairs": {
+    "models": 42,
+    "packing": 21
+  },
+  "paired": {
+    "combined-bitplanes": [
+      {
+        "after": "combined-bitplanes",
+        "before": "combined-legacy",
+        "bytes_after": 5908527,
+        "bytes_before": 5964185,
+        "complete": true,
+        "cpu_increase_percent": 0.4046523183428796,
+        "epsilon_ratio": 0.0001,
+        "reduction_percent": 0.933203782243508
+      },
+      {
+        "after": "combined-bitplanes",
+        "before": "combined-legacy",
+        "bytes_after": 3497742,
+        "bytes_before": 3553396,
+        "complete": true,
+        "cpu_increase_percent": -0.21056838621884566,
+        "epsilon_ratio": 0.0005,
+        "reduction_percent": 1.5662200328924736
+      },
+      {
+        "after": "combined-bitplanes",
+        "before": "combined-legacy",
+        "bytes_after": 2750526,
+        "bytes_before": 2806180,
+        "complete": true,
+        "cpu_increase_percent": 0.48317552335366276,
+        "epsilon_ratio": 0.001,
+        "reduction_percent": 1.9832655068455995
+      }
+    ],
+    "mdz-lattice-bitplanes": [
+      {
+        "after": "mdz-lattice-bitplanes",
+        "before": "mdz-lattice-legacy",
+        "bytes_after": 6472586,
+        "bytes_before": 6520504,
+        "complete": true,
+        "cpu_increase_percent": 0.4692053295114018,
+        "epsilon_ratio": 0.0001,
+        "reduction_percent": 0.7348818434893989
+      },
+      {
+        "after": "mdz-lattice-bitplanes",
+        "before": "mdz-lattice-legacy",
+        "bytes_after": 3749579,
+        "bytes_before": 3797497,
+        "complete": true,
+        "cpu_increase_percent": 0.5330063625443193,
+        "epsilon_ratio": 0.0005,
+        "reduction_percent": 1.2618311482537004
+      },
+      {
+        "after": "mdz-lattice-bitplanes",
+        "before": "mdz-lattice-legacy",
+        "bytes_after": 2869891,
+        "bytes_before": 2917809,
+        "complete": true,
+        "cpu_increase_percent": 0.6681726812584943,
+        "epsilon_ratio": 0.001,
+        "reduction_percent": 1.6422596544187762
+      }
+    ],
+    "packing": [
+      {
+        "after": "native-bitplanes",
+        "before": "native-auto",
+        "bytes_after": 7125728,
+        "bytes_before": 8918259,
+        "complete": true,
+        "cpu_increase_percent": 2.877675879439834,
+        "epsilon_ratio": 0.0001,
+        "reduction_percent": 20.099562033352026
+      },
+      {
+        "after": "native-bitplanes",
+        "before": "native-auto",
+        "bytes_after": 4400734,
+        "bytes_before": 5419546,
+        "complete": true,
+        "cpu_increase_percent": 4.9339075566625645,
+        "epsilon_ratio": 0.0005,
+        "reduction_percent": 18.79884403601335
+      },
+      {
+        "after": "native-bitplanes",
+        "before": "native-auto",
+        "bytes_after": 3484887,
+        "bytes_before": 4253360,
+        "complete": true,
+        "cpu_increase_percent": 4.1834877891281375,
+        "epsilon_ratio": 0.001,
+        "reduction_percent": 18.067433746496885
+      }
+    ],
+    "pilot": [
+      {
+        "after": "path-rerank",
+        "before": "native-dp",
+        "bytes_after": 13761,
+        "bytes_before": 13863,
+        "complete": true,
+        "cpu_increase_percent": 29.385619670444484,
+        "epsilon_ratio": 0.0001,
+        "reduction_percent": 0.7357714780350522
+      },
+      {
+        "after": "path-rerank",
+        "before": "native-dp",
+        "bytes_after": 10206,
+        "bytes_before": 10301,
+        "complete": true,
+        "cpu_increase_percent": 28.692598088011543,
+        "epsilon_ratio": 0.0005,
+        "reduction_percent": 0.9222405591690075
+      },
+      {
+        "after": "path-rerank",
+        "before": "native-dp",
+        "bytes_after": 9090,
+        "bytes_before": 9171,
+        "complete": true,
+        "cpu_increase_percent": 29.621391129070098,
+        "epsilon_ratio": 0.001,
+        "reduction_percent": 0.8832188420019649
+      }
+    ],
+    "sperr": [
+      {
+        "after": "sperr-lattice",
+        "before": "sperr-direct",
+        "bytes_after": 8918493,
+        "bytes_before": 9788224,
+        "complete": true,
+        "cpu_increase_percent": 69.91850344030621,
+        "epsilon_ratio": 0.0001,
+        "reduction_percent": 8.885483209211397
+      },
+      {
+        "after": "sperr-lattice",
+        "before": "sperr-direct",
+        "bytes_after": 6275716,
+        "bytes_before": 7060954,
+        "complete": true,
+        "cpu_increase_percent": 73.74829331964663,
+        "epsilon_ratio": 0.0005,
+        "reduction_percent": 11.120848542562378
+      },
+      {
+        "after": "sperr-lattice",
+        "before": "sperr-direct",
+        "bytes_after": 5279163,
+        "bytes_before": 6028910,
+        "complete": true,
+        "cpu_increase_percent": 76.27913396933947,
+        "epsilon_ratio": 0.001,
+        "reduction_percent": 12.435863199152086
+      }
+    ]
+  },
+  "report": "README.md",
+  "resource_budget": {
+    "concurrent_address_space_bytes": 2013265920,
+    "full_field_work_bytes": 268435456,
+    "one_cpu": true,
+    "pilot_work_bytes": 67108864,
+    "trial_cpu_wall_seconds": 90
+  },
+  "schema": 1,
+  "scope": "same already-seen3calibration/6evaluation cloth clips; original error budgets and strict full observation coverage",
+  "storage_envelope": {
+    "0.0001": {
+      "expanded_storage_oracle_bytes": 5680397,
+      "historical_bytes": 5725953,
+      "new_component_wins": 5,
+      "reduction_percent": 0.7956055524730998
+    },
+    "0.0005": {
+      "expanded_storage_oracle_bytes": 3347677,
+      "historical_bytes": 3377687,
+      "new_component_wins": 4,
+      "reduction_percent": 0.8884778252099768
+    },
+    "0.001": {
+      "expanded_storage_oracle_bytes": 2611800,
+      "historical_bytes": 2638813,
+      "new_component_wins": 4,
+      "reduction_percent": 1.0236799651964779
+    }
+  },
+  "trials": 240
+}

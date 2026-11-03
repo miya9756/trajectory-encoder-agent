@@ -53,6 +53,8 @@ The available profiles make the search finite:
 | `balanced` | Five candidates; default | Quick families plus spatial affine prediction and shared rigid groups |
 | `thorough` | Nine candidates | Balanced plus grouped/rigid PLAS-inspired ordering and previous/new Auto alternatives |
 
+The temporal and grouped policies now use `storage_layout="auto-bitplanes"`, retaining the original complete packets while testing reversible byte/bit packing of the same integer controls. Explicit `storage_layout="auto"` keeps the legacy layout catalogue. [Same-data component measurements](demos/cloth/components/README.md) report the storage and CPU tradeoff; this adds no outer policy candidates.
+
 The saved plan records the actual candidate methods and options. Profile counts describe outer candidates, not every nested encode or backend model/layout trial. That list, rather than a broad profile name, is the reproducible specification. The library accepts at most 12 explicit candidates and ensures that a delta baseline is included. Geometry coherence changes trial priority only: all candidates in the chosen profile are measured unless execution is interrupted.
 
 Dense delta stores quantized sample differences and can win on short or noisy trajectories. Temporal sparse fitting replaces redundant samples with polynomial spans. Grouped sparse fitting orders complete records by actual stored control count, including the seeds of visibility runs. Shared affine or rigid models compress motion common to multiple tracks, then store per-track corrections.
@@ -86,6 +88,8 @@ Library equivalents are `search_cache_bytes`, `search_max_nodes` and `search_max
 ## Optional MDZ mesh compositions
 
 The [experimental portfolio API](demos/cloth/morton-lattice/usage.md), `benchmarks.mdz_pipeline.encode_candidate`, accepts fully observed `float32` 3D fields with fixed triangle connectivity and requires a pinned external MDZ binary. Direct MDZ always competes. Optional `model_profile="lattice"`, `ordering_profile="morton"` and `combined_profile="morton-lattice"` add our fitted predictor, complete-trajectory permutation and their joint composition. A native archive can also compete after a fresh source audit. The selected complete archive is returned verbatim, with its existing decoder tag and all model/permutation bytes counted.
+
+Optional model/combined members now use `model_storage="auto-bitplanes"` in the portfolio, choosing complete lossless model packets while retaining the legacy witness. Set `model_storage="legacy"` to reproduce the earlier layout. Predictor values remain bit-identical; the [paired follow-up](demos/cloth/components/README.md) records the resulting gains and audits. Direct model encoders keep their legacy default for controlled comparisons.
 
 These options are separate from the generic streaming CLI's 3/5/9-policy profiles. The MDZ API materializes bounded complete mesh fields; it has not demonstrated million-trajectory scaling. Its epsilon remains an absolute maximum XYZ error in source units. The [latest cloth report](demos/cloth/morton-lattice/README.md) uses an initial-bounding-box ratio only as a benchmark convention. Model and ordering choices come from three calibration clips; the joint profile was fixed before its trials. The report retains failures, actual RMS measurements and per-clip winners on the same six already-seen evaluation clips.
 
