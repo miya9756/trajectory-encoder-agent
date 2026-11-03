@@ -1,0 +1,181 @@
+"""Discovery remains lightweight and does not promote experimental encoders."""
+from __future__ import annotations
+import json
+import os
+from pathlib import Path
+import resource
+import subprocess
+import sys
+import unittest
+
+from trajectory_common import capabilities as c
+from trajectory_common.contracts import CONTRACTS, POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _metadata_limits():
+    if hasattr(os, 'sched_getaffinity'):
+        os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    for what, requested in ((resource.RLIMIT_AS, 128 << 20), (resource.RLIMIT_CPU, 10)):
+        _, hard = resource.getrlimit(what)
+        value = requested if hard == resource.RLIM_INFINITY else min(requested, hard)
+        resource.setrlimit(what, (value, value))
+
+
+class CapabilityContracts(unittest.TestCase):
+    def discovery(self, *args, expected=0):
+        # -S prevents an environment's sitecustomize/.pth files from hiding a
+        # numerical import before this guard is installed.
+        script = '''
+import contextlib,io,json,sys
+class NoNumerics:
+ def find_spec(self, fullname, path=None, target=None):
+  if fullname.split('.')[0] in {'numpy','scipy','numba','threadpoolctl','zstandard','trajectory_codec','benchmarks'}:
+   raise AssertionError('Discovery imported a numerical/backend module: '+fullname)
+sys.meta_path.insert(0,NoNumerics())
+from trajectory_agent.cli import main
+raise SystemExit(main(sys.argv[1:]))
+'''
+        env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
+        result = subprocess.run([sys.executable, '-S', '-c', script, 'capabilities', *args], cwd=ROOT,
+                                env=env, text=True, capture_output=True, timeout=15, preexec_fn=_metadata_limits)
+        self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
+        return json.loads(result.stdout) if result.returncode == 0 else result
+
+    def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
+        result = self.discovery('--scope', 'reference')
+        self.assertEqual(result['catalogue_version'], 1)
+        self.assertGreater(result['count'], 0)
+        self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
+        detailed = self.discovery('--describe', 'reference/sperr')['capability']
+        self.assertEqual(detailed['author_commit'], '9a16ab0ea3af8f4d534634a51d51d65acb9fcb37')
+        self.assertTrue(detailed['decoder']['external'])
+
+    def test_public_native_registry_parity_and_intentional_library_boundary(self):
+        from trajectory_codec import api
+        from trajectory_agent import selection
+        self.assertEqual(c.PUBLIC_TRAJECTORY_METHODS, api.METHODS)
+        all_cards = {x['id'] for x in c.list_capabilities(scope='trajectory')}
+        self.assertEqual(all_cards, {'trajectory/' + m for m in api.METHODS + c.LIBRARY_ONLY_METHODS})
+        for method in c.LIBRARY_ONLY_METHODS:
+            detail = c.describe_capability('trajectory/' + method)
+            self.assertEqual(detail['maturity'], 'experimental')
+            self.assertEqual(detail['selectable_in'], [])
+            self.assertEqual(detail['default_profiles'], [])
+            with self.assertRaises(ValueError):
+                selection._candidates([method], {}, 'quick', 0.0)
+
+    def test_scoped_profiles_match_current_members_and_options(self):
+        from trajectory_agent.selection import recommend_candidates
+        from trajectory_agent import mesh
+        registry = c.profiles()
+        self.assertEqual(set(registry), {'trajectory/' + n for n in ('quick', 'balanced', 'thorough')} |
+                         {'mesh/' + n for n in ('quick', 'balanced', 'thorough')})
+        for name in ('quick', 'balanced', 'thorough'):
+            profile = registry['trajectory/' + name]
+            expected = recommend_candidates({}, name)
+            self.assertEqual([{k:r[k] for k in ('label','method','options')} for r in profile['members']], expected)
+            # Coherence may reorder trials, but does not change membership.
+            keyed = lambda rows: sorted(json.dumps([r['method'],r['options']],sort_keys=True) for r in rows)
+            self.assertEqual(keyed(profile['members']), keyed(recommend_candidates({'net_displacement_coherence': 1.0}, name)))
+            profile = registry['mesh/' + name]
+            expected = [row for label in mesh.PROFILES[name] for row in mesh.CANDIDATES if row['label'] == label]
+            self.assertEqual([{k:r[k] for k in ('label','method','options')} for r in profile['members']], expected)
+            self.assertEqual(profile['candidate_count'], len(mesh.PROFILES[name]))
+        self.assertEqual(registry['trajectory/balanced']['candidate_count'], 5)
+        self.assertEqual(registry['mesh/balanced']['candidate_count'], 7)
+
+    def test_no_reference_or_pilot_is_promoted_into_existing_profiles(self):
+        for profile in c.profiles().values():
+            for member in profile['members']:
+                detail = c.describe_capability(member['capability_id'])
+                self.assertIn(detail['scope'], ('trajectory', 'mesh'))
+                self.assertNotEqual(detail['maturity'], 'reference-only')
+        for card in c.list_capabilities(scope='reference') + c.list_capabilities(scope='pilot'):
+            detail = c.describe_capability(card['id'])
+            self.assertEqual(detail['default_profiles'], [])
+            self.assertEqual(detail['selectable_in'], [])
+
+    def test_conservative_compatibility_filters_and_cli_profiles(self):
+        self.assertEqual(c.list_capabilities(scope='reference', dtype='float64'), [])
+        self.assertEqual(c.list_capabilities(scope='mesh', visibility='gaps'), [])
+        self.assertEqual(c.list_capabilities(topology='changing'), [])
+        self.assertEqual(c.list_capabilities(scope='pilot', dimensions=2), [])
+        found = c.list_capabilities(dimensions=2, dtype='float64', visibility='gaps', topology='none')
+        self.assertTrue(found)
+        self.assertTrue(all(x['scope'] == 'trajectory' for x in found))
+        result = self.discovery('--visibility', 'gaps')
+        self.assertEqual({p['id'] for p in result['profiles']}, {'trajectory/quick','trajectory/balanced','trajectory/thorough'})
+        self.assertEqual(self.discovery('--maturity','reference-only')['profiles'], [])
+        self.discovery('--describe','reference/pfpl','--dtype','float64',expected=2)
+        self.discovery('--describe','mesh/balanced','--visibility','gaps',expected=2)
+        self.discovery('--describe','trajectory/balanced','--visibility','gaps')
+
+    def test_every_card_is_descriptive_bounded_and_contract_bound(self):
+        cards = c.list_capabilities()
+        self.assertEqual(len(cards), len({x['id'] for x in cards}))
+        for compact in cards:
+            self.assertEqual(set(compact), {'id','family','scope','maturity','contract_id','supports'})
+            detail = c.describe_capability(compact['id'])
+            self.assertIn(detail['contract_id'], CONTRACTS)
+            self.assertTrue(detail['limits']['workspace_preflight_required'] if 'workspace_preflight_required' in detail['limits'] else detail['limits']['process_limits_required'])
+            self.assertFalse(detail['decoder']['source_required'])
+            self.assertEqual(detail['dependencies']['availability'], 'not-probed')
+            self.assertTrue(all((ROOT/p).is_file() for p in detail['docs']))
+            self.assertEqual(json.loads(json.dumps(detail)), detail)
+        self.assertEqual(c.describe_capability('trajectory/delta')['contract_id'], POINTS_CONTRACT)
+        self.assertEqual(c.describe_capability('mesh/mesh-graph')['contract_id'], MESH_CONTRACT)
+        pilot = c.describe_capability('pilot/bbsolver')
+        self.assertEqual(pilot['contract_id'], KNOT_PILOT_CONTRACT)
+        self.assertEqual((pilot['limits']['max_tracks'],pilot['limits']['max_frames']), (8,64))
+        self.assertEqual(pilot['supports']['dtypes'], ['float32'])
+
+    def test_author_constants_match_without_running_an_author_encoder(self):
+        import importlib
+        for name in ('mdz','hrtc','hpez','pfpl','sperr','mixpiece'):
+            module = importlib.import_module('benchmarks.' + name + '_reference')
+            card = c.describe_capability('reference/' + name)
+            self.assertEqual(card['author_commit'], module.AUTHOR_COMMIT)
+            self.assertEqual(card['profiles'], list(module.LAYOUTS if name == 'hpez' else module.PROFILES))
+        from benchmarks import bbsolver_reference, knot_allocation
+        self.assertEqual(c.describe_capability('pilot/bbsolver')['profiles'], list(bbsolver_reference.PROFILES))
+        self.assertEqual(c.describe_capability('pilot/native-allocation')['profiles'], list(knot_allocation.PROFILES))
+
+    def test_descriptors_are_fresh_and_unknown_requests_fail(self):
+        first = c.describe_capability('trajectory/delta');first['supports']['dtypes'].clear()
+        self.assertEqual(c.describe_capability('trajectory/delta')['supports']['dtypes'], ['float32','float64'])
+        cards = c.list_capabilities();cards[0]['supports']['dimensions'].clear()
+        self.assertEqual(c.list_capabilities()[0]['supports']['dimensions'], [2,3])
+        profile = c.profiles();profile['trajectory/quick']['members'].clear()
+        self.assertEqual(c.profiles()['trajectory/quick']['candidate_count'], 3)
+        for args in ({'scope':'global'}, {'dtype':'int32'}, {'dimensions':True}, {'visibility':'unknown'}):
+            with self.assertRaises(ValueError):c.list_capabilities(**args)
+        for identifier in ('delta', 'reference/not-a-codec', None):
+            with self.assertRaises(ValueError):c.describe_capability(identifier)
+        self.discovery('--describe','reference/not-a-codec',expected=2)
+
+    def test_existing_cli_profile_aliases_are_unchanged(self):
+        from trajectory_agent.cli import parser
+        for name in ('quick','balanced','thorough'):
+            args = parser().parse_args(['select','source.npy','--epsilon','0.1','--profile',name])
+            self.assertEqual(args.profile, name)
+            self.assertEqual(args.pilot_tracks, 256)
+            self.assertEqual(args.tile_tracks, 128)
+
+    def test_mesh_batch_limit_matches_runtime_boundary(self):
+        import numpy as np
+        from trajectory_agent import mesh
+        for card in c.list_capabilities(scope='mesh'):
+            detail = c.describe_capability(card['id'])
+            self.assertEqual(detail['options']['common']['batch_tracks']['maximum'], 256)
+        x = np.array([[[0.,0.,0.]], [[1.,0.,0.]], [[0.,1.,0.]]], dtype=np.float32)
+        clock = np.array([0.], np.float64)
+        faces = np.array([[0,1,2]], np.uint32)
+        mesh._inputs(x, clock, faces, .01, 256, 64 << 20)
+        with self.assertRaisesRegex(ValueError, 'batch_tracks'):
+            mesh._inputs(x, clock, faces, .01, 257, 64 << 20)
+
+
+if __name__ == '__main__':
+    unittest.main()

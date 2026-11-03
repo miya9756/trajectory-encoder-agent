@@ -7,8 +7,15 @@ float32 geometry is audited against all original XYZ/time/topology samples.
 from __future__ import annotations
 import math, struct, tempfile, time
 from pathlib import Path
-from benchmarks.hpez_reference import _Budget, _binary, _inputs, _run, _work
-from benchmarks.pfpl_reference import _finish, _hex, _unpack_common
+from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
+_runtime = ReferenceRuntime(ReferencePolicy('SPERR'))
+_Budget = _runtime.budget
+_binary = _runtime.binary
+_work = _runtime.work
+_shape = _runtime.shape
+_inputs = _runtime.inputs
+_run = _runtime.run
+from trajectory_common.reference_transport import finish_mesh_reference as _finish, hexadecimal as _hex, unpack_mesh_reference as _unpack_common
 
 AUTHOR_COMMIT = "9a16ab0ea3af8f4d534634a51d51d65acb9fcb37"
 PROFILES = ("planes-nt", "planes-tn")

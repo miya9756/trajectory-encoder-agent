@@ -11,6 +11,14 @@ from pathlib import Path
 def parser():
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
+    c=sub.add_parser('capabilities',help='Discover static codec contracts without numerical imports')
+    c.add_argument('--scope',choices=('trajectory','mesh','reference','pilot'))
+    c.add_argument('--maturity',choices=('production','experimental','reference-only','historical'))
+    c.add_argument('--describe',metavar='ID',help='Describe one scoped encoder/profile ID')
+    c.add_argument('--dimensions',type=int,choices=(2,3))
+    c.add_argument('--dtype',choices=('float32','float64'))
+    c.add_argument('--visibility',choices=('complete','gaps'))
+    c.add_argument('--topology',choices=('none','fixed-triangles','changing'))
     for name in ('inspect','select','compress'):
         s=sub.add_parser(name)
         s.add_argument('input',type=Path);s.add_argument('--times',type=Path);s.add_argument('--valid',type=Path)
@@ -28,6 +36,9 @@ def parser():
             s.add_argument('--profile',choices=('quick','balanced','thorough'),default='balanced')
             s.add_argument('--drop-fraction',type=float,default=0.,help='explicit maximum nonempty-track removal per packet, default0')
             s.add_argument('--batch-tracks',type=int,default=128)
+            s.add_argument('--search-cache-mib',type=int,default=None,help='Pilot packet-cache cap within workspace; 0 disables reuse')
+            s.add_argument('--search-max-nodes',type=int,default=256,help='Maximum detailed pilot search nodes; aggregate counts remain exact')
+            s.add_argument('--search-max-leaf-trials',type=int,default=None,help='Pilot executed codec-API leaf allowance; excludes backend model/layout subtrials')
         if name=='compress':s.add_argument('-o','--output',type=Path,required=True)
     return p
 
@@ -179,11 +190,37 @@ def _compress(args,run,plan,h,v,times,ids,started):
 
 def main(argv=None):
     p=parser();args=p.parse_args(argv)
+    if args.command=='capabilities':
+        from trajectory_common.capabilities import CATALOGUE_VERSION, list_capabilities, describe_capability, profiles
+        filters={k:getattr(args,k) for k in ('scope','maturity','dimensions','dtype','visibility','topology')}
+        try:
+            if args.describe:
+                detail=describe_capability(args.describe)
+                if detail['kind']=='profile':
+                    eligible={x['id'] for x in list_capabilities(**filters)}
+                    if not all(m['capability_id'] in eligible for m in detail['members']):
+                        raise ValueError('Profile members are outside the requested compatibility filters')
+                elif args.describe not in {x['id'] for x in list_capabilities(**filters)}:
+                    raise ValueError('Capability is outside the requested compatibility filters')
+                result=dict(schema=1,catalogue_version=CATALOGUE_VERSION,capability=detail)
+            else:
+                cards=list_capabilities(**filters)
+                result=dict(schema=1,catalogue_version=CATALOGUE_VERSION,count=len(cards),capabilities=cards,
+                    profiles=[dict(id=k,candidate_count=v['candidate_count']) for k,v in profiles(args.scope).items()
+                              if all(m['capability_id'] in {x['id'] for x in cards} for m in v['members'])],
+                    details_command='trajectory-agent capabilities --describe ID',
+                    meaning='Static declared input compatibility only; dependencies are not probed and runtime validation/audits remain authoritative')
+        except (ValueError,TypeError) as error:p.error(str(error))
+        print(json.dumps(result,sort_keys=True,separators=(',',':'),allow_nan=False),flush=True)
+        return 0
     run_owned=False
     try:
         if (not 1<=args.pilot_tracks<=512 or not 1<=args.tile_tracks<=256 or not 1<=args.max_pilot_samples<=262144
                 or not 1<=args.work_mib<=args.memory_mib or not math.isfinite(args.wall_seconds) or args.wall_seconds<=0):raise ValueError('Invalid pilot, workspace or time bounds')
         if args.command!='inspect' and (not math.isfinite(args.epsilon) or args.epsilon<=0 or not 0<=args.drop_fraction<=.25 or not 1<=args.batch_tracks<=4096):raise ValueError('Invalid error, drop or batch bounds')
+        if args.command!='inspect' and (not 0<=args.search_max_nodes<=65536
+                or args.search_cache_mib is not None and not 0<=args.search_cache_mib<=args.work_mib
+                or args.search_max_leaf_trials is not None and args.search_max_leaf_trials<1):raise ValueError('Invalid pilot search bounds')
         from trajectory_codec.cli import set_limits
         set_limits(args.threads,args.memory_mib,args.cpu_seconds)
         started=time.monotonic()
@@ -210,7 +247,9 @@ def main(argv=None):
             decision=dict(schema=1,summary=profile_field(x,times,mask,pilot_tracks=len(x),tile_tracks=args.tile_tracks,max_pilot_samples=args.max_pilot_samples,max_work_bytes=args.work_mib<<20),**common)
             _json(run/'inspect.json',decision);_render(run,decision)
         else:
-            decision=select_encoder(x,times,mask,args.epsilon,profile=args.profile,pilot_tracks=len(x),tile_tracks=args.tile_tracks,max_pilot_samples=args.max_pilot_samples,max_work_bytes=args.work_mib<<20,threads=args.threads,drop_fraction=args.drop_fraction,data_id=ids)
+            decision=select_encoder(x,times,mask,args.epsilon,profile=args.profile,pilot_tracks=len(x),tile_tracks=args.tile_tracks,max_pilot_samples=args.max_pilot_samples,max_work_bytes=args.work_mib<<20,threads=args.threads,drop_fraction=args.drop_fraction,data_id=ids,
+                search_cache_bytes=None if args.search_cache_mib is None else args.search_cache_mib<<20,
+                search_max_nodes=args.search_max_nodes,search_max_leaf_trials=args.search_max_leaf_trials)
             decision.update(common)
             decision['data_identity']['full_field_content_hash_computed']=True
             decision['data_identity']['full_field_hash_scope']='streamed raw NPY file bytes, source_files SHA-256'

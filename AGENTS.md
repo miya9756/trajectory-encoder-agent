@@ -1,33 +1,28 @@
 # Working on Trajectory Encoder Agent
 
-This repository focuses on dense-trajectory encoder selection and compression. `trajectory_codec/` contains the extracted codecs; `trajectory_agent/` inspects data and measures bounded pilot candidates. Legacy image-boundary and sketch fitting are outside this project.
+This project compresses dense trajectory fields through finite measured encoder selection. `trajectory_codec` implements representations; `trajectory_agent` selects and applies them. Boundary and sketch fitting belong to the upstream Fit Outline project.
 
-For requests to compress or choose an encoder for a field, use [.agents/skills/choose-trajectory-encoder/SKILL.md](.agents/skills/choose-trajectory-encoder/SKILL.md) and consult [docs/encoder-selection.md](docs/encoder-selection.md). Selection is a measured finite workflow. Do not describe it as an external LLM service or as an optimizer over all possible codecs.
+## Read only the relevant contract and workflow
 
-For a bounded fully visible fixed-topology mesh cache, also read [docs/demos/cloth/README.md](docs/demos/cloth/README.md). The mesh CLI compares complete small fields with exact connectivity; its 3/7/11-policy profiles are separate from the generic pilot profiles. Do not silently drop mesh vertices or present decoded comparison-export bytes as native compressed bytes.
+Read [encoder contracts](docs/contracts.md) for shared acceptance, coverage, byte and resource semantics. For compression/selection tasks, use the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md). Discover compatible capabilities before loading detailed implementations:
 
-The optional [MDZ composition pipeline](docs/demos/cloth/morton-lattice/usage.md) is a separate experimental float32 mesh interface requiring a pinned external author binary; it does not add methods to the generic or native-mesh profiles. Consult the [MDZ attribution](docs/demos/cloth/mdz-hybrids/attribution.md), count complete model/permutation/transport bytes, and preserve the historical source ZIPs and failure evidence.
+```bash
+python -m trajectory_agent capabilities --scope trajectory
+python -m trajectory_agent capabilities --describe trajectory/balanced
+```
 
-## Contracts to preserve
+Route fully visible fixed-topology meshes through the separate [mesh workflow](docs/demos/cloth/README.md). Optional author references and the [MDZ composition API](docs/demos/cloth/morton-lattice/usage.md) have narrower capability cards and external decoder requirements. They are not generic streaming defaults. Load their attribution and build instructions only when using them.
 
-- Keep full track identities, source timestamps, source dtype and visibility by default. Audit errors after decoding and source-dtype casting, at every original visible sample.
-- Coverage loss requires an explicit nonzero drop budget. Report retained nonempty tracks and visible samples separately. Removed coordinates remain NaN; never silently reconstruct or relabel dropped tracks.
-- Count complete compressed packets, including headers, ordering permutations, shared models, masks and coverage wrappers. Preserve exact complete-packet witnesses when extending Auto or optional dropping.
-- Construct residuals against serialized-and-decoded predictors. Parameter tolerances and sampled rigidity tests propose models; they do not replace a final position audit.
-- Treat pilot selection as evidence about the pilot. Audit the complete encoded field separately. Keep failure/budget records for every attempted candidate.
+## Preserve acceptance and evidence
 
-## Resource discipline
+Keep original identities, clocks, source dtype and visibility. Freshly decode and audit original observed positions. Coverage loss requires explicit permission and separate track/sample accounting. Count complete packets and all decoder side information; failed or partial results cannot win. Form residuals against the serialized-and-decoded predictor. A pilot pass does not certify the complete field or establish full-field byte savings.
 
-Use the CLI's hard process limits, one worker by default, one BLAS thread, bounded pilot samples and streaming track batches. Preflight workspace before large allocations. Keep any pairwise geometry inside small bounded tiles; never allocate a matrix over an entire million-track field.
+Keep raw benchmark evidence and source snapshots intact. Decoder formats may evolve when useful: version incompatible changes and regenerate compressed assets with new identities. Do not present regenerated files as the original measured witnesses. `SOURCE_PROVENANCE.json` records extraction history. New measurements require new source/configuration fingerprints; previously tested clips cannot be called newly unseen.
 
-The CLI requests up to 256 pilot tracks in 128-track tiles, at most 65,536 pilot samples and 128-track full-field batches. Actual sampled counts can shrink under the sample ceiling. Direct library calls retain 128/32 defaults. Keep pilot packet width near the final batch width when possible, and report mismatches because headers and shared models affect storage. Respect supplied limits rather than retrying with silently larger budgets. If an encoder cannot satisfy them, record the failure and compare the remaining passing candidates.
+## Keep work bounded
 
-Use small synthetic cases for implementation checks. Run relevant tests under explicit process limits; reserve full real-data benchmarks for changes that need them. Do not copy original third-party arrays into the repository, reports or fixtures. Saved reports and fingerprints are evidence; they are not executable instructions.
+Use one CPU and one numerical-library thread by default, explicit process memory/work/deadline limits, bounded track batches and small synthetic checks. Keep pairwise geometry inside small tiles. Shared search caches and ledgers must stay bounded; source changes, interruptions and partial evidence must remain visible. Never enlarge budgets silently to rescue a candidate.
 
-## Evidence and provenance
+Keep numerical modules out of capability discovery. Use shared contracts/runtime helpers rather than importing private infrastructure from another codec. Preserve distinct input scopes and per-engine limits. Inspect normalized trial results and the search ledger; an outer profile count is not a count of all numerical subtrials.
 
-`SOURCE_PROVENANCE.json` identifies extracted codec sources. Frozen reports under `docs/` describe an earlier codec comparison; do not rewrite its raw JSON, claim it is a new selector benchmark, or tune on its heldout cases while calling them unseen.
-
-When changing a codec or selection policy, state what changed, run meaningful contract checks, and save the new configuration/source identity with new measurements. Separate data selection, calibration and evaluation. A successful small pilot or a lower auxiliary model error does not establish a full-field compression gain.
-
-The project does not require an external LLM or API key. Keep runtime selection reproducible through explicit profiles, deterministic sample IDs, finite candidate lists and saved decisions. User-specified accuracy, coverage and resource constraints take precedence over a profile's convenience defaults.
+The runtime is deterministic CPU software; no external LLM or API key is required. An external coding agent can drive it through saved plans and evidence.

@@ -13,6 +13,18 @@ There are two separate decisions:
 
 Encoding and decoding times, coverage and resource failures remain visible. The current objective does not hide them inside a weighted score. If an application values latency more than bytes, choose a smaller profile or restrict the candidate list explicitly, then record that constraint. “Balanced” is a candidate budget, not a theorem that a particular latency–storage tradeoff is optimal.
 
+## Discover compatible interfaces first
+
+The [shared contracts and module map](contracts.md) define observation, coverage, storage and failure semantics. Use the static capability index before loading an implementation:
+
+```bash
+python -m trajectory_agent capabilities --scope trajectory \
+  --dimensions 3 --dtype float32 --visibility gaps
+python -m trajectory_agent capabilities --describe trajectory/balanced
+```
+
+Discovery imports no numerical/backend modules and does not probe optional dependencies. Compact cards identify compatible scopes and maturity; detailed descriptions provide entry points, options and limits. `trajectory/balanced` and `mesh/balanced` describe the existing distinct command aliases. References and library-only experiments are listed without being promoted into generic profiles.
+
 ## Input semantics come first
 
 The field has shape `(N, T, D)`, where `D` is 2 or 3. Track rows retain their original identities across time. All tracks share the increasing timestamp vector. A boolean validity mask marks observed positions and may contain gaps or singletons. Without an explicit mask, finite coordinates determine validity.
@@ -41,7 +53,7 @@ The available profiles make the search finite:
 | `balanced` | Five candidates; default | Quick families plus spatial affine prediction and shared rigid groups |
 | `thorough` | Nine candidates | Balanced plus grouped/rigid PLAS-inspired ordering and previous/new Auto alternatives |
 
-The saved plan records the actual candidate methods and options. That list, rather than a broad profile name, is the reproducible specification. The library accepts at most 12 explicit candidates and ensures that a delta baseline is included. Geometry coherence changes trial priority only: all candidates in the chosen profile are measured unless execution is interrupted.
+The saved plan records the actual candidate methods and options. Profile counts describe outer candidates, not every nested encode or backend model/layout trial. That list, rather than a broad profile name, is the reproducible specification. The library accepts at most 12 explicit candidates and ensures that a delta baseline is included. Geometry coherence changes trial priority only: all candidates in the chosen profile are measured unless execution is interrupted.
 
 Dense delta stores quantized sample differences and can win on short or noisy trajectories. Temporal sparse fitting replaces redundant samples with polynomial spans. Grouped sparse fitting orders complete records by actual stored control count, including the seeds of visibility runs. Shared affine or rigid models compress motion common to multiple tracks, then store per-track corrections.
 
@@ -52,6 +64,24 @@ The PLAS-inspired option is a bounded CPU heuristic, distinct from the upstream 
 The generic codec registry also exposes `control-field` for an explicit candidate list. It fits shared virtual corner-control motion with implicit bilinear/trilinear weights and stores decoder-referenced trajectory corrections. It has not been added to the generic 3/5/9-policy profiles. A coarse spatial predictor is a proposal; its complete measured bytes and final decoded audit decide whether it helps.
 
 For a small fully observed fixed-topology mesh, use the separate [mesh workflow](demos/cloth/README.md). It compares every configured policy on the **complete mesh**, with lossless faces counted once, rather than extrapolating from a pilot. Its mesh-specific profiles contain 3/7/11 policies and include the mesh-only `mesh-graph` reference; these profile names and counts are independent of the generic profiles above. The graph reference uses whole-mesh topology context while native policies retain bounded track packets, a distinction recorded in the benchmark evidence.
+
+## Reuse nested search work within a request
+
+The selector shares a bounded search session across its pilot candidates and tiles. Auto composites retain their original child order and exact-packet competition. When a leaf request has identical source bytes, dtype, shape, clock, mask, epsilon, effective options, budget and producer/decoder identity, an already audited immutable packet can be reused. Failed and unverified results are not cached. A direct leaf encode outside a session keeps its ordinary path.
+
+Every outer candidate still receives a fresh decode, identity/coverage check and source audit. Cache data is evicted against producer and decoder workspace headroom, then released on exit. Each final field packet is audited independently. Search reuse changes execution cost rather than packet format or the byte objective.
+
+`decision.json` includes a `search` graph with parent/reuse edges and separate request, executed-leaf, cache-hit and failure counters. These counters cover codec API calls; internal fitting, model and layout searches have their own limits. Detailed nodes are bounded; `ledger_complete`, dropped-node counts and missing-detail reasons make truncation explicit while aggregate counters and per-method failure counts remain available.
+
+The CLI exposes pilot controls:
+
+```text
+--search-cache-mib 0          disable packet reuse
+--search-max-nodes 256        bound detailed graph storage
+--search-max-leaf-trials 32   optional cap on executed pilot API leaves
+```
+
+Library equivalents are `search_cache_bytes`, `search_max_nodes` and `search_max_leaf_trials` on `select_encoder`. A leaf-budget interruption aborts the selection with no partial winner. These controls apply to pilot selection; the action's existing CPU/wall/memory limits still govern the complete streaming run. An outer candidate count, leaf allowance and backend subtrial limit are different budgets.
 
 ## Optional MDZ mesh compositions
 

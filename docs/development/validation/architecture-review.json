@@ -1,0 +1,1162 @@
+{
+  "archive_format_policy": "No format change in this pass. Future incompatible formats may use new tags/versions and regenerate compressed assets with new identities; original benchmark records remain historical.",
+  "baseline_commit": "0b477027286c7f026956a39556090f77e3a6ce0a",
+  "changes": [
+    "static scoped capability index; dependency availability declared, not probed",
+    "neutral observation/trial contracts and per-engine execution/transport policies",
+    "bounded request-local audited leaf packet reuse and codec-API trial ledger; fresh outer audits preserved"
+  ],
+  "harness": {
+    "archive": "architecture-harness.zip",
+    "sha256": "86cdb92ac49f166bf7df560ad72c65cb335edbd06a53f362adf360364b98307d",
+    "source_sha256": {
+      "bounded.py": "0d87ea2ea644ddcca06071e19fa3336904fc268ad5de54849facfb2ef075f485",
+      "check_compatibility.py": "c5563e437690ac3b74a9c877788fab9b77c64bad034b203504111a8f22ecfba3",
+      "check_packaging.py": "703e491cf18450a54360f200050bf47d0fc9173eaa9e763f5f148ff701c39109",
+      "check_real_archives.py": "bf2bf696decb2b794142dbc075f6c2a3ad300672df8deb8a8cd6b109ebf9257f",
+      "check_real_isolated.py": "6d9a878257ebd88c2fb155515281a9c17f28e9fd1b964642f3b663600292eb38",
+      "check_test_deadlines.py": "db918d4f2efd92bd4fa502b7da740142ddcce227f8fbb461b0dd0ea9528ed075"
+    }
+  },
+  "historical_real_archives": {
+    "count": 12,
+    "decoded_array_hashes_equal_to_baseline": true,
+    "job": {
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/check_real_isolated.py",
+        "--root",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/project",
+        "--cases",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/real-archive-cases.json",
+        "--output",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/real-archive-final-v2-isolated.json",
+        "--golden",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/real-archive-golden-isolated.json"
+      ],
+      "cpu_seconds": 3.870604,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 120,
+        "group_wall_seconds": 150,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 182.98046875,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 4.375331079121679
+    },
+    "protocol": "Separate decoder worker per archive; exact original archives and decoder executables verified; no re-encoding or rate claim",
+    "rows": [
+      {
+        "archive_sha256": "512f717d61c32b9a3511840d4f30fd91b7188b46dc141ec9da7614590a4aa090",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "96b9c77f655c43664335351a1aded331ebc8a23520db7e76922a88bcf3745ef2",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 325038,
+        "label": "hpez"
+      },
+      {
+        "archive_sha256": "ff01900e87f8efa834b019e2644422033ad1a137e32e409fef7e1553ef742d5e",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "bbdd826df6b328ee1df352f59583cf0e7fb2adc01782e38928f927422c7fc87f",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 193047,
+        "label": "mdz"
+      },
+      {
+        "archive_sha256": "61cc6e976c244b271de708ff0c0d73783f2937089e30e026c3e664611281c777",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "5e085df9f151d68e8ffd7466d82340f99c08fa89a05190437f63507c081f2fb5",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 315881,
+        "label": "hrtc"
+      },
+      {
+        "archive_sha256": "92812a43111e62b7ca2fa2633cb786d1c1958d7c161718ce399de23cad881454",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "471f51ee48fe3577485d73268ed93e952f31cdb20ec0de67d171aab6a67e08ad",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 480906,
+        "label": "pfpl"
+      },
+      {
+        "archive_sha256": "50938f60ba0e2cdfc5702ba4bc58104944d88fda37a871a6a6887c5946b941ad",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "8884224f41ca64b5af65fc0e30d61f641325c8ed65ccce0aca35ac893dd98c6a",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 490098,
+        "label": "sperr"
+      },
+      {
+        "archive_sha256": "c36e9b1c31df82402f4f0d2f2fbf987935bf016e9003632e3dfc222e4243ab62",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "6695621ac27a3f65cf7790586938aaccb642e5525c4c9a43f0135e5160749365",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 354950,
+        "label": "mixpiece"
+      },
+      {
+        "archive_sha256": "4dc2649024d52d8cfc019933e83c079967696a7afd0af43bd15f11ccb62deedb",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "bbdd826df6b328ee1df352f59583cf0e7fb2adc01782e38928f927422c7fc87f",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 207672,
+        "label": "morton"
+      },
+      {
+        "archive_sha256": "d2376c29a90e62b244a1521bfb277fac808c3846bcec4e1bc40b31fd42673764",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "fcab0302c12acc96763b3cb96984673df41d21334e7514d75e44097da4db9f57",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 179982,
+        "label": "lattice"
+      },
+      {
+        "archive_sha256": "7ce9eddcd5b3ab58df02be3a97a23456789d84f85a2512ff906b845ff613623a",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "f541c6f7a1de618ac7d97983744cab2f1b2c13e199ed09b747b78c8bc60195cb",
+            "shape": [
+              3600,
+              240,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "7983be4fe069c1b637c9d0a4a3bc08d7de8a7a61c730338c834bf1257737824d",
+            "shape": [
+              240
+            ]
+          },
+          "triangles": {
+            "dtype": "<u4",
+            "sha256": "a51f0868a772b2bc8a089468070eebc427e896cc18ca430917da5ed561e79e2c",
+            "shape": [
+              6962,
+              3
+            ]
+          }
+        },
+        "complete_bytes": 208637,
+        "label": "combined"
+      },
+      {
+        "archive_sha256": "881f03c8ec838cb97f2ba6fcffe7452d1935ffa92717a4345f465b2e634ecf99",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "bd3578eb1137b915b44f47bd2982347af691a895d7fd756d6c69fc8e637b75df",
+            "shape": [
+              8,
+              64,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "8e61a288b857599e9733960acb5f4c7846935e1e56bc8e7673c02ffb5e30ce2f",
+            "shape": [
+              64
+            ]
+          },
+          "track_ids": {
+            "dtype": "<u4",
+            "sha256": "f8f7cfabd583862bc1f3520572d2c3eb5373719658d51bc625d36c46c0725071",
+            "shape": [
+              8
+            ]
+          }
+        },
+        "complete_bytes": 2093,
+        "label": "bbsolver-original"
+      },
+      {
+        "archive_sha256": "805bd365d0a70ffc4b88e34388c3e58f740618d1e98424b468359441b0be5058",
+        "arrays": {
+          "original_track_ids": {
+            "dtype": "<u4",
+            "sha256": "f8f7cfabd583862bc1f3520572d2c3eb5373719658d51bc625d36c46c0725071",
+            "shape": [
+              8
+            ]
+          },
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "b38e78ff11a2690ac25c37d095c9b7fec7005fa2a6d14566e0fc3c65315f79e8",
+            "shape": [
+              8,
+              64,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "8e61a288b857599e9733960acb5f4c7846935e1e56bc8e7673c02ffb5e30ce2f",
+            "shape": [
+              64
+            ]
+          },
+          "track_ids": {
+            "dtype": "<u4",
+            "sha256": "f8f7cfabd583862bc1f3520572d2c3eb5373719658d51bc625d36c46c0725071",
+            "shape": [
+              8
+            ]
+          }
+        },
+        "complete_bytes": 1044,
+        "label": "native-knot"
+      },
+      {
+        "archive_sha256": "2e79b55c9b54661da04ead23c45b55d384f6f8320377d41195bef9d39a3d5981",
+        "arrays": {
+          "positions": {
+            "dtype": "<f4",
+            "sha256": "5121ccae83861756e2e9d6d919480145f2306a0c03558ae818f436db62ade011",
+            "shape": [
+              8,
+              64,
+              3
+            ]
+          },
+          "times": {
+            "dtype": "<f8",
+            "sha256": "8e61a288b857599e9733960acb5f4c7846935e1e56bc8e7673c02ffb5e30ce2f",
+            "shape": [
+              64
+            ]
+          },
+          "track_ids": {
+            "dtype": "<u4",
+            "sha256": "f8f7cfabd583862bc1f3520572d2c3eb5373719658d51bc625d36c46c0725071",
+            "shape": [
+              8
+            ]
+          }
+        },
+        "complete_bytes": 2686,
+        "label": "bbsolver-clamped"
+      }
+    ]
+  },
+  "kind": "architecture-refactor-validation",
+  "packaging": {
+    "job": {
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/check_packaging.py",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/project",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/final-v2-wheels"
+      ],
+      "cpu_seconds": 2.259381,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 120,
+        "group_wall_seconds": 150,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 102.21484375,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 2.2703503598459065
+    },
+    "log": "architecture-packaging.log",
+    "result": "pass; offline wheel includes shared modules and cold -S metadata discovery imports no numerical backends"
+  },
+  "packet_regressions": {
+    "bytes_and_decoded_arrays_unchanged": true,
+    "fixtures": [
+      {
+        "backend_encodes_after": 11,
+        "backend_encodes_before": 24,
+        "case": "gaps2d",
+        "search": {
+          "auxiliary_peak_bytes": 76972,
+          "cache_hits": 13,
+          "cache_live_bytes_after_release": 0,
+          "cache_peak_bytes": 21676,
+          "executed_leaf_trials": 11,
+          "ledger_complete": true,
+          "ledger_peak_bytes": 55296,
+          "released": true,
+          "requested_nodes": 27
+        },
+        "selected": {
+          "complete_packet_bytes": 642,
+          "full_coverage": true,
+          "label": "delta",
+          "method": "delta",
+          "options": {}
+        },
+        "shape": [
+          6,
+          11,
+          2
+        ]
+      },
+      {
+        "backend_encodes_after": 11,
+        "backend_encodes_before": 24,
+        "case": "curved3d",
+        "search": {
+          "auxiliary_peak_bytes": 77577,
+          "cache_hits": 13,
+          "cache_live_bytes_after_release": 0,
+          "cache_peak_bytes": 22281,
+          "executed_leaf_trials": 11,
+          "ledger_complete": true,
+          "ledger_peak_bytes": 55296,
+          "released": true,
+          "requested_nodes": 27
+        },
+        "selected": {
+          "complete_packet_bytes": 708,
+          "full_coverage": true,
+          "label": "delta",
+          "method": "delta",
+          "options": {}
+        },
+        "shape": [
+          6,
+          11,
+          3
+        ]
+      },
+      {
+        "backend_encodes_after": 11,
+        "backend_encodes_before": 24,
+        "case": "noise3d",
+        "search": {
+          "auxiliary_peak_bytes": 79387,
+          "cache_hits": 13,
+          "cache_live_bytes_after_release": 0,
+          "cache_peak_bytes": 24091,
+          "executed_leaf_trials": 11,
+          "ledger_complete": true,
+          "ledger_peak_bytes": 55296,
+          "released": true,
+          "requested_nodes": 27
+        },
+        "selected": {
+          "complete_packet_bytes": 791,
+          "full_coverage": true,
+          "label": "delta",
+          "method": "delta",
+          "options": {}
+        },
+        "shape": [
+          6,
+          11,
+          3
+        ]
+      }
+    ],
+    "job": {
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/check_compatibility.py",
+        "--root",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/project",
+        "--output",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/final-v2-golden",
+        "--golden",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-pass/golden-v2"
+      ],
+      "cpu_seconds": 1.947076,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 120,
+        "group_wall_seconds": 150,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 202.3828125,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 49.62981083616614
+    },
+    "native_packets": 33,
+    "packet_sha256": {
+      "curved3d-00-delta": "c65f9e3fc32a6aad0aeb3c232921afb935acacacf174978774d19d8575b984a5",
+      "curved3d-01-greedy-mixed": "e22649ff00813f24b47a68762e20aee10f6cff78afeed3b39e0100a447905b28",
+      "curved3d-02-greedy-mixed": "e22649ff00813f24b47a68762e20aee10f6cff78afeed3b39e0100a447905b28",
+      "curved3d-03-grouped-sparse": "1d3e9628488ca9773749dcd23a626843374c45a5f6cbbb495b6b62d67e2112ac",
+      "curved3d-04-grouped-sparse": "29696a01b887265b330b7ac9823f971a6b71c7e31054dec0c0580af0dc717faf",
+      "curved3d-05-rigid-groups": "08df9efaf1fbba825ca9816d4f2f28d86b456bf2c62219247e5634dc9cf1192c",
+      "curved3d-06-rigid-groups": "888cbcf5da595e8fdf418c71c7d1afa42fd3575bcd0a057b8a961c07727cf380",
+      "curved3d-07-dp-mixed": "b4c0381e189af068cef1d252bb12c5c7020ce12d8b4372bde4c40907ef0b4e22",
+      "curved3d-08-dp-count": "a6d270aa2e11882b8efac1a307a9458027f39e156a5d71f1560bba685a38d210",
+      "curved3d-09-auto-spatiotemporal": "c65f9e3fc32a6aad0aeb3c232921afb935acacacf174978774d19d8575b984a5",
+      "curved3d-10-auto-grouped": "c65f9e3fc32a6aad0aeb3c232921afb935acacacf174978774d19d8575b984a5",
+      "gaps2d-00-delta": "45c40439d0f399e9196619db7a3e91045c6bfc0ee8a706bad5f47a1ef9703500",
+      "gaps2d-01-greedy-mixed": "97d47170c81ed655dd54b6b2e38780256bd9eaf5afd53b90189d3af024127e77",
+      "gaps2d-02-greedy-mixed": "97d47170c81ed655dd54b6b2e38780256bd9eaf5afd53b90189d3af024127e77",
+      "gaps2d-03-grouped-sparse": "aa8543435d1803e0f6199fe3168bfebd304b10dad7ac141bb0873903eb327c7b",
+      "gaps2d-04-grouped-sparse": "6b10ebf69710d760f65d0c82d2e04c3a488ac28977c1d8e6a7a9d06cf717d332",
+      "gaps2d-05-rigid-groups": "23dae78aa560b5a8f668ddc321551773b2fb312e58c060df7584f99fa92283c0",
+      "gaps2d-06-rigid-groups": "03e9111c64bdfe4d3193b9bdf034b00df6fd8551f5f1e4cdf9f518117f6a1a08",
+      "gaps2d-07-dp-mixed": "bb8421b519a820bc1a34581e0fd519f77a335448b259f293b2f168478c856244",
+      "gaps2d-08-dp-count": "f850c04fa1b25fc32b545a1a27a01f57b167e768fcc626c3cb4b78e90415e070",
+      "gaps2d-09-auto-spatiotemporal": "45c40439d0f399e9196619db7a3e91045c6bfc0ee8a706bad5f47a1ef9703500",
+      "gaps2d-10-auto-grouped": "45c40439d0f399e9196619db7a3e91045c6bfc0ee8a706bad5f47a1ef9703500",
+      "noise3d-00-delta": "8737a4091ebdb27bdb65134bc1499c691790e5073822d175a4fe7eecd2d9d672",
+      "noise3d-01-greedy-mixed": "fd0bf2588681f194306ae1ea78823aed92d6cb12b26065d5bf633e70b08bc7f7",
+      "noise3d-02-greedy-mixed": "fd0bf2588681f194306ae1ea78823aed92d6cb12b26065d5bf633e70b08bc7f7",
+      "noise3d-03-grouped-sparse": "4868be4b59cee433d2e85b883a5b1c6f32aee58ab586437feb887024eee64616",
+      "noise3d-04-grouped-sparse": "269189c68450ff7b03928262d920c50a4ba90fa62a26a2b25f50cee4d7789d04",
+      "noise3d-05-rigid-groups": "06afd37d1840a3f256a17397d4eee9c3031d3a6bd3984044483548eb86f1be36",
+      "noise3d-06-rigid-groups": "f53d525c3890d2df84c016801249cadebc10171d0e6557601a59b4113c539d02",
+      "noise3d-07-dp-mixed": "ce4d26290304927fd768f3853504409d905eba466642531115c3d2469d37075d",
+      "noise3d-08-dp-count": "15dba445a344a68958aacac110a141b595fb0635b2599b884dffb6523cd91dc3",
+      "noise3d-09-auto-spatiotemporal": "8737a4091ebdb27bdb65134bc1499c691790e5073822d175a4fe7eecd2d9d672",
+      "noise3d-10-auto-grouped": "8737a4091ebdb27bdb65134bc1499c691790e5073822d175a4fe7eecd2d9d672"
+    },
+    "plans_and_candidate_byte_counts_unchanged": true,
+    "reference_envelopes": [
+      {
+        "bytes": 1416,
+        "key": "test_hpez_reference",
+        "sha256": "c3b8e5016a7a26c58341f5d35f8da1f135ed4401ec58a415de166184bd0435d2"
+      },
+      {
+        "bytes": 1856,
+        "key": "test_hrtc_reference",
+        "sha256": "aba63569a22303b72fefdd416598c023d27563d1541c61421d2306c0c56651c9"
+      },
+      {
+        "bytes": 1730,
+        "key": "test_pfpl_reference",
+        "sha256": "a6ca5ce695b426e142de051c4a150fb9ab4a54c856bff8d9a3780433f345fd1b"
+      },
+      {
+        "bytes": 1639,
+        "key": "test_sperr_reference",
+        "sha256": "bbbc586774407619ab830a683daf8f05e8261275bf0831b72b25eb81421f6f50"
+      },
+      {
+        "bytes": 1927,
+        "key": "test_mixpiece_reference",
+        "sha256": "d89171ca9178cb6845438c74c788688d3133b51575b166b472dc4e751dbb55a1"
+      }
+    ],
+    "timing_interpretation": "Single warm regression runs, not a general speed benchmark. Backend execution counts are independently instrumented with signature-preserving wrappers.",
+    "transparent_reference_envelopes": 5
+  },
+  "post_test_formatting_only": [
+    {
+      "change": "removed trailing empty lines only; reconstruct tested bytes by appending the recorded number of LF bytes",
+      "final_sha256": "46781623d0a8e52664dd135ea2744874f3b790446570a9640e17bf44ca0f5e78",
+      "path": "trajectory_common/reference_runtime.py",
+      "removed_trailing_lf": 1,
+      "tested_sha256": "55a53fe67c4b27fcdd46a13607a57aff4ee4001babfd2c6359e7b357387c9d7d"
+    },
+    {
+      "change": "removed trailing empty lines only; reconstruct tested bytes by appending the recorded number of LF bytes",
+      "final_sha256": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579",
+      "path": "trajectory_common/reference_transport.py",
+      "removed_trailing_lf": 2,
+      "tested_sha256": "8adfa85a8bd781a933f47650eb8189eba524d3b295499941bfc3619e67f89119"
+    }
+  ],
+  "prior_validation_attempts": {
+    "after_caps_probe_isolation": {
+      "assertions": "501 tests OK, 7 skips",
+      "job": {
+        "command": [
+          "python",
+          "scripts/run_tests.py",
+          "--memory-mib",
+          "1536",
+          "--cpu-seconds",
+          "240"
+        ],
+        "cpu_seconds": 57.670393000000004,
+        "limits": {
+          "address_space_bytes": 1610612736,
+          "cpu_seconds": 240,
+          "group_wall_seconds": 150,
+          "one_cpu": true
+        },
+        "max_individual_rss_mib": 325.05078125,
+        "returncode": -9,
+        "timed_out": true,
+        "wall_seconds": 150.01459329482168
+      },
+      "process_result": "native teardown still stalled; 150-second guard expired"
+    },
+    "baseline_comparison": {
+      "assertions": "452 tests OK, 7 skips",
+      "job": {
+        "command": [
+          "python",
+          "scripts/run_tests.py",
+          "--memory-mib",
+          "1536",
+          "--cpu-seconds",
+          "120"
+        ],
+        "cpu_seconds": 60.442023,
+        "limits": {
+          "address_space_bytes": 1610612736,
+          "cpu_seconds": 120,
+          "group_wall_seconds": 105,
+          "one_cpu": true
+        },
+        "max_individual_rss_mib": 325.2890625,
+        "returncode": 0,
+        "timed_out": false,
+        "wall_seconds": 60.80067064426839
+      }
+    },
+    "decoder_harness": "A first decode-only helper mixed all external/JIT decoders in one interpreter and stalled after Python atexit. The accepted validation uses separate worker lifetimes, checks normal process exits, and compares all12 decoded records exactly.",
+    "default_full_suite": {
+      "assertions": "498 tests OK, 7 skips",
+      "job": {
+        "command": [
+          "python",
+          "scripts/run_tests.py",
+          "--memory-mib",
+          "1536",
+          "--cpu-seconds",
+          "240"
+        ],
+        "cpu_seconds": 59.911927,
+        "limits": {
+          "address_space_bytes": 1610612736,
+          "cpu_seconds": 240,
+          "group_wall_seconds": 300,
+          "one_cpu": true
+        },
+        "max_individual_rss_mib": 324.88671875,
+        "returncode": -9,
+        "timed_out": false,
+        "wall_seconds": 139.1698653837666
+      },
+      "process_result": "stalled at native interpreter teardown; stopped after139s, not a clean pass"
+    },
+    "packaging_harness": "An initial packaging assertion expected6 reference cards, overlooking4 composition cards. The wheel built successfully; corrected count10 is checked in the final offline build.",
+    "resolution": "The caps probe remains in a fresh stdlib worker. The test runner now uses separate native runtime lifetimes per module, an overall CPU/wall budget, and requires clean worker exits. Single-process mode remains available for diagnosing cross-module native interactions. Numerical algorithm/runtime behavior is unchanged."
+  },
+  "schema": 1,
+  "scope": "Capability metadata, shared runtime/contracts and request-local search reuse; no new compression rate benchmark",
+  "source_sha256": {
+    "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+    "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+    "benchmarks/author_drivers/bbsolver/build_bounded.py": "879fd25de91c47e6ee1b738d6c1307cf714cc57d0654597b801d380bb6538053",
+    "benchmarks/author_drivers/bbsolver/build_replay_bounded.py": "431d96c039316bf62016981827a4cb70b776c36e76a9f99ebbaf7acc4a29ef5f",
+    "benchmarks/author_drivers/bbsolver/fetch_author.py": "4b30b500646a26df0a972bd41a20577db4c7f0bcdefc38f1ce4a438b80980d73",
+    "benchmarks/author_drivers/build_pfpl_sperr.py": "5394de44fa5d5f4589a472b0dd90f089f85860336e0c1bcee52a0f7a35ab665b",
+    "benchmarks/author_drivers/mixpiece/build_author.py": "11aa36b4522ba06bf30f28176bfa923d6f41abc64c00e8311521922c26de7f2d",
+    "benchmarks/author_drivers/mixpiece/fetch_dependencies.py": "6a08f9c55a8fabc5daf43627a38b6c4624eb58df7583e5442ede4075c101eff9",
+    "benchmarks/author_drivers/mixpiece/fetch_source.py": "2597272277db728751630496f9af1b97406b1874e2902e15c92624015507a2c4",
+    "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+    "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+    "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+    "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+    "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+    "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+    "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+    "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+    "benchmarks/mdz_models.py": "dd7feb08bafa056c38aef69b9e7021243a844f0c475451ff338ed68a12274b61",
+    "benchmarks/mdz_ordered.py": "522d725128ff17973f2233646e15e52aad552daa8e940f6263834a851e271554",
+    "benchmarks/mdz_ordered_models.py": "8bf282d05d5617675c9680329e3e27c24053035e778ab63b91103a398124efa9",
+    "benchmarks/mdz_pipeline.py": "a6da9473a1ba02f99d459ab37e0df05fe76f959141d05881b254544adb8e454d",
+    "benchmarks/mdz_reference.py": "e288b1af6faa7754215a9cbf6eca3baa940c6b745a821d2927dba6d9753887e7",
+    "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+    "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+    "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+    "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+    "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+    "benchmarks/spatiotemporal/__init__.py": "c25daa5e61bfa53b1d6afbdc7e81c246abc14fc5eb2d4107ca0d0d76e242419a",
+    "benchmarks/spatiotemporal/analyze.py": "bc6ea2ba6e56a0ac179cc37887590aa2f31ffdc2c2ca7a63d125316bce9efe1d",
+    "benchmarks/spatiotemporal/calibrate_basis.py": "f875a0c58f5140159cb8407ce26b8cc08c06abd682a77a021b61787516eb366b",
+    "benchmarks/spatiotemporal/datasets.py": "be0ada911cd7abd5ea348e9d8915cd0e018e75c491ca4fd6016bb4fa79f85f1c",
+    "benchmarks/spatiotemporal/harness.py": "67084e482fe44d2c95e150e9311a79ce2fae805767209c82e984f741e621d217",
+    "benchmarks/spatiotemporal/report.py": "4161098d5052e87d618df8d3f87a684443703cc3bc6155c3a16cd412e98b85a6",
+    "benchmarks/spatiotemporal/run.py": "567927793a7a4a99001544e47baf7dca1851c2d27f89db4515287c45c2751de2",
+    "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+    "benchmarks/trajectory/__init__.py": "193b963431032f746fa3000bda8cfe51904d4357881ccb62c6df117effcc705b",
+    "benchmarks/trajectory/analyze.py": "051984d0392c2961cbe99b4b7282790b395ef5322d7c4f01c220c63e72e5cfaf",
+    "benchmarks/trajectory/datasets.py": "d824c4804b245c98a9d5581bae4bb734488e8d5e810c304a6c4fed9a777c531c",
+    "benchmarks/trajectory/pilots.py": "44f8f879f7b60d78e137cbce04bad9ec96d4b99cae96e7bdd4c1eff57578677b",
+    "benchmarks/trajectory/render_report.py": "d9f489d9f918c101882ed20b996dc03d55db098fb62f4a8e706b51e1f6949e25",
+    "benchmarks/trajectory/representation_audit.py": "d59b08739db409da7c27702c324524c705c24a58b120897c93f3b34899ae51a5",
+    "benchmarks/trajectory/reproduce.py": "ac761ece52c066b4e3f846d36476fef98351abd07b893374108e589706c14ead",
+    "benchmarks/trajectory/run.py": "989720768c61c514f09bf30fcc602689f89bcc868d8d02470a61e49c1a768c32",
+    "benchmarks/trajectory/verify_evidence.py": "cb7ddcbaadc567ba0de051d8534a6ef791397652d21a047e2ab7c8aae8f334e2",
+    "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+    "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+    "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+    "fit_trajectories.py": "c5464e261f9a21c256f50d10f12af0bab1a47641efecd1ee257fb87c7a8e3df2",
+    "scripts/build_academic_baseline_report.py": "2171bbfe7e3327889e9c9d7c455557656c7208f87a97fd22e03cdde1faaf458d",
+    "scripts/build_agent_flow.py": "3e5d9a880d8fabbec297031fe5c5b1c9badab916891f3ac35405afaca2fa1123",
+    "scripts/build_cloth_report.py": "dfbd187f3a3a45008c0fd55d465b9536da0a424b0711e6c85b30834ccb0bcd67",
+    "scripts/build_cloth_teaser.py": "707a0f72044fc96b79d9d475c4bb2c5a8a025e90c51822cb9bed5a5a829b0040",
+    "scripts/build_codec_figures.py": "3588bf8a7a8a5840f7ebe31c7b23003cfcccc744877bfe73782f1100e431bce3",
+    "scripts/build_codec_guide.py": "e11868eb529b77b0d45a4e942ee01f65cf173d8b511330b34530f1b174b371dc",
+    "scripts/build_grouped_report.py": "66d84432038891e59d5d0ecee4af26a5f49e44954ee9ba8baf5a3e44eb009093",
+    "scripts/build_growfields_demo.py": "cee5ca09bf6df2b90f4703d67ecac1285c3c3d09866ce56eeae426d017f385c1",
+    "scripts/build_mdz_combined_report.py": "d8a9b99ed396ccf4d7360f45ebb95b0c343cd5d250bf884943e118efdb9d6b32",
+    "scripts/build_mdz_hybrid_report.py": "a5670279330d0e3d528f1d88dc14edcd58fa0c1b5d780d65170620709b132582",
+    "scripts/build_mesh_demo.py": "ca5cab89928ea3541ac3d627fa61463484c2d9ecba105f2768d207403b161590",
+    "scripts/build_mesh_method_figure.py": "08123822fa20d9f5e51e1625c9fa0737ac9094f71d6e0de47d45fac48346aae7",
+    "scripts/build_player.py": "1764abbe7b549ed621aee4c5f74b11c3a95d7efdfd31b2c6a9191f526277a8ca",
+    "scripts/build_readme_teaser.py": "e5d614ac0e868df21f3b3058622f6c9a5d1764b06772c5791ce06c3b452606cb",
+    "scripts/build_round2_report.py": "37d74838a0de77614d85e46e59bbef2d395896bafb69e182a31d2b3c9598fffb",
+    "scripts/build_trajectory_baseline_report.py": "63b8ead976173f0b147bd9641123b4b155906f7139b2296a488f81c125d172f7",
+    "scripts/export_mesh_demo.py": "3328acda1a40cb427aed0e309bea90a7642f662f8b9dc0f5f036c3a9c35c287c",
+    "scripts/inspect_temporal_archive_headers.py": "323b2cdf98321437a1fcff3d34fcee8e6c01bd735959411843f462e8cbe00a13",
+    "scripts/make_example.py": "66c3aba3d15146d14938f82f2a56dbbd5c1fbea512b5749ee1ffec583d6d104a",
+    "scripts/make_mesh_example.py": "237cb3c0c26ddf9c5d3a89c31e014483d2066501cc8a7d17fe13d83d2ee57d62",
+    "scripts/preflight_tvmc.py": "23316ddfc83f582a754b79adc4e21f9aea927236451a0d192e48d210a704cdc5",
+    "scripts/prepare_cloth_data.py": "bf85c633e94a4a67b635298ab39ba604397104f18aa51821b38bff3515fc73fc",
+    "scripts/publish_round2_evidence.py": "8833cbeffab33e71d163172759fe631434f2dddcd6df9b0832eb980d94684b5f",
+    "scripts/run_tests.py": "0980b2ddebfffb5ccb355d240cb71b7630f2fa2bdac1dc707c1bbd3efa79e5fb",
+    "scripts/train_growfields_demo.py": "5031041fdd590608dcc5ee8eaad9a9084c3bf1daa4b539d08badab1eb79e1fd8",
+    "scripts/verify_growfields_bake.py": "293a4ef3fe753f94af46da12025a36cb58e643a007c36be65a1db507b3e82b44",
+    "tests/test_academic_hpez.py": "2e0cb6a8c3876723c345b45652a38d50e6988c04a6231bc0701f6c6aac406af0",
+    "tests/test_agent_cli.py": "051b52243c67998be0af8d28f0a851353b24cec21b117546bb43f6c9399e2f16",
+    "tests/test_agent_selection.py": "e14cdd5235fa0ee79e794a35309803d1045e78e4ae214a9ce05fca6561d1e7e4",
+    "tests/test_bbsolver_reference.py": "4f11c8f05b88c890e86a7c0ed4083b46b64ddbda6223d659b436f62e24002015",
+    "tests/test_browser_codec.py": "cb5be42ce59fcaf7eb6d3d9840bdd3009b6796f3f3afc19ce95ba9ef3eda7c79",
+    "tests/test_capabilities.py": "f1790a1e060f9d823f09deb066c9a93c7a86132c8d76a757273dd7cb0ed4f421",
+    "tests/test_cloth_data_prepare.py": "7e936fa9f9cc6036372095a07a7bcf7e202397dbe06dab716d24c5cc4d73322e",
+    "tests/test_cloth_mesh_benchmark.py": "1b5d9de5bf7c5a55155790070b4095603fa59db08ffd4fbd92d0548e6a2be4fe",
+    "tests/test_cloth_report.py": "7edbeebbc926476232e39538f74190d18333ab373ac2a774410412ccf2e48998",
+    "tests/test_control_field.py": "316886dd8b72bcb65eae6cacb91dd655ed81828963c01cf57e1704734b5045f4",
+    "tests/test_grouped_sparse.py": "9dce6b13ced5b306d5e85325971d7d7fd4019380cb204fe05467dacb9ec4c689",
+    "tests/test_growfields_build.py": "7fa1744b187538716b5cb5c4df18b966acaa3e81c923d2545edc2d04b136fb24",
+    "tests/test_hpez_reference.py": "e8a27c17d0036ad6202de10dbd866bee4eedd4f1552039f846bca4c9a18c59ed",
+    "tests/test_hrtc_reference.py": "06b92eccf3cd069bdf588016e465972c3e63146af65dd627ab63119a95862e43",
+    "tests/test_knot_allocation.py": "a2f8b7854100350a3ed8e2d027f4629fc8e7e364633843d1ba98b97755359a2c",
+    "tests/test_mdz_models.py": "6dda36f1fa7143f957c67109b27914ef695a8bb38e8996a73216b950291f06da",
+    "tests/test_mdz_ordered.py": "1083d2c17814cf0e22b2b6a7b6c8572669f5b68f99927db4bf2ab85d67af1b6d",
+    "tests/test_mdz_ordered_models.py": "2275e17c12a980a7cdbb50eb7d3c25378af4f4f6e29c22e7ed1b396b2e6729e7",
+    "tests/test_mdz_pipeline.py": "5f7ee2814d7a079330ad5789fcc7fd0140a0d9d38ac6e466537437b9bd1da7fb",
+    "tests/test_mdz_reference.py": "30d2e9b3659c3ad269a8a5ca9d2c490269c2a347f585352f4b9f5f4db6d61d51",
+    "tests/test_mesh_agent.py": "f98860cc99c731791c3cf9ac31864b35a0fc3b1cae591a0e2e46b7eacf6ded97",
+    "tests/test_mesh_archive.py": "1054a79770f9d6bba24f07bb9dc794554fbbd63925ae2088ef52be0f8eba4967",
+    "tests/test_mesh_graph.py": "aaa6f8eccb98891b1d4abf77e1f6621f0f030ee0c39a158597c055fad792b293",
+    "tests/test_mesh_metrics.py": "c1a76b9a6930ceee926cb199f07e09b75babd089cd25f83b2e843a6d2af176df",
+    "tests/test_mesh_preflight.py": "aa71fda8f40a92763a2477aabb73909962d937874ca4a177117829fcc1ab0ed2",
+    "tests/test_mixpiece_reference.py": "085a040e11b1fce36382b7883f5d1ed668f5bf22fd5ca5e61dcade3d6de6f06a",
+    "tests/test_pfpl_reference.py": "1a8f92981d874087d253f5e8667e138c31baede577b24ccc1e4e0cc42e698388",
+    "tests/test_player_build.py": "7ca5ea8296a68f6ab7e0d96270e9860d72d1b8b1b326f4a1d18eff3f9a961d6f",
+    "tests/test_rigid_groups.py": "ef9982ff642fd3e9fc987536bcc8dbe970ad59eefd8d20d267740920260042eb",
+    "tests/test_round2_codecs.py": "afe64e65608cf3d3e54ce887f2d2cd0c0c85a39b114af73fc910f7d837614700",
+    "tests/test_round2_knots.py": "374e24ac9d5cc16770036d72ef4a0f0e70d4b8717efadbdf4d9f06e237dfe975",
+    "tests/test_search_dedup.py": "8b95e4a98b6e6d8c0cc2b859dd0b7f2bb00162a64d04b43d47ebfbd284de054d",
+    "tests/test_shared_contracts.py": "31a7f5e72b71cd9096cc8c71ef26292022df66530822400fe81a25b3cfc19187",
+    "tests/test_shared_runtime.py": "2d3030ac67b945efb5c5e6de3d18181fd0095743e50699aa0f4cd71b3f9fd144",
+    "tests/test_shared_transport.py": "ffbf334e2a3a37ba06047ba2c9e207b20ad90ecfe10b6f66dce316c7531df426",
+    "tests/test_spatial_anchors.py": "2285c791df43be5a5bceebd17a66da018445cc7a0b7a241d5c568fb438380e65",
+    "tests/test_spatial_basis.py": "d5a50782503a5433b0214b0a3c48f79d296df4e9ac4940024a863a8181ef8a65",
+    "tests/test_spatiotemporal_api.py": "e8709865c61f7d819f9dc69869cd1dafa70bbe03b01181a9a0fbf0f2438f18ec",
+    "tests/test_spatiotemporal_contracts.py": "4b3b48cab4ffdd452cc83aa6242e2da00bcbb05b7a5d9ff0d1f8c5a308ba490e",
+    "tests/test_spatiotemporal_data.py": "2d31736c0fcbd8f336f963dc46eee3eb39b8bffbb3d4d4c56ed7bd1bf37cf79e",
+    "tests/test_spatiotemporal_harness.py": "13c9646944263b5d6bff5af53d8d51f1fab64687f0825fa265700419f44b2022",
+    "tests/test_spatiotemporal_report.py": "0350361dc15f1ad80724751617f96bfcc4ef8d708b98b1ea826c8d3dad0f8e4b",
+    "tests/test_sperr_reference.py": "c7bfd5875e0e9cdaa4c3d44f7f6a48df43f9b58842ae6c4565ac44d4c128fac2",
+    "tests/test_temporal_layout.py": "d225229d7658ee27c390f81fba9a87ffeeb5a4c6f1055e8f06777bab5a19ee54",
+    "tests/test_trajectory_analysis.py": "9f9723e24d67b6b6d30e3e487589ff50df456caa5511eeef7c952e3e4432a8e4",
+    "tests/test_trajectory_api.py": "d7b709fb3b266b490282b3df8c8f4a2fc11b9e3ee3b9195920c1e55ee264fe25",
+    "tests/test_trajectory_baseline_runner.py": "6fda6135b1a2eee6c939516356b828ffafa5214dc2208389707b70943c900ed4",
+    "tests/test_trajectory_cli.py": "8dcfb46528f042444813746ed86ee4e51a6171e66193ea52f8cdadfd972055ac",
+    "tests/test_trajectory_coverage.py": "7be858cd2536031fd015723eeb7338015ebcd36edd37e925a979cc44e9612838",
+    "tests/test_trajectory_datasets.py": "4aaf3ae6d3220bde03dbe99425fd620b35633d602dcec868178e3f342ce62633",
+    "tests/test_trajectory_ordering.py": "2ac9a050f146fcbd4b9efafb7c47cc7ec922d557cffad849ca05577e9e895d80",
+    "tests/test_trajectory_player.py": "c1ddb5532901c179c8f55495ce46d1d1e2a3b2edad7a4c5db2e2e8add04ee96d",
+    "tests/test_trajectory_predictive_extra.py": "6529daa2624e0ad7af2cdd52861dcbfce2a66b3fc369392f9ec756e596c9a414",
+    "tests/test_trajectory_safety.py": "fec52b033435d2433c7654a544d086445b075e19da5de7930e2ab3c4d1694a3c",
+    "tests/test_trajectory_storage.py": "44932e8e2ae258b254363f8157a3908dcc29c5888415225652982aad9b7c2845",
+    "tests/test_trajectory_temporal.py": "c6d41ef5d879b263592e670f07d3335df9cb26de561066fd37518e98d2fff20c",
+    "tests/test_trajectory_temporal_lp.py": "d9c8873f3b9fb6c0843306648eee877af3d0cb8c3480195c08dbb9f7f8142745",
+    "tests/test_trajectory_transforms.py": "25fd0c01831b05aa9d646a05a83e933a6e3ff1bc6b6ba75053d1fdfb46c29d89",
+    "tests/test_trajectory_zfp_tuned.py": "77e35646f303c23745af329c349158d59a73000e16d7c83ba11b4cc8c0bd116f",
+    "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+    "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+    "trajectory_agent/cli.py": "17dafd95f939ef3430b61a3f4a4df4b3578fa350c2f49df0a7ded9c9a925f307",
+    "trajectory_agent/mesh.py": "fc0def082b1a92a8c222d9e72505495a1d243df5cfad81ca3dac05abfb2f9af9",
+    "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+    "trajectory_agent/selection.py": "49c4a424e3c893056490437d68b482e3af488b6e56cd83ea2c77ee7fb4f1135f",
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "8f89a58b838d1f480a986e26fd942e9d41587a4153fca54a203e7022fa5e0511",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+    "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+    "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+    "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+    "trajectory_common/capabilities.py": "3f7c44f59a74286a9c5680826c04024fa58eecf137ed3a5dfd69f15d42900dfa",
+    "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+    "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+    "trajectory_common/reference_runtime.py": "46781623d0a8e52664dd135ea2744874f3b790446570a9640e17bf44ca0f5e78",
+    "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+  },
+  "source_stability": {
+    "all_historical_study_archives_and_provenance_unchanged": true,
+    "final_suite_start_end_equal": true,
+    "original_tracked_files": 537,
+    "original_tracked_files_unchanged": 510,
+    "post_test_changes": "trailing empty-line removal only in two files; exact reversible hashes above",
+    "protected_evidence_viewer_files_unchanged": 187,
+    "protected_manifest_sha256": "3546170352c4944c249ed1a3edd18bb5d9c7f82ca9af2fd67ee26c1461b77870",
+    "unchanged_original_manifest_sha256": "4cb0dc42e3e0bf7f0c7957d55c6f2fe553a0f0580b0f4bd399578a08a6242a45"
+  },
+  "test_runner_hard_deadlines": {
+    "job": {
+      "command": [
+        "python",
+        "work/architecture-pass/check_test_deadlines.py",
+        "work/architecture-pass/project"
+      ],
+      "cpu_seconds": 0.233954,
+      "limits": {
+        "address_space_bytes": 536870912,
+        "cpu_seconds": 10,
+        "group_wall_seconds": 15,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 14.421875,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 55.72249178402126
+    },
+    "results": {
+      "cases": [
+        {
+          "assertions_passed_before_teardown": true,
+          "elapsed_seconds": 0.3402055650949478,
+          "mode": "module",
+          "returncode": -14,
+          "stalled_teardown_bounded": true
+        },
+        {
+          "assertions_passed_before_teardown": true,
+          "elapsed_seconds": 0.3509009159170091,
+          "mode": "single-process",
+          "returncode": -14,
+          "stalled_teardown_bounded": true
+        },
+        {
+          "assertions_passed_before_teardown": true,
+          "elapsed_seconds": 0.36921637365594506,
+          "mode": "supervised",
+          "returncode": 2,
+          "stalled_teardown_bounded": true
+        }
+      ],
+      "status": "pass"
+    }
+  },
+  "tested_source_sha256": {
+    "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+    "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+    "benchmarks/author_drivers/bbsolver/build_bounded.py": "879fd25de91c47e6ee1b738d6c1307cf714cc57d0654597b801d380bb6538053",
+    "benchmarks/author_drivers/bbsolver/build_replay_bounded.py": "431d96c039316bf62016981827a4cb70b776c36e76a9f99ebbaf7acc4a29ef5f",
+    "benchmarks/author_drivers/bbsolver/fetch_author.py": "4b30b500646a26df0a972bd41a20577db4c7f0bcdefc38f1ce4a438b80980d73",
+    "benchmarks/author_drivers/build_pfpl_sperr.py": "5394de44fa5d5f4589a472b0dd90f089f85860336e0c1bcee52a0f7a35ab665b",
+    "benchmarks/author_drivers/mixpiece/build_author.py": "11aa36b4522ba06bf30f28176bfa923d6f41abc64c00e8311521922c26de7f2d",
+    "benchmarks/author_drivers/mixpiece/fetch_dependencies.py": "6a08f9c55a8fabc5daf43627a38b6c4624eb58df7583e5442ede4075c101eff9",
+    "benchmarks/author_drivers/mixpiece/fetch_source.py": "2597272277db728751630496f9af1b97406b1874e2902e15c92624015507a2c4",
+    "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+    "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+    "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+    "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+    "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+    "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+    "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+    "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+    "benchmarks/mdz_models.py": "dd7feb08bafa056c38aef69b9e7021243a844f0c475451ff338ed68a12274b61",
+    "benchmarks/mdz_ordered.py": "522d725128ff17973f2233646e15e52aad552daa8e940f6263834a851e271554",
+    "benchmarks/mdz_ordered_models.py": "8bf282d05d5617675c9680329e3e27c24053035e778ab63b91103a398124efa9",
+    "benchmarks/mdz_pipeline.py": "a6da9473a1ba02f99d459ab37e0df05fe76f959141d05881b254544adb8e454d",
+    "benchmarks/mdz_reference.py": "e288b1af6faa7754215a9cbf6eca3baa940c6b745a821d2927dba6d9753887e7",
+    "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+    "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+    "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+    "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+    "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+    "benchmarks/spatiotemporal/__init__.py": "c25daa5e61bfa53b1d6afbdc7e81c246abc14fc5eb2d4107ca0d0d76e242419a",
+    "benchmarks/spatiotemporal/analyze.py": "bc6ea2ba6e56a0ac179cc37887590aa2f31ffdc2c2ca7a63d125316bce9efe1d",
+    "benchmarks/spatiotemporal/calibrate_basis.py": "f875a0c58f5140159cb8407ce26b8cc08c06abd682a77a021b61787516eb366b",
+    "benchmarks/spatiotemporal/datasets.py": "be0ada911cd7abd5ea348e9d8915cd0e018e75c491ca4fd6016bb4fa79f85f1c",
+    "benchmarks/spatiotemporal/harness.py": "67084e482fe44d2c95e150e9311a79ce2fae805767209c82e984f741e621d217",
+    "benchmarks/spatiotemporal/report.py": "4161098d5052e87d618df8d3f87a684443703cc3bc6155c3a16cd412e98b85a6",
+    "benchmarks/spatiotemporal/run.py": "567927793a7a4a99001544e47baf7dca1851c2d27f89db4515287c45c2751de2",
+    "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+    "benchmarks/trajectory/__init__.py": "193b963431032f746fa3000bda8cfe51904d4357881ccb62c6df117effcc705b",
+    "benchmarks/trajectory/analyze.py": "051984d0392c2961cbe99b4b7282790b395ef5322d7c4f01c220c63e72e5cfaf",
+    "benchmarks/trajectory/datasets.py": "d824c4804b245c98a9d5581bae4bb734488e8d5e810c304a6c4fed9a777c531c",
+    "benchmarks/trajectory/pilots.py": "44f8f879f7b60d78e137cbce04bad9ec96d4b99cae96e7bdd4c1eff57578677b",
+    "benchmarks/trajectory/render_report.py": "d9f489d9f918c101882ed20b996dc03d55db098fb62f4a8e706b51e1f6949e25",
+    "benchmarks/trajectory/representation_audit.py": "d59b08739db409da7c27702c324524c705c24a58b120897c93f3b34899ae51a5",
+    "benchmarks/trajectory/reproduce.py": "ac761ece52c066b4e3f846d36476fef98351abd07b893374108e589706c14ead",
+    "benchmarks/trajectory/run.py": "989720768c61c514f09bf30fcc602689f89bcc868d8d02470a61e49c1a768c32",
+    "benchmarks/trajectory/verify_evidence.py": "cb7ddcbaadc567ba0de051d8534a6ef791397652d21a047e2ab7c8aae8f334e2",
+    "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+    "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+    "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+    "fit_trajectories.py": "c5464e261f9a21c256f50d10f12af0bab1a47641efecd1ee257fb87c7a8e3df2",
+    "scripts/build_academic_baseline_report.py": "2171bbfe7e3327889e9c9d7c455557656c7208f87a97fd22e03cdde1faaf458d",
+    "scripts/build_agent_flow.py": "3e5d9a880d8fabbec297031fe5c5b1c9badab916891f3ac35405afaca2fa1123",
+    "scripts/build_cloth_report.py": "dfbd187f3a3a45008c0fd55d465b9536da0a424b0711e6c85b30834ccb0bcd67",
+    "scripts/build_cloth_teaser.py": "707a0f72044fc96b79d9d475c4bb2c5a8a025e90c51822cb9bed5a5a829b0040",
+    "scripts/build_codec_figures.py": "3588bf8a7a8a5840f7ebe31c7b23003cfcccc744877bfe73782f1100e431bce3",
+    "scripts/build_codec_guide.py": "e11868eb529b77b0d45a4e942ee01f65cf173d8b511330b34530f1b174b371dc",
+    "scripts/build_grouped_report.py": "66d84432038891e59d5d0ecee4af26a5f49e44954ee9ba8baf5a3e44eb009093",
+    "scripts/build_growfields_demo.py": "cee5ca09bf6df2b90f4703d67ecac1285c3c3d09866ce56eeae426d017f385c1",
+    "scripts/build_mdz_combined_report.py": "d8a9b99ed396ccf4d7360f45ebb95b0c343cd5d250bf884943e118efdb9d6b32",
+    "scripts/build_mdz_hybrid_report.py": "a5670279330d0e3d528f1d88dc14edcd58fa0c1b5d780d65170620709b132582",
+    "scripts/build_mesh_demo.py": "ca5cab89928ea3541ac3d627fa61463484c2d9ecba105f2768d207403b161590",
+    "scripts/build_mesh_method_figure.py": "08123822fa20d9f5e51e1625c9fa0737ac9094f71d6e0de47d45fac48346aae7",
+    "scripts/build_player.py": "1764abbe7b549ed621aee4c5f74b11c3a95d7efdfd31b2c6a9191f526277a8ca",
+    "scripts/build_readme_teaser.py": "e5d614ac0e868df21f3b3058622f6c9a5d1764b06772c5791ce06c3b452606cb",
+    "scripts/build_round2_report.py": "37d74838a0de77614d85e46e59bbef2d395896bafb69e182a31d2b3c9598fffb",
+    "scripts/build_trajectory_baseline_report.py": "63b8ead976173f0b147bd9641123b4b155906f7139b2296a488f81c125d172f7",
+    "scripts/export_mesh_demo.py": "3328acda1a40cb427aed0e309bea90a7642f662f8b9dc0f5f036c3a9c35c287c",
+    "scripts/inspect_temporal_archive_headers.py": "323b2cdf98321437a1fcff3d34fcee8e6c01bd735959411843f462e8cbe00a13",
+    "scripts/make_example.py": "66c3aba3d15146d14938f82f2a56dbbd5c1fbea512b5749ee1ffec583d6d104a",
+    "scripts/make_mesh_example.py": "237cb3c0c26ddf9c5d3a89c31e014483d2066501cc8a7d17fe13d83d2ee57d62",
+    "scripts/preflight_tvmc.py": "23316ddfc83f582a754b79adc4e21f9aea927236451a0d192e48d210a704cdc5",
+    "scripts/prepare_cloth_data.py": "bf85c633e94a4a67b635298ab39ba604397104f18aa51821b38bff3515fc73fc",
+    "scripts/publish_round2_evidence.py": "8833cbeffab33e71d163172759fe631434f2dddcd6df9b0832eb980d94684b5f",
+    "scripts/run_tests.py": "0980b2ddebfffb5ccb355d240cb71b7630f2fa2bdac1dc707c1bbd3efa79e5fb",
+    "scripts/train_growfields_demo.py": "5031041fdd590608dcc5ee8eaad9a9084c3bf1daa4b539d08badab1eb79e1fd8",
+    "scripts/verify_growfields_bake.py": "293a4ef3fe753f94af46da12025a36cb58e643a007c36be65a1db507b3e82b44",
+    "tests/test_academic_hpez.py": "2e0cb6a8c3876723c345b45652a38d50e6988c04a6231bc0701f6c6aac406af0",
+    "tests/test_agent_cli.py": "051b52243c67998be0af8d28f0a851353b24cec21b117546bb43f6c9399e2f16",
+    "tests/test_agent_selection.py": "e14cdd5235fa0ee79e794a35309803d1045e78e4ae214a9ce05fca6561d1e7e4",
+    "tests/test_bbsolver_reference.py": "4f11c8f05b88c890e86a7c0ed4083b46b64ddbda6223d659b436f62e24002015",
+    "tests/test_browser_codec.py": "cb5be42ce59fcaf7eb6d3d9840bdd3009b6796f3f3afc19ce95ba9ef3eda7c79",
+    "tests/test_capabilities.py": "f1790a1e060f9d823f09deb066c9a93c7a86132c8d76a757273dd7cb0ed4f421",
+    "tests/test_cloth_data_prepare.py": "7e936fa9f9cc6036372095a07a7bcf7e202397dbe06dab716d24c5cc4d73322e",
+    "tests/test_cloth_mesh_benchmark.py": "1b5d9de5bf7c5a55155790070b4095603fa59db08ffd4fbd92d0548e6a2be4fe",
+    "tests/test_cloth_report.py": "7edbeebbc926476232e39538f74190d18333ab373ac2a774410412ccf2e48998",
+    "tests/test_control_field.py": "316886dd8b72bcb65eae6cacb91dd655ed81828963c01cf57e1704734b5045f4",
+    "tests/test_grouped_sparse.py": "9dce6b13ced5b306d5e85325971d7d7fd4019380cb204fe05467dacb9ec4c689",
+    "tests/test_growfields_build.py": "7fa1744b187538716b5cb5c4df18b966acaa3e81c923d2545edc2d04b136fb24",
+    "tests/test_hpez_reference.py": "e8a27c17d0036ad6202de10dbd866bee4eedd4f1552039f846bca4c9a18c59ed",
+    "tests/test_hrtc_reference.py": "06b92eccf3cd069bdf588016e465972c3e63146af65dd627ab63119a95862e43",
+    "tests/test_knot_allocation.py": "a2f8b7854100350a3ed8e2d027f4629fc8e7e364633843d1ba98b97755359a2c",
+    "tests/test_mdz_models.py": "6dda36f1fa7143f957c67109b27914ef695a8bb38e8996a73216b950291f06da",
+    "tests/test_mdz_ordered.py": "1083d2c17814cf0e22b2b6a7b6c8572669f5b68f99927db4bf2ab85d67af1b6d",
+    "tests/test_mdz_ordered_models.py": "2275e17c12a980a7cdbb50eb7d3c25378af4f4f6e29c22e7ed1b396b2e6729e7",
+    "tests/test_mdz_pipeline.py": "5f7ee2814d7a079330ad5789fcc7fd0140a0d9d38ac6e466537437b9bd1da7fb",
+    "tests/test_mdz_reference.py": "30d2e9b3659c3ad269a8a5ca9d2c490269c2a347f585352f4b9f5f4db6d61d51",
+    "tests/test_mesh_agent.py": "f98860cc99c731791c3cf9ac31864b35a0fc3b1cae591a0e2e46b7eacf6ded97",
+    "tests/test_mesh_archive.py": "1054a79770f9d6bba24f07bb9dc794554fbbd63925ae2088ef52be0f8eba4967",
+    "tests/test_mesh_graph.py": "aaa6f8eccb98891b1d4abf77e1f6621f0f030ee0c39a158597c055fad792b293",
+    "tests/test_mesh_metrics.py": "c1a76b9a6930ceee926cb199f07e09b75babd089cd25f83b2e843a6d2af176df",
+    "tests/test_mesh_preflight.py": "aa71fda8f40a92763a2477aabb73909962d937874ca4a177117829fcc1ab0ed2",
+    "tests/test_mixpiece_reference.py": "085a040e11b1fce36382b7883f5d1ed668f5bf22fd5ca5e61dcade3d6de6f06a",
+    "tests/test_pfpl_reference.py": "1a8f92981d874087d253f5e8667e138c31baede577b24ccc1e4e0cc42e698388",
+    "tests/test_player_build.py": "7ca5ea8296a68f6ab7e0d96270e9860d72d1b8b1b326f4a1d18eff3f9a961d6f",
+    "tests/test_rigid_groups.py": "ef9982ff642fd3e9fc987536bcc8dbe970ad59eefd8d20d267740920260042eb",
+    "tests/test_round2_codecs.py": "afe64e65608cf3d3e54ce887f2d2cd0c0c85a39b114af73fc910f7d837614700",
+    "tests/test_round2_knots.py": "374e24ac9d5cc16770036d72ef4a0f0e70d4b8717efadbdf4d9f06e237dfe975",
+    "tests/test_search_dedup.py": "8b95e4a98b6e6d8c0cc2b859dd0b7f2bb00162a64d04b43d47ebfbd284de054d",
+    "tests/test_shared_contracts.py": "31a7f5e72b71cd9096cc8c71ef26292022df66530822400fe81a25b3cfc19187",
+    "tests/test_shared_runtime.py": "2d3030ac67b945efb5c5e6de3d18181fd0095743e50699aa0f4cd71b3f9fd144",
+    "tests/test_shared_transport.py": "ffbf334e2a3a37ba06047ba2c9e207b20ad90ecfe10b6f66dce316c7531df426",
+    "tests/test_spatial_anchors.py": "2285c791df43be5a5bceebd17a66da018445cc7a0b7a241d5c568fb438380e65",
+    "tests/test_spatial_basis.py": "d5a50782503a5433b0214b0a3c48f79d296df4e9ac4940024a863a8181ef8a65",
+    "tests/test_spatiotemporal_api.py": "e8709865c61f7d819f9dc69869cd1dafa70bbe03b01181a9a0fbf0f2438f18ec",
+    "tests/test_spatiotemporal_contracts.py": "4b3b48cab4ffdd452cc83aa6242e2da00bcbb05b7a5d9ff0d1f8c5a308ba490e",
+    "tests/test_spatiotemporal_data.py": "2d31736c0fcbd8f336f963dc46eee3eb39b8bffbb3d4d4c56ed7bd1bf37cf79e",
+    "tests/test_spatiotemporal_harness.py": "13c9646944263b5d6bff5af53d8d51f1fab64687f0825fa265700419f44b2022",
+    "tests/test_spatiotemporal_report.py": "0350361dc15f1ad80724751617f96bfcc4ef8d708b98b1ea826c8d3dad0f8e4b",
+    "tests/test_sperr_reference.py": "c7bfd5875e0e9cdaa4c3d44f7f6a48df43f9b58842ae6c4565ac44d4c128fac2",
+    "tests/test_temporal_layout.py": "d225229d7658ee27c390f81fba9a87ffeeb5a4c6f1055e8f06777bab5a19ee54",
+    "tests/test_trajectory_analysis.py": "9f9723e24d67b6b6d30e3e487589ff50df456caa5511eeef7c952e3e4432a8e4",
+    "tests/test_trajectory_api.py": "d7b709fb3b266b490282b3df8c8f4a2fc11b9e3ee3b9195920c1e55ee264fe25",
+    "tests/test_trajectory_baseline_runner.py": "6fda6135b1a2eee6c939516356b828ffafa5214dc2208389707b70943c900ed4",
+    "tests/test_trajectory_cli.py": "8dcfb46528f042444813746ed86ee4e51a6171e66193ea52f8cdadfd972055ac",
+    "tests/test_trajectory_coverage.py": "7be858cd2536031fd015723eeb7338015ebcd36edd37e925a979cc44e9612838",
+    "tests/test_trajectory_datasets.py": "4aaf3ae6d3220bde03dbe99425fd620b35633d602dcec868178e3f342ce62633",
+    "tests/test_trajectory_ordering.py": "2ac9a050f146fcbd4b9efafb7c47cc7ec922d557cffad849ca05577e9e895d80",
+    "tests/test_trajectory_player.py": "c1ddb5532901c179c8f55495ce46d1d1e2a3b2edad7a4c5db2e2e8add04ee96d",
+    "tests/test_trajectory_predictive_extra.py": "6529daa2624e0ad7af2cdd52861dcbfce2a66b3fc369392f9ec756e596c9a414",
+    "tests/test_trajectory_safety.py": "fec52b033435d2433c7654a544d086445b075e19da5de7930e2ab3c4d1694a3c",
+    "tests/test_trajectory_storage.py": "44932e8e2ae258b254363f8157a3908dcc29c5888415225652982aad9b7c2845",
+    "tests/test_trajectory_temporal.py": "c6d41ef5d879b263592e670f07d3335df9cb26de561066fd37518e98d2fff20c",
+    "tests/test_trajectory_temporal_lp.py": "d9c8873f3b9fb6c0843306648eee877af3d0cb8c3480195c08dbb9f7f8142745",
+    "tests/test_trajectory_transforms.py": "25fd0c01831b05aa9d646a05a83e933a6e3ff1bc6b6ba75053d1fdfb46c29d89",
+    "tests/test_trajectory_zfp_tuned.py": "77e35646f303c23745af329c349158d59a73000e16d7c83ba11b4cc8c0bd116f",
+    "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+    "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+    "trajectory_agent/cli.py": "17dafd95f939ef3430b61a3f4a4df4b3578fa350c2f49df0a7ded9c9a925f307",
+    "trajectory_agent/mesh.py": "fc0def082b1a92a8c222d9e72505495a1d243df5cfad81ca3dac05abfb2f9af9",
+    "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+    "trajectory_agent/selection.py": "49c4a424e3c893056490437d68b482e3af488b6e56cd83ea2c77ee7fb4f1135f",
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_temporal_kernels.py": "ef6a7ebbf5cb5b22a9c62e83002b87694b937c65a9d2004a59a0c61ae9b431f0",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "8f89a58b838d1f480a986e26fd942e9d41587a4153fca54a203e7022fa5e0511",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "5428a2adc1dc8c341163256b02ee0061476eacd13878e6eabc3b9fbb74a20ddb",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+    "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+    "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "92444843acd0a7de3cc9e25e0ecf7d0278b2b7f3bab67ce8b0d494244b2ecdfd",
+    "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+    "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+    "trajectory_common/capabilities.py": "3f7c44f59a74286a9c5680826c04024fa58eecf137ed3a5dfd69f15d42900dfa",
+    "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+    "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+    "trajectory_common/reference_runtime.py": "55a53fe67c4b27fcdd46a13607a57aff4ee4001babfd2c6359e7b357387c9d7d",
+    "trajectory_common/reference_transport.py": "8adfa85a8bd781a933f47650eb8189eba524d3b295499941bfc3619e67f89119"
+  },
+  "tests": {
+    "assertion_run_seconds": 63.479,
+    "job": {
+      "command": [
+        "python",
+        "scripts/run_tests.py",
+        "--memory-mib",
+        "1536",
+        "--cpu-seconds",
+        "240",
+        "--wall-seconds",
+        "300"
+      ],
+      "cpu_seconds": 71.692292,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 240,
+        "group_wall_seconds": 330,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 324.890625,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 74.68171556619927
+    },
+    "log": "architecture-python-tests.log",
+    "module_workers": 59,
+    "optional_zfpy_skipped": 7,
+    "result": "pass; every isolated module worker exited cleanly",
+    "total": 503
+  },
+  "validated_utc": "2026-11-03T11:55:13.628068+00:00"
+}

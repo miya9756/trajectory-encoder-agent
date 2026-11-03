@@ -140,29 +140,134 @@ def _backend(method):
     raise ValueError('Unknown trajectory method: '+str(method))
 
 
+def _workspace_need(shape, method, options):
+    need = workspace_bound(shape, method)
+    if method in TEMPORAL and options.get('storage_layout','absolute') != 'absolute':
+        need += math.prod(shape)*256
+    if options.get('drop_fraction',0):
+        need += math.prod(shape)*384
+    return need
+
+
+def _preflight(X, epsilon, method, threads, max_work_bytes, options):
+    if not isinstance(threads, int) or isinstance(threads, bool) or not 1 <= threads <= 8:
+        raise ValueError('threads must be an integer in [1,8]')
+    if not isinstance(max_work_bytes, int) or max_work_bytes < (1 << 20):
+        raise ValueError('max_work_bytes must be an integer of at least 1 MiB')
+    # Check sizes before allocating finite masks or converted copies.
+    need = _workspace_need(np.shape(X), method, options)
+    if need > max_work_bytes:
+        raise MemoryError(f'Estimated packet workspace {need} exceeds budget {max_work_bytes}; stream smaller track batches')
+    if not np.isfinite(epsilon) or epsilon <= 0:
+        raise ValueError('epsilon must be positive and finite')
+    return need
+
+
+def _effective_search_options(method, options):
+    """Conservative defaults: preserve option types and unknown options exactly."""
+    import inspect
+    effective = dict(options)
+    if method == 'auto-grouped':
+        effective.setdefault('max_trials',6)
+        return effective, ()
+    if method == 'auto-spatiotemporal':
+        candidates=effective.setdefault('candidates',('delta','field-predict','greedy-mixed','spatial-anchors','affine-field','spatial-basis'))
+        defaults={'spatial-anchors':dict(anchor_counts=(1,),selectors=('motion',),blend=False)}
+        effective.setdefault('candidate_options',{m:defaults[m] for m in candidates if m in defaults})
+        return effective, ()
+    backend = _backend(method)
+    for name, param in inspect.signature(backend.encode).parameters.items():
+        if name not in ('X','times','valid','epsilon','method','threads','max_work_bytes') and param.default is not inspect.Parameter.empty:
+            effective.setdefault(name,param.default)
+    effective.setdefault('storage_layout','absolute')
+    effective.setdefault('drop_fraction',0.)
+    if method in TEMPORAL or method == 'dp-mixed-lp':
+        effective.setdefault('quantization_ratio',1.0)
+        if 'quantization_ratio' not in options:effective['quantization_ratio']=1.0
+    return effective,(id(backend.encode),id(backend.decode))
+
+
 def encode(X, times=None, valid=None, epsilon=0.5, method='delta2', *, threads=1,
            max_work_bytes=DEFAULT_WORK_BYTES, verify=True, **options):
+    """Encode unchanged packet bytes; Auto may reuse audited request-local packets.
+
+    Explicit ``trajectory_codec.search.SearchSession`` contexts expose a bounded
+    API-trial DAG. A direct non-Auto encode outside a session retains its no-hash
+    path. ``verify=False`` packets enter reuse only after a caller audit accepts
+    them; generic selection still freshly decodes/audits every outer candidate.
+    """
+    from . import search
+    session=search.current_session()
+    composite=isinstance(method,str) and method in search.COMPOSITES
+    if session is None:
+        if not composite:
+            return _encode_impl(X,times,valid,epsilon,method,threads=threads,max_work_bytes=max_work_bytes,verify=verify,**options)
+        # Run the same preflight before session setup/source hashing.
+        _preflight(X,epsilon,method,threads,max_work_bytes,options)
+        with search.SearchSession(max_work_bytes=max_work_bytes):
+            return encode(X,times,valid,epsilon,method,threads=threads,max_work_bytes=max_work_bytes,verify=verify,**options)
+    leaf=not composite and not bool(options.get('drop_fraction',0))
+    key=None
+    try:
+        need=_preflight(X,epsilon,method,threads,max_work_bytes,options)
+        can_hash=session.prepare(need,max_work_bytes)
+    except Exception as error:
+        node=session.begin(method,leaf,None)
+        session.failed(node,error);session.end(node)
+        raise
+    if can_hash and leaf and type(verify) is bool:
+        try:
+            effective,functions=_effective_search_options(method,options)
+            key=search.request_key(X,times,valid,epsilon,method,effective,threads,max_work_bytes,
+                session.identity,(id(_encode_impl),id(_backend),id(decode),*functions))
+        except TimeoutError as error:
+            node=session.begin(method,leaf,None)
+            session.failed(node,error);session.end(node)
+            raise
+        except Exception:
+            key=None  # Unsupported/custom options keep their legacy producer path.
+    node=session.begin(method,leaf,key)
+    try:
+        entry=session.lookup(key)
+        if entry is not None:
+            packet,origin=entry;node['reused_from']=origin
+            session.finish(node,key,packet,True,hit=True)
+            return packet
+        session.execution(node)
+        packet=_encode_impl(X,times,valid,epsilon,method,threads=threads,max_work_bytes=max_work_bytes,verify=verify,**options)
+        if key is not None:
+            # A producer/caller must not leave a packet under a pre-mutation key.
+            if session.room<search.HASH_WORK_BYTES:
+                key=None
+            else:
+                try:
+                    effective_after,functions_after=_effective_search_options(method,options)
+                    after=search.request_key(X,times,valid,epsilon,method,effective_after,threads,max_work_bytes,
+                        session.identity,(id(_encode_impl),id(_backend),id(decode),*functions_after))
+                    if after!=key:
+                        node['input_or_producer_changed']=True;key=None
+                except TimeoutError:
+                    raise
+                except Exception:
+                    key=None  # Key setup is optional; successful legacy output survives.
+        session.finish(node,key,packet,verify if type(verify) is bool else False)
+        return packet
+    except Exception as error:
+        session.failed(node,error)
+        raise
+    finally:
+        session.end(node)
+
+
+def _encode_impl(X, times=None, valid=None, epsilon=0.5, method='delta2', *, threads=1,
+                 max_work_bytes=DEFAULT_WORK_BYTES, verify=True, **options):
     """Encode one bounded packet. CLI streams packets for arbitrarily many tracks.
 
     Error is max Euclidean distance at visible original sample times. Invalid
     coordinates are intentionally absent. ``verify=False`` requires the caller
     to perform a fresh decode and audit, as the benchmark does.
     """
-    if not isinstance(threads, int) or isinstance(threads, bool) or not 1 <= threads <= 8:
-        raise ValueError('threads must be an integer in [1,8]')
-    if not isinstance(max_work_bytes, int) or max_work_bytes < (1 << 20):
-        raise ValueError('max_work_bytes must be an integer of at least 1 MiB')
-    # Check sizes before allocating finite masks or converted copies.
-    shape = np.shape(X)
-    need = workspace_bound(shape, method)
-    if method in TEMPORAL and options.get('storage_layout','absolute') != 'absolute':
-        need += math.prod(shape)*256
-    if options.get('drop_fraction',0):
-        need += math.prod(shape)*384
-    if need > max_work_bytes:
-        raise MemoryError(f'Estimated packet workspace {need} exceeds budget {max_work_bytes}; stream smaller track batches')
-    if not np.isfinite(epsilon) or epsilon <= 0:
-        raise ValueError('epsilon must be positive and finite')
+    _preflight(X,epsilon,method,threads,max_work_bytes,options)
     X,times,valid = _inputs(X,times,valid)
     drop_fraction = options.pop('drop_fraction', 0.)
     if (not isinstance(drop_fraction,(int,float,np.number)) or isinstance(drop_fraction,(bool,np.bool_))
@@ -298,6 +403,9 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         need += math.prod(shape)*256
     if need > max_work_bytes:
         raise MemoryError('Decoded packet exceeds working-memory budget')
+    from .search import current_session
+    session=current_session()
+    if session is not None:session.prepare(need,max_work_bytes)
     dtype = np.dtype(meta['dtype'])
     if dtype not in (np.dtype('float32'),np.dtype('float64')):
         raise ValueError('Unsupported position dtype')

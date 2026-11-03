@@ -2,20 +2,20 @@
 from __future__ import annotations
 import argparse,fcntl,hashlib,importlib,importlib.metadata,json,math,os,platform,resource,time,zipfile
 from pathlib import Path
-from benchmarks import trajectory_baselines as b, mdz_hybrid_study as common
+from benchmarks import trajectory_baselines as b
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT=Path(__file__).resolve().parents[1]
 MODULES={'pfpl':'benchmarks.pfpl_reference','sperr':'benchmarks.sperr_reference','mixpiece':'benchmarks.mixpiece_reference'}
-LIMITS=dict(common.LIMITS,parent_soft_address_space_bytes=384<<20,
+LIMITS=dict(runtime.REFERENCE_LIMITS,parent_soft_address_space_bytes=384<<20,
  worker_soft_address_space_bytes=512<<20,shared_idle_coordinator_address_space_bytes=384<<20,
  concurrent_effective_address_space_bytes=2<<30)
 
 def sources(methods):
  result=b.source_hashes()
- for name in ['benchmarks/mdz_hybrid_study.py','benchmarks/round2_codecs.py',*[MODULES[m].replace('.','/')+'.py' for m in methods]]:
+ for name in ['benchmarks/round2_codecs.py',*[MODULES[m].replace('.','/')+'.py' for m in methods]]:
   result[name]=b.sha(ROOT/name)
- # SPERR reuses the PFPL geometry framing/audit helpers.
- if 'sperr' in methods:result['benchmarks/pfpl_reference.py']=b.sha(ROOT/'benchmarks/pfpl_reference.py')
  return result
 
 def files_unchanged(entry):
@@ -77,22 +77,24 @@ def replay_selector(rows,policy,samples):
  return dict(scope=policy['scope'],cases=cases,aggregates=totals)
 
 def worker(path):
- common.limits(True)
+ runtime.install_limits(True,limits=LIMITS)
  resource.setrlimit(resource.RLIMIT_AS,(512<<20,768<<20))
  from benchmarks.cloth_mesh import _prepared_record
  import numpy as np
- q=json.loads(path.read_text());out=Path(q['trial_dir']);s=q['sample'];started=time.monotonic();before=sources(q['methods'])
+ q=json.loads(path.read_text());out=Path(q['trial_dir']);s=q['sample'];started=time.monotonic();before=sources(q['methods']);phase='preflight'
  try:
   if before!=q['source_sha256'] or not files_unchanged(q):raise ValueError('Frozen source/decoder changed')
   _prepared_record(s)
   x=np.load(s['positions_path'],mmap_mode='r',allow_pickle=False);clock=np.load(s['times_path'],allow_pickle=False);faces=np.load(s['triangles_path'],allow_pickle=False)
   mod=importlib.import_module(MODULES[q['method']])
+  phase='encode-decode-audit'
   blob,m=mod.encode_candidate(x,clock,faces,q['epsilon'],binary=Path(q['binary']),profile=q['profile'],author_commit=q['author_commit'],max_work_bytes=256<<20,wall_seconds=88)
   if (not m.get('audit_passed') or not m.get('full_coverage') or not math.isfinite(m['max_error']) or m['max_error']>q['epsilon']
       or m['complete_bytes']!=len(blob) or m['source_shape']!=list(x.shape) or m['visible_samples']!=x.shape[0]*x.shape[1]):raise ValueError('Full source-dtype XYZ/identity contract failed')
   if before!=sources(q['methods']) or not files_unchanged(q):raise ValueError('Measured source/decoder changed')
   for name,key in [('X.npy','positions_path'),('times.npy','times_path'),('triangles.npy','triangles_path')]:
    if b.sha(s[key])!=s['prepared_files'][name]['sha256']:raise ValueError('Prepared input changed')
+  phase='artifact'
   dest=out/'native.reference';dest.write_bytes(blob);a,c=resource.getrusage(resource.RUSAGE_SELF),resource.getrusage(resource.RUSAGE_CHILDREN)
   r=dict(status='pass',complete_bytes=len(blob),archive_path=str(dest),archive_sha256=hashlib.sha256(blob).hexdigest(),metrics=m,
    elapsed_seconds=time.monotonic()-started,cpu_seconds=a.ru_utime+a.ru_stime+c.ru_utime+c.ru_stime,
@@ -101,10 +103,11 @@ def worker(path):
   a,c=resource.getrusage(resource.RUSAGE_SELF),resource.getrusage(resource.RUSAGE_CHILDREN)
   r=dict(status='budget_failure' if isinstance(e,(MemoryError,TimeoutError)) else 'failed',complete_bytes=None,error_type=type(e).__name__,error=str(e),elapsed_seconds=time.monotonic()-started,
    cpu_seconds=a.ru_utime+a.ru_stime+c.ru_utime+c.ru_stime,max_individual_process_rss_mib=max(a.ru_maxrss,c.ru_maxrss)/1024)
+ r=runtime.record_worker_result(r,contract_id=MESH_CONTRACT,phase=phase)
  b.dump(out/'result.json',r);return 0 if r['status']=='pass' else 2
 
 def run(args):
- common.limits();resource.setrlimit(resource.RLIMIT_AS,(384<<20,resource.getrlimit(resource.RLIMIT_AS)[1]));start=time.monotonic();out=args.output_dir.resolve()
+ runtime.install_limits(limits=LIMITS);resource.setrlimit(resource.RLIMIT_AS,(384<<20,resource.getrlimit(resource.RLIMIT_AS)[1]));start=time.monotonic();out=args.output_dir.resolve()
  if out.exists() and (not out.is_dir() or any(out.iterdir())):raise ValueError('Need new/empty output')
  out.mkdir(parents=True,exist_ok=True)
  from benchmarks.cloth_mesh import validate_manifest,_prepared_record
@@ -146,16 +149,16 @@ def run(args):
   report['elapsed_seconds']=time.monotonic()-start;report['complete_archive_bytes']=sum(r.get('complete_bytes') or 0 for r in rows)
   report['aggregates']=[b.aggregate(rows,samples,m,q) for m in methods for q in b.RATIOS];b.dump(out/'report.json',report)
  def perform(method,profile,sample,ratio):
-  if time.monotonic()-start+90>common.LIMITS['study_wall_seconds']:raise TimeoutError('Whole study deadline')
-  if sum(p.stat().st_size for p in out.rglob('*') if p.is_file())+common.LIMITS['trial_disk_reserve_bytes']>common.LIMITS['study_disk_cap_bytes']:raise MemoryError('Study disk reserve')
+  if time.monotonic()-start+90>LIMITS['study_wall_seconds']:raise TimeoutError('Whole study deadline')
+  if sum(p.stat().st_size for p in out.rglob('*') if p.is_file())+LIMITS['trial_disk_reserve_bytes']>LIMITS['study_disk_cap_bytes']:raise MemoryError('Study disk reserve')
   if sources(methods)!=source or not files_unchanged(entries[method]):raise ValueError('Frozen identities changed')
   with b.LOCK.open('a') as lock:
    while True:
     try:fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB);break
     except BlockingIOError:
-     if time.monotonic()-start+90>common.LIMITS['study_wall_seconds']:raise TimeoutError('Heavy job lock deadline')
+     if time.monotonic()-start+90>LIMITS['study_wall_seconds']:raise TimeoutError('Heavy job lock deadline')
      time.sleep(.2)
-   r=common.trial(out,len(rows),method,profile,sample,ratio,entries[method],source,worker_module='benchmarks.round2_codecs')
+   r=runtime.run_trial(out,len(rows),method,profile,sample,ratio,entries[method],source,root=ROOT,limits=LIMITS,worker_module='benchmarks.round2_codecs')
   rows.append(r);checkpoint();print(json.dumps(dict(trial=r['trial_id'],status=r['status'],bytes=r.get('complete_bytes'),error=r.get('error'))),flush=True)
  try:
   for method in methods:

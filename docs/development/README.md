@@ -2,12 +2,18 @@
 
 Read [AGENTS.md](../../AGENTS.md) before changing the project. Keep the decoded source-sample error and coverage contracts intact, count complete packets, and use explicit CPU, memory, workspace and time limits. Frozen reports are evidence; new algorithm measurements need new configurations and source identities.
 
+## Shared infrastructure
+
+[Encoder contracts and module boundaries](../contracts.md) identify the neutral capability, result, reference-runtime, transport and experiment-runtime modules. The generic selector exposes a bounded request-local search graph and reuses successful audited leaf packets. Existing decoder formats remain unchanged in this refactor; future incompatible changes can use new tags/versions and regenerate artifacts.
+
+Frozen source ZIPs and benchmark records retain their original source identities. In particular, the round-two endpoint-only revalidation intentionally accepts exactly its original source patch. Reproduce that historical experiment from its saved source snapshots; a refactored checkout must use a new validation identity rather than weakening the old guard.
+
 ## Tests
 
 From the repository root:
 
 ```bash
-python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
+python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240 --wall-seconds 300
 
 node --max-old-space-size=256 tests/player.test.mjs
 node --max-old-space-size=256 tests/browser-codec.test.mjs
@@ -15,11 +21,13 @@ node --max-old-space-size=256 tests/growfields-webgl.test.mjs
 node --max-old-space-size=256 tests/mesh-player.test.mjs
 ```
 
+The [architecture review](validation/architecture-review.json) records 503 tests across 59 isolated module workers (7 optional ZFP skips), a clean exit for every worker, offline wheel discovery, unchanged packet/decoder witnesses, and the bounded search-reuse checks. It retains the single-process native-teardown failure as a diagnostic limitation. The [full Python log](validation/architecture-python-tests.log) and [regression harness](validation/architecture-harness.zip) are available on demand.
+
 The [MDZ review validation](validation/mdz-review.json) records the full Python/browser check results and the validation-only change after the measurements.
 
 The [round-two final validation](../demos/cloth/round2/evidence/final-tests.json.gz) records 452 tests completing successfully (7 optional ZFP skips), with unchanged tested sources, one CPU and a 1.5 GiB address-space cap. The [full test log](../demos/cloth/round2/evidence/final-tests.log.gz) is preserved.
 
-The Python runner applies process limits. Two player HTTP tests bind localhost sockets; a restricted environment must permit loopback sockets to run them. They do not contact an external service. Numerical work should use bounded batches and one worker by default. Candidate failures or exhausted budgets belong in the saved evidence; do not silently increase limits to obtain a preferred result.
+The Python runner applies process limits and runs test modules sequentially in separate workers, requiring a clean interpreter exit for each. The supervisor tracks cumulative CPU usage and an overall wall deadline, then kills each worker process group. This avoids retaining unrelated native JIT/OpenMP/solver runtimes across the whole suite. `--single-process` remains available for diagnosing cross-module interactions. Two player HTTP tests bind localhost sockets; a restricted environment must permit loopback sockets to run them. They do not contact an external service. Numerical work should use bounded batches and one worker by default. Candidate failures or exhausted budgets belong in the saved evidence; do not silently increase limits to obtain a preferred result.
 
 ## Build documentation and figures
 

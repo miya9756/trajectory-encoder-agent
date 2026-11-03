@@ -1,0 +1,946 @@
+
+Worker: test_academic_hpez.py
+test_exact_total_ties_use_frozen_layout_order_not_row_order (test_academic_hpez.AcademicHpezLayoutContracts.test_exact_total_ties_use_frozen_layout_order_not_row_order) ... ok
+test_missing_third_clip_cannot_win_with_a_smaller_partial_total (test_academic_hpez.AcademicHpezLayoutContracts.test_missing_third_clip_cannot_win_with_a_smaller_partial_total) ... ok
+test_no_complete_passing_layout_is_an_explicit_failure (test_academic_hpez.AcademicHpezLayoutContracts.test_no_complete_passing_layout_is_an_explicit_failure) ... ok
+test_one_failed_or_budget_exhausted_clip_excludes_entire_layout (test_academic_hpez.AcademicHpezLayoutContracts.test_one_failed_or_budget_exhausted_clip_excludes_entire_layout) ... ok
+test_selects_pooled_complete_bytes_not_number_of_clip_wins (test_academic_hpez.AcademicHpezLayoutContracts.test_selects_pooled_complete_bytes_not_number_of_clip_wins) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+Worker: test_agent_cli.py
+test_all_invalid_field_accepts_explicit_drop_budget_without_loss (test_agent_cli.AgentCLIContracts.test_all_invalid_field_accepts_explicit_drop_budget_without_loss) ... ok
+test_archive_cannot_collide_with_generated_artifacts (test_agent_cli.AgentCLIContracts.test_archive_cannot_collide_with_generated_artifacts) ... ok
+test_candidate_wall_signal_is_not_swallowed_as_a_failed_trial (test_agent_cli.AgentCLIContracts.test_candidate_wall_signal_is_not_swallowed_as_a_failed_trial) ... ok
+test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch (test_agent_cli.AgentCLIContracts.test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch) ... ok
+test_fingerprinted_times_are_the_times_used_in_report (test_agent_cli.AgentCLIContracts.test_fingerprinted_times_are_the_times_used_in_report) ... ok
+test_inspect_needs_no_epsilon_and_reports_fingerprinted_tiles (test_agent_cli.AgentCLIContracts.test_inspect_needs_no_epsilon_and_reports_fingerprinted_tiles) ... ok
+test_invalid_limits_and_workspace_fail_without_publishing (test_agent_cli.AgentCLIContracts.test_invalid_limits_and_workspace_fail_without_publishing) ... ok
+test_lazy_public_api_exports_and_measured_plan (test_agent_cli.AgentCLIContracts.test_lazy_public_api_exports_and_measured_plan) ... ok
+test_nonfinite_visible_position_outside_pilot_cannot_publish_archive (test_agent_cli.AgentCLIContracts.test_nonfinite_visible_position_outside_pilot_cannot_publish_archive) ... ok
+test_pilot_cache_and_ledger_bounds_are_forwarded (test_agent_cli.AgentCLIContracts.test_pilot_cache_and_ledger_bounds_are_forwarded) ... ok
+test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection (test_agent_cli.AgentCLIContracts.test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection) ... ok
+test_publication_race_preserves_other_writers_output (test_agent_cli.AgentCLIContracts.test_publication_race_preserves_other_writers_output) ... ok
+test_retargeted_input_symlink_cannot_change_fingerprinted_source (test_agent_cli.AgentCLIContracts.test_retargeted_input_symlink_cannot_change_fingerprinted_source) ... ok
+test_select_saves_passing_complete_packet_evidence (test_agent_cli.AgentCLIContracts.test_select_saves_passing_complete_packet_evidence) ... ok
+test_sources_existing_outputs_and_run_directories_are_protected (test_agent_cli.AgentCLIContracts.test_sources_existing_outputs_and_run_directories_are_protected) ... ok
+test_stream_reader_initialization_failure_cleans_own_partial (test_agent_cli.AgentCLIContracts.test_stream_reader_initialization_failure_cleans_own_partial) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 21.351s
+
+OK
+
+Worker: test_agent_selection.py
+test_all_failed_search_preserves_json_evidence (test_agent_selection.AgentSelectionContracts.test_all_failed_search_preserves_json_evidence) ... ok
+test_all_invalid_source_is_not_silently_pruned (test_agent_selection.AgentSelectionContracts.test_all_invalid_source_is_not_silently_pruned) ... ok
+test_deterministic_local_tiles_spread_without_time_subsampling (test_agent_selection.AgentSelectionContracts.test_deterministic_local_tiles_spread_without_time_subsampling) ... ok
+test_explicit_optional_drop_reports_conditional_quality_and_coverage (test_agent_selection.AgentSelectionContracts.test_explicit_optional_drop_reports_conditional_quality_and_coverage) ... ok
+test_fresh_original_audit_excludes_bad_decoders (test_agent_selection.AgentSelectionContracts.test_fresh_original_audit_excludes_bad_decoders) ... ok
+test_invalid_candidate_options_fail_as_evidence_without_winning (test_agent_selection.AgentSelectionContracts.test_invalid_candidate_options_fail_as_evidence_without_winning) ... ok
+test_invalid_inputs_parameters_and_override_attempts_rejected (test_agent_selection.AgentSelectionContracts.test_invalid_inputs_parameters_and_override_attempts_rejected) ... ok
+test_mmap_inputs_are_only_sampled_and_do_not_mutate (test_agent_selection.AgentSelectionContracts.test_mmap_inputs_are_only_sampled_and_do_not_mutate) ... ok
+test_profile_is_sampled_json_and_preserves_gaps_and_identity (test_agent_selection.AgentSelectionContracts.test_profile_is_sampled_json_and_preserves_gaps_and_identity) ... ok
+test_quick_and_balanced_families_are_bounded_and_measured (test_agent_selection.AgentSelectionContracts.test_quick_and_balanced_families_are_bounded_and_measured) ... ok
+test_smallest_complete_passing_packets_win_and_original_error_passes (test_agent_selection.AgentSelectionContracts.test_smallest_complete_passing_packets_win_and_original_error_passes) ... ok
+test_source_change_invalidates_otherwise_passing_evidence (test_agent_selection.AgentSelectionContracts.test_source_change_invalidates_otherwise_passing_evidence) ... ok
+test_timeout_preserves_completed_candidate_measurements (test_agent_selection.AgentSelectionContracts.test_timeout_preserves_completed_candidate_measurements) ... ok
+test_wall_deadline_timeout_is_never_swallowed_as_candidate_failure (test_agent_selection.AgentSelectionContracts.test_wall_deadline_timeout_is_never_swallowed_as_candidate_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 0.574s
+
+OK
+
+Worker: test_bbsolver_reference.py
+test_archive_rejects_relabelled_tracks_changed_clock_and_unknown_modes (test_bbsolver_reference.BbsolverPilotContracts.test_archive_rejects_relabelled_tracks_changed_clock_and_unknown_modes) ... ok
+test_authored_endpoint_clamping_keeps_the_complete_original_clock (test_bbsolver_reference.BbsolverPilotContracts.test_authored_endpoint_clamping_keeps_the_complete_original_clock) ... ok
+test_complete_packet_preserves_all_key_semantics_exact_clock_and_track_order (test_bbsolver_reference.BbsolverPilotContracts.test_complete_packet_preserves_all_key_semantics_exact_clock_and_track_order) ... ok
+test_endpoint_clamping_does_not_weaken_the_final_position_error_audit (test_bbsolver_reference.BbsolverPilotContracts.test_endpoint_clamping_does_not_weaken_the_final_position_error_audit) ... ok
+test_fresh_decode_cannot_access_source_or_refit (test_bbsolver_reference.BbsolverPilotContracts.test_fresh_decode_cannot_access_source_or_refit) ... ok
+test_key_parser_rejects_nonfinite_duplicate_and_unconverged_bundles (test_bbsolver_reference.BbsolverPilotContracts.test_key_parser_rejects_nonfinite_duplicate_and_unconverged_bundles) ... ok
+test_original_float32_euclidean_audit_is_authoritative (test_bbsolver_reference.BbsolverPilotContracts.test_original_float32_euclidean_audit_is_authoritative) ... ok
+test_replay_provenance_is_checked_and_oversized_packets_never_launch (test_bbsolver_reference.BbsolverPilotContracts.test_replay_provenance_is_checked_and_oversized_packets_never_launch) ... ok
+test_shape_clock_identity_and_budget_rejections_happen_before_execution (test_bbsolver_reference.BbsolverPilotContracts.test_shape_clock_identity_and_budget_rejections_happen_before_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.039s
+
+OK
+
+Worker: test_browser_codec.py
+test_all_four_polynomial_degrees_and_singletons (test_browser_codec.BrowserCodecContracts.test_all_four_polynomial_degrees_and_singletons) ... ok
+test_browser_rejects_corrupt_gzip_bad_shapes_and_output_bombs (test_browser_codec.BrowserCodecContracts.test_browser_rejects_corrupt_gzip_bad_shapes_and_output_bombs) ... ok
+test_continuous_all_degrees_are_stored_curves_instead_of_frame_linear (test_browser_codec.BrowserCodecContracts.test_continuous_all_degrees_are_stored_curves_instead_of_frame_linear) ... ok
+test_continuous_stored_splines_match_independent_controls_and_keep_birth_gaps (test_browser_codec.BrowserCodecContracts.test_continuous_stored_splines_match_independent_controls_and_keep_birth_gaps) ... ok
+test_metadata_coverage_and_unknown_codecs_cannot_be_misrepresented (test_browser_codec.BrowserCodecContracts.test_metadata_coverage_and_unknown_codecs_cannot_be_misrepresented) ... ok
+test_multiple_packets_and_organs_are_not_repeated_per_frame (test_browser_codec.BrowserCodecContracts.test_multiple_packets_and_organs_are_not_repeated_per_frame) ... ok
+test_native_time_mismatch_and_decoded_memory_caps_fail (test_browser_codec.BrowserCodecContracts.test_native_time_mismatch_and_decoded_memory_caps_fail) ... ok
+test_predictive_methods_are_reconstructed_from_encoded_integers (test_browser_codec.BrowserCodecContracts.test_predictive_methods_are_reconstructed_from_encoded_integers) ... ok
+test_raw_fallback_and_all_invisible_tracks (test_browser_codec.BrowserCodecContracts.test_raw_fallback_and_all_invisible_tracks) ... ok
+test_sparse_bridge_contains_controls_not_dense_reconstruction (test_browser_codec.BrowserCodecContracts.test_sparse_bridge_contains_controls_not_dense_reconstruction) ... ok
+test_temporal_and_grouped_layouts_preserve_gaps_and_ids (test_browser_codec.BrowserCodecContracts.test_temporal_and_grouped_layouts_preserve_gaps_and_ids) ... ok
+test_unsafe_integer_controls_are_rejected_instead_of_rounded (test_browser_codec.BrowserCodecContracts.test_unsafe_integer_controls_are_rejected_instead_of_rounded) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.914s
+
+OK
+
+Worker: test_capabilities.py
+test_author_constants_match_without_running_an_author_encoder (test_capabilities.CapabilityContracts.test_author_constants_match_without_running_an_author_encoder) ... ok
+test_conservative_compatibility_filters_and_cli_profiles (test_capabilities.CapabilityContracts.test_conservative_compatibility_filters_and_cli_profiles) ... ok
+test_descriptors_are_fresh_and_unknown_requests_fail (test_capabilities.CapabilityContracts.test_descriptors_are_fresh_and_unknown_requests_fail) ... ok
+test_every_card_is_descriptive_bounded_and_contract_bound (test_capabilities.CapabilityContracts.test_every_card_is_descriptive_bounded_and_contract_bound) ... ok
+test_existing_cli_profile_aliases_are_unchanged (test_capabilities.CapabilityContracts.test_existing_cli_profile_aliases_are_unchanged) ... ok
+test_mesh_batch_limit_matches_runtime_boundary (test_capabilities.CapabilityContracts.test_mesh_batch_limit_matches_runtime_boundary) ... ok
+test_metadata_cli_imports_no_numerical_or_backend_libraries (test_capabilities.CapabilityContracts.test_metadata_cli_imports_no_numerical_or_backend_libraries) ... ok
+test_no_reference_or_pilot_is_promoted_into_existing_profiles (test_capabilities.CapabilityContracts.test_no_reference_or_pilot_is_promoted_into_existing_profiles) ... ok
+test_public_native_registry_parity_and_intentional_library_boundary (test_capabilities.CapabilityContracts.test_public_native_registry_parity_and_intentional_library_boundary) ... ok
+test_scoped_profiles_match_current_members_and_options (test_capabilities.CapabilityContracts.test_scoped_profiles_match_current_members_and_options) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.522s
+
+OK
+
+Worker: test_cloth_data_prepare.py
+test_changed_cap_and_repo_local_data_dir_are_rejected (test_cloth_data_prepare.ClothPreparationContracts.test_changed_cap_and_repo_local_data_dir_are_rejected) ... ok
+test_failed_transfer_keeps_charges_and_only_matching_resume_is_allowed (test_cloth_data_prepare.ClothPreparationContracts.test_failed_transfer_keeps_charges_and_only_matching_resume_is_allowed) ... {"prepared": "garment_anim_all__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 3292}
+{"prepared": "garment_anim_all__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 5487}
+{"prepared": "garment_anim_all__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 7682}
+{"prepared": "grasp_all_case1__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 9877}
+{"prepared": "grasp_all_case1__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 12072}
+{"prepared": "grasp_all_case1__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 14267}
+{"prepared": "collision_all_static_1k__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 16462}
+{"prepared": "collision_all_static_1k__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 18657}
+{"prepared": "collision_all_static_1k__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 20852}
+{"status": "complete", "samples": 9, "npz_bytes": 19755, "total_downloaded_body_bytes": 20852, "actual_new_download_bytes": 19755, "charged_metadata_snapshot_bytes": 123, "charged_download_bytes": 20975, "manifest": "/tmp/cloth-prepare-test-e6eys0rx/data/manifest.json"}
+ok
+test_fresh_bootstrap_uses_no_network_and_resume_is_explicit (test_cloth_data_prepare.ClothPreparationContracts.test_fresh_bootstrap_uses_no_network_and_resume_is_explicit) ... ok
+test_mock_download_prepares_all_frames_and_verify_is_read_only (test_cloth_data_prepare.ClothPreparationContracts.test_mock_download_prepares_all_frames_and_verify_is_read_only) ... {"prepared": "garment_anim_all__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 2195}
+{"prepared": "garment_anim_all__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 4390}
+{"prepared": "garment_anim_all__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 6585}
+{"prepared": "grasp_all_case1__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 8780}
+{"prepared": "grasp_all_case1__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 10975}
+{"prepared": "grasp_all_case1__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 13170}
+{"prepared": "collision_all_static_1k__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 15365}
+{"prepared": "collision_all_static_1k__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 17560}
+{"prepared": "collision_all_static_1k__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 19755}
+{"status": "complete", "samples": 9, "npz_bytes": 19755, "total_downloaded_body_bytes": 19755, "actual_new_download_bytes": 19755, "charged_metadata_snapshot_bytes": 123, "charged_download_bytes": 19878, "manifest": "/tmp/cloth-prepare-test-woqjmeg7/data/manifest.json"}
+ok
+test_packaged_recipe_is_complete_and_within_the_fixed_cap (test_cloth_data_prepare.ClothPreparationContracts.test_packaged_recipe_is_complete_and_within_the_fixed_cap) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.077s
+
+OK
+
+Worker: test_cloth_mesh_benchmark.py
+test_budget_failure_on_any_calibration_clip_excludes_policy (test_cloth_mesh_benchmark.ClothBenchmarkProtocol.test_budget_failure_on_any_calibration_clip_excludes_policy) ... ok
+test_calibration_and_evaluation_cannot_share_raw_source_identity (test_cloth_mesh_benchmark.ClothBenchmarkProtocol.test_calibration_and_evaluation_cannot_share_raw_source_identity) ... ok
+test_duplicate_ids_partial_coverage_or_split_drift_rejected (test_cloth_mesh_benchmark.ClothBenchmarkProtocol.test_duplicate_ids_partial_coverage_or_split_drift_rejected) ... ok
+test_missing_clip_does_not_produce_pooled_compression_gain (test_cloth_mesh_benchmark.ClothBenchmarkProtocol.test_missing_clip_does_not_produce_pooled_compression_gain) ... ok
+test_partial_failed_bytes_never_win_or_become_successful_aggregate (test_cloth_mesh_benchmark.ClothBenchmarkProtocol.test_partial_failed_bytes_never_win_or_become_successful_aggregate) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+
+Worker: test_cloth_report.py
+test_build_copies_only_verified_snapshot_and_hashes_it_when_supplied (test_cloth_report.ClothReportSnapshot.test_build_copies_only_verified_snapshot_and_hashes_it_when_supplied) ... ok
+test_compressed_and_expanded_caps_are_checked (test_cloth_report.ClothReportSnapshot.test_compressed_and_expanded_caps_are_checked) ... ok
+test_duplicate_and_unsafe_paths_are_rejected (test_cloth_report.ClothReportSnapshot.test_duplicate_and_unsafe_paths_are_rejected) ... ok
+test_exact_snapshot_returns_the_verified_original_bytes (test_cloth_report.ClothReportSnapshot.test_exact_snapshot_returns_the_verified_original_bytes) ... ok
+test_html_and_tex_snapshot_links_and_rebuild_flag_are_optional (test_cloth_report.ClothReportSnapshot.test_html_and_tex_snapshot_links_and_rebuild_flag_are_optional) ... ok
+test_missing_file_and_missing_extra_or_changed_members_are_rejected (test_cloth_report.ClothReportSnapshot.test_missing_file_and_missing_extra_or_changed_members_are_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.020s
+
+OK
+
+Worker: test_control_field.py
+test_corrections_reference_serialized_control_curves (test_control_field.ControlFieldContracts.test_corrections_reference_serialized_control_curves) ... ok
+test_float_types_2d_3d_nonuniform_time_births_gaps_and_singletons (test_control_field.ControlFieldContracts.test_float_types_2d_3d_nonuniform_time_births_gaps_and_singletons) ... ok
+test_invalid_inputs_and_resource_limits_precede_fitting (test_control_field.ControlFieldContracts.test_invalid_inputs_and_resource_limits_precede_fitting) ... ok
+test_lattice_is_more_than_an_affine_seed_predictor (test_control_field.ControlFieldContracts.test_lattice_is_more_than_an_affine_seed_predictor) ... ok
+test_malformed_model_controls_axes_bounds_and_nested_streams_rejected (test_control_field.ControlFieldContracts.test_malformed_model_controls_axes_bounds_and_nested_streams_rejected) ... ok
+test_one_and_eight_threads_have_identical_records (test_control_field.ControlFieldContracts.test_one_and_eight_threads_have_identical_records) ... TBB Warning: The number of workers is currently limited to 0. The request for 7 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+ok
+test_packet_partition_and_order_preserve_every_original_identity (test_control_field.ControlFieldContracts.test_packet_partition_and_order_preserve_every_original_identity) ... ok
+test_partition_of_unity_and_exact_degenerate_axis_policy (test_control_field.ControlFieldContracts.test_partition_of_unity_and_exact_degenerate_axis_policy) ... ok
+test_planar_nonlinear_deformation_uses_four_shared_controls (test_control_field.ControlFieldContracts.test_planar_nonlinear_deformation_uses_four_shared_controls) ... ok
+test_stationary_and_empty_visibility_choose_seed_witness (test_control_field.ControlFieldContracts.test_stationary_and_empty_visibility_choose_seed_witness) ... ok
+test_unsafe_extreme_displacements_use_raw_original_corrections (test_control_field.ControlFieldContracts.test_unsafe_extreme_displacements_use_raw_original_corrections) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.336s
+
+OK
+
+Worker: test_grouped_sparse.py
+test_all_control_layouts_roundtrip_after_permuting_gapped_runs (test_grouped_sparse.GroupedSparseContracts.test_all_control_layouts_roundtrip_after_permuting_gapped_runs) ... ok
+test_all_invalid_singletons_constant_spans_and_raw_fallback (test_grouped_sparse.GroupedSparseContracts.test_all_invalid_singletons_constant_spans_and_raw_fallback) ... ok
+test_auto_grouped_keeps_old_automatic_packet_as_witness (test_grouped_sparse.GroupedSparseContracts.test_auto_grouped_keeps_old_automatic_packet_as_witness) ... ok
+test_explicit_quantization_option_and_float32_times (test_grouped_sparse.GroupedSparseContracts.test_explicit_quantization_option_and_float32_times) ... ok
+test_histogram_uses_stored_controls_including_each_valid_run_seed (test_grouped_sparse.GroupedSparseContracts.test_histogram_uses_stored_controls_including_each_valid_run_seed) ... ok
+test_layout_auto_preserves_complete_absolute_packet_as_witness (test_grouped_sparse.GroupedSparseContracts.test_layout_auto_preserves_complete_absolute_packet_as_witness) ... ok
+test_malformed_stored_order_rejected_before_temporal_decode (test_grouped_sparse.GroupedSparseContracts.test_malformed_stored_order_rejected_before_temporal_decode) ... ok
+test_non_dictionary_metadata_rejected_before_payload_unpack (test_grouped_sparse.GroupedSparseContracts.test_non_dictionary_metadata_rejected_before_payload_unpack) ... ok
+test_polynomial_order_flag_cannot_bypass_permutation_validation (test_grouped_sparse.GroupedSparseContracts.test_polynomial_order_flag_cannot_bypass_permutation_validation) ... ok
+test_preflight_and_bounded_search_options (test_grouped_sparse.GroupedSparseContracts.test_preflight_and_bounded_search_options) ... ok
+test_raw_fallback_rejects_all_order_fields (test_grouped_sparse.GroupedSparseContracts.test_raw_fallback_rejects_all_order_fields) ... ok
+test_reordering_never_refits_or_changes_decoded_samples (test_grouped_sparse.GroupedSparseContracts.test_reordering_never_refits_or_changes_decoded_samples) ... ok
+test_repack_restores_original_run_arrays_and_does_not_mutate_source (test_grouped_sparse.GroupedSparseContracts.test_repack_restores_original_run_arrays_and_does_not_mutate_source) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.528s
+
+OK
+
+Worker: test_growfields_build.py
+test_missing_or_inconsistent_measurement_is_rejected (test_growfields_build.GrowBuild.test_missing_or_inconsistent_measurement_is_rejected) ... ok
+test_offline_comparison_embeds_true_bundles_and_module (test_growfields_build.GrowBuild.test_offline_comparison_embeds_true_bundles_and_module) ... ok
+test_playback_only_excludes_raw_reference (test_growfields_build.GrowBuild.test_playback_only_excludes_raw_reference) ... ok
+test_sources_and_ancestors_are_protected (test_growfields_build.GrowBuild.test_sources_and_ancestors_are_protected) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.010s
+
+OK
+
+Worker: test_hpez_reference.py
+test_author_dimensions_are_fastest_first_for_each_axis_layout (test_hpez_reference.HpezReferenceContracts.test_author_dimensions_are_fastest_first_for_each_axis_layout) ... ok
+test_complete_archive_roundtrips_all_layouts_without_original_source (test_hpez_reference.HpezReferenceContracts.test_complete_archive_roundtrips_all_layouts_without_original_source) ... ok
+test_decoder_binary_identity_and_outer_layout_checked_before_author (test_hpez_reference.HpezReferenceContracts.test_decoder_binary_identity_and_outer_layout_checked_before_author) ... ok
+test_fresh_float32_euclidean_audit_rejects_a_bad_decoder (test_hpez_reference.HpezReferenceContracts.test_fresh_float32_euclidean_audit_rejects_a_bad_decoder) ... ok
+test_invalid_source_and_work_limits_reject_before_author_launch (test_hpez_reference.HpezReferenceContracts.test_invalid_source_and_work_limits_reject_before_author_launch) ... ok
+test_no_native_fallback_after_author_failure_or_deadline (test_hpez_reference.HpezReferenceContracts.test_no_native_fallback_after_author_failure_or_deadline) ... ok
+test_stream_descriptors_cannot_hide_other_arrays_or_oversized_outputs (test_hpez_reference.HpezReferenceContracts.test_stream_descriptors_cannot_hide_other_arrays_or_oversized_outputs) ... ok
+test_wrong_decoder_size_and_nonfinite_values_are_not_accepted (test_hpez_reference.HpezReferenceContracts.test_wrong_decoder_size_and_nonfinite_values_are_not_accepted) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.049s
+
+OK
+
+Worker: test_hrtc_reference.py
+test_actual_fresh_decoded_float32_error_is_authoritative (test_hrtc_reference.HrtcReferenceContracts.test_actual_fresh_decoded_float32_error_is_authoritative) ... ok
+test_author_failure_is_not_a_raw_or_zero_byte_fallback (test_hrtc_reference.HrtcReferenceContracts.test_author_failure_is_not_a_raw_or_zero_byte_fallback) ... ok
+test_changed_binary_is_rejected_without_decoder_execution (test_hrtc_reference.HrtcReferenceContracts.test_changed_binary_is_rejected_without_decoder_execution) ... ok
+test_decoder_requires_exact_full_output_size (test_hrtc_reference.HrtcReferenceContracts.test_decoder_requires_exact_full_output_size) ... ok
+test_each_frozen_profile_keeps_every_vertex_clock_and_face (test_hrtc_reference.HrtcReferenceContracts.test_each_frozen_profile_keeps_every_vertex_clock_and_face) ... ok
+test_frame_major_binary_double_transport_and_full_decoder_settings (test_hrtc_reference.HrtcReferenceContracts.test_frame_major_binary_double_transport_and_full_decoder_settings) ... ok
+test_malformed_archived_shape_and_settings_fail_before_decoder (test_hrtc_reference.HrtcReferenceContracts.test_malformed_archived_shape_and_settings_fail_before_decoder) ... ok
+test_nonfinite_or_hidden_source_is_rejected_before_author_execution (test_hrtc_reference.HrtcReferenceContracts.test_nonfinite_or_hidden_source_is_rejected_before_author_execution) ... ok
+test_workspace_and_unknown_profile_reject_before_author_execution (test_hrtc_reference.HrtcReferenceContracts.test_workspace_and_unknown_profile_reject_before_author_execution) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.046s
+
+OK
+
+Worker: test_knot_allocation.py
+test_all_policies_share_quantization_payload_and_minimal_zstd3_framing (test_knot_allocation.KnotAllocationContracts.test_all_policies_share_quantization_payload_and_minimal_zstd3_framing) ... ok
+test_byte_dp_minimizes_preentropy_objective_not_post_zstd_size (test_knot_allocation.KnotAllocationContracts.test_byte_dp_minimizes_preentropy_objective_not_post_zstd_size) ... ok
+test_every_profile_preserves_all_float32_samples_times_and_u32_ids (test_knot_allocation.KnotAllocationContracts.test_every_profile_preserves_all_float32_samples_times_and_u32_ids) ... ok
+test_final_decoded_float32_error_is_authoritative (test_knot_allocation.KnotAllocationContracts.test_final_decoded_float32_error_is_authoritative) ... ok
+test_malformed_metadata_descriptors_and_identities_are_rejected (test_knot_allocation.KnotAllocationContracts.test_malformed_metadata_descriptors_and_identities_are_rejected) ... ok
+test_shape_budget_dtype_time_ids_and_nonfinite_source_are_preflighted (test_knot_allocation.KnotAllocationContracts.test_shape_budget_dtype_time_ids_and_nonfinite_source_are_preflighted) ... ok
+test_singletons_constants_and_wide_integer_controls (test_knot_allocation.KnotAllocationContracts.test_singletons_constants_and_wide_integer_controls) ... ok
+test_source_free_decode_needs_no_encoder_or_source_audit (test_knot_allocation.KnotAllocationContracts.test_source_free_decode_needs_no_encoder_or_source_audit) ... ok
+test_uniform_never_calls_temporal_encode_or_dp (test_knot_allocation.KnotAllocationContracts.test_uniform_never_calls_temporal_encode_or_dp) ... ok
+test_uniform_tests_every_integer_step_and_minimizes_bytes_not_span_count (test_knot_allocation.KnotAllocationContracts.test_uniform_tests_every_integer_step_and_minimizes_bytes_not_span_count) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.237s
+
+OK
+
+Worker: test_mdz_models.py
+test_all_profiles_roundtrip_complete_identity_and_byte_accounting (test_mdz_models.MdzModelContracts.test_all_profiles_roundtrip_complete_identity_and_byte_accounting) ... ok
+test_author_failure_and_deadline_do_not_produce_a_fallback (test_mdz_models.MdzModelContracts.test_author_failure_and_deadline_do_not_produce_a_fallback) ... ok
+test_bad_model_settings_and_numerical_descriptors_reject_before_author (test_mdz_models.MdzModelContracts.test_bad_model_settings_and_numerical_descriptors_reject_before_author) ... ok
+test_bad_outer_metadata_descriptors_and_binary_reject_before_author (test_mdz_models.MdzModelContracts.test_bad_outer_metadata_descriptors_and_binary_reject_before_author) ... ok
+test_float32_residual_rounding_requires_final_original_source_audit (test_mdz_models.MdzModelContracts.test_float32_residual_rounding_requires_final_original_source_audit) ... ok
+test_input_profile_commit_and_workspace_fail_before_fitting_or_author (test_mdz_models.MdzModelContracts.test_input_profile_commit_and_workspace_fail_before_fitting_or_author) ... ok
+test_lattice_handles_planar_and_constant_seeds (test_mdz_models.MdzModelContracts.test_lattice_handles_planar_and_constant_seeds) ... ok
+test_lowrank_factor_shapes_types_and_frozen_sketch_settings (test_mdz_models.MdzModelContracts.test_lowrank_factor_shapes_types_and_frozen_sketch_settings) ... ok
+test_lowrank_is_deterministic_and_svd_has_at_most_eight_rows (test_mdz_models.MdzModelContracts.test_lowrank_is_deterministic_and_svd_has_at_most_eight_rows) ... ok
+test_nested_residual_identity_is_validated_before_author (test_mdz_models.MdzModelContracts.test_nested_residual_identity_is_validated_before_author) ... ok
+test_outer_original_xyz_audit_rejects_wrong_correction (test_mdz_models.MdzModelContracts.test_outer_original_xyz_audit_rejects_wrong_correction) ... ok
+test_residual_is_based_on_saved_model_and_fresh_decode_needs_no_fit (test_mdz_models.MdzModelContracts.test_residual_is_based_on_saved_model_and_fresh_decode_needs_no_fit) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.251s
+
+OK
+
+Worker: test_mdz_ordered.py
+test_author_failure_and_outer_deadline_propagate_without_fallback (test_mdz_ordered.OrderedMdzContracts.test_author_failure_and_outer_deadline_propagate_without_fallback) ... ok
+test_bad_permutation_rejects_before_any_author_process (test_mdz_ordered.OrderedMdzContracts.test_bad_permutation_rejects_before_any_author_process) ... ok
+test_both_profiles_restore_exact_original_vertex_and_face_identity (test_mdz_ordered.OrderedMdzContracts.test_both_profiles_restore_exact_original_vertex_and_face_identity) ... ok
+test_extra_arrays_and_compressed_wrappers_reject_before_author (test_mdz_ordered.OrderedMdzContracts.test_extra_arrays_and_compressed_wrappers_reject_before_author) ... ok
+test_input_and_workspace_preflight_reject_before_author (test_mdz_ordered.OrderedMdzContracts.test_input_and_workspace_preflight_reject_before_author) ... ok
+test_outer_original_order_error_audit_is_independent (test_mdz_ordered.OrderedMdzContracts.test_outer_original_order_error_audit_is_independent) ... ok
+test_real_native_orderers_are_used_without_changing_coverage (test_mdz_ordered.OrderedMdzContracts.test_real_native_orderers_are_used_without_changing_coverage) ... ok
+test_wrapper_and_inner_settings_must_agree_before_author_launch (test_mdz_ordered.OrderedMdzContracts.test_wrapper_and_inner_settings_must_agree_before_author_launch) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.067s
+
+OK
+
+Worker: test_mdz_ordered_models.py
+test_actual_morton_orderer_and_source_free_decoder_do_not_refit_original (test_mdz_ordered_models.OrderedModelMdzContracts.test_actual_morton_orderer_and_source_free_decoder_do_not_refit_original) ... ok
+test_budgets_invalid_input_profile_and_commit_preflight_before_fitting (test_mdz_ordered_models.OrderedModelMdzContracts.test_budgets_invalid_input_profile_and_commit_preflight_before_fitting) ... ok
+test_extra_arrays_and_compressed_outer_payloads_are_rejected (test_mdz_ordered_models.OrderedModelMdzContracts.test_extra_arrays_and_compressed_outer_payloads_are_rejected) ... ok
+test_failures_and_whole_deadline_propagate_without_fallback (test_mdz_ordered_models.OrderedModelMdzContracts.test_failures_and_whole_deadline_propagate_without_fallback) ... ok
+test_fixed_composition_orders_original_field_then_fits_lattice_and_restores_ids (test_mdz_ordered_models.OrderedModelMdzContracts.test_fixed_composition_orders_original_field_then_fits_lattice_and_restores_ids) ... ok
+test_fresh_original_order_audit_rejects_bad_reconstruction (test_mdz_ordered_models.OrderedModelMdzContracts.test_fresh_original_order_audit_rejects_bad_reconstruction) ... ok
+test_nested_profile_epsilon_binary_and_shape_identities_reject_before_author (test_mdz_ordered_models.OrderedModelMdzContracts.test_nested_profile_epsilon_binary_and_shape_identities_reject_before_author) ... ok
+test_permutation_domain_and_dtype_are_validated_before_author (test_mdz_ordered_models.OrderedModelMdzContracts.test_permutation_domain_and_dtype_are_validated_before_author) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.231s
+
+OK
+
+Worker: test_mdz_pipeline.py
+test_all_failures_have_no_winner (test_mdz_pipeline.PortfolioContracts.test_all_failures_have_no_winner) ... ok
+test_byte_tie_keeps_direct_mdz (test_mdz_pipeline.PortfolioContracts.test_byte_tie_keeps_direct_mdz) ... ok
+test_combined_decoder_dispatch_uses_its_archived_mode (test_mdz_pipeline.PortfolioContracts.test_combined_decoder_dispatch_uses_its_archived_mode) ... ok
+test_combined_mode_competes_with_all_existing_members (test_mdz_pipeline.PortfolioContracts.test_combined_mode_competes_with_all_existing_members) ... ok
+test_complete_archive_bytes_choose_model_and_keep_all_evidence (test_mdz_pipeline.PortfolioContracts.test_complete_archive_bytes_choose_model_and_keep_all_evidence) ... ok
+test_external_archive_cannot_be_mislabeled_native (test_mdz_pipeline.PortfolioContracts.test_external_archive_cannot_be_mislabeled_native) ... ok
+test_invalid_profiles_are_rejected (test_mdz_pipeline.PortfolioContracts.test_invalid_profiles_are_rejected) ... ok
+test_malformed_metadata_cannot_dispatch_a_decoder (test_mdz_pipeline.PortfolioContracts.test_malformed_metadata_cannot_dispatch_a_decoder) ... ok
+test_malformed_metadata_is_a_rejected_optional_witness (test_mdz_pipeline.PortfolioContracts.test_malformed_metadata_is_a_rejected_optional_witness) ... ok
+test_model_failure_remains_visible_and_direct_witness_survives (test_mdz_pipeline.PortfolioContracts.test_model_failure_remains_visible_and_direct_witness_survives) ... ok
+test_native_decoder_dispatch_needs_no_external_binary (test_mdz_pipeline.PortfolioContracts.test_native_decoder_dispatch_needs_no_external_binary) ... ok
+test_native_witness_is_audited_and_can_win (test_mdz_pipeline.PortfolioContracts.test_native_witness_is_audited_and_can_win) ... ok
+test_timeout_does_not_publish_a_partial_tournament (test_mdz_pipeline.PortfolioContracts.test_timeout_does_not_publish_a_partial_tournament) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.040s
+
+OK
+
+Worker: test_mdz_reference.py
+test_author_failure_and_deadline_do_not_fall_back_to_native (test_mdz_reference.MdzReferenceContracts.test_author_failure_and_deadline_do_not_fall_back_to_native) ... ok
+test_binary_identity_and_archived_settings_checked_before_author (test_mdz_reference.MdzReferenceContracts.test_binary_identity_and_archived_settings_checked_before_author) ... ok
+test_complete_archives_roundtrip_both_profiles_without_source (test_mdz_reference.MdzReferenceContracts.test_complete_archives_roundtrip_both_profiles_without_source) ... ok
+test_complete_container_and_descriptor_budgets_are_enforced (test_mdz_reference.MdzReferenceContracts.test_complete_container_and_descriptor_budgets_are_enforced) ... ok
+test_fresh_float32_xyz_error_audit_rejects_bad_decoder (test_mdz_reference.MdzReferenceContracts.test_fresh_float32_xyz_error_audit_rejects_bad_decoder) ... ok
+test_invalid_source_limits_profile_and_commit_fail_before_launch (test_mdz_reference.MdzReferenceContracts.test_invalid_source_limits_profile_and_commit_fail_before_launch) ... ok
+test_wrong_decoder_size_or_nonfinite_values_fail (test_mdz_reference.MdzReferenceContracts.test_wrong_decoder_size_or_nonfinite_values_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+OK
+
+Worker: test_mesh_agent.py
+test_fresh_decode_is_the_error_certificate (test_mesh_agent.MeshCandidateContracts.test_fresh_decode_is_the_error_certificate) ... ok
+test_invalid_inputs_and_workspace_fail_before_encoder (test_mesh_agent.MeshCandidateContracts.test_invalid_inputs_and_workspace_fail_before_encoder) ... ok
+test_native_and_graph_complete_mesh_roundtrips_preserve_identity (test_mesh_agent.MeshCandidateContracts.test_native_and_graph_complete_mesh_roundtrips_preserve_identity) ... ok
+test_quality_and_resource_arguments_cannot_be_overridden (test_mesh_agent.MeshCandidateContracts.test_quality_and_resource_arguments_cannot_be_overridden) ... ok
+test_cli_publishes_audited_archive_and_refuses_existing_output (test_mesh_agent.MeshCliContracts.test_cli_publishes_audited_archive_and_refuses_existing_output) ... ok
+test_full_field_trials_and_exact_byte_ties_keep_first (test_mesh_agent.MeshSelectionContracts.test_full_field_trials_and_exact_byte_ties_keep_first) ... ok
+test_rejections_are_preserved_and_partial_bytes_never_win (test_mesh_agent.MeshSelectionContracts.test_rejections_are_preserved_and_partial_bytes_never_win) ... ok
+test_timeout_discards_earlier_winner_and_records_attempt (test_mesh_agent.MeshSelectionContracts.test_timeout_discards_earlier_winner_and_records_attempt) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 16.287s
+
+OK
+
+Worker: test_mesh_archive.py
+test_atomic_publication_refuses_existing_and_rolls_back_owned_files (test_mesh_archive.MeshArchiveContracts.test_atomic_publication_refuses_existing_and_rolls_back_owned_files) ... ok
+test_corruption_truncation_and_header_identity_rejected (test_mesh_archive.MeshArchiveContracts.test_corruption_truncation_and_header_identity_rejected) ... ok
+test_full_roundtrip_restores_exact_topology_times_dtype_and_every_vertex (test_mesh_archive.MeshArchiveContracts.test_full_roundtrip_restores_exact_topology_times_dtype_and_every_vertex) ... ok
+test_invalid_topology_and_budget_rejected (test_mesh_archive.MeshArchiveContracts.test_invalid_topology_and_budget_rejected) ... ok
+test_malformed_json_identity_is_rejected_before_shape_allocation (test_mesh_archive.MeshArchiveContracts.test_malformed_json_identity_is_rejected_before_shape_allocation) ... ok
+test_missing_observation_cannot_become_a_surface_vertex (test_mesh_archive.MeshArchiveContracts.test_missing_observation_cannot_become_a_surface_vertex) ... ok
+test_native_batch_larger_than_field_is_valid (test_mesh_archive.MeshArchiveContracts.test_native_batch_larger_than_field_is_valid) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.044s
+
+OK
+
+Worker: test_mesh_graph.py
+test_bfs_components_and_isolated_vertices_keep_original_ids (test_mesh_graph.MeshGraphContracts.test_bfs_components_and_isolated_vertices_keep_original_ids) ... ok
+test_corrupt_tree_integer_transform_origin_and_metadata_rejected (test_mesh_graph.MeshGraphContracts.test_corrupt_tree_integer_transform_origin_and_metadata_rejected) ... ok
+test_float32_float64_both_temporal_orders_nonuniform_times (test_mesh_graph.MeshGraphContracts.test_float32_float64_both_temporal_orders_nonuniform_times) ... ok
+test_huge_metadata_and_decompression_padding_rejected_before_unpack (test_mesh_graph.MeshGraphContracts.test_huge_metadata_and_decompression_padding_rejected_before_unpack) ... ok
+test_invalid_source_visibility_dtype_times_faces_and_options (test_mesh_graph.MeshGraphContracts.test_invalid_source_visibility_dtype_times_faces_and_options) ... ok
+test_repeated_encoding_is_byte_identical (test_mesh_graph.MeshGraphContracts.test_repeated_encoding_is_byte_identical) ... ok
+test_smallest_complete_packet_includes_raw_and_topology_witness (test_mesh_graph.MeshGraphContracts.test_smallest_complete_packet_includes_raw_and_topology_witness) ... ok
+test_unsafe_range_and_tiny_tolerance_retain_exact_raw_coordinates (test_mesh_graph.MeshGraphContracts.test_unsafe_range_and_tiny_tolerance_retain_exact_raw_coordinates) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.052s
+
+OK
+
+Worker: test_mesh_metrics.py
+test_area_weighted_mean_differs_from_unweighted_percentile (test_mesh_metrics.MeshMetricContracts.test_area_weighted_mean_differs_from_unweighted_percentile) ... ok
+test_collinear_faces_are_counted_and_normals_are_undefined (test_mesh_metrics.MeshMetricContracts.test_collinear_faces_are_counted_and_normals_are_undefined) ... ok
+test_frame_chunks_do_not_change_pooled_metrics (test_mesh_metrics.MeshMetricContracts.test_frame_chunks_do_not_change_pooled_metrics) ... ok
+test_identity_and_translation_have_zero_normal_change (test_mesh_metrics.MeshMetricContracts.test_identity_and_translation_have_zero_normal_change) ... ok
+test_invalid_shape_dtype_faces_and_time_rejected (test_mesh_metrics.MeshMetricContracts.test_invalid_shape_dtype_faces_and_time_rejected) ... ok
+test_inverted_triangle_counts_normal_flips (test_mesh_metrics.MeshMetricContracts.test_inverted_triangle_counts_normal_flips) ... ok
+test_noncontiguous_and_mixed_float_inputs_are_audited_without_silent_cast (test_mesh_metrics.MeshMetricContracts.test_noncontiguous_and_mixed_float_inputs_are_audited_without_silent_cast) ... ok
+test_nonfinite_and_unrepresentable_float64_geometry_rejected (test_mesh_metrics.MeshMetricContracts.test_nonfinite_and_unrepresentable_float64_geometry_rejected) ... ok
+test_quarter_turn_has_independently_known_normal_angle (test_mesh_metrics.MeshMetricContracts.test_quarter_turn_has_independently_known_normal_angle) ... ok
+test_repeated_vertex_indices_are_degenerate_not_missing_identities (test_mesh_metrics.MeshMetricContracts.test_repeated_vertex_indices_are_degenerate_not_missing_identities) ... ok
+test_smaller_chunks_respect_workspace_without_changing_metrics (test_mesh_metrics.MeshMetricContracts.test_smaller_chunks_respect_workspace_without_changing_metrics) ... ok
+test_workspace_guard_runs_before_quantile_allocation (test_mesh_metrics.MeshMetricContracts.test_workspace_guard_runs_before_quantile_allocation) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.012s
+
+OK
+
+Worker: test_mesh_preflight.py
+test_cli_archive_link_failure_rolls_back_summary_and_keeps_failure_evidence (test_mesh_preflight.MeshBundlePublicationContracts.test_cli_archive_link_failure_rolls_back_summary_and_keeps_failure_evidence) ... ok
+test_example_rolls_back_arrays_if_metadata_cannot_publish (test_mesh_preflight.MeshBundlePublicationContracts.test_example_rolls_back_arrays_if_metadata_cannot_publish) ... ok
+test_export_rolls_back_preview_if_report_cannot_publish (test_mesh_preflight.MeshBundlePublicationContracts.test_export_rolls_back_preview_if_report_cannot_publish) ... ok
+test_native_framing_receives_callers_workspace (test_mesh_preflight.MeshPreflightContracts.test_native_framing_receives_callers_workspace) ... ok
+test_outer_identity_and_inflated_payload_fail_before_unpack (test_mesh_preflight.MeshPreflightContracts.test_outer_identity_and_inflated_payload_fail_before_unpack) ... ok
+test_topology_schema_and_claimed_array_size_fail_before_nested_unpack (test_mesh_preflight.MeshPreflightContracts.test_topology_schema_and_claimed_array_size_fail_before_nested_unpack) ... ok
+test_wrong_native_packet_identity_never_reaches_decoder (test_mesh_preflight.MeshPreflightContracts.test_wrong_native_packet_identity_never_reaches_decoder) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.064s
+
+OK
+
+Worker: test_mixpiece_reference.py
+test_both_layouts_roundtrip_all_positions_clock_faces_and_complete_bytes (test_mixpiece_reference.MixPieceContracts.test_both_layouts_roundtrip_all_positions_clock_faces_and_complete_bytes) ... ok
+test_decoder_artifact_bytes_and_archived_dependency_identity_are_checked (test_mixpiece_reference.MixPieceContracts.test_decoder_artifact_bytes_and_archived_dependency_identity_are_checked) ... ok
+test_extra_arrays_compressed_outer_and_dependency_path_escape_reject (test_mixpiece_reference.MixPieceContracts.test_extra_arrays_compressed_outer_and_dependency_path_escape_reject) ... ok
+test_independent_original_float32_xyz_audit_rejects_bad_decoder (test_mixpiece_reference.MixPieceContracts.test_independent_original_float32_xyz_audit_rejects_bad_decoder) ... ok
+test_input_budget_quantization_range_and_profile_reject_before_author (test_mixpiece_reference.MixPieceContracts.test_input_budget_quantization_range_and_profile_reject_before_author) ... ok
+test_native_failure_and_whole_deadline_never_produce_a_fallback (test_mixpiece_reference.MixPieceContracts.test_native_failure_and_whole_deadline_never_produce_a_fallback) ... ok
+test_outer_metadata_and_native_dimensions_reject_before_decoder_launch (test_mixpiece_reference.MixPieceContracts.test_outer_metadata_and_native_dimensions_reject_before_decoder_launch) ... ok
+test_wrong_output_size_and_float32_cast_overflow_reject (test_mixpiece_reference.MixPieceContracts.test_wrong_output_size_and_float32_cast_overflow_reject) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.052s
+
+OK
+
+Worker: test_pfpl_reference.py
+test_actual_fresh_float32_euclidean_error_is_authoritative (test_pfpl_reference.ReferenceContracts.test_actual_fresh_float32_euclidean_error_is_authoritative) ... ok
+test_all_frozen_profiles_preserve_xyz_clock_faces_and_count_native_files (test_pfpl_reference.ReferenceContracts.test_all_frozen_profiles_preserve_xyz_clock_faces_and_count_native_files) ... ok
+test_effective_f32_bound_never_rounds_up (test_pfpl_reference.ReferenceContracts.test_effective_f32_bound_never_rounds_up) ... ok
+test_inputs_workspace_profile_and_changed_binary_reject (test_pfpl_reference.ReferenceContracts.test_inputs_workspace_profile_and_changed_binary_reject) ... ok
+test_malformed_method_quality_shape_and_native_header_fail_before_author (test_pfpl_reference.ReferenceContracts.test_malformed_method_quality_shape_and_native_header_fail_before_author) ... ok
+test_truncated_output_and_author_failure_have_no_fallback (test_pfpl_reference.ReferenceContracts.test_truncated_output_and_author_failure_have_no_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.040s
+
+OK
+
+Worker: test_player_build.py
+test_bad_demo_is_rejected_before_output_creation (test_player_build.PlayerBuild.test_bad_demo_is_rejected_before_output_creation) ... ok
+test_embedded_preview_and_standalone_are_identical (test_player_build.PlayerBuild.test_embedded_preview_and_standalone_are_identical) ... ok
+test_inline_module_and_css_are_offline_and_repeatable (test_player_build.PlayerBuild.test_inline_module_and_css_are_offline_and_repeatable) ... ok
+test_missing_module_is_rejected (test_player_build.PlayerBuild.test_missing_module_is_rejected) ... ok
+test_source_and_ancestor_outputs_are_protected (test_player_build.PlayerBuild.test_source_and_ancestor_outputs_are_protected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.010s
+
+OK
+
+Worker: test_rigid_groups.py
+test_all_invalid_and_singleton (test_rigid_groups.RigidGroups.test_all_invalid_and_singleton) ... ok
+test_corrupt_model_and_packet (test_rigid_groups.RigidGroups.test_corrupt_model_and_packet) ... ok
+test_default_rigid_plus_grouped_sparse_residual (test_rigid_groups.RigidGroups.test_default_rigid_plus_grouped_sparse_residual) ... ok
+test_deterministic_bounded_groups (test_rigid_groups.RigidGroups.test_deterministic_bounded_groups) ... ok
+test_distance_invariant_three_object_proposal (test_rigid_groups.RigidGroups.test_distance_invariant_three_object_proposal) ... ok
+test_extreme_coordinates_fall_back_safely (test_rigid_groups.RigidGroups.test_extreme_coordinates_fall_back_safely) ... ok
+test_gaps_empty_tracks_and_restore_order (test_rigid_groups.RigidGroups.test_gaps_empty_tracks_and_restore_order) ... ok
+test_opposing_groups_remove_residual (test_rigid_groups.RigidGroups.test_opposing_groups_remove_residual) ... ok
+test_ordering_variants_preserve_every_track (test_rigid_groups.RigidGroups.test_ordering_variants_preserve_every_track) ... ok
+test_proper_rotation_validation (test_rigid_groups.RigidGroups.test_proper_rotation_validation) ... ok
+test_resource_preflight_and_options (test_rigid_groups.RigidGroups.test_resource_preflight_and_options) ... ok
+test_rotating_translating_2d_and_3d (test_rigid_groups.RigidGroups.test_rotating_translating_2d_and_3d) ... ok
+test_temporal_model_complete_packet_gain (test_rigid_groups.RigidGroups.test_temporal_model_complete_packet_gain) ... ok
+test_temporal_model_metadata_and_projection (test_rigid_groups.RigidGroups.test_temporal_model_metadata_and_projection) ... ok
+
+----------------------------------------------------------------------
+Ran 14 tests in 1.792s
+
+OK
+
+Worker: test_round2_codecs.py
+test_duplicate_candidates_and_missing_calibration_rejected (test_round2_codecs.Round2PolicyContracts.test_duplicate_candidates_and_missing_calibration_rejected) ... ok
+test_failed_attempt_is_charged_and_not_selected (test_round2_codecs.Round2PolicyContracts.test_failed_attempt_is_charged_and_not_selected) ... ok
+test_policy_ignores_evaluation_scores (test_round2_codecs.Round2PolicyContracts.test_policy_ignores_evaluation_scores) ... ok
+test_replay_rejects_retuned_profile (test_round2_codecs.Round2PolicyContracts.test_replay_rejects_retuned_profile) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK
+
+Worker: test_round2_knots.py
+test_aggregate_never_credits_missing_duplicate_or_failed_evaluation_rows (test_round2_knots.FrozenKnotPilotContracts.test_aggregate_never_credits_missing_duplicate_or_failed_evaluation_rows) ... ok
+test_duplicate_clip_source_or_changed_hash_selected_ids_and_window_are_rejected (test_round2_knots.FrozenKnotPilotContracts.test_duplicate_clip_source_or_changed_hash_selected_ids_and_window_are_rejected) ... ok
+test_frozen_hash_recipe_and_plan_have_exact_split_profile_ratio_coverage (test_round2_knots.FrozenKnotPilotContracts.test_frozen_hash_recipe_and_plan_have_exact_split_profile_ratio_coverage) ... ok
+test_independent_original_f32_audit_catches_identity_clock_dtype_and_error (test_round2_knots.FrozenKnotPilotContracts.test_independent_original_f32_audit_catches_identity_clock_dtype_and_error) ... ok
+test_pilot_arrays_preserve_nonzero_original_times_and_unsorted_ids (test_round2_knots.FrozenKnotPilotContracts.test_pilot_arrays_preserve_nonzero_original_times_and_unsorted_ids) ... ok
+test_rms_is_sample_weighted_and_other_profiles_or_splits_do_not_leak (test_round2_knots.FrozenKnotPilotContracts.test_rms_is_sample_weighted_and_other_profiles_or_splits_do_not_leak) ... ok
+test_validation_supplement_only_repeats_completed_endpoint_rejections (test_round2_knots.FrozenKnotPilotContracts.test_validation_supplement_only_repeats_completed_endpoint_rejections) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.045s
+
+OK
+
+Worker: test_search_dedup.py
+test_absolute_and_auto_layout_do_not_alias (test_search_dedup.SearchDedupContracts.test_absolute_and_auto_layout_do_not_alias) ... ok
+test_boolean_option_does_not_alias_a_valid_numeric_option (test_search_dedup.SearchDedupContracts.test_boolean_option_does_not_alias_a_valid_numeric_option) ... ok
+test_cyclic_custom_options_bypass_cache_without_changing_legacy_acceptance (test_search_dedup.SearchDedupContracts.test_cyclic_custom_options_bypass_cache_without_changing_legacy_acceptance) ... ok
+test_default_options_and_explicit_defaults_share_success (test_search_dedup.SearchDedupContracts.test_default_options_and_explicit_defaults_share_success) ... ok
+test_direct_leaf_has_no_search_hash_and_matches_packet (test_search_dedup.SearchDedupContracts.test_direct_leaf_has_no_search_hash_and_matches_packet) ... ok
+test_escaped_unicode_and_large_integer_options_bypass_before_json_scratch (test_search_dedup.SearchDedupContracts.test_escaped_unicode_and_large_integer_options_bypass_before_json_scratch) ... ok
+test_execution_limit_excludes_hits_and_aborts_selection (test_search_dedup.SearchDedupContracts.test_execution_limit_excludes_hits_and_aborts_selection) ... ok
+test_failed_leaf_trace_is_visible_and_timeout_propagates (test_search_dedup.SearchDedupContracts.test_failed_leaf_trace_is_visible_and_timeout_propagates) ... ok
+test_mutable_float_convertible_object_clock_bypasses_pointer_hashes (test_search_dedup.SearchDedupContracts.test_mutable_float_convertible_object_clock_bypasses_pointer_hashes) ... ok
+test_mutable_inputs_and_exact_resource_dtype_options_are_keys (test_search_dedup.SearchDedupContracts.test_mutable_inputs_and_exact_resource_dtype_options_are_keys) ... ok
+test_no_room_preflight_preserves_original_call_and_eviction (test_search_dedup.SearchDedupContracts.test_no_room_preflight_preserves_original_call_and_eviction) ... ok
+test_nonboolean_verify_is_not_a_validation_bypass (test_search_dedup.SearchDedupContracts.test_nonboolean_verify_is_not_a_validation_bypass) ... ok
+test_selection_dedup_preserves_outer_fresh_audits_and_bytes (test_search_dedup.SearchDedupContracts.test_selection_dedup_preserves_outer_fresh_audits_and_bytes) ... ok
+test_source_mutation_during_production_is_not_cached (test_search_dedup.SearchDedupContracts.test_source_mutation_during_production_is_not_cached) ... ok
+test_tiny_cache_and_truncated_ledger_recompute_without_byte_changes (test_search_dedup.SearchDedupContracts.test_tiny_cache_and_truncated_ledger_recompute_without_byte_changes) ... ok
+test_unverified_result_requires_upgrade_or_outer_audit (test_search_dedup.SearchDedupContracts.test_unverified_result_requires_upgrade_or_outer_audit) ... ok
+test_wide_float_clock_keeps_legacy_conversion_without_cache (test_search_dedup.SearchDedupContracts.test_wide_float_clock_keeps_legacy_conversion_without_cache) ... ok
+test_wide_noncontiguous_dtype_bypasses_before_nditer (test_search_dedup.SearchDedupContracts.test_wide_noncontiguous_dtype_bypasses_before_nditer) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.473s
+
+OK
+
+Worker: test_shared_contracts.py
+test_domains_remain_distinct_and_descriptions_cannot_mutate_registry (test_shared_contracts.SharedContractTests.test_domains_remain_distinct_and_descriptions_cannot_mutate_registry) ... ok
+test_explicit_loss_budget_and_retained_counts_survive_compact_projection (test_shared_contracts.SharedContractTests.test_explicit_loss_budget_and_retained_counts_survive_compact_projection) ... ok
+test_failed_null_metrics_have_default_scope_and_malformed_metrics_are_rejected (test_shared_contracts.SharedContractTests.test_failed_null_metrics_have_default_scope_and_malformed_metrics_are_rejected) ... ok
+test_leaf_trial_budget_is_distinct_from_wall_timeout (test_shared_contracts.SharedContractTests.test_leaf_trial_budget_is_distinct_from_wall_timeout) ... ok
+test_legacy_retained_scope_does_not_invent_a_zero_drop_budget (test_shared_contracts.SharedContractTests.test_legacy_retained_scope_does_not_invent_a_zero_drop_budget) ... ok
+test_legacy_rss_alias_requires_explicit_individual_process_scope (test_shared_contracts.SharedContractTests.test_legacy_rss_alias_requires_explicit_individual_process_scope) ... ok
+test_packet_aggregation_and_explicit_coverage_budget_are_not_erased (test_shared_contracts.SharedContractTests.test_packet_aggregation_and_explicit_coverage_budget_are_not_erased) ... ok
+test_partial_bytes_cannot_be_credited_to_failure (test_shared_contracts.SharedContractTests.test_partial_bytes_cannot_be_credited_to_failure) ... ok
+test_projection_preserves_legacy_and_uses_complete_generic_packet_bytes (test_shared_contracts.SharedContractTests.test_projection_preserves_legacy_and_uses_complete_generic_packet_bytes) ... ok
+test_runtime_message_evidence_is_not_a_blanket_runtime_error_classification (test_shared_contracts.SharedContractTests.test_runtime_message_evidence_is_not_a_blanket_runtime_error_classification) ... ok
+test_supervisor_timeout_keeps_unknown_cpu_and_original_error (test_shared_contracts.SharedContractTests.test_supervisor_timeout_keeps_unknown_cpu_and_original_error) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.002s
+
+OK
+
+Worker: test_shared_runtime.py
+test_deadline_exit_race_is_reaped_and_cannot_publish_a_pass (test_shared_runtime.SharedRuntimeTests.test_deadline_exit_race_is_reaped_and_cannot_publish_a_pass) ... ok
+test_imports_do_not_load_numeric_or_author_backends (test_shared_runtime.SharedRuntimeTests.test_imports_do_not_load_numeric_or_author_backends) ... ok
+test_nonzero_exit_invalidates_a_previously_written_pass (test_shared_runtime.SharedRuntimeTests.test_nonzero_exit_invalidates_a_previously_written_pass) ... ok
+test_policy_cannot_silently_mutate_or_accept_invalid_resource_numbers (test_shared_runtime.SharedRuntimeTests.test_policy_cannot_silently_mutate_or_accept_invalid_resource_numbers) ... ok
+test_reference_policy_retains_actual_child_caps_and_engine_label (test_shared_runtime.SharedRuntimeTests.test_reference_policy_retains_actual_child_caps_and_engine_label) ... ok
+test_timeout_kills_worker_and_its_grandchild_and_records_unknown_cpu (test_shared_runtime.SharedRuntimeTests.test_timeout_kills_worker_and_its_grandchild_and_records_unknown_cpu) ... ok
+test_worker_usage_added_only_explicitly_by_worker (test_shared_runtime.SharedRuntimeTests.test_worker_usage_added_only_explicitly_by_worker) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 1.239s
+
+OK
+
+Worker: test_shared_transport.py
+test_input_policies_keep_different_workspace_and_source_bound_contracts (test_shared_transport.SharedTransportTests.test_input_policies_keep_different_workspace_and_source_bound_contracts) ... ok
+test_original_identity_and_clock (test_shared_transport.SharedTransportTests.test_original_identity_and_clock) ... ok
+test_original_metadata_variants_stay_distinct (test_shared_transport.SharedTransportTests.test_original_metadata_variants_stay_distinct) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK
+
+Worker: test_spatial_anchors.py
+test_all_invalid_and_extreme_explicit_raw_paths (test_spatial_anchors.SpatialAnchorContracts.test_all_invalid_and_extreme_explicit_raw_paths) ... ok
+test_bounded_search_and_workspace_inputs (test_spatial_anchors.SpatialAnchorContracts.test_bounded_search_and_workspace_inputs) ... ok
+test_common_translation_is_shared_at_irregular_times (test_spatial_anchors.SpatialAnchorContracts.test_common_translation_is_shared_at_irregular_times) ... ok
+test_first_visible_alignment_is_exactly_decoder_derivable (test_spatial_anchors.SpatialAnchorContracts.test_first_visible_alignment_is_exactly_decoder_derivable) ... ok
+test_independent_blocks_and_parallel_packet_identity (test_spatial_anchors.SpatialAnchorContracts.test_independent_blocks_and_parallel_packet_identity) ... TBB Warning: The number of workers is currently limited to 0. The request for 1 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+ok
+test_malformed_mapping_is_rejected (test_spatial_anchors.SpatialAnchorContracts.test_malformed_mapping_is_rejected) ... ok
+test_seed_quantization_is_part_of_actual_predictor (test_spatial_anchors.SpatialAnchorContracts.test_seed_quantization_is_part_of_actual_predictor) ... ok
+test_tiny_block_header_budget_rejects_before_fitting_or_unpacking (test_spatial_anchors.SpatialAnchorContracts.test_tiny_block_header_budget_rejects_before_fitting_or_unpacking) ... ok
+test_two_motion_layers_blend_gaps_and_singletons (test_spatial_anchors.SpatialAnchorContracts.test_two_motion_layers_blend_gaps_and_singletons) ... ok
+test_wrong_nested_seed_shape_is_rejected_before_float_expansion (test_spatial_anchors.SpatialAnchorContracts.test_wrong_nested_seed_shape_is_rejected_before_float_expansion) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.267s
+
+OK
+
+Worker: test_spatial_basis.py
+test_coherent_rank_two_compresses_temporal_basis_and_omits_residuals (test_spatial_basis.SpatialBasisContracts.test_coherent_rank_two_compresses_temporal_basis_and_omits_residuals) ... ok
+test_correlated_field_with_sparse_independent_noise (test_spatial_basis.SpatialBasisContracts.test_correlated_field_with_sparse_independent_noise) ... ok
+test_corrupt_model_controls_weights_and_block_layout_rejected (test_spatial_basis.SpatialBasisContracts.test_corrupt_model_controls_weights_and_block_layout_rejected) ... ok
+test_discontinuous_object_motion_and_independent_tracks (test_spatial_basis.SpatialBasisContracts.test_discontinuous_object_motion_and_independent_tracks) ... ok
+test_extremes_stationary_and_empty_visibility (test_spatial_basis.SpatialBasisContracts.test_extremes_stationary_and_empty_visibility) ... ok
+test_first_visibility_alignment_irregular_times_and_gaps (test_spatial_basis.SpatialBasisContracts.test_first_visibility_alignment_irregular_times_and_gaps) ... ok
+test_one_and_eight_threads_produce_identical_packets (test_spatial_basis.SpatialBasisContracts.test_one_and_eight_threads_produce_identical_packets) ... TBB Warning: The number of workers is currently limited to 0. The request for 7 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+ok
+test_one_svd_per_block_and_bounded_trial_grid (test_spatial_basis.SpatialBasisContracts.test_one_svd_per_block_and_bounded_trial_grid) ... ok
+test_residual_uses_quantized_weights_and_decoded_basis (test_spatial_basis.SpatialBasisContracts.test_residual_uses_quantized_weights_and_decoded_basis) ... ok
+test_resource_and_option_guards_precede_svd (test_spatial_basis.SpatialBasisContracts.test_resource_and_option_guards_precede_svd) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.503s
+
+OK
+
+Worker: test_spatiotemporal_api.py
+test_auto_returns_actual_smallest_tested_packet (test_spatiotemporal_api.ComposedAPI.test_auto_returns_actual_smallest_tested_packet) ... ok
+test_float32_cast_margin_and_gaps_for_all_hybrids (test_spatiotemporal_api.ComposedAPI.test_float32_cast_margin_and_gaps_for_all_hybrids) ... ok
+test_oversized_model_cap_can_fall_back_to_delta (test_spatiotemporal_api.ComposedAPI.test_oversized_model_cap_can_fall_back_to_delta) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.456s
+
+OK
+
+Worker: test_spatiotemporal_contracts.py
+test_nonfinite_predictor_uses_original_values_not_raw_residual (test_spatiotemporal_contracts.ComposedResidualContracts.test_nonfinite_predictor_uses_original_values_not_raw_residual) ... ok
+test_overflowing_residual_uses_exact_original_fallback (test_spatiotemporal_contracts.ComposedResidualContracts.test_overflowing_residual_uses_exact_original_fallback) ... ok
+test_quantized_predictor_error_is_corrected_before_source_cast (test_spatiotemporal_contracts.ComposedResidualContracts.test_quantized_predictor_error_is_corrected_before_source_cast) ... ok
+test_zero_residual_preserves_missing_tracks_and_isolated_samples (test_spatiotemporal_contracts.ComposedResidualContracts.test_zero_residual_preserves_missing_tracks_and_isolated_samples) ... ok
+test_auto_recursion_and_excessive_workers_fail_before_dispatch (test_spatiotemporal_contracts.HybridLayoutAndSelectionContracts.test_auto_recursion_and_excessive_workers_fail_before_dispatch) ... ok
+test_auto_returns_actual_minimum_packet_and_audits_every_trial (test_spatiotemporal_contracts.HybridLayoutAndSelectionContracts.test_auto_returns_actual_minimum_packet_and_audits_every_trial) ... ok
+test_block_order_and_offset_tampering_rejected (test_spatiotemporal_contracts.HybridLayoutAndSelectionContracts.test_block_order_and_offset_tampering_rejected) ... ok
+test_huge_forged_shape_rejected_before_output_allocation (test_spatiotemporal_contracts.HybridLayoutAndSelectionContracts.test_huge_forged_shape_rejected_before_output_allocation) ... ok
+test_seed_shape_tampering_rejected_before_float_conversion (test_spatiotemporal_contracts.HybridLayoutAndSelectionContracts.test_seed_shape_tampering_rejected_before_float_conversion) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.022s
+
+OK
+
+Worker: test_spatiotemporal_data.py
+test_fifteen_synthetics_include_coherence_and_adversarial_masks (test_spatiotemporal_data.FreshHoldoutContracts.test_fifteen_synthetics_include_coherence_and_adversarial_masks) ... ok
+test_gate_rejects_wrong_selection_or_non_calibration_freeze (test_spatiotemporal_data.FreshHoldoutContracts.test_gate_rejects_wrong_selection_or_non_calibration_freeze) ... ok
+test_holdout_gate_checks_calibration_selection_methods_and_options (test_spatiotemporal_data.FreshHoldoutContracts.test_holdout_gate_checks_calibration_selection_methods_and_options) ... ok
+test_new_names_exclude_every_previous_partition_and_nested_duplicates (test_spatiotemporal_data.FreshHoldoutContracts.test_new_names_exclude_every_previous_partition_and_nested_duplicates) ... ok
+test_prepared_byte_identity_is_checked_before_reading (test_spatiotemporal_data.FreshHoldoutContracts.test_prepared_byte_identity_is_checked_before_reading) ... ok
+test_selection_cannot_silently_change_after_freeze (test_spatiotemporal_data.FreshHoldoutContracts.test_selection_cannot_silently_change_after_freeze) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.065s
+
+OK
+
+Worker: test_spatiotemporal_harness.py
+test_auto_label_cannot_fake_sharing_when_packet_is_old_predictor (test_spatiotemporal_harness.AcceptanceHarnessContracts.test_auto_label_cannot_fake_sharing_when_packet_is_old_predictor) ... ok
+test_exact_ten_percent_boundary_requires_real_shared_mode (test_spatiotemporal_harness.AcceptanceHarnessContracts.test_exact_ten_percent_boundary_requires_real_shared_mode) ... ok
+test_freeze_binds_options_and_missing_reports_cannot_pass (test_spatiotemporal_harness.AcceptanceHarnessContracts.test_freeze_binds_options_and_missing_reports_cannot_pass) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.010s
+
+OK
+
+Worker: test_spatiotemporal_report.py
+test_missing_baseline_or_duplicate_profile_does_not_create_false_gain (test_spatiotemporal_report.SpatiotemporalReportContracts.test_missing_baseline_or_duplicate_profile_does_not_create_false_gain) ... ok
+test_strong_oracle_sums_best_old_packet_per_clip (test_spatiotemporal_report.SpatiotemporalReportContracts.test_strong_oracle_sums_best_old_packet_per_clip) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+OK
+
+Worker: test_sperr_reference.py
+test_actual_fresh_float32_euclidean_error_is_authoritative (test_sperr_reference.ReferenceContracts.test_actual_fresh_float32_euclidean_error_is_authoritative) ... ok
+test_all_frozen_profiles_preserve_xyz_clock_faces_and_count_native_files (test_sperr_reference.ReferenceContracts.test_all_frozen_profiles_preserve_xyz_clock_faces_and_count_native_files) ... ok
+test_inputs_workspace_profile_and_changed_binary_reject (test_sperr_reference.ReferenceContracts.test_inputs_workspace_profile_and_changed_binary_reject) ... ok
+test_malformed_method_quality_shape_and_native_header_fail_before_author (test_sperr_reference.ReferenceContracts.test_malformed_method_quality_shape_and_native_header_fail_before_author) ... ok
+test_truncated_output_and_author_failure_have_no_fallback (test_sperr_reference.ReferenceContracts.test_truncated_output_and_author_failure_have_no_fallback) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.044s
+
+OK
+
+Worker: test_temporal_layout.py
+test_actual_grouped_motion_and_plas_packets_recover_original_ids (test_temporal_layout.TemporalLayoutContracts.test_actual_grouped_motion_and_plas_packets_recover_original_ids) ... ok
+test_actual_source_dtypes_irregular_time_and_gaps (test_temporal_layout.TemporalLayoutContracts.test_actual_source_dtypes_irregular_time_and_gaps) ... ok
+test_all_degrees_run_resets_and_extra_fields (test_temporal_layout.TemporalLayoutContracts.test_all_degrees_run_resets_and_extra_fields) ... ok
+test_allocation_limit_precedes_inverse_shuffle (test_temporal_layout.TemporalLayoutContracts.test_allocation_limit_precedes_inverse_shuffle) ... ok
+test_delta_inverse_checks_cumulative_overflow_and_original_width (test_temporal_layout.TemporalLayoutContracts.test_delta_inverse_checks_cumulative_overflow_and_original_width) ... ok
+test_empty_all_invalid_and_singleton_runs (test_temporal_layout.TemporalLayoutContracts.test_empty_all_invalid_and_singleton_runs) ... ok
+test_extremes_in_separate_runs_do_not_disable_delta (test_temporal_layout.TemporalLayoutContracts.test_extremes_in_separate_runs_do_not_disable_delta) ... ok
+test_grouped_spatial_run_seeds_use_previous_first_not_previous_last (test_temporal_layout.TemporalLayoutContracts.test_grouped_spatial_run_seeds_use_previous_first_not_previous_last) ... ok
+test_int64_difference_overflow_omits_delta_only (test_temporal_layout.TemporalLayoutContracts.test_int64_difference_overflow_omits_delta_only) ... ok
+test_layout_metadata_and_shuffled_sizes_are_checked (test_temporal_layout.TemporalLayoutContracts.test_layout_metadata_and_shuffled_sizes_are_checked) ... ok
+test_native_validation_rejects_malformed_partition_before_transform (test_temporal_layout.TemporalLayoutContracts.test_native_validation_rejects_malformed_partition_before_transform) ... ok
+test_noncontiguous_controls_roundtrip (test_temporal_layout.TemporalLayoutContracts.test_noncontiguous_controls_roundtrip) ... ok
+test_raw_fallback_passes_unchanged_both_source_dtypes (test_temporal_layout.TemporalLayoutContracts.test_raw_fallback_passes_unchanged_both_source_dtypes) ... ok
+test_spatial_seed_prefix_overflow_is_rejected_before_run_integration (test_temporal_layout.TemporalLayoutContracts.test_spatial_seed_prefix_overflow_is_rejected_before_run_integration) ... ok
+test_spatial_seed_subtraction_overflow_omits_only_spatial_variants (test_temporal_layout.TemporalLayoutContracts.test_spatial_seed_subtraction_overflow_omits_only_spatial_variants) ... ok
+test_wide_differences_and_wide_absolute_controls_remain_exact (test_temporal_layout.TemporalLayoutContracts.test_wide_differences_and_wide_absolute_controls_remain_exact) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.221s
+
+OK
+
+Worker: test_trajectory_analysis.py
+test_different_code_versions_are_not_combined_into_one_score (test_trajectory_analysis.AnalysisContracts.test_different_code_versions_are_not_combined_into_one_score) ... ok
+test_failure_and_duplicate_are_ineligible_and_retained (test_trajectory_analysis.AnalysisContracts.test_failure_and_duplicate_are_ineligible_and_retained) ... ok
+test_methods_with_different_sources_or_raw_sizes_cannot_be_ranked (test_trajectory_analysis.AnalysisContracts.test_methods_with_different_sources_or_raw_sizes_cannot_be_ranked) ... ok
+test_missing_fingerprint_and_partial_flags_are_detected (test_trajectory_analysis.AnalysisContracts.test_missing_fingerprint_and_partial_flags_are_detected) ... ok
+test_parallel_requires_exact_packet_sha_and_equal_work (test_trajectory_analysis.AnalysisContracts.test_parallel_requires_exact_packet_sha_and_equal_work) ... ok
+test_ratio_is_sum_of_bytes_not_mean_of_ratios (test_trajectory_analysis.AnalysisContracts.test_ratio_is_sum_of_bytes_not_mean_of_ratios) ... ok
+test_full_split_uses_sum_of_per_clip_medians_and_twenty_rows (test_trajectory_analysis.RepeatedReportContracts.test_full_split_uses_sum_of_per_clip_medians_and_twenty_rows) ... ok
+test_incomplete_changed_or_bad_median_is_rejected (test_trajectory_analysis.RepeatedReportContracts.test_incomplete_changed_or_bad_median_is_rejected) ... ok
+test_one_declared_clip_remains_supported_and_labeled (test_trajectory_analysis.RepeatedReportContracts.test_one_declared_clip_remains_supported_and_labeled) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.004s
+
+OK
+
+Worker: test_trajectory_api.py
+test_all_missing_and_single_sample (test_trajectory_api.TrajectoryAPI.test_all_missing_and_single_sample) ... ok
+test_budget_rejected_before_backend (test_trajectory_api.TrajectoryAPI.test_budget_rejected_before_backend) ... ok
+test_descriptor_tricks_rejected (test_trajectory_api.TrajectoryAPI.test_descriptor_tricks_rejected) ... ok
+test_integer_overflow_and_tiny_error_raw_fallback (test_trajectory_api.TrajectoryAPI.test_integer_overflow_and_tiny_error_raw_fallback) ... ok
+test_invalid_inputs (test_trajectory_api.TrajectoryAPI.test_invalid_inputs) ... ok
+test_packet_deterministic (test_trajectory_api.TrajectoryAPI.test_packet_deterministic) ... ok
+test_payload_corruption_and_size_cap (test_trajectory_api.TrajectoryAPI.test_payload_corruption_and_size_cap) ... ok
+test_predictive_roundtrips_and_common_metadata (test_trajectory_api.TrajectoryAPI.test_predictive_roundtrips_and_common_metadata) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.073s
+
+OK
+
+Worker: test_trajectory_baseline_runner.py
+test_aggregate_matches_method_ratio_and_evaluation_split (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_aggregate_matches_method_ratio_and_evaluation_split) ... ok
+test_aggregate_never_reports_partial_failed_duplicate_or_wrong_id_totals (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_aggregate_never_reports_partial_failed_duplicate_or_wrong_id_totals) ... ok
+test_codec_selection_is_independent_and_evaluation_cannot_fill_calibration (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_codec_selection_is_independent_and_evaluation_cannot_fill_calibration) ... ok
+test_distinct_known_ids_and_unique_profile_rows_are_required (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_distinct_known_ids_and_unique_profile_rows_are_required) ... ok
+test_one_missing_failed_or_budget_limited_clip_excludes_profile (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_one_missing_failed_or_budget_limited_clip_excludes_profile) ... ok
+test_only_positive_integer_complete_archive_claims_are_accepted (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_only_positive_integer_complete_archive_claims_are_accepted) ... ok
+test_pooled_complete_bytes_determine_selection_not_clip_wins (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_pooled_complete_bytes_determine_selection_not_clip_wins) ... ok
+test_ties_use_frozen_profile_order_not_row_order (test_trajectory_baseline_runner.TrajectoryBaselineRunnerContracts.test_ties_use_frozen_profile_order_not_row_order) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK
+
+Worker: test_trajectory_cli.py
+test_streamed_roundtrip_and_unrelated_partial (test_trajectory_cli.StreamingCLI.test_streamed_roundtrip_and_unrelated_partial) ... ok
+test_truncated_archive_does_not_publish (test_trajectory_cli.StreamingCLI.test_truncated_archive_does_not_publish) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.272s
+
+OK
+
+Worker: test_trajectory_coverage.py
+test_both_source_dtypes_visibility_gaps_and_source_identity (test_trajectory_coverage.CoverageContracts.test_both_source_dtypes_visibility_gaps_and_source_identity) ... ok
+test_complete_packet_witness_prevents_losing_coverage_for_more_bytes (test_trajectory_coverage.CoverageContracts.test_complete_packet_witness_prevents_losing_coverage_for_more_bytes) ... ok
+test_fraction_inputs_and_all_invalid_source_rejected (test_trajectory_coverage.CoverageContracts.test_fraction_inputs_and_all_invalid_source_rejected) ... ok
+test_high_complexity_priority_and_complete_tiles_preserved (test_trajectory_coverage.CoverageContracts.test_high_complexity_priority_and_complete_tiles_preserved) ... ok
+test_inner_packet_time_mask_dtype_budget_and_nesting_checked (test_trajectory_coverage.CoverageContracts.test_inner_packet_time_mask_dtype_budget_and_nesting_checked) ... ok
+test_mask_id_padding_and_summary_corruption_rejected (test_trajectory_coverage.CoverageContracts.test_mask_id_padding_and_summary_corruption_rejected) ... ok
+test_no_square_action_returns_original_packet_unchanged (test_trajectory_coverage.CoverageContracts.test_no_square_action_returns_original_packet_unchanged) ... ok
+test_public_api_encode_decode_preserves_covered_mask (test_trajectory_coverage.CoverageContracts.test_public_api_encode_decode_preserves_covered_mask) ... ok
+test_real_plas_subset_packet_and_retained_error_scope (test_trajectory_coverage.CoverageContracts.test_real_plas_subset_packet_and_retained_error_scope) ... ok
+test_streaming_cli_retains_original_rows_and_exports_covered_mask (test_trajectory_coverage.CoverageContracts.test_streaming_cli_retains_original_rows_and_exports_covered_mask) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 6.371s
+
+OK
+
+Worker: test_trajectory_datasets.py
+test_binary_visibility_is_validated (test_trajectory_datasets.DatasetContracts.test_binary_visibility_is_validated) ... ok
+test_kubric_last_channel_is_exact_visibility_not_z (test_trajectory_datasets.DatasetContracts.test_kubric_last_channel_is_exact_visibility_not_z) ... ok
+test_name_only_selection_excludes_nested_duplicates_and_is_frozen (test_trajectory_datasets.DatasetContracts.test_name_only_selection_excludes_nested_duplicates_and_is_frozen) ... ok
+test_prepared_case_roundtrip_and_identity_check (test_trajectory_datasets.DatasetContracts.test_prepared_case_roundtrip_and_identity_check) ... ok
+test_synthetic_cases_are_deterministic_and_include_hard_mask_runs (test_trajectory_datasets.DatasetContracts.test_synthetic_cases_are_deterministic_and_include_hard_mask_runs) ... ok
+test_tap_transposes_numeric_keys_without_loading_object_images (test_trajectory_datasets.DatasetContracts.test_tap_transposes_numeric_keys_without_loading_object_images) ... ok
+test_visible_nonfinite_fails_instead_of_dropping_sample (test_trajectory_datasets.DatasetContracts.test_visible_nonfinite_fails_instead_of_dropping_sample) ... ok
+test_cli_smoke_has_real_packet_bytes_and_partial_label (test_trajectory_datasets.RunnerContracts.test_cli_smoke_has_real_packet_bytes_and_partial_label) ... ok
+test_failed_measurement_not_hidden_in_aggregates (test_trajectory_datasets.RunnerContracts.test_failed_measurement_not_hidden_in_aggregates) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.200s
+
+OK
+
+Worker: test_trajectory_ordering.py
+test_all_invalid_and_extreme_finite_are_safe (test_trajectory_ordering.TrajectoryOrdering.test_all_invalid_and_extreme_finite_are_safe) ... ok
+test_budget_preflight_before_descriptor_allocation (test_trajectory_ordering.TrajectoryOrdering.test_budget_preflight_before_descriptor_allocation) ... ok
+test_deterministic_fixed_permutation_preserves_odd_tail_and_gaps (test_trajectory_ordering.TrajectoryOrdering.test_deterministic_fixed_permutation_preserves_odd_tail_and_gaps) ... ok
+test_exact_complexity_buckets_no_hidden_drop (test_trajectory_ordering.TrajectoryOrdering.test_exact_complexity_buckets_no_hidden_drop) ... ok
+test_invalid_arguments_and_visible_nonfinite (test_trajectory_ordering.TrajectoryOrdering.test_invalid_arguments_and_visible_nonfinite) ... ok
+test_maximum_tile_and_single_frame (test_trajectory_ordering.TrajectoryOrdering.test_maximum_tile_and_single_frame) ... ok
+test_morton_baseline_matches_existing_for_ordinary_valid_input (test_trajectory_ordering.TrajectoryOrdering.test_morton_baseline_matches_existing_for_ordinary_valid_input) ... ok
+test_nonsquare_tile_and_zero_pass_budget (test_trajectory_ordering.TrajectoryOrdering.test_nonsquare_tile_and_zero_pass_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.057s
+
+OK
+
+Worker: test_trajectory_player.py
+test_absolute_request_deadline_propagates (test_trajectory_player.NativePlayer.test_absolute_request_deadline_propagates) ... ok
+test_corrupt_packet_checksum_and_nonfinite_float32_preview_rejected (test_trajectory_player.NativePlayer.test_corrupt_packet_checksum_and_nonfinite_float32_preview_rejected) ... ok
+test_coverage_survives_preview_and_is_not_confused_with_invisibility (test_trajectory_player.NativePlayer.test_coverage_survives_preview_and_is_not_confused_with_invisibility) ... ok
+test_failed_upload_and_native_oversize_preflight_leave_no_spool (test_trajectory_player.NativePlayer.test_failed_upload_and_native_oversize_preflight_leave_no_spool) ... ok
+test_index_malformed_lengths_packet_limit_and_mutation_rejected (test_trajectory_player.NativePlayer.test_index_malformed_lengths_packet_limit_and_mutation_rejected) ... ok
+test_preview_positions_and_track_count_are_hard_capped (test_trajectory_player.NativePlayer.test_preview_positions_and_track_count_are_hard_capped) ... ok
+test_registry_bounded_listing_upload_spool_and_display_name (test_trajectory_player.NativePlayer.test_registry_bounded_listing_upload_spool_and_display_name) ... ok
+test_seek_index_and_preview_restore_global_ids_masks_times_and_dtype (test_trajectory_player.NativePlayer.test_seek_index_and_preview_restore_global_ids_masks_times_and_dtype) ... ok
+test_local_listing_packet_and_static_assets (test_trajectory_player.PlayerHTTP.test_local_listing_packet_and_static_assets) ... ok
+test_origin_host_and_fixed_upload_lengths (test_trajectory_player.PlayerHTTP.test_origin_host_and_fixed_upload_lengths) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.932s
+
+OK
+
+Worker: test_trajectory_predictive_extra.py
+test_adaptive_selects_distinct_orders_on_motion (test_trajectory_predictive_extra.ExtraPredictors.test_adaptive_selects_distinct_orders_on_motion) ... ok
+test_auto_records_trials_and_decodes_without_source (test_trajectory_predictive_extra.ExtraPredictors.test_auto_records_trials_and_decodes_without_source) ... ok
+test_corrupt_modes_and_shuffled_byte_shape_rejected (test_trajectory_predictive_extra.ExtraPredictors.test_corrupt_modes_and_shuffled_byte_shape_rejected) ... ok
+test_missing_and_isolated_large_original_dtype_rounding (test_trajectory_predictive_extra.ExtraPredictors.test_missing_and_isolated_large_original_dtype_rounding) ... ok
+test_resource_guard_precedes_quantization (test_trajectory_predictive_extra.ExtraPredictors.test_resource_guard_precedes_quantization) ... ok
+test_shuffle_exactly_matches_shared_delta2 (test_trajectory_predictive_extra.ExtraPredictors.test_shuffle_exactly_matches_shared_delta2) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.011s
+
+OK
+
+Worker: test_trajectory_safety.py
+test_100k_tracks_streamed_in_small_and_large_batches (test_trajectory_safety.TrajectorySafety.test_100k_tracks_streamed_in_small_and_large_batches) ... ok
+test_audit_large_finite_errors_avoids_squared_overflow (test_trajectory_safety.TrajectorySafety.test_audit_large_finite_errors_avoids_squared_overflow) ... ok
+test_checksum_includes_metadata (test_trajectory_safety.TrajectorySafety.test_checksum_includes_metadata) ... ok
+test_float32_rounding_and_large_integer_fallback (test_trajectory_safety.TrajectorySafety.test_float32_rounding_and_large_integer_fallback) ... ok
+test_known_size_zstd_bomb_checked_before_decompression (test_trajectory_safety.TrajectorySafety.test_known_size_zstd_bomb_checked_before_decompression) ... ok
+test_os_address_space_limit_rejects_oversized_allocation (test_trajectory_safety.TrajectorySafety.test_os_address_space_limit_rejects_oversized_allocation) ... ok
+test_os_cpu_limit_stops_runaway_child (test_trajectory_safety.TrajectorySafety.test_os_cpu_limit_stops_runaway_child) ... ok
+test_spatial_predictor_permutation_validated (test_trajectory_safety.TrajectorySafety.test_spatial_predictor_permutation_validated) ... ok
+test_three_gib_sparse_input_and_declared_output_do_not_map_whole_file (test_trajectory_safety.TrajectorySafety.test_three_gib_sparse_input_and_declared_output_do_not_map_whole_file) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 6.497s
+
+OK
+
+Worker: test_trajectory_storage.py
+test_archive_estimate_adds_framing_to_point_and_envelope (test_trajectory_storage.StorageInventoryTests.test_archive_estimate_adds_framing_to_point_and_envelope) ... ok
+test_archive_framing_matches_actual_magic_identity_and_partial_batch_prefixes (test_trajectory_storage.StorageInventoryTests.test_archive_framing_matches_actual_magic_identity_and_partial_batch_prefixes) ... ok
+test_broken_ancillary_member_is_recorded_without_discarding_numeric_field (test_trajectory_storage.StorageInventoryTests.test_broken_ancillary_member_is_recorded_without_discarding_numeric_field) ... ok
+test_broken_required_numeric_header_is_rejected (test_trajectory_storage.StorageInventoryTests.test_broken_required_numeric_header_is_rejected) ... ok
+test_direct_and_additional_nested_sources_are_both_sampled (test_trajectory_storage.StorageInventoryTests.test_direct_and_additional_nested_sources_are_both_sampled) ... ok
+test_extrapolation_is_pooled_and_envelope_is_not_confidence_interval (test_trajectory_storage.StorageInventoryTests.test_extrapolation_is_pooled_and_envelope_is_not_confidence_interval) ... ok
+test_filename_selection_is_permutation_invariant (test_trajectory_storage.StorageInventoryTests.test_filename_selection_is_permutation_invariant) ... ok
+test_kubric_third_channel_is_visibility_not_coordinate (test_trajectory_storage.StorageInventoryTests.test_kubric_third_channel_is_visibility_not_coordinate) ... ok
+test_numeric_header_does_not_need_array_body (test_trajectory_storage.StorageInventoryTests.test_numeric_header_does_not_need_array_body) ... ok
+test_object_coordinates_are_rejected_without_unpickling (test_trajectory_storage.StorageInventoryTests.test_object_coordinates_are_rejected_without_unpickling) ... ok
+test_stratum_estimates_use_population_coordinate_weights (test_trajectory_storage.StorageInventoryTests.test_stratum_estimates_use_population_coordinate_weights) ... ok
+test_zip_inventory_never_unpickles_ancillary_object_array (test_trajectory_storage.StorageInventoryTests.test_zip_inventory_never_unpickles_ancillary_object_array) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.009s
+
+OK
+
+Worker: test_trajectory_temporal.py
+test_actual_quantized_controls_and_source_dtype (test_trajectory_temporal.TemporalContracts.test_actual_quantized_controls_and_source_dtype) ... ok
+test_all_methods_on_irregular_polynomial_and_stops (test_trajectory_temporal.TemporalContracts.test_all_methods_on_irregular_polynomial_and_stops) ... ok
+test_corrupt_payloads_rejected (test_trajectory_temporal.TemporalContracts.test_corrupt_payloads_rejected) ... ok
+test_dp_cost_agrees_with_exhaustive_paths (test_trajectory_temporal.TemporalContracts.test_dp_cost_agrees_with_exhaustive_paths) ... ok
+test_dp_payload_dominates_its_greedy_witness (test_trajectory_temporal.TemporalContracts.test_dp_payload_dominates_its_greedy_witness) ... ok
+test_exact_cubic_compresses_one_span_in_actual_time (test_trajectory_temporal.TemporalContracts.test_exact_cubic_compresses_one_span_in_actual_time) ... ok
+test_explicit_resource_caps_reject_oversize_calls (test_trajectory_temporal.TemporalContracts.test_explicit_resource_caps_reject_oversize_calls) ... ok
+test_int64_and_raw_fallback_are_explicit (test_trajectory_temporal.TemporalContracts.test_int64_and_raw_fallback_are_explicit) ... ok
+test_invalid_inputs_rejected (test_trajectory_temporal.TemporalContracts.test_invalid_inputs_rejected) ... ok
+test_no_valid_samples_and_empty_dimensions (test_trajectory_temporal.TemporalContracts.test_no_valid_samples_and_empty_dimensions) ... ok
+test_parallel_chunking_is_byte_identical (test_trajectory_temporal.TemporalContracts.test_parallel_chunking_is_byte_identical) ... TBB Warning: The number of workers is currently limited to 0. The request for 7 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+ok
+test_run_offset_int64_overflow_cannot_reach_unchecked_kernel (test_trajectory_temporal.TemporalContracts.test_run_offset_int64_overflow_cannot_reach_unchecked_kernel) ... ok
+test_stationary_gaps_singletons_and_all_invalid (test_trajectory_temporal.TemporalContracts.test_stationary_gaps_singletons_and_all_invalid) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.220s
+
+OK
+
+Worker: test_trajectory_temporal_lp.py
+test_candidate_call_and_size_caps (test_trajectory_temporal_lp.TemporalLPPilot.test_candidate_call_and_size_caps) ... ok
+test_invalids_stationary_singletons_and_union (test_trajectory_temporal_lp.TemporalLPPilot.test_invalids_stationary_singletons_and_union) ... ok
+test_milp_scheduler_initialization_does_not_disable_lp_proposals (test_trajectory_temporal_lp.TemporalLPPilot.test_milp_scheduler_initialization_does_not_disable_lp_proposals) ... ok
+test_minimax_proposal_can_recover_a_cheaper_quadratic (test_trajectory_temporal_lp.TemporalLPPilot.test_minimax_proposal_can_recover_a_cheaper_quadratic) ... ok
+test_zero_lp_budget_preserves_base_array_bytes (test_trajectory_temporal_lp.TemporalLPPilot.test_zero_lp_budget_preserves_base_array_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.756s
+
+OK
+
+Worker: test_trajectory_transforms.py
+test_dct_decoder_rejects_corruption (test_trajectory_transforms.TransformCodecs.test_dct_decoder_rejects_corruption) ... ok
+test_dct_large_coordinates_and_extreme_fallback (test_trajectory_transforms.TransformCodecs.test_dct_large_coordinates_and_extreme_fallback) ... ok
+test_dct_long_run_uses_bounded_memory_path (test_trajectory_transforms.TransformCodecs.test_dct_long_run_uses_bounded_memory_path) ... ok
+test_dct_runs_missing_and_isolated (test_trajectory_transforms.TransformCodecs.test_dct_runs_missing_and_isolated) ... ok
+test_dct_smooth_and_noise_float32 (test_trajectory_transforms.TransformCodecs.test_dct_smooth_and_noise_float32) ... ok
+test_dct_stationary_and_irregular_samples (test_trajectory_transforms.TransformCodecs.test_dct_stationary_and_irregular_samples) ... ok
+test_pca_coherent_field (test_trajectory_transforms.TransformCodecs.test_pca_coherent_field) ... ok
+test_pca_extreme_steps_keep_finite_metadata_and_safe_fallback (test_trajectory_transforms.TransformCodecs.test_pca_extreme_steps_keep_finite_metadata_and_safe_fallback) ... ok
+test_pca_noisy_missing_repeated_large_float64 (test_trajectory_transforms.TransformCodecs.test_pca_noisy_missing_repeated_large_float64) ... ok
+test_pca_raw_fallback_is_explicit_and_corruption_fails (test_trajectory_transforms.TransformCodecs.test_pca_raw_fallback_is_explicit_and_corruption_fails) ... ok
+test_rejects_bad_inputs_and_unknown_method (test_trajectory_transforms.TransformCodecs.test_rejects_bad_inputs_and_unknown_method) ... ok
+test_resource_guards_fail_before_transform_allocation (test_trajectory_transforms.TransformCodecs.test_resource_guards_fail_before_transform_allocation) ... ok
+test_zfp_dependency_has_clear_error (test_trajectory_transforms.TransformCodecs.test_zfp_dependency_has_clear_error) ... ok
+test_zfp_embedded_shape_checked_before_native_allocation (test_trajectory_transforms.TransformCodecs.test_zfp_embedded_shape_checked_before_native_allocation) ... skipped 'optional zfpy unavailable'
+test_zfp_huge_coordinates_or_tiny_epsilon_falls_back_safely (test_trajectory_transforms.TransformCodecs.test_zfp_huge_coordinates_or_tiny_epsilon_falls_back_safely) ... skipped 'optional zfpy unavailable'
+test_zfp_methods_samples_and_visibility (test_trajectory_transforms.TransformCodecs.test_zfp_methods_samples_and_visibility) ... skipped 'optional zfpy unavailable'
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.030s
+
+OK (skipped=3)
+
+Worker: test_trajectory_zfp_tuned.py
+test_bounded_trials_all_dtypes_missing_and_large_coords (test_trajectory_zfp_tuned.AdaptiveZFP.test_bounded_trials_all_dtypes_missing_and_large_coords) ... skipped 'optional zfpy unavailable'
+test_inner_header_guard_and_resource_limit (test_trajectory_zfp_tuned.AdaptiveZFP.test_inner_header_guard_and_resource_limit) ... skipped 'optional zfpy unavailable'
+test_tuning_can_select_larger_factor_than_conservative_baseline (test_trajectory_zfp_tuned.AdaptiveZFP.test_tuning_can_select_larger_factor_than_conservative_baseline) ... skipped 'optional zfpy unavailable'
+test_underflow_and_overflow_tolerances_keep_finite_raw_fallback (test_trajectory_zfp_tuned.AdaptiveZFP.test_underflow_and_overflow_tolerances_keep_finite_raw_fallback) ... skipped 'optional zfpy unavailable'
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.000s
+
+OK (skipped=4)
+
+Isolated modules: 59; failed: 0

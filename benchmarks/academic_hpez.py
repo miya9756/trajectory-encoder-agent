@@ -6,6 +6,8 @@ reproduction. Layout is selected only on calibration. Native results stay frozen
 from __future__ import annotations
 import argparse,hashlib,json,math,os,resource,signal,subprocess,sys,time
 from pathlib import Path
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import MESH_CONTRACT
 ROOT=Path(__file__).resolve().parents[1]
 LAYOUTS=('planes-nt','planes-tn','joint-dnt')
 AUTHOR_COMMIT='a506cb0b1599f810c6f56e75edfdc418f9fd226f'
@@ -28,20 +30,10 @@ def dump(path,obj):
 def identity(value):return hashlib.sha256(json.dumps(value,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
 def limits(worker=False):
- os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
- soft=512<<20;hard=(1024 if worker else 2048)<<20
- old=resource.getrlimit(resource.RLIMIT_AS)[1]
- if old!=resource.RLIM_INFINITY:hard=min(hard,old)
- resource.setrlimit(resource.RLIMIT_AS,(min(soft,hard),hard))
- cpu=90 if worker else 120
- old=resource.getrlimit(resource.RLIMIT_CPU)[1]
- if old!=resource.RLIM_INFINITY:cpu=min(cpu,old)
- resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu))
- for name in ['OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','NUMEXPR_NUM_THREADS','OMP_THREAD_LIMIT']:os.environ[name]='1'
- os.environ['PYTHONDONTWRITEBYTECODE']='1'
+ return runtime.install_limits(worker,limits=LIMITS,parent_cpu_seconds=120)
 
 def source_hashes():
- files=[*sorted((ROOT/'trajectory_codec').glob('*.py')),ROOT/'trajectory_agent/mesh.py',
+ files=[*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').glob('*.py')),ROOT/'trajectory_agent/mesh.py',
         ROOT/'benchmarks/cloth_mesh.py',ROOT/'benchmarks/hpez_reference.py',Path(__file__).resolve()]
  return {str(p.relative_to(ROOT)):sha(p) for p in files}
 
@@ -60,16 +52,18 @@ def worker(request):
  from benchmarks.hpez_reference import encode_candidate
  import numpy as np
  q=json.loads(Path(request).read_text());out=Path(q['trial_dir']);sample=q['sample'];start=time.monotonic()
- before=source_hashes();assert before==q['source_sha256'],'Benchmark source changed'
+ phase='preflight';before=source_hashes();assert before==q['source_sha256'],'Benchmark source changed'
  try:
   _prepared_record(sample)
   x=np.load(sample['positions_path'],mmap_mode='r',allow_pickle=False)
   clock=np.load(sample['times_path'],allow_pickle=False);faces=np.load(sample['triangles_path'],allow_pickle=False)
+  phase='encode-decode-audit'
   blob,metrics=encode_candidate(x,clock,faces,q['epsilon'],binary=Path(q['binary']),layout=q['layout'],author_commit=AUTHOR_COMMIT,
    max_work_bytes=LIMITS['max_work_bytes'],wall_seconds=LIMITS['trial_wall_seconds']-2)
   assert metrics['max_error']<=q['epsilon'],'Fresh Euclidean audit failed'
   assert source_hashes()==before,'Benchmark source changed during trial'
   for name,key in [('X.npy','positions_path'),('times.npy','times_path'),('triangles.npy','triangles_path')]:assert sha(sample[key])==sample['prepared_files'][name]['sha256']
+  phase='artifact'
   target=out/'native.hpezm';assert not target.exists();target.write_bytes(blob)
   own=resource.getrusage(resource.RUSAGE_SELF);children=resource.getrusage(resource.RUSAGE_CHILDREN)
   row=dict(status='pass',complete_bytes=len(blob),archive_path=str(target),archive_sha256=hashlib.sha256(blob).hexdigest(),metrics=metrics,
@@ -79,26 +73,23 @@ def worker(request):
    source_sha256_before=before,source_sha256_after=source_hashes())
  except (Exception,) as error:
   row=dict(status='budget_failure' if isinstance(error,(MemoryError,TimeoutError)) else 'failed',complete_bytes=None,error_type=type(error).__name__,error=str(error),elapsed_seconds=time.monotonic()-start)
+ row=runtime.record_worker_result(row,contract_id=MESH_CONTRACT,phase=phase)
  dump(out/'result.json',row)
  return 0 if row['status']=='pass' else 2
 
 def run_trial(output,index,sample,ratio,layout,binary,sources,scale):
  name=f'{index:03d}-{sample["id"]}-{ratio:g}-{layout}';folder=output/'trials'/name;folder.mkdir(parents=True)
  request=dict(sample=sample,epsilon_ratio=ratio,epsilon=scale*ratio,layout=layout,binary=str(binary),source_sha256=sources,trial_dir=str(folder))
- dump(folder/'request.json',request);started=time.monotonic();p=None
- with (folder/'process.log').open('w') as log:
-  try:
-   p=subprocess.Popen([sys.executable,'-m','benchmarks.academic_hpez','--worker',str(folder/'request.json')],cwd=ROOT,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-   p.wait(timeout=LIMITS['trial_wall_seconds'])
-  except subprocess.TimeoutExpired:
-   os.killpg(p.pid,signal.SIGKILL);p.wait()
-  finally:
-   if p is not None and p.poll() is None:os.killpg(p.pid,signal.SIGKILL);p.wait()
+ dump(folder/'request.json',request);started=time.monotonic()
+ execution=runtime.execute_worker(folder,root=ROOT,worker_module='benchmarks.academic_hpez',wall_seconds=LIMITS['trial_wall_seconds'])
+ code=execution['returncode']
  if (folder/'result.json').is_file():row=json.loads((folder/'result.json').read_text())
- else:row=dict(status='budget_failure',complete_bytes=None,error=f'Worker exited {p.returncode} without a complete result')
- row.update(trial_id=name,sample_id=sample['id'],split=sample['split'],epsilon_ratio=ratio,epsilon=scale*ratio,layout=layout,process_wall_seconds=time.monotonic()-started,process_returncode=p.returncode)
- # A signalled/failed process cannot publish a winner even if a partial result exists.
- if p.returncode!=0 and row['status']=='pass':row.update(status='failed',complete_bytes=None,error='Process did not exit successfully')
+ else:row=dict(status='budget_failure',complete_bytes=None,error=f'Worker exited {code} without a complete result',resource_measurement_missing_reason='worker_exited_without_result')
+ row.update(trial_id=name,sample_id=sample['id'],split=sample['split'],epsilon_ratio=ratio,epsilon=scale*ratio,layout=layout,process_wall_seconds=time.monotonic()-started,process_returncode=code)
+ if execution['launch_error'] is not None:
+  error=execution['launch_error'];row.update(status='failed',complete_bytes=None,error_type=type(error).__name__,error=str(error),resource_measurement_missing_reason='worker_not_started')
+ row=runtime.supervise_result(row,returncode=code,timed_out=execution['timed_out'],has_result=(folder/'result.json').is_file(),nonzero_result_error='Process did not exit successfully')
+ row=runtime.attach_trial_result(row,contract_id=MESH_CONTRACT,origin='experiment-supervisor',phase='trial')
  dump(folder/'row.json',row);return row
 
 def run(args):

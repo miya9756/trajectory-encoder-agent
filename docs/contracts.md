@@ -1,0 +1,60 @@
+# Encoder contracts and module boundaries
+
+Every encoder is judged on decoded observations and complete storage under a declared resource budget. Capability discovery describes which interface can accept a request; a measured encode, fresh decode and source audit establish whether it succeeds.
+
+## Observation contracts
+
+| Contract ID | Observations and identity | Scope |
+| --- | --- | --- |
+| `points-observed-euclidean-v1` | 2D/3D float32/64 positions, shared canonical float64 clock, original row identities and visibility | Bounded packets; the generic CLI streams large fields |
+| `mesh-full-euclidean-v1` | Fully observed XYZ, original vertex order, clock and lossless fixed triangle connectivity | Bounded complete meshes; individual author references further restrict dtype and size |
+| `knot-pilot-euclidean-v1` | Selected original float32 XYZ tracks, exact clock and explicit original uint32 IDs | Declared small allocation windows; no full-field storage extrapolation |
+
+Epsilon is an absolute maximum Euclidean position error in source coordinate units, checked after decoding and casting back to the source dtype at every original observed time. A benchmark may derive epsilon from a bounding-box ratio; codecs still receive an absolute tolerance. Between-sample motion and derivatives require separate guarantees.
+
+Strict coverage is the default. The point workflow permits track removal only under an explicitly authorized nonzero budget. Preserve original visibility and retained IDs, return NaN for removed observations, and report track coverage and sample coverage separately. Mesh and knot interfaces retain all declared observations.
+
+Format validators retain their own structural requirements. For example, a decoder that defines clamping can validly answer timestamps beyond its first or last stored key. A common observation contract does not impose another format's key-placement rules; the full decoded-source audit remains required.
+
+## Complete storage and acceptance
+
+Count the complete decodable packet or archive: headers, clocks, masks, topology, permutations, models, dictionaries and nested streams needed by its decoder. Shared installed decoder software is outside per-archive storage; optional author archives record the required executable and dependency identities.
+
+Construct prediction residuals against serialized-and-decoded predictors. A candidate succeeds only after its complete packet passes the applicable identity, dtype, coverage and position-error checks. Failed or partial candidates have no winning complete-byte count. A sampled pilot certifies its samples; final encoding must audit every retained observation across the field.
+
+## Results and resource bounds
+
+`trajectory_common.contracts` defines the observation IDs and the additive `trajectory-trial-result-v1` projection. The generic pilot selector and migrated reference-study workers retain their existing fields and attach a `trial_result` with contract and observation scope, complete bytes, explicit coverage evidence, failure origin/phase/cause, and known or unknown resource measurements. Raw errors remain available. A missing CPU/RSS measurement stays null with a reason; a cap is not a measured peak. When a supervisor kills a worker after it wrote a result, preserve its reported snapshots separately and leave final CPU/RSS totals unknown.
+
+`max_work_bytes` governs the declared numerical workspace and bounded search storage. Process address-space limits also cover interpreter, JIT and native-library allocations. CLI actions and reference studies install hard limits before numerical imports. Library callers must install their own process limits. Every action has a finite candidate plan and deadline; a limit hit is evidence, not permission to raise the budget silently.
+
+## Capability discovery
+
+The static index imports no numerical runtime and does not probe optional packages or author executables:
+
+```bash
+python -m trajectory_agent capabilities --scope trajectory \
+  --dimensions 3 --dtype float32 --visibility gaps
+python -m trajectory_agent capabilities --describe trajectory/balanced
+python -m trajectory_agent capabilities --describe reference/sperr
+```
+
+Compact cards provide IDs, scope, maturity and compatibility. Detailed descriptions provide entry points, options, limits, dependencies and documentation. Scoped profile IDs such as `trajectory/balanced` and `mesh/balanced` distinguish the existing command meanings. Discovery preserves existing profile membership. Listing a reference or library-only experiment does not register it in a selector.
+
+## Module ownership
+
+| Module | Responsibility |
+| --- | --- |
+| `trajectory_common.capabilities` | Static discovery and scoped profile descriptions |
+| `trajectory_common.contracts` | Observation semantics and normalized result records |
+| `trajectory_common.reference_runtime` | Explicit per-engine budgets, subprocess execution and common input preflight |
+| `trajectory_common.reference_transport` | Common reference envelope and source-audit mechanics; adapters retain native format checks |
+| `trajectory_common.experiment_runtime` | Worker process groups, resource reporting, provenance helpers and trial records |
+| `trajectory_codec.search` | Bounded request-local search graph and reuse of exact successful witnesses |
+| `trajectory_codec` | Numerical representations, prediction, reversible layouts and archive codecs |
+| `trajectory_agent` | Inspection, finite policy selection, streaming application and full-field audit |
+| `benchmarks` | Frozen study plans, optional author adapters and experiment-specific analysis |
+
+Archive metadata must identify its decoder format. Incompatible format changes receive a new version/tag and explicit artifact regeneration; compatibility is useful but not a constraint on future development. Keep original benchmark records and code snapshots intact. Regenerated files receive new identities and are not represented as original measured witnesses. Refactors receive new source fingerprints and validation records.
+
+[Selection workflow](encoder-selection.md) · [Development and validation](development/README.md)

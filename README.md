@@ -41,6 +41,7 @@ For your own data, supply a C-order `.npy` array shaped `(tracks, frames, 2 or 3
 | --- | --- |
 | [Usage guide](docs/guides/README.md) | Installation, inputs, inspect/select/compress/decode, limits and outputs |
 | [Illustrated codec guide](docs/codec-guide/README.md) | LaTeX/PDF report, codec diagrams and agent flowchart |
+| [Contracts and capabilities](docs/contracts.md) | Input scopes, discovery, module ownership and trial-result semantics |
 | [Encoder selection](docs/encoder-selection.md) | Candidate profiles, audits, optional coverage loss and agent skill |
 | [Trajectory player](docs/trajectory-player.md) | Local archive viewer and portable offline previews |
 | [GrowFields demo](docs/demos/growfields/README.md) | WebGL spline playback, build commands and measured results |

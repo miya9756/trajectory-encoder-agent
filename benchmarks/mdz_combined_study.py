@@ -6,35 +6,39 @@ then uses all six already-seen evaluation clips at the three original bounds.
 from __future__ import annotations
 import argparse, fcntl, hashlib, json, math, os, resource, time
 from pathlib import Path
-from benchmarks import trajectory_baselines as base, mdz_hybrid_study as common
+from benchmarks import trajectory_baselines as base
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
 METHOD = "combined"
 PROFILE = "morton-lattice"
+LIMITS=dict(runtime.REFERENCE_LIMITS)
 
 
 def source_hashes():
-    result = common.source_hashes()
-    for name in ("benchmarks/mdz_ordered_models.py", "benchmarks/mdz_combined_study.py"):
+    result = base.source_hashes()
+    for name in ("benchmarks/mdz_models.py","benchmarks/mdz_ordered.py","benchmarks/mdz_pipeline.py","benchmarks/mdz_ordered_models.py", "benchmarks/mdz_combined_study.py"):
         result[name] = base.sha(ROOT/name)
     return result
 
 
 def worker(path):
-    common.limits(True)
+    runtime.install_limits(True,limits=LIMITS)
     from benchmarks.cloth_mesh import _prepared_record
     from benchmarks import mdz_ordered_models as codec
     import numpy as np
     q = json.loads(path.read_text()); out = Path(q["trial_dir"]); sample = q["sample"]
-    start = time.monotonic(); before = source_hashes()
+    start = time.monotonic(); before = source_hashes(); phase='preflight'
     try:
         if before != q["source_sha256"] or q["method"] != METHOD or q["profile"] != PROFILE: raise ValueError("Frozen configuration changed")
         _prepared_record(sample)
         x = np.load(sample["positions_path"], mmap_mode="r", allow_pickle=False)
         times = np.load(sample["times_path"], allow_pickle=False)
         faces = np.load(sample["triangles_path"], allow_pickle=False)
+        phase='encode-decode-audit'
         blob, metrics = codec.encode_candidate(x, times, faces, q["epsilon"], binary=Path(q["binary"]),
-            profile=PROFILE, author_commit=q["author_commit"], max_work_bytes=common.LIMITS["max_work_bytes"], wall_seconds=88)
+            profile=PROFILE, author_commit=q["author_commit"], max_work_bytes=LIMITS["max_work_bytes"], wall_seconds=88)
         if (not metrics.get("audit_passed") or not metrics.get("full_coverage")
                 or not math.isfinite(metrics["max_error"]) or metrics["max_error"] > q["epsilon"]
                 or metrics["complete_bytes"] != len(blob) or metrics["source_shape"] != list(x.shape)
@@ -42,6 +46,7 @@ def worker(path):
         if source_hashes() != before or base.sha(q["binary"]) != q["binary_sha256"]: raise ValueError("Source/binary changed during trial")
         for name, key in (("X.npy", "positions_path"), ("times.npy", "times_path"), ("triangles.npy", "triangles_path")):
             if base.sha(sample[key]) != sample["prepared_files"][name]["sha256"]: raise ValueError("Prepared source changed")
+        phase='artifact'
         target = out/"native.reference"; target.write_bytes(blob)
         own, child = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
         row = dict(status="pass", complete_bytes=len(blob), archive_path=str(target), archive_sha256=hashlib.sha256(blob).hexdigest(),
@@ -52,12 +57,13 @@ def worker(path):
     except Exception as error:
         row = dict(status="budget_failure" if isinstance(error, (MemoryError, TimeoutError)) else "failed", complete_bytes=None,
             error_type=type(error).__name__, error=str(error), elapsed_seconds=time.monotonic()-start)
+    row=runtime.record_worker_result(row,contract_id=MESH_CONTRACT,phase=phase)
     base.dump(out/"result.json", row)
     return 0 if row["status"] == "pass" else 2
 
 
 def run(args):
-    common.limits(); started = time.monotonic(); out = args.output_dir.resolve()
+    runtime.install_limits(limits=LIMITS); started = time.monotonic(); out = args.output_dir.resolve()
     if out.exists() and (not out.is_dir() or any(out.iterdir())): raise ValueError("Output must be new or empty")
     out.mkdir(parents=True, exist_ok=True)
     from benchmarks.cloth_mesh import _prepared_record, validate_manifest
@@ -88,7 +94,7 @@ def run(args):
     sources = source_hashes(); entry = dict(binary=str(binary), binary_sha256=digest, author_commit=mdz_reference.AUTHOR_COMMIT)
     protocol = dict(schema=1, data_manifest_sha256=base.sha(args.data_manifest), reference_study_sha256=base.sha(args.reference_study),
         hybrid_study_sha256=base.sha(args.hybrid_study), reference_native_evaluation_sha256=reference["protocol"]["native_evaluation_sha256"],
-        samples=samples, source_sha256=sources, limits=common.LIMITS, author_manifest_sha256=base.sha(args.mdz_author), **entry,
+        samples=samples, source_sha256=sources, limits=LIMITS, author_manifest_sha256=base.sha(args.mdz_author), **entry,
         profiles={METHOD:[PROFILE]}, modules={METHOD:"benchmarks.mdz_ordered_models"}, inner_mdz_profile="adp-full",
         calibration_epsilon_ratio=.0005, evaluation_epsilon_ratios=list(base.RATIOS),
         selection_rule="One fixed configuration; all three calibration clips must pass before evaluation; no profile tuning",
@@ -104,16 +110,16 @@ def run(args):
         report["aggregates"] = [base.aggregate(rows, samples, METHOD, q) for q in base.RATIOS]
         base.dump(out/"report.json", report)
     def perform(sample, ratio):
-        if time.monotonic()-started+90 > common.LIMITS["study_wall_seconds"]: raise TimeoutError("Cumulative study deadline")
-        if sum(p.stat().st_size for p in out.rglob("*") if p.is_file())+common.LIMITS["trial_disk_reserve_bytes"] > common.LIMITS["study_disk_cap_bytes"]: raise MemoryError("Study disk reserve exhausted")
+        if time.monotonic()-started+90 > LIMITS["study_wall_seconds"]: raise TimeoutError("Cumulative study deadline")
+        if sum(p.stat().st_size for p in out.rglob("*") if p.is_file())+LIMITS["trial_disk_reserve_bytes"] > LIMITS["study_disk_cap_bytes"]: raise MemoryError("Study disk reserve exhausted")
         if source_hashes() != sources or base.sha(binary) != digest: raise ValueError("Frozen source/binary changed")
         with base.LOCK.open("a") as lock:
             while True:
                 try: fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB); break
                 except BlockingIOError:
-                    if time.monotonic()-started+90 > common.LIMITS["study_wall_seconds"]: raise TimeoutError("Heavy-job lock deadline")
+                    if time.monotonic()-started+90 > LIMITS["study_wall_seconds"]: raise TimeoutError("Heavy-job lock deadline")
                     time.sleep(.2)
-            row = common.trial(out, len(rows), METHOD, PROFILE, sample, ratio, entry, sources, worker_module="benchmarks.mdz_combined_study")
+            row = runtime.run_trial(out, len(rows), METHOD, PROFILE, sample, ratio, entry, sources,root=ROOT,limits=LIMITS, worker_module="benchmarks.mdz_combined_study")
         rows.append(row); checkpoint()
         print(json.dumps(dict(trial=row["trial_id"], status=row["status"], bytes=row.get("complete_bytes"), wall=row["process_wall_seconds"])), flush=True)
     try:

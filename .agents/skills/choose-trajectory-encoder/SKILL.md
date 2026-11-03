@@ -1,22 +1,25 @@
 ---
 name: choose-trajectory-encoder
-description: Choose and apply a dense-trajectory encoder through bounded measured pilots, streaming compression and retained-source audits. Use for trajectory fields handled by this project, including explicit coverage budgets.
+description: Choose and apply a dense-trajectory encoder through compatible capability discovery, bounded measured pilots, streaming compression and retained-source audits. Includes explicitly authorized coverage budgets.
 ---
 
 # Choose a trajectory encoder
 
-Use this repository's inspect/select/compress workflow. It measures real encoders; it does not require an external LLM or API. Read [the selection guide](../../../docs/encoder-selection.md) for candidate profiles, evidence semantics and limits before interpreting a run.
+Use the repository's inspect/select/compress workflow. Read [shared contracts](../../../docs/contracts.md), then discover the compatible scope without loading numerical implementations:
 
-Establish the input's `(tracks, frames, 2 or 3)` shape, source coordinate units, timestamps, visibility, requested maximum position error and resource limits. Use `inspect` for a bounded summary. Descriptive rigidity or smoothness is a proposal signal, not a substitute for an encoder trial.
+```bash
+python -m trajectory_agent capabilities --scope trajectory
+python -m trajectory_agent capabilities --describe trajectory/balanced
+```
 
-Run a deterministic pilot with the user's epsilon and a finite profile. `balanced` is the default; choose `quick` for a smaller search budget or `thorough` when extra search is justified. Inspect the saved candidate methods/options, complete packet byte sums, fresh audits, times, coverage and failures. Compare the same pilot IDs and masks, and select only a passing result. Do not hide timing or coverage inside a claim of universally better compression.
+Establish shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Capability cards describe compatibility and dependencies; they do not certify runtime availability or a successful fit. Read the [selection guide](../../../docs/encoder-selection.md) for workflow details and the [mesh guide](../../../docs/demos/cloth/README.md) only for fully visible fixed-topology meshes. Generic and mesh profile names have distinct scopes.
 
-Pilot tile width changes header amortization and shared-model opportunities. CLI defaults request 256 tracks in 128-track pilot tiles, matching 128-track final batches where the 65,536-sample ceiling permits; direct library defaults are smaller. Set `--tile-tracks` near `--batch-tracks` within tile/resource bounds and inspect the saved packet-size mismatch warning. For a close decision, consider a separate bounded pilot; keep both evidence directories. Do not interpret a tolerance audit as proof of whole-field byte savings.
+Run a deterministic finite pilot at the requested epsilon. Keep the same original IDs, clocks and masks for all candidates. Match pilot packet width to final batch width where budgets permit; inspect the saved mismatch warning. Descriptive rigidity and smoothness propose candidates rather than replacing measured trials.
 
-Default to strict coverage. Enable a nonzero `drop_fraction` only when the user has explicitly allowed track removal. It limits nonempty tracks per batch, not visible samples. Report track and sample coverage separately and preserve the original visibility/retained-ID evidence. Removed coordinates remain NaN. A subset must beat the complete strict packet including its wrapper; unused drop budget is acceptable.
+Compare passing complete packet sums, decoded errors, coverage, actual search executions, cache hits, failures and cost. Nested Auto searches can reuse exact successful witnesses within a bounded request. Fresh outer audits and final full-field audits still apply. If detailed search evidence is truncated, retain its explicit completeness flag and counters.
 
-Use a fresh run directory; the CLI rejects nonempty ones. `compress` performs its own bounded selection and streams the chosen method/options across the full field. Require fresh audits of every final packet, collectively covering every retained original sample after source-dtype reconstruction, before archive publication. A pilot pass alone is insufficient. Keep the available decision, evidence, summary, failure and coverage artifacts with the result.
+Default to strict coverage. A nonzero drop budget requires explicit permission, limits nonempty tracks per batch, and requires separate track/sample coverage. Removed positions remain NaN with original visibility and retained IDs preserved. A subset must beat the complete strict witness including its wrapper; unused drop budget is acceptable.
 
-Respect explicit CPU, process-memory, workspace, pilot-sample, candidate and wall limits. Record a budget failure; do not silently enlarge the limits or load the whole field to rescue a candidate. Reduce a profile or batch only within the user's constraints. If no candidate passes, or the full-field audit fails, report an incomplete run with its evidence.
+Use fresh run/output paths and preserve decisions, summaries and failure evidence. `compress` performs its own selection and audits every final retained original observation. Record budget failures; do not load the whole field or silently raise limits to rescue a candidate. Failed bytes are null and unknown resource measurements stay unknown.
 
-For reproducibility distinguish the library's sampled fingerprint from the file CLI's streamed whole-file hashes. Record the actual candidate list and source identity. The bundled 12-clip report is historical codec evidence, not a new selector evaluation or a claim of optimality on the current field. A measured pilot winner remains a recommendation outside its sampled region.
+Record source, decoder, configuration and input identity. The library fingerprints its sampled pilot; the file CLI streams whole input hashes. Historical reports are codec evidence, not a new selector evaluation. Load relevant summaries first and raw evidence only when checking a specific claim or failure. No hosted model or API is required inside the compression loop.

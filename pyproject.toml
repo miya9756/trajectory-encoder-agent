@@ -19,7 +19,7 @@ trajectory-player = "trajectory_agent.player:main"
 trajectory-mesh = "trajectory_agent.mesh:main"
 
 [tool.setuptools.packages.find]
-include = ["trajectory_agent*", "trajectory_codec*", "benchmarks*"]
+include = ["trajectory_agent*", "trajectory_codec*", "trajectory_common*", "benchmarks*"]
 
 [tool.setuptools.package-data]
 "benchmarks.trajectory" = ["*.html", "*.md"]

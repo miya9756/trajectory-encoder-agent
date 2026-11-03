@@ -21,133 +21,16 @@ DEPENDENCY_COMMIT="6473bc232af1160538095daf598d6cb545323e5c"
 BLOCK_SIZE=1024
 INTEGER_ENCODING=14
 
-def _sha(path):
-    h = hashlib.sha256()
-    with Path(path).open("rb") as f:
-        for block in iter(lambda: f.read(1 << 20), b""):
-            h.update(block)
-    return h.hexdigest()
-
-
-def _binary(path):
-    path = Path(path).resolve(strict=True)
-    if not path.is_file() or not os.access(path, os.X_OK) or not 0 < path.stat().st_size <= MAX_BINARY_BYTES:
-        raise ValueError("Expected a bounded executable HRTC author binary")
-    return path, _sha(path)
-
-
-def _work(value):
-    if type(value) is not int or not 1 << 20 <= value <= 2 << 30:
-        raise ValueError("max_work_bytes must be an integer from 1 MiB to 2 GiB")
-    return value
-
-
-class _Budget:
-    def __init__(self, wall_seconds):
-        if isinstance(wall_seconds, bool) or not isinstance(wall_seconds, (int, float)) or not math.isfinite(wall_seconds) or wall_seconds <= 0:
-            raise ValueError("wall_seconds must be finite and positive")
-        self.deadline = time.monotonic() + wall_seconds
-        self.start_cpu = self.cpu()
-        self.commands = []
-
-    @staticmethod
-    def cpu():
-        a, b = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
-        return a.ru_utime + a.ru_stime + b.ru_utime + b.ru_stime
-
-    def remaining(self):
-        wall = self.deadline - time.monotonic()
-        cpu = 90 - (self.cpu() - self.start_cpu)
-        if wall <= 0 or cpu < 1:
-            raise TimeoutError("HRTC whole-candidate CPU/wall budget exhausted")
-        return wall, max(1, math.floor(cpu))
-
-
-def _run(command, directory, budget, file_limit):
-    wall, cpu = budget.remaining()
-    file_limit = min(MAX_STREAM_BYTES, int(file_limit))
-    if file_limit < 1:
-        raise MemoryError("HRTC stream/disk allowance exhausted")
-    # The author CLI also writes diagnostics: tiny numerical fixtures still
-    # need a bounded log allowance independent of their decoded byte count.
-    file_limit = max(64 << 10, file_limit)
-
-    def child_limits():
-        os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
-        for what, requested in ((resource.RLIMIT_AS, 1 << 30),
-                                (resource.RLIMIT_CPU, cpu),
-                                (resource.RLIMIT_FSIZE, file_limit)):
-            _, hard = resource.getrlimit(what)
-            value = requested if hard == resource.RLIM_INFINITY else min(requested, hard)
-            resource.setrlimit(what, (value, value))
-
-    env = dict(os.environ)
-    for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "NUMBA_NUM_THREADS", "OMP_THREAD_LIMIT"):
-        env[name] = "1"
-    log = directory / "author.log"
-    if log.exists():
-        raise ValueError("HRTC log path must be fresh")
-    budget.commands.append([str(a) for a in command])
-    started = time.monotonic()
-    try:
-        with log.open("xb") as handle:
-            run = subprocess.run([str(a) for a in command], cwd=directory, env=env,
-                                 stdin=subprocess.DEVNULL, stdout=handle,
-                                 stderr=subprocess.STDOUT, timeout=wall,
-                                 preexec_fn=child_limits, check=False)
-        elapsed = time.monotonic() - started
-        if run.returncode:
-            with log.open("rb") as handle:
-                handle.seek(max(0, log.stat().st_size - 2048))
-                reason = handle.read(2048).decode(errors="replace")
-            raise RuntimeError(f"HRTC author executable exited {run.returncode}: {reason}")
-        if sum(p.stat().st_size for p in directory.iterdir() if p.is_file()) > MAX_TRANSIENT_BYTES:
-            raise MemoryError("HRTC temporary files exceed 192 MiB")
-        budget.remaining()
-        return elapsed
-    except subprocess.TimeoutExpired as error:
-        raise TimeoutError("HRTC author command exceeded whole-candidate wall deadline") from error
-    finally:
-        log.unlink(missing_ok=True)
-
-
-def _shape(value):
-    if (not isinstance(value,(list,tuple)) or len(value)!=3
-            or any(type(n) is not int for n in value)):
-        raise ValueError('Expected explicit (vertices,frames,3) shape')
-    n,t,d=value
-    if not 1<=n<=8192 or not 1<=t<=4096 or n*t>1_048_576 or d!=3 or 3*n>65535:
-        raise ValueError('HRTC reference shape exceeds bounded dimensions')
-    return n,t,d
-
-
-def _inputs(X,times,triangles,epsilon,max_work_bytes):
-    import numpy as np
-    if sys.byteorder!='little':raise ValueError('Pinned HRTC binary I/O requires a little-endian host')
-    if not isinstance(X,np.ndarray) or X.ndim!=3 or X.dtype!=np.float32:
-        raise ValueError('HRTC reference requires float32 XYZ ndarray input')
-    n,t,_=_shape(list(X.shape))
-    if (not isinstance(triangles,np.ndarray) or triangles.ndim!=2 or triangles.shape[1]!=3
-            or triangles.dtype.kind not in 'iu' or not 1<=len(triangles)<=16384):
-        raise ValueError('Expected bounded integer static triangle connectivity')
-    own=X.nbytes*6+n*t*16+len(triangles)*t*16+(16<<20)
-    if own>max_work_bytes:raise MemoryError('HRTC full-field audit/transport exceeds workspace')
-    if (isinstance(epsilon,(bool,np.bool_)) or not isinstance(epsilon,(int,float,np.number))
-            or not math.isfinite(float(epsilon)) or epsilon<=0):
-        raise ValueError('epsilon must be finite and positive')
-    if (triangles.min()<0 or triangles.max()>=n or np.any(triangles[:,0]==triangles[:,1])
-            or np.any(triangles[:,0]==triangles[:,2]) or np.any(triangles[:,1]==triangles[:,2])):
-        raise ValueError('Triangles must retain distinct original vertex indices')
-    clock=np.asarray(times)
-    if clock.shape!=(t,) or clock.dtype!=np.float64 or not np.all(np.isfinite(clock)) or not np.all(clock[1:]>clock[:-1]):
-        raise ValueError('Expected exact strictly increasing float64 timestamps')
-    peak=0.
-    for first in range(0,n,128):
-        chunk=X[first:first+128]
-        if not np.all(np.isfinite(chunk)):raise ValueError('HRTC requires every vertex at every original time')
-        peak=max(peak,float(np.max(np.abs(chunk))))
-    bound=math.nextafter(max(1.,peak),math.inf)
-    return np.ascontiguousarray(clock,dtype='<f8'),np.ascontiguousarray(triangles,dtype='<u4'),bound,own
+# Compatibility exports: callers/tests may still patch adapter._run.
+from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
+from trajectory_common.reference_transport import mesh_identity
+_runtime = ReferenceRuntime(ReferencePolicy("HRTC",max_stream_bytes=64<<20,max_transient_bytes=192<<20,input_copies=6,little_endian=True,return_source_bound=True,max_scalar_trajectories=65535))
+_Budget = _runtime.budget
+_binary = _runtime.binary
+_work = _runtime.work
+_shape = _runtime.shape
+_inputs = _runtime.inputs
+_run = _runtime.run
 
 
 def _settings(epsilon,profile,bound):
@@ -204,17 +87,7 @@ def _unpack(blob,max_work_bytes):
             or n*t*3*4*6+raw*4+(16<<20)>max_work_bytes):
         raise MemoryError('HRTC decode/transports exceed workspace')
     arrays,_=container.unpack(blob,max_bytes=raw)
-    topology=arrays['topology'].tobytes();ti,td=mesh_archive._layout(topology);tm=ti['metadata']
-    if not isinstance(tm,dict) or tm.get('schema')!=1 or tm.get('vertices')!=n or set(td)!={'triangles'}:
-        raise ValueError('Malformed exact HRTC mesh topology')
-    shape,dtype,length=td['triangles']
-    if len(shape)!=2 or shape[1]!=3 or not 1<=shape[0]<=16384 or dtype!=np.dtype('<u4'):
-        raise ValueError('Malformed original triangle identity')
-    faces,_=container.unpack(topology,max_bytes=length);faces=faces['triangles']
-    if (faces.max()>=n or np.any(faces[:,0]==faces[:,1]) or np.any(faces[:,0]==faces[:,2]) or np.any(faces[:,1]==faces[:,2])):
-        raise ValueError('HRTC triangle indices leave original vertex domain')
-    clock=arrays['times']
-    if not np.all(np.isfinite(clock)) or not np.all(clock[1:]>clock[:-1]):raise ValueError('Malformed HRTC exact timestamps')
+    faces=mesh_identity(arrays,n,label='HRTC')
     return arrays,m,faces
 
 

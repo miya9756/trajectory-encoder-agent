@@ -8,7 +8,15 @@ It is an author-algorithm adaptation, not the original standalone CLI format.
 from __future__ import annotations
 import json,math,tempfile,time
 from pathlib import Path
-from benchmarks.hpez_reference import _Budget,_binary,_work,_inputs,_shape,_run
+from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
+from trajectory_common.reference_transport import mesh_identity
+_runtime = ReferenceRuntime(ReferencePolicy('MDZ'))
+_Budget = _runtime.budget
+_binary = _runtime.binary
+_work = _runtime.work
+_shape = _runtime.shape
+_inputs = _runtime.inputs
+_run = _runtime.run
 
 DEFAULT_WORK_BYTES=256<<20
 MAX_STREAM_BYTES=32<<20
@@ -57,23 +65,7 @@ def _unpack(blob, max_work_bytes):
             or n * t * 3 * 4 * 4 + raw * 4 + (16 << 20) > max_work_bytes):
         raise MemoryError("MDZ archive/output workspace exceeds budget")
     arrays, metadata = container.unpack(blob, max_bytes=raw)
-    topology = arrays["topology"].tobytes()
-    ti, td = mesh_archive._layout(topology)
-    tm = ti["metadata"]
-    if (not isinstance(tm, dict) or tm.get("schema") != 1 or tm.get("vertices") != n
-            or set(td) != {"triangles"}):
-        raise ValueError("Malformed exact MDZ mesh topology")
-    shape, dtype, length = td["triangles"]
-    if len(shape) != 2 or shape[1] != 3 or not 1 <= shape[0] <= 16384 or dtype != np.dtype("<u4"):
-        raise ValueError("Malformed triangle identity in MDZ archive")
-    faces, _ = container.unpack(topology, max_bytes=length)
-    faces = faces["triangles"]
-    if (faces.max() >= n or np.any(faces[:, 0] == faces[:, 1])
-            or np.any(faces[:, 1] == faces[:, 2]) or np.any(faces[:, 0] == faces[:, 2])):
-        raise ValueError("MDZ archive changed original triangle index domain")
-    clock = arrays["times"]
-    if not np.all(np.isfinite(clock)) or not np.all(clock[1:] > clock[:-1]):
-        raise ValueError("Malformed exact MDZ timestamps")
+    faces=mesh_identity(arrays,n,label='MDZ')
     return arrays, metadata, faces, specs
 
 

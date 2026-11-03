@@ -186,6 +186,9 @@ def _source_fingerprints():
     from trajectory_codec import api
     paths=[("trajectory_agent/mesh.py",Path(__file__).resolve())]
     paths += [("trajectory_codec/"+p.name,p) for p in sorted(Path(api.__file__).resolve().parent.glob("*.py"))]
+    common_files=sorted((Path(__file__).resolve().parents[1]/"trajectory_common").glob("*.py"))
+    if len(common_files)>32:raise ValueError("Common source fingerprint inventory exceeds bounds")
+    paths += [("trajectory_common/"+p.name,p) for p in common_files]
     if len(paths)>66 or sum(p.stat().st_size for _,p in paths)>16<<20:
         raise ValueError("Source fingerprint inventory exceeds bounds")
     return {name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in paths}

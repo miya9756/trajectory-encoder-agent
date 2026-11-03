@@ -10,38 +10,19 @@ ROOT=Path(__file__).resolve().parents[1]
 METHODS=('mdz','hrtc')
 PROFILES={'mdz':('adp-batch10','adp-full'),'hrtc':('qp10','qp25','qp50','qp75')}
 RATIOS=(.0001,.0005,.001)
-LIMITS=dict(one_cpu=True,parent_soft_address_space_bytes=512<<20,
- worker_soft_address_space_bytes=512<<20,worker_hard_address_space_bytes=1024<<20,
- author_child_address_space_bytes=1024<<20,concurrent_effective_address_space_bytes=2<<30,
- trial_wall_seconds=90,trial_cpu_upper_bound_seconds=90,study_wall_seconds=3600,
- study_disk_cap_bytes=768<<20,trial_disk_reserve_bytes=272<<20,max_work_bytes=256<<20)
-LOCK=Path('/tmp/trajectory-baseline-one-build.lock')
-
-def sha(path):
- h=hashlib.sha256()
- with Path(path).open('rb') as f:
-  for block in iter(lambda:f.read(1<<20),b''):h.update(block)
- return h.hexdigest()
-
-def identity(obj):return hashlib.sha256(json.dumps(obj,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
-
-def dump(path,obj):
- path=Path(path);tmp=path.with_suffix(path.suffix+'.tmp');tmp.write_text(json.dumps(obj,indent=2,sort_keys=True,allow_nan=False)+'\n');tmp.replace(path)
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import MESH_CONTRACT
+LIMITS=dict(runtime.DEFAULT_LIMITS)
+LOCK=runtime.LOCK
+sha=runtime.sha
+identity=runtime.identity
+dump=runtime.dump
 
 def limits(worker=False):
- os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
- hard=(1024 if worker else 2048)<<20;old=resource.getrlimit(resource.RLIMIT_AS)[1]
- if old!=resource.RLIM_INFINITY:hard=min(hard,old)
- resource.setrlimit(resource.RLIMIT_AS,(min(512<<20,hard),hard))
- cpu=90 if worker else 180;old=resource.getrlimit(resource.RLIMIT_CPU)[1]
- if old!=resource.RLIM_INFINITY:cpu=min(cpu,old)
- resource.setrlimit(resource.RLIMIT_CPU,(cpu,cpu))
- for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','NUMEXPR_NUM_THREADS','OMP_THREAD_LIMIT'):
-  os.environ[key]='1'
- os.environ['PYTHONDONTWRITEBYTECODE']='1'
+ return runtime.install_limits(worker,limits=LIMITS)
 
 def source_hashes():
- paths=[*sorted((ROOT/'trajectory_codec').glob('*.py')),ROOT/'trajectory_agent/mesh.py',ROOT/'benchmarks/cloth_mesh.py',ROOT/'benchmarks/hpez_reference.py',
+ paths=[*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').glob('*.py')),ROOT/'trajectory_agent/mesh.py',ROOT/'benchmarks/cloth_mesh.py',ROOT/'benchmarks/hpez_reference.py',
         ROOT/'benchmarks/mdz_reference.py',ROOT/'benchmarks/hrtc_reference.py',Path(__file__).resolve()]
  return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 
@@ -69,12 +50,13 @@ def worker(request_path):
  limits(True)
  from benchmarks.cloth_mesh import _prepared_record
  import numpy as np
- q=json.loads(Path(request_path).read_text());out=Path(q['trial_dir']);sample=q['sample'];start=time.monotonic();before=source_hashes()
+ q=json.loads(Path(request_path).read_text());out=Path(q['trial_dir']);sample=q['sample'];start=time.monotonic();before=source_hashes();phase='preflight'
  try:
   if before!=q['source_sha256']:raise ValueError('Measured source identity changed')
   _prepared_record(sample)
   module=importlib.import_module('benchmarks.'+q['method']+'_reference')
   x=np.load(sample['positions_path'],mmap_mode='r',allow_pickle=False);clock=np.load(sample['times_path'],allow_pickle=False);faces=np.load(sample['triangles_path'],allow_pickle=False)
+  phase='encode-decode-audit'
   blob,metrics=module.encode_candidate(x,clock,faces,q['epsilon'],binary=Path(q['binary']),profile=q['profile'],
       author_commit=q['author_commit'],max_work_bytes=LIMITS['max_work_bytes'],wall_seconds=88)
   if (not metrics.get('audit_passed') or not metrics.get('full_coverage') or metrics['max_error']>q['epsilon']
@@ -83,6 +65,7 @@ def worker(request_path):
   if source_hashes()!=before or sha(q['binary'])!=q['binary_sha256']:raise ValueError('Source or author executable changed during trial')
   for name,key in [('X.npy','positions_path'),('times.npy','times_path'),('triangles.npy','triangles_path')]:
    if sha(sample[key])!=sample['prepared_files'][name]['sha256']:raise ValueError('Prepared source changed')
+  phase='artifact'
   target=out/'native.reference';target.write_bytes(blob)
   own=resource.getrusage(resource.RUSAGE_SELF);children=resource.getrusage(resource.RUSAGE_CHILDREN)
   result=dict(status='pass',complete_bytes=len(blob),archive_path=str(target),archive_sha256=hashlib.sha256(blob).hexdigest(),metrics=metrics,
@@ -90,33 +73,14 @@ def worker(request_path):
    max_individual_process_rss_mib=max(own.ru_maxrss,children.ru_maxrss)/1024,source_sha256_before=before,source_sha256_after=source_hashes())
  except Exception as error:
   result=dict(status='budget_failure' if isinstance(error,(MemoryError,TimeoutError)) else 'failed',complete_bytes=None,error_type=type(error).__name__,error=str(error),elapsed_seconds=time.monotonic()-start)
+ result=runtime.record_worker_result(result,contract_id=MESH_CONTRACT,phase=phase)
  dump(out/'result.json',result)
  return 0 if result['status']=='pass' else 2
 
 def run_trial(output,index,method,profile,sample,ratio,entry,sources):
- name=f'{index:03d}-{method}-{sample["id"]}-{ratio:g}-{profile}';folder=output/'trials'/name;folder.mkdir(parents=True)
- q=dict(method=method,profile=profile,sample=sample,epsilon_ratio=ratio,epsilon=ratio*sample['initial_bbox_diagonal'],
-  binary=entry['binary'],binary_sha256=entry['binary_sha256'],author_commit=entry['author_commit'],source_sha256=sources,trial_dir=str(folder))
- dump(folder/'request.json',q);p=None;started=time.monotonic()
- env=dict(os.environ);scratch=folder/'scratch';scratch.mkdir();env['TMPDIR']=str(scratch)
- with (folder/'process.log').open('w') as log:
-  try:
-   p=subprocess.Popen([sys.executable,'-m','benchmarks.trajectory_baselines','--worker',str(folder/'request.json')],cwd=ROOT,env=env,
-    stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-   p.wait(timeout=LIMITS['trial_wall_seconds'])
-  except subprocess.TimeoutExpired:
-   os.killpg(p.pid,signal.SIGKILL);p.wait()
-  finally:
-   if p is not None:
-    try:os.killpg(p.pid,signal.SIGKILL)
-    except ProcessLookupError:pass
-    if p.poll() is None:p.wait()
- if (folder/'result.json').is_file():r=json.loads((folder/'result.json').read_text())
- else:r=dict(status='budget_failure',complete_bytes=None,error=f'Process exited {p.returncode} without a complete result')
- if p.returncode!=0 and r['status']=='pass':r.update(status='failed',complete_bytes=None,error='Worker did not exit successfully')
- r.update(trial_id=name,method=method,profile=profile,sample_id=sample['id'],split=sample['split'],epsilon_ratio=ratio,epsilon=q['epsilon'],
-  process_returncode=p.returncode,process_wall_seconds=time.monotonic()-started)
- dump(folder/'row.json',r);return r
+ return runtime.run_trial(output,index,method,profile,sample,ratio,entry,sources,
+  root=ROOT,worker_module='benchmarks.trajectory_baselines',limits=LIMITS,
+  missing_result_error='Process exited {returncode} without a complete result',nonzero_result_error='Worker did not exit successfully')
 
 def aggregate(rows,samples,method,ratio):
  evals=[s for s in samples if s['split']=='evaluation'];ids={s['id'] for s in evals}

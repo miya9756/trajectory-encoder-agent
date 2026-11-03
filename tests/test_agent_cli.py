@@ -398,6 +398,35 @@ raise SystemExit(cli.main(sys.argv[1:]))
         failure = json.loads((run / 'failure.json').read_text())
         self.assertIn('mask header', failure['error'])
 
+    def test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection(self):
+        source, times, mask, *_ = self.fixture()
+        run = self.path / 'limited-search.run'
+        self.cli('select', source, '--times', times, '--valid', mask,
+                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick',
+                 '--search-max-leaf-trials', 1, expected=2)
+        failure = json.loads((run / 'failure.json').read_text())
+        self.assertEqual(failure['error_type'], 'SearchLimitExceeded')
+        plan = failure['plan']
+        self.assertIsNone(plan['selected'])
+        self.assertEqual(plan['search']['executed_leaf_trials'], 1)
+        self.assertTrue(plan['search']['released'])
+        self.assertEqual(plan['search']['cache_live_bytes_after_release'], 0)
+        self.assertFalse((run / 'summary.json').exists())
+
+    def test_pilot_cache_and_ledger_bounds_are_forwarded(self):
+        source, times, mask, *_ = self.fixture()
+        run = self.path / 'uncached-search.run'
+        self.cli('select', source, '--times', times, '--valid', mask,
+                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick',
+                 '--search-cache-mib', 0, '--search-max-nodes', 0)
+        plan = json.loads((run / 'decision.json').read_text())
+        self.assertIsNotNone(plan['selected'])
+        self.assertEqual(plan['search']['cache_cap_bytes'], 0)
+        self.assertEqual(plan['search']['cache_hits'], 0)
+        self.assertEqual(plan['search']['nodes'], [])
+        self.assertFalse(plan['search']['ledger_complete'])
+        self.assertGreater(plan['search']['log_nodes_dropped'], 0)
+
 
 if __name__ == '__main__':
     unittest.main()

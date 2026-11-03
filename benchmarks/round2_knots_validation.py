@@ -6,8 +6,10 @@ completed author output was rejected by our obsolete endpoint-span guard.
 from __future__ import annotations
 import argparse,fcntl,json,resource,time
 from pathlib import Path
-from benchmarks import trajectory_baselines as base, mdz_hybrid_study as common
+from benchmarks import trajectory_baselines as base
+from trajectory_common import experiment_runtime as runtime
 from benchmarks import round2_knots as original
+from trajectory_common.contracts import KNOT_PILOT_CONTRACT
 
 
 def affected(rows):
@@ -23,7 +25,7 @@ def affected(rows):
 
 
 def run(args):
-    common.limits()
+    runtime.install_limits(limits=original.LIMITS)
     resource.setrlimit(resource.RLIMIT_AS,(384<<20,2<<30))
     start=time.monotonic();out=args.output_dir.resolve()
     if (out/'report.json').exists() or (out/'trials').exists():raise ValueError('Supplement output already has measurements')
@@ -72,7 +74,7 @@ def run(args):
                     except BlockingIOError:
                         if time.monotonic()-start+90>900:raise TimeoutError('Validation shared-lock deadline')
                         time.sleep(.2)
-                row=common.trial(out,len(rows),'bbsolver',original.BBSOLVER_PROFILE,samples[prior['sample_id']],prior['epsilon_ratio'],dict(author=author),sources,worker_module='benchmarks.round2_knots')
+                row=runtime.run_trial(out,len(rows),'bbsolver',original.BBSOLVER_PROFILE,samples[prior['sample_id']],prior['epsilon_ratio'],dict(author=author),sources,root=original.ROOT,limits=original.LIMITS,worker_module='benchmarks.round2_knots',contract_id=KNOT_PILOT_CONTRACT)
             row['original_trial_id']=prior['trial_id'];row['original_status']=prior['status'];row['original_error']=prior['error']
             rows.append(row);checkpoint()
             print(json.dumps(dict(original_trial=row['original_trial_id'],status=row['status'],bytes=row.get('complete_bytes'))),flush=True)

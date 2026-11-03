@@ -6,6 +6,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | --- | --- |
 | Install and run | [Inputs, commands, resource limits and saved outputs](guides/README.md) |
 | Understand the method | [Illustrated report, LaTeX source and reusable diagrams](codec-guide/README.md) |
+| Discover capabilities | [Observation contracts, scoped index and shared modules](contracts.md) |
 | Choose an encoder | [Finite profiles, pilot selection, full-field audits and coverage](encoder-selection.md) |
 | Watch trajectories | [Local archive player and offline previews](trajectory-player.md) |
 | Try spline playback | [GrowFields WebGL demo and provenance](demos/growfields/README.md) |

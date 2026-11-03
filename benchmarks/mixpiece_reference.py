@@ -8,7 +8,15 @@ and reconstruction. Flat layouts use integer sample indices, not physical time.
 from __future__ import annotations
 import hashlib,json,math,struct,tempfile,time
 from pathlib import Path
-from benchmarks.hpez_reference import _Budget,_binary,_work,_inputs,_shape,_run
+from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
+from trajectory_common.reference_transport import mesh_identity
+_runtime = ReferenceRuntime(ReferencePolicy('Mix-Piece'))
+_Budget = _runtime.budget
+_binary = _runtime.binary
+_work = _runtime.work
+_shape = _runtime.shape
+_inputs = _runtime.inputs
+_run = _runtime.run
 
 AUTHOR_COMMIT="f4e875c346d5986660a05d54a9d167a1cdfe023e"
 PROFILES=("flat-nt","per-track")
@@ -94,13 +102,7 @@ def _unpack(blob,max_work_bytes):
     if raw!=info["payload_bytes"] or n*t*3*4*5+raw*4+(20<<20)>max_work_bytes:raise MemoryError("Mix-Piece output workspace exceeds budget")
     a,_=container.unpack(blob,max_bytes=raw)
     for axis in range(3):_native(a[f"stream{axis}"].tobytes(),n,t,m["scalar_tolerance"],m["profile"])
-    top=a["topology"].tobytes();ti,td=mesh_archive._layout(top)
-    if ti["metadata"]!=dict(schema=1,vertices=n) or set(td)!={"triangles"}:raise ValueError("Malformed exact Mix-Piece topology")
-    dims,dtype,length=td["triangles"]
-    if len(dims)!=2 or dims[1]!=3 or not 1<=dims[0]<=16384 or dtype!=np.dtype("<u4"):raise ValueError("Malformed Mix-Piece triangle identity")
-    faces=container.unpack(top,max_bytes=length)[0]["triangles"]
-    if faces.max()>=n or np.any(faces[:,0]==faces[:,1]) or np.any(faces[:,1]==faces[:,2]) or np.any(faces[:,0]==faces[:,2]):raise ValueError("Mix-Piece face index domain differs")
-    if not np.all(np.isfinite(a["times"])) or not np.all(a["times"][1:]>a["times"][:-1]):raise ValueError("Malformed exact Mix-Piece timestamps")
+    faces=mesh_identity(a,n,label='Mix-Piece',strict_metadata=True)
     return a,m,faces
 
 

@@ -7,6 +7,8 @@ from __future__ import annotations
 import argparse, fcntl, hashlib, importlib, json, math, os, resource, signal, subprocess, sys, time
 from pathlib import Path
 from benchmarks import trajectory_baselines as base
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = {"model": "benchmarks.mdz_models", "ordering": "benchmarks.mdz_ordered"}
@@ -16,11 +18,7 @@ LIMITS = dict(base.LIMITS, worker_soft_address_space_bytes=768 << 20,
 
 
 def limits(worker=False):
-    base.limits(worker)
-    if worker:
-        # Rebalance the same 2 GiB total: parent512 + worker768 + child768.
-        # The author process inherits this hard ceiling through _run().
-        resource.setrlimit(resource.RLIMIT_AS, (768 << 20, 768 << 20))
+    return runtime.install_limits(worker,limits=LIMITS)
 
 
 def source_hashes():
@@ -35,7 +33,7 @@ def worker(path):
     from benchmarks.cloth_mesh import _prepared_record
     import numpy as np
     q = json.loads(path.read_text()); out = Path(q["trial_dir"]); sample = q["sample"]
-    start = time.monotonic(); before = source_hashes()
+    start = time.monotonic(); before = source_hashes(); phase='preflight'
     try:
         if before != q["source_sha256"]: raise ValueError("Source identity changed")
         _prepared_record(sample)
@@ -43,6 +41,7 @@ def worker(path):
         x = np.load(sample["positions_path"], mmap_mode="r", allow_pickle=False)
         times = np.load(sample["times_path"], allow_pickle=False)
         faces = np.load(sample["triangles_path"], allow_pickle=False)
+        phase='encode-decode-audit'
         blob, metrics = module.encode_candidate(x, times, faces, q["epsilon"], binary=Path(q["binary"]),
             profile=q["profile"], author_commit=q["author_commit"], max_work_bytes=LIMITS["max_work_bytes"], wall_seconds=88)
         if (not metrics.get("audit_passed") or not metrics.get("full_coverage")
@@ -54,6 +53,7 @@ def worker(path):
             raise ValueError("Source/binary changed during trial")
         for name, key in (("X.npy", "positions_path"), ("times.npy", "times_path"), ("triangles.npy", "triangles_path")):
             if base.sha(sample[key]) != sample["prepared_files"][name]["sha256"]: raise ValueError("Prepared source changed")
+        phase='artifact'
         target = out/"native.reference"; target.write_bytes(blob)
         own, child = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
         row = dict(status="pass", complete_bytes=len(blob), archive_path=str(target), archive_sha256=hashlib.sha256(blob).hexdigest(),
@@ -64,36 +64,14 @@ def worker(path):
     except Exception as error:
         row = dict(status="budget_failure" if isinstance(error, (MemoryError, TimeoutError)) else "failed", complete_bytes=None,
             error_type=type(error).__name__, error=str(error), elapsed_seconds=time.monotonic()-start)
+    row=runtime.record_worker_result(row,contract_id=MESH_CONTRACT,phase=phase)
     base.dump(out/"result.json", row)
     return 0 if row["status"] == "pass" else 2
 
 
-def trial(out, index, method, profile, sample, ratio, entry, sources, *, worker_module="benchmarks.mdz_hybrid_study"):
-    name = f'{index:03d}-{method}-{sample["id"]}-{ratio:g}-{profile}'
-    folder = out/"trials"/name; folder.mkdir(parents=True)
-    q = dict(entry, method=method, profile=profile, sample=sample, epsilon_ratio=ratio,
-        epsilon=ratio*sample["initial_bbox_diagonal"], trial_dir=str(folder), source_sha256=sources)
-    base.dump(folder/"request.json", q)
-    scratch = folder/"scratch"; scratch.mkdir(); env = dict(os.environ, TMPDIR=str(scratch))
-    started = time.monotonic(); process = None
-    with (folder/"process.log").open("w") as log:
-        try:
-            process = subprocess.Popen([sys.executable, "-m", worker_module, "--worker", str(folder/"request.json")],
-                cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
-            process.wait(timeout=base.LIMITS["trial_wall_seconds"])
-        except subprocess.TimeoutExpired:
-            os.killpg(process.pid, signal.SIGKILL); process.wait()
-        finally:
-            if process is not None:
-                try: os.killpg(process.pid, signal.SIGKILL)
-                except ProcessLookupError: pass
-                if process.poll() is None: process.wait()
-    row = json.loads((folder/"result.json").read_text()) if (folder/"result.json").exists() else dict(status="budget_failure", complete_bytes=None, error=f"Process exit {process.returncode}")
-    if process.returncode and row["status"] == "pass": row.update(status="failed", complete_bytes=None, error="Nonzero worker exit")
-    row.update(method=method, profile=profile, sample_id=sample["id"], split=sample["split"], epsilon_ratio=ratio,
-        epsilon=q["epsilon"], trial_id=name, process_returncode=process.returncode, process_wall_seconds=time.monotonic()-started)
-    base.dump(folder/"row.json", row)
-    return row
+def trial(out,index,method,profile,sample,ratio,entry,sources,*,worker_module="benchmarks.mdz_hybrid_study",contract_id=MESH_CONTRACT):
+    return runtime.run_trial(out,index,method,profile,sample,ratio,entry,sources,
+        root=ROOT,worker_module=worker_module,limits=LIMITS,contract_id=contract_id)
 
 
 def run(args):

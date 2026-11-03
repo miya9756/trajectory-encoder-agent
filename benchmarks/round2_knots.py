@@ -19,24 +19,26 @@ import resource
 import time
 import zipfile
 
-from benchmarks import trajectory_baselines as base, mdz_hybrid_study as common
+from benchmarks import trajectory_baselines as base
+from trajectory_common import experiment_runtime as runtime
+from trajectory_common.contracts import KNOT_PILOT_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
 NATIVE_PROFILES = ('uniform-linear', 'greedy-linear', 'dp-linear',
                    'uniform-mixed', 'greedy-mixed', 'dp-mixed', 'dp-count')
 BBSOLVER_PROFILE = 'dp-hold-linear-bezier'
 RATIOS = (.0001, .0005, .001)
-LIMITS = dict(common.LIMITS, max_work_bytes=64 << 20,
+LIMITS = dict(runtime.REFERENCE_LIMITS, max_work_bytes=64 << 20,
     author_child_address_space_bytes=512 << 20,
     concurrent_effective_address_space_bytes=(512+768+512) << 20)
-EXTRA_SOURCES = ('benchmarks/trajectory_baselines.py', 'benchmarks/mdz_hybrid_study.py',
+EXTRA_SOURCES = ('benchmarks/trajectory_baselines.py',
     'benchmarks/cloth_mesh.py', 'benchmarks/round2_knots.py',
     'benchmarks/knot_allocation.py', 'benchmarks/bbsolver_reference.py',
     'benchmarks/bbsolver_replay.cpp')
 
 
 def source_hashes():
-    paths = [*sorted((ROOT/'trajectory_codec').glob('*.py')),
+    paths = [*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').glob('*.py')),
              *sorted((ROOT/'trajectory_agent').glob('*.py')),
              *sorted((ROOT/'benchmarks/author_drivers/bbsolver').glob('*.py')),
              *(ROOT/name for name in EXTRA_SOURCES)]
@@ -172,10 +174,10 @@ def check_author_files(entry):
 
 
 def worker(path):
-    common.limits(True)
+    runtime.install_limits(True,limits=LIMITS)
     import numpy as np
     q = json.loads(path.read_text()); folder = Path(q['trial_dir']); sample = q['sample']
-    started = time.monotonic(); before = source_hashes()
+    started = time.monotonic(); before = source_hashes(); phase='preflight'
     try:
         if before != q['source_sha256']:
             raise ValueError('Measured source changed')
@@ -185,6 +187,7 @@ def worker(path):
             raise ValueError('Pilot original-sample identity differs from preflight')
         if not check_author_files(q['author']):
             raise ValueError('Author encoder/replay dependency changed')
+        phase='encode-decode-audit'
         if q['method'] == 'native':
             module = importlib.import_module('benchmarks.knot_allocation')
             if q['profile'] not in NATIVE_PROFILES:
@@ -212,6 +215,7 @@ def worker(path):
         if (source_hashes() != before or prepared_hashes(original) != prepared_before
                 or not check_author_files(q['author'])):
             raise ValueError('Source, original data or decoder dependency changed during trial')
+        phase='artifact'
         target = folder/'native.reference'; target.write_bytes(blob)
         own, child = resource.getrusage(resource.RUSAGE_SELF), resource.getrusage(resource.RUSAGE_CHILDREN)
         result = dict(status='pass', complete_bytes=len(blob), archive_path=str(target),
@@ -226,6 +230,7 @@ def worker(path):
         result = dict(status='budget_failure' if isinstance(error, (MemoryError, TimeoutError)) else 'failed',
             complete_bytes=None, error_type=type(error).__name__, error=str(error),
             elapsed_seconds=time.monotonic()-started)
+    result=runtime.record_worker_result(result,contract_id=KNOT_PILOT_CONTRACT,phase=phase)
     base.dump(folder/'result.json', result)
     return 0 if result['status'] == 'pass' else 2
 
@@ -280,7 +285,7 @@ def source_snapshot(path, sources):
 
 
 def run(args):
-    common.limits(); started = time.monotonic(); out = args.output_dir.resolve()
+    runtime.install_limits(limits=LIMITS); started = time.monotonic(); out = args.output_dir.resolve()
     if out.exists() and (not out.is_dir() or any(out.iterdir())):
         raise ValueError('Knot study output must be new or empty')
     out.mkdir(parents=True, exist_ok=True)
@@ -360,8 +365,8 @@ def run(args):
                         if time.monotonic()-started+90 > LIMITS['study_wall_seconds']:
                             raise TimeoutError('Shared heavy-job lock deadline')
                         time.sleep(.2)
-                row = common.trial(out, len(rows), method, profile, sample, ratio,
-                    dict(author=author), sources, worker_module='benchmarks.round2_knots')
+                row = runtime.run_trial(out, len(rows), method, profile, sample, ratio,
+                    dict(author=author), sources,root=ROOT,limits=LIMITS,worker_module='benchmarks.round2_knots',contract_id=KNOT_PILOT_CONTRACT)
             rows.append(row); checkpoint()
             print(json.dumps(dict(trial=row['trial_id'], status=row['status'], bytes=row.get('complete_bytes'), wall=row['process_wall_seconds'])), flush=True)
         report['source_unchanged'] = source_hashes() == sources

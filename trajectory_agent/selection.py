@@ -46,6 +46,10 @@ def _source_fingerprints():
     if len(codec_files) > 64:
         raise ValueError('codec source inventory exceeds fingerprint limit')
     files += [('trajectory_codec/' + p.name, p) for p in codec_files]
+    from trajectory_common import contracts
+    common_files=sorted(Path(contracts.__file__).resolve().parent.glob('*.py'))
+    if len(common_files)>32:raise ValueError('common source inventory exceeds fingerprint limit')
+    files += [('trajectory_common/'+p.name,p) for p in common_files]
     result, total = {}, 0
     for name, path in files:
         size = path.stat().st_size
@@ -273,7 +277,7 @@ def _candidates(candidates, summary, profile, drop_fraction):
     return result
 
 
-def select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced',
+def _select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced',
                    pilot_tracks=128, tile_tracks=32, max_pilot_samples=65536,
                    max_work_bytes=DEFAULT_WORK_BYTES, threads=1, drop_fraction=0.,
                    candidates=None, data_id=None):
@@ -357,6 +361,9 @@ def select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced'
                 if not measured['passed']:
                     raise ValueError('decoded source-sample error exceeds epsilon')
                 result['audit_seconds'] += time.perf_counter() - start
+                from trajectory_codec.search import current_session
+                session = current_session()
+                if session is not None:session.accept_packet(blob)
                 stage = None
                 n = int(measured['visible_samples'])
                 result['retained_visible_samples'] += n
@@ -405,7 +412,7 @@ def select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced'
                 result['passed'] = False
                 if stage is not None:
                     result[stage + '_seconds'] += time.perf_counter() - start
-                result['failure'] = dict(type=type(exc).__name__, message=str(exc)[:400],
+                result['failure'] = dict(type=type(exc).__name__, message=str(exc)[:400], stage=stage,
                                           tile_start=first, tile_stop=last)
                 break
         if result['passed']:
@@ -448,4 +455,44 @@ def select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced'
                    else 'all measured candidates failed; use smaller tiles or inspect source/resource limits')
         plan['failure'] = message
         raise SelectionFailure(message, plan)
+    return plan
+
+
+def select_encoder(X, times=None, valid=None, epsilon=0.5, *, profile='balanced',
+                   pilot_tracks=128, tile_tracks=32, max_pilot_samples=65536,
+                   max_work_bytes=DEFAULT_WORK_BYTES, threads=1, drop_fraction=0.,
+                   candidates=None, data_id=None, search_cache_bytes=None,
+                   search_max_nodes=256, search_max_leaf_trials=None):
+    """Existing candidate/outer audits plus a bounded request-local trial DAG.
+
+    Search detail is explicitly truncated when its node/workspace allowance is
+    full; exact aggregate request/execution/cache/failure counters remain. The
+    optional leaf limit counts executions, not cache hits or hidden fit/layout
+    subtrials, and aborts the complete selection rather than choosing partial data.
+    """
+    from trajectory_codec.search import SearchSession, SearchLimitExceeded
+    session_work=_integer(max_work_bytes,'max_work_bytes',1<<20,8<<30)
+    session=SearchSession(max_work_bytes=session_work,cache_bytes=search_cache_bytes,
+                          max_nodes=search_max_nodes,max_leaf_trials=search_max_leaf_trials)
+    plan=None
+    try:
+        with session:
+            try:
+                plan=_select_encoder(X,times,valid,epsilon,profile=profile,
+                    pilot_tracks=pilot_tracks,tile_tracks=tile_tracks,max_pilot_samples=max_pilot_samples,
+                    max_work_bytes=max_work_bytes,threads=threads,drop_fraction=drop_fraction,
+                    candidates=candidates,data_id=data_id)
+            except Exception as error:
+                plan=getattr(error,'plan',None)
+                if plan is not None:
+                    plan['search']=session.report()
+                    if isinstance(error,SearchLimitExceeded):plan['status']='budget-exhausted'
+                raise
+            plan['search']=session.report()
+    finally:
+        if plan is not None and 'search' in plan:
+            from trajectory_common.contracts import POINTS_CONTRACT, attach_trial_result
+            plan['candidates']=[attach_trial_result(row,contract_id=POINTS_CONTRACT,origin='pilot-selector',phase=row.get('failure',{}).get('stage') or 'candidate') for row in plan['candidates']]
+            plan['search']['released']=session.closed
+            plan['search']['cache_live_bytes_after_release']=session.cache_bytes
     return plan
