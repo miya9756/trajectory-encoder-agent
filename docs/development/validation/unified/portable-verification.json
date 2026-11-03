@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "cases": 216,
+  "groups": 36,
+  "decoded_certificates": 216,
+  "report_sha256": "4dbb378be184c29a0a4e36dc6f48a7399a68501dee7cce1dde871591ef75a800",
+  "source_arrays_or_decoders_loaded": false,
+  "scope": "Extracted portable phase/configuration/source metadata; validated complete supervised witnesses and exactly reproduced all reported aggregates without plotting or codec execution."
+}

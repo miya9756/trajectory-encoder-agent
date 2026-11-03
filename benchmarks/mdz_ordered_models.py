@@ -94,11 +94,14 @@ def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=
     return _decode(blob,binary,digest,model._work(max_work_bytes),budget)
 
 
-def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
-                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage="legacy"):
+def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
+                    max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage="legacy",_context=None):
     import numpy as np
-    from trajectory_codec import api,container,mesh_metrics,ordering
+    from trajectory_codec import container,ordering
+    from trajectory_common.reference_encoding import EncodingWork
     budget=mdz._Budget(wall_seconds); max_work_bytes=model._work(max_work_bytes)
+    context=_context or EncodingWork((0,0,0),0,max_work_bytes)
+    context.increment("payload_builds")
     clock,faces,own=mdz._inputs(X,times,triangles,epsilon,max_work_bytes)
     if profile!=PROFILES[0] or author_commit!=AUTHOR_COMMIT:
         raise ValueError("Expected fixed morton-lattice profile and pinned MDZ author commit")
@@ -112,35 +115,19 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
     model._guard(list(X.shape),nested,faces=len(faces))
     started=time.monotonic()
     # Morton keys must come from the original field, not its zero initial residual.
-    valid=np.ones(X.shape[:2],bool)
-    order,stats=ordering.order(X,clock,valid,mode="morton",max_work_bytes=max_work_bytes)
-    del valid
-    order=_permutation(np.ascontiguousarray(order,dtype="<i4"),n)
-    inverse=np.empty(n,np.int32); inverse[order]=np.arange(n,dtype=np.int32)
+    order,stats,ordered_x,ordered_faces=context.ordered(X,clock,faces,"morton",max_work_bytes)
     ordering_seconds=time.monotonic()-started
     wall,cpu=budget.remaining()
     model_options={} if model_storage=="legacy" else dict(model_storage=model_storage)
-    inner,inner_metrics=model.encode_candidate(np.ascontiguousarray(X[order]),clock,
-        np.ascontiguousarray(inverse[faces],dtype="<u4"),float(epsilon),binary=binary,
-        profile="lattice",author_commit=author_commit,max_work_bytes=nested,wall_seconds=min(wall,cpu),**model_options)
+    inner,inner_metrics=model._encode_payload(ordered_x,clock,ordered_faces,float(epsilon),binary=binary,
+        profile="lattice",author_commit=author_commit,max_work_bytes=nested,wall_seconds=min(wall,cpu),
+        _context=context,**model_options)
     budget.remaining()
     metadata=_metadata(X.shape,float(epsilon),digest)
     blob=container.pack(dict(permutation=order,inner=np.frombuffer(inner,np.uint8)),metadata,compression="none")
     if len(blob)>MAX_ARCHIVE_BYTES:
         raise MemoryError("Complete Morton/lattice archive exceeds its cap")
-    encode_seconds=time.monotonic()-started; started=time.monotonic()
-    restored=_decode(blob,binary,digest,max_work_bytes,budget,source_live_bytes=X.nbytes)
-    decode_seconds=time.monotonic()-started; started=time.monotonic()
-    if (restored.positions.shape!=X.shape or restored.positions.dtype!=X.dtype
-            or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)):
-        raise ValueError("Morton/lattice archive changed original mesh identity")
-    quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),float(epsilon))
-    if not quality["passed"]:
-        raise ValueError("Morton/lattice fresh original-order Euclidean audit failed")
-    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=max_work_bytes)
-    if normals["max_error"]>epsilon:
-        raise ValueError("Morton/lattice original mesh audit failed")
-    budget.remaining()
+    encode_seconds=time.monotonic()-started
     metrics=dict(method="Our Morton + lattice composition with authored MDZ residual engine",
         profile=profile,layout="morton+shared-lattice+planes-tn",author_commit=author_commit,
         binary_sha256=digest,complete_bytes=len(blob),inner_complete_bytes=len(inner),
@@ -149,13 +136,34 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
         permutation_bytes=order.nbytes,outer_header_bytes=len(blob)-len(inner)-order.nbytes,
         raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
         source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(n*t),
-        full_coverage=True,audit_passed=True,epsilon=float(epsilon),max_error=quality["max_error"],
-        rms_error=quality["rms_error"],ordering_seconds=ordering_seconds,encode_seconds=encode_seconds,
-        decode_seconds=decode_seconds,audit_seconds=time.monotonic()-started,normal_metrics=normals,
+        full_coverage=True,audit_passed=False,audit_status="unverified-payload",epsilon=float(epsilon),max_error=None,
+        rms_error=None,ordering_seconds=ordering_seconds,encode_seconds=encode_seconds,
+        decode_seconds=0.,audit_seconds=0.,normal_metrics=None,normal_diagnostics_performed=False,
         ordering=stats,inner_metrics=inner_metrics,options=dict(ordering_mode="morton",inner_profile="lattice",residual_profile="adp-full",
             model_storage_requested=model_storage,model_byte_layout=inner_metrics.get("model_storage","legacy")),
         byte_scope="Complete lattice/MDZ archive, one exact int32 permutation and all outer framing; exact times/topology reside in the inner archive",
         prediction_context="Morton keys from original X; lattice fits X[permutation]; final positions and faces restore original IDs",
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith("normal_")})
+    return blob,metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage="legacy",
+                     normal_diagnostics=True,_context=None):
+    """Accept only after a complete fresh decode in the original vertex domain."""
+    from trajectory_common.reference_encoding import EncodingWork,accept,boolean
+    boolean(normal_diagnostics,'normal_diagnostics')
+    budget=mdz._Budget(wall_seconds);work=model._work(max_work_bytes)
+    context=_context or EncodingWork((0,0,0),0,work)
+    before=context.snapshot()
+    blob,metrics=_encode_payload(X,times,triangles,epsilon,binary=binary,profile=profile,
+        author_commit=author_commit,max_work_bytes=work,wall_seconds=budget.remaining()[0],
+        model_storage=model_storage,_context=context)
+    binary,digest=mdz._binary(binary)
+    metrics=accept(X,times,triangles,epsilon,blob,metrics,
+        lambda packet:_decode(packet,binary,digest,work,budget,source_live_bytes=X.nbytes),
+        max_work_bytes=work,budget=budget,context=context,normal_diagnostics=normal_diagnostics,
+        error_message='Morton/lattice fresh original-order Euclidean audit failed')
+    metrics.update(execution_counters=context.delta(before),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
     return blob,metrics

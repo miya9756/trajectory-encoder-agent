@@ -1,0 +1,20 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_greedy_descending",
+    "-v"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 16.653683771844953,
+  "cpu_seconds": 16.593181,
+  "max_individual_rss_mib": 331.546875,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 805306368,
+    "cpu_seconds": 90,
+    "group_wall_seconds": 120
+  }
+}

@@ -13,7 +13,7 @@ from copy import deepcopy
 
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 
-CATALOGUE_VERSION = 2
+CATALOGUE_VERSION = 3
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -292,6 +292,10 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         card['dependencies']['measured_platform'] = 'Linux x86-64, Java 11; rebuilds require a new decoder identity'
         card['input_notes'].append('Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact')
         card['limits']['max_configurable_work_bytes'] = 256 << 20
+    if name == 'mdz':
+        card['options']['common'].append('normal_diagnostics')
+        card['options']['normal_diagnostics'] = dict(default=True, type='bool',
+            note='Optional normal diagnostics on the complete decoded mesh; original-source position acceptance is always mandatory')
     _CARDS[card['id']] = card
 
 for suffix, variants, role in (
@@ -310,14 +314,23 @@ for suffix, variants, role in (
                 docs=['docs/demos/cloth/morton-lattice/usage.md', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
     card['limits']['max_configurable_work_bytes'] = 256 << 20
     card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness', 'model_storage',
-                                                         'max_work_bytes', 'wall_seconds']) if suffix == 'mdz-portfolio' else
-                       dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds'] +
+                                                         'max_work_bytes', 'wall_seconds', 'normal_diagnostics', 'reuse_work']) if suffix == 'mdz-portfolio' else
+                       dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds', 'normal_diagnostics'] +
                             (['model_storage'] if suffix in ('mdz-models','mdz-ordered-models') else [])))
     if suffix in ('mdz-models','mdz-ordered-models','mdz-portfolio'):
         card['options']['model_storage'] = dict(
             default='auto-bitplanes' if suffix=='mdz-portfolio' else 'legacy',
             values=['legacy','auto-bitplanes'],
             note='Lossless shared-model packing; all decoded predictor coefficients are unchanged')
+    card['options']['normal_diagnostics'] = dict(default=True, type='bool',
+        note='Normals describe the final decoded source geometry; every candidate still receives fresh complete source-position acceptance')
+    card['validation'] = dict(position_acceptance='mandatory fresh complete decode and original-source audit',
+        intermediate_payloads='Private unverified composition parts cannot be selected as accepted archives',
+        normal_diagnostics='When enabled, once on the complete public result; the portfolio defers these diagnostics until selecting its winner')
+    if suffix == 'mdz-portfolio':
+        card['options']['reuse_work'] = dict(default=True, type='bool',
+            maximum_cache_bytes=32 << 20,
+            note='Bounded request-local exact ordering/input/topology reuse, charged against max_work_bytes; no cross-request cache or reordered-model approximation')
     _CARDS[card['id']] = card
 
 _CARDS['pilot/bbsolver'] = dict(

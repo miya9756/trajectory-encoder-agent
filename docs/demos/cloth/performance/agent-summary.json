@@ -1,0 +1,177 @@
+{
+  "ablation_cases": 18,
+  "current_cases": 216,
+  "details": "summary.json",
+  "exact_archive_cases": 216,
+  "exact_decoded_cases": 216,
+  "middle_bound": [
+    {
+      "bytes_after": 5637407,
+      "bytes_before": 5637407,
+      "decode_after": 0.8072624956257641,
+      "decode_before": 0.8111972394399345,
+      "encode_after": 7.711458848323673,
+      "encode_before": 7.740504564251751,
+      "encode_speedup": 1.0037665656394434,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "hrtc"
+    },
+    {
+      "bytes_after": 4399695,
+      "bytes_before": 4399695,
+      "decode_after": 0.49964435677975416,
+      "decode_before": 0.4920223094522953,
+      "encode_after": 7.675809644628316,
+      "encode_before": 7.713375626131892,
+      "encode_speedup": 1.004894074142376,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "mdz"
+    },
+    {
+      "bytes_after": 3497742,
+      "bytes_before": 3497742,
+      "decode_after": 0.7799384170211852,
+      "decode_before": 0.7675831508822739,
+      "encode_after": 8.560498506762087,
+      "encode_before": 17.582378237042576,
+      "encode_speedup": 2.0538965368843822,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "mdz-combined"
+    },
+    {
+      "bytes_after": 3749579,
+      "bytes_before": 3749579,
+      "decode_after": 0.6798377553932369,
+      "decode_before": 0.6986501421779394,
+      "encode_after": 7.728725829161704,
+      "encode_before": 12.182499853894114,
+      "encode_speedup": 1.5762623908753002,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "mdz-lattice"
+    },
+    {
+      "bytes_after": 3714353,
+      "bytes_before": 3714353,
+      "decode_after": 0.5240405495278537,
+      "decode_before": 0.540889369789511,
+      "encode_after": 8.003856644500047,
+      "encode_before": 12.364900468382984,
+      "encode_speedup": 1.5448678078060887,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "mdz-morton"
+    },
+    {
+      "bytes_after": 8765894,
+      "bytes_before": 8765894,
+      "decode_after": 8.470334535464644,
+      "decode_before": 8.561331177130342,
+      "encode_after": 34.3538914215751,
+      "encode_before": 34.757919704541564,
+      "encode_speedup": 1.0117607719605448,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "mixpiece"
+    },
+    {
+      "bytes_after": 5419546,
+      "bytes_before": 5419546,
+      "decode_after": 0.6904149707406759,
+      "decode_before": 0.6915843514725566,
+      "encode_after": 26.847830031532794,
+      "encode_before": 28.78217254485935,
+      "encode_speedup": 1.0720483745261598,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "native-auto"
+    },
+    {
+      "bytes_after": 4400734,
+      "bytes_before": 4400734,
+      "decode_after": 1.2041882914490998,
+      "decode_before": 1.207626051735133,
+      "encode_after": 28.48933445243165,
+      "encode_before": 30.21331784175709,
+      "encode_speedup": 1.0605132911126427,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "native-bitplanes"
+    },
+    {
+      "bytes_after": 6325354,
+      "bytes_before": 6325354,
+      "decode_after": 0.32408030377700925,
+      "decode_before": 0.3329212120734155,
+      "encode_after": 4.995931384619325,
+      "encode_before": 5.04059233982116,
+      "encode_speedup": 1.0089394652895614,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "pfpl"
+    },
+    {
+      "bytes_after": 3347677,
+      "bytes_before": 3347677,
+      "decode_after": 0.673030300065875,
+      "decode_before": 0.6603182521648705,
+      "encode_after": 21.140042935032398,
+      "encode_before": 47.71816877601668,
+      "encode_speedup": 2.2572408638272026,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "selector-four"
+    },
+    {
+      "bytes_after": 7060954,
+      "bytes_before": 7060954,
+      "decode_after": 1.4653100045397878,
+      "decode_before": 1.4658380220644176,
+      "encode_after": 8.727774111554027,
+      "encode_before": 8.867548421956599,
+      "encode_speedup": 1.0160148863405545,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "sperr"
+    },
+    {
+      "bytes_after": 6275716,
+      "bytes_before": 6275716,
+      "decode_after": 1.5683118496090174,
+      "decode_before": 1.5727444989606738,
+      "encode_after": 14.434963332489133,
+      "encode_before": 14.480802103877068,
+      "encode_speedup": 1.0031755377781089,
+      "exact_archives": 6,
+      "exact_decoded": 6,
+      "method": "sperr-lattice"
+    }
+  ],
+  "report": "README.md",
+  "schema": 1,
+  "scope": "Existing already-seen 3 calibration / 6 evaluation cloth clips; fixed previous profiles, no retuning; this run evaluates the six complete fields only",
+  "shared_work_ablation": [
+    {
+      "encode_with_reuse": 21.6651694891043,
+      "encode_without_reuse": 21.79907557927072,
+      "epsilon_ratio": 0.0001,
+      "speedup": 1.006180708174647
+    },
+    {
+      "encode_with_reuse": 21.140042935032398,
+      "encode_without_reuse": 21.21412584092468,
+      "epsilon_ratio": 0.0005,
+      "speedup": 1.0035043876741383
+    },
+    {
+      "encode_with_reuse": 20.926000096835196,
+      "encode_without_reuse": 21.04450262291357,
+      "epsilon_ratio": 0.001,
+      "speedup": 1.0056629325016726
+    }
+  ],
+  "timing_scope": "Earlier saved same-host baseline versus new serial studies, not contemporaneous paired execution"
+}

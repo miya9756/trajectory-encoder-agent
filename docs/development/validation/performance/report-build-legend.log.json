@@ -1,0 +1,25 @@
+{
+  "command": [
+    "python",
+    "scripts/build_performance_report.py",
+    "--baseline-study",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/unified-benchmark/combined",
+    "--current-study",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/performance-round/primary",
+    "--ablation-study",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/performance-round/reuse-off",
+    "--output-dir",
+    "docs/demos/cloth/performance"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 4.174599120859057,
+  "cpu_seconds": 4.150183999999999,
+  "max_individual_rss_mib": 144.6875,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 805306368,
+    "cpu_seconds": 90,
+    "group_wall_seconds": 120
+  }
+}

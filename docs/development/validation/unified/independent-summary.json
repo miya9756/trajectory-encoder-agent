@@ -1,0 +1,487 @@
+{
+  "input_report_sha256": "4dbb378be184c29a0a4e36dc6f48a7399a68501dee7cce1dde871591ef75a800",
+  "raw_bytes": 63673848,
+  "vertex_frames": 5262480,
+  "cases": 216,
+  "timed_encodes": 648,
+  "timed_decodes": 648,
+  "all_stable_hashes": true,
+  "max_individual_process_rss_mib": 323.1796875,
+  "groups": [
+    {
+      "ratio": 0.0001,
+      "method": "hrtc",
+      "bytes": 9351050,
+      "compression_ratio": 6.809272541586239,
+      "encode": 9.03129268065095,
+      "decode": 0.9564996417611837,
+      "rms_percent_D0": 0.003956252701347059,
+      "max_over_epsilon": 0.9322778094511358
+    },
+    {
+      "ratio": 0.0001,
+      "method": "mdz",
+      "bytes": 7597490,
+      "compression_ratio": 8.380905799152089,
+      "encode": 7.891836202237755,
+      "decode": 0.4958651098422706,
+      "rms_percent_D0": 0.005711006286319921,
+      "max_over_epsilon": 0.995613060795892
+    },
+    {
+      "ratio": 0.0001,
+      "method": "mdz-combined",
+      "bytes": 5908527,
+      "compression_ratio": 10.776602696408089,
+      "encode": 18.069598666392267,
+      "decode": 0.8294364870525897,
+      "rms_percent_D0": 0.005696222830029331,
+      "max_over_epsilon": 0.9947974029464606
+    },
+    {
+      "ratio": 0.0001,
+      "method": "mdz-lattice",
+      "bytes": 6472586,
+      "compression_ratio": 9.837466508749362,
+      "encode": 12.455771565902978,
+      "decode": 0.7111654453910887,
+      "rms_percent_D0": 0.005696645626526528,
+      "max_over_epsilon": 0.9956112693981668
+    },
+    {
+      "ratio": 0.0001,
+      "method": "mdz-morton",
+      "bytes": 6350354,
+      "compression_ratio": 10.02681866239268,
+      "encode": 12.703513185027987,
+      "decode": 0.543913843575865,
+      "rms_percent_D0": 0.0057340461023854565,
+      "max_over_epsilon": 0.994961827031623
+    },
+    {
+      "ratio": 0.0001,
+      "method": "mixpiece",
+      "bytes": 14271308,
+      "compression_ratio": 4.461668685168871,
+      "encode": 41.82960961293429,
+      "decode": 9.68526473781094,
+      "rms_percent_D0": 0.005901547051286163,
+      "max_over_epsilon": 0.9998666402748587
+    },
+    {
+      "ratio": 0.0001,
+      "method": "native-auto",
+      "bytes": 8918259,
+      "compression_ratio": 7.1397172923549315,
+      "encode": 41.05876843305305,
+      "decode": 0.9949230812489986,
+      "rms_percent_D0": 0.004448941818687427,
+      "max_over_epsilon": 0.9999999234755331
+    },
+    {
+      "ratio": 0.0001,
+      "method": "native-bitplanes",
+      "bytes": 7125728,
+      "compression_ratio": 8.935767405098819,
+      "encode": 42.47377508925274,
+      "decode": 1.4270148468203843,
+      "rms_percent_D0": 0.004448941818687427,
+      "max_over_epsilon": 0.9999999234755331
+    },
+    {
+      "ratio": 0.0001,
+      "method": "pfpl",
+      "bytes": 9386303,
+      "compression_ratio": 6.783698331494306,
+      "encode": 5.288333918899298,
+      "decode": 0.3640837329439819,
+      "rms_percent_D0": 0.005780378918678295,
+      "max_over_epsilon": 0.9966858271059079
+    },
+    {
+      "ratio": 0.0001,
+      "method": "selector-four",
+      "bytes": 5680397,
+      "compression_ratio": 11.209401033061598,
+      "encode": 49.233595384284854,
+      "decode": 0.7938489867374301,
+      "rms_percent_D0": 0.00570067920454082,
+      "max_over_epsilon": 0.9956112693981668
+    },
+    {
+      "ratio": 0.0001,
+      "method": "sperr",
+      "bytes": 9788224,
+      "compression_ratio": 6.505148227094108,
+      "encode": 9.50513516459614,
+      "decode": 1.5062463958747685,
+      "rms_percent_D0": 0.003303978694916048,
+      "max_over_epsilon": 0.9650807353788075
+    },
+    {
+      "ratio": 0.0001,
+      "method": "sperr-lattice",
+      "bytes": 8918493,
+      "compression_ratio": 7.139529963189969,
+      "encode": 15.72097152331844,
+      "decode": 1.7165986252948642,
+      "rms_percent_D0": 0.003292939162722957,
+      "max_over_epsilon": 0.9729051169214433
+    },
+    {
+      "ratio": 0.0005,
+      "method": "hrtc",
+      "bytes": 5637407,
+      "compression_ratio": 11.294882203821722,
+      "encode": 7.740504564251751,
+      "decode": 0.8111972394399345,
+      "rms_percent_D0": 0.020657261801990463,
+      "max_over_epsilon": 0.9209078068463374
+    },
+    {
+      "ratio": 0.0005,
+      "method": "mdz",
+      "bytes": 4399695,
+      "compression_ratio": 14.472332286669872,
+      "encode": 7.713375626131892,
+      "decode": 0.4920223094522953,
+      "rms_percent_D0": 0.028598470252677317,
+      "max_over_epsilon": 0.9965240630908019
+    },
+    {
+      "ratio": 0.0005,
+      "method": "mdz-combined",
+      "bytes": 3497742,
+      "compression_ratio": 18.204272356280136,
+      "encode": 17.582378237042576,
+      "decode": 0.7675831508822739,
+      "rms_percent_D0": 0.028487240657773603,
+      "max_over_epsilon": 0.9956543601848722
+    },
+    {
+      "ratio": 0.0005,
+      "method": "mdz-lattice",
+      "bytes": 3749579,
+      "compression_ratio": 16.981599267544436,
+      "encode": 12.182499853894114,
+      "decode": 0.6986501421779394,
+      "rms_percent_D0": 0.02848513670906788,
+      "max_over_epsilon": 0.9954836320646796
+    },
+    {
+      "ratio": 0.0005,
+      "method": "mdz-morton",
+      "bytes": 3714353,
+      "compression_ratio": 17.142648531251606,
+      "encode": 12.364900468382984,
+      "decode": 0.540889369789511,
+      "rms_percent_D0": 0.02862960510356314,
+      "max_over_epsilon": 0.997398676491071
+    },
+    {
+      "ratio": 0.0005,
+      "method": "mixpiece",
+      "bytes": 8765894,
+      "compression_ratio": 7.26381678811083,
+      "encode": 34.757919704541564,
+      "decode": 8.561331177130342,
+      "rms_percent_D0": 0.027433365220739032,
+      "max_over_epsilon": 0.9996485934762339
+    },
+    {
+      "ratio": 0.0005,
+      "method": "native-auto",
+      "bytes": 5419546,
+      "compression_ratio": 11.74892657060204,
+      "encode": 28.78217254485935,
+      "decode": 0.6915843514725566,
+      "rms_percent_D0": 0.022648034863931264,
+      "max_over_epsilon": 0.9999991463093258
+    },
+    {
+      "ratio": 0.0005,
+      "method": "native-bitplanes",
+      "bytes": 4400734,
+      "compression_ratio": 14.468915412747055,
+      "encode": 30.21331784175709,
+      "decode": 1.207626051735133,
+      "rms_percent_D0": 0.022648034863931264,
+      "max_over_epsilon": 0.9999991463093258
+    },
+    {
+      "ratio": 0.0005,
+      "method": "pfpl",
+      "bytes": 6325354,
+      "compression_ratio": 10.066448138712868,
+      "encode": 5.04059233982116,
+      "decode": 0.3329212120734155,
+      "rms_percent_D0": 0.028800268461842315,
+      "max_over_epsilon": 0.996088934455512
+    },
+    {
+      "ratio": 0.0005,
+      "method": "selector-four",
+      "bytes": 3347677,
+      "compression_ratio": 19.020308112162553,
+      "encode": 47.71816877601668,
+      "decode": 0.6603182521648705,
+      "rms_percent_D0": 0.028515818820591312,
+      "max_over_epsilon": 0.9959408784762179
+    },
+    {
+      "ratio": 0.0005,
+      "method": "sperr",
+      "bytes": 7060954,
+      "compression_ratio": 9.017740095743436,
+      "encode": 8.867548421956599,
+      "decode": 1.4658380220644176,
+      "rms_percent_D0": 0.015316286619704427,
+      "max_over_epsilon": 0.9646822873738229
+    },
+    {
+      "ratio": 0.0005,
+      "method": "sperr-lattice",
+      "bytes": 6275716,
+      "compression_ratio": 10.146069070047147,
+      "encode": 14.480802103877068,
+      "decode": 1.5727444989606738,
+      "rms_percent_D0": 0.01530540211278749,
+      "max_over_epsilon": 0.9788363094697761
+    },
+    {
+      "ratio": 0.001,
+      "method": "hrtc",
+      "bytes": 4350437,
+      "compression_ratio": 14.636195858025298,
+      "encode": 6.7465143501758575,
+      "decode": 0.5880174818448722,
+      "rms_percent_D0": 0.0416257906009062,
+      "max_over_epsilon": 0.938892570767444
+    },
+    {
+      "ratio": 0.001,
+      "method": "mdz",
+      "bytes": 3356656,
+      "compression_ratio": 18.96942909848373,
+      "encode": 7.684658078942448,
+      "decode": 0.4750928981229663,
+      "rms_percent_D0": 0.05712490991344305,
+      "max_over_epsilon": 0.9977738005915961
+    },
+    {
+      "ratio": 0.001,
+      "method": "mdz-combined",
+      "bytes": 2750526,
+      "compression_ratio": 23.149698639460233,
+      "encode": 17.431186934933066,
+      "decode": 0.7537015709094703,
+      "rms_percent_D0": 0.0569475456928434,
+      "max_over_epsilon": 0.9960882800282682
+    },
+    {
+      "ratio": 0.001,
+      "method": "mdz-lattice",
+      "bytes": 2869891,
+      "compression_ratio": 22.186852392651847,
+      "encode": 12.065426314715296,
+      "decode": 0.663802897091955,
+      "rms_percent_D0": 0.05694619393380576,
+      "max_over_epsilon": 0.9954928019153216
+    },
+    {
+      "ratio": 0.001,
+      "method": "mdz-morton",
+      "bytes": 2842908,
+      "compression_ratio": 22.397435302162435,
+      "encode": 12.310111982282251,
+      "decode": 0.523377597797662,
+      "rms_percent_D0": 0.05715490623968894,
+      "max_over_epsilon": 0.9961702027644123
+    },
+    {
+      "ratio": 0.001,
+      "method": "mixpiece",
+      "bytes": 6684482,
+      "compression_ratio": 9.525621880648343,
+      "encode": 32.171245768200606,
+      "decode": 8.17270918469876,
+      "rms_percent_D0": 0.05369793064281835,
+      "max_over_epsilon": 0.9995782004995373
+    },
+    {
+      "ratio": 0.001,
+      "method": "native-auto",
+      "bytes": 4253360,
+      "compression_ratio": 14.970246581526135,
+      "encode": 24.140524704474956,
+      "decode": 0.6710325074382126,
+      "rms_percent_D0": 0.044720654821930425,
+      "max_over_epsilon": 0.9999987575213856
+    },
+    {
+      "ratio": 0.001,
+      "method": "native-bitplanes",
+      "bytes": 3484887,
+      "compression_ratio": 18.2714240088703,
+      "encode": 25.394231509417295,
+      "decode": 1.1195877403952181,
+      "rms_percent_D0": 0.044720654821930425,
+      "max_over_epsilon": 0.9999987575213856
+    },
+    {
+      "ratio": 0.001,
+      "method": "pfpl",
+      "bytes": 5266501,
+      "compression_ratio": 12.09035144966269,
+      "encode": 5.002885593101382,
+      "decode": 0.3211494474671781,
+      "rms_percent_D0": 0.05789739421886055,
+      "max_over_epsilon": 0.995883335293281
+    },
+    {
+      "ratio": 0.001,
+      "method": "selector-four",
+      "bytes": 2611800,
+      "compression_ratio": 24.379297036526534,
+      "encode": 47.33470633625984,
+      "decode": 0.6377998893149197,
+      "rms_percent_D0": 0.0570114664048918,
+      "max_over_epsilon": 0.9952558278383868
+    },
+    {
+      "ratio": 0.001,
+      "method": "sperr",
+      "bytes": 6028910,
+      "compression_ratio": 10.561419560086318,
+      "encode": 8.147478725295514,
+      "decode": 1.2676163488067687,
+      "rms_percent_D0": 0.0293782147783144,
+      "max_over_epsilon": 0.953474018226233
+    },
+    {
+      "ratio": 0.001,
+      "method": "sperr-lattice",
+      "bytes": 5279163,
+      "compression_ratio": 12.061352907648429,
+      "encode": 14.33408300485462,
+      "decode": 1.5945708565413952,
+      "rms_percent_D0": 0.029615413951689817,
+      "max_over_epsilon": 0.9511143546177802
+    }
+  ],
+  "combined_breakdown": [
+    {
+      "ratio": 0.0001,
+      "total": 5908527,
+      "model": 353159,
+      "correction": 5237063,
+      "other": 318305
+    },
+    {
+      "ratio": 0.0005,
+      "total": 3497742,
+      "model": 353159,
+      "correction": 2826304,
+      "other": 318279
+    },
+    {
+      "ratio": 0.001,
+      "total": 2750526,
+      "model": 353159,
+      "correction": 2079111,
+      "other": 318256
+    }
+  ],
+  "native_layout_pairs": [
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "ratio": 0.0001,
+      "decoded_sha256": "3c1de4d5bafb7152265a7b37edc880579aac3f6d0a1215397dee0d056b19569b"
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "ratio": 0.0005,
+      "decoded_sha256": "6a3684b166fa44fdd5b396ed0d96f07b253299eee20de66e8f912ccb632d222e"
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "ratio": 0.001,
+      "decoded_sha256": "a9961b143fa1eb99f76856f4d4011070b9653555c4fa421340463b2bb7325522"
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "ratio": 0.0001,
+      "decoded_sha256": "5b6a81ee746ab1091c614a84bfd1d830b7e671a3d0aa7535ee2580f131eca615"
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "ratio": 0.0005,
+      "decoded_sha256": "05777d231a1920f27b0d0a1957557a9b08e44a10f67f250b9ca937d66bebef14"
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "ratio": 0.001,
+      "decoded_sha256": "757b922f4b5a5d0731f730963f28d85d6c312fd67d9d9684c4b4bb776a31d336"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "ratio": 0.0001,
+      "decoded_sha256": "94589336f07dcf484fab60aafac7cf9ab57d47d15f886225b1d910dab6e75d45"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "ratio": 0.0005,
+      "decoded_sha256": "25fa044238d836a2f344134425ff4ed5f3bbd0d6102300fc1e1644fd9a639218"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "ratio": 0.001,
+      "decoded_sha256": "6cb87752603a266189d28d795a1ab495d0f4ab275304bc9e9113ee848c96c47e"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "ratio": 0.0001,
+      "decoded_sha256": "3083e006e2042dcdbe174676451a8a957d57350c665c7fdeb506543a98a9192d"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "ratio": 0.0005,
+      "decoded_sha256": "f6cfc1c1440882390b1a4ce8461e450d91bc886446243f56161f20dcd212fe1b"
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "ratio": 0.001,
+      "decoded_sha256": "78131dfaea48a373c1054563fed9dbaa633cb3dc5229565c0e361f438d3a4667"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "ratio": 0.0001,
+      "decoded_sha256": "e9828a24125722b7e7b6966749e56f9f56ebe38c6dced95d2dfaa40e65fa0cd3"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "ratio": 0.0005,
+      "decoded_sha256": "1ff2a17f16be6ad25725d0d6b6392befe035a45aab9f72b43d4a4a336e9881db"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "ratio": 0.001,
+      "decoded_sha256": "217dabe8370500b44a82b92a5d3964e55b1559dc479d2cb3211c3fd20c020a52"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "ratio": 0.0001,
+      "decoded_sha256": "7c7ce62d7c3011b3357121795ac8130a311e94a07ad8242d093f5229b43b872d"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "ratio": 0.0005,
+      "decoded_sha256": "d4890b2d6ff9be304a40ed8e22d00415211935e5e4c9807b7336791afe2d3a54"
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "ratio": 0.001,
+      "decoded_sha256": "ad8938a7d6446a131327aa7ad489e730684aac5127b34fbb42f9d73d018acd3e"
+    }
+  ]
+}

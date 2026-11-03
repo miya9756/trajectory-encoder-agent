@@ -20,6 +20,7 @@ class PortfolioContracts(unittest.TestCase):
         return types.SimpleNamespace(PROFILES=("affine", "motion", "morton-lattice"), encode_candidate=encode)
 
     def run_portfolio(self, modules, **kwargs):
+        kwargs.setdefault("normal_diagnostics",False)
         with patch.object(pipeline.mdz, "_binary", return_value=(Path("/fake"), "a"*64)), \
              patch.object(pipeline.importlib, "import_module", side_effect=lambda name: modules[name]):
             return pipeline.encode_candidate(self.X, self.times, self.faces, .01, binary="/fake", **kwargs)

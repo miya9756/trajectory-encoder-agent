@@ -139,11 +139,14 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
     return _decode(blob, binary, digest, _work(max_work_bytes), budget)
 
 
-def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
-                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
-                     wall_seconds=88, model_storage="legacy"):
+def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
+                    author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
+                    wall_seconds=88, model_storage="legacy", _context=None):
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics
+    from trajectory_codec import container
+    from trajectory_common.reference_encoding import EncodingWork
+    context = _context or EncodingWork((0,0,0), 0, max_work_bytes)
+    context.increment("payload_builds")
     budget = mdz._Budget(wall_seconds)
     max_work_bytes = _work(max_work_bytes)
     clock, faces, _ = mdz._inputs(X, times, triangles, epsilon, max_work_bytes)
@@ -181,13 +184,14 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
     del predictor, arrays, features
     model_seconds = time.monotonic() - started
     # Original X and model bytes remain live while the unchanged reference
-    # adapter owns its correction input, fresh decoder and independent audit.
+    # payload builder owns its correction input; only the final complete source
+    # packet is freshly decoded and independently accepted by the public call.
     inner_budget = max_work_bytes - X.nbytes - len(model) * 4 - (8 << 20)
     if inner_budget < 1 << 20:
         raise MemoryError("Shared-model MDZ encoder workspace exhausted")
-    inner, inner_metrics = mdz.encode_candidate(residual, clock, faces, residual_epsilon,
+    inner, inner_metrics = mdz._encode_payload(residual, clock, faces, residual_epsilon,
         binary=binary, profile=RESIDUAL_PROFILE, author_commit=AUTHOR_COMMIT,
-        max_work_bytes=inner_budget, wall_seconds=budget.remaining()[0])
+        max_work_bytes=inner_budget, wall_seconds=budget.remaining()[0], _context=context)
     del residual
     m = _metadata(X.shape, profile, epsilon, digest)
     _guard(list(X.shape), max_work_bytes, faces=len(faces), packet_bytes=len(model) + len(inner) + (1 << 20))
@@ -196,22 +200,6 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
     if len(blob) > MAX_ARCHIVE_BYTES:
         raise MemoryError("Complete shared-model MDZ archive exceeds its cap")
     encode_seconds = time.monotonic() - started
-    started = time.monotonic()
-    restored = _decode(blob, binary, digest, max_work_bytes, budget, source_live_bytes=X.nbytes)
-    decode_seconds = time.monotonic() - started
-    started = time.monotonic()
-    if (restored.positions.shape != X.shape or restored.positions.dtype != X.dtype
-            or not np.array_equal(restored.times, clock) or not np.array_equal(restored.triangles, faces)):
-        raise ValueError("Shared-model MDZ archive changed mesh identities")
-    quality = api.audit(X, restored.positions, np.ones(X.shape[:2], bool), epsilon)
-    if not quality["passed"]:
-        raise ValueError(f"Shared-model MDZ fresh Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals = mesh_metrics.compare_mesh(X, restored.positions, faces, times=clock,
-                                        max_work_bytes=max_work_bytes)
-    if normals["max_error"] > epsilon:
-        raise ValueError("Shared-model MDZ independent mesh audit failed")
-    audit_seconds = time.monotonic() - started
-    budget.remaining()
     metrics = dict(method="Our shared " + profile + " predictor + authored MDZ residual engine",
         profile=profile, layout="shared-motion+planes-tn", author_commit=AUTHOR_COMMIT,
         binary_sha256=digest, complete_bytes=len(blob), model_bytes=len(model),
@@ -221,19 +209,41 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
         author_stream_bytes=inner_metrics["author_stream_bytes"],
         raw_coordinate_bytes=int(X.nbytes), raw_geometry_bytes=int(X.nbytes + clock.nbytes + faces.nbytes),
         source_shape=list(X.shape), source_dtype=X.dtype.str, visible_samples=int(X.shape[0] * X.shape[1]),
-        full_coverage=True, audit_passed=True, epsilon=epsilon, max_error=quality["max_error"],
-        rms_error=quality["rms_error"], encode_seconds=encode_seconds, decode_seconds=decode_seconds,
-        audit_seconds=audit_seconds, model_fit_seconds=model_seconds, normal_metrics=normals,
+        full_coverage=True, audit_passed=False, audit_status="unverified-payload", epsilon=epsilon, max_error=None,
+        rms_error=None, encode_seconds=encode_seconds, decode_seconds=0.,
+        audit_seconds=0., model_fit_seconds=model_seconds, normal_metrics=None, normal_diagnostics_performed=False,
         options=dict(residual_profile=RESIDUAL_PROFILE, residual_epsilon=residual_epsilon,
                      residual_fraction=RESIDUAL_FRACTION, basis_count=basis_count,
                      coefficient_storage="lossless-f64-zstd", seed_storage="lossless-f32-zstd",
                      model_storage_requested=model_storage, model_byte_layout=model_layout),
-        residual_audit_max_error=inner_metrics["max_error"],
-        residual_audit_rms_error=inner_metrics["rms_error"],
+        residual_audit_max_error=None, residual_audit_rms_error=None,
+        residual_audit_status="deferred-to-complete-source-packet", inner_metrics=inner_metrics,
         predictor_origin="Native affine_field/control_field least-squares helpers; our fixed randomized lowrank4 sketch",
         residual_engine="Pinned unchanged MDZ author core via the existing self-contained transport",
         byte_scope="Complete lossless shared model, complete MDZ correction packet, all settings, exact times/topology and outer header",
         error_scope="Every original float32 XYZ sample after decoded predictor plus correction and source-dtype cast; explicit failure on audit excess",
         total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu)
-    metrics.update({k: v for k, v in normals.items() if k.startswith("normal_")})
     return blob, metrics
+
+
+def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
+                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
+                     wall_seconds=88, model_storage="legacy", normal_diagnostics=True,
+                     _context=None):
+    """Accept only after fresh complete reconstruction against original XYZ."""
+    from trajectory_common.reference_encoding import EncodingWork, accept, boolean
+    boolean(normal_diagnostics, 'normal_diagnostics')
+    budget=mdz._Budget(wall_seconds);work=_work(max_work_bytes)
+    context=_context or EncodingWork((0,0,0),0,work)
+    before=context.snapshot()
+    blob,metrics=_encode_payload(X,times,triangles,epsilon,binary=binary,profile=profile,
+        author_commit=author_commit,max_work_bytes=work,wall_seconds=budget.remaining()[0],
+        model_storage=model_storage,_context=context)
+    binary,digest=mdz._binary(binary)
+    metrics=accept(X,times,triangles,epsilon,blob,metrics,
+        lambda packet:_decode(packet,binary,digest,work,budget,source_live_bytes=X.nbytes),
+        max_work_bytes=work,budget=budget,context=context,
+        normal_diagnostics=normal_diagnostics,error_message='Shared-model MDZ fresh Euclidean error')
+    metrics.update(execution_counters=context.delta(before),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    return blob,metrics

@@ -6,6 +6,10 @@ A baked cloth or soft-body cache is a dense trajectory field with a useful extra
 
 [New component follow-up](components/README.md) compares reversible control/model packing, bounded entropy-aware allocation and lattice + SPERR on the same clips. Current temporal/grouped policies use the expanded lossless layout comparison; the original study snapshots remain unchanged.
 
+The [unified benchmark](unified/README.md) measures complete archives, verified encoding latency and isolated decoding under one timing contract. It charges the live four-way selector's complete search cost and retains the storage, actual-error and runtime tradeoffs.
+
+The [performance follow-up](performance/README.md) compares descending greedy scanning, fewer intermediate MDZ validations and bounded request-local reuse on exactly the same fields, profiles and error ceilings. It retains the original unified evidence and adds a separate cache-off ablation. [Implementation and acceptance boundaries](performance/implementation.md).
+
 ## Try a synthetic mesh
 
 From an installed checkout, use fresh output paths:

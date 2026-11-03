@@ -1,0 +1,4 @@
+Matplotlib created a temporary cache directory at /tmp/matplotlib-wd9nu61g because the default path (/home/mingyang/.config/matplotlib) is not a writable directory; it is highly recommended to set the MPLCONFIGDIR environment variable to a writable directory, in particular to speed up the import of Matplotlib and to better support multiprocessing.
+Fontconfig error: No writable cache directories
+Fontconfig error: No writable cache directories
+{"output": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/performance-round/project/docs/demos/cloth/performance", "primary": 216, "ablation": 18, "exact_archives": 216, "exact_decoded": 216}

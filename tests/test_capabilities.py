@@ -45,12 +45,26 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 2)
+        self.assertEqual(result['catalogue_version'], 3)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
         self.assertEqual(detailed['author_commit'], '9a16ab0ea3af8f4d534634a51d51d65acb9fcb37')
         self.assertTrue(detailed['decoder']['external'])
+
+    def test_mdz_performance_options_preserve_mandatory_position_acceptance(self):
+        direct = c.describe_capability('reference/mdz')
+        self.assertTrue(direct['options']['normal_diagnostics']['default'])
+        for name in ('mdz-models', 'mdz-ordered', 'mdz-ordered-models', 'mdz-portfolio'):
+            card = c.describe_capability('reference/' + name)
+            self.assertIn('normal_diagnostics', card['options']['optional'])
+            self.assertTrue(card['options']['normal_diagnostics']['default'])
+            self.assertIn('mandatory', card['validation']['position_acceptance'])
+            self.assertEqual(card['default_profiles'], [])
+        portfolio = self.discovery('--describe', 'reference/mdz-portfolio')['capability']
+        self.assertTrue(portfolio['options']['reuse_work']['default'])
+        self.assertEqual(portfolio['options']['reuse_work']['maximum_cache_bytes'], 32 << 20)
+        self.assertIn('max_work_bytes', portfolio['options']['reuse_work']['note'])
 
     def test_public_native_registry_parity_and_intentional_library_boundary(self):
         from trajectory_codec import api

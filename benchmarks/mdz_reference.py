@@ -95,10 +95,13 @@ def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=
     return _decode(blob,binary,digest,_work(max_work_bytes),budget)
 
 
-def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
-                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
+                    max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,_context=None):
     import numpy as np
-    from trajectory_codec import api,container,mesh_metrics
+    from trajectory_codec import container
+    from trajectory_common.reference_encoding import EncodingWork
+    context = _context or EncodingWork((0,0,0),0,max_work_bytes)
+    context.increment("payload_builds")
     budget=_Budget(wall_seconds);max_work_bytes=_work(max_work_bytes)
     clock,faces,own=_inputs(X,times,triangles,epsilon,max_work_bytes)
     if profile not in PROFILES:raise ValueError("Unknown frozen MDZ profile")
@@ -111,12 +114,13 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
         for axis in range(3):
             source=directory/"input.f32";target=directory/"stream.mdzp"
             np.ascontiguousarray(X[:,:,axis].T,dtype="<f4").tofile(source)
+            context.increment("author_encode_streams")
             _run([binary,"encode",source,target,t,n,format(scalar,".17g"),PROFILES[profile],-1],directory,budget,MAX_STREAM_BYTES-total)
             if not target.is_file() or not 0<target.stat().st_size<=MAX_STREAM_BYTES-total:raise ValueError("MDZ encoder produced no bounded stream")
             payload=target.read_bytes();total+=len(payload);arrays[f"stream{axis}"]=np.frombuffer(payload,np.uint8)
             source.unlink();target.unlink()
     if _binary(binary)[1]!=digest:raise ValueError("MDZ binary changed during encoding")
-    topology=container.pack({"triangles":faces},dict(schema=1,vertices=n),compression="zstd")
+    topology=context.topology(faces,n)
     if own+(total+len(topology)+clock.nbytes)*4>max_work_bytes:raise MemoryError("MDZ complete archive exceeds workspace")
     arrays.update(times=clock,topology=np.frombuffer(topology,np.uint8))
     metadata=dict(schema=1,kind="mdz-mesh-reference",shape=list(X.shape),dtype="<f4",full_coverage=True,
@@ -125,23 +129,35 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
         method="MDZ authored adaptive algorithm with self-contained transport",external_decoder_required=True,
         seed_scope="Exact first-frame scalar positions are included losslessly when MT uses them; selected methods and cluster levels are transmitted")
     blob=container.pack(arrays,metadata,compression="none");encode_seconds=time.monotonic()-started
-    started=time.monotonic();restored=_decode(blob,binary,digest,max_work_bytes,budget);decode_seconds=time.monotonic()-started
-    started=time.monotonic()
-    if (restored.positions.shape!=X.shape or restored.positions.dtype!=X.dtype or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)):raise ValueError("MDZ archive changed mesh identities")
-    quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),epsilon)
-    if not quality["passed"]:raise ValueError(f"MDZ fresh Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=max_work_bytes)
-    if normals["max_error"]>epsilon:raise ValueError("MDZ independent mesh audit failed")
-    audit_seconds=time.monotonic()-started;budget.remaining()
     metrics=dict(method=metadata["method"],profile=profile,layout="planes-tn",author_commit=author_commit,binary_sha256=digest,
         options=dict(batch_size=PROFILES[profile],method=-1,block_size=128,quantbin_count=1024,scalar_tolerance=scalar),
         complete_bytes=len(blob),author_stream_bytes=total,raw_coordinate_bytes=int(X.nbytes),
         raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),source_shape=list(X.shape),source_dtype=X.dtype.str,
-        visible_samples=int(n*t),full_coverage=True,audit_passed=True,epsilon=epsilon,max_error=quality["max_error"],rms_error=quality["rms_error"],
-        encode_seconds=encode_seconds,decode_seconds=decode_seconds,audit_seconds=audit_seconds,normal_metrics=normals,
+        visible_samples=int(n*t),full_coverage=True,audit_passed=False,audit_status="unverified-payload",epsilon=epsilon,max_error=None,rms_error=None,
+        encode_seconds=encode_seconds,decode_seconds=0.,audit_seconds=0.,normal_metrics=None,normal_diagnostics_performed=False,
         scalar_error_scope="eps/sqrt(3) absolute per scalar, rounded toward zero; complete XYZ source audit required",
         byte_scope="Complete authored MDZ native batches, selected methods, cluster levels, exact predictor seeds, times, static faces and transport headers",
         prediction_context="Whole original-order scalar planes (T,N), adaptive batch profile frozen on calibration",
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith("normal_")})
+    return blob,metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,
+                     normal_diagnostics=True,_context=None):
+    """Build, freshly decode and independently audit a complete source archive."""
+    from trajectory_common.reference_encoding import EncodingWork, accept, boolean
+    boolean(normal_diagnostics, 'normal_diagnostics')
+    budget=_Budget(wall_seconds);work=_work(max_work_bytes)
+    context=_context or EncodingWork((0,0,0),0,work)
+    before=context.snapshot()
+    blob,metrics=_encode_payload(X,times,triangles,epsilon,binary=binary,profile=profile,
+        author_commit=author_commit,max_work_bytes=work,wall_seconds=budget.remaining()[0],_context=context)
+    binary,digest=_binary(binary)
+    metrics=accept(X,times,triangles,epsilon,blob,metrics,
+        lambda packet:_decode(packet,binary,digest,work,budget),max_work_bytes=work,
+        budget=budget,context=context,normal_diagnostics=normal_diagnostics,
+        error_message='MDZ fresh Euclidean error')
+    metrics.update(execution_counters=context.delta(before),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
     return blob,metrics

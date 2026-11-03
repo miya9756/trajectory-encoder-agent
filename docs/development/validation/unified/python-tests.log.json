@@ -1,0 +1,22 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_unified",
+    "tests.test_unified_report",
+    "tests.test_unified_continuation",
+    "-v"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 0.2658320660702884,
+  "cpu_seconds": 0.21603799999999998,
+  "max_individual_rss_mib": 27.21875,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 20,
+    "group_wall_seconds": 30
+  }
+}

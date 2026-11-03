@@ -85,11 +85,15 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
     return _decode(blob, binary, digest, base._work(max_work_bytes), budget)
 
 
-def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
-                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
+def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
+                    author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88,
+                    _context=None):
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics, ordering
+    from trajectory_codec import container, ordering
+    from trajectory_common.reference_encoding import EncodingWork
     budget = base._Budget(wall_seconds); max_work_bytes = base._work(max_work_bytes)
+    context = _context or EncodingWork((0,0,0),0,max_work_bytes)
+    context.increment("payload_builds")
     clock, faces, own = base._inputs(X, times, triangles, epsilon, max_work_bytes)
     if profile not in PROFILES or author_commit != AUTHOR_COMMIT:
         raise ValueError("Expected a frozen ordering profile and pinned MDZ author commit")
@@ -98,17 +102,12 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
     if need > max_work_bytes:
         raise MemoryError("Ordered MDZ input/order/audit copies exceed workspace budget")
     started = time.monotonic()
-    valid = np.ones(X.shape[:2], bool)
-    order, order_stats = ordering.order(X, clock, valid, mode=profile, max_work_bytes=max_work_bytes)
-    order = _permutation(np.ascontiguousarray(order, dtype="<i4"), n)
-    del valid
-    inverse = np.empty(n, np.int32); inverse[order] = np.arange(n, dtype=np.int32)
+    order, order_stats, ordered_x, ordered_faces = context.ordered(X, clock, faces, profile, max_work_bytes)
     ordering_seconds = time.monotonic() - started
     wall, cpu = budget.remaining()
-    inner, inner_metrics = base.encode_candidate(np.ascontiguousarray(X[order]), clock,
-        np.ascontiguousarray(inverse[faces], dtype="<u4"), float(epsilon), binary=binary,
+    inner, inner_metrics = base._encode_payload(ordered_x, clock, ordered_faces, float(epsilon), binary=binary,
         profile="adp-full", author_commit=author_commit, max_work_bytes=max_work_bytes,
-        wall_seconds=min(wall, cpu))
+        wall_seconds=min(wall, cpu), _context=context)
     budget.remaining()
     metadata = dict(schema=1, kind=KIND, dtype="<f4", shape=list(X.shape), profile=profile,
         inner_profile="adp-full", full_coverage=True, author_commit=author_commit,
@@ -116,30 +115,37 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
         method="Native vertex ordering + authored MDZ with self-contained transport")
     blob = container.pack(dict(permutation=order, inner=np.frombuffer(inner,np.uint8)), metadata, compression="none")
     encode_seconds = time.monotonic() - started
-    started = time.monotonic()
-    restored = _decode(blob, binary, digest, max_work_bytes, budget)
-    decode_seconds = time.monotonic() - started; started = time.monotonic()
-    if (restored.positions.shape != X.shape or restored.positions.dtype != X.dtype
-            or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)):
-        raise ValueError("Ordered MDZ changed original mesh identity")
-    quality = api.audit(X, restored.positions, np.ones(X.shape[:2],bool), float(epsilon))
-    if not quality["passed"]:
-        raise ValueError("Ordered MDZ fresh original-order Euclidean audit failed")
-    normals = mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=max_work_bytes)
-    if normals["max_error"] > epsilon:
-        raise ValueError("Ordered MDZ original mesh audit failed")
-    budget.remaining()
     metrics = dict(method=metadata["method"], profile=profile, author_commit=author_commit,
         binary_sha256=digest, complete_bytes=len(blob), inner_complete_bytes=len(inner),
         permutation_bytes=order.nbytes, raw_coordinate_bytes=int(X.nbytes),
         raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes), source_shape=list(X.shape),
-        source_dtype=X.dtype.str, visible_samples=int(n*t), full_coverage=True, audit_passed=True,
-        epsilon=float(epsilon), max_error=quality["max_error"], rms_error=quality["rms_error"],
-        ordering_seconds=ordering_seconds, encode_seconds=encode_seconds, decode_seconds=decode_seconds,
-        audit_seconds=time.monotonic()-started, normal_metrics=normals, ordering=order_stats,
+        source_dtype=X.dtype.str, visible_samples=int(n*t), full_coverage=True, audit_passed=False, audit_status="unverified-payload",
+        epsilon=float(epsilon), max_error=None, rms_error=None,
+        ordering_seconds=ordering_seconds, encode_seconds=encode_seconds, decode_seconds=0.,
+        audit_seconds=0., normal_metrics=None, normal_diagnostics_performed=False, ordering=order_stats,
         inner_metrics=inner_metrics, options=dict(inner_profile="adp-full",ordering_mode=profile),
         byte_scope="Complete inner MDZ geometry archive plus one exact int32 permutation and wrapper metadata",
         prediction_context="Whole scalar fields after native Morton/motion vertex ordering; original IDs restored",
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith("normal_")})
     return blob, metrics
+
+
+def encode_candidate(X, times, triangles, epsilon, *, binary, profile,
+                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
+                     wall_seconds=88, normal_diagnostics=True, _context=None):
+    """Return only a freshly decoded, original-order source-audited packet."""
+    from trajectory_common.reference_encoding import EncodingWork, accept, boolean
+    boolean(normal_diagnostics, 'normal_diagnostics')
+    budget=base._Budget(wall_seconds);work=base._work(max_work_bytes)
+    context=_context or EncodingWork((0,0,0),0,work)
+    before=context.snapshot()
+    blob,metrics=_encode_payload(X,times,triangles,epsilon,binary=binary,profile=profile,
+        author_commit=author_commit,max_work_bytes=work,wall_seconds=budget.remaining()[0],_context=context)
+    binary,digest=base._binary(binary)
+    metrics=accept(X,times,triangles,epsilon,blob,metrics,
+        lambda packet:_decode(packet,binary,digest,work,budget),
+        max_work_bytes=work,budget=budget,context=context,normal_diagnostics=normal_diagnostics,
+        error_message='Ordered MDZ fresh original-order Euclidean audit failed')
+    metrics.update(execution_counters=context.delta(before),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    return blob,metrics

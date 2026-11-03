@@ -1,0 +1,32 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_trajectory_temporal",
+    "tests.test_grouped_sparse",
+    "tests.test_spatiotemporal_api",
+    "tests.test_temporal_layout.TemporalLayoutContracts.test_actual_source_dtypes_irregular_time_and_gaps",
+    "tests.test_temporal_layout.TemporalLayoutContracts.test_actual_grouped_motion_and_plas_packets_recover_original_ids",
+    "tests.test_temporal_bitplanes.TemporalBitplaneContracts.test_float32_float64_irregular_clock_gaps_and_all_polynomial_degrees",
+    "tests.test_control_field.ControlFieldContracts.test_float_types_2d_3d_nonuniform_time_births_gaps_and_singletons",
+    "tests.test_spatial_basis.SpatialBasisContracts.test_coherent_rank_two_compresses_temporal_basis_and_omits_residuals",
+    "tests.test_spatial_anchors.SpatialAnchorContracts.test_common_translation_is_shared_at_irregular_times",
+    "tests.test_rigid_groups.RigidGroups.test_default_rigid_plus_grouped_sparse_residual",
+    "tests.test_rigid_groups.RigidGroups.test_temporal_model_metadata_and_projection",
+    "tests.test_mdz_model_layouts",
+    "tests.test_component_policy",
+    "tests.test_mdz_execution.ReferenceExecutionContracts.test_native_witness_uses_original_work_before_any_cache_is_populated"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 6.530754372943193,
+  "cpu_seconds": 6.478754,
+  "max_individual_rss_mib": 269.23828125,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 805306368,
+    "cpu_seconds": 90,
+    "group_wall_seconds": 120
+  }
+}

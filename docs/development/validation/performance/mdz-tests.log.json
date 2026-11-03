@@ -1,0 +1,24 @@
+{
+  "command": [
+    "python",
+    "-m",
+    "unittest",
+    "tests.test_mdz_reference",
+    "tests.test_mdz_models",
+    "tests.test_mdz_ordered",
+    "tests.test_mdz_ordered_models",
+    "tests.test_mdz_pipeline",
+    "tests.test_mdz_execution"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 0.6663162549957633,
+  "cpu_seconds": 0.642299,
+  "max_individual_rss_mib": 140.1015625,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 805306368,
+    "cpu_seconds": 90,
+    "group_wall_seconds": 120
+  }
+}

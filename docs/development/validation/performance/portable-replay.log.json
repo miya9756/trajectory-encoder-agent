@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/performance-round/replay.py"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 1.3685855539515615,
+  "cpu_seconds": 1.33365,
+  "max_individual_rss_mib": 38.2421875,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 402653184,
+    "cpu_seconds": 30,
+    "group_wall_seconds": 45
+  }
+}

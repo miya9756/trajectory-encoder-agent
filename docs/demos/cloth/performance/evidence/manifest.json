@@ -1,0 +1,11 @@
+{
+  "ablation": "reuse-off/manifest.json",
+  "baseline": "baseline-reference.json",
+  "current": "current/manifest.json",
+  "input_sha256": {
+    "ablation": "ff490fd185c56b224c9ac7eb0e919ad4845999ed5aa0bd6654e085a29c7b81e1",
+    "baseline": "4dbb378be184c29a0a4e36dc6f48a7399a68501dee7cce1dde871591ef75a800",
+    "current": "92d6b80a752f8fccf5b8e8ae3c7bc3b1eb634fcb14f8cc37da633871e511ee4d"
+  },
+  "schema": 1
+}

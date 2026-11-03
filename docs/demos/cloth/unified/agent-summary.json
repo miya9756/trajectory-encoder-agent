@@ -1,0 +1,384 @@
+{
+  "details": "summary.json",
+  "evidence": "evidence/manifest.json",
+  "execution_segments": 2,
+  "expected_clips": 6,
+  "middle_bound": [
+    {
+      "complete_bytes": 5637407,
+      "decode_seconds": {
+        "max": 0.825827136170119,
+        "median": 0.8111972394399345,
+        "min": 0.8063844693824649
+      },
+      "encode_seconds": {
+        "max": 7.819893468171358,
+        "median": 7.740504564251751,
+        "min": 7.707164925523102
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9209078068463374,
+      "method": "hrtc",
+      "passed": 6,
+      "rms_percent_D0": 0.020657261801990463
+    },
+    {
+      "complete_bytes": 4399695,
+      "decode_seconds": {
+        "max": 0.5117389662191272,
+        "median": 0.4920223094522953,
+        "min": 0.47485191095620394
+      },
+      "encode_seconds": {
+        "max": 7.788183407392353,
+        "median": 7.713375626131892,
+        "min": 7.650942977052182
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9965240630908019,
+      "method": "mdz",
+      "passed": 6,
+      "rms_percent_D0": 0.028598470252677317
+    },
+    {
+      "complete_bytes": 3497742,
+      "decode_seconds": {
+        "max": 0.769607953261584,
+        "median": 0.7675831508822739,
+        "min": 0.765105074737221
+      },
+      "encode_seconds": {
+        "max": 18.361579831223935,
+        "median": 17.582378237042576,
+        "min": 17.3939098874107
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9956543601848722,
+      "method": "mdz-combined",
+      "passed": 6,
+      "rms_percent_D0": 0.028487240657773603
+    },
+    {
+      "complete_bytes": 3749579,
+      "decode_seconds": {
+        "max": 0.7369445716030896,
+        "median": 0.6986501421779394,
+        "min": 0.6755249369889498
+      },
+      "encode_seconds": {
+        "max": 12.96071679983288,
+        "median": 12.182499853894114,
+        "min": 12.0847058002837
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9954836320646796,
+      "method": "mdz-lattice",
+      "passed": 6,
+      "rms_percent_D0": 0.02848513670906788
+    },
+    {
+      "complete_bytes": 3714353,
+      "decode_seconds": {
+        "max": 0.550412445794791,
+        "median": 0.540889369789511,
+        "min": 0.5354485628195107
+      },
+      "encode_seconds": {
+        "max": 12.4830194064416,
+        "median": 12.364900468382984,
+        "min": 12.31931468239054
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.997398676491071,
+      "method": "mdz-morton",
+      "passed": 6,
+      "rms_percent_D0": 0.02862960510356314
+    },
+    {
+      "complete_bytes": 8765894,
+      "decode_seconds": {
+        "max": 8.739159072749317,
+        "median": 8.561331177130342,
+        "min": 8.299274042714387
+      },
+      "encode_seconds": {
+        "max": 35.26556446403265,
+        "median": 34.757919704541564,
+        "min": 34.36790731269866
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9996485934762339,
+      "method": "mixpiece",
+      "passed": 6,
+      "rms_percent_D0": 0.027433365220739032
+    },
+    {
+      "complete_bytes": 5419546,
+      "decode_seconds": {
+        "max": 0.7055770745500922,
+        "median": 0.6915843514725566,
+        "min": 0.6896347892470658
+      },
+      "encode_seconds": {
+        "max": 30.67798338877037,
+        "median": 28.78217254485935,
+        "min": 28.755088594276458
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9999991463093258,
+      "method": "native-auto",
+      "passed": 6,
+      "rms_percent_D0": 0.022648034863931264
+    },
+    {
+      "complete_bytes": 4400734,
+      "decode_seconds": {
+        "max": 1.2202640417963266,
+        "median": 1.207626051735133,
+        "min": 1.2042042650282383
+      },
+      "encode_seconds": {
+        "max": 32.06074241967872,
+        "median": 30.21331784175709,
+        "min": 30.11770638683811
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9999991463093258,
+      "method": "native-bitplanes",
+      "passed": 6,
+      "rms_percent_D0": 0.022648034863931264
+    },
+    {
+      "complete_bytes": 6325354,
+      "decode_seconds": {
+        "max": 0.3627513642422855,
+        "median": 0.3329212120734155,
+        "min": 0.3273769631050527
+      },
+      "encode_seconds": {
+        "max": 5.18003453919664,
+        "median": 5.04059233982116,
+        "min": 4.990443726070225
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.996088934455512,
+      "method": "pfpl",
+      "passed": 6,
+      "rms_percent_D0": 0.028800268461842315
+    },
+    {
+      "complete_bytes": 3347677,
+      "decode_seconds": {
+        "max": 0.7145682093687356,
+        "median": 0.6603182521648705,
+        "min": 0.6542081492953002
+      },
+      "encode_seconds": {
+        "max": 48.61330907512456,
+        "median": 47.71816877601668,
+        "min": 47.59220539685339
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9959408784762179,
+      "method": "selector-four",
+      "passed": 6,
+      "rms_percent_D0": 0.028515818820591312
+    },
+    {
+      "complete_bytes": 7060954,
+      "decode_seconds": {
+        "max": 1.5045999898575246,
+        "median": 1.4658380220644176,
+        "min": 1.4518903568387032
+      },
+      "encode_seconds": {
+        "max": 8.9244373627007,
+        "median": 8.867548421956599,
+        "min": 8.80563179962337
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9646822873738229,
+      "method": "sperr",
+      "passed": 6,
+      "rms_percent_D0": 0.015316286619704427
+    },
+    {
+      "complete_bytes": 6275716,
+      "decode_seconds": {
+        "max": 1.590150739531964,
+        "median": 1.5727444989606738,
+        "min": 1.5646240757778287
+      },
+      "encode_seconds": {
+        "max": 15.231714582070708,
+        "median": 14.480802103877068,
+        "min": 14.384115903638303
+      },
+      "failed": 0,
+      "max_over_epsilon": 0.9788363094697761,
+      "method": "sperr-lattice",
+      "passed": 6,
+      "rms_percent_D0": 0.01530540211278749
+    }
+  ],
+  "middle_bound_comparisons": [
+    {
+      "after": "native-bitplanes",
+      "before": "native-auto",
+      "bytes_reduction_percent": 18.79884403601335,
+      "decode_increase_percent": 74.61731879325986,
+      "verified_encode_increase_percent": 4.972332420935843
+    },
+    {
+      "after": "mdz-lattice",
+      "before": "mdz",
+      "bytes_reduction_percent": 14.776387908707312,
+      "decode_increase_percent": 41.995622709802745,
+      "verified_encode_increase_percent": 57.93992726895632
+    },
+    {
+      "after": "mdz-morton",
+      "before": "mdz",
+      "bytes_reduction_percent": 15.577034317151528,
+      "decode_increase_percent": 9.93187898158785,
+      "verified_encode_increase_percent": 60.30465865674095
+    },
+    {
+      "after": "mdz-combined",
+      "before": "mdz",
+      "bytes_reduction_percent": 20.500352865369077,
+      "decode_increase_percent": 56.00576155514672,
+      "verified_encode_increase_percent": 127.94660974989749
+    },
+    {
+      "after": "sperr-lattice",
+      "before": "sperr",
+      "bytes_reduction_percent": 11.120848542562378,
+      "decode_increase_percent": 7.293198517643451,
+      "verified_encode_increase_percent": 63.30107730815098
+    },
+    {
+      "after": "selector-four",
+      "before": "mdz-combined",
+      "bytes_reduction_percent": 4.2903393103322145,
+      "decode_increase_percent": -13.974368587183184,
+      "verified_encode_increase_percent": 171.39769223872108
+    },
+    {
+      "after": "selector-four",
+      "before": "mdz",
+      "bytes_reduction_percent": 23.91115747796154,
+      "decode_increase_percent": 34.2049414181884,
+      "verified_encode_increase_percent": 518.6418383976253
+    }
+  ],
+  "middle_epsilon_ratio": 0.0005,
+  "pareto": {
+    "0.0001": {
+      "size_encode_decode": [
+        "mdz",
+        "mdz-combined",
+        "mdz-lattice",
+        "mdz-morton",
+        "pfpl",
+        "selector-four"
+      ],
+      "size_measured_rms": [
+        "mdz-combined",
+        "native-bitplanes",
+        "selector-four",
+        "sperr-lattice"
+      ]
+    },
+    "0.0005": {
+      "size_encode_decode": [
+        "mdz",
+        "mdz-combined",
+        "mdz-lattice",
+        "mdz-morton",
+        "pfpl",
+        "selector-four"
+      ],
+      "size_measured_rms": [
+        "hrtc",
+        "mdz-combined",
+        "mdz-lattice",
+        "native-bitplanes",
+        "selector-four",
+        "sperr-lattice"
+      ]
+    },
+    "0.001": {
+      "size_encode_decode": [
+        "hrtc",
+        "mdz",
+        "mdz-combined",
+        "mdz-lattice",
+        "mdz-morton",
+        "pfpl",
+        "selector-four"
+      ],
+      "size_measured_rms": [
+        "hrtc",
+        "mdz-combined",
+        "mdz-lattice",
+        "native-bitplanes",
+        "selector-four",
+        "sperr",
+        "sperr-lattice"
+      ]
+    }
+  },
+  "raw_bytes": 63673848,
+  "repeats": 3,
+  "report": "README.md",
+  "schema": 1,
+  "scope": "Same already-seen cloth corpus; all original float32 vertices, 240 frames, exact clocks and lossless static topology. No evaluation retuning.",
+  "selector": [
+    {
+      "best_single_fixed_bytes": 5908527,
+      "best_single_fixed_method": "mdz-combined",
+      "comparison_complete": true,
+      "epsilon_ratio": 0.0001,
+      "finite_oracle_complete_bytes": 5680397,
+      "repeated_candidate_attempts": 72,
+      "selected_labels": {
+        "combined": 3,
+        "model": 2,
+        "ordering": 1
+      },
+      "selector_complete_bytes": 5680397
+    },
+    {
+      "best_single_fixed_bytes": 3497742,
+      "best_single_fixed_method": "mdz-combined",
+      "comparison_complete": true,
+      "epsilon_ratio": 0.0005,
+      "finite_oracle_complete_bytes": 3347677,
+      "repeated_candidate_attempts": 72,
+      "selected_labels": {
+        "combined": 2,
+        "model": 2,
+        "ordering": 2
+      },
+      "selector_complete_bytes": 3347677
+    },
+    {
+      "best_single_fixed_bytes": 2750526,
+      "best_single_fixed_method": "mdz-combined",
+      "comparison_complete": true,
+      "epsilon_ratio": 0.001,
+      "finite_oracle_complete_bytes": 2611800,
+      "repeated_candidate_attempts": 72,
+      "selected_labels": {
+        "combined": 2,
+        "model": 2,
+        "ordering": 2
+      },
+      "selector_complete_bytes": 2611800
+    }
+  ],
+  "source_visible_samples": 5262480,
+  "summed_segment_elapsed_seconds": 2642.3795784399845,
+  "timing_statistic": "Sum of per-clip medians; displayed range sums per-clip minima/maxima. Three repeats describe local variation, not statistical generalization."
+}

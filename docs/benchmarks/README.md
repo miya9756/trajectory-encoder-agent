@@ -1,6 +1,6 @@
 # Benchmarks and storage evidence
 
-These pages index saved measurements. Historical codec comparisons and pilot extrapolations have different scopes; neither is a fresh benchmark of the current pilot selector.
+These pages index saved measurements. The unified cloth study measures an explicit four-way mesh selector. Historical codec comparisons and pilot extrapolations retain their own scopes and do not establish performance of the generic streaming pilot selector.
 
 ## GrowFields: measured complete bake
 
@@ -12,13 +12,21 @@ The fixed-topology cloth experiments retain all original vertices and all 240 fr
 
 | Saved study | What it measures |
 | --- | --- |
+| [Unified size, error and speed](../demos/cloth/unified/README.md) | Twelve methods, three bounds and three repetitions on the same six clips; complete verified encoder latency, isolated decoding and a live four-way selector |
+| [Performance follow-up](../demos/cloth/performance/README.md) | Same 216 cases after execution improvements, plus an 18-case cache-off ablation; exact packet/decoded comparisons and unchanged reference controls |
 | [Native cloth workflow](../demos/cloth/results/README.md) | Eleven proposed native policies; ten eligible after calibration |
 | [MDZ, HRTC and HPEZ](../demos/cloth/trajectory-baselines/README.md) | Pinned author algorithms, self-contained transport and complete-byte comparisons |
 | [Shared predictors and vertex ordering](../demos/cloth/mdz-hybrids/README.md) | Four predictor profiles and two ordering profiles, chosen only on calibration; preserves the initial memory failures |
 | [Joint Morton + lattice experiment](../demos/cloth/morton-lattice/README.md) | One fixed composition, expanded portfolio, actual-RMS RD points and temporal control-count analysis |
 | [Further author codecs and discrete allocation](../demos/cloth/round2/README.md) | PFPL, SPERR, Mix-Piece; same-grammar uniform/greedy/DP fitting; bounded selector replay and bbsolver budget evidence |
 
-At the middle 0.05% bound, the Morton + lattice portfolio uses **3,377,687 bytes (18.85× raw compression)**, **2.56% fewer bytes** than the previous portfolio. The joint codec wins two of six clips; using it everywhere is larger than the previous portfolio. Temporal sparsification still stores about 79% fewer polynomial control vectors than dense positions, and its actual RMS is lower than direct MDZ at this shared maximum-error ceiling. Equal ceilings do not establish matched-RMS dominance.
+In the original unified measurement, the middle 0.05% bound gives **3,347,677 bytes (19.02× raw compression)** for the measured selector, versus **4,399,695 bytes** for direct MDZ. Verified selection/encoding takes **47.72 s**, compared with **7.71 s** for direct MDZ; isolated decoding takes **0.66 s** and **0.49 s**, respectively. These are sums of six per-clip medians. The report includes the actual RMS errors and observed timing ranges.
+
+The [performance follow-up](../demos/cloth/performance/README.md) reduces the selector's verified encoding time to **21.14 s (2.26× faster)** on those same clips and bounds, with **0.67 s** isolated decoding and identical archive bytes/decoded geometry in all 216 before/after cases. The joint MDZ composition changes from **17.58 s to 8.56 s**; native greedy encoding changes from **28.78 s to 26.85 s**. These local same-host timings use an earlier saved baseline; the report separates unchanged controls, repetition ranges and the shared-work ablation.
+
+The fixed Morton + lattice + MDZ composition stores **3,497,742 bytes**, using **17.58 s** verified encoding and **0.77 s** decoding. Selection saves another **4.29%** of storage over that fixed branch and costs **2.71×** its verified encoding time. The complete study retains 216 cases and both bounded execution segments; no failed codec case was retried.
+
+The historical Morton + lattice report retains its original **3,377,687-byte (18.85×)** portfolio measurement and its comparison with the previous portfolio. Temporal sparsification stores about 79% fewer polynomial control vectors than dense positions in that diagnostic; this does not isolate its effect on final bytes. Equal maximum-error ceilings do not establish matched-RMS dominance. The whole-field temporal candidate uses greedy allocation; discrete-DP evidence remains in the small controlled allocation windows.
 
 These are bounded whole-mesh experiments with an optional external MDZ decoder, separate from the generic streaming selector and its profiles. Native point policies use 128-track packets; the MDZ compositions see whole fields. Source snapshots, exact evidence, all decoder-dependent costs, citations and resource limits are retained in the linked reports. No general codec ranking or million-trajectory scaling is established by these clips.
 

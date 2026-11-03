@@ -56,7 +56,7 @@ class OrderedModelMdzContracts(unittest.TestCase):
         self.assertEqual(len(blob),row["inner_complete_bytes"]+row["permutation_bytes"]+row["outer_header_bytes"])
         self.assertEqual(row["raw_geometry_bytes"],self.x.nbytes+self.times.nbytes+self.faces.nbytes)
         self.assertTrue(row["audit_passed"] and row["full_coverage"])
-        self.assertEqual(len(engine.calls),15)  # inner/model/wrapper verification plus external decode
+        self.assertEqual(len(engine.calls),9)  # one complete source verification plus external decode
 
     def test_actual_morton_orderer_and_source_free_decoder_do_not_refit_original(self):
         engine=TransparentMdz();blob,_=self.encode(engine);expected=self.x.copy();self.x[:]=np.nan

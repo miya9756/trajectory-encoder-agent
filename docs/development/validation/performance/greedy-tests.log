@@ -1,0 +1,12 @@
+test_actual_candidate_calls_are_reduced_for_long_smooth_runs (tests.test_greedy_descending.DescendingGreedyContracts.test_actual_candidate_calls_are_reduced_for_long_smooth_runs) ... ok
+test_actual_candidate_calls_can_equal_the_old_worst_case (tests.test_greedy_descending.DescendingGreedyContracts.test_actual_candidate_calls_can_equal_the_old_worst_case) ... ok
+test_failed_higher_degree_fit_cannot_leak_stale_controls (tests.test_greedy_descending.DescendingGreedyContracts.test_failed_higher_degree_fit_cannot_leak_stale_controls) ... ok
+test_identical_runs_for_dtype_clocks_family_boundaries_and_motion (tests.test_greedy_descending.DescendingGreedyContracts.test_identical_runs_for_dtype_clocks_family_boundaries_and_motion) ... ok
+test_kernel_failure_keeps_the_same_failure_status (tests.test_greedy_descending.DescendingGreedyContracts.test_kernel_failure_keeps_the_same_failure_status) ... ok
+test_linear_only_and_int64_controls_are_identical (tests.test_greedy_descending.DescendingGreedyContracts.test_linear_only_and_int64_controls_are_identical) ... ok
+test_same_packets_and_decoded_arrays_with_gaps_and_layouts (tests.test_greedy_descending.DescendingGreedyContracts.test_same_packets_and_decoded_arrays_with_gaps_and_layouts) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 16.172s
+
+OK

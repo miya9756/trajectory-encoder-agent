@@ -269,7 +269,10 @@ def _greedy_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
     while a + 1 < stop:
         farthest = -1
         chosen = -1
-        for b in range(a + 1, stop):
+        # The greedy policy chooses the farthest feasible endpoint.  Visiting
+        # that same finite family backwards makes the first success final;
+        # feasibility need not be monotone with interval length.
+        for b in range(stop - 1, a, -1):
             if not _in_family(b - a, stop - start, stop - 1 - a, max_span):
                 continue
             degree = _best_candidate(x, times, endpoints, origin, q, qmax,
@@ -281,6 +284,7 @@ def _greedy_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
                 for h in range(degree + 1):
                     for d in range(x.shape[1]):
                         saved[h, d] = controls[h, d]
+                break
         if farthest < 0:
             return -1, -1
         out_ends[segment_at] = farthest

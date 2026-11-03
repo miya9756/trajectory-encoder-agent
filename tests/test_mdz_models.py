@@ -117,7 +117,7 @@ class MdzModelContracts(unittest.TestCase):
                 self.assertEqual(row["visible_samples"], self.x.shape[0] * self.x.shape[1])
                 self.assertIn("normal_p95_degrees", row)
                 self.assertEqual(m["author_commit"], ref.AUTHOR_COMMIT)
-                self.assertEqual(len(engine.calls), 12)
+                self.assertEqual(len(engine.calls), 9)
 
     def test_residual_is_based_on_saved_model_and_fresh_decode_needs_no_fit(self):
         original_fit = ref._fit_model
@@ -255,7 +255,7 @@ class MdzModelContracts(unittest.TestCase):
                 self.encode()
 
     def test_float32_residual_rounding_requires_final_original_source_audit(self):
-        original_fit, original_encode = ref._fit_model, ref.mdz.encode_candidate
+        original_fit, original_encode = ref._fit_model, ref.mdz._encode_payload
         inner_errors = []
         def cancellation_model(x, profile):
             arrays, m = container.unpack(original_fit(x, profile))
@@ -264,16 +264,16 @@ class MdzModelContracts(unittest.TestCase):
             return container.pack(dict(arrays, curves=curves), m, compression="zstd")
         def checked_inner(*args, **kwargs):
             packet, row = original_encode(*args, **kwargs)
-            inner_errors.append(row["max_error"])
+            inner_errors.append((row["audit_passed"],row["audit_status"],row["max_error"]))
             return packet, row
         # The fake MDZ engine reconstructs R exactly, but float32 subtraction
         # has already discarded information when P dwarfs X. A .999 budget
         # fraction is not a proof; the outer original-X audit must reject it.
         with mock.patch.object(ref, "_fit_model", side_effect=cancellation_model), \
-                mock.patch.object(ref.mdz, "encode_candidate", side_effect=checked_inner):
+                mock.patch.object(ref.mdz, "_encode_payload", side_effect=checked_inner):
             with self.assertRaisesRegex(ValueError, "fresh Euclidean error"):
                 self.encode("translation")
-        self.assertEqual(inner_errors, [0.])
+        self.assertEqual(inner_errors, [(False,"unverified-payload",None)])
 
     def test_author_failure_and_deadline_do_not_produce_a_fallback(self):
         for error in (RuntimeError("author failure"), TimeoutError("trial deadline")):

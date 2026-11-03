@@ -13,6 +13,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Compress a mesh cache | [Fixed-topology cloth workflow, algorithms and surface viewer](demos/cloth/README.md) |
 | Compare cloth encoders | [MDZ/HRTC baselines](demos/cloth/trajectory-baselines/README.md), [MDZ compositions](demos/cloth/mdz-hybrids/README.md), and [Morton + lattice with RD/temporal analysis](demos/cloth/morton-lattice/README.md) |
 | Borrow baseline components | [Reversible packing, entropy-aware allocation and residual-engine measurements](demos/cloth/components/README.md) |
+| Inspect execution improvements | [Same-data speed comparison, exact packet checks and cache-off ablation](demos/cloth/performance/README.md) |
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
 | Contribute or reproduce | [Tests, builds and CI](development/README.md) |
 

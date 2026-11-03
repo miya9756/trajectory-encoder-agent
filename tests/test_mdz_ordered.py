@@ -49,7 +49,7 @@ class OrderedMdzContracts(unittest.TestCase):
                 self.assertGreater(len(blob),row["inner_complete_bytes"]+16)
                 self.assertEqual(row["raw_geometry_bytes"],self.x.nbytes+self.times.nbytes+self.faces.nbytes)
                 self.assertTrue(row["audit_passed"] and row["full_coverage"])
-                self.assertEqual(len(cli.calls),12)  # inner encode/verify, outer verify, external decode
+                self.assertEqual(len(cli.calls),9)  # one complete source verification plus external decode
 
     def test_real_native_orderers_are_used_without_changing_coverage(self):
         for profile in ref.PROFILES:

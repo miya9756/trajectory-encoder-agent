@@ -86,8 +86,10 @@ class MdzModelLayoutContracts(unittest.TestCase):
 
     def test_morton_propagates_optin_and_keeps_permutation_correction_and_original_ids(self):
         old,_,_=self.encode(ordered,mode='legacy')
-        real=direct.encode_candidate
-        with mock.patch.object(direct,'encode_candidate',wraps=real) as encode:
+        # The outer public wrapper owns acceptance; inspect option forwarding
+        # at the private payload boundary without suppressing its final audit.
+        real=direct._encode_payload
+        with mock.patch.object(direct,'_encode_payload',wraps=real) as encode:
             new,row,engine=self.encode(ordered,mode='auto-bitplanes')
         self.assertEqual(encode.call_args.kwargs['model_storage'],'auto-bitplanes')
         self.assert_same_numerical_model_and_correction(old,new,self.x.shape,'lattice',combined=True)
@@ -122,8 +124,10 @@ class MdzModelLayoutContracts(unittest.TestCase):
                 self.assertTrue(api.audit(source,restored.positions,np.ones(source.shape[:2],bool),.005)['passed'])
 
     def test_legacy_ordered_call_does_not_introduce_new_inner_option(self):
-        real=direct.encode_candidate
-        with mock.patch.object(direct,'encode_candidate',wraps=real) as encode:
+        # The outer public wrapper owns acceptance; inspect option forwarding
+        # at the private payload boundary without suppressing its final audit.
+        real=direct._encode_payload
+        with mock.patch.object(direct,'_encode_payload',wraps=real) as encode:
             self.encode(ordered,mode='legacy')
         self.assertNotIn('model_storage',encode.call_args.kwargs)
 

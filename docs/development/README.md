@@ -69,6 +69,29 @@ python scripts/build_component_report.py \
 
 This command recomputes totals and verifies calibration choices from JSON. It runs no encoders and downloads no datasets. [Component reproduction and usage](../demos/cloth/components/reproduce.md) describes the bounded measurement commands and read-only archive-pair audits.
 
+The [unified performance study](../demos/cloth/unified/README.md) uses one contract for verified encoding, isolated decoding and live selector cost. Rebuild its figures and tables from saved metadata after the numerical study has finished:
+
+```bash
+python scripts/build_unified_report.py \
+  --study-dir /path/to/unified-study --output-dir outputs/unified
+```
+
+The builder checks the frozen protocol/source snapshot and recomputes complete-case totals and repetition statistics. It loads no trajectory arrays and runs no codecs. The [reproduction guide](../demos/cloth/unified/reproduce.md) states the exact timing boundaries and hard-resource semantics.
+
+The [performance follow-up](../demos/cloth/performance/README.md) retains that baseline and adds a full before/after run plus the shared-work ablation. Rebuild it from three complete saved studies:
+
+```bash
+python scripts/build_performance_report.py \
+  --baseline-study /path/to/earlier-unified-study \
+  --current-study /path/to/performance-primary \
+  --ablation-study /path/to/performance-reuse-off \
+  --output-dir outputs/performance
+```
+
+Its renderer performs strict metadata validation and runs no codecs. The [execution notes](../demos/cloth/performance/implementation.md) explain the greedy equivalence proof, private payload status, public source audits and cache accounting. The [measurement protocol](../demos/cloth/performance/reproduce.md) states the fixed inputs, optional authored engines and resource limits.
+
+The [performance validation record](validation/performance/review.json) retains 169 passing unit/regression checks, all 234 measured cases, bounded process logs and a metadata-only replay of the bundled baseline/current/ablation evidence. Earlier unified evidence files remain byte-identical.
+
 ## Build the local/offline viewers
 
 ```bash

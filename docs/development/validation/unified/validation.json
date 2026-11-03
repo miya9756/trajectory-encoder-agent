@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "source_base_commit": "15760c19a4855cd8f9b74abe84d3124e723c91fa",
+  "numerical_benchmark": {
+    "cases": 216,
+    "timed_encoder_calls": 648,
+    "timed_decoder_calls": 648,
+    "all_passed": true,
+    "stable_packet_hashes": true,
+    "exact_decoded_native_layout_pairs": 18,
+    "input_report_sha256": "4dbb378be184c29a0a4e36dc6f48a7399a68501dee7cce1dde871591ef75a800",
+    "largest_individual_process_rss_mib": 323.1796875,
+    "limits": {
+      "cpu_affinity_count": 1,
+      "combined_address_space_bytes": 2013265920,
+      "worker_hard_address_space_bytes": 805306368,
+      "max_work_bytes": 268435456,
+      "phase_cpu_seconds": 90,
+      "phase_wall_seconds": 90,
+      "segment_wall_seconds": 2700,
+      "segment_disk_cap_bytes": 1073741824
+    },
+    "execution_segments": 2,
+    "summed_segment_elapsed_seconds": 2642.3795784399845
+  },
+  "scope": "Same already-seen six full-field float32 cloth clips, 240frames; no method/format changes or evaluation retuning. Three local repetitions; complete accepted-output latency, isolated warmed decoder. No continuous-time/derivative or million-track throughput guarantee.",
+  "checks": {
+    "independent_aggregate_groups": 36,
+    "all_aggregate_bytes_and_error_and_timing_values_match": true,
+    "live_selector_matches_four_branch_storage_envelope_cases": 18,
+    "frozen_measured_source_files_verified": 68,
+    "contract_tests": {
+      "run": 35,
+      "passed": 35,
+      "log": "python-tests.log",
+      "usage_record": "python-tests.log.json"
+    },
+    "native_layout_exact_geometry_pairs": 18
+  }
+}

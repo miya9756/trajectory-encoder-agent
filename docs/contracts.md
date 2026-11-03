@@ -22,6 +22,10 @@ Count the complete decodable packet or archive: headers, clocks, masks, topology
 
 Construct prediction residuals against serialized-and-decoded predictors. A candidate succeeds only after its complete packet passes the applicable identity, dtype, coverage and position-error checks. Failed or partial candidates have no winning complete-byte count. A sampled pilot certifies its samples; final encoding must audit every retained observation across the field.
 
+The MDZ composition APIs may assemble private, unverified payloads internally. Those payloads have no accepted source-audit status and cannot win selection. Public results still require a fresh complete decode and an audit against the original input. Normal diagnostics describe the final mesh and can be disabled explicitly; they do not replace position acceptance. The portfolio checks every candidate's original positions and defers normal diagnostics until it has selected a winner.
+
+Exact shared work belongs to one encoding request. Ordering, permuted inputs and topology packets may be reused only for matching source content and options, with cached bytes charged against the same workspace cap. There is no cross-request cache, and a model fitted on original rows is not substituted for a model fitted on reordered rows. A workspace failure while a cache reservation is active may trigger one cache-evicting retry, retaining its attempted-work record and the original deadline.
+
 ## Results and resource bounds
 
 `trajectory_common.contracts` defines the observation IDs and the additive `trajectory-trial-result-v1` projection. The generic pilot selector and migrated reference-study workers retain their existing fields and attach a `trial_result` with contract and observation scope, complete bytes, explicit coverage evidence, failure origin/phase/cause, and known or unknown resource measurements. Raw errors remain available. A missing CPU/RSS measurement stays null with a reason; a cap is not a measured peak. When a supervisor kills a worker after it wrote a result, preserve its reported snapshots separately and leave final CPU/RSS totals unknown.
@@ -49,6 +53,7 @@ Compact cards provide IDs, scope, maturity and compatibility. Detailed descripti
 | `trajectory_common.contracts` | Observation semantics and normalized result records |
 | `trajectory_common.reference_runtime` | Explicit per-engine budgets, subprocess execution and common input preflight |
 | `trajectory_common.reference_transport` | Common reference envelope and source-audit mechanics; adapters retain native format checks |
+| `trajectory_common.reference_encoding` | Explicitly unverified private MDZ payloads, mandatory complete-source acceptance and bounded request-local reuse |
 | `trajectory_common.experiment_runtime` | Worker process groups, resource reporting, provenance helpers and trial records |
 | `trajectory_codec.search` | Bounded request-local search graph and reuse of exact successful witnesses |
 | `trajectory_codec.motion_model` | Shared first-party predictor fitting, model decoding and reversible float-word packing |
