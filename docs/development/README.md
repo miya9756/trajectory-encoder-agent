@@ -17,6 +17,8 @@ node --max-old-space-size=256 tests/mesh-player.test.mjs
 
 The [MDZ review validation](validation/mdz-review.json) records the full Python/browser check results and the validation-only change after the measurements.
 
+The [round-two final validation](../demos/cloth/round2/evidence/final-tests.json.gz) records 452 tests completing successfully (7 optional ZFP skips), with unchanged tested sources, one CPU and a 1.5 GiB address-space cap. The [full test log](../demos/cloth/round2/evidence/final-tests.log.gz) is preserved.
+
 The Python runner applies process limits. Two player HTTP tests bind localhost sockets; a restricted environment must permit loopback sockets to run them. They do not contact an external service. Numerical work should use bounded batches and one worker by default. Candidate failures or exhausted budgets belong in the saved evidence; do not silently increase limits to obtain a preferred result.
 
 ## Build documentation and figures
@@ -42,6 +44,8 @@ python scripts/build_cloth_teaser.py --root . \
 ```
 
 This read-only builder verifies all six selected archive byte counts and hashes, freshly decodes/audits one complete 240-frame clip, then renders one source/decoded frame pair. It uses one CPU and at most 2 GiB concurrent effective address space. Only PNG, SVG and provenance JSON are written to the output directory. An optional external frame cache permits presentation-only camera changes without another full decode; the JSON records that distinction.
+
+The [round-two reference study](../demos/cloth/round2/README.md) adds PFPL, SPERR, Mix-Piece and a same-grammar discrete knot-allocation diagnostic. Its [reproduction guide](../demos/cloth/round2/reproduce.md) rebuilds the scientific figure using only compressed JSON evidence, including separately preserved runtime and validation follow-ups.
 
 ## Build the local/offline viewers
 

@@ -1,0 +1,1228 @@
+{
+  "schema": 1,
+  "status": "frozen-before-round2-measurement",
+  "seed": "trajectory-round2-knot-pilot-v1",
+  "data_manifest_sha256": "88d6690402d4a60cf01ed68c29427617b7d1eeee1d3a5bbd85090ff4d7bc8782",
+  "source_revision": "46fed64ce734db67c004c46ed38703e5f6419f24",
+  "scope": "Eight hash-selected original tracks and one hash-selected contiguous64-frame window per existing cloth clip; pilot-onlydiagnostic,notcompleteclipcompressionorunseendata",
+  "selection": "Lowest SHA256(seed|clip|track|id)8 tracks; frame_start=int.from_bytes(SHA256(seed|clip|window).digest()[:8],big)mod177; no motion/codec scores",
+  "evaluation_epsilon_ratios": [
+    0.0001,
+    0.0005,
+    0.001
+  ],
+  "calibration_epsilon_ratio": 0.0005,
+  "normalization": "Exact original complete-clip initialbboxdiagonal,notwindow/sampledtrackbbox",
+  "native_profiles": [
+    "uniform-linear",
+    "greedy-linear",
+    "dp-linear",
+    "uniform-mixed",
+    "greedy-mixed",
+    "dp-mixed",
+    "dp-count"
+  ],
+  "native_quantization_ratio": 0.5,
+  "native_storage_layout": "absolute",
+  "native_entropy": "CommonZstdlevel3",
+  "native_grammar": "Same quantized shared endpoints and audited degree0/1 or0/1/2/3LScontrols; allintervalsarcsbecauseT<=64",
+  "native_objective": "DPpre-entropypayloadbytesorsegmentcount,notglobalpostZstdminimum",
+  "limits": {
+    "one_cpu": true,
+    "tracks": 8,
+    "frames": 64,
+    "trial_wall_seconds": 90,
+    "trial_cpu_seconds": 90,
+    "max_work_bytes": 67108864
+  },
+  "samples": [
+    {
+      "sample_id": "garment_anim_all__sim_00054",
+      "split": "calibration",
+      "original_track_ids": [
+        2666,
+        2450,
+        815,
+        2768,
+        1086,
+        2093,
+        3270,
+        2134
+      ],
+      "frame_start": 30,
+      "frames": 64,
+      "initial_bbox_diagonal": 0.9482249554924835,
+      "source_sample": {
+        "path": "sims_garment_anim_all/sim_00054.npz",
+        "split": "calibration",
+        "scenario": "sims_garment_anim_all",
+        "rank": 0,
+        "sample_rank_sha256": "019aa88adf983c41c1738677067596073be847dab3b55214ec48bc233e45005c",
+        "id": "garment_anim_all__sim_00054",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_garment_anim_all/sim_00054.npz?download=true",
+        "source_npz_bytes": 24876544,
+        "source_npz_sha256": "c108db8bb660b75ee77e0c7e307cc03cd2a9ec6f6271ae2f0293cf1f0e978b67",
+        "source_etag": "\"cc73b19bded2bcdb69652be2334deae6b98504c33ceea16aae696ae70bb9f54c\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_garment_anim_all/sim_00054.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00054",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00054/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00054/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00054/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00054/triangles.npy",
+        "shape": [
+          3495,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3495,
+        "faces": 6888,
+        "visible_positions": 838800,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 10065600,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 838800,
+        "raw_triangle_index_bytes": 82656,
+        "raw_strict_geometry_playback_bytes": 10988976,
+        "bbox_min": [
+          -0.31140100955963135,
+          0.8116980195045471,
+          -0.052037399262189865
+        ],
+        "bbox_max": [
+          0.336993008852005,
+          1.5274800062179565,
+          3.791179895401001
+        ],
+        "bbox_diagonal": 3.9627109192588903,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 10065728,
+            "sha256": "1592321bc8ff3c38d1fc4c1adb0f4376966e3702e9afd079d7d06ca1fc25d068"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 838928,
+            "sha256": "1ee2b335bd0d599393da8ffdc6e57ecf678150a7e6a9fe9e91bf131d1e8639fa"
+          },
+          "triangles.npy": {
+            "bytes": 82784,
+            "sha256": "39f04e422baaf21e5d2a9e830010f84a70b872a36bbb93a02fae3bda1ef35884"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 167888,
+            "compressed_bytes": 73172
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 10065728,
+            "compressed_bytes": 9003593
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 10065728,
+            "compressed_bytes": 2573465
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 35700608,
+            "compressed_bytes": 11395862
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 936603
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 800056
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 82784,
+            "compressed_bytes": 33610
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 83208,
+            "compressed_bytes": 25774
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 18926
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 14207
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "split": "evaluation",
+      "original_track_ids": [
+        2243,
+        1637,
+        457,
+        536,
+        2935,
+        1070,
+        1967,
+        1665
+      ],
+      "frame_start": 107,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.0652317037513865,
+      "source_sample": {
+        "path": "sims_garment_anim_all/sim_00023.npz",
+        "split": "evaluation",
+        "scenario": "sims_garment_anim_all",
+        "rank": 1,
+        "sample_rank_sha256": "05a930a8c563cdf2ddd3338e81585743e4311574176a6f6abcfff8716183715f",
+        "id": "garment_anim_all__sim_00023",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_garment_anim_all/sim_00023.npz?download=true",
+        "source_npz_bytes": 26233162,
+        "source_npz_sha256": "8811cbf61435fa72aa4411b0e26878ba9ab6dc683de9d83cf8a8ca959e841fc3",
+        "source_etag": "\"87680683403937eaa53d1a1739d6970e0aa09dbb02b2bb9cc6a41090b50c0335\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_garment_anim_all/sim_00023.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/triangles.npy",
+        "shape": [
+          3111,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3111,
+        "faces": 6126,
+        "visible_positions": 746640,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 8959680,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 746640,
+        "raw_triangle_index_bytes": 73512,
+        "raw_strict_geometry_playback_bytes": 9781752,
+        "bbox_min": [
+          -0.2923080027103424,
+          0.2966409921646118,
+          -0.2110310047864914
+        ],
+        "bbox_max": [
+          0.2940880060195923,
+          1.013319969177246,
+          3.978339910507202
+        ],
+        "bbox_diagonal": 4.290491545389059,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 8959808,
+            "sha256": "7a04a4fac1740f02766bd0831d6dcdf4839bc94495928dc834ba3d08229d55e9"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 746768,
+            "sha256": "60ae32af3da929da94dff5192b7e4ca4fb9bf569b242452cae955ee6447d37d9"
+          },
+          "triangles.npy": {
+            "bytes": 73640,
+            "sha256": "adb1ae485f9e35b0d5fc85e5c8a910eaaee9c8db3bc2a1786fdc471d2222c222"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 149456,
+            "compressed_bytes": 65687
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 8959808,
+            "compressed_bytes": 8084732
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 8959808,
+            "compressed_bytes": 4911228
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 35700608,
+            "compressed_bytes": 11307540
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 960337
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 815581
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 73640,
+            "compressed_bytes": 31823
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 74048,
+            "compressed_bytes": 21627
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 19034
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 14297
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "split": "evaluation",
+      "original_track_ids": [
+        1337,
+        3591,
+        2369,
+        242,
+        3551,
+        696,
+        1902,
+        1132
+      ],
+      "frame_start": 141,
+      "frames": 64,
+      "initial_bbox_diagonal": 0.9393959857337942,
+      "source_sample": {
+        "path": "sims_garment_anim_all/sim_00022.npz",
+        "split": "evaluation",
+        "scenario": "sims_garment_anim_all",
+        "rank": 2,
+        "sample_rank_sha256": "0af09c33d179d0c5e100c9f997c19622ea1381dbc07f7b55da40b9911e57fb7d",
+        "id": "garment_anim_all__sim_00022",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_garment_anim_all/sim_00022.npz?download=true",
+        "source_npz_bytes": 25425135,
+        "source_npz_sha256": "ea7b559df1210bc48f71aaeba85261e3270af35a1dd4cd82f90b6a5c54666663",
+        "source_etag": "\"37d13f0e81f9510dad25ddf36782242fb60498a9b21741686081b7a609e313b5\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_garment_anim_all/sim_00022.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/triangles.npy",
+        "shape": [
+          3616,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3616,
+        "faces": 7126,
+        "visible_positions": 867840,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 10414080,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 867840,
+        "raw_triangle_index_bytes": 85512,
+        "raw_strict_geometry_playback_bytes": 11369352,
+        "bbox_min": [
+          -0.33529698848724365,
+          0.7331609725952148,
+          -0.0572563000023365
+        ],
+        "bbox_max": [
+          0.31830599904060364,
+          1.4232800006866455,
+          3.665290117263794
+        ],
+        "bbox_diagonal": 3.8419803444239653,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 10414208,
+            "sha256": "def6d331ca55141d97b5469bf3a98a8027095b3a66322915481e2e2953b28246"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 867968,
+            "sha256": "72c095e27ec3bb55431376d989645c29563bec608b2deb7e5bc05cba8e4ff9f9"
+          },
+          "triangles.npy": {
+            "bytes": 85640,
+            "sha256": "85c86254cf8d7e01bad7226868d3bfcec316341718c1772b7b72dcd0dbbdf3e1"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 173696,
+            "compressed_bytes": 75643
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 10414208,
+            "compressed_bytes": 9304537
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 10414208,
+            "compressed_bytes": 2901700
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 35700608,
+            "compressed_bytes": 11307613
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 938990
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 5955968,
+            "compressed_bytes": 800222
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 85640,
+            "compressed_bytes": 35062
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 86080,
+            "compressed_bytes": 26761
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 19034
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 49712,
+            "compressed_bytes": 14297
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00575",
+      "split": "calibration",
+      "original_track_ids": [
+        2018,
+        3662,
+        1314,
+        3490,
+        3306,
+        541,
+        1993,
+        787
+      ],
+      "frame_start": 118,
+      "frames": 64,
+      "initial_bbox_diagonal": 0.7161616797094557,
+      "source_sample": {
+        "path": "sims_grasp_all_case1/sim_00575.npz",
+        "split": "calibration",
+        "scenario": "sims_grasp_all_case1",
+        "rank": 0,
+        "sample_rank_sha256": "014c7dcbd03ce8c2182329e90ce8ebd8eb6c984baf734544582e8c9d94ec8958",
+        "id": "grasp_all_case1__sim_00575",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_grasp_all_case1/sim_00575.npz?download=true",
+        "source_npz_bytes": 17702817,
+        "source_npz_sha256": "ac325f8b5d31dfc82aea4b96d10f56bf25dcdfbfe47f9b42e1d218548cf7fb77",
+        "source_etag": "\"7654e117b0451d2d022858914391f2b523280e13968d58ba321ca2809429b126\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_grasp_all_case1/sim_00575.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00575",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00575/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00575/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00575/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00575/triangles.npy",
+        "shape": [
+          4000,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 4000,
+        "faces": 7903,
+        "visible_positions": 960000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 11520000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 960000,
+        "raw_triangle_index_bytes": 94836,
+        "raw_strict_geometry_playback_bytes": 12576756,
+        "bbox_min": [
+          -1.5512200593948364,
+          1.8270599842071533,
+          -1.277359962463379
+        ],
+        "bbox_max": [
+          -0.7606809735298157,
+          3.0941998958587646,
+          -0.4453069865703583
+        ],
+        "bbox_diagonal": 1.709651355298263,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 11520128,
+            "sha256": "e0c001528c0deaf8e6b257b00f6e8ba1386b22bf77cc3562b47de0ab29b37202"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 960128,
+            "sha256": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f"
+          },
+          "triangles.npy": {
+            "bytes": 94964,
+            "sha256": "0a76551f2412c910f668600bf9054899193bd429fe8ea79de94c9986e77fd0a3"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 192128,
+            "compressed_bytes": 78714
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 9839804
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 6362822
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 4665728,
+            "compressed_bytes": 750681
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 346159
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 245079
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 94964,
+            "compressed_bytes": 42182
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 95384,
+            "compressed_bytes": 32133
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 2299
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 1668
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "split": "evaluation",
+      "original_track_ids": [
+        3959,
+        783,
+        812,
+        497,
+        2174,
+        3044,
+        826,
+        1951
+      ],
+      "frame_start": 120,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.080045408433549,
+      "source_sample": {
+        "path": "sims_grasp_all_case1/sim_00437.npz",
+        "split": "evaluation",
+        "scenario": "sims_grasp_all_case1",
+        "rank": 1,
+        "sample_rank_sha256": "0158ca7cb105902f798b10ac01b153fbae2c30f63b4d88cfdda827152789d063",
+        "id": "grasp_all_case1__sim_00437",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_grasp_all_case1/sim_00437.npz?download=true",
+        "source_npz_bytes": 18437353,
+        "source_npz_sha256": "ecf6aebfda18f47ec13e26a72c64165da871a68140516d0fe872c93d2cc440f5",
+        "source_etag": "\"fd881d2a5431853c4b52db4c8a4bc051c4259d2dcaf51499b88ed361bf8dc159\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_grasp_all_case1/sim_00437.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/triangles.npy",
+        "shape": [
+          4000,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 4000,
+        "faces": 7771,
+        "visible_positions": 960000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 11520000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 960000,
+        "raw_triangle_index_bytes": 93252,
+        "raw_strict_geometry_playback_bytes": 12575172,
+        "bbox_min": [
+          -1.5559099912643433,
+          1.824679970741272,
+          -1.3769299983978271
+        ],
+        "bbox_max": [
+          -0.487064003944397,
+          3.1765201091766357,
+          -0.20651599764823914
+        ],
+        "bbox_diagonal": 2.0832120481711773,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 11520128,
+            "sha256": "1c180b024d527bc2e17a5242a2fa2a3542ba5df43ffd6743e80c79de278ab115"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 960128,
+            "sha256": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f"
+          },
+          "triangles.npy": {
+            "bytes": 93380,
+            "sha256": "84ecdf69aa83d00e8081740a4544151107d9eacfcf2125642ebf90636de71cb2"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 192128,
+            "compressed_bytes": 80273
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 9949819
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 6956758
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 4665728,
+            "compressed_bytes": 776698
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 349500
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 246974
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 93380,
+            "compressed_bytes": 40831
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 94304,
+            "compressed_bytes": 31257
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 2299
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 1668
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "split": "evaluation",
+      "original_track_ids": [
+        368,
+        1903,
+        1711,
+        3374,
+        1018,
+        1721,
+        3076,
+        1751
+      ],
+      "frame_start": 7,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.0517945929625792,
+      "source_sample": {
+        "path": "sims_grasp_all_case1/sim_00855.npz",
+        "split": "evaluation",
+        "scenario": "sims_grasp_all_case1",
+        "rank": 2,
+        "sample_rank_sha256": "01982fb4300a8391888834afcf499bdd4c405eb749b9971691cb6600b53885e3",
+        "id": "grasp_all_case1__sim_00855",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_grasp_all_case1/sim_00855.npz?download=true",
+        "source_npz_bytes": 15768864,
+        "source_npz_sha256": "5b045f054b21fbc8704433c7f9ce5ab2a02dcea96d30cf43221002296adb1fea",
+        "source_etag": "\"a6485a237086334dea56e0aa5b0ea4027d49eb47c8ce6a890ebe92e51e490229\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_grasp_all_case1/sim_00855.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/triangles.npy",
+        "shape": [
+          4000,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 4000,
+        "faces": 7767,
+        "visible_positions": 960000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 11520000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 960000,
+        "raw_triangle_index_bytes": 93204,
+        "raw_strict_geometry_playback_bytes": 12575124,
+        "bbox_min": [
+          -1.51118004322052,
+          1.8262100219726562,
+          -1.0701299905776978
+        ],
+        "bbox_max": [
+          -0.5388969779014587,
+          3.020279884338379,
+          -0.25451400876045227
+        ],
+        "bbox_diagonal": 1.7425173241927998,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 11520128,
+            "sha256": "4c71e1f6de47d5bfc14182536b3dabc4698c7eb6b77afbbb234ee1e366e7cc02"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 960128,
+            "sha256": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f"
+          },
+          "triangles.npy": {
+            "bytes": 93332,
+            "sha256": "26fd109d1006d5d675285f98c14f70e8932bd716fde8abfade83b578bb6c9d46"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 192128,
+            "compressed_bytes": 79864
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 9759090
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 11520128,
+            "compressed_bytes": 4493266
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 4665728,
+            "compressed_bytes": 770431
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 346007
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 771968,
+            "compressed_bytes": 243719
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 93332,
+            "compressed_bytes": 40487
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 94272,
+            "compressed_bytes": 30757
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 2299
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 6608,
+            "compressed_bytes": 1668
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00265",
+      "split": "calibration",
+      "original_track_ids": [
+        1746,
+        109,
+        75,
+        2796,
+        1109,
+        1273,
+        3115,
+        1415
+      ],
+      "frame_start": 87,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.4142135623730951,
+      "source_sample": {
+        "path": "sims_collision_all_static_1k/sim_00265.npz",
+        "split": "calibration",
+        "scenario": "sims_collision_all_static_1k",
+        "rank": 0,
+        "sample_rank_sha256": "00740eb44df5c69893ae37ac2a86cbeaa393e6e276298f59d9955bb3458e519e",
+        "id": "collision_all_static_1k__sim_00265",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_collision_all_static_1k/sim_00265.npz?download=true",
+        "source_npz_bytes": 14960176,
+        "source_npz_sha256": "8825ffffce4d5c77bacc1fc013713606a62e8667900ccdd1112130adade9bc76",
+        "source_etag": "\"b16a9cde9d63e12a99aadddd41b2afdd36ecb2c1b7554348a5a3c99ffdf982c9\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_collision_all_static_1k/sim_00265.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00265",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00265/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00265/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00265/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00265/triangles.npy",
+        "shape": [
+          3600,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3600,
+        "faces": 6962,
+        "visible_positions": 864000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 10368000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 864000,
+        "raw_triangle_index_bytes": 83544,
+        "raw_strict_geometry_playback_bytes": 11317464,
+        "bbox_min": [
+          -0.5,
+          1.8833199739456177,
+          -0.5
+        ],
+        "bbox_max": [
+          0.5,
+          2.549999952316284,
+          0.5
+        ],
+        "bbox_diagonal": 1.563477596117166,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 10368128,
+            "sha256": "a7f7da76758f376ac4da36960162cc77eea49db652c2cee4aeadb0458bfc71e0"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 864128,
+            "sha256": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d"
+          },
+          "triangles.npy": {
+            "bytes": 83672,
+            "sha256": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 172928,
+            "compressed_bytes": 25144
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 9251728
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 5521042
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 5400128,
+            "compressed_bytes": 100323
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 1036928,
+            "compressed_bytes": 14764
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 1036928,
+            "compressed_bytes": 1110
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 83672,
+            "compressed_bytes": 21084
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 84616,
+            "compressed_bytes": 19156
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 7628,
+            "compressed_bytes": 2421
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 8224,
+            "compressed_bytes": 2128
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "split": "evaluation",
+      "original_track_ids": [
+        2805,
+        1920,
+        1527,
+        380,
+        3247,
+        413,
+        1661,
+        1583
+      ],
+      "frame_start": 15,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.4142135623730951,
+      "source_sample": {
+        "path": "sims_collision_all_static_1k/sim_00759.npz",
+        "split": "evaluation",
+        "scenario": "sims_collision_all_static_1k",
+        "rank": 1,
+        "sample_rank_sha256": "00807168680accd0e82a4a726679115d1421301fd5d2128158922abaeaebd4ee",
+        "id": "collision_all_static_1k__sim_00759",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_collision_all_static_1k/sim_00759.npz?download=true",
+        "source_npz_bytes": 12637585,
+        "source_npz_sha256": "6053c33dd13b6c7b437b4505eb3b7a8a5c14ba30b1b5ce2018898e694b824416",
+        "source_etag": "\"88500dfa280235e365ffef4c6fcee9569c13aae817199f0e5d1a6f8529fb4144\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_collision_all_static_1k/sim_00759.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/triangles.npy",
+        "shape": [
+          3600,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3600,
+        "faces": 6962,
+        "visible_positions": 864000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 10368000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 864000,
+        "raw_triangle_index_bytes": 83544,
+        "raw_strict_geometry_playback_bytes": 11317464,
+        "bbox_min": [
+          -0.5,
+          1.8467400074005127,
+          -0.5
+        ],
+        "bbox_max": [
+          0.5,
+          2.549999952316284,
+          0.5000060200691223
+        ],
+        "bbox_diagonal": 1.5794260319171074,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 10368128,
+            "sha256": "9bc949c558c752bac8ec3572b057cd35032cb5d7b82f610f7b93b86c69a088aa"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 864128,
+            "sha256": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d"
+          },
+          "triangles.npy": {
+            "bytes": 83672,
+            "sha256": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 172928,
+            "compressed_bytes": 25144
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 8992790
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 3473758
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 3205568,
+            "compressed_bytes": 86495
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 1198208,
+            "compressed_bytes": 13343
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 1198208,
+            "compressed_bytes": 1266
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 83672,
+            "compressed_bytes": 21084
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 84616,
+            "compressed_bytes": 19156
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 4580,
+            "compressed_bytes": 1612
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 6152,
+            "compressed_bytes": 1661
+          }
+        ]
+      }
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "split": "evaluation",
+      "original_track_ids": [
+        1071,
+        2478,
+        1170,
+        95,
+        2661,
+        2608,
+        533,
+        2483
+      ],
+      "frame_start": 165,
+      "frames": 64,
+      "initial_bbox_diagonal": 1.4142135623730951,
+      "source_sample": {
+        "path": "sims_collision_all_static_1k/sim_00204.npz",
+        "split": "evaluation",
+        "scenario": "sims_collision_all_static_1k",
+        "rank": 2,
+        "sample_rank_sha256": "009fa0cd213e44bec563ad9532ce3d69fd3a5ddd86346bd4d74f76ef1fbe7efc",
+        "id": "collision_all_static_1k__sim_00204",
+        "source_url": "https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset/resolve/46fed64ce734db67c004c46ed38703e5f6419f24/sims_collision_all_static_1k/sim_00204.npz?download=true",
+        "source_npz_bytes": 15451922,
+        "source_npz_sha256": "f5c27f3505052de2351d05219805f08f8b7e838af6e8491fd227448660d0f121",
+        "source_etag": "\"ac7e4756450c2cfdca97834ff96aaa6dce01335c726ad1dcef021938945d9977\"",
+        "source_local_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/raw/sims_collision_all_static_1k/sim_00204.npz",
+        "prepared_dir": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204",
+        "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/X.npy",
+        "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/times.npy",
+        "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/valid.npy",
+        "triangles_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/triangles.npy",
+        "shape": [
+          3600,
+          240,
+          3
+        ],
+        "source_dtype": "float32",
+        "frames": 240,
+        "vertices": 3600,
+        "faces": 6962,
+        "visible_positions": 864000,
+        "all_vertices_and_frames_retained": true,
+        "raw_coordinate_bytes": 10368000,
+        "raw_timestamp_bytes": 1920,
+        "raw_visibility_byte_mask_bytes": 864000,
+        "raw_triangle_index_bytes": 83544,
+        "raw_strict_geometry_playback_bytes": 11317464,
+        "bbox_min": [
+          -0.5000029802322388,
+          1.6067800521850586,
+          -0.5000270009040833
+        ],
+        "bbox_max": [
+          0.5,
+          2.549999952316284,
+          0.5000010132789612
+        ],
+        "bbox_diagonal": 1.6999193420947365,
+        "prepared_files": {
+          "X.npy": {
+            "bytes": 10368128,
+            "sha256": "3541634cecb511055851898a47e2db35617a81383a9aec1a77dcb1b6125b63c2"
+          },
+          "times.npy": {
+            "bytes": 2048,
+            "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+          },
+          "valid.npy": {
+            "bytes": 864128,
+            "sha256": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d"
+          },
+          "triangles.npy": {
+            "bytes": 83672,
+            "sha256": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0"
+          }
+        },
+        "source_npz_members": [
+          {
+            "name": "initial.npy",
+            "uncompressed_bytes": 172928,
+            "compressed_bytes": 25144
+          },
+          {
+            "name": "traj.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 9034200
+          },
+          {
+            "name": "traj_vel.npy",
+            "uncompressed_bytes": 10368128,
+            "compressed_bytes": 6297967
+          },
+          {
+            "name": "collision.npy",
+            "uncompressed_bytes": 1987328,
+            "compressed_bytes": 45198
+          },
+          {
+            "name": "collision_vertices.npy",
+            "uncompressed_bytes": 469568,
+            "compressed_bytes": 5661
+          },
+          {
+            "name": "collision_vel.npy",
+            "uncompressed_bytes": 469568,
+            "compressed_bytes": 560
+          },
+          {
+            "name": "triangles.npy",
+            "uncompressed_bytes": 83672,
+            "compressed_bytes": 21084
+          },
+          {
+            "name": "edges.npy",
+            "uncompressed_bytes": 84616,
+            "compressed_bytes": 19156
+          },
+          {
+            "name": "collision_triangles.npy",
+            "uncompressed_bytes": 2888,
+            "compressed_bytes": 904
+          },
+          {
+            "name": "collision_edges.npy",
+            "uncompressed_bytes": 3048,
+            "compressed_bytes": 772
+          }
+        ]
+      }
+    }
+  ]
+}

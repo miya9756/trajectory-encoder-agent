@@ -1,0 +1,478 @@
+{
+  "excluded": "No third-party trajectory arrays, native compressed archives, downloaded author code, compiler products, JAR/JNI files or binaries are published here",
+  "files": [
+    {
+      "path": "codec-study.json.gz",
+      "raw_bytes": 939010,
+      "raw_sha256": "d28a60d00f094181ac423e164ea9901ecc0ab2d2f9f45841b06d1df985c23370",
+      "scope": "Scored study: full rows, failures, configuration and source/input hashes",
+      "stored_bytes": 44699,
+      "stored_sha256": "9794c27ddf1f42ed6c9238cd60be8f1d2b0aa425a48f30facf4cfc2712521187"
+    },
+    {
+      "path": "codec-protocol.json.gz",
+      "raw_bytes": 48693,
+      "raw_sha256": "d0d70c5da5585ffd7ce5bf7257519f7ee5ccc92c2dbe415664d393ff21f0d582",
+      "scope": "Frozen premeasurement configuration",
+      "stored_bytes": 8851,
+      "stored_sha256": "2d9f497f99eeb3ebfacea8da3c3a3f691e972072e17fff365872a51334d4ada3"
+    },
+    {
+      "path": "codec-measured-source.zip",
+      "raw_bytes": 155533,
+      "raw_sha256": "6c96569a96481f8cca480bd8dce0e60e30c9489dcba8dca098105a0bb4ecfcd3",
+      "scope": "Measured first-party source snapshot",
+      "stored_bytes": 155533,
+      "stored_sha256": "6c96569a96481f8cca480bd8dce0e60e30c9489dcba8dca098105a0bb4ecfcd3"
+    },
+    {
+      "path": "knot-study.json.gz",
+      "raw_bytes": 2130120,
+      "raw_sha256": "36216c2670a4663b31c998c64380fd8f0892d6c81bfe3c9add428f3b73f43b5c",
+      "scope": "Scored study: full rows, failures, configuration and source/input hashes",
+      "stored_bytes": 81393,
+      "stored_sha256": "583b8eb13094ecd539253996bdc6a01458caf55b4e72c22a77f75b21a2d1bd0b"
+    },
+    {
+      "path": "knot-protocol.json.gz",
+      "raw_bytes": 112329,
+      "raw_sha256": "65433eb5b41e3a8a10e3341631d6429db0345a15e13e0e510c635c6948961e12",
+      "scope": "Frozen premeasurement configuration",
+      "stored_bytes": 17287,
+      "stored_sha256": "2b341650412cc6aa638bcb058e52440bdb8139d2a0de1ac47ff99d58ea9e06b4"
+    },
+    {
+      "path": "knot-measured-source.zip",
+      "raw_bytes": 176850,
+      "raw_sha256": "19c98f1457465e6df0b8101e1fdb686ccda67af3ccaab5eca1c4a06828772ba4",
+      "scope": "Measured first-party source snapshot",
+      "stored_bytes": 176850,
+      "stored_sha256": "19c98f1457465e6df0b8101e1fdb686ccda67af3ccaab5eca1c4a06828772ba4"
+    },
+    {
+      "path": "codec-calibration-selection.json.gz",
+      "raw_bytes": 703,
+      "raw_sha256": "d7ddf6bd14ff8618efa48a437e83529f41565f54114eb12ac0ba55d917afd0d9",
+      "scope": "Frozen before full-field evaluation",
+      "stored_bytes": 229,
+      "stored_sha256": "78341f590ed5752ceb4bf47093f887d8f8a3ea3f2b70968567161e4dbbe524d3"
+    },
+    {
+      "path": "codec-selection-policy.json.gz",
+      "raw_bytes": 774,
+      "raw_sha256": "17d9483f390c4f37bf8f54b393aa26e2f2d4d2ef3f677a52fdd7d547f58f191a",
+      "scope": "Frozen before full-field evaluation",
+      "stored_bytes": 435,
+      "stored_sha256": "24d79be6c2db12acfecb7efb0ead7a33491c3c8c766a76ebd541e72e0c681166"
+    },
+    {
+      "path": "codec-methods-config.json.gz",
+      "raw_bytes": 442,
+      "raw_sha256": "0cf142f1737a565dff7c33f80a5b8b5543a86e265f73671f405003d357ad8081",
+      "scope": "Exact ordered author-manifest configuration hashed by the initial protocol",
+      "stored_bytes": 166,
+      "stored_sha256": "b7576a1f9c4140f84761e7d58ad865a200d0656d8f0b760e027e3212e9c38c9e"
+    },
+    {
+      "path": "codec-independent-validation.json.gz",
+      "raw_bytes": 574,
+      "raw_sha256": "fb469ca51f724a285750d31fca9ccc983a95fea7bff6f0db1f432079acfc54eb",
+      "scope": "Independent witness verification or bounded final repository test evidence",
+      "stored_bytes": 379,
+      "stored_sha256": "99dc15fa5f1cb63d6d6e6f286b8b89628a3ebcf91b7ead7d24d04bd6ed66a3f0"
+    },
+    {
+      "path": "verify_codec_witnesses.py.gz",
+      "raw_bytes": 2551,
+      "raw_sha256": "67eca71e48d13f0151d2b53f3a55c1de55e3ec877712198c391cdece4818aecb",
+      "scope": "Independent witness verification or bounded final repository test evidence",
+      "stored_bytes": 1192,
+      "stored_sha256": "4ee093b697383d922f415eb128449734ad31942bc2ad6946ed7e7e5aa6b6f7fb"
+    },
+    {
+      "path": "final-tests.json.gz",
+      "raw_bytes": 36313,
+      "raw_sha256": "98e7528ae5fc2df25346313d5726ece7f82c8861c4905ca4041debb58c893e22",
+      "scope": "Independent witness verification or bounded final repository test evidence",
+      "stored_bytes": 8513,
+      "stored_sha256": "d45d450a1fa11fcb9baad10269d9006239af2d2184d8713e7faeaa25e5d9b46f"
+    },
+    {
+      "path": "final-tests.log.gz",
+      "raw_bytes": 77235,
+      "raw_sha256": "90775e7ca30fb9750b782fe3c37f0208d998f023417264815accd48b2bf6f78e",
+      "scope": "Independent witness verification or bounded final repository test evidence",
+      "stored_bytes": 12554,
+      "stored_sha256": "053251a8a69ac945b76f30e9db84f2e8967aed8697f978ee68f8448ee01b1875"
+    },
+    {
+      "path": "mixpiece-runtime-study.json.gz",
+      "raw_bytes": 373272,
+      "raw_sha256": "66876177714e0525a725388ced39a0cbdb2675fb0f0b98bd3b79ec6a4f82d2fa",
+      "scope": "Separate runtime-only follow-up; initial results and selector replay remain unchanged",
+      "stored_bytes": 22290,
+      "stored_sha256": "f09ea77cf1cbc4638ad5afa3cd6f415e184936f5fa261cb33820c27203625fad"
+    },
+    {
+      "path": "mixpiece-runtime-protocol.json.gz",
+      "raw_bytes": 46364,
+      "raw_sha256": "28374d4e8299b43b47aca790f7cea3f5d15f25680cdaf5b9c29f14af280f3672",
+      "scope": "Frozen same numerical profiles/data/error bounds with one allocator environment change",
+      "stored_bytes": 8402,
+      "stored_sha256": "d57a48b5dd2dd0d11bcaf2b24acf9e23276fe94ccfd77721376fec247a52ca6b"
+    },
+    {
+      "path": "mixpiece-runtime-measured-source.zip",
+      "raw_bytes": 148910,
+      "raw_sha256": "5816ada9e9473ca581c5f3eeae06cdc7791887428542f339dc68b47cc37dafbe",
+      "scope": "Runtime follow-up first-party source snapshot",
+      "stored_bytes": 148910,
+      "stored_sha256": "5816ada9e9473ca581c5f3eeae06cdc7791887428542f339dc68b47cc37dafbe"
+    },
+    {
+      "path": "mixpiece-runtime-plan.json.gz",
+      "raw_bytes": 3653,
+      "raw_sha256": "563436729c6f5878588143a3e77f464a06b44d0b5b77e110c18d83ae4d2b56c4",
+      "scope": "Plan frozen before the runtime-only follow-up",
+      "stored_bytes": 1580,
+      "stored_sha256": "430f891662853e06135078f4947f9943235abd8ef4f591e5b94646c8cf52f16d"
+    },
+    {
+      "path": "mixpiece-runtime-validation.json.gz",
+      "raw_bytes": 8402,
+      "raw_sha256": "95fe743055c3a328fb39a9739f7da2df618a1c17e311a8f6b35fd6f42c594d74",
+      "scope": "All 24 archive witnesses and source snapshots verified; previously passing byte/error results preserved",
+      "stored_bytes": 2842,
+      "stored_sha256": "94b7ae75bfc06ef2d65ec882a7c2921876249973144d973b47641f846a8218dc"
+    },
+    {
+      "path": "authors/mixpiece/author_manifest_arena1.json.gz",
+      "raw_bytes": 11421,
+      "raw_sha256": "3f779c2f1260ce8ad4ea4be468bac59436959f1546ee3b0b0c7aad898fdf6e10",
+      "scope": "New launcher identity; identical author numerical/JAR dependencies",
+      "stored_bytes": 4418,
+      "stored_sha256": "ff83e4b7f3102e74f9a37079ab79621b93d5eb779f8be840fd8d8acb53b0672c"
+    },
+    {
+      "path": "validation-supplement.json.gz",
+      "raw_bytes": 34486,
+      "raw_sha256": "1226635e184c1f24c14ad0d866a2f11da855ec091735e670c8190382df05c648",
+      "scope": "Acceptance-only endpoint-envelope correction; original rows are unchanged",
+      "stored_bytes": 5888,
+      "stored_sha256": "58e80334e7d6d44dd969b8293305aa03d4400577df4e7971cb037fd4d663c70f"
+    },
+    {
+      "path": "validation/protocol.json.gz",
+      "raw_bytes": 18554,
+      "raw_sha256": "392788bd639bcb2944266070afd3ac6a3190e7d7d1bd2c07542afca4ec4f00ca",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 4240,
+      "stored_sha256": "d5056b47aab86c92d48160297e51755106bf860abe25cc6fd828fa4f75ad4fa5"
+    },
+    {
+      "path": "validation/author_manifest.json.gz",
+      "raw_bytes": 3010,
+      "raw_sha256": "67e1227a02372b1afca6cf090a145f3bd48606df51af63a3aaf4f9541be664ce",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 1271,
+      "stored_sha256": "8c18c496fd1ca3fedf4bf01ad862801e0742e1c4b70b5a875bebdf23ff9067c5"
+    },
+    {
+      "path": "validation/replay-build-provenance.json.gz",
+      "raw_bytes": 3010,
+      "raw_sha256": "a0a391224c8af0fc9b979b515b337754641a9061fbf2c747f76421635d1f423f",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 942,
+      "stored_sha256": "4b2127f061c4e70c3baf9ca885b3b49a012f823f7bcbb0abc000d42e17e34e3c"
+    },
+    {
+      "path": "validation/endpoint-diagnostic.json.gz",
+      "raw_bytes": 6186,
+      "raw_sha256": "3f50b8efd99bfda41424e12d6296b39a132fcfe2b4400d8fd84164759a86d30c",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 1537,
+      "stored_sha256": "2c3be28e664cf42dc6ba3bca87851d99767d26397fab586329c9f2740a28bd34"
+    },
+    {
+      "path": "validation/independent-validation.json.gz",
+      "raw_bytes": 1368,
+      "raw_sha256": "c18b2c3e0d828d8656a4d31116ebb3118662478273e9fd3a53db4ad722a16d49",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 555,
+      "stored_sha256": "83482a8a26e29cadaeed164474ac97894fd9a0a484caa0c6481b9ceaffc761cf"
+    },
+    {
+      "path": "validation/acceptance-only.patch.gz",
+      "raw_bytes": 1210,
+      "raw_sha256": "3ec0cae26650b39b890971a28eeb3e569ff53f11a5a893394d83783e2629aaad",
+      "scope": "Unchanged author numerical fit/evaluator with separately identified first-party validation correction",
+      "stored_bytes": 556,
+      "stored_sha256": "97ace01e00eeeac5d88f35e4819545e1fb5667c901d260ea5ccbc8e54b3c8cb2"
+    },
+    {
+      "path": "validation/measured-source.zip",
+      "raw_bytes": 179313,
+      "raw_sha256": "7dcbd68b03eccf1416c968c7b4e2dadad9f3981ddd5776bc6bf94e1ba5dd18fb",
+      "scope": "Endpoint-validation first-party source snapshot",
+      "stored_bytes": 179313,
+      "stored_sha256": "7dcbd68b03eccf1416c968c7b4e2dadad9f3981ddd5776bc6bf94e1ba5dd18fb"
+    },
+    {
+      "path": "coordination-limits.json.gz",
+      "raw_bytes": 682,
+      "raw_sha256": "f9baa3bac01dfee7e0c2f91f00a09099fb707ac18217c005c8fd92b736c695d8",
+      "scope": "Stricter live coordinator memory limit before interleaving studies",
+      "stored_bytes": 439,
+      "stored_sha256": "806855af64ae4458f8ba59b77d704c8cf68728b35e15f0c25000abfa44386fad"
+    },
+    {
+      "path": "authors/pfpl/author_manifest.json.gz",
+      "raw_bytes": 3495,
+      "raw_sha256": "30b898c15e6fe27c6198f22f466b49f0d1d1f9131fdb2b9706a701749422ee17",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 1469,
+      "stored_sha256": "25f4d0d52bc9f30255b860413c86617f5533eaaf4bd654eeead89e15c71928be"
+    },
+    {
+      "path": "authors/pfpl/build_manifest.json.gz",
+      "raw_bytes": 7148,
+      "raw_sha256": "89578221be49094c6d462699017df74be628111732e59b4b6583ea0b34ee4fe6",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 2961,
+      "stored_sha256": "fd4b3bf6d1db7b8e44636112af45b4183051bf7e54f31e1afcbd4dc462ffc702"
+    },
+    {
+      "path": "authors/pfpl/source_manifest.json.gz",
+      "raw_bytes": 370,
+      "raw_sha256": "c52bda0d3b4bf2a5c92d0a7411b43df52ceb9d61865255b8f34d7d076d6516f1",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 261,
+      "stored_sha256": "93974748d4fd342e217a946ff4ff984e997602bf5ab726a96b33b1a7c0b8371f"
+    },
+    {
+      "path": "authors/pfpl/build-0.log.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "authors/sperr/author_manifest.json.gz",
+      "raw_bytes": 3325,
+      "raw_sha256": "5e5525e04751d9aef1d6ef427cc4c004355586e69a4746f57c3bc4dc41165796",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 1478,
+      "stored_sha256": "51f1f1c3359d14a4694b31e0d47fb77968a7671958232f442fce76d07691e421"
+    },
+    {
+      "path": "authors/sperr/build_manifest.json.gz",
+      "raw_bytes": 18368,
+      "raw_sha256": "d616181c8eadae754f78554c9d31825a395e73934a07ed068166772abe9cb592",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 8334,
+      "stored_sha256": "cad01d773e6c51790bd20dd89ded70b4ea42d5ddaf6b66e8f967dd3ead95d621"
+    },
+    {
+      "path": "authors/sperr/source_manifest.json.gz",
+      "raw_bytes": 374,
+      "raw_sha256": "5ea64ae5b825f7394472f6e1ab41baf1d193c35b677acd0ed438994a38237daf",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 267,
+      "stored_sha256": "ccb22e7cc4fd230d9500cb574a3c7a91d6b03534d17857f0b489ee5caa8ade36"
+    },
+    {
+      "path": "authors/sperr/cli11_manifest.json.gz",
+      "raw_bytes": 298,
+      "raw_sha256": "7cea15f436e869c5f373f6373e4fdf4d441edd7a6863085e4f17a4df64e54eb1",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 228,
+      "stored_sha256": "ad0581072c4b009b572a2a04413e8f5bcbe28d9f4e41fd800bce1706a78d7b41"
+    },
+    {
+      "path": "authors/sperr/build-0.log.gz",
+      "raw_bytes": 731,
+      "raw_sha256": "af78b78e0131933385d20126020dcff35bed729052f769686443dc709f38cf7d",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 403,
+      "stored_sha256": "bad67635d42af298b0e63d6eeb80c44d333c66dd6a1f1acb390090989299063b"
+    },
+    {
+      "path": "authors/sperr/build-1.log.gz",
+      "raw_bytes": 2131,
+      "raw_sha256": "0b98f65d4494b43a179124f602fbfce55ecc9985578b9997e4615ab2ae7cc13e",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 466,
+      "stored_sha256": "5a0013f79392ad37064033d19fe5e9420e547aa1cf9de7ca24e6ea4983da1d79"
+    },
+    {
+      "path": "authors/mixpiece/author_manifest.json.gz",
+      "raw_bytes": 10220,
+      "raw_sha256": "3763a72b8ecac25a1da38c768cbcafb23a032a62e7812331c951d70d519a8e28",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 3984,
+      "stored_sha256": "d999b7b71b423b860361372c848dc7fbba6d287168c9296e7a6340749adc4e82"
+    },
+    {
+      "path": "authors/mixpiece/source-provenance.json.gz",
+      "raw_bytes": 1466,
+      "raw_sha256": "e6074e8cfe2f040367eb763beeb160763164b7835a76ffe93976f4c9f74e4a26",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 669,
+      "stored_sha256": "a7111f91f11207061d638dcfc5650c1695e2e0a035c05b831d6b67c55a24b0f2"
+    },
+    {
+      "path": "authors/mixpiece/dependency-provenance.json.gz",
+      "raw_bytes": 791,
+      "raw_sha256": "2891428a88c220bd9da6cb4e8119fc88fa1c8bf1ad367f7e1d8fa807c2d286e3",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 384,
+      "stored_sha256": "b89d882eceb400ec69474994762cab697f8fff50607619e2be786efe2a458071"
+    },
+    {
+      "path": "authors/mixpiece/source-identity-check.json.gz",
+      "raw_bytes": 5724,
+      "raw_sha256": "ba81d1888919bd545bbad7edaea11c6a141ea23e52a03de1a1af085c0d800701",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 2077,
+      "stored_sha256": "ac7f187ab84fb0c41175516ca4fd47901854b3d976d4067b58da51c3d6a96755"
+    },
+    {
+      "path": "authors/mixpiece/build-provenance.json.gz",
+      "raw_bytes": 4450,
+      "raw_sha256": "6cdd0225f732446cd7acd8bbff9c660b5ffc98edbd40284124f13a8af4b13ab5",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 1139,
+      "stored_sha256": "e968f838737b3c0a18bd66085e99f8082b9b922fe5c90aab5ab8b6471632b338"
+    },
+    {
+      "path": "authors/mixpiece/compile.log.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "authors/mixpiece/adapter-smoke.json.gz",
+      "raw_bytes": 765,
+      "raw_sha256": "73cac524fc313f7ee62384c03533e20ae0d1d2d5233014ffa5fbb2ea815669f1",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 383,
+      "stored_sha256": "9fc5adef989efa9e3319a89a18812ccb03c68243ab699bdfb0dcd6aa5c3170c1"
+    },
+    {
+      "path": "authors/mixpiece/adapter-smoke.log.gz",
+      "raw_bytes": 442,
+      "raw_sha256": "36e2f01046d42be5458373a83fa97a91f13ef8304e50a810eb6132003f3a536a",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 254,
+      "stored_sha256": "222802bab1027756a96ee4e34cdeb1a17e96469df7dd71ab94856b922d470d6e"
+    },
+    {
+      "path": "authors/mixpiece/mock-test-proof.json.gz",
+      "raw_bytes": 374,
+      "raw_sha256": "c57fcab7aa320529ff6b907a9e43356fdbc2c85687978dc358df07056a9aad6d",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 254,
+      "stored_sha256": "6d0da4ad1001db48ec2cbc6cca89ddce72b79f63a35faab4f76a959ffa29b7ac"
+    },
+    {
+      "path": "authors/mixpiece/mock-tests.log.gz",
+      "raw_bytes": 1634,
+      "raw_sha256": "a223506859e81c06800bb11bd3bc84f9f42efa9ca90cd2894172f8938b28375d",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 428,
+      "stored_sha256": "be79da07cc15e4260e52c35d8846851e22a751c2e33053d9ad862a944efbefab"
+    },
+    {
+      "path": "authors/mixpiece/adapter-smoke-initial-runtime-reservation.log.gz",
+      "raw_bytes": 2793,
+      "raw_sha256": "b82e3a20fc36244425d1669607d93ae3881993ce597663caa729dc9de2c48952",
+      "scope": "Pre-freeze infrastructure failure, excluded from scored codec trials",
+      "stored_bytes": 949,
+      "stored_sha256": "c39f66dbf1e58a242a00cc42b6ca4ec785624fad30db8b6765a2f8d56f7ddd5f"
+    },
+    {
+      "path": "authors/mixpiece/adapter-smoke-initial-native-extraction.log.gz",
+      "raw_bytes": 1801,
+      "raw_sha256": "94269d8ff74b0f7d978e0cc85ab551f144fd8ae89a2459fd83a8a18e8a35c99f",
+      "scope": "Pre-freeze infrastructure failure, excluded from scored codec trials",
+      "stored_bytes": 700,
+      "stored_sha256": "41d396a05d0c9db1805d155b541a453195c8dce1f6a74068e777f87013c5435d"
+    },
+    {
+      "path": "authors/bbsolver/author_manifest.json.gz",
+      "raw_bytes": 2587,
+      "raw_sha256": "1498929d3f17cc3f41d760bca842c5b7c002891575cb07809a74994714ec8fa0",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 1070,
+      "stored_sha256": "c8448ebb62c4226515fc6120bafb5d29275b1e58bc3434e2e7ff6f1681ae9a50"
+    },
+    {
+      "path": "authors/bbsolver/build-provenance.json.gz",
+      "raw_bytes": 1349,
+      "raw_sha256": "3efa2c397dc857f2d3ea66505a6bea2c8578014d66e2a280d392a8d430f35a11",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 620,
+      "stored_sha256": "f67e9ecdcfafed0e49676ff33a5244b185cb1d68f1a106c225acbcccfa183248"
+    },
+    {
+      "path": "authors/bbsolver/build.log.gz",
+      "raw_bytes": 44410,
+      "raw_sha256": "792efe1e26d230ebe52185008a4b87e0ebbbb5c1b578d17d5a48f2e7fc59f6c9",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 5204,
+      "stored_sha256": "faae9bb00d0512efcd1cbfc967569d0c0598f8a7bd3ff157c9f7135618e670e9"
+    },
+    {
+      "path": "authors/bbsolver/fetch-ledger.json.gz",
+      "raw_bytes": 1541,
+      "raw_sha256": "730867b6d607c38324a298360fbf9b09cca4279d4d79f699c3ae203108b0af92",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 601,
+      "stored_sha256": "f6f8d5192ca735fc3b105524def63b91a5d5ba294867a26791e1e0f104e5dcfb"
+    },
+    {
+      "path": "authors/bbsolver/replay-build-provenance.json.gz",
+      "raw_bytes": 2259,
+      "raw_sha256": "2322b3d273a391945e24b75a8dc6f06435aeb979bd1d8a4b435ced262f8fbe18",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 611,
+      "stored_sha256": "5b252a5ef77006cc82e9d16505beaa5fb7a569e9de4152823a74b57ffef6f7c7"
+    },
+    {
+      "path": "authors/bbsolver/replay-build.log.gz",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 20,
+      "stored_sha256": "f61f27bd17de546264aa58f40f3aafaac7021e0ef69c17f6b1b4cd7664a037ec"
+    },
+    {
+      "path": "authors/bbsolver/source-sha256.json.gz",
+      "raw_bytes": 90555,
+      "raw_sha256": "9c81f1871d65f3d0600da7de4f7e41b62df6814fe99aea9b5a9698123dac31ac",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 35902,
+      "stored_sha256": "89c232cc03feaff532111ff4dd03018ca646f3850bed6e310ee802e4e6aa9391"
+    },
+    {
+      "path": "authors/bbsolver/synthetic-smoke.json.gz",
+      "raw_bytes": 2167,
+      "raw_sha256": "b4d1c71a55eed6845847106358cd861c082bc27707845c1f4e322a2cc0a66954",
+      "scope": "Pinned author build, validation and source/decoder identity",
+      "stored_bytes": 995,
+      "stored_sha256": "59b463f130cf02c8033c14d618df8a4b0bf93db8ea97a1f8ea484f2257f5d1e4"
+    },
+    {
+      "path": "authors/pfpl-sperr-synthetic-smoke.json.gz",
+      "raw_bytes": 15568,
+      "raw_sha256": "611ef7a025053d2761baf1a53b1e0a1437336801356a3e31ca23188cb1abbf62",
+      "scope": "Pre-freeze native-file and fresh-decoder validation",
+      "stored_bytes": 2533,
+      "stored_sha256": "efa397079d3f43709b8599adbe1cbcf10b4e2be6aacf9b150b324279f5f500b3"
+    }
+  ],
+  "schema": 1
+}

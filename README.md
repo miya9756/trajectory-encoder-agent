@@ -16,7 +16,7 @@ These examples preserve full observation coverage. Storage scopes and coordinate
 
 ![Source and decoded cloth example, with the measured six-clip compression results.](docs/assets/cloth-teaser.png)
 
-[Cloth pipeline usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md) · [Rate–distortion curves and per-clip results](docs/demos/cloth/morton-lattice/README.md)
+[Cloth pipeline usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md) · [Rate–distortion curves and per-clip results](docs/demos/cloth/morton-lattice/README.md) · [PFPL, SPERR, Mix-Piece and knot-allocation tests](docs/demos/cloth/round2/README.md)
 
 ## Quickstart
 

@@ -1,0 +1,5 @@
+# Bounded glibc arena follow-up
+
+`mixpiece_codec_arena1` differs from the original frozen launcher only by setting `MALLOC_ARENA_MAX=1` before executing Java. Use a byte-identical copy of `mixpiece_codec.deps.json` named `mixpiece_codec_arena1.deps.json` beside it. The driver/dependency/JNI JARs, numerical code, Java heap and reservations, two numerical profiles, scalar tolerances and hard resource caps remain identical. No new method is claimed.
+
+This follow-up was declared after the original complete 69-row study recorded one Mix-Piece tight-tolerance `flat-nt` evaluation native malloc failure under the 768 MiB child AS cap. The original study, launcher and manifest remain unchanged. The entire same six calibration and eighteen evaluation trials are rerun; calibration again chooses the eligible profile by pooled complete bytes before evaluation. Record the new launcher SHA, inherited decoder dependency SHAs and new manifest SHA in a separate manifest/configuration and use a fresh output directory. A surviving failure remains a failure without further tuning or higher limits.

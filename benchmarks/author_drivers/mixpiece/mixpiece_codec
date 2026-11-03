@@ -1,0 +1,10 @@
+#!/usr/bin/env python3
+from pathlib import Path
+import os,json,hashlib,sys
+root=Path(__file__).resolve().parent
+meta=json.loads((root/'mixpiece_codec.deps.json').read_text())
+for name,digest in meta['files'].items():
+ if hashlib.sha256((root/name).read_bytes()).hexdigest()!=digest:raise RuntimeError('Mix-Piece decoder dependency changed: '+name)
+for name in ['JAVA_TOOL_OPTIONS','_JAVA_OPTIONS','JDK_JAVA_OPTIONS','CLASSPATH']:os.environ.pop(name,None)
+flags=['-Xms16m', '-Xmx192m', '-XX:MaxMetaspaceSize=64m', '-XX:CompressedClassSpaceSize=16m', '-XX:ReservedCodeCacheSize=16m', '-XX:MaxDirectMemorySize=16m', '-XX:ActiveProcessorCount=1', '-XX:+UseSerialGC', '-XX:CICompilerCount=2', '-Xss256k', '-XX:+ExitOnOutOfMemoryError']
+os.execv('/usr/lib/jvm/java-11-openjdk-amd64/bin/java',['/usr/lib/jvm/java-11-openjdk-amd64/bin/java',*flags,'-Djava.io.tmpdir='+os.getcwd(),'-Djava.library.path='+str(root/'deps/native'),'-DZstdNativePath='+str(root/'deps/native/libzstd-jni-1.5.4-2.so'),'-cp',str(root/'mixpiece-transport.jar')+':'+str(root/'deps/zstd-jni-1.5.4-2.jar'),'io.github.xkitsios.Transport',*sys.argv[1:]])

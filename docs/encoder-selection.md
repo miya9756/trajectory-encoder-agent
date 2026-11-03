@@ -61,6 +61,10 @@ These options are separate from the generic streaming CLI's 3/5/9-policy profile
 
 The compression engine uses [MDZ (Zhao et al., ICDE 2022)](demos/cloth/morton-lattice/attribution.md). Our additions compose that authored engine with native predictors, ordering, complete transport and finite selection. Follow the linked usage instructions to install process limits before importing numerical libraries and to build the external binary with its required notices.
 
+## Experimental author-codec comparison
+
+The [round-two cloth study](demos/cloth/round2/README.md) tests pinned PFPL, SPERR and Mix-Piece implementations, with calibration-frozen layouts and a bounded two-attempt selector replay. It separately compares uniform, greedy and discrete-DP knot allocation under a common native grammar, and tests the author bbsolver key allocator. These are development measurements on already-seen cloth clips, separate from the generic streaming profiles and production selector. Complete bytes, actual RMS, search cost and resource failures are retained.
+
 ## What a pilot trial measures
 
 For each candidate, the selector encodes the same pilot tiles, counts complete packets, decodes them freshly and audits the retained original samples. Header bytes, permutations, seeds, shared model parameters, nested residual packets and optional coverage metadata all count.
