@@ -1,0 +1,214 @@
+{
+  "author_commit": "db2eca3ea8ae526ee1328649a1caf1a691b45873",
+  "cached_render": true,
+  "camera": {
+    "azimuth_degrees": -65.0,
+    "display_axes": "world X,Z,Y; identical camera, scale, topology and lighting algorithm for source/decoded",
+    "elevation_degrees": 20.0,
+    "projection": "orthographic"
+  },
+  "coverage": "One pictured clip freshly decoded and audited over every original float32 XYZ sample; six-clip bars reuse saved full-coverage passing results with newly verified archive bytes/SHA",
+  "credit": {
+    "authors": [
+      "Kai Zhao",
+      "Sheng Di",
+      "Danny Perez",
+      "Xin Liang",
+      "Zizhong Chen",
+      "Franck Cappello"
+    ],
+    "doi": "10.1109/ICDE53745.2022.00007",
+    "implementation": "Unchanged author MDZ core with our self-contained transport and finite predictor/permutation portfolio",
+    "paper": "MDZ: An Efficient Error-bounded Lossy Compressor for Molecular Dynamics",
+    "year": 2022
+  },
+  "figures": {
+    "cloth-teaser.png": "a608b173295fdff4383d34e962b4f2aace359cc8eb3dcf8142053a014f38f152",
+    "cloth-teaser.svg": "756504752ed7f5bc3397b043d23265db5bc08be90ecc0f3afae1e0368ae3051a"
+  },
+  "generator_sha256": "707a0f72044fc96b79d9d475c4bb2c5a8a025e90c51822cb9bed5a5a829b0040",
+  "limits": {
+    "author_child_as_bytes": 805306368,
+    "concurrent_effective_as_bytes": 2147483648,
+    "controller_cpu_seconds": 60,
+    "controller_soft_as_bytes": 536870912,
+    "numerical_work_bytes": 268435456,
+    "one_cpu": true,
+    "shared_lock": "/tmp/trajectory-baseline-one-build.lock",
+    "whole_job_wall_seconds": 60,
+    "worker_cpu_seconds": 30,
+    "worker_hard_as_bytes": 805306368
+  },
+  "no_source_3d_arrays_saved_in_assets": true,
+  "pictured_clip_audit": {
+    "archive_bytes": 425187,
+    "archive_sha256": "108c21130112190a00fbbe266e6edaa30cffdeaff52d4042bfe73af9d4d03685",
+    "binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+    "epsilon": 0.00046969799286689714,
+    "epsilon_ratio": 0.0005,
+    "exact_timestamps": true,
+    "exact_triangle_connectivity": true,
+    "faces": 7126,
+    "frame_bundle_sha256": "a811c6de01c291fa6879331369754a399a5bf9eeef4c7b292dd8690f61f85bbb",
+    "frame_index_zero_based": 180,
+    "frame_number_one_based": 181,
+    "frames": 240,
+    "full_float32_xyz_audit": {
+      "max_error": 0.00046726587143565857,
+      "p99_error": 0.00041156424454392705,
+      "passed": true,
+      "rms_error": 0.0002710358507343221,
+      "visible_samples": 867840
+    },
+    "initial_frame_bbox_diagonal": 0.9393959857337942,
+    "normal_metrics": {
+      "normal_flip_count": 0,
+      "normal_flip_fraction": 0.0,
+      "normal_max_degrees": 5.9371115603333,
+      "normal_mean_area_weighted_degrees": 1.0605033717373313,
+      "normal_metrics_defined": true,
+      "normal_p95_degrees": 2.1560785449767033,
+      "normal_samples": 1710240,
+      "normal_scope": "pooled jointly nondegenerate face-time samples; mean weighted by reference area, p95/max unweighted",
+      "normal_skipped_face_samples": 0
+    },
+    "original_vertex_ids": true,
+    "prepared_sources": {
+      "X.npy": {
+        "bytes": 10414208,
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/X.npy",
+        "sha256": "def6d331ca55141d97b5469bf3a98a8027095b3a66322915481e2e2953b28246"
+      },
+      "times.npy": {
+        "bytes": 2048,
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/times.npy",
+        "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+      },
+      "triangles.npy": {
+        "bytes": 85640,
+        "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/triangles.npy",
+        "sha256": "85c86254cf8d7e01bad7226868d3bfcec316341718c1772b7b72dcd0dbbdf3e1"
+      }
+    },
+    "sample_id": "garment_anim_all__sim_00022",
+    "source_dtype": "<f4",
+    "source_modules_sha256": {
+      "benchmarks/hpez_reference.py": "25a93382931198b1b5b2811b8452f86e86abf1f665a32ccfadc56ad4473f6422",
+      "benchmarks/mdz_models.py": "dd7feb08bafa056c38aef69b9e7021243a844f0c475451ff338ed68a12274b61",
+      "benchmarks/mdz_ordered_models.py": "8bf282d05d5617675c9680329e3e27c24053035e778ab63b91103a398124efa9",
+      "benchmarks/mdz_pipeline.py": "a6da9473a1ba02f99d459ab37e0df05fe76f959141d05881b254544adb8e454d",
+      "benchmarks/mdz_reference.py": "d11a53b4c53bae87a0fb77ace8b54cc0aca8778e11910effafd51397e56446e9",
+      "trajectory_codec/api.py": "112cc58ead910b91e8e67ddfe0354bcf9d5aa28e45e5e56973cad5853e0fb1c0"
+    },
+    "source_shape": [
+      3616,
+      240,
+      3
+    ],
+    "status": "pass",
+    "time": 3.0,
+    "vertices": 3616,
+    "worker_peak_rss_mib": 223.4453125,
+    "worker_wall_seconds": 0.8987916498444974
+  },
+  "schema": 1,
+  "six_clip_storage": {
+    "clips": 6,
+    "complete_bytes": 3377687,
+    "epsilon_ratio": 0.0005,
+    "frames_per_clip": 240,
+    "raw_geometry_bytes": 63673848,
+    "raw_to_complete_ratio": 18.851316892299376,
+    "scope": "XYZ + exact float64 times + one static triangle array, all complete archive headers/models/permutations/seeds"
+  },
+  "six_saved_archives_byte_and_sha_verified": [
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/combined-study/trials/004-combined-garment_anim_all__sim_00023-0.0005-morton-lattice/native.reference",
+      "archive_sha256": "ae9b3acf262c5c0e8e1f73cb80030207f1e537d579c131d8bd7a7e4f94ffee59",
+      "complete_bytes": 622413,
+      "epsilon": 0.0005326158518756933,
+      "raw_geometry_bytes": 9035112,
+      "sample_id": "garment_anim_all__sim_00023",
+      "saved_max_error": 0.0005303012952236141,
+      "saved_rms_error": 0.000306766411089576,
+      "winner": "combined/morton-lattice"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/combined-study/trials/007-combined-garment_anim_all__sim_00022-0.0005-morton-lattice/native.reference",
+      "archive_sha256": "108c21130112190a00fbbe266e6edaa30cffdeaff52d4042bfe73af9d4d03685",
+      "complete_bytes": 425187,
+      "epsilon": 0.00046969799286689714,
+      "raw_geometry_bytes": 10501512,
+      "sample_id": "garment_anim_all__sim_00022",
+      "saved_max_error": 0.00046726587143565857,
+      "saved_rms_error": 0.0002710358507343221,
+      "winner": "combined/morton-lattice"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/trials/043-ordering-grasp_all_case1__sim_00437-0.0005-morton/native.reference",
+      "archive_sha256": "833b349bd71dc1af83db9265fe1f169eb3c10f6abf31e79059901d285822b9ae",
+      "complete_bytes": 1036643,
+      "epsilon": 0.0005400227042167744,
+      "raw_geometry_bytes": 11615172,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "saved_max_error": 0.000535880165671403,
+      "saved_rms_error": 0.0003117457826533356,
+      "winner": "ordering/morton"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/trials/046-ordering-grasp_all_case1__sim_00855-0.0005-morton/native.reference",
+      "archive_sha256": "a9216630646d242d52734e9aff6f9860ed6a62f0840a37d14da052fcaf6e0f80",
+      "complete_bytes": 528333,
+      "epsilon": 0.0005258972964812896,
+      "raw_geometry_bytes": 11615124,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "saved_max_error": 0.0005237626154458436,
+      "saved_rms_error": 0.000303384597987782,
+      "winner": "ordering/morton"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/trials/031-model-collision_all_static_1k__sim_00759-0.0005-lattice/native.reference",
+      "archive_sha256": "5c0d121a4a8cd7b90d8de80326a0772214203701f6f7308ad8dc92fcc817b2d3",
+      "complete_bytes": 231084,
+      "epsilon": 0.0007071067811865476,
+      "raw_geometry_bytes": 10453464,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "saved_max_error": 0.0007039132267931491,
+      "saved_rms_error": 0.00039438988084104017,
+      "winner": "model/lattice"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/trials/034-model-collision_all_static_1k__sim_00204-0.0005-lattice/native.reference",
+      "archive_sha256": "645ba9e8b785bba4fbbe266ca8c26c77b12430978f03af1b17dff3bf4ed4cbc9",
+      "complete_bytes": 534027,
+      "epsilon": 0.0007071067811865476,
+      "raw_geometry_bytes": 10453464,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "saved_max_error": 0.0007022565619607693,
+      "saved_rms_error": 0.0003929562280950403,
+      "winner": "model/lattice"
+    }
+  ],
+  "source_reports": {
+    "combined": {
+      "path": "/media/disk2/repos/trajectory-encoder-agent/docs/demos/cloth/morton-lattice/evidence/combined-study.json",
+      "sha256": "5eb1bbf3c619febca394da5407a6594a5c5ff6fdabfed5156c5be632fc8d8a76"
+    },
+    "hybrids": {
+      "path": "/media/disk2/repos/trajectory-encoder-agent/docs/demos/cloth/morton-lattice/evidence/hybrid-study-v2.json",
+      "sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5"
+    },
+    "native": {
+      "path": "/media/disk2/repos/trajectory-encoder-agent/docs/demos/cloth/morton-lattice/evidence/native-evaluation.json",
+      "sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0"
+    },
+    "reference": {
+      "path": "/media/disk2/repos/trajectory-encoder-agent/docs/demos/cloth/morton-lattice/evidence/mdz-hrtc-reference.json",
+      "sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4"
+    },
+    "summary": {
+      "path": "/media/disk2/repos/trajectory-encoder-agent/docs/demos/cloth/morton-lattice/summary.json",
+      "sha256": "70e534c6c42554b9b41034a29f7e7388bcd9fcf469c274f43166a494118ee213"
+    }
+  }
+}

@@ -4,9 +4,19 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 
 ![GrowFields trajectory compression: 21.31 times smaller than dense playback records, with full observation coverage and maximum position error below 0.5 source units.](docs/assets/readme-teaser.png)
 
-**GrowFields example:** 3.77 MB of dense playback records → **177 kB**, **21.31× smaller** and **26.7% fewer bytes than dense delta**, with full coverage and maximum error below **0.5 source units (~mm)**. This measures one locally trained bake at original sample times; bundle sizes exclude viewer code and the optional comparison reference. [Measurements and provenance](docs/demos/growfields/README.md).
+## Tested examples
 
-**Cloth experiment:** the optional [MDZ composition pipeline](docs/demos/cloth/morton-lattice/README.md) reaches **18.85× complete-geometry compression** on six already-seen clips, retaining all 240 frames at a maximum-error budget of 0.05% of each clip's initial bounding-box diagonal. This bounded mesh API is separate from the generic streaming profiles. [Usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md).
+| Example | Tested scope | Recorded result |
+| --- | --- | --- |
+| [GrowFields plant growth](docs/demos/growfields/README.md) | One local bake: 2,981 tracks, 97 times, 236,045 observations | 3.77 MB → 177 kB browser trajectory data, **21.31×**, maximum error ≤ 0.5 source units (~mm) |
+| [Cloth meshes](docs/demos/cloth/morton-lattice/README.md) | Garment animation, grasping and collision: 3 calibration + 6 already-seen evaluation clips, 240 frames each | 63.67 MB → 3.378 MB complete evaluation geometry, **18.85×**, maximum error ≤ 0.05% of each initial bounding-box diagonal |
+| [Mixed 2D/3D trajectories](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) | Historical 12-clip codec comparison: Kubric, ADT, PStudio and DriveTrack | Strict grouped Auto uses **8.74% fewer packet bytes** with **5.39× encoding time** versus previous Auto |
+
+These examples preserve full observation coverage. Storage scopes and coordinate units differ; the linked reports give accounting and provenance. The optional MDZ mesh API is separate from the generic streaming profiles.
+
+![Source and decoded cloth example, with the measured six-clip compression results.](docs/assets/cloth-teaser.png)
+
+[Cloth pipeline usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md) · [Rate–distortion curves and per-clip results](docs/demos/cloth/morton-lattice/README.md)
 
 ## Quickstart
 

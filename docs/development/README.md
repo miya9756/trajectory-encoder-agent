@@ -34,6 +34,15 @@ python scripts/build_grouped_report.py \
 
 The [illustrated guide](../codec-guide/README.md) requires LaTeX (`latexmk` and `pdflatex`). Its figure builders use deterministic schematic examples and its measurement table uses the saved GrowFields study. The teaser builder also needs Node.js with `DecompressionStream` support; it decodes the packaged bundles and verifies their original-sample errors. The grouped-report builder renders frozen evidence without rerunning compression experiments. Install the report extra in addition to the normal project dependencies.
 
+The README also has an [audited cloth teaser](../assets/cloth-teaser.json). Rebuilding it requires the preserved external prepared arrays and winning archives referenced by the cloth study, plus the exact MDZ decoder binary; these files are not shipped in Git:
+
+```bash
+python scripts/build_cloth_teaser.py --root . \
+  --binary /path/to/mdz_transport --output-dir outputs/cloth-teaser
+```
+
+This read-only builder verifies all six selected archive byte counts and hashes, freshly decodes/audits one complete 240-frame clip, then renders one source/decoded frame pair. It uses one CPU and at most 2 GiB concurrent effective address space. Only PNG, SVG and provenance JSON are written to the output directory. An optional external frame cache permits presentation-only camera changes without another full decode; the JSON records that distinction.
+
 ## Build the local/offline viewers
 
 ```bash
