@@ -45,11 +45,21 @@ The saved plan records the actual candidate methods and options. That list, rath
 
 Dense delta stores quantized sample differences and can win on short or noisy trajectories. Temporal sparse fitting replaces redundant samples with polynomial spans. Grouped sparse fitting orders complete records by actual stored control count, including the seeds of visibility runs. Shared affine or rigid models compress motion common to multiple tracks, then store per-track corrections.
 
+Polynomial control vectors include interior curve parameters, so their count is not a count of retained original positions. Temporal sparsification still reconstructs every observed sample. In the [cloth control-count and RD audit](demos/cloth/morton-lattice/README.md#temporal-sparsification-in-context), it stores 20.99% as many control vectors as dense position vectors at the middle error budget and has lower measured RMS than direct MDZ at that maximum-error ceiling. Compare complete bytes and actual decoded errors as well as control counts; packet sizes and prediction context affect the result.
+
 The PLAS-inspired option is a bounded CPU heuristic, distinct from the upstream PLAS implementation. It works inside small auxiliary grids, preserves every track by default and stores the inverse identity information. It does not truncate arbitrary tails to obtain a square.
 
 The generic codec registry also exposes `control-field` for an explicit candidate list. It fits shared virtual corner-control motion with implicit bilinear/trilinear weights and stores decoder-referenced trajectory corrections. It has not been added to the generic 3/5/9-policy profiles. A coarse spatial predictor is a proposal; its complete measured bytes and final decoded audit decide whether it helps.
 
 For a small fully observed fixed-topology mesh, use the separate [mesh workflow](demos/cloth/README.md). It compares every configured policy on the **complete mesh**, with lossless faces counted once, rather than extrapolating from a pilot. Its mesh-specific profiles contain 3/7/11 policies and include the mesh-only `mesh-graph` reference; these profile names and counts are independent of the generic profiles above. The graph reference uses whole-mesh topology context while native policies retain bounded track packets, a distinction recorded in the benchmark evidence.
+
+## Optional MDZ mesh compositions
+
+The [experimental portfolio API](demos/cloth/morton-lattice/usage.md), `benchmarks.mdz_pipeline.encode_candidate`, accepts fully observed `float32` 3D fields with fixed triangle connectivity and requires a pinned external MDZ binary. Direct MDZ always competes. Optional `model_profile="lattice"`, `ordering_profile="morton"` and `combined_profile="morton-lattice"` add our fitted predictor, complete-trajectory permutation and their joint composition. A native archive can also compete after a fresh source audit. The selected complete archive is returned verbatim, with its existing decoder tag and all model/permutation bytes counted.
+
+These options are separate from the generic streaming CLI's 3/5/9-policy profiles. The MDZ API materializes bounded complete mesh fields; it has not demonstrated million-trajectory scaling. Its epsilon remains an absolute maximum XYZ error in source units. The [latest cloth report](demos/cloth/morton-lattice/README.md) uses an initial-bounding-box ratio only as a benchmark convention. Model and ordering choices come from three calibration clips; the joint profile was fixed before its trials. The report retains failures, actual RMS measurements and per-clip winners on the same six already-seen evaluation clips.
+
+The compression engine uses [MDZ (Zhao et al., ICDE 2022)](demos/cloth/morton-lattice/attribution.md). Our additions compose that authored engine with native predictors, ordering, complete transport and finite selection. Follow the linked usage instructions to install process limits before importing numerical libraries and to build the external binary with its required notices.
 
 ## What a pilot trial measures
 

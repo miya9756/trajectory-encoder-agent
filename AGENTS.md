@@ -6,6 +6,8 @@ For requests to compress or choose an encoder for a field, use [.agents/skills/c
 
 For a bounded fully visible fixed-topology mesh cache, also read [docs/demos/cloth/README.md](docs/demos/cloth/README.md). The mesh CLI compares complete small fields with exact connectivity; its 3/7/11-policy profiles are separate from the generic pilot profiles. Do not silently drop mesh vertices or present decoded comparison-export bytes as native compressed bytes.
 
+The optional [MDZ composition pipeline](docs/demos/cloth/morton-lattice/usage.md) is a separate experimental float32 mesh interface requiring a pinned external author binary; it does not add methods to the generic or native-mesh profiles. Consult the [MDZ attribution](docs/demos/cloth/mdz-hybrids/attribution.md), count complete model/permutation/transport bytes, and preserve the historical source ZIPs and failure evidence.
+
 ## Contracts to preserve
 
 - Keep full track identities, source timestamps, source dtype and visibility by default. Audit errors after decoding and source-dtype casting, at every original visible sample.

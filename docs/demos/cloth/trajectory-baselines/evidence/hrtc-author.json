@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "status": "ready",
+  "paper": "Compressing molecular dynamics trajectories: breaking the one-bit-per-sample barrier",
+  "doi": "10.1002/jcc.24405",
+  "repository": "https://github.com/biosystemanalysis/hrtc",
+  "author_commit": "2281eb34dca09f067ea77b1906cfac15d7b8955c",
+  "dependency_commit": "6473bc232af1160538095daf598d6cb545323e5c",
+  "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io",
+  "binary_sha256": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+  "profiles": [
+    "qp10",
+    "qp25",
+    "qp50",
+    "qp75"
+  ],
+  "profile_settings": {
+    "qp10": {
+      "qp_ratio": 0.1,
+      "block_size": 1024,
+      "integer_encoding": 14
+    },
+    "qp25": {
+      "qp_ratio": 0.25,
+      "block_size": 1024,
+      "integer_encoding": 14
+    },
+    "qp50": {
+      "qp_ratio": 0.5,
+      "block_size": 1024,
+      "integer_encoding": 14
+    },
+    "qp75": {
+      "qp_ratio": 0.75,
+      "block_size": 1024,
+      "integer_encoding": 14
+    }
+  },
+  "driver": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io.cpp",
+  "driver_sha256": "d7b3f84f1bea8e7b1862ec33e207a4706b0099c03a3ef80fa0b17eb8003f734c",
+  "driver_abi": 1,
+  "implementation_scope": "Pinned unchanged HRTC compressor/decompressor and integer-coding core with external exact float64 binary I/O glue. The checked-in author benchmark CLI has disabled output and restricted input dispatch; it is not used.",
+  "author_core_unchanged": true,
+  "author_cli_unmodified_but_unused": true,
+  "numerical_core_changes": [],
+  "original_source_checks": [
+    {
+      "archive": "source.tar.gz",
+      "sha256": "d871ac85f9c6db39e1d184f333a7f604877d3bdef33b5f345340e683abebaf14",
+      "original_regular_files_verified": 21
+    },
+    {
+      "archive": "integer-source.tar.gz",
+      "sha256": "617329d987dd09cbdba9d6daeb96931b9c7ee8154caac905174c500beb921967",
+      "original_regular_files_verified": 244
+    }
+  ],
+  "adapter_sha256": "df9af87261edd0046cfeb500b807e317cc369807827e05f514867713c31f1bae",
+  "tests_sha256": "06b92eccf3cd069bdf588016e465972c3e63146af65dd627ab63119a95862e43",
+  "license": "GPL-3.0; source, driver and binary remain outside the project repository",
+  "commands": {
+    "compress": "hrtc_binary_io compress T 3N SCALAR_EPS QP BOUND 1024 14 input.f64 stream.hrtc",
+    "decompress": "hrtc_binary_io decompress T 3N SCALAR_EPS QP BOUND 1024 14 stream.hrtc restored.f64",
+    "binary_transport": "Little-endian frame-major float64 (T,N,3), exact conversion from source float32; restored values cast to source float32 before all-sample L2 audit"
+  },
+  "bound_rule": "nextafter(max(1,max(abs(source XYZ))),+infinity), transmitted in archive; controls initial integer representation, not the user epsilon",
+  "scalar_error": "nextafter(epsilon/sqrt(3),0); no subsampling or raw fallback; fresh source-dtype Euclidean audit controls acceptance",
+  "build": {
+    "status": "built",
+    "commands": [
+      [
+        "make",
+        "-j1",
+        "CFLAGS=-DNDEBUG -O3 -msse2 -fPIC -std=gnu++11",
+        "vcompress"
+      ],
+      [
+        "g++",
+        "-std=c++11",
+        "-O3",
+        "-msse2",
+        "-I/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/include",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io.cpp",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/OPTPForDelta.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/PForDelta.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/Simple16.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/Simple9.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSE-R.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingBlocks.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingBlocksHybrind.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingDP.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingNaive.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingRest.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VSEncodingSimple.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/VariableByte.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/table/decDelta.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/table/decGamma.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/compress/table/decUnary.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/interger_encoding.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/io/BitsReader.o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/source/integer_encoding_library/src/io/BitsWriter.o",
+        "-lboost_program_options",
+        "-o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io"
+      ]
+    ],
+    "wall_seconds": 26.095469075720757,
+    "child_peak_rss_mib": 296.234375,
+    "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io",
+    "binary_sha256": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+    "one_cpu": true,
+    "hard_address_space_bytes": 2147483648,
+    "cpu_cap_seconds": 600,
+    "wall_cap_seconds": 900,
+    "source_sha256": {
+      "source/common.hpp": "2a79d087efcae8421a9694a8f8ce557896f94ad30f616dac5cdc663ad961285c",
+      "source/compressor.hpp": "7ede9252c4aed9e2205e3d4a5c291cd3439a164e363ca7e1b818f5d5b814dfcb",
+      "source/decompressor.hpp": "a7acb1245881ee6ef318a90a8428c47c4b33cd4e200d3c8e5b646db0c2503940",
+      "source/format.hpp": "7a79b48c1b0395d0d813e542ab7211b518fc5e83b91271cca1898187bf95b750",
+      "source/num_util.hpp": "afb0f16c8fae1b2b88396c9774b866d13e6d6cf7c68e1cee47fc7a73c1d149e0",
+      "source/perftools.hpp": "a25a3f71962469dc035059ba32568cf5b50871d041ff252b6e8791600f28c8a6",
+      "hrtc_binary_io.cpp": "d7b3f84f1bea8e7b1862ec33e207a4706b0099c03a3ef80fa0b17eb8003f734c"
+    },
+    "driver_scope": "External binary I/O glue around unmodified HRTC compressor/decompressor and integer coding core; upstream benchmark CLI lacks output and normal input dispatch"
+  },
+  "download": {
+    "cap_bytes": 67108864,
+    "received_bytes": 4250697,
+    "requests": [
+      {
+        "url": "https://api.github.com/repos/biosystemanalysis/hrtc/commits/master",
+        "file": "commit-api.json",
+        "bytes": 101519,
+        "sha256": "1df1347de0b108a66dc4d1e4857f66f686a6bc82d90dc76852a8c29451b542f0"
+      },
+      {
+        "url": "https://api.github.com/repos/biosystemanalysis/hrtc/git/trees/2281eb34dca09f067ea77b1906cfac15d7b8955c?recursive=1",
+        "file": "tree-api.json",
+        "bytes": 5248,
+        "sha256": "8dd04473069e38d4d983670e9f8e3a39a2709ec42acc7b9d40a68f69b797eae5"
+      },
+      {
+        "url": "https://codeload.github.com/biosystemanalysis/hrtc/tar.gz/2281eb34dca09f067ea77b1906cfac15d7b8955c",
+        "file": "source.tar.gz",
+        "bytes": 2375500,
+        "sha256": "d871ac85f9c6db39e1d184f333a7f604877d3bdef33b5f345340e683abebaf14"
+      },
+      {
+        "url": "https://codeload.github.com/biosystemanalysis/integer_encoding_library/tar.gz/6473bc232af1160538095daf598d6cb545323e5c",
+        "file": "integer-source.tar.gz",
+        "bytes": 1768430,
+        "sha256": "617329d987dd09cbdba9d6daeb96931b9c7ee8154caac905174c500beb921967",
+        "commit": "6473bc232af1160538095daf598d6cb545323e5c"
+      }
+    ]
+  },
+  "disk_bytes": 34089353,
+  "disk_cap_bytes": 268435456,
+  "small_real_scalar_smoke": {
+    "status": "pass",
+    "source_shape": [
+      31,
+      9
+    ],
+    "rows": [
+      {
+        "qp_ratio": 0.1,
+        "compressed_bytes": 184,
+        "raw_bytes": 2232,
+        "max_scalar_error": 0.002789289095472297,
+        "scalar_tolerance": 0.002886751345948129,
+        "passed": true,
+        "archive_sha256": "7fe639a778250b0a1c4b35184b8c5b0938f6b94991bfb66e9dbc60a3b1fc990b"
+      },
+      {
+        "qp_ratio": 0.25,
+        "compressed_bytes": 167,
+        "raw_bytes": 2232,
+        "max_scalar_error": 0.0025968390057423962,
+        "scalar_tolerance": 0.002886751345948129,
+        "passed": true,
+        "archive_sha256": "ecbabf3d24e7370c38e8d24a3701c661bd8bea498fe978c1e7ed48942d073b66"
+      },
+      {
+        "qp_ratio": 0.5,
+        "compressed_bytes": 170,
+        "raw_bytes": 2232,
+        "max_scalar_error": 0.002328332025868754,
+        "scalar_tolerance": 0.002886751345948129,
+        "passed": true,
+        "archive_sha256": "508eb098929010afe65f6764441225b902eb88a4446efd58a5a9ec99628b3015"
+      },
+      {
+        "qp_ratio": 0.75,
+        "compressed_bytes": 186,
+        "raw_bytes": 2232,
+        "max_scalar_error": 0.002788259883439448,
+        "scalar_tolerance": 0.002886751345948129,
+        "passed": true,
+        "archive_sha256": "e5b528b108b648ed4f79a63bff9425315bda11b155add286010210ed0a62ba6d"
+      }
+    ],
+    "binary_sha256": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee"
+  },
+  "small_real_mesh_smoke": {
+    "status": "pass",
+    "source_shape": [
+      12,
+      31,
+      3
+    ],
+    "rows": [
+      {
+        "profile": "qp10",
+        "complete_bytes": 2409,
+        "max_error": 0.0016703582161109658,
+        "rms_error": 0.0010422947045749028,
+        "epsilon": 0.002,
+        "full_coverage": true,
+        "archive_sha256": "4807efb61d4773ceaddaf3d15f1f5f6378d0e3522c6440fe28536902a9c40540"
+      },
+      {
+        "profile": "qp25",
+        "complete_bytes": 2293,
+        "max_error": 0.0014454819430139729,
+        "rms_error": 0.0009069066679664087,
+        "epsilon": 0.002,
+        "full_coverage": true,
+        "archive_sha256": "23c413cbe26aef9e549c33d3c14599ce63f36e5b2efb1eaadc193e1aeb786789"
+      },
+      {
+        "profile": "qp50",
+        "complete_bytes": 2263,
+        "max_error": 0.001336539771954197,
+        "rms_error": 0.0007350690064522294,
+        "epsilon": 0.002,
+        "full_coverage": true,
+        "archive_sha256": "ade572607d139b534ef306121438c4b93863f184e9c92528bd7170148f14b958"
+      },
+      {
+        "profile": "qp75",
+        "complete_bytes": 2324,
+        "max_error": 0.001313667012711761,
+        "rms_error": 0.0008092659957709486,
+        "epsilon": 0.002,
+        "full_coverage": true,
+        "archive_sha256": "b05d4a3c228b33a7b0dd5465dbb19cc2f6867b6550fe39534fbca4ca3dcaef28"
+      }
+    ],
+    "resources": {
+      "affinity": [
+        0
+      ],
+      "worker_soft_address_space_bytes": 536870912,
+      "worker_hard_address_space_bytes": 1073741824,
+      "author_child_address_space_bytes": 1073741824
+    }
+  },
+  "focused_tests": {
+    "count": 9,
+    "status": "pass",
+    "seconds": 0.032
+  }
+}

@@ -6,6 +6,8 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 
 **GrowFields example:** 3.77 MB of dense playback records → **177 kB**, **21.31× smaller** and **26.7% fewer bytes than dense delta**, with full coverage and maximum error below **0.5 source units (~mm)**. This measures one locally trained bake at original sample times; bundle sizes exclude viewer code and the optional comparison reference. [Measurements and provenance](docs/demos/growfields/README.md).
 
+**Cloth experiment:** the optional [MDZ composition pipeline](docs/demos/cloth/morton-lattice/README.md) reaches **18.85× complete-geometry compression** on six already-seen clips, retaining all 240 frames at a maximum-error budget of 0.05% of each clip's initial bounding-box diagonal. This bounded mesh API is separate from the generic streaming profiles. [Usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md).
+
 ## Quickstart
 
 Python 3.10 or newer; the CLI's hard resource limits use Linux. From this checkout:
@@ -33,6 +35,7 @@ For your own data, supply a C-order `.npy` array shaped `(tracks, frames, 2 or 3
 | [Trajectory player](docs/trajectory-player.md) | Local archive viewer and portable offline previews |
 | [GrowFields demo](docs/demos/growfields/README.md) | WebGL spline playback, build commands and measured results |
 | [Fixed-topology meshes](docs/demos/cloth/README.md) | Complete-mesh codec selection, cloth study and offline surface comparison |
+| [Experimental MDZ pipeline](docs/demos/cloth/morton-lattice/usage.md) | Optional author engine, fitted predictors, Morton ordering and measured RD points |
 | [Benchmarks](docs/benchmarks/README.md) | Historical comparisons and corpus storage estimates |
 | [Development](docs/development/README.md) | Tests, report builds, CI and source provenance |
 

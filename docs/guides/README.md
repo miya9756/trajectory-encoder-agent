@@ -34,6 +34,8 @@ Visible coordinates must be finite. Supply `--epsilon` in the coordinate units: 
 
 Strict compression keeps every original track, timestamp and visible observation. After decoding and casting to the source dtype, maximum Euclidean position error at original visible sample times must be at most epsilon. Invisible coordinates decode as NaN. The bound does not certify derivatives or every intermediate continuous time.
 
+Temporal curves store polynomial control vectors, including interior curve parameters, rather than only a subset of original positions. They still reconstruct every retained observation. A smaller control count and a smaller complete archive measure different things; the [cloth control-count and RD analysis](../demos/cloth/morton-lattice/README.md#temporal-sparsification-in-context) reports both.
+
 ## Inspect, select, compress and decode
 
 Use a fresh run directory for each action:
@@ -96,5 +98,13 @@ Existing nonempty run directories and existing archive outputs are rejected. Wit
 Strict coverage is the default. An explicit `--drop-fraction 0.05` permits removing up to 5% of nonempty tracks per batch. This is a maximum, not a target, and does not bound the fraction of visible observations lost. A subset is accepted only if its complete wrapped packet is smaller than the strict witness.
 
 Removed coordinates remain NaN in their original rows. Error is audited only on retained original samples. Coverage streams retain original visibility and identities; decode exports `.valid.npy`, `.retained.npy` and `.source-valid.npy` sidecars. Report both track and visible-sample coverage. See the [coverage policy](../encoder-selection.md#coverage-is-explicit-and-optional) before enabling removal.
+
+## Optional mesh and MDZ workflows
+
+The [native mesh workflow](../demos/cloth/README.md) compares complete fixed-topology 3D geometry archives, including triangle indices. Its 3/7/11-policy profiles are independent of the generic streaming profiles used above.
+
+The [experimental MDZ portfolio API](../demos/cloth/morton-lattice/usage.md) adds an optional pinned author binary and fully observed `float32` mesh fields. It can compare direct MDZ, a calibrated lattice predictor, Morton ordering, their fixed joint composition and an audited native archive witness. These are library options, separate from the generic CLI profile names. The API's epsilon is still absolute in source units; the cloth report's bounding-box percentages are a measurement convention.
+
+This experiment materializes bounded complete reconstructions. Follow its usage guide for the external build, [MDZ attribution](../demos/cloth/morton-lattice/attribution.md) and controller/worker/child resource limits. The generic streaming workflow above remains the entry point for larger trajectory collections and visibility gaps. See the [measured comparison](../demos/cloth/morton-lattice/README.md) for complete-byte results, actual decoded RMS and the limits of the six-clip evidence.
 
 [Watch the result](../trajectory-player.md) · [Documentation index](../README.md)

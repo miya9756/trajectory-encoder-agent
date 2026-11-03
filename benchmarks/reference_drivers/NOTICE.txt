@@ -1,0 +1,95 @@
+Reference-driver origins and notices
+===================================
+
+These notices accompany the exact measured transport source snapshots. No
+numerical author implementation, executable, original trajectory array or
+compressed benchmark packet is distributed in this directory. Source and binary
+redistribution of the separately obtained dependencies remains subject to their
+own terms. The license files here preserve those terms; they do not imply a
+single permissive license for the complete collection or an endorsement.
+
+HRTC: hrtc/hrtc_binary_io.cpp
+----------------------------
+Transport adaptation by trajectory-encoder-agent contributors (2026), project:
+https://github.com/miya9756/trajectory-encoder-agent
+
+Origin: HRTC CLI control flow and public author-core interfaces, pinned at
+2281eb34dca09f067ea77b1906cfac15d7b8955c:
+https://github.com/biosystemanalysis/hrtc
+
+Changes: direct exact float64 binary input/output; explicit complete block
+flushing; stream, dimensions and finite-value checks; positional settings for the
+existing author core. No numerical compressor/decompressor or integer-coding
+sources were changed. This is a GPL-3.0-or-later driver adaptation, not a claim
+that the upstream CLI was executed unchanged. The full GPL version 3 text is
+preserved in licenses/HRTC-GPL-3.0.txt. The original HRTC source-header notice is:
+
+/* Copyright 2014-2016 Jan Huwald, Stephan Richter
+
+   This file is part of HRTC.
+
+   HRTC is free software: you can redistribute it and/or modify it
+   under the terms of the GNU General Public License as published by
+   the Free Software Foundation, either version 3 of the License, or
+   (at your option) any later version.
+
+   HRTC is distributed in the hope that it will be useful, but WITHOUT
+   ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+   or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public
+   License for more details.
+
+   You should have received a copy of the GNU General Public License
+   along with this program (see file LICENSE).  If not, see
+   <http://www.gnu.org/licenses/>. */
+
+The integer-encoding dependency is separately pinned at
+6473bc232af1160538095daf598d6cb545323e5c:
+https://github.com/biosystemanalysis/integer_encoding_library
+Its README declares Apache License, Version 2.0. Source headers identify:
+Copyright 2012 Integer Encoding Library <integerencoding_at_isti.cnr.it>
+Authors: Takeshi Yamamuro, Fabrizio Silvestri, Rossano Venturini.
+The standard Apache 2.0 text is preserved in licenses/Apache-2.0.txt (from the
+build host's /usr/share/common-licenses/Apache-2.0); the pinned dependency itself
+contains the declaration, rather than a complete license text. Keep its own
+source headers and README when obtaining or redistributing that dependency.
+Boost is an external system build/runtime dependency, not bundled here.
+
+MDZ: mdz/transport.cpp and mdz/CMakeLists.txt
+-----------------------------------------
+Transport/orchestration adaptation by trajectory-encoder-agent contributors
+(2026), project: https://github.com/miya9756/trajectory-encoder-agent
+
+Origin: tools/mdz/include/mdz.hpp, notably MDZ_Compress<T, 2>, and the CLI
+configuration in tools/mdz/mdz.cpp from SZ3, pinned at
+db2eca3ea8ae526ee1328649a1caf1a691b45873:
+https://github.com/szcompressor/SZ3
+The MDZ header identifies Kai Zhao (created 2021-07-01).
+
+Changes: a self-contained stream envelope, exact shared predictor seed when
+needed, batch/method/cluster metadata, isolated decoding, shape and size checks,
+and a small parent CMake target using bundled Zstd. The driver follows the
+author's clustering sample rule and adaptive selection schedule and invokes
+unchanged author predictors, selection, quantization and entropy coding. The
+upstream CLI reports sizes but does not save such a complete bytestream.
+
+The pinned SZ3 root license is custom BSD-style text, including a fourth
+acknowledgment condition. It is preserved verbatim in licenses/SZ3-license.txt;
+we do not relabel it as plain BSD-3-Clause. Original notice:
+Copyright © 2016 , UChicago Argonne, LLC
+All Rights Reserved
+
+Required acknowledgment:
+"This product includes software produced by UChicago Argonne, LLC under Contract
+No. DE-AC02-06CH11357 with the Department of Energy."
+
+Zstd 1.5.6 is bundled in that pinned SZ3 source tree and statically linked into
+the measured MDZ executable. The tree offers BSD terms in tools/zstd/LICENSE
+and GPLv2 terms separately in tools/zstd/COPYING. The build uses the BSD option;
+licenses/ZSTD-BSD.txt preserves the exact BSD notice and disclaimer:
+Copyright (c) Meta Platforms, Inc. and affiliates. All rights reserved.
+
+The transport snapshots are preserved byte-for-byte for measured-source
+traceability, with adaptation attribution and retained upstream notices in this
+companion file. No additional permissive license for the transport adaptations
+is asserted here. Consult the repository's own licensing separately from the
+upstream dependencies before redistribution.

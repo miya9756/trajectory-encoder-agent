@@ -6,6 +6,21 @@ These pages index saved measurements. Historical codec comparisons and pilot ext
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.
 
+## Cloth: author-core baselines and predictor compositions
+
+The fixed-topology cloth experiments retain all original vertices and all 240 frames on three calibration clips and six disjoint evaluation clips. The follow-ups reuse those six already-seen evaluation cases. They compare complete geometry archives at maximum Euclidean errors equal to 0.01%, 0.05% and 0.1% of each clip's initial-frame bounding-box diagonal; no metre or millimetre calibration is assumed.
+
+| Saved study | What it measures |
+| --- | --- |
+| [Native cloth workflow](../demos/cloth/results/README.md) | Eleven proposed native policies; ten eligible after calibration |
+| [MDZ, HRTC and HPEZ](../demos/cloth/trajectory-baselines/README.md) | Pinned author algorithms, self-contained transport and complete-byte comparisons |
+| [Shared predictors and vertex ordering](../demos/cloth/mdz-hybrids/README.md) | Four predictor profiles and two ordering profiles, chosen only on calibration; preserves the initial memory failures |
+| [Joint Morton + lattice experiment](../demos/cloth/morton-lattice/README.md) | One fixed composition, expanded portfolio, actual-RMS RD points and temporal control-count analysis |
+
+At the middle 0.05% bound, the latest portfolio uses **3,377,687 bytes (18.85× raw compression)**, **2.56% fewer bytes** than the previous portfolio. The joint codec wins two of six clips; using it everywhere is larger than the previous portfolio. Temporal sparsification still stores about 79% fewer polynomial control vectors than dense positions, and its actual RMS is lower than direct MDZ at this shared maximum-error ceiling. Equal ceilings do not establish matched-RMS dominance.
+
+These are bounded whole-mesh experiments with an optional external MDZ decoder, separate from the generic streaming selector and its profiles. Native point policies use 128-track packets; the MDZ compositions see whole fields. Source snapshots, exact evidence, all decoder-dependent costs, citations and resource limits are retained in the linked reports. No general codec ranking or million-trajectory scaling is established by these clips.
+
 ## Grouped codec comparison: historical 12-clip holdout
 
 The [grouped technical report](../trajectory-grouped-improvement-report.html) re-evaluates the previous frozen 12-clip holdout at matched 128-track batches and dataset-specific error budgets. On that recorded collection, strict grouped Auto used **8.74% fewer bytes** than previous Auto and **5.39× the encoding time**. The whole job used one CPU, a hard 2 GiB address-space limit and approximately **232 MiB peak RSS**.

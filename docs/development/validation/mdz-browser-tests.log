@@ -1,0 +1,268 @@
+TAP version 13
+# Subtest: binary preview retains global IDs, nonuniform source times and little-endian coordinates
+ok 1 - binary preview retains global IDs, nonuniform source times and little-endian coordinates
+  ---
+  duration_ms: 2.358905
+  type: 'test'
+  ...
+# Subtest: 2D preview and dropped tracks preserve original slots and source visibility
+ok 2 - 2D preview and dropped tracks preserve original slots and source visibility
+  ---
+  duration_ms: 1.228472
+  type: 'test'
+  ...
+# Subtest: identity and coverage inconsistencies are rejected
+ok 3 - identity and coverage inconsistencies are rejected
+  ---
+  duration_ms: 0.970601
+  type: 'test'
+  ...
+# Subtest: truncation, unsupported versions, oversized declarations and nonfinite visible samples are rejected
+ok 4 - truncation, unsupported versions, oversized declarations and nonfinite visible samples are rejected
+  ---
+  duration_ms: 0.435262
+  type: 'test'
+  ...
+# Subtest: timestamps are original ordered samples, not a uniform synthetic time axis
+ok 5 - timestamps are original ordered samples, not a uniform synthetic time axis
+  ---
+  duration_ms: 0.372333
+  type: 'test'
+  ...
+# Subtest: camera bounds exclude invisible garbage and support stationary or fully absent fields
+ok 6 - camera bounds exclude invisible garbage and support stationary or fully absent fields
+  ---
+  duration_ms: 0.341375
+  type: 'test'
+  ...
+# Subtest: camera projection, identity colors and byte labels are deterministic
+ok 7 - camera projection, identity colors and byte labels are deterministic
+  ---
+  duration_ms: 13.25106
+  type: 'test'
+  ...
+# Subtest: standalone embedded previews round-trip and reject corrupt or oversized input
+ok 8 - standalone embedded previews round-trip and reject corrupt or oversized input
+  ---
+  duration_ms: 0.546771
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 29.285424
+TAP version 13
+# Subtest: native-derived delta2: exact decoded positions, IDs, source times and visibility
+ok 1 - native-derived delta2: exact decoded positions, IDs, source times and visibility
+  ---
+  duration_ms: 17.72565
+  type: 'test'
+  ...
+# Subtest: native-derived grouped-spatial: exact decoded positions, IDs, source times and visibility
+ok 2 - native-derived grouped-spatial: exact decoded positions, IDs, source times and visibility
+  ---
+  duration_ms: 3.206093
+  type: 'test'
+  ...
+# Subtest: native-derived sparse: exact decoded positions, IDs, source times and visibility
+ok 3 - native-derived sparse: exact decoded positions, IDs, source times and visibility
+  ---
+  duration_ms: 3.02613
+  type: 'test'
+  ...
+# Subtest: truncated and malformed browser bundles fail before large allocation
+ok 4 - truncated and malformed browser bundles fail before large allocation
+  ---
+  duration_ms: 0.516052
+  type: 'test'
+  ...
+# Subtest: gzip corruption cannot silently alter reconstructed data
+ok 5 - gzip corruption cannot silently alter reconstructed data
+  ---
+  duration_ms: 2.251802
+  type: 'test'
+  ...
+# Subtest: delta2: continuous playback keeps source masks and matches independent stored-control reference
+ok 6 - delta2: continuous playback keeps source masks and matches independent stored-control reference
+  ---
+  duration_ms: 6.251239
+  type: 'test'
+  ...
+# Subtest: grouped-spatial: continuous playback keeps source masks and matches independent stored-control reference
+ok 7 - grouped-spatial: continuous playback keeps source masks and matches independent stored-control reference
+  ---
+  duration_ms: 3.263966
+  type: 'test'
+  ...
+# Subtest: sparse: continuous playback keeps source masks and matches independent stored-control reference
+ok 8 - sparse: continuous playback keeps source masks and matches independent stored-control reference
+  ---
+  duration_ms: 3.782325
+  type: 'test'
+  ...
+1..8
+# tests 8
+# suites 0
+# pass 8
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 45.89601
+TAP version 13
+# Subtest: display sampling keeps deterministic original rows within point cap
+ok 1 - display sampling keeps deterministic original rows within point cap
+  ---
+  duration_ms: 1.849616
+  type: 'test'
+  ...
+# Subtest: playback uses actual nonuniform source times without extrapolation
+ok 2 - playback uses actual nonuniform source times without extrapolation
+  ---
+  duration_ms: 0.162142
+  type: 'test'
+  ...
+# Subtest: decoded source shape, point identities, organ labels and mask are validated
+ok 3 - decoded source shape, point identities, organ labels and mask are validated
+  ---
+  duration_ms: 0.437262
+  type: 'test'
+  ...
+# Subtest: bounds ignore hidden NaNs and use the full baked interval
+ok 4 - bounds ignore hidden NaNs and use the full baked interval
+  ---
+  duration_ms: 0.36695
+  type: 'test'
+  ...
+# Subtest: raw/decoded comparison reports Euclidean sample errors with exact identities
+ok 5 - raw/decoded comparison reports Euclidean sample errors with exact identities
+  ---
+  duration_ms: 0.380409
+  type: 'test'
+  ...
+# Subtest: camera matrices put the look-at target at the center of a perspective view
+ok 6 - camera matrices put the look-at target at the center of a perspective view
+  ---
+  duration_ms: 0.279326
+  type: 'test'
+  ...
+# Subtest: identity colours and bounded error heatmaps are finite and repeatable
+ok 7 - identity colours and bounded error heatmaps are finite and repeatable
+  ---
+  duration_ms: 12.262165
+  type: 'test'
+  ...
+# Subtest: embedded compressed bundle bytes are exact and corrupt payloads are rejected
+ok 8 - embedded compressed bundle bytes are exact and corrupt payloads are rejected
+  ---
+  duration_ms: 0.466232
+  type: 'test'
+  ...
+# Subtest: slow spline playback advances continuously inside an unchanged baked bracket
+ok 9 - slow spline playback advances continuously inside an unchanged baked bracket
+  ---
+  duration_ms: 0.458949
+  type: 'test'
+  ...
+# Subtest: a continuous trail tip never connects across visibility gaps or prebirth intervals
+ok 10 - a continuous trail tip never connects across visibility gaps or prebirth intervals
+  ---
+  duration_ms: 0.408583
+  type: 'test'
+  ...
+1..10
+# tests 10
+# suites 0
+# pass 10
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 28.897054
+TAP version 13
+# Subtest: portable mesh keeps original vertex rows, triangle indices and nonuniform times
+ok 1 - portable mesh keeps original vertex rows, triangle indices and nonuniform times
+  ---
+  duration_ms: 14.440165
+  type: 'test'
+  ...
+# Subtest: four-byte lane shuffle restores every source bit including float64 times
+ok 2 - four-byte lane shuffle restores every source bit including float64 times
+  ---
+  duration_ms: 4.78688
+  type: 'test'
+  ...
+# Subtest: unknown byte shuffle modes and incorrectly shuffled checksum are rejected
+ok 3 - unknown byte shuffle modes and incorrectly shuffled checksum are rejected
+  ---
+  duration_ms: 7.420561
+  type: 'test'
+  ...
+# Subtest: declared frame, vertex, face and sample caps reject before decoded allocation
+ok 4 - declared frame, vertex, face and sample caps reject before decoded allocation
+  ---
+  duration_ms: 1.088692
+  type: 'test'
+  ...
+# Subtest: full coverage and fixed connectivity are mandatory mesh preview contracts
+ok 5 - full coverage and fixed connectivity are mandatory mesh preview contracts
+  ---
+  duration_ms: 0.699182
+  type: 'test'
+  ...
+# Subtest: array descriptors must be exact and native checksum is validated
+ok 6 - array descriptors must be exact and native checksum is validated
+  ---
+  duration_ms: 4.830181
+  type: 'test'
+  ...
+# Subtest: out-of-range and repeated triangle indices are rejected
+ok 7 - out-of-range and repeated triangle indices are rejected
+  ---
+  duration_ms: 7.880018
+  type: 'test'
+  ...
+# Subtest: all original positions and source times must be finite and ordered
+ok 8 - all original positions and source times must be finite and ordered
+  ---
+  duration_ms: 2.054384
+  type: 'test'
+  ...
+# Subtest: linear decoded sampling uses actual times and preserves source-frame comparisons
+ok 9 - linear decoded sampling uses actual times and preserves source-frame comparisons
+  ---
+  duration_ms: 1.577876
+  type: 'test'
+  ...
+# Subtest: normals are finite for flat, degenerate and extreme meshes
+ok 10 - normals are finite for flat, degenerate and extreme meshes
+  ---
+  duration_ms: 0.534856
+  type: 'test'
+  ...
+# Subtest: camera projection is finite and targets the mesh center
+ok 11 - camera projection is finite and targets the mesh center
+  ---
+  duration_ms: 0.324716
+  type: 'test'
+  ...
+# Subtest: embedded parsing rejects invalid base64 and the application has no remote runtime dependencies
+ok 12 - embedded parsing rejects invalid base64 and the application has no remote runtime dependencies
+  ---
+  duration_ms: 0.393232
+  type: 'test'
+  ...
+1..12
+# tests 12
+# suites 0
+# pass 12
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 54.073587

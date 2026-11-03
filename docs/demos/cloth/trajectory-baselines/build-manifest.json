@@ -1,0 +1,50 @@
+{
+  "schema": 1,
+  "builder_sha256": "63b8ead976173f0b147bd9641123b4b155906f7139b2296a488f81c125d172f7",
+  "inputs": {
+    "native-evaluation.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/native-evaluation.json",
+      "sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0"
+    },
+    "hpez-study.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/hpez-study.json",
+      "sha256": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496"
+    },
+    "trajectory-baselines-study.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/trajectory-baselines-study.json",
+      "sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4"
+    },
+    "mdz-author.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/mdz-author.json",
+      "sha256": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd"
+    },
+    "hrtc-author.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/hrtc-author.json",
+      "sha256": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621"
+    },
+    "measured-source.zip": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/measured-source.zip",
+      "sha256": "e92c10ea60e8b7ca385d6189866585f876749353bb6e6564c3ba3a015e58f2eb"
+    },
+    "archive-validation.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/trajectory-baselines/evidence/archive-validation.json",
+      "sha256": "c445c79a463838a33eca3b684da1e303887a15d9ac15447c8a6a1047e7cb0a79"
+    }
+  },
+  "outputs": {
+    "README.md": "2c28e5cc8686622dbcaef4cdcbb1afcad1b70af9ab1757971a3bec43467fcdfc",
+    "comparison.png": "3674bce3b8b89b7072b0d498c6fb09e486ba6ee23006bbc1333a5561800400df",
+    "comparison.svg": "4b6bcdf1f970327e68a1ef8cfb0ad8d66e0a0e6435e9c648f7f0db9f775e904b",
+    "evidence/archive-validation.json": "c445c79a463838a33eca3b684da1e303887a15d9ac15447c8a6a1047e7cb0a79",
+    "evidence/hpez-study.json": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496",
+    "evidence/hrtc-author.json": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+    "evidence/mdz-author.json": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+    "evidence/measured-source.zip": "e92c10ea60e8b7ca385d6189866585f876749353bb6e6564c3ba3a015e58f2eb",
+    "evidence/native-evaluation.json": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+    "evidence/trajectory-baselines-study.json": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+    "rd-curve.png": "f77583f1003d5dad54c1c574520062bf7ffc9801a0329d019ec0a9f671093c5d",
+    "rd-curve.svg": "e40b28a8bd71f5e404abea14d387a5bb557629fd412373faa4eb4bc89eb6ca20",
+    "report.html": "af2cf0ea034b736f3c3188301999727f8296615ae05c1f255e562dfa7e6bf33b",
+    "summary.json": "4bc07219e6e0d673885f9f05ba736a328d6f331076940e9d2dd317cc8d8a1585"
+  }
+}

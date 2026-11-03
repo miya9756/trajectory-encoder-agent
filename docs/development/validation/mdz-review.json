@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "reviewed_on": "2026-11-03",
+  "scope": "MDZ/HRTC optional references, calibrated mesh compositions, reports and navigation",
+  "python": {
+    "status": "pass",
+    "tests_run": 403,
+    "skipped": 7,
+    "failures": 0,
+    "errors": 0,
+    "test_seconds": 56.124,
+    "one_cpu": true,
+    "process_address_space_mib": 2048,
+    "cpu_seconds": 240,
+    "controller_wall_timeout_seconds": 300,
+    "log": "mdz-python-tests.log",
+    "log_sha256": "899df87db99432c3b9106d26ed3f869e3eb53e6325908beb196f1fc8cdc49721",
+    "localhost_sockets_required": true
+  },
+  "browser": {
+    "status": "pass",
+    "one_cpu": true,
+    "node_heap_mib": 256,
+    "cpu_seconds_per_test": 60,
+    "wall_seconds_per_test": 60,
+    "rows": [
+      {
+        "test": "player.test.mjs",
+        "exit_code": 0,
+        "wall_seconds": 0.1178
+      },
+      {
+        "test": "browser-codec.test.mjs",
+        "exit_code": 0,
+        "wall_seconds": 0.1175
+      },
+      {
+        "test": "growfields-webgl.test.mjs",
+        "exit_code": 0,
+        "wall_seconds": 0.1181
+      },
+      {
+        "test": "mesh-player.test.mjs",
+        "exit_code": 0,
+        "wall_seconds": 0.169
+      }
+    ]
+  },
+  "browser_log": {
+    "path": "mdz-browser-tests.log",
+    "sha256": "6c21d892b0c192a78b1a2d62fbae34d3e49615eab1f9d8d67642627fd39735a5"
+  },
+  "report_manifests_sha256": {
+    "trajectory-baselines": "5e9c1c2f7e800fdb31918e1a82902003c8fdb5ec124aace37af64f4efe8a586f",
+    "mdz-hybrids": "e65d875888d426c2ad8b798af263efdcf676a09fb3535a6422d641368ec69679",
+    "morton-lattice": "8e0c9ed8bf2557487a0bc42218d4c1d82665d67ff628c8dbe1164d00dcf70f1b"
+  },
+  "measured_source_maintenance_changes": [
+    {
+      "file": "benchmarks/mdz_pipeline.py",
+      "measured_sha256": "af5ce84b9a6fbf00f7e0e272d760ef8becc33a70375e2dcc3f898e365cd9a39e",
+      "current_sha256": "a6da9473a1ba02f99d459ab37e0df05fe76f959141d05881b254544adb8e454d"
+    }
+  ],
+  "maintenance_change_scope": "Validate object metadata and string decoder kind before dispatch; malformed optional witnesses fail as evidence while direct MDZ still competes. Existing valid archive bytes and numerical methods are unchanged.",
+  "benchmark_evidence_scope": "Saved study inputs, source ZIPs, measurements and PNG figures retained; SVG and Markdown formatting refreshed through hash-recorded builders. This review does not constitute a new real-data benchmark.",
+  "optional_author_tests": "Transparent transport mocks; actual author-core performance is in the saved study evidence.",
+  "citations_and_licenses": "MDZ/HRTC author credits and scoped driver/license notices retained; no numerical author cores, compiled binaries or source arrays included."
+}

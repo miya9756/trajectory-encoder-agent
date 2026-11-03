@@ -1,0 +1,65 @@
+{
+  "schema": 1,
+  "builder_sha256": "d8a9b99ed396ccf4d7360f45ebb95b0c343cd5d250bf884943e118efdb9d6b32",
+  "helper_sha256": "a5670279330d0e3d528f1d88dc14edcd58fa0c1b5d780d65170620709b132582",
+  "report_build_limits": {
+    "one_cpu": true,
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 60,
+    "wall_seconds": 60
+  },
+  "inputs": {
+    "native-evaluation.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/native-evaluation.json",
+      "sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0"
+    },
+    "mdz-hrtc-reference.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/mdz-hrtc-reference.json",
+      "sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4"
+    },
+    "hybrid-study-v2.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/hybrid-study-v2.json",
+      "sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5"
+    },
+    "combined-study.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/combined-study.json",
+      "sha256": "5eb1bbf3c619febca394da5407a6594a5c5ff6fdabfed5156c5be632fc8d8a76"
+    },
+    "measured-source.zip": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/measured-source.zip",
+      "sha256": "87d456b91d617f3e2debf8df0dcae7aa01b13b10c9e7212b854bc74aceee8f8a"
+    },
+    "archive-validation.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/archive-validation.json",
+      "sha256": "50da2ae18b427adbcf791b15ddc5a7d816c59f9cc16a335c6b847d5312fff1e5"
+    },
+    "temporal-header-stats.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/temporal-header-stats.json",
+      "sha256": "672a62b4001803a6b8c6ec29695699b8089b67bec21b1a17958d09206996194c"
+    },
+    "pipeline-smoke.json": {
+      "source": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/docs/demos/cloth/morton-lattice/evidence/pipeline-smoke.json",
+      "sha256": "9989d57d61f9b30f125f4b010a1727c49f443ff1d5ed54c8a50f8a4cbe39add8"
+    }
+  },
+  "attribution_bibliography_sha256": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+  "usage_sha256": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c",
+  "outputs": {
+    "README.md": "89d36c537a6d64c20bd529b04d35b386286284de96b86ae2efccad6f5b3932fa",
+    "attribution.md": "b8f4fd9b26bf057b3c8a751275ecb543bfaa58ae9fbcbde723a9d5021c06acd5",
+    "evidence/archive-validation.json": "50da2ae18b427adbcf791b15ddc5a7d816c59f9cc16a335c6b847d5312fff1e5",
+    "evidence/combined-study.json": "5eb1bbf3c619febca394da5407a6594a5c5ff6fdabfed5156c5be632fc8d8a76",
+    "evidence/hybrid-study-v2.json": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5",
+    "evidence/mdz-hrtc-reference.json": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+    "evidence/measured-source.zip": "87d456b91d617f3e2debf8df0dcae7aa01b13b10c9e7212b854bc74aceee8f8a",
+    "evidence/native-evaluation.json": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+    "evidence/pipeline-smoke.json": "9989d57d61f9b30f125f4b010a1727c49f443ff1d5ed54c8a50f8a4cbe39add8",
+    "evidence/temporal-header-stats.json": "672a62b4001803a6b8c6ec29695699b8089b67bec21b1a17958d09206996194c",
+    "rd-curve.png": "98ab940eb9699bb48f2e0651d7b2d836523589d73fdd92bdb43acaa325681f8f",
+    "rd-curve.svg": "2ce22d9aaac88ee709b5fef2d937a2f5109bcb38536b0df13ea565d7767c1ada",
+    "references.bib": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+    "report.html": "e1a79668ca3ac67da223ab690cb5756f3f5f750b6e65e81eadff2a57afd126da",
+    "summary.json": "70e534c6c42554b9b41034a29f7e7388bcd9fcf469c274f43166a494118ee213",
+    "usage.md": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c"
+  }
+}

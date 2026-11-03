@@ -1,0 +1,237 @@
+{
+  "schema": 1,
+  "aggregates": {
+    "Our 10-policy workflow": {
+      "0.0001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 8299240,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 7.672250471127477,
+        "max_error_over_epsilon": 0.9999999234755331
+      },
+      "0.0005": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 5182375,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 12.286615306688535,
+        "max_error_over_epsilon": 0.9999991463093258
+      },
+      "0.001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 4039260,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 15.763740883231087,
+        "max_error_over_epsilon": 0.9999987575213856
+      }
+    },
+    "HPEZ / QoZ 2.0": {
+      "0.0001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 10196265,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 6.244820824095882,
+        "max_error_over_epsilon": 0.9973927289131526
+      },
+      "0.0005": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 6496107,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 9.801847167849914,
+        "max_error_over_epsilon": 0.9956501285733508
+      },
+      "0.001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 5240755,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 12.149747126129727,
+        "max_error_over_epsilon": 0.996589944789583
+      }
+    },
+    "MDZ + transport": {
+      "0.0001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 7597490,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 8.380905799152089,
+        "max_error_over_epsilon": 0.995613060795892
+      },
+      "0.0005": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 4399695,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 14.472332286669872,
+        "max_error_over_epsilon": 0.9965240630908019
+      },
+      "0.001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 3356656,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 18.96942909848373,
+        "max_error_over_epsilon": 0.9977738005915961
+      }
+    },
+    "HRTC + I/O driver": {
+      "0.0001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 9351050,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 6.809272541586239,
+        "max_error_over_epsilon": 0.9322778094511358
+      },
+      "0.0005": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 5637407,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 11.294882203821722,
+        "max_error_over_epsilon": 0.9209078068463374
+      },
+      "0.001": {
+        "complete": true,
+        "passing": 6,
+        "expected": 6,
+        "complete_bytes": 4350437,
+        "raw_geometry_bytes": 63673848,
+        "ratio": 14.636195858025298,
+        "max_error_over_epsilon": 0.938892570767444
+      }
+    }
+  },
+  "rd_points": {
+    "Our 10-policy workflow": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms": 5.050069313158414e-05,
+        "normalized_rms_percent": 0.005050069313158414,
+        "bits_per_vertex_frame": 12.616469801310409,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms": 0.0002478714757189742,
+        "normalized_rms_percent": 0.024787147571897417,
+        "bits_per_vertex_frame": 7.878224715343336,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms": 0.0004776411440134048,
+        "normalized_rms_percent": 0.04776411440134048,
+        "bits_per_vertex_frame": 6.1404660920326535,
+        "vertex_samples": 5262480
+      }
+    ],
+    "HPEZ / QoZ 2.0": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms": 5.42808055269047e-05,
+        "normalized_rms_percent": 0.00542808055269047,
+        "bits_per_vertex_frame": 15.500319241118255,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms": 0.00026699317661619,
+        "normalized_rms_percent": 0.026699317661619003,
+        "bits_per_vertex_frame": 9.875354585670634,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms": 0.0005284584128712413,
+        "normalized_rms_percent": 0.05284584128712413,
+        "bits_per_vertex_frame": 7.966973746218513,
+        "vertex_samples": 5262480
+      }
+    ],
+    "MDZ + transport": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms": 5.711006286319921e-05,
+        "normalized_rms_percent": 0.005711006286319921,
+        "bits_per_vertex_frame": 11.549672397804837,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms": 0.00028598470252677317,
+        "normalized_rms_percent": 0.028598470252677317,
+        "bits_per_vertex_frame": 6.688397865645095,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms": 0.0005712490991344304,
+        "normalized_rms_percent": 0.05712490991344304,
+        "bits_per_vertex_frame": 5.102774357337225,
+        "vertex_samples": 5262480
+      }
+    ],
+    "HRTC + I/O driver": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms": 3.956252701347059e-05,
+        "normalized_rms_percent": 0.003956252701347059,
+        "bits_per_vertex_frame": 14.215426946990773,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms": 0.00020657261801990468,
+        "normalized_rms_percent": 0.020657261801990467,
+        "bits_per_vertex_frame": 8.56996245116371,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms": 0.00041625790600906195,
+        "normalized_rms_percent": 0.041625790600906196,
+        "bits_per_vertex_frame": 6.61351606086864,
+        "vertex_samples": 5262480
+      }
+    ]
+  },
+  "rd_definition": "The x coordinate is 100 \u00d7 sqrt(\u03a3\u1d62 n\u1d62 (RMS\u1d62 / D\u1d62)\u00b2 / \u03a3\u1d62 n\u1d62), where n\u1d62 counts vertex-time samples and D\u1d62 is the initial-frame bounding-box diagonal. The y coordinate is 8 \u00d7 total complete bytes / total vertex-time samples, including exact faces, timestamps and wrappers. These are the same three saved fixed-bound points per method, with no new encoding, RD optimization sweep or RMS-matched search; connecting lines guide the eye.",
+  "middle_budget": 0.0005,
+  "mdz_middle_clip_wins": 6,
+  "selected_profiles": {
+    "hrtc": {
+      "calibration_complete_bytes": 3290217,
+      "profile": "qp25",
+      "rule": "smallest sum of complete archives on exactly the three calibration clips; ties use frozen profile order",
+      "status": "selected"
+    },
+    "mdz": {
+      "calibration_complete_bytes": 2461481,
+      "profile": "adp-full",
+      "rule": "smallest sum of complete archives on exactly the three calibration clips; ties use frozen profile order",
+      "status": "selected"
+    }
+  },
+  "source_unchanged": true,
+  "binary_unchanged": {
+    "hrtc": true,
+    "mdz": true
+  }
+}

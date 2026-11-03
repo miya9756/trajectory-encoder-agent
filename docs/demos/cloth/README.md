@@ -2,7 +2,7 @@
 
 A baked cloth or soft-body cache is a dense trajectory field with a useful extra structure: the same triangle mesh connects the same vertex identities at every frame. This workflow compares complete geometry archives for a bounded mesh, preserves every vertex and frame, and renders the reconstructed surface in an offline WebGL2 page.
 
-[Algorithm and diagrams](algorithm.md) · [Measured study and report](results/README.md) · [Academic baselines and TVMC audit](academic-baselines/README.md) · [General trajectory workflow](../../guides/README.md)
+[Algorithm and diagrams](algorithm.md) · [Measured study and report](results/README.md) · [MDZ, HRTC and HPEZ comparison](trajectory-baselines/README.md) · [MDZ hybrid pipeline and RD gains](mdz-hybrids/README.md) · [Morton + lattice combination](morton-lattice/README.md) · [Earlier HPEZ and TVMC audit](academic-baselines/README.md) · [General trajectory workflow](../../guides/README.md)
 
 ## Try a synthetic mesh
 
@@ -118,6 +118,26 @@ Preparation pins source paths, byte sizes and SHA-256 identities before encoding
 
 Calibration uses epsilon equal to `5e-4` times the **initial-frame** bounding-box diagonal. Evaluation uses `1e-4`, `5e-4` and `1e-3` times that same per-clip scale. Any policy with a calibration budget failure is excluded by the frozen rule before evaluation. Each candidate runs in a fresh one-core process, with 2 GiB hard address space, 90 CPU seconds and 120 wall seconds. Calibration and evaluation share a 3,600-second cumulative wall budget and 768 MiB native-archive disk cap. Tiny warm-up is excluded from reported candidate timings but included in the process budget; remaining specialization/cache effects can still affect single-pass timings.
 
-Results compare the bundled candidates under this protocol. They are not a benchmark against published dynamic-mesh codecs or a claim of state of the art. Preserve negative cases, resource failures and the separate whole-mesh graph scope when interpreting the [measured report](results/README.md).
+The original results compare the bundled candidates under this protocol. The [extended author-core comparison](trajectory-baselines/README.md) adds MDZ, HRTC and HPEZ on the same frozen clips and error bounds, with complete archive costs and decoded error audits. It records the transport adapters, calibration profiles and coding-context differences; these measurements do not establish a general codec ranking or state of the art. Preserve negative cases, resource failures and the separate whole-mesh graph scope when interpreting the [original measured report](results/README.md).
 
 To inspect a real result, use the prepared clip's `X.npy` and the chosen passing row's `archive_path` (`native.mtrc`) with `scripts/export_mesh_demo.py`, then build its HTML as above. Supply that row's absolute `epsilon`, not its bounding-box ratio. Keep real comparison exports outside the checkout. The shipped viewer source and synthetic example are sufficient to reproduce the page; the repository does not embed the third-party cloth arrays.
+
+## Reproduce the external references
+
+The [combined table and RD curve](trajectory-baselines/README.md) retain all six evaluation clips at each of the three maximum-error budgets. MDZ and HRTC are optional author-core references with self-contained transport drivers. The [experimental MDZ composition pipeline](mdz-hybrids/usage.md) also compares direct MDZ with calibrated whole-field predictors and vertex ordering, and can retain a freshly audited native archive witness. Its [incremental study](mdz-hybrids/README.md) separates direct-MDZ integration gains from further composition gains. The [Morton + lattice follow-up](morton-lattice/README.md) tests their joint composition on the same clips and error bounds and includes temporal sparsification in the RD comparison. [Driver sources, build pins and license notices](../../../benchmarks/reference_drivers/README.md) explain how to build them outside the checkout. The benchmark runner's `--help` lists the prepared-data, frozen native-record and author-binary inputs; it runs on one core with at most 2 GiB concurrent effective address space and rejects exhausted budgets.
+
+The figures can be regenerated from bundled evidence without downloading arrays or running codecs. Install the optional report dependencies first:
+
+```bash
+python -m pip install -e '.[reports]'
+
+python scripts/build_trajectory_baseline_report.py \
+  --native docs/demos/cloth/trajectory-baselines/evidence/native-evaluation.json \
+  --hpez docs/demos/cloth/trajectory-baselines/evidence/hpez-study.json \
+  --study docs/demos/cloth/trajectory-baselines/evidence/trajectory-baselines-study.json \
+  --mdz-author docs/demos/cloth/trajectory-baselines/evidence/mdz-author.json \
+  --hrtc-author docs/demos/cloth/trajectory-baselines/evidence/hrtc-author.json \
+  --measured-source docs/demos/cloth/trajectory-baselines/evidence/measured-source.zip \
+  --archive-validation docs/demos/cloth/trajectory-baselines/evidence/archive-validation.json \
+  --output outputs/cloth-trajectory-baselines
+```

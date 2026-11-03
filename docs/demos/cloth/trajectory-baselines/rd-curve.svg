@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?><!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd"><svg xmlns:xlink="http://www.w3.org/1999/xlink" width="510.743125pt" height="332.181844pt" viewBox="0 0 510.743125 332.181844" xmlns="http://www.w3.org/2000/svg" version="1.1"><metadata><rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><cc:Work><dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/><dc:date>2026-11-03T10:12:33.300124</dc:date><dc:format>image/svg+xml</dc:format><dc:creator><cc:Agent><dc:title>Matplotlib v3.7.2, https://matplotlib.org/</dc:title></cc:Agent></dc:creator></cc:Work></rdf:RDF></metadata><defs><style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style></defs><g id="figure_1"><g id="patch_1"><path d="M 0 332.181844
+L 510.743125 332.181844
+L 510.743125 0
+L 0 0
+z
+" style="fill: #ffffff"/></g><g id="axes_1"><g id="patch_2"><path d="M 40.603125 272.870125
+L 503.543125 272.870125
+L 503.543125 22.318125
+L 40.603125 22.318125
+z
+" style="fill: #ffffff"/></g><g id="matplotlib.axis_1"><g id="xtick_1"><g id="line2d_1"><path d="M 109.484911 272.870125
+L 109.484911 22.318125
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_2"><defs><path id="m8be7549bef" d="M 0 0
+L 0 3.5
+" style="stroke: #000000; stroke-width: 0.8"/></defs><g><use xlink:href="#m8be7549bef" x="109.484911" y="272.870125" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_1"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="109.484911" y="287.468562" transform="rotate(-0 109.484911 287.468562)">0.01</text></g></g><g id="xtick_2"><g id="line2d_3"><path d="M 188.639542 272.870125
+L 188.639542 22.318125
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_4"><g><use xlink:href="#m8be7549bef" x="188.639542" y="272.870125" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_2"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="188.639542" y="287.468562" transform="rotate(-0 188.639542 287.468562)">0.02</text></g></g><g id="xtick_3"><g id="line2d_5"><path d="M 267.794174 272.870125
+L 267.794174 22.318125
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_6"><g><use xlink:href="#m8be7549bef" x="267.794174" y="272.870125" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_3"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="267.794174" y="287.468562" transform="rotate(-0 267.794174 287.468562)">0.03</text></g></g><g id="xtick_4"><g id="line2d_7"><path d="M 346.948805 272.870125
+L 346.948805 22.318125
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_8"><g><use xlink:href="#m8be7549bef" x="346.948805" y="272.870125" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_4"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="346.948805" y="287.468562" transform="rotate(-0 346.948805 287.468562)">0.04</text></g></g><g id="xtick_5"><g id="line2d_9"><path d="M 426.103436 272.870125
+L 426.103436 22.318125
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_10"><g><use xlink:href="#m8be7549bef" x="426.103436" y="272.870125" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_5"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="426.103436" y="287.468562" transform="rotate(-0 426.103436 287.468562)">0.05</text></g></g><g id="text_6"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="272.073125" y="301.146687" transform="rotate(-0 272.073125 301.146687)">Sample-weighted RMS / initial diagonal (%)</text></g></g><g id="matplotlib.axis_2"><g id="ytick_1"><g id="line2d_11"><path d="M 40.603125 241.826261
+L 503.543125 241.826261
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_12"><defs><path id="m4fe81134e8" d="M 0 0
+L -3.5 0
+" style="stroke: #000000; stroke-width: 0.8"/></defs><g><use xlink:href="#m4fe81134e8" x="40.603125" y="241.826261" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_7"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="245.62548" transform="rotate(-0 33.603125 245.62548)">6</text></g></g><g id="ytick_2"><g id="line2d_13"><path d="M 40.603125 198.013121
+L 503.543125 198.013121
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_14"><g><use xlink:href="#m4fe81134e8" x="40.603125" y="198.013121" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_8"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="201.81234" transform="rotate(-0 33.603125 201.81234)">8</text></g></g><g id="ytick_3"><g id="line2d_15"><path d="M 40.603125 154.199981
+L 503.543125 154.199981
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_16"><g><use xlink:href="#m4fe81134e8" x="40.603125" y="154.199981" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_9"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="157.9992" transform="rotate(-0 33.603125 157.9992)">10</text></g></g><g id="ytick_4"><g id="line2d_17"><path d="M 40.603125 110.386841
+L 503.543125 110.386841
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_18"><g><use xlink:href="#m4fe81134e8" x="40.603125" y="110.386841" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_10"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="114.18606" transform="rotate(-0 33.603125 114.18606)">12</text></g></g><g id="ytick_5"><g id="line2d_19"><path d="M 40.603125 66.573701
+L 503.543125 66.573701
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_20"><g><use xlink:href="#m4fe81134e8" x="40.603125" y="66.573701" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_11"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="70.37292" transform="rotate(-0 33.603125 70.37292)">14</text></g></g><g id="ytick_6"><g id="line2d_21"><path d="M 40.603125 22.760561
+L 503.543125 22.760561
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #b0b0b0; stroke-opacity: 0.2; stroke-width: 0.8; stroke-linecap: square"/></g><g id="line2d_22"><g><use xlink:href="#m4fe81134e8" x="40.603125" y="22.760561" style="stroke: #000000; stroke-width: 0.8"/></g></g><g id="text_12"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: end" x="33.603125" y="26.559779" transform="rotate(-0 33.603125 26.559779)">16</text></g></g><g id="text_13"><text style="font: 10px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="14.798438" y="147.594125" transform="rotate(-90 14.798438 147.594125)">Complete bits per vertex per frame</text></g></g><g id="line2d_23"><path d="M 70.303917 96.882102
+L 226.532032 200.6808
+L 408.405366 238.749131
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #52667e; stroke-width: 1.5; stroke-linecap: square"/><defs><path id="mbe694f8b3e" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #52667e"/></defs><g clip-path="url(#p8a9061d199)"><use xlink:href="#mbe694f8b3e" x="70.303917" y="96.882102" style="fill: #52667e; stroke: #52667e"/><use xlink:href="#mbe694f8b3e" x="226.532032" y="200.6808" style="fill: #52667e; stroke: #52667e"/><use xlink:href="#mbe694f8b3e" x="408.405366" y="238.749131" style="fill: #52667e; stroke: #52667e"/></g></g><g id="line2d_24"><path d="M 73.296051 33.706852
+L 241.667744 156.930535
+L 448.629588 198.736613
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #e49d28; stroke-width: 1.5; stroke-linecap: square"/><defs><path id="m5a74159bfa" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #e49d28"/></defs><g clip-path="url(#p8a9061d199)"><use xlink:href="#m5a74159bfa" x="73.296051" y="33.706852" style="fill: #e49d28; stroke: #e49d28"/><use xlink:href="#m5a74159bfa" x="241.667744" y="156.930535" style="fill: #e49d28; stroke: #e49d28"/><use xlink:href="#m5a74159bfa" x="448.629588" y="198.736613" style="fill: #e49d28; stroke: #e49d28"/></g></g><g id="line2d_25"><path d="M 75.53554 120.251974
+L 256.700417 226.745825
+L 482.500398 261.481398
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #167f74; stroke-width: 1.5; stroke-linecap: square"/><defs><path id="m00971482e0" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #167f74"/></defs><g clip-path="url(#p8a9061d199)"><use xlink:href="#m00971482e0" x="75.53554" y="120.251974" style="fill: #167f74; stroke: #167f74"/><use xlink:href="#m00971482e0" x="256.700417" y="226.745825" style="fill: #167f74; stroke: #167f74"/><use xlink:href="#m00971482e0" x="482.500398" y="261.481398" style="fill: #167f74; stroke: #167f74"/></g></g><g id="line2d_26"><path d="M 61.645852 61.854435
+L 193.842074 185.527199
+L 359.81769 228.386229
+" clip-path="url(#p8a9061d199)" style="fill: none; stroke: #9a60a4; stroke-width: 1.5; stroke-linecap: square"/><defs><path id="md63223457d" d="M 0 3
+C 0.795609 3 1.55874 2.683901 2.12132 2.12132
+C 2.683901 1.55874 3 0.795609 3 0
+C 3 -0.795609 2.683901 -1.55874 2.12132 -2.12132
+C 1.55874 -2.683901 0.795609 -3 0 -3
+C -0.795609 -3 -1.55874 -2.683901 -2.12132 -2.12132
+C -2.683901 -1.55874 -3 -0.795609 -3 0
+C -3 0.795609 -2.683901 1.55874 -2.12132 2.12132
+C -1.55874 2.683901 -0.795609 3 0 3
+z
+" style="stroke: #9a60a4"/></defs><g clip-path="url(#p8a9061d199)"><use xlink:href="#md63223457d" x="61.645852" y="61.854435" style="fill: #9a60a4; stroke: #9a60a4"/><use xlink:href="#md63223457d" x="193.842074" y="185.527199" style="fill: #9a60a4; stroke: #9a60a4"/><use xlink:href="#md63223457d" x="359.81769" y="228.386229" style="fill: #9a60a4; stroke: #9a60a4"/></g></g><g id="patch_3"><path d="M 40.603125 272.870125
+L 40.603125 22.318125
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="patch_4"><path d="M 503.543125 272.870125
+L 503.543125 22.318125
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="patch_5"><path d="M 40.603125 272.870125
+L 503.543125 272.870125
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="patch_6"><path d="M 40.603125 22.318125
+L 503.543125 22.318125
+" style="fill: none; stroke: #000000; stroke-width: 0.8; stroke-linejoin: miter; stroke-linecap: square"/></g><g id="text_14"><text style="font: 12px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="272.073125" y="16.318125" transform="rotate(-0 272.073125 16.318125)">Measured rate–distortion points</text></g><g id="legend_1"><g id="line2d_27"><path d="M 366.52375 34.106719
+L 375.52375 34.106719
+L 384.52375 34.106719
+" style="fill: none; stroke: #52667e; stroke-width: 1.5; stroke-linecap: square"/><g><use xlink:href="#mbe694f8b3e" x="375.52375" y="34.106719" style="fill: #52667e; stroke: #52667e"/></g></g><g id="text_15"><text style="font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="391.72375" y="37.256719" transform="rotate(-0 391.72375 37.256719)">Our 10-policy workflow</text></g><g id="line2d_28"><path d="M 366.52375 47.317031
+L 375.52375 47.317031
+L 384.52375 47.317031
+" style="fill: none; stroke: #e49d28; stroke-width: 1.5; stroke-linecap: square"/><g><use xlink:href="#m5a74159bfa" x="375.52375" y="47.317031" style="fill: #e49d28; stroke: #e49d28"/></g></g><g id="text_16"><text style="font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="391.72375" y="50.467031" transform="rotate(-0 391.72375 50.467031)">HPEZ / QoZ 2.0</text></g><g id="line2d_29"><path d="M 366.52375 60.527344
+L 375.52375 60.527344
+L 384.52375 60.527344
+" style="fill: none; stroke: #167f74; stroke-width: 1.5; stroke-linecap: square"/><g><use xlink:href="#m00971482e0" x="375.52375" y="60.527344" style="fill: #167f74; stroke: #167f74"/></g></g><g id="text_17"><text style="font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="391.72375" y="63.677344" transform="rotate(-0 391.72375 63.677344)">MDZ + transport</text></g><g id="line2d_30"><path d="M 366.52375 73.737656
+L 375.52375 73.737656
+L 384.52375 73.737656
+" style="fill: none; stroke: #9a60a4; stroke-width: 1.5; stroke-linecap: square"/><g><use xlink:href="#md63223457d" x="375.52375" y="73.737656" style="fill: #9a60a4; stroke: #9a60a4"/></g></g><g id="text_18"><text style="font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: start" x="391.72375" y="76.887656" transform="rotate(-0 391.72375 76.887656)">HRTC + I/O driver</text></g></g></g><g id="text_19"><text style="font: 9px 'DejaVu Sans', 'Bitstream Vera Sans', 'Computer Modern Sans Serif', 'Lucida Grande', 'Verdana', 'Geneva', 'Lucid', 'Arial', 'Helvetica', 'Avant Garde', sans-serif; text-anchor: middle" x="255.143125" y="323.110125" transform="rotate(-0 255.143125 323.110125)">Three bounds per method: ε/D = 0.01%, 0.05%, 0.1%; lines guide the eye.</text></g></g><defs><clipPath id="p8a9061d199"><rect x="40.603125" y="22.318125" width="462.94" height="250.552"/></clipPath></defs></svg>

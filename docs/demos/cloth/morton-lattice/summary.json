@@ -1,0 +1,774 @@
+{
+  "schema": 1,
+  "aggregates": {
+    "Native 10-policy workflow": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 8299240,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 7.672250471127477,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005050069313158414,
+        "bits_per_vertex_frame": 12.616469801310409
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 5182375,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 12.286615306688535,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.024787147571897417,
+        "bits_per_vertex_frame": 7.878224715343336
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 4039260,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 15.763740883231087,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.04776411440134048,
+        "bits_per_vertex_frame": 6.1404660920326535
+      }
+    },
+    "Native temporal sparsification": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 8918259,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 7.1397172923549315,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.004448941818687427,
+        "bits_per_vertex_frame": 13.557499885985315
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 5419546,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 11.74892657060204,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.022648034863931264,
+        "bits_per_vertex_frame": 8.238771073714295
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 4253360,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 14.970246581526135,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.044720654821930425,
+        "bits_per_vertex_frame": 6.465940013073684
+      }
+    },
+    "Direct authored MDZ": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 7597490,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 8.380905799152089,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005711006286319921,
+        "bits_per_vertex_frame": 11.549672397804837
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 4399695,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 14.472332286669872,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.028598470252677317,
+        "bits_per_vertex_frame": 6.688397865645095
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 3356656,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 18.96942909848373,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.05712490991344304,
+        "bits_per_vertex_frame": 5.102774357337225
+      }
+    },
+    "Morton + MDZ": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 6350354,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 10.02681866239268,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005734046102385457,
+        "bits_per_vertex_frame": 9.653781487055532
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 3714353,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 17.142648531251606,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.02862960510356314,
+        "bits_per_vertex_frame": 5.646543834845928
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 2842908,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 22.397435302162435,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.05715490623968893,
+        "bits_per_vertex_frame": 4.321776804852465
+      }
+    },
+    "Lattice + MDZ": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 6520504,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 9.765172753517213,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005696645626526527,
+        "bits_per_vertex_frame": 9.91244280263298
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 3797497,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 16.767320158514938,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.028485136709067875,
+        "bits_per_vertex_frame": 5.772938994542497
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 2917809,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 21.822486667221877,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.05694619393380575,
+        "bits_per_vertex_frame": 4.435640990559584
+      }
+    },
+    "Previous four-family portfolio": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 5882470,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 10.824338755658763,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005702070586823964,
+        "bits_per_vertex_frame": 8.94250619479789
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 3466271,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 18.369552755684712,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.02852150532988964,
+        "bits_per_vertex_frame": 5.269410620087867
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 2687126,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 23.695892191136554,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.05703331960523921,
+        "bits_per_vertex_frame": 4.084957662546936
+      }
+    },
+    "Morton + lattice + MDZ": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 5964185,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 10.676035032447853,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.005696222830029332,
+        "bits_per_vertex_frame": 9.066728994694516
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 3553396,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 17.91915339579377,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.028487240657773603,
+        "bits_per_vertex_frame": 5.4018576792690896
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 2806180,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 22.69057865140511,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.0569475456928434,
+        "bits_per_vertex_frame": 4.2659430534652865
+      }
+    },
+    "Expanded five-family portfolio": {
+      "0.0001": {
+        "complete": true,
+        "complete_bytes": 5725953,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 11.120218416043583,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.00570067920454082,
+        "bits_per_vertex_frame": 8.704569708578465
+      },
+      "0.0005": {
+        "complete": true,
+        "complete_bytes": 3377687,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 18.851316892299376,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.028515818820591312,
+        "bits_per_vertex_frame": 5.134745595232666
+      },
+      "0.001": {
+        "complete": true,
+        "complete_bytes": 2638813,
+        "raw_geometry_bytes": 63673848,
+        "raw_to_complete": 24.129731057107875,
+        "passing": 6,
+        "expected": 6,
+        "vertex_samples": 5262480,
+        "normalized_rms_percent": 0.05703343142457668,
+        "bits_per_vertex_frame": 4.011512442802633
+      }
+    }
+  },
+  "rd_points": {
+    "Native 10-policy workflow": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005050069313158414,
+        "bits_per_vertex_frame": 12.616469801310409,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.024787147571897417,
+        "bits_per_vertex_frame": 7.878224715343336,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.04776411440134048,
+        "bits_per_vertex_frame": 6.1404660920326535,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Native temporal sparsification": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.004448941818687427,
+        "bits_per_vertex_frame": 13.557499885985315,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.022648034863931264,
+        "bits_per_vertex_frame": 8.238771073714295,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.044720654821930425,
+        "bits_per_vertex_frame": 6.465940013073684,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Direct authored MDZ": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005711006286319921,
+        "bits_per_vertex_frame": 11.549672397804837,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.028598470252677317,
+        "bits_per_vertex_frame": 6.688397865645095,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.05712490991344304,
+        "bits_per_vertex_frame": 5.102774357337225,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Morton + MDZ": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005734046102385457,
+        "bits_per_vertex_frame": 9.653781487055532,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.02862960510356314,
+        "bits_per_vertex_frame": 5.646543834845928,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.05715490623968893,
+        "bits_per_vertex_frame": 4.321776804852465,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Lattice + MDZ": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005696645626526527,
+        "bits_per_vertex_frame": 9.91244280263298,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.028485136709067875,
+        "bits_per_vertex_frame": 5.772938994542497,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.05694619393380575,
+        "bits_per_vertex_frame": 4.435640990559584,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Previous four-family portfolio": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005702070586823964,
+        "bits_per_vertex_frame": 8.94250619479789,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.02852150532988964,
+        "bits_per_vertex_frame": 5.269410620087867,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.05703331960523921,
+        "bits_per_vertex_frame": 4.084957662546936,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Morton + lattice + MDZ": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.005696222830029332,
+        "bits_per_vertex_frame": 9.066728994694516,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.028487240657773603,
+        "bits_per_vertex_frame": 5.4018576792690896,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.0569475456928434,
+        "bits_per_vertex_frame": 4.2659430534652865,
+        "vertex_samples": 5262480
+      }
+    ],
+    "Expanded five-family portfolio": [
+      {
+        "epsilon_ratio": 0.0001,
+        "normalized_rms_percent": 0.00570067920454082,
+        "bits_per_vertex_frame": 8.704569708578465,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.0005,
+        "normalized_rms_percent": 0.028515818820591312,
+        "bits_per_vertex_frame": 5.134745595232666,
+        "vertex_samples": 5262480
+      },
+      {
+        "epsilon_ratio": 0.001,
+        "normalized_rms_percent": 0.05703343142457668,
+        "bits_per_vertex_frame": 4.011512442802633,
+        "vertex_samples": 5262480
+      }
+    ]
+  },
+  "plotted_series": [
+    "Native temporal sparsification",
+    "Direct authored MDZ",
+    "Previous four-family portfolio",
+    "Morton + lattice + MDZ",
+    "Expanded five-family portfolio"
+  ],
+  "gains": {
+    "0.0001": {
+      "combined_vs_direct_mdz": 0.21497955245745637,
+      "combined_vs_morton": 0.060810625675356,
+      "combined_vs_lattice": 0.08531840483496367,
+      "combined_vs_previous_portfolio": -0.013891273563656048,
+      "expanded_vs_previous_portfolio": 0.026607360513525746
+    },
+    "0.0005": {
+      "combined_vs_direct_mdz": 0.19235401544879815,
+      "combined_vs_morton": 0.04333379191476949,
+      "combined_vs_lattice": 0.06427944511871897,
+      "combined_vs_previous_portfolio": -0.02513508032118672,
+      "expanded_vs_previous_portfolio": 0.025555993746594008
+    },
+    "0.001": {
+      "combined_vs_direct_mdz": 0.16399535728415426,
+      "combined_vs_morton": 0.012919165868188531,
+      "combined_vs_lattice": 0.03825781605307266,
+      "combined_vs_previous_portfolio": -0.0443053284438466,
+      "expanded_vs_previous_portfolio": 0.017979432300532228
+    }
+  },
+  "temporal_context": {
+    "delta_bytes": 7358909,
+    "temporal_vs_delta_saving": 0.2635394730387344,
+    "delta2_bytes": 6877303,
+    "temporal_vs_delta2_saving": 0.21196637693584242,
+    "native_winner_count": 4
+  },
+  "winners": [
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "epsilon_ratio": 0.0001,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 1022097,
+      "archive_sha256": "44ccf641dc8c00ed096d7f9d295497f12528eae36760802d34fe3387ca043f3a",
+      "max_error": 0.00010559101601058052,
+      "rms_error": 6.125751565362532e-05
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "epsilon_ratio": 0.0005,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 622413,
+      "archive_sha256": "ae9b3acf262c5c0e8e1f73cb80030207f1e537d579c131d8bd7a7e4f94ffee59",
+      "max_error": 0.0005303012952236141,
+      "rms_error": 0.000306766411089576
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00023",
+      "epsilon_ratio": 0.001,
+      "winner": "ordering/morton",
+      "complete_bytes": 483268,
+      "archive_sha256": "dacd505052dc4d62817727416daf1b12fa1a59813df4ea41dfecea487c6913d4",
+      "max_error": 0.0010611520823170992,
+      "rms_error": 0.0006146092382526239
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "epsilon_ratio": 0.0001,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 672773,
+      "archive_sha256": "28221275c4c3068c91cd582b8ccae424bd8e1207604233e971596900d429e98d",
+      "max_error": 9.304433129146099e-05,
+      "rms_error": 5.403601497081033e-05
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "epsilon_ratio": 0.0005,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 425187,
+      "archive_sha256": "108c21130112190a00fbbe266e6edaa30cffdeaff52d4042bfe73af9d4d03685",
+      "max_error": 0.00046726587143565857,
+      "rms_error": 0.0002710358507343221
+    },
+    {
+      "sample_id": "garment_anim_all__sim_00022",
+      "epsilon_ratio": 0.001,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 346524,
+      "archive_sha256": "bcd3f995338243059156ee08adb672aec5c14bfcef29b24ad306598ed272374d",
+      "max_error": 0.0009296636484780328,
+      "rms_error": 0.0005410634849363352
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "epsilon_ratio": 0.0001,
+      "winner": "ordering/morton",
+      "complete_bytes": 1757863,
+      "archive_sha256": "5d8bdb847e16ab0f2129fd8f1ddf142c229d988c4c929864fb6f509cc631c772",
+      "max_error": 0.00010733426290958976,
+      "rms_error": 6.234834665883394e-05
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "epsilon_ratio": 0.0005,
+      "winner": "ordering/morton",
+      "complete_bytes": 1036643,
+      "archive_sha256": "833b349bd71dc1af83db9265fe1f169eb3c10f6abf31e79059901d285822b9ae",
+      "max_error": 0.000535880165671403,
+      "rms_error": 0.0003117457826533356
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00437",
+      "epsilon_ratio": 0.001,
+      "winner": "ordering/morton",
+      "complete_bytes": 790645,
+      "archive_sha256": "0dddd31bc55f2c40caccd4fb95c583b59e34beb44164e972d29827739b9355d8",
+      "max_error": 0.0010735261474059325,
+      "rms_error": 0.0006237423541375536
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "epsilon_ratio": 0.0001,
+      "winner": "combined/morton-lattice",
+      "complete_bytes": 929677,
+      "archive_sha256": "289afe9a5c0fc7b2277140caceae792ba85d076ed7e246387cb4adfa353dc1f6",
+      "max_error": 0.00010463225295123034,
+      "rms_error": 6.05987630090039e-05
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "epsilon_ratio": 0.0005,
+      "winner": "ordering/morton",
+      "complete_bytes": 528333,
+      "archive_sha256": "a9216630646d242d52734e9aff6f9860ed6a62f0840a37d14da052fcaf6e0f80",
+      "max_error": 0.0005237626154458436,
+      "rms_error": 0.000303384597987782
+    },
+    {
+      "sample_id": "grasp_all_case1__sim_00855",
+      "epsilon_ratio": 0.001,
+      "winner": "ordering/morton",
+      "complete_bytes": 403530,
+      "archive_sha256": "36686472f73a5e680288315bcdc257d8f4e2b9b437ba8e1d130521ce95da8767",
+      "max_error": 0.0010468046983349109,
+      "rms_error": 0.000606061093897852
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "epsilon_ratio": 0.0001,
+      "winner": "model/lattice",
+      "complete_bytes": 427259,
+      "archive_sha256": "b2cd4e0c766512eea85102a37279e3b0850b5d14564eb0ef02e355f9b9a16f22",
+      "max_error": 0.00014080069600343808,
+      "rms_error": 7.892169577257824e-05
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "epsilon_ratio": 0.0005,
+      "winner": "model/lattice",
+      "complete_bytes": 231084,
+      "archive_sha256": "5c0d121a4a8cd7b90d8de80326a0772214203701f6f7308ad8dc92fcc817b2d3",
+      "max_error": 0.0007039132267931491,
+      "rms_error": 0.00039438988084104017
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "epsilon_ratio": 0.001,
+      "winner": "model/lattice",
+      "complete_bytes": 179982,
+      "archive_sha256": "d2376c29a90e62b244a1521bfb277fac808c3846bcec4e1bc40b31fd42673764",
+      "max_error": 0.0014030043094737908,
+      "rms_error": 0.0007901360051418377
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "epsilon_ratio": 0.0001,
+      "winner": "model/lattice",
+      "complete_bytes": 916284,
+      "archive_sha256": "452d5abf08d9580df5b4691bc16b56a86010dac05729ac2b88e540fd6a4015f2",
+      "max_error": 0.00014064074821910208,
+      "rms_error": 7.883185537996324e-05
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "epsilon_ratio": 0.0005,
+      "winner": "model/lattice",
+      "complete_bytes": 534027,
+      "archive_sha256": "645ba9e8b785bba4fbbe266ca8c26c77b12430978f03af1b17dff3bf4ed4cbc9",
+      "max_error": 0.0007022565619607693,
+      "rms_error": 0.0003929562280950403
+    },
+    {
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "epsilon_ratio": 0.001,
+      "winner": "model/lattice",
+      "complete_bytes": 434864,
+      "archive_sha256": "8e14a2a4ab405bf058d5f83670ce66f46da60fa1038f99a237b86e8812bc23d6",
+      "max_error": 0.0014045649053412317,
+      "rms_error": 0.0007857276102679459
+    }
+  ],
+  "middle_winner_counts": {
+    "combined/morton-lattice": 2,
+    "ordering/morton": 2,
+    "model/lattice": 2
+  },
+  "combined_fixed_profile": "morton-lattice",
+  "failure_count": 0,
+  "temporal_header_inspection": {
+    "evidence_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+    "inspector_source_sha256": "323b2cdf98321437a1fcff3d34fcee8e6c01bd735959411843f462e8cbe00a13",
+    "scope": {
+      "no_source_positions_loaded": true,
+      "no_payload_decompression": true,
+      "no_trajectory_decode": true,
+      "source_archive_hashes_verified": true,
+      "control_counts": "Stored polynomial control vectors, including cubic interior controls; not unique sampled-position knots",
+      "component_byte_scope": "Array descriptor bytes before joint Zstd coding; compressed payload cannot be allocated to individual arrays",
+      "validation": "Saved archive SHA-256 plus container CRC, framing, source identity and descriptor checks; earlier saved full source audits remain separate"
+    },
+    "aggregates": {
+      "0.0001": {
+        "status": "complete",
+        "passing_clips": 6,
+        "expected_clips": 6,
+        "complete_bytes": 8918259,
+        "dense_position_vectors": 5262480,
+        "stored_control_vectors": 1722967,
+        "control_vectors_per_dense_vector": 0.32740589987990454,
+        "segments": 589087,
+        "packet_count": 176,
+        "raw_fallback_packets": 0,
+        "storage_layout_packets": {
+          "delta-shuffle": 122,
+          "absolute-shuffle": 40,
+          "delta": 14
+        },
+        "byte_accounting": {
+          "outer_header_bytes": 2667,
+          "topology_component_bytes": 208758,
+          "native_stream_header_bytes": 516,
+          "packet_framing_bytes": 1408,
+          "packet_header_bytes": 189462,
+          "compressed_payload_bytes": 8515448
+        },
+        "pre_entropy_array_bytes": {
+          "_times": 337920,
+          "_valid": 657810,
+          "controls": 20675604,
+          "degrees": 589087,
+          "ends": 2356348,
+          "run_controls": 176824,
+          "run_segments": 176824
+        }
+      },
+      "0.0005": {
+        "status": "complete",
+        "passing_clips": 6,
+        "expected_clips": 6,
+        "complete_bytes": 5419546,
+        "dense_position_vectors": 5262480,
+        "stored_control_vectors": 1104381,
+        "control_vectors_per_dense_vector": 0.20985941989328225,
+        "segments": 383185,
+        "packet_count": 176,
+        "raw_fallback_packets": 0,
+        "storage_layout_packets": {
+          "absolute-shuffle": 130,
+          "delta-shuffle": 37,
+          "delta": 9
+        },
+        "byte_accounting": {
+          "outer_header_bytes": 2658,
+          "topology_component_bytes": 208758,
+          "native_stream_header_bytes": 516,
+          "packet_framing_bytes": 1408,
+          "packet_header_bytes": 189175,
+          "compressed_payload_bytes": 5017031
+        },
+        "pre_entropy_array_bytes": {
+          "_times": 337920,
+          "_valid": 657810,
+          "controls": 13252572,
+          "degrees": 383185,
+          "ends": 1532740,
+          "run_controls": 176824,
+          "run_segments": 176824
+        }
+      },
+      "0.001": {
+        "status": "complete",
+        "passing_clips": 6,
+        "expected_clips": 6,
+        "complete_bytes": 4253360,
+        "dense_position_vectors": 5262480,
+        "stored_control_vectors": 863954,
+        "control_vectors_per_dense_vector": 0.16417240540581626,
+        "segments": 302803,
+        "packet_count": 176,
+        "raw_fallback_packets": 0,
+        "storage_layout_packets": {
+          "absolute-shuffle": 126,
+          "delta-shuffle": 37,
+          "delta": 13
+        },
+        "byte_accounting": {
+          "outer_header_bytes": 2655,
+          "topology_component_bytes": 208758,
+          "native_stream_header_bytes": 516,
+          "packet_framing_bytes": 1408,
+          "packet_header_bytes": 188887,
+          "compressed_payload_bytes": 3851136
+        },
+        "pre_entropy_array_bytes": {
+          "_times": 337920,
+          "_valid": 657810,
+          "controls": 10367448,
+          "degrees": 302803,
+          "ends": 1211212,
+          "run_controls": 176824,
+          "run_segments": 176824
+        }
+      }
+    }
+  },
+  "pipeline_smoke_scope": "Actual five-member portfolio API on one already-frozen calibration clip; integration check, not new evaluation evidence",
+  "failed_trials": []
+}

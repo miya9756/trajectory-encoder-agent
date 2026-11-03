@@ -10,6 +10,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Watch trajectories | [Local archive player and offline previews](trajectory-player.md) |
 | Try spline playback | [GrowFields WebGL demo and provenance](demos/growfields/README.md) |
 | Compress a mesh cache | [Fixed-topology cloth workflow, algorithms and surface viewer](demos/cloth/README.md) |
+| Compare cloth encoders | [MDZ/HRTC baselines](demos/cloth/trajectory-baselines/README.md), [MDZ compositions](demos/cloth/mdz-hybrids/README.md), and [Morton + lattice with RD/temporal analysis](demos/cloth/morton-lattice/README.md) |
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
 | Contribute or reproduce | [Tests, builds and CI](development/README.md) |
 

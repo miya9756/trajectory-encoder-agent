@@ -1,0 +1,160 @@
+{
+  "status": "ready-frozen",
+  "codec": "MDZ",
+  "paper": {
+    "title": "MDZ: An Efficient Error-bounded Lossy Compressor for Molecular Dynamics Simulations",
+    "doi": "10.1109/ICDE53745.2022.00007",
+    "year": 2022
+  },
+  "repository": "https://github.com/szcompressor/SZ3",
+  "author_commit": "db2eca3ea8ae526ee1328649a1caf1a691b45873",
+  "commit_url": "https://github.com/szcompressor/SZ3/commit/db2eca3ea8ae526ee1328649a1caf1a691b45873",
+  "source_tar_sha256": "097e4593d51b6066b357dc5a16b1b5d537ebc186ccc029fb118c45fa3d46add8",
+  "download_bytes": 726645,
+  "download_cap_bytes": 67108864,
+  "source_unmodified": true,
+  "source_identity_check": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/source-identity-check.json",
+  "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport",
+  "binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+  "profiles": [
+    "adp-batch10",
+    "adp-full"
+  ],
+  "profile_options": {
+    "adp-batch10": {
+      "batch_size": 10,
+      "method": -1,
+      "block_size": 128,
+      "quantbin_count": 1024
+    },
+    "adp-full": {
+      "batch_size": 0,
+      "method": -1,
+      "block_size": 128,
+      "quantbin_count": 1024
+    }
+  },
+  "layout": "planes-tn",
+  "scalar_bound": "nextafter(epsilon/sqrt(3),0), absolute per float32 scalar; fresh full XYZ Euclidean audit",
+  "driver_provenance": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/transport.cpp",
+    "sha256": "c088ee29a5995dc4115b617ba1df9ad07ab43670464abb27bd372e9bf24a6e2b",
+    "patch": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/transport.cpp.patch",
+    "patch_sha256": "7a0797d3df75c3dcd7af9b35847b914f31b1de32cf0ee496d5cd44c07190f516",
+    "cmake": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/CMakeLists.txt",
+    "cmake_sha256": "e9040f4394945bc1b7a3a5c69e07b8a0b3dcaa87953dba725c76803a65093ad7",
+    "description": "First-party stream transport around unchanged official MDZ algorithms; not the unmodified upstream benchmark CLI or a native mesh format. Selection, clustering, prediction, quantization, entropy coding are official author code.",
+    "transport_version": "MDZP0001",
+    "transport_fields": [
+      "scalar dimensions (T,N)",
+      "absolute tolerance",
+      "effective batch size",
+      "requested adaptive method",
+      "cluster start/offset/count",
+      "exact lossless shared first-frame scalar seed only if used",
+      "batch partitions and selected methods",
+      "complete native compressed batch streams"
+    ],
+    "native_endian": "little endian x86_64",
+    "author_cli_limitation": "Upstream mdz CLI computes only in-memory compressed-size counters and does not save complete bytestreams."
+  },
+  "runtime_dynamic_dependencies": [
+    {
+      "path": "/lib/x86_64-linux-gnu/libstdc++.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libstdc++.so.6.0.30",
+      "sha256": "ff0825e113603c3866680d5d52216bc6d8eedf3a59f52a0aef67ff01994db128"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libm.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+      "sha256": "3dd5511ae94785c9f921429b0f2b2f7aabb461b6f0e6de6dfdbef15f24bdfee6"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+      "sha256": "fc9d43b2f6c20e53b009238f767c5b949d202389e20de9e202ea684b4ba3729a"
+    },
+    {
+      "path": "/lib/x86_64-linux-gnu/libc.so.6",
+      "resolved": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+      "sha256": "b2cf6c33b74d2f22543b7a469a75b538911e690f769d0b238843a49465b83793"
+    },
+    {
+      "path": "/lib64/ld-linux-x86-64.so.2",
+      "resolved": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+      "sha256": "41daf7836f7fce21a40ca63a00c5caf21b05a35a76ccc075d86f1716212cdf01"
+    }
+  ],
+  "ldd": "\tlinux-vdso.so.1 (0x00007fff727f9000)\n\tlibstdc++.so.6 => /lib/x86_64-linux-gnu/libstdc++.so.6 (0x00007a37f6e00000)\n\tlibm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007a37f6d19000)\n\tlibgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x00007a37f70e7000)\n\tlibc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007a37f6a00000)\n\t/lib64/ld-linux-x86-64.so.2 (0x00007a37f721c000)\n",
+  "static_dependencies": [
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/sz3-build/tools/zstd/libsz3_zstd.a",
+      "sha256": "9d9dbc036699215fd102c6a8e4e78c9026e83b6c21bed97b244f7a5f6fbf9210"
+    }
+  ],
+  "zstd_version": "1.5.6 bundled static SZ3 source",
+  "compiler": "c++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0",
+  "cmake_version": "cmake version 3.22.1",
+  "licenses": [
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/source/copyright-and-BSD-license.txt",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/source/tools/zstd/LICENSE"
+  ],
+  "build": {
+    "status": "ready",
+    "one_cpu": true,
+    "hard_address_space_bytes": 2147483648,
+    "cpu_cap_seconds": 600,
+    "wall_cap_seconds": 900,
+    "configure_returncode": 0,
+    "compile_returncode": 0,
+    "elapsed_seconds": 5.464631683193147,
+    "max_child_rss_mib": 312.32421875,
+    "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport",
+    "binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3"
+  },
+  "smoke": {
+    "status": "pass",
+    "rows": [
+      {
+        "profile": "adp-batch10",
+        "bytes": 3266,
+        "max_error": 0.0036160885870820335,
+        "epsilon": 0.005,
+        "seconds": 0.07348191924393177,
+        "archive_sha256": "1391d63c13d70e034a5c490d3271a58f9483ab7741f13e3dab2b120cca2f8445",
+        "all_vertices_and_times": true
+      },
+      {
+        "profile": "adp-full",
+        "bytes": 3042,
+        "max_error": 0.004311539214551338,
+        "epsilon": 0.005,
+        "seconds": 0.05635620001703501,
+        "archive_sha256": "7c6c507715b1e1f7fcd1da740ef6849f8aef8c6330d0a99a35e96c526d278ef7",
+        "all_vertices_and_times": true
+      }
+    ],
+    "binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+    "worker_soft_as": 536870912,
+    "worker_hard_as": 1073741824,
+    "author_child_as": 1073741824
+  },
+  "tests": {
+    "command": "python -m unittest tests.test_mdz_reference tests.test_hpez_reference -v",
+    "passed": 15,
+    "run_seconds": 0.067,
+    "cpu_count": 1,
+    "address_space_cap_bytes": 2147483648,
+    "cpu_wall_seconds": 60
+  },
+  "first_party_adapter": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/benchmarks/mdz_reference.py",
+    "sha256": "d11a53b4c53bae87a0fb77ace8b54cc0aca8778e11910effafd51397e56446e9",
+    "test_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/tests/test_mdz_reference.py",
+    "test_sha256": "30d2e9b3659c3ad269a8a5ca9d2c490269c2a347f585352f4b9f5f4db6d61d51",
+    "shared_helper_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/project/benchmarks/hpez_reference.py",
+    "shared_helper_sha256": "25a93382931198b1b5b2811b8452f86e86abf1f665a32ccfadc56ad4473f6422"
+  },
+  "driver_sha256": "c088ee29a5995dc4115b617ba1df9ad07ab43670464abb27bd372e9bf24a6e2b",
+  "core_unchanged": true
+}

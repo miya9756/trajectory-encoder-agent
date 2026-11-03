@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "scope": "Portable source snapshots for the two measured external I/O drivers; no numerical author sources or binaries included.",
+  "platform": "Measured on little-endian Linux x86_64; transports use native IEEE float and integer layouts, not portable interchange formats.",
+  "sources": [
+    {
+      "name": "hrtc",
+      "repository": "https://github.com/biosystemanalysis/hrtc",
+      "commit": "2281eb34dca09f067ea77b1906cfac15d7b8955c",
+      "archive": "hrtc.tar.gz",
+      "url": "https://codeload.github.com/biosystemanalysis/hrtc/tar.gz/2281eb34dca09f067ea77b1906cfac15d7b8955c",
+      "archive_sha256": "d871ac85f9c6db39e1d184f333a7f604877d3bdef33b5f345340e683abebaf14",
+      "extract_to": "hrtc/source"
+    },
+    {
+      "name": "integer-encoding-library",
+      "repository": "https://github.com/biosystemanalysis/integer_encoding_library",
+      "commit": "6473bc232af1160538095daf598d6cb545323e5c",
+      "archive": "integer-encoding.tar.gz",
+      "url": "https://codeload.github.com/biosystemanalysis/integer_encoding_library/tar.gz/6473bc232af1160538095daf598d6cb545323e5c",
+      "archive_sha256": "617329d987dd09cbdba9d6daeb96931b9c7ee8154caac905174c500beb921967",
+      "extract_to": "hrtc/source/integer_encoding_library"
+    },
+    {
+      "name": "sz3-mdz",
+      "repository": "https://github.com/szcompressor/SZ3",
+      "commit": "db2eca3ea8ae526ee1328649a1caf1a691b45873",
+      "archive": "sz3.tar.gz",
+      "url": "https://codeload.github.com/szcompressor/SZ3/tar.gz/db2eca3ea8ae526ee1328649a1caf1a691b45873",
+      "archive_sha256": "097e4593d51b6066b357dc5a16b1b5d537ebc186ccc029fb118c45fa3d46add8",
+      "extract_to": "mdz/source"
+    }
+  ],
+  "drivers": {
+    "hrtc": {
+      "source": "hrtc/hrtc_binary_io.cpp",
+      "source_sha256": "d7b3f84f1bea8e7b1862ec33e207a4706b0099c03a3ef80fa0b17eb8003f734c",
+      "measured_binary_sha256": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+      "profiles": {
+        "qp10": 0.1,
+        "qp25": 0.25,
+        "qp50": 0.5,
+        "qp75": 0.75
+      },
+      "block_size": 1024,
+      "integer_encoding": 14,
+      "adapter": "benchmarks/hrtc_reference.py"
+    },
+    "mdz": {
+      "source": "mdz/transport.cpp",
+      "source_sha256": "c088ee29a5995dc4115b617ba1df9ad07ab43670464abb27bd372e9bf24a6e2b",
+      "cmake": "mdz/CMakeLists.txt",
+      "cmake_sha256": "e9040f4394945bc1b7a3a5c69e07b8a0b3dcaa87953dba725c76803a65093ad7",
+      "measured_binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+      "profiles": {
+        "adp-batch10": {
+          "batch_size": 10,
+          "method": -1
+        },
+        "adp-full": {
+          "batch_size": 0,
+          "method": -1
+        }
+      },
+      "block_size": 128,
+      "quantbin_count": 1024,
+      "bundled_zstd": "1.5.6",
+      "adapter": "benchmarks/mdz_reference.py"
+    }
+  },
+  "measured_toolchain": {
+    "compiler": "GCC/G++ 11.4.0 (Ubuntu 22.04)",
+    "cmake": "3.22.1",
+    "boost_program_options": "1.74"
+  },
+  "rebuild_note": "Paths, compiler and dependencies can change binary SHA256. Historical archives require the exact measured decoder binary; new encodes archive the rebuilt binary identity."
+}
