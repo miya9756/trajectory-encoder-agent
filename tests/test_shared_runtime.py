@@ -15,12 +15,12 @@ from trajectory_common.reference_runtime import ReferencePolicy,ReferenceRuntime
 
 class SharedRuntimeTests(unittest.TestCase):
     def test_imports_do_not_load_numeric_or_author_backends(self):
-        code="import sys;import trajectory_common.contracts,trajectory_common.reference_runtime,trajectory_common.reference_transport,trajectory_common.experiment_runtime;assert not any(x in sys.modules for x in ('numpy','numba','benchmarks.hpez_reference','benchmarks.pfpl_reference'))"
+        code="import sys;import trajectory_common.contracts,trajectory_common.reference_runtime,trajectory_common.reference_exec,trajectory_common.reference_transport,trajectory_common.experiment_runtime;assert not any(x in sys.modules for x in ('numpy','numba','benchmarks.hpez_reference','benchmarks.pfpl_reference'))"
         subprocess.run([sys.executable,'-c',code],check=True,capture_output=True,timeout=5)
 
     def test_reference_policy_retains_actual_child_caps_and_engine_label(self):
-        # Match the production study's isolated worker: fork/preexec before any
-        # native JIT/OpenMP pool has been initialized in this process.
+        # Isolate the real cap probe; the production launcher applies limits
+        # after a fresh interpreter exec and never uses a Python preexec_fn.
         code="from tests.test_shared_runtime import SharedRuntimeTests; SharedRuntimeTests('test_imports_do_not_load_numeric_or_author_backends')._caps_probe()"
         subprocess.run([sys.executable,'-c',code],check=True,capture_output=True,timeout=12)
 
@@ -28,9 +28,21 @@ class SharedRuntimeTests(unittest.TestCase):
         ref=ReferenceRuntime(ReferencePolicy('Example',child_address_space_bytes=128<<20,max_stream_bytes=1<<20,max_transient_bytes=2<<20))
         with tempfile.TemporaryDirectory() as d:
             folder=Path(d);target=folder/'caps.json'
-            code="import json,os,resource,sys;json.dump({'as':resource.getrlimit(resource.RLIMIT_AS),'cpu':resource.getrlimit(resource.RLIMIT_CPU),'file':resource.getrlimit(resource.RLIMIT_FSIZE),'cores':len(os.sched_getaffinity(0)),'omp':os.environ['OMP_NUM_THREADS']},open(sys.argv[1],'w'))"
-            ref.run([sys.executable,'-c',code,target],folder,ref.budget(5),65536)
+            code="import json,os,resource,sys;json.dump({'pid':os.getpid(),'as':resource.getrlimit(resource.RLIMIT_AS),'cpu':resource.getrlimit(resource.RLIMIT_CPU),'file':resource.getrlimit(resource.RLIMIT_FSIZE),'cores':len(os.sched_getaffinity(0)),'omp':os.environ['OMP_NUM_THREADS']},open(sys.argv[1],'w'))"
+            budget=ref.budget(5)
+            original=[sys.executable,'-c',code,target]
+            ref.run(original,folder,budget,65536)
+            self.assertEqual(budget.commands,[[str(item) for item in original]])
+            self.assertEqual(len(budget.child_limits),1)
+            self.assertTrue(budget.child_limits[0]['known'])
             caps=json.loads(target.read_text());self.assertEqual(caps['as'],[128<<20]*2);self.assertEqual(caps['file'],[65536]*2);self.assertEqual(caps['cores'],1);self.assertEqual(caps['omp'],'1');self.assertLessEqual(caps['cpu'][1],90)
+            actual=budget.child_limits[0]['actual']
+            self.assertEqual(actual['pid'],caps['pid'])
+            self.assertEqual(actual['limits']['address_space_bytes'],caps['as'])
+            self.assertEqual(actual['limits']['cpu_seconds'],caps['cpu'])
+            self.assertEqual(actual['limits']['file_size_bytes'],caps['file'])
+            self.assertEqual(actual['affinity'],sorted(os.sched_getaffinity(0))[:1])
+            self.assertFalse(list(folder.glob('author-limits-*.json')))
             self.assertFalse((folder/'author.log').exists())
             with self.assertRaisesRegex(RuntimeError,'Example author executable exited'):
                 ref.run([sys.executable,'-c','raise SystemExit(4)'],folder,ref.budget(5),65536)

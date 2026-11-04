@@ -10,6 +10,7 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 | --- | --- | --- |
 | [GrowFields plant growth](docs/demos/growfields/README.md) | One local bake: 2,981 tracks, 97 times, 236,045 observations | 3.77 MB → 177 kB browser trajectory data, **21.31×**, maximum error ≤ 0.5 source units (~mm) |
 | [Cloth: size, error and speed](docs/demos/cloth/performance/README.md) | 12 methods; 6 already-seen clips, all 240 frames; 3 bounds and 3 repetitions | At the middle bound: **19.02×** compression, **21.14 s** verified selection/encoding and **0.67 s** decoding across six clips; **2.26×** faster selection than the earlier unified run |
+| [Fresh animated meshes](docs/demos/deformingthings4d/README.md) | 6 frozen DeformingThings4D animations, 2.53 million vertex–frames; 12 methods and 3 bounds | At the middle bound: complete geometry **30.99 MB → 2.36 MB (13.13×)**; **20.77 s** verified selection/encoding and **0.65 s** decoding across six fields |
 | [Components from baselines](docs/demos/cloth/components/README.md) | Same cloth clips and error bounds; 240 bounded trials | Native temporal branch **18.80% smaller** with identical decoded geometry; separate controlled knot-allocation pilots |
 | [Mixed 2D/3D trajectories](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) | Historical 12-clip codec comparison: Kubric, ADT, PStudio and DriveTrack | Strict grouped Auto uses **8.74% fewer packet bytes** with **5.39× encoding time** versus previous Auto |
 
@@ -49,6 +50,7 @@ For your own data, supply a C-order `.npy` array shaped `(tracks, frames, 2 or 3
 | [Trajectory player](docs/trajectory-player.md) | Local archive viewer and portable offline previews |
 | [GrowFields demo](docs/demos/growfields/README.md) | WebGL spline playback, build commands and measured results |
 | [Fixed-topology meshes](docs/demos/cloth/README.md) | Complete-mesh codec selection, cloth study and offline surface comparison |
+| [Long mesh sequences](docs/guides/mesh-sequences.md) | Independent temporal blocks, bounded file I/O, frame/time seeking and full NPY reconstruction |
 | [Experimental MDZ pipeline](docs/demos/cloth/morton-lattice/usage.md) | Optional author engine, fitted predictors, Morton ordering and measured RD points |
 | [Benchmarks](docs/benchmarks/README.md) | Historical comparisons and corpus storage estimates |
 | [Development](docs/development/README.md) | Tests, report builds, CI and source provenance |

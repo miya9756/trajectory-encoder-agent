@@ -14,6 +14,8 @@ python -m trajectory_agent capabilities --describe trajectory/balanced
 
 Establish shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Capability cards describe compatibility and dependencies; they do not certify runtime availability or a successful fit. Read the [selection guide](../../../docs/encoder-selection.md) for workflow details and the [mesh guide](../../../docs/demos/cloth/README.md) only for fully visible fixed-topology meshes. Generic and mesh profile names have distinct scopes.
 
+Long fixed-topology sequences have a separate `mesh-sequence` scope and [indexed block workflow](../../../docs/guides/mesh-sequences.md). Use bounded temporal windows without mapping the full NPY. Keep one absolute epsilon for the complete sequence, nonoverlapping original-frame ownership and every vertex. Count the complete index/global metadata/independent payload bytes. Original-position audits occur before publication; seeking without source arrays cannot certify distortion again.
+
 Run a deterministic finite pilot at the requested epsilon. Keep the same original IDs, clocks and masks for all candidates. Match pilot packet width to final batch width where budgets permit; inspect the saved mismatch warning. Descriptive rigidity and smoothness propose candidates rather than replacing measured trials.
 
 Compare passing complete packet sums, decoded errors, coverage, actual search executions, cache hits, failures and cost. Nested Auto searches can reuse exact successful witnesses within a bounded request. Fresh outer audits and final full-field audits still apply. If detailed search evidence is truncated, retain its explicit completeness flag and counters.

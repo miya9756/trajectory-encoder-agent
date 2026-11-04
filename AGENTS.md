@@ -13,6 +13,8 @@ python -m trajectory_agent capabilities --describe trajectory/balanced
 
 Route fully visible fixed-topology meshes through the separate [mesh workflow](docs/demos/cloth/README.md). Optional author references and the [MDZ composition API](docs/demos/cloth/morton-lattice/usage.md) have narrower capability cards and external decoder requirements. They are not generic streaming defaults. Load their attribution and build instructions only when using them.
 
+For long fixed-topology sequences, discover `--scope mesh-sequence` and read the [indexed temporal-block workflow](docs/guides/mesh-sequences.md). Preserve all original frames/vertices; apply one source-unit epsilon across blocks. A source-free seek verifies archive integrity and identity, while source distortion requires the original positions.
+
 ## Preserve acceptance and evidence
 
 Keep original identities, clocks, source dtype and visibility. Freshly decode and audit original observed positions. Coverage loss requires explicit permission and separate track/sample accounting. Count complete packets and all decoder side information; failed or partial results cannot win. Form residuals against the serialized-and-decoded predictor. A pilot pass does not certify the complete field or establish full-field byte savings.

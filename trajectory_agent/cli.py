@@ -9,11 +9,12 @@ from pathlib import Path
 
 
 def parser():
+    from trajectory_common.capabilities import SCOPES, MATURITIES
     p=argparse.ArgumentParser(description=__doc__)
     sub=p.add_subparsers(dest='command',required=True)
     c=sub.add_parser('capabilities',help='Discover static codec contracts without numerical imports')
-    c.add_argument('--scope',choices=('trajectory','mesh','reference','pilot'))
-    c.add_argument('--maturity',choices=('production','experimental','reference-only','historical'))
+    c.add_argument('--scope',choices=SCOPES)
+    c.add_argument('--maturity',choices=MATURITIES)
     c.add_argument('--describe',metavar='ID',help='Describe one scoped encoder/profile ID')
     c.add_argument('--dimensions',type=int,choices=(2,3))
     c.add_argument('--dtype',choices=('float32','float64'))

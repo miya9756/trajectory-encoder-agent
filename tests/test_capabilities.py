@@ -14,21 +14,20 @@ from trajectory_common.contracts import CONTRACTS, POINTS_CONTRACT, MESH_CONTRAC
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def _metadata_limits():
-    if hasattr(os, 'sched_getaffinity'):
-        os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
-    for what, requested in ((resource.RLIMIT_AS, 128 << 20), (resource.RLIMIT_CPU, 10)):
-        _, hard = resource.getrlimit(what)
-        value = requested if hard == resource.RLIM_INFINITY else min(requested, hard)
-        resource.setrlimit(what, (value, value))
-
-
 class CapabilityContracts(unittest.TestCase):
     def discovery(self, *args, expected=0):
         # -S prevents an environment's sitecustomize/.pth files from hiding a
         # numerical import before this guard is installed.
+        # Install limits after exec. Python preexec_fn is unsafe after another
+        # test has initialized a numerical runtime with native worker threads.
         script = '''
-import contextlib,io,json,sys
+import contextlib,io,json,os,resource,sys
+if hasattr(os,'sched_getaffinity'):
+ os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
+for what,requested in ((resource.RLIMIT_AS,128<<20),(resource.RLIMIT_CPU,10)):
+ _,hard=resource.getrlimit(what)
+ value=requested if hard==resource.RLIM_INFINITY else min(requested,hard)
+ resource.setrlimit(what,(value,value))
 class NoNumerics:
  def find_spec(self, fullname, path=None, target=None):
   if fullname.split('.')[0] in {'numpy','scipy','numba','threadpoolctl','zstandard','trajectory_codec','benchmarks'}:
@@ -39,13 +38,13 @@ raise SystemExit(main(sys.argv[1:]))
 '''
         env = dict(os.environ, PYTHONDONTWRITEBYTECODE='1')
         result = subprocess.run([sys.executable, '-S', '-c', script, 'capabilities', *args], cwd=ROOT,
-                                env=env, text=True, capture_output=True, timeout=15, preexec_fn=_metadata_limits)
+                                env=env, text=True, capture_output=True, timeout=15)
         self.assertEqual(result.returncode, expected, result.stderr + result.stdout)
         return json.loads(result.stdout) if result.returncode == 0 else result
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 3)
+        self.assertEqual(result['catalogue_version'], 4)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -65,6 +64,16 @@ raise SystemExit(main(sys.argv[1:]))
         self.assertTrue(portfolio['options']['reuse_work']['default'])
         self.assertEqual(portfolio['options']['reuse_work']['maximum_cache_bytes'], 32 << 20)
         self.assertIn('max_work_bytes', portfolio['options']['reuse_work']['note'])
+
+    def test_sequence_discovery_is_static_and_preserves_existing_profiles(self):
+        result=self.discovery('--scope','mesh-sequence')
+        self.assertEqual(result['count'],1)
+        detail=self.discovery('--describe','mesh-sequence/indexed')['capability']
+        self.assertEqual(detail['contract_id'],MESH_CONTRACT)
+        self.assertEqual(detail['default_profiles'],[])
+        self.assertEqual(detail['limits']['max_frames'],1048576)
+        self.assertEqual(detail['limits']['global_clock_bytes_at_most'],8<<20)
+        self.assertFalse(detail['decoder']['source_required'])
 
     def test_public_native_registry_parity_and_intentional_library_boundary(self):
         from trajectory_codec import api
@@ -147,7 +156,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_author_constants_match_without_running_an_author_encoder(self):
         import importlib
-        for name in ('mdz','hrtc','hpez','pfpl','sperr','mixpiece'):
+        for name in ('mdz','hrtc','hpez','pfpl','sperr','mixpiece','draco'):
             module = importlib.import_module('benchmarks.' + name + '_reference')
             card = c.describe_capability('reference/' + name)
             self.assertEqual(card['author_commit'], module.AUTHOR_COMMIT)

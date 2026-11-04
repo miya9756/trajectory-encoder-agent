@@ -42,42 +42,7 @@ def _read_exact(handle,size):
     return data
 
 
-class NpyReader:
-    """Sequential C-order .npy input: file size never becomes a virtual mapping."""
-    def __init__(self,path):
-        import numpy as np
-        self.handle = open(path,'rb')
-        try:
-            version = np.lib.format.read_magic(self.handle)
-            if version == (1,0):
-                shape,fortran,dtype = np.lib.format.read_array_header_1_0(self.handle)
-            elif version == (2,0):
-                shape,fortran,dtype = np.lib.format.read_array_header_2_0(self.handle)
-            else:
-                raise ValueError('Use a numeric NPY v1/v2 array')
-            if fortran or dtype.hasobject:
-                raise ValueError('Input must be a C-order plain numerical .npy array')
-            self.shape,self.dtype = shape,dtype
-            import math
-            self.remaining = math.prod(shape)
-            if os.fstat(self.handle.fileno()).st_size-self.handle.tell() != self.remaining*dtype.itemsize:
-                raise ValueError('NPY payload size differs from header')
-        except BaseException:
-            self.handle.close()
-            raise
-
-    def read(self,count):
-        import numpy as np
-        if count > self.remaining:
-            raise ValueError('Input read exceeds declared shape')
-        result = np.fromfile(self.handle,dtype=self.dtype,count=count)
-        if len(result) != count:
-            raise ValueError('Truncated NPY array')
-        self.remaining -= count
-        return result
-
-    def close(self):
-        self.handle.close()
+from trajectory_common.npy_io import NpyReader
 
 
 def _npy_header(handle,shape,dtype):

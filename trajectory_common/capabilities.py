@@ -13,8 +13,8 @@ from copy import deepcopy
 
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 
-CATALOGUE_VERSION = 3
-SCOPES = ('trajectory', 'mesh', 'reference', 'pilot')
+CATALOGUE_VERSION = 4
+SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
 TOPOLOGY = ('none', 'fixed-triangles', 'changing')
@@ -267,6 +267,7 @@ _REFERENCE_DATA = {
     'pfpl': ('36f5aaef42744ed78b4d1525b03a7fb2168b363c', ['abs-serial']),
     'sperr': ('9a16ab0ea3af8f4d534634a51d51d65acb9fcb37', ['planes-nt', 'planes-tn']),
     'mixpiece': ('f4e875c346d5986660a05d54a9d167a1cdfe023e', ['flat-nt', 'per-track']),
+    'draco': ('554628821c3448319d7d4ae48db170b8c63e1aaf', ['mesh-id-qbound']),
 }
 for name, (commit, variants) in _REFERENCE_DATA.items():
     module = 'benchmarks.' + name + '_reference'
@@ -292,6 +293,15 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         card['dependencies']['measured_platform'] = 'Linux x86-64, Java 11; rebuilds require a new decoder identity'
         card['input_notes'].append('Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact')
         card['limits']['max_configurable_work_bytes'] = 256 << 20
+    if name == 'draco':
+        card['family'] = 'author-static-mesh'
+        card['limits']['max_configurable_work_bytes'] = 256 << 20
+        card['input_notes'] = [
+            'Independent Draco 1.5.9 meshes; Edgebreaker for fully referenced meshes, sequential for meshes with isolated vertices; no temporal coding',
+            'Lossless original uint32 vertex IDs, per-frame connectivity, global original faces and clock all count in storage',
+            'Frozen per-frame range-based quantization formula and at most three upward bit-depth trials; fresh original-float32 Euclidean audit is authoritative',
+            'No source positions or nearest-neighbor matching are used for decoding']
+        card['docs'] = ['benchmarks/author_drivers/draco/README.md', 'docs/demos/deformingthings4d/reproduce.md']
     if name == 'mdz':
         card['options']['common'].append('normal_diagnostics')
         card['options']['normal_diagnostics'] = dict(default=True, type='bool',
@@ -414,6 +424,32 @@ for name in ('quick', 'balanced', 'thorough'):
         members=members, candidate_count=len(members), ordering='Recorded policy order; stable ties',
         note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
         docs=['docs/demos/cloth/README.md'])
+
+_CARDS['mesh-sequence/indexed'] = dict(
+    id='mesh-sequence/indexed', name='indexed', kind='file-workflow',
+    family='time-blocked-mesh', scope='mesh-sequence', maturity='experimental',
+    contract_id=MESH_CONTRACT, execution_scope='All original fixed-topology mesh frames in independent indexed temporal blocks',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']),
+    selectable_in=[],entrypoint='trajectory_agent.mesh_sequence:compress_file',
+    decoder=dict(entrypoint='trajectory_codec.mesh_sequence:MeshSequenceReader',
+        block_dispatch='trajectory_agent.mesh_sequence:decode_mesh_block',
+        external=False,external_payload_policies=['mdz','mdz-joint','mdz-selector','pfpl'],source_required=False),
+    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ or PFPL binary for selected reference policy'],availability='not-probed'),
+    limits=dict(process_limits_required=True,workspace_preflight_required=True,
+        max_vertices=8192,max_faces=16384,max_frames=1048576,max_blocks=16384,
+        max_block_frames=4096,max_block_vertex_frames=1048576,
+        max_block_packet_bytes=64<<20,max_work_bytes=256<<20,
+        default_total_archive_bytes=768<<20,global_clock_bytes_at_most=8<<20),
+    objective='Existing complete source-audited block policies; blocking adds no geometry-loss stage',
+    options=dict(codec=dict(default='temporal',values=['temporal','delta','mesh-graph','mesh-balanced','mdz','mdz-joint','mdz-selector','pfpl']),
+        block_frames=dict(default=64),epsilon='Absolute source-unit Euclidean ceiling, constant across every block',
+        author_dtype='Original float32 required for MDZ/PFPL; native policies also accept float64'),
+    input_notes=['C-order NPY windows are read row-by-row, without a whole-file mapping',
+        'Nonoverlapping original frame ownership, exact clocks and lossless topology',
+        'Fresh decoded original-source audits before atomic publication',
+        'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
+        'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion'],
+    docs=['docs/guides/mesh-sequences.md'])
 
 PROFILE_IDS = tuple(_PROFILE_MAP)
 CAPABILITY_IDS = tuple(_CARDS)

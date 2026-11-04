@@ -1,0 +1,193 @@
+{
+  "base_commit": "429e4e4ea4d3ef69bfcf681cc75fb6aef2025206",
+  "commit_policy": "Local commit only for this round; prior performance commit429e4e4 was already pushed. New push remains user-controlled.",
+  "frozen_numerical_sources": {
+    "files": 79,
+    "identical_across_all_three_protocols": true,
+    "source_freeze_sha256": "a1e594f34b95983de5d9c6ed2629247e61b139894d776a0a7daa47d4138ba319",
+    "unchanged_after_all_studies": true
+  },
+  "implementation_review": [
+    "Independent read-only source/contract review completed.",
+    "Reader window allocation preflight, original identities/clock/topology, complete bytes, endpoint ownership and source-free audit scope checked.",
+    "Post-exec author launcher caps and process-group supervision tested; native-to-author mixed old-cloth smokes exited normally.",
+    "Report nested fresh-field scope and CLI-versus-library whole-action deadline wording corrected outside measured source.",
+    "Generated SVG trailing whitespace normalized in the renderer; final artifact checked and strict portable replay repeated with the current builder fingerprint."
+  ],
+  "logs": {
+    "path": "process-logs.zip",
+    "sha256": "9b1b01ab7d78c8f72e1be7fc3183ba8d5f4ed2ef999cbd10998a24be66e3c58b",
+    "uncompressed_bytes": 201704
+  },
+  "portable_report_replay": {
+    "description": "Extracted bundled phase/configuration/data-provenance metadata; filesystem audit denied original study/input/archive/binary access and every subprocess. All derived summary fields reproduced; repacked evidence container identities are excluded from numeric comparison.",
+    "harness_sha256": "8bd822fa17c73dd6a64d59042634857cfdba6a2b37c62b06f9c6703713c25358",
+    "proof": {
+      "agent_summary_bytes": 6813,
+      "all_derived_summary_fields_identical_except_repacked_evidence_zip_identities": true,
+      "attempted_forbidden_renderer_opens": 0,
+      "cases": {
+        "draco": 18,
+        "indexed_sequence": 36,
+        "primary": 216
+      },
+      "exact_source_files": 79,
+      "extracted": {
+        "draco": {
+          "configuration_files": 21,
+          "raw_phase_files": 180
+        },
+        "primary": {
+          "configuration_files": 8,
+          "raw_phase_files": 2160
+        },
+        "sequence": {
+          "configuration_files": 8,
+          "raw_phase_files": 360
+        }
+      },
+      "guard_rejection_probes": 2,
+      "identical_builder_sha256": "2d4e701da88bcbd853491dbd19f113dba5258e2bbf54b63d78c620b581fd9c7f",
+      "identical_input_reports_sha256": {
+        "draco": "63b1bacfc6932938b5d2843f7f70edc60057cb6195cc599632be114b2aba2394",
+        "primary": "b0fbd7f1af906e669645068a06e342ebd258e26be089af362f947fabd1065c16",
+        "sequence": "b94c2ee282b9243bb3b2fa02942d90b68a1c7d7df3cee96c8fd48ebfb98bfd8f"
+      },
+      "opened_files": 5579,
+      "original_studies_arrays_archives_and_binaries_forbidden": true,
+      "replay_scope": "Copied metadata/source snapshots only; ZIP container identities may change with extracted file timestamps",
+      "status": "pass",
+      "subprocesses_forbidden": true
+    },
+    "proof_sha256": "e67a9b5e6164c36914a51408e65864d6e711b3ab8b95a63f6fc5418474e45777",
+    "supervisor": {
+      "command": [
+        "python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/portable_report_check.py"
+      ],
+      "cpu_seconds": 4.564204,
+      "limits": {
+        "address_space_bytes": 805306368,
+        "cpu_seconds": 90,
+        "group_wall_seconds": 120,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 143.12890625,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 4.57525101210922
+    }
+  },
+  "preserved_prior_evidence": {
+    "all_bytes_equal_to_baseline": true,
+    "files": 225,
+    "prefixes": [
+      "docs/demos/cloth/",
+      "docs/assets/"
+    ]
+  },
+  "regression": {
+    "explanation": "Initial sandbox denied socket creation in two unchanged localhost-viewer fixtures. The unchanged ten-test module passed with loopback permitted; both original errors and the normally exited rerun remain in the log bundle. Eighteen report/sequence checks passed after final report edits, adding two new test identities to the original 710. Totals count distinct test identities once. Seven ZFP-dependent tests were skipped; the optional actual Draco fixture ran with the pinned binary.",
+    "final_report_metadata_followup": {
+      "command": [
+        "python",
+        "-c",
+        "import sys,unittest; loader=unittest.TestLoader(); suite=unittest.TestSuite(loader.discover(\"tests\",pattern=p) for p in (\"test_dt4d_report.py\",\"test_dt4d_sequence.py\")); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())"
+      ],
+      "cpu_seconds": 0.34203599999999995,
+      "limits": {
+        "address_space_bytes": 805306368,
+        "cpu_seconds": 30,
+        "group_wall_seconds": 45,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 62.96875,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.3657675161957741
+    },
+    "initial_full_suite": {
+      "command": [
+        "python",
+        "scripts/run_tests.py",
+        "--memory-mib",
+        "1536",
+        "--cpu-seconds",
+        "300",
+        "--wall-seconds",
+        "350"
+      ],
+      "cpu_seconds": 91.489805,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 300,
+        "group_wall_seconds": 360,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 325.38671875,
+      "returncode": 1,
+      "timed_out": false,
+      "wall_seconds": 95.53741170698777
+    },
+    "isolated_module_workers": 85,
+    "loopback_module_rerun": {
+      "command": [
+        "python",
+        "scripts/run_tests.py",
+        "--module",
+        "test_trajectory_player.py",
+        "--memory-mib",
+        "1536",
+        "--cpu-seconds",
+        "30",
+        "--wall-seconds",
+        "40"
+      ],
+      "cpu_seconds": 1.109337,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 30,
+        "group_wall_seconds": 45,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 253.46484375,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 1.2187168882228434
+    },
+    "optional_skips": 7,
+    "passed": 705,
+    "total_checks": 712
+  },
+  "report": "../../../demos/deformingthings4d/README.md",
+  "resource_semantics": "One numerical CPU/thread; studies enforce 256 MiB work, worker/author ceilings of 768 MiB each, coordinator 384 MiB, declared combined ceiling 1920 MiB. These are enforced address-space ceilings, not simultaneous measured RSS. The full regression suite used a 1536 MiB per-process ceiling, 300 CPU/360 wall seconds; its observed max individual RSS is in the retained record.",
+  "retained_diagnostics": "Early development test/smoke failures and a timed-out development test process remain in process-logs.zip. They are not fresh-data candidate retries. Fresh fields had no completed-case retry or profile retuning.",
+  "schema": 1,
+  "scope": "Bounded indexed fixed-topology mesh sequences; frozen six-field DT4D transfer and static per-frame Draco supplement",
+  "studies": {
+    "draco-study": {
+      "complete_cases": 18,
+      "elapsed_seconds": 133.6857626386918,
+      "failed_cases": 0,
+      "protocol_sha256": "69e33f2c571be00e7f67f98f6ec785d728f43349bb8ff35fd0b064b6fbcdecb1",
+      "report_sha256": "63b1bacfc6932938b5d2843f7f70edc60057cb6195cc599632be114b2aba2394",
+      "status": "complete"
+    },
+    "primary": {
+      "complete_cases": 216,
+      "elapsed_seconds": 1778.133878838271,
+      "failed_cases": 0,
+      "protocol_sha256": "3c7d95d8b7d4a21104e54859e8042ad1607097fb770a3dcba0ea76e4f67c362f",
+      "report_sha256": "b0fbd7f1af906e669645068a06e342ebd258e26be089af362f947fabd1065c16",
+      "status": "complete"
+    },
+    "sequence-study": {
+      "complete_cases": 36,
+      "elapsed_seconds": 668.5972613431513,
+      "failed_cases": 0,
+      "protocol_sha256": "5f21c8a4604ef76710fcfe6acf33bc406ccd33a837cc36e47060e18b74c78ebc",
+      "report_sha256": "b94c2ee282b9243bb3b2fa02942d90b68a1c7d7df3cee96c8fd48ebfb98bfd8f",
+      "status": "complete"
+    }
+  }
+}

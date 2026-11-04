@@ -1,0 +1,18 @@
+{
+  "data_provenance": {
+    "files": {
+      "frozen-plan.json": "566937780a061b6c0678780896c7d501fdbb569da6bc2ebcf6424c848e677a5e",
+      "header-inventory.json": "3138e21f94cc79c03707517d3087295336e20f640d1cda4cf1e0acc80ff20021",
+      "manifest.json": "df20e9ff530fa03f562e4129b7d320da68e1446c8c3ee8b76be2c4049659a84a",
+      "preparation-source.py": "fc172aa5bca011c267c50966f76c5628edc090be7b0b4dff8ddd99307f6b9430",
+      "source-freeze.json": "a1e594f34b95983de5d9c6ed2629247e61b139894d776a0a7daa47d4138ba319"
+    },
+    "path": "data-provenance.zip",
+    "sha256": "bba2ff356c93d247b405aba36b6a6037b8cc964a301fcf1b3b7dae51cd391640"
+  },
+  "draco": "draco/manifest.json",
+  "primary": "primary/manifest.json",
+  "schema": 1,
+  "sequence": "sequence/manifest.json",
+  "source_arrays_and_author_binaries": "External only; no raw data, native archives or executable dependencies are embedded"
+}

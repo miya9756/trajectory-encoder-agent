@@ -12,6 +12,8 @@ Every encoder is judged on decoded observations and complete storage under a dec
 
 Epsilon is an absolute maximum Euclidean position error in source coordinate units, checked after decoding and casting back to the source dtype at every original observed time. A benchmark may derive epsilon from a bounding-box ratio; codecs still receive an absolute tolerance. Between-sample motion and derivatives require separate guarantees.
 
+The indexed mesh-sequence workflow uses `mesh-full-euclidean-v1` over all original sequence frames. Its temporal blocks own disjoint `[start, stop)` ranges covering the complete clock and retain every original vertex. Global metadata/index and each complete independent payload count in storage. Every source block receives a fresh source-position audit before publication. Source-free seeking validates identity/integrity and reports that original-source error was not re-audited.
+
 Strict coverage is the default. The point workflow permits track removal only under an explicitly authorized nonzero budget. Preserve original visibility and retained IDs, return NaN for removed observations, and report track coverage and sample coverage separately. Mesh and knot interfaces retain all declared observations.
 
 Format validators retain their own structural requirements. For example, a decoder that defines clamping can validly answer timestamps beyond its first or last stored key. A common observation contract does not impose another format's key-placement rules; the full decoded-source audit remains required.
@@ -52,14 +54,18 @@ Compact cards provide IDs, scope, maturity and compatibility. Detailed descripti
 | `trajectory_common.capabilities` | Static discovery and scoped profile descriptions |
 | `trajectory_common.contracts` | Observation semantics and normalized result records |
 | `trajectory_common.reference_runtime` | Explicit per-engine budgets, subprocess execution and common input preflight |
+| `trajectory_common.reference_exec` | Stdlib-only post-exec resource setup before same-PID author execution; no Python preexec callback in numerical workers |
 | `trajectory_common.reference_transport` | Common reference envelope and source-audit mechanics; adapters retain native format checks |
 | `trajectory_common.reference_encoding` | Explicitly unverified private MDZ payloads, mandatory complete-source acceptance and bounded request-local reuse |
+| `trajectory_common.npy_io` | Shared sequential NPY input and bounded C-order temporal windows without whole-file mappings |
 | `trajectory_common.experiment_runtime` | Worker process groups, resource reporting, provenance helpers and trial records |
 | `trajectory_codec.search` | Bounded request-local search graph and reuse of exact successful witnesses |
 | `trajectory_codec.motion_model` | Shared first-party predictor fitting, model decoding and reversible float-word packing |
 | `trajectory_codec.temporal_paths` | Bounded K-best additive path catalogue; complete-packet reranking has its own finite trial budget |
 | `trajectory_codec` | Numerical representations, prediction, reversible layouts and archive codecs |
 | `trajectory_agent` | Inspection, finite policy selection, streaming application and full-field audit |
+| `trajectory_codec.mesh_sequence` | Versioned indexed temporal-block container, integrity checks, exact identities and mandatory source audits |
+| `trajectory_agent.mesh_sequence` | File input/publication, explicit block-codec policies, bounded full decoding and seek CLI |
 | `benchmarks` | Frozen study plans, optional author adapters and experiment-specific analysis |
 
 Archive metadata must identify its decoder format. Incompatible format changes receive a new version/tag and explicit artifact regeneration; compatibility is useful but not a constraint on future development. Keep original benchmark records and code snapshots intact. Regenerated files receive new identities and are not represented as original measured witnesses. Refactors receive new source fingerprints and validation records.

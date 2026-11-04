@@ -12,6 +12,7 @@ from pathlib import Path
 import resource
 import subprocess
 import sys
+import tempfile
 import time
 
 @dataclass(frozen=True)
@@ -43,6 +44,7 @@ class Budget:
         self.deadline = time.monotonic() + wall_seconds
         self.start_cpu = self.cpu()
         self.commands = []
+        self.child_limits = []
         self.label, self.cpu_seconds = label, cpu_seconds
 
     @staticmethod
@@ -62,6 +64,29 @@ def sha(path):
     with Path(path).open('rb') as handle:
         for block in iter(lambda:handle.read(1<<20),b''):result.update(block)
     return result.hexdigest()
+
+def _read_child_limits(path,requested):
+    """Read a bounded launcher's actual-cap receipt, including failed commands."""
+    import json
+    if not path.is_file() or not 0<path.stat().st_size<=4096:
+        raise ValueError('Reference launcher did not provide bounded actual-limit telemetry')
+    actual=json.loads(path.read_bytes())
+    names=('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','OMP_THREAD_LIMIT')
+    if (not isinstance(actual,dict) or actual.get('schema')!=1
+            or actual.get('stage')!='limits-applied-before-author-exec'
+            or type(actual.get('pid')) is not int or actual['pid']<1
+            or not isinstance(actual.get('affinity'),list) or len(actual['affinity'])!=1
+            or type(actual['affinity'][0]) is not int or actual['affinity'][0]<0
+            or actual.get('thread_env')!={name:'1' for name in names}
+            or not isinstance(actual.get('limits'),dict) or set(actual['limits'])!=set(requested)):
+        raise ValueError('Reference launcher actual-limit telemetry identity is invalid')
+    for name,maximum in requested.items():
+        pair=actual['limits'][name]
+        if (not isinstance(pair,list) or len(pair)!=2 or any(type(value) is not int for value in pair)
+                or not 0<pair[0]==pair[1]<=maximum):
+            raise ValueError('Reference launcher actual resource cap exceeds request')
+    return actual
+
 
 @dataclass(frozen=True)
 class ReferenceRuntime:
@@ -123,27 +148,42 @@ class ReferenceRuntime:
         file_limit=min(p.max_stream_bytes,int(file_limit))
         if file_limit<1:raise MemoryError(p.label+' stream/disk allowance exhausted')
         file_limit=max(64<<10,file_limit)
-        def child_limits():
-            os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-            for what,requested in ((resource.RLIMIT_AS,p.child_address_space_bytes),(resource.RLIMIT_CPU,cpu),(resource.RLIMIT_FSIZE,file_limit)):
-                _,hard=resource.getrlimit(what);value=requested if hard==resource.RLIM_INFINITY else min(requested,hard)
-                resource.setrlimit(what,(value,value))
         env=dict(os.environ)
         for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMBA_NUM_THREADS','OMP_THREAD_LIMIT'):env[name]='1'
         log=Path(directory)/'author.log'
         if log.exists():raise ValueError(p.label+' log path must be fresh')
-        budget.commands.append([str(a) for a in command]);started=time.monotonic()
+        author_argv=[str(a) for a in command]
+        if not author_argv or not author_argv[0] or any('\0' in item for item in author_argv):
+            raise ValueError(p.label+' author command must contain valid literal arguments')
+        budget.commands.append(author_argv)
+        launcher=Path(__file__).with_name('reference_exec.py').resolve(strict=True)
+        fd,receipt=tempfile.mkstemp(prefix='author-limits-',suffix='.json',dir=directory)
+        os.close(fd);receipt=Path(receipt).resolve()
+        env['TRAJECTORY_REFERENCE_LIMITS_PATH']=str(receipt)
+        command=[sys.executable,'-S',str(launcher),str(p.child_address_space_bytes),str(cpu),str(file_limit),'--',*author_argv]
+        requested=dict(address_space_bytes=p.child_address_space_bytes,cpu_seconds=cpu,file_size_bytes=file_limit)
+        observation=dict(command_index=len(budget.commands)-1,requested=requested,known=False,actual=None,reason='launcher receipt missing')
+        started=time.monotonic()
         try:
             with log.open('xb') as handle:
-                run=subprocess.run([str(a) for a in command],cwd=directory,env=env,stdin=subprocess.DEVNULL,stdout=handle,stderr=subprocess.STDOUT,timeout=wall,preexec_fn=child_limits,check=False)
+                run=subprocess.run(command,cwd=directory,env=env,stdin=subprocess.DEVNULL,stdout=handle,stderr=subprocess.STDOUT,timeout=wall,check=False)
             elapsed=time.monotonic()-started
             if run.returncode:
                 with log.open('rb') as handle:
                     handle.seek(max(0,log.stat().st_size-2048));reason=handle.read(2048).decode(errors='replace')
                 raise RuntimeError(f'{p.label} author executable exited {run.returncode}: {reason}')
+            actual=_read_child_limits(receipt,requested)
+            observation.update(known=True,actual=actual,reason=None)
             if sum(q.stat().st_size for q in Path(directory).iterdir() if q.is_file())>p.max_transient_bytes:
                 raise MemoryError(p.label+' temporary files exceed '+str(p.max_transient_bytes//(1<<20))+' MiB')
             budget.remaining();return elapsed
         except subprocess.TimeoutExpired as error:
             raise TimeoutError(p.label+' author command exceeded whole-candidate wall deadline') from error
-        finally:log.unlink(missing_ok=True)
+        finally:
+            if not observation['known']:
+                try:observation.update(known=True,actual=_read_child_limits(receipt,requested),reason=None)
+                except (OSError,ValueError,TypeError,KeyError) as error:
+                    observation['reason']=type(error).__name__+': '+str(error)
+            budget.child_limits.append(observation)
+            receipt.unlink(missing_ok=True)
+            log.unlink(missing_ok=True)

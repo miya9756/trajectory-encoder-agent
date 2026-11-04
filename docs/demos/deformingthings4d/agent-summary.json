@@ -1,0 +1,215 @@
+{
+  "details": "summary.json",
+  "draco_supplement": [
+    {
+      "bytes": 11855603,
+      "decode_seconds": 1.6315022655762732,
+      "encode_seconds": 8.863315456081182,
+      "epsilon_ratio": 0.0001,
+      "max_over_epsilon": 0.9610473827187704,
+      "rms_percent_D0": 0.004773824308243993
+    },
+    {
+      "bytes": 9859969,
+      "decode_seconds": 1.6378121608868241,
+      "encode_seconds": 8.881142169237137,
+      "epsilon_ratio": 0.0005,
+      "max_over_epsilon": 0.9483246978501172,
+      "rms_percent_D0": 0.02097015227544134
+    },
+    {
+      "bytes": 8955455,
+      "decode_seconds": 1.6364510674029589,
+      "encode_seconds": 8.705967834219337,
+      "epsilon_ratio": 0.001,
+      "max_over_epsilon": 0.9489655443976214,
+      "rms_percent_D0": 0.04194388325287679
+    }
+  ],
+  "evidence": "evidence/manifest.json",
+  "frozen_plan_sha256": "566937780a061b6c0678780896c7d501fdbb569da6bc2ebcf6424c848e677a5e",
+  "indexed_container": [
+    {
+      "bytes": 2983222,
+      "decode_seconds": 1.1162096909247339,
+      "encode_seconds": 34.295037033967674,
+      "mean_query_ms": 97.9391490885367,
+      "method": "sequence-b64"
+    },
+    {
+      "bytes": 2605513,
+      "decode_seconds": 0.6750666107982397,
+      "encode_seconds": 21.813720839098096,
+      "mean_query_ms": 109.31945604582627,
+      "method": "sequence-whole"
+    }
+  ],
+  "middle_bound": [
+    {
+      "bytes": 5380747,
+      "decode_seconds": 0.6986938836053014,
+      "encode_seconds": 5.488338883500546,
+      "max_over_epsilon": 0.9218442306901641,
+      "method": "hrtc",
+      "rms_percent_D0": 0.018704138373392427
+    },
+    {
+      "bytes": 2539104,
+      "decode_seconds": 0.6311281644739211,
+      "encode_seconds": 6.8599891141057014,
+      "max_over_epsilon": 0.9978208349253036,
+      "method": "mdz",
+      "rms_percent_D0": 0.028148530566814167
+    },
+    {
+      "bytes": 2693670,
+      "decode_seconds": 0.789826619438827,
+      "encode_seconds": 6.83349112700671,
+      "max_over_epsilon": 0.9959248625608168,
+      "method": "mdz-combined",
+      "rms_percent_D0": 0.02859495293117885
+    },
+    {
+      "bytes": 2921134,
+      "decode_seconds": 0.7493726778775454,
+      "encode_seconds": 6.589339568745345,
+      "max_over_epsilon": 0.9937027136188786,
+      "method": "mdz-lattice",
+      "rms_percent_D0": 0.028599901285840612
+    },
+    {
+      "bytes": 2413494,
+      "decode_seconds": 0.65042176656425,
+      "encode_seconds": 7.027317781932652,
+      "max_over_epsilon": 0.9973256311289307,
+      "method": "mdz-morton",
+      "rms_percent_D0": 0.02813543962072906
+    },
+    {
+      "bytes": 8605804,
+      "decode_seconds": 7.738064408767968,
+      "encode_seconds": 30.726947369985282,
+      "max_over_epsilon": 0.9992667908374601,
+      "method": "mixpiece",
+      "rms_percent_D0": 0.027932759794299655
+    },
+    {
+      "bytes": 4570434,
+      "decode_seconds": 0.8768642907962203,
+      "encode_seconds": 17.625812971498817,
+      "max_over_epsilon": 0.9999961700723834,
+      "method": "native-auto",
+      "rms_percent_D0": 0.02189909070575659
+    },
+    {
+      "bytes": 4044387,
+      "decode_seconds": 1.151269739959389,
+      "encode_seconds": 18.606428154278547,
+      "max_over_epsilon": 0.9999961700723834,
+      "method": "native-bitplanes",
+      "rms_percent_D0": 0.02189909070575659
+    },
+    {
+      "bytes": 4822645,
+      "decode_seconds": 0.49410179909318686,
+      "encode_seconds": 3.714224527589977,
+      "max_over_epsilon": 0.9986145203149048,
+      "method": "pfpl",
+      "rms_percent_D0": 0.0288596735301886
+    },
+    {
+      "bytes": 2360344,
+      "decode_seconds": 0.6532144146040082,
+      "encode_seconds": 20.771733563393354,
+      "max_over_epsilon": 0.9978208349253036,
+      "method": "selector-four",
+      "rms_percent_D0": 0.028148023898356453
+    },
+    {
+      "bytes": 3764345,
+      "decode_seconds": 1.1790855736471713,
+      "encode_seconds": 5.74337596911937,
+      "max_over_epsilon": 0.9659186216770068,
+      "method": "sperr",
+      "rms_percent_D0": 0.017145659691019464
+    },
+    {
+      "bytes": 3278802,
+      "decode_seconds": 1.205479931551963,
+      "encode_seconds": 9.182691712863743,
+      "max_over_epsilon": 0.9149845579382216,
+      "method": "sperr-lattice",
+      "rms_percent_D0": 0.016792716458921435
+    }
+  ],
+  "primary_cases": 216,
+  "primary_catalogue_envelope": [
+    {
+      "attempted_method_cases": 72,
+      "best_passing_complete_bytes": 3655408,
+      "envelope_complete": true,
+      "epsilon_ratio": 0.0001,
+      "failed_method_cases": 0,
+      "fields": 6,
+      "missing_method_cases": 0,
+      "passing_method_cases": 72,
+      "representative_winner_counts": {
+        "hrtc": 1,
+        "mdz": 1,
+        "mdz-morton": 4
+      },
+      "selector_byte_regret": 5906,
+      "selector_byte_regret_percent": 0.1615688317145446,
+      "selector_comparison_complete": true,
+      "selector_complete_bytes": 3661314,
+      "selector_passing_fields": 6,
+      "tie_rule": "Alphabetically first tied method for counts; every tie is retained per case"
+    },
+    {
+      "attempted_method_cases": 72,
+      "best_passing_complete_bytes": 2346296,
+      "envelope_complete": true,
+      "epsilon_ratio": 0.0005,
+      "failed_method_cases": 0,
+      "fields": 6,
+      "missing_method_cases": 0,
+      "passing_method_cases": 72,
+      "representative_winner_counts": {
+        "hrtc": 1,
+        "mdz": 2,
+        "mdz-morton": 3
+      },
+      "selector_byte_regret": 14048,
+      "selector_byte_regret_percent": 0.5987309359091948,
+      "selector_comparison_complete": true,
+      "selector_complete_bytes": 2360344,
+      "selector_passing_fields": 6,
+      "tie_rule": "Alphabetically first tied method for counts; every tie is retained per case"
+    },
+    {
+      "attempted_method_cases": 72,
+      "best_passing_complete_bytes": 1914294,
+      "envelope_complete": true,
+      "epsilon_ratio": 0.001,
+      "failed_method_cases": 0,
+      "fields": 6,
+      "missing_method_cases": 0,
+      "passing_method_cases": 72,
+      "representative_winner_counts": {
+        "hrtc": 1,
+        "mdz-morton": 5
+      },
+      "selector_byte_regret": 13250,
+      "selector_byte_regret_percent": 0.6921611831829385,
+      "selector_comparison_complete": true,
+      "selector_complete_bytes": 1927544,
+      "selector_passing_fields": 6,
+      "tie_rule": "Alphabetically first tied method for counts; every tie is retained per case"
+    }
+  ],
+  "report": "README.md",
+  "schema": 1,
+  "scope": "Six fresh DT4D fields selected from metadata before geometry decoding; frozen prior profiles, no retuning; every original vertex/frame retained",
+  "sequence_cases": 36,
+  "timing_note": "Indexed-container wrapper/file timings and unified in-memory API timings have different charged work; compare within each table"
+}

@@ -1,0 +1,40 @@
+{
+  "aggregate_metadata_input_bytes": 2967556,
+  "external_dependencies": "Pinned Draco binary remains external; portable source/build/license provenance is preserved; no data calibration was performed.",
+  "files": {
+    "configuration.zip": {
+      "files": 21,
+      "path": "configuration.zip",
+      "sha256": "525ba94f41a15a1962ba7d8987fdab8f481844adb951467444d4789565c1dccf",
+      "uncompressed_input_bytes": 511349
+    },
+    "phase-records.zip": {
+      "files": 180,
+      "path": "phase-records.zip",
+      "sha256": "847021c3c7d77c5f46d33e69cfa39852162a8ef44d28b4601832450219666594",
+      "uncompressed_input_bytes": 1840620
+    },
+    "protocol.json": {
+      "path": "protocol.json.gz",
+      "stored_sha256": "496944f5a1de768e3e020ae67d23d1e35074aeccbc060043166b03f2fc246c00",
+      "uncompressed_sha256": "69e33f2c571be00e7f67f98f6ec785d728f43349bb8ff35fd0b064b6fbcdecb1"
+    },
+    "report.json": {
+      "path": "report.json.gz",
+      "stored_sha256": "48c4ab8e0687b8f46d3b7a82912a211847ae8e0eab0dfb6f68e21ae8e67a6c5c",
+      "uncompressed_sha256": "63b1bacfc6932938b5d2843f7f70edc60057cb6195cc599632be114b2aba2394"
+    },
+    "source": {
+      "path": "measured-source.zip",
+      "sha256": "97372b467110f221bb9f34aee2ea825d3f21ffcdbd1207abbc86981ac0ba748e"
+    }
+  },
+  "limits": {
+    "metadata_input_bytes": 67108864,
+    "phase_file_bytes": 16777216,
+    "phase_files": 10000,
+    "source_uncompressed_bytes": 33554432,
+    "source_zip_bytes": 8388608
+  },
+  "schema": 1
+}

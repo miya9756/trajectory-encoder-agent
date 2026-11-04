@@ -92,6 +92,8 @@ Its renderer performs strict metadata validation and runs no codecs. The [execut
 
 The [performance validation record](validation/performance/review.json) retains 169 passing unit/regression checks, all 234 measured cases, bounded process logs and a metadata-only replay of the bundled baseline/current/ablation evidence. Earlier unified evidence files remain byte-identical.
 
+The [fresh mesh-sequence evaluation](../demos/deformingthings4d/README.md) measures the frozen twelve-method portfolio on six new complete animation fields, indexed whole-file versus 64-frame blocks, and a separate static per-frame Draco reference. Its [reproduction guide](../demos/deformingthings4d/reproduce.md) describes the input/source freeze and metadata-only report rebuild. All 270 planned cases passed. The [validation record](validation/mesh-sequence-round/review.json) retains 705 passing checks, seven optional skips and bounded process logs, counting each distinct test once across the full suite and final metadata follow-up. Two localhost fixtures initially encountered sandbox socket restrictions; their unchanged module passed with loopback permitted, and both attempts remain recorded.
+
 ## Build the local/offline viewers
 
 ```bash
