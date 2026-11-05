@@ -1,0 +1,10 @@
+test_independent_blocks_and_parallel_packet_identity (test_spatial_anchors.SpatialAnchorContracts.test_independent_blocks_and_parallel_packet_identity) ... TBB Warning: The number of workers is currently limited to 0. The request for 1 workers is ignored. Further requests for more workers will be silently ignored until the limit changes.
+
+ok
+test_one_and_eight_threads_have_identical_records (test_control_field.ControlFieldContracts.test_one_and_eight_threads_have_identical_records) ... ok
+test_one_and_eight_threads_produce_identical_packets (test_spatial_basis.SpatialBasisContracts.test_one_and_eight_threads_produce_identical_packets) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.228s
+
+OK

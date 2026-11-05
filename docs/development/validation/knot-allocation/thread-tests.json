@@ -1,0 +1,18 @@
+{
+  "cpu_seconds": 0.497285,
+  "elapsed_seconds": 0.45890143094584346,
+  "errors": 0,
+  "failures": 0,
+  "max_individual_process_rss_mib": 197.81640625,
+  "max_numba_worker_threads": 8,
+  "numerical_libraries_threads": 1,
+  "one_cpu": true,
+  "reason": "Explicit thread-identity tests require Numba maximum >=8; full-suite maximum1 prevented requested alternate path",
+  "skipped": 0,
+  "test_names": [
+    "test_spatial_anchors.SpatialAnchorContracts.test_independent_blocks_and_parallel_packet_identity",
+    "test_control_field.ControlFieldContracts.test_one_and_eight_threads_have_identical_records",
+    "test_spatial_basis.SpatialBasisContracts.test_one_and_eight_threads_produce_identical_packets"
+  ],
+  "tests": 3
+}

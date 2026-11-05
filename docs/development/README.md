@@ -141,6 +141,8 @@ Each measured code version is retained in its report's source ZIP. The current p
 
 ## CI configuration
 
+The [knot-allocation validation record](validation/knot-allocation/review.json) preserves the 162-case matched SplineOP/native comparison, independent metadata review and 836 distinct regression checks (828 pass, eight optional skips). The first suite launcher had an import-path error; a later single-worker configuration conflicted with three explicit thread-identity tests. Original diagnostics and the successful one-CPU, multiworker identity rerun are retained. The [study guide](../benchmarks/knot-allocation/README.md) links the mathematical report, provenance and metadata-only figure builder. Existing production numerical modules and earlier measured reports are unchanged.
+
 The supplied [GitLab CI configuration](../../.gitlab-ci.yml) runs Python contracts and browser tests, then builds the static viewers as downloadable artifacts. The repository does not currently contain a GitHub Actions workflow; pushing to GitHub alone does not run the GitLab configuration there.
 
 ## Source provenance and agent use

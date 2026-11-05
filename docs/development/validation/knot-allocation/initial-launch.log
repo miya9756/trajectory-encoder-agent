@@ -1,0 +1,1592 @@
+test_academic_hpez (unittest.loader._FailedTest.test_academic_hpez) ... ERROR
+test_all_invalid_field_accepts_explicit_drop_budget_without_loss (test_agent_cli.AgentCLIContracts.test_all_invalid_field_accepts_explicit_drop_budget_without_loss) ... ERROR
+test_archive_cannot_collide_with_generated_artifacts (test_agent_cli.AgentCLIContracts.test_archive_cannot_collide_with_generated_artifacts) ... ok
+test_candidate_wall_signal_is_not_swallowed_as_a_failed_trial (test_agent_cli.AgentCLIContracts.test_candidate_wall_signal_is_not_swallowed_as_a_failed_trial) ... ok
+test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch (test_agent_cli.AgentCLIContracts.test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch) ... ERROR
+test_fingerprinted_times_are_the_times_used_in_report (test_agent_cli.AgentCLIContracts.test_fingerprinted_times_are_the_times_used_in_report) ... ok
+test_inspect_needs_no_epsilon_and_reports_fingerprinted_tiles (test_agent_cli.AgentCLIContracts.test_inspect_needs_no_epsilon_and_reports_fingerprinted_tiles) ... ok
+test_invalid_limits_and_workspace_fail_without_publishing (test_agent_cli.AgentCLIContracts.test_invalid_limits_and_workspace_fail_without_publishing) ... ok
+test_lazy_public_api_exports_and_measured_plan (test_agent_cli.AgentCLIContracts.test_lazy_public_api_exports_and_measured_plan) ... ok
+test_nonfinite_visible_position_outside_pilot_cannot_publish_archive (test_agent_cli.AgentCLIContracts.test_nonfinite_visible_position_outside_pilot_cannot_publish_archive) ... ok
+test_pilot_cache_and_ledger_bounds_are_forwarded (test_agent_cli.AgentCLIContracts.test_pilot_cache_and_ledger_bounds_are_forwarded) ... ok
+test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection (test_agent_cli.AgentCLIContracts.test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection) ... ok
+test_publication_race_preserves_other_writers_output (test_agent_cli.AgentCLIContracts.test_publication_race_preserves_other_writers_output) ... ok
+test_retargeted_input_symlink_cannot_change_fingerprinted_source (test_agent_cli.AgentCLIContracts.test_retargeted_input_symlink_cannot_change_fingerprinted_source) ... ERROR
+test_select_saves_passing_complete_packet_evidence (test_agent_cli.AgentCLIContracts.test_select_saves_passing_complete_packet_evidence) ... ok
+test_sources_existing_outputs_and_run_directories_are_protected (test_agent_cli.AgentCLIContracts.test_sources_existing_outputs_and_run_directories_are_protected) ... ok
+test_stream_reader_initialization_failure_cleans_own_partial (test_agent_cli.AgentCLIContracts.test_stream_reader_initialization_failure_cleans_own_partial) ... ok
+test_agent_selection (unittest.loader._FailedTest.test_agent_selection) ... ERROR
+test_archive_cli (unittest.loader._FailedTest.test_archive_cli) ... ERROR
+test_archive_dispatch (unittest.loader._FailedTest.test_archive_dispatch) ... ERROR
+test_archive_envelope (unittest.loader._FailedTest.test_archive_envelope) ... ERROR
+test_bbsolver_reference (unittest.loader._FailedTest.test_bbsolver_reference) ... ERROR
+test_bitplane_api (unittest.loader._FailedTest.test_bitplane_api) ... ERROR
+test_bitplane_browser (unittest.loader._FailedTest.test_bitplane_browser) ... ERROR
+test_browser_codec (unittest.loader._FailedTest.test_browser_codec) ... ERROR
+test_capabilities (unittest.loader._FailedTest.test_capabilities) ... ERROR
+test_changed_cap_and_repo_local_data_dir_are_rejected (test_cloth_data_prepare.ClothPreparationContracts.test_changed_cap_and_repo_local_data_dir_are_rejected) ... ok
+test_failed_transfer_keeps_charges_and_only_matching_resume_is_allowed (test_cloth_data_prepare.ClothPreparationContracts.test_failed_transfer_keeps_charges_and_only_matching_resume_is_allowed) ... {"prepared": "garment_anim_all__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 3292}
+{"prepared": "garment_anim_all__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 5487}
+{"prepared": "garment_anim_all__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 7682}
+{"prepared": "grasp_all_case1__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 9877}
+{"prepared": "grasp_all_case1__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 12072}
+{"prepared": "grasp_all_case1__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 14267}
+{"prepared": "collision_all_static_1k__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 16462}
+{"prepared": "collision_all_static_1k__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 18657}
+{"prepared": "collision_all_static_1k__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 20852}
+{"status": "complete", "samples": 9, "npz_bytes": 19755, "total_downloaded_body_bytes": 20852, "actual_new_download_bytes": 19755, "charged_metadata_snapshot_bytes": 123, "charged_download_bytes": 20975, "manifest": "/tmp/cloth-prepare-test-4cy9xamf/data/manifest.json"}
+ok
+test_fresh_bootstrap_uses_no_network_and_resume_is_explicit (test_cloth_data_prepare.ClothPreparationContracts.test_fresh_bootstrap_uses_no_network_and_resume_is_explicit) ... ok
+test_mock_download_prepares_all_frames_and_verify_is_read_only (test_cloth_data_prepare.ClothPreparationContracts.test_mock_download_prepares_all_frames_and_verify_is_read_only) ... {"prepared": "garment_anim_all__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 2195}
+{"prepared": "garment_anim_all__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 4390}
+{"prepared": "garment_anim_all__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 6585}
+{"prepared": "grasp_all_case1__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 8780}
+{"prepared": "grasp_all_case1__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 10975}
+{"prepared": "grasp_all_case1__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 13170}
+{"prepared": "collision_all_static_1k__sim_00000", "split": "calibration", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 15365}
+{"prepared": "collision_all_static_1k__sim_00001", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 17560}
+{"prepared": "collision_all_static_1k__sim_00002", "split": "evaluation", "shape": [4, 240, 3], "faces": 2, "downloaded_total": 19755}
+{"status": "complete", "samples": 9, "npz_bytes": 19755, "total_downloaded_body_bytes": 19755, "actual_new_download_bytes": 19755, "charged_metadata_snapshot_bytes": 123, "charged_download_bytes": 19878, "manifest": "/tmp/cloth-prepare-test-gs12n8qs/data/manifest.json"}
+ok
+test_packaged_recipe_is_complete_and_within_the_fixed_cap (test_cloth_data_prepare.ClothPreparationContracts.test_packaged_recipe_is_complete_and_within_the_fixed_cap) ... ok
+test_cloth_mesh_benchmark (unittest.loader._FailedTest.test_cloth_mesh_benchmark) ... ERROR
+test_build_copies_only_verified_snapshot_and_hashes_it_when_supplied (test_cloth_report.ClothReportSnapshot.test_build_copies_only_verified_snapshot_and_hashes_it_when_supplied) ... ok
+test_compressed_and_expanded_caps_are_checked (test_cloth_report.ClothReportSnapshot.test_compressed_and_expanded_caps_are_checked) ... ok
+test_duplicate_and_unsafe_paths_are_rejected (test_cloth_report.ClothReportSnapshot.test_duplicate_and_unsafe_paths_are_rejected) ... ok
+test_exact_snapshot_returns_the_verified_original_bytes (test_cloth_report.ClothReportSnapshot.test_exact_snapshot_returns_the_verified_original_bytes) ... ok
+test_html_and_tex_snapshot_links_and_rebuild_flag_are_optional (test_cloth_report.ClothReportSnapshot.test_html_and_tex_snapshot_links_and_rebuild_flag_are_optional) ... ok
+test_missing_file_and_missing_extra_or_changed_members_are_rejected (test_cloth_report.ClothReportSnapshot.test_missing_file_and_missing_extra_or_changed_members_are_rejected) ... ok
+test_component_policy (unittest.loader._FailedTest.test_component_policy) ... ERROR
+test_component_study (unittest.loader._FailedTest.test_component_study) ... ERROR
+test_control_field (unittest.loader._FailedTest.test_control_field) ... ERROR
+test_draco_reference (unittest.loader._FailedTest.test_draco_reference) ... ERROR
+test_dt4d_data (unittest.loader._FailedTest.test_dt4d_data) ... ERROR
+test_dt4d_report (unittest.loader._FailedTest.test_dt4d_report) ... ERROR
+test_dt4d_sequence (unittest.loader._FailedTest.test_dt4d_sequence) ... ERROR
+test_dt4d_study (unittest.loader._FailedTest.test_dt4d_study) ... ERROR
+test_framing_study (unittest.loader._FailedTest.test_framing_study) ... ERROR
+test_greedy_descending (unittest.loader._FailedTest.test_greedy_descending) ... ERROR
+test_grouped_sparse (unittest.loader._FailedTest.test_grouped_sparse) ... ERROR
+test_missing_or_inconsistent_measurement_is_rejected (test_growfields_build.GrowBuild.test_missing_or_inconsistent_measurement_is_rejected) ... ok
+test_offline_comparison_embeds_true_bundles_and_module (test_growfields_build.GrowBuild.test_offline_comparison_embeds_true_bundles_and_module) ... ok
+test_playback_only_excludes_raw_reference (test_growfields_build.GrowBuild.test_playback_only_excludes_raw_reference) ... ok
+test_sources_and_ancestors_are_protected (test_growfields_build.GrowBuild.test_sources_and_ancestors_are_protected) ... ok
+test_complete_byte_decomposition_and_crc_check (test_growfields_framing.FramingAnalysisContracts.test_complete_byte_decomposition_and_crc_check) ... ok
+test_compressed_payload_is_opaque_and_not_decompressed (test_growfields_framing.FramingAnalysisContracts.test_compressed_payload_is_opaque_and_not_decompressed) ... ok
+test_descriptor_dtypes_offsets_and_raw_lengths_are_checked (test_growfields_framing.FramingAnalysisContracts.test_descriptor_dtypes_offsets_and_raw_lengths_are_checked) ... ok
+test_first_accepted_hash_is_pinned_and_variable_repetitions_stay_visible (test_growfields_framing.FramingAnalysisContracts.test_first_accepted_hash_is_pinned_and_variable_repetitions_stay_visible) ... ok
+test_growfields_study (unittest.loader._FailedTest.test_growfields_study) ... ERROR
+test_hpez_reference (unittest.loader._FailedTest.test_hpez_reference) ... ERROR
+test_hrtc_reference (unittest.loader._FailedTest.test_hrtc_reference) ... ERROR
+test_knot_allocation (unittest.loader._FailedTest.test_knot_allocation) ... ERROR
+test_knot_comparison (unittest.loader._FailedTest.test_knot_comparison) ... ERROR
+test_knot_paths (unittest.loader._FailedTest.test_knot_paths) ... ERROR
+test_caps_and_failure_totals_cannot_be_rewritten (test_matched_report.MatchedReportContracts.test_caps_and_failure_totals_cannot_be_rewritten) ... ok
+test_complete_matrix_and_pooled_source_weights (test_matched_report.MatchedReportContracts.test_complete_matrix_and_pooled_source_weights) ... ok
+test_complete_plan_cannot_repeat_or_omit_a_case (test_matched_report.MatchedReportContracts.test_complete_plan_cannot_repeat_or_omit_a_case) ... ok
+test_failed_candidate_cannot_advertise_partial_bytes (test_matched_report.MatchedReportContracts.test_failed_candidate_cannot_advertise_partial_bytes) ... ok
+test_self_consistent_hash_does_not_allow_larger_error (test_matched_report.MatchedReportContracts.test_self_consistent_hash_does_not_allow_larger_error) ... ok
+test_valid_nondeterministic_author_packets_remain_visible (test_matched_report.MatchedReportContracts.test_valid_nondeterministic_author_packets_remain_visible) ... ok
+test_visibility_identity_and_source_free_timing_are_mandatory (test_matched_report.MatchedReportContracts.test_visibility_identity_and_source_free_timing_are_mandatory) ... ok
+test_matched_study (unittest.loader._FailedTest.test_matched_study) ... ERROR
+test_all_methods_keep_only_the_declared_middle_mesh_bound (test_matched_three_plot.MatchedFigureContracts.test_all_methods_keep_only_the_declared_middle_mesh_bound) ... ok
+test_byte_ranges_are_descriptive_and_must_contain_the_first_accepted_size (test_matched_three_plot.MatchedFigureContracts.test_byte_ranges_are_descriptive_and_must_contain_the_first_accepted_size) ... ok
+test_failed_cases_remain_visible_as_failures_without_size_or_time_credit (test_matched_three_plot.MatchedFigureContracts.test_failed_cases_remain_visible_as_failures_without_size_or_time_credit) ... ok
+test_partial_studies_historical_rows_and_transport_points_are_rejected (test_matched_three_plot.MatchedFigureContracts.test_partial_studies_historical_rows_and_transport_points_are_rejected) ... ok
+test_mdz_byte_bounds (unittest.loader._FailedTest.test_mdz_byte_bounds) ... ERROR
+test_mdz_execution (unittest.loader._FailedTest.test_mdz_execution) ... ERROR
+test_mdz_model_layouts (unittest.loader._FailedTest.test_mdz_model_layouts) ... ERROR
+test_mdz_models (unittest.loader._FailedTest.test_mdz_models) ... ERROR
+test_mdz_ordered (unittest.loader._FailedTest.test_mdz_ordered) ... ERROR
+test_mdz_ordered_models (unittest.loader._FailedTest.test_mdz_ordered_models) ... ERROR
+test_mdz_pipeline (unittest.loader._FailedTest.test_mdz_pipeline) ... ERROR
+test_mdz_reference (unittest.loader._FailedTest.test_mdz_reference) ... ERROR
+test_mesh_agent (unittest.loader._FailedTest.test_mesh_agent) ... ERROR
+test_mesh_archive (unittest.loader._FailedTest.test_mesh_archive) ... ERROR
+test_mesh_graph (unittest.loader._FailedTest.test_mesh_graph) ... ERROR
+test_mesh_metrics (unittest.loader._FailedTest.test_mesh_metrics) ... ERROR
+test_mesh_preflight (unittest.loader._FailedTest.test_mesh_preflight) ... ERROR
+test_mesh_sequence (unittest.loader._FailedTest.test_mesh_sequence) ... ERROR
+test_mesh_sequence_agent (unittest.loader._FailedTest.test_mesh_sequence_agent) ... ERROR
+test_mixpiece_reference (unittest.loader._FailedTest.test_mixpiece_reference) ... ERROR
+test_motion_model_layouts (unittest.loader._FailedTest.test_motion_model_layouts) ... ERROR
+test_npy_io (unittest.loader._FailedTest.test_npy_io) ... ERROR
+test_observed_reference (unittest.loader._FailedTest.test_observed_reference) ... ERROR
+test_absent_counters_remain_unknown_and_cache_peak_is_not_summed (test_performance_report.PerformanceReport.test_absent_counters_remain_unknown_and_cache_peak_is_not_summed) ... ok
+test_compact_projection_is_small_and_omits_repetitions (test_performance_report.PerformanceReport.test_compact_projection_is_small_and_omits_repetitions) ... ok
+test_complete_matching_scope_and_speedup_orientation (test_performance_report.PerformanceReport.test_complete_matching_scope_and_speedup_orientation) ... ok
+test_different_decode_and_size_are_reported_without_substitution (test_performance_report.PerformanceReport.test_different_decode_and_size_are_reported_without_substitution) ... ok
+test_different_valid_packet_is_evidence_not_an_invalid_study (test_performance_report.PerformanceReport.test_different_valid_packet_is_evidence_not_an_invalid_study) ... ok
+test_frozen_data_profiles_host_and_budget_cannot_drift (test_performance_report.PerformanceReport.test_frozen_data_profiles_host_and_budget_cannot_drift) ... ok
+test_missing_case_or_repetition_cannot_supply_a_complete_comparison (test_performance_report.PerformanceReport.test_missing_case_or_repetition_cannot_supply_a_complete_comparison) ... ok
+test_reuse_ablation_rejects_source_and_other_option_changes (test_performance_report.PerformanceReport.test_reuse_ablation_rejects_source_and_other_option_changes) ... ok
+test_written_report_leads_with_observed_outcome_and_timing_limits (test_performance_report.PerformanceReport.test_written_report_leads_with_observed_outcome_and_timing_limits) ... ok
+test_performance_study (unittest.loader._FailedTest.test_performance_study) ... ERROR
+test_pfpl_reference (unittest.loader._FailedTest.test_pfpl_reference) ... ERROR
+test_bad_demo_is_rejected_before_output_creation (test_player_build.PlayerBuild.test_bad_demo_is_rejected_before_output_creation) ... ok
+test_embedded_preview_and_standalone_are_identical (test_player_build.PlayerBuild.test_embedded_preview_and_standalone_are_identical) ... ok
+test_inline_module_and_css_are_offline_and_repeatable (test_player_build.PlayerBuild.test_inline_module_and_css_are_offline_and_repeatable) ... ok
+test_missing_module_is_rejected (test_player_build.PlayerBuild.test_missing_module_is_rejected) ... ok
+test_source_and_ancestor_outputs_are_protected (test_player_build.PlayerBuild.test_source_and_ancestor_outputs_are_protected) ... ok
+test_reference_exec (unittest.loader._FailedTest.test_reference_exec) ... ERROR
+test_rigid_groups (unittest.loader._FailedTest.test_rigid_groups) ... ERROR
+test_round2_codecs (unittest.loader._FailedTest.test_round2_codecs) ... ERROR
+test_round2_knots (unittest.loader._FailedTest.test_round2_knots) ... ERROR
+test_search_dedup (unittest.loader._FailedTest.test_search_dedup) ... ERROR
+test_selector_cost_report (unittest.loader._FailedTest.test_selector_cost_report) ... ERROR
+test_selector_cost_study (unittest.loader._FailedTest.test_selector_cost_study) ... ERROR
+test_selector_dominance (unittest.loader._FailedTest.test_selector_dominance) ... ERROR
+test_shared_contracts (unittest.loader._FailedTest.test_shared_contracts) ... ERROR
+test_shared_runtime (unittest.loader._FailedTest.test_shared_runtime) ... ERROR
+test_shared_transport (unittest.loader._FailedTest.test_shared_transport) ... ERROR
+test_spatial_anchors (unittest.loader._FailedTest.test_spatial_anchors) ... ERROR
+test_spatial_basis (unittest.loader._FailedTest.test_spatial_basis) ... ERROR
+test_spatiotemporal_api (unittest.loader._FailedTest.test_spatiotemporal_api) ... ERROR
+test_spatiotemporal_contracts (unittest.loader._FailedTest.test_spatiotemporal_contracts) ... ERROR
+test_spatiotemporal_data (unittest.loader._FailedTest.test_spatiotemporal_data) ... ERROR
+test_spatiotemporal_harness (unittest.loader._FailedTest.test_spatiotemporal_harness) ... ERROR
+test_spatiotemporal_report (unittest.loader._FailedTest.test_spatiotemporal_report) ... ERROR
+test_sperr_models (unittest.loader._FailedTest.test_sperr_models) ... ERROR
+test_sperr_reference (unittest.loader._FailedTest.test_sperr_reference) ... ERROR
+test_splineop_reference (unittest.loader._FailedTest.test_splineop_reference) ... ERROR
+test_temporal_bitplanes (unittest.loader._FailedTest.test_temporal_bitplanes) ... ERROR
+test_temporal_factorial (unittest.loader._FailedTest.test_temporal_factorial) ... ERROR
+test_temporal_layout (unittest.loader._FailedTest.test_temporal_layout) ... ERROR
+test_temporal_paths (unittest.loader._FailedTest.test_temporal_paths) ... ERROR
+test_trajectory_analysis (unittest.loader._FailedTest.test_trajectory_analysis) ... ERROR
+test_trajectory_api (unittest.loader._FailedTest.test_trajectory_api) ... ERROR
+test_trajectory_baseline_runner (unittest.loader._FailedTest.test_trajectory_baseline_runner) ... ERROR
+test_trajectory_cli (unittest.loader._FailedTest.test_trajectory_cli) ... ERROR
+test_trajectory_coverage (unittest.loader._FailedTest.test_trajectory_coverage) ... ERROR
+test_trajectory_datasets (unittest.loader._FailedTest.test_trajectory_datasets) ... ERROR
+test_trajectory_ordering (unittest.loader._FailedTest.test_trajectory_ordering) ... ERROR
+test_trajectory_player (unittest.loader._FailedTest.test_trajectory_player) ... ERROR
+test_trajectory_predictive_extra (unittest.loader._FailedTest.test_trajectory_predictive_extra) ... ERROR
+test_trajectory_safety (unittest.loader._FailedTest.test_trajectory_safety) ... ERROR
+test_trajectory_storage (unittest.loader._FailedTest.test_trajectory_storage) ... ERROR
+test_trajectory_temporal (unittest.loader._FailedTest.test_trajectory_temporal) ... ERROR
+test_trajectory_temporal_lp (unittest.loader._FailedTest.test_trajectory_temporal_lp) ... ERROR
+test_trajectory_transforms (unittest.loader._FailedTest.test_trajectory_transforms) ... ERROR
+test_trajectory_zfp_tuned (unittest.loader._FailedTest.test_trajectory_zfp_tuned) ... ERROR
+test_unified (unittest.loader._FailedTest.test_unified) ... ERROR
+test_assembly_is_disjoint_preserves_original_and_charges_reused_phase_once (test_unified_continuation.ContinuationMetadata.test_assembly_is_disjoint_preserves_original_and_charges_reused_phase_once) ... ok
+test_assembly_rejects_hardware_or_runtime_changes (test_unified_continuation.ContinuationMetadata.test_assembly_rejects_hardware_or_runtime_changes) ... ok
+test_authoritative_epsilon_must_match_frozen_request (test_unified_continuation.ContinuationMetadata.test_authoritative_epsilon_must_match_frozen_request) ... ok
+test_changed_frozen_metadata_or_original_report_is_rejected (test_unified_continuation.ContinuationMetadata.test_changed_frozen_metadata_or_original_report_is_rejected) ... ok
+test_completed_failures_are_excluded_from_pending_and_duplicates_rejected (test_unified_continuation.ContinuationMetadata.test_completed_failures_are_excluded_from_pending_and_duplicates_rejected) ... ok
+test_orphan_producer_snapshot_never_supplies_final_cpu_or_acceptance (test_unified_continuation.ContinuationMetadata.test_orphan_producer_snapshot_never_supplies_final_cpu_or_acceptance) ... ok
+test_overlapping_cases_never_replace_completed_failure (test_unified_continuation.ContinuationMetadata.test_overlapping_cases_never_replace_completed_failure) ... ok
+test_reuse_requires_exact_complete_archive_and_all_repetitions (test_unified_continuation.ContinuationMetadata.test_reuse_requires_exact_complete_archive_and_all_repetitions) ... ok
+test_changed_raw_warmup_digest_cannot_certify_merged_timings (test_unified_report.UnifiedReport.test_changed_raw_warmup_digest_cannot_certify_merged_timings) ... ok
+test_decode_source_before_timing_cannot_pass (test_unified_report.UnifiedReport.test_decode_source_before_timing_cannot_pass) ... ok
+test_decoder_repeated_and_warmup_digests_are_checked (test_unified_report.UnifiedReport.test_decoder_repeated_and_warmup_digests_are_checked) ... ok
+test_descriptive_frontier_includes_lossless_point (test_unified_report.UnifiedReport.test_descriptive_frontier_includes_lossless_point) ... ok
+test_duplicate_or_out_of_scope_rows_are_rejected (test_unified_report.UnifiedReport.test_duplicate_or_out_of_scope_rows_are_rejected) ... ok
+test_every_repeat_needs_exact_clock_identity_and_full_count (test_unified_report.UnifiedReport.test_every_repeat_needs_exact_clock_identity_and_full_count) ... ok
+test_failed_decode_cannot_create_partial_winning_size_or_latency (test_unified_report.UnifiedReport.test_failed_decode_cannot_create_partial_winning_size_or_latency) ... ok
+test_missing_clip_cannot_become_a_completed_study (test_unified_report.UnifiedReport.test_missing_clip_cannot_become_a_completed_study) ... ok
+test_model_breakdown_pools_all_first_packets_and_checks_remainder (test_unified_report.UnifiedReport.test_model_breakdown_pools_all_first_packets_and_checks_remainder) ... ok
+test_passed_row_must_keep_source_audits_and_first_packet (test_unified_report.UnifiedReport.test_passed_row_must_keep_source_audits_and_first_packet) ... ok
+test_protocol_identity_plan_and_counts_are_checked (test_unified_report.UnifiedReport.test_protocol_identity_plan_and_counts_are_checked) ... ok
+test_raw_phase_certificates_and_all_phase_metadata_are_preserved (test_unified_report.UnifiedReport.test_raw_phase_certificates_and_all_phase_metadata_are_preserved) ... ok
+test_separate_segments_remain_portable_without_original_paths (test_unified_report.UnifiedReport.test_separate_segments_remain_portable_without_original_paths) ... ok
+test_time_pooling_and_original_sample_weighting (test_unified_report.UnifiedReport.test_time_pooling_and_original_sample_weighting) ... ok
+test_twelve_method_discovery_projection_is_bounded_and_omits_repetitions (test_unified_report.UnifiedReport.test_twelve_method_discovery_projection_is_bounded_and_omits_repetitions) ... ok
+test_valid_nondeterministic_packets_do_not_get_rejected (test_unified_report.UnifiedReport.test_valid_nondeterministic_packets_do_not_get_rejected) ... ok
+
+======================================================================
+ERROR: test_academic_hpez (unittest.loader._FailedTest.test_academic_hpez)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_academic_hpez
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_academic_hpez.py", line 6, in <module>
+    from benchmarks.academic_hpez import LAYOUTS, select_layout
+ModuleNotFoundError: No module named 'benchmarks.academic_hpez'
+
+
+======================================================================
+ERROR: test_all_invalid_field_accepts_explicit_drop_budget_without_loss (test_agent_cli.AgentCLIContracts.test_all_invalid_field_accepts_explicit_drop_budget_without_loss)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_agent_cli.py", line 204, in test_all_invalid_field_accepts_explicit_drop_budget_without_loss
+    _, records = self.read_archive(output)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_agent_cli.py", line 83, in read_archive
+    from trajectory_codec import api
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+======================================================================
+ERROR: test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch (test_agent_cli.AgentCLIContracts.test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_agent_cli.py", line 162, in test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch
+    from trajectory_codec import api
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+======================================================================
+ERROR: test_retargeted_input_symlink_cannot_change_fingerprinted_source (test_agent_cli.AgentCLIContracts.test_retargeted_input_symlink_cannot_change_fingerprinted_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_agent_cli.py", line 336, in test_retargeted_input_symlink_cannot_change_fingerprinted_source
+    from trajectory_codec import api
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+======================================================================
+ERROR: test_agent_selection (unittest.loader._FailedTest.test_agent_selection)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_agent_selection
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_agent_selection.py", line 11, in <module>
+    from trajectory_agent import selection
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_archive_cli (unittest.loader._FailedTest.test_archive_cli)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_archive_cli
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_archive_cli.py", line 18, in <module>
+    from trajectory_agent import archive_cli
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_archive_dispatch (unittest.loader._FailedTest.test_archive_dispatch)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_archive_dispatch
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_archive_dispatch.py", line 11, in <module>
+    from trajectory_agent import archive
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_archive_envelope (unittest.loader._FailedTest.test_archive_envelope)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_archive_envelope
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_archive_envelope.py", line 11, in <module>
+    from trajectory_codec import archive_envelope as envelope
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_bbsolver_reference (unittest.loader._FailedTest.test_bbsolver_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bbsolver_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_bbsolver_reference.py", line 11, in <module>
+    from benchmarks import bbsolver_reference as ref
+ImportError: cannot import name 'bbsolver_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_bitplane_api (unittest.loader._FailedTest.test_bitplane_api)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bitplane_api
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_bitplane_api.py", line 5, in <module>
+    from trajectory_codec import api,container
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_bitplane_browser (unittest.loader._FailedTest.test_bitplane_browser)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_bitplane_browser
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_bitplane_browser.py", line 9, in <module>
+    from tests import test_browser_codec as fixtures
+ImportError: cannot import name 'test_browser_codec' from 'tests' (unknown location)
+
+
+======================================================================
+ERROR: test_browser_codec (unittest.loader._FailedTest.test_browser_codec)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_browser_codec
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_browser_codec.py", line 15, in <module>
+    from trajectory_codec import api, container
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_capabilities (unittest.loader._FailedTest.test_capabilities)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_capabilities
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_capabilities.py", line 11, in <module>
+    from trajectory_common import capabilities as c
+ModuleNotFoundError: No module named 'trajectory_common'
+
+
+======================================================================
+ERROR: test_cloth_mesh_benchmark (unittest.loader._FailedTest.test_cloth_mesh_benchmark)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_cloth_mesh_benchmark
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_cloth_mesh_benchmark.py", line 5, in <module>
+    from benchmarks.cloth_mesh import calibration_exclusions, summarize, validate_manifest
+ModuleNotFoundError: No module named 'benchmarks.cloth_mesh'
+
+
+======================================================================
+ERROR: test_component_policy (unittest.loader._FailedTest.test_component_policy)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_component_policy
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_component_policy.py", line 6, in <module>
+    from trajectory_agent import selection,mesh
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_component_study (unittest.loader._FailedTest.test_component_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_component_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_component_study.py", line 10, in <module>
+    from benchmarks import component_study as study
+ImportError: cannot import name 'component_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_control_field (unittest.loader._FailedTest.test_control_field)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_control_field
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_control_field.py", line 8, in <module>
+    from trajectory_codec import control_field as codec, hybrid_common as common, temporal
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_draco_reference (unittest.loader._FailedTest.test_draco_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_draco_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_draco_reference.py", line 13, in <module>
+    from benchmarks import draco_reference as codec
+ImportError: cannot import name 'draco_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_dt4d_data (unittest.loader._FailedTest.test_dt4d_data)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dt4d_data
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_dt4d_data.py", line 9, in <module>
+    from benchmarks import dt4d_data as data
+ImportError: cannot import name 'dt4d_data' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_dt4d_report (unittest.loader._FailedTest.test_dt4d_report)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dt4d_report
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_dt4d_report.py", line 11, in <module>
+    from benchmarks import unified
+ImportError: cannot import name 'unified' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_dt4d_sequence (unittest.loader._FailedTest.test_dt4d_sequence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dt4d_sequence
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_dt4d_sequence.py", line 11, in <module>
+    from benchmarks import dt4d_sequence as seq, unified
+ImportError: cannot import name 'dt4d_sequence' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_dt4d_study (unittest.loader._FailedTest.test_dt4d_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_dt4d_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_dt4d_study.py", line 6, in <module>
+    from benchmarks import dt4d_data, dt4d_study, unified
+ImportError: cannot import name 'dt4d_data' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_framing_study (unittest.loader._FailedTest.test_framing_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_framing_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_framing_study.py", line 9, in <module>
+    from benchmarks import framing_study as study
+ImportError: cannot import name 'framing_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_greedy_descending (unittest.loader._FailedTest.test_greedy_descending)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_greedy_descending
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_greedy_descending.py", line 13, in <module>
+    from trajectory_codec import _temporal_kernels as kernels
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_grouped_sparse (unittest.loader._FailedTest.test_grouped_sparse)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_grouped_sparse
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_grouped_sparse.py", line 8, in <module>
+    from trajectory_codec import api, container, grouped_sparse, temporal
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_growfields_study (unittest.loader._FailedTest.test_growfields_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_growfields_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_growfields_study.py", line 13, in <module>
+    from benchmarks import growfields_study as study
+ImportError: cannot import name 'growfields_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_hpez_reference (unittest.loader._FailedTest.test_hpez_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hpez_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_hpez_reference.py", line 13, in <module>
+    from benchmarks import hpez_reference as ref
+ImportError: cannot import name 'hpez_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_hrtc_reference (unittest.loader._FailedTest.test_hrtc_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_hrtc_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_hrtc_reference.py", line 7, in <module>
+    from benchmarks import hrtc_reference as hrtc
+ImportError: cannot import name 'hrtc_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_knot_allocation (unittest.loader._FailedTest.test_knot_allocation)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_knot_allocation
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_knot_allocation.py", line 8, in <module>
+    from benchmarks import knot_allocation as pilot
+ImportError: cannot import name 'knot_allocation' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_knot_comparison (unittest.loader._FailedTest.test_knot_comparison)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_knot_comparison
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_knot_comparison.py", line 11, in <module>
+    from benchmarks import knot_allocation as pilot
+ImportError: cannot import name 'knot_allocation' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_knot_paths (unittest.loader._FailedTest.test_knot_paths)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_knot_paths
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_knot_paths.py", line 8, in <module>
+    from benchmarks import knot_allocation as pilot,knot_paths
+ImportError: cannot import name 'knot_allocation' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_matched_study (unittest.loader._FailedTest.test_matched_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_matched_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_matched_study.py", line 6, in <module>
+    from benchmarks import matched_study as study, unified
+ImportError: cannot import name 'matched_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_byte_bounds (unittest.loader._FailedTest.test_mdz_byte_bounds)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_byte_bounds
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_byte_bounds.py", line 17, in <module>
+    from benchmarks import mdz_reference as mdz
+ImportError: cannot import name 'mdz_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_execution (unittest.loader._FailedTest.test_mdz_execution)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_execution
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_execution.py", line 16, in <module>
+    from benchmarks import mdz_reference as mdz
+ImportError: cannot import name 'mdz_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_model_layouts (unittest.loader._FailedTest.test_mdz_model_layouts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_model_layouts
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_model_layouts.py", line 11, in <module>
+    from benchmarks import mdz_models as direct,mdz_ordered_models as ordered
+ImportError: cannot import name 'mdz_models' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_models (unittest.loader._FailedTest.test_mdz_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_models
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_models.py", line 17, in <module>
+    from benchmarks import mdz_models as ref
+ImportError: cannot import name 'mdz_models' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_ordered (unittest.loader._FailedTest.test_mdz_ordered)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_ordered
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_ordered.py", line 7, in <module>
+    from benchmarks import mdz_ordered as ref
+ImportError: cannot import name 'mdz_ordered' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_ordered_models (unittest.loader._FailedTest.test_mdz_ordered_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_ordered_models
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_ordered_models.py", line 7, in <module>
+    from benchmarks import mdz_ordered_models as ref
+ImportError: cannot import name 'mdz_ordered_models' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_pipeline (unittest.loader._FailedTest.test_mdz_pipeline)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_pipeline
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_pipeline.py", line 6, in <module>
+    from benchmarks import mdz_pipeline as pipeline
+ImportError: cannot import name 'mdz_pipeline' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mdz_reference (unittest.loader._FailedTest.test_mdz_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mdz_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mdz_reference.py", line 11, in <module>
+    from benchmarks import mdz_reference as ref
+ImportError: cannot import name 'mdz_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_mesh_agent (unittest.loader._FailedTest.test_mesh_agent)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_agent
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_agent.py", line 15, in <module>
+    from trajectory_agent import mesh
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_mesh_archive (unittest.loader._FailedTest.test_mesh_archive)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_archive
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_archive.py", line 9, in <module>
+    from trajectory_codec import api,container,mesh_archive as mesh
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_mesh_graph (unittest.loader._FailedTest.test_mesh_graph)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_graph
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_graph.py", line 8, in <module>
+    from trajectory_codec import container, mesh_graph as codec
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_mesh_metrics (unittest.loader._FailedTest.test_mesh_metrics)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_metrics
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_metrics.py", line 8, in <module>
+    from trajectory_codec.mesh_metrics import compare_mesh
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_mesh_preflight (unittest.loader._FailedTest.test_mesh_preflight)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_preflight
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_preflight.py", line 16, in <module>
+    from trajectory_agent import mesh as agent_mesh
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_mesh_sequence (unittest.loader._FailedTest.test_mesh_sequence)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_sequence
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_sequence.py", line 14, in <module>
+    from trajectory_codec import api,container,mesh_archive,mesh_sequence as sequence
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_mesh_sequence_agent (unittest.loader._FailedTest.test_mesh_sequence_agent)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mesh_sequence_agent
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mesh_sequence_agent.py", line 12, in <module>
+    from trajectory_agent import mesh_sequence as agent
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_mixpiece_reference (unittest.loader._FailedTest.test_mixpiece_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_mixpiece_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_mixpiece_reference.py", line 6, in <module>
+    from benchmarks import mixpiece_reference as ref
+ImportError: cannot import name 'mixpiece_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_motion_model_layouts (unittest.loader._FailedTest.test_motion_model_layouts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_motion_model_layouts
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_motion_model_layouts.py", line 8, in <module>
+    from trajectory_codec import container,motion_model as model
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_npy_io (unittest.loader._FailedTest.test_npy_io)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_npy_io
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_npy_io.py", line 12, in <module>
+    from trajectory_common.npy_io import NpyPositionSource, NpyReader
+ModuleNotFoundError: No module named 'trajectory_common'
+
+
+======================================================================
+ERROR: test_observed_reference (unittest.loader._FailedTest.test_observed_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_observed_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_observed_reference.py", line 13, in <module>
+    from benchmarks import observed_reference as codec
+ImportError: cannot import name 'observed_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_performance_study (unittest.loader._FailedTest.test_performance_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_performance_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_performance_study.py", line 8, in <module>
+    from benchmarks import performance_study as study
+ImportError: cannot import name 'performance_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_pfpl_reference (unittest.loader._FailedTest.test_pfpl_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pfpl_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_pfpl_reference.py", line 7, in <module>
+    from benchmarks import pfpl_reference as codec
+ImportError: cannot import name 'pfpl_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_reference_exec (unittest.loader._FailedTest.test_reference_exec)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_reference_exec
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_reference_exec.py", line 14, in <module>
+    from trajectory_common import reference_exec as launcher
+ModuleNotFoundError: No module named 'trajectory_common'
+
+
+======================================================================
+ERROR: test_rigid_groups (unittest.loader._FailedTest.test_rigid_groups)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_rigid_groups
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_rigid_groups.py", line 4, in <module>
+    from trajectory_codec import rigid_groups as f, hybrid_common as c
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_round2_codecs (unittest.loader._FailedTest.test_round2_codecs)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_round2_codecs
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_round2_codecs.py", line 4, in <module>
+    from benchmarks.round2_codecs import freeze_selector,replay_selector
+ModuleNotFoundError: No module named 'benchmarks.round2_codecs'
+
+
+======================================================================
+ERROR: test_round2_knots (unittest.loader._FailedTest.test_round2_knots)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_round2_knots
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_round2_knots.py", line 11, in <module>
+    from benchmarks import round2_knots as runner
+ImportError: cannot import name 'round2_knots' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_search_dedup (unittest.loader._FailedTest.test_search_dedup)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_search_dedup
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_search_dedup.py", line 5, in <module>
+    from trajectory_codec import api, search
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_selector_cost_report (unittest.loader._FailedTest.test_selector_cost_report)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_cost_report
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_selector_cost_report.py", line 9, in <module>
+    from benchmarks import selector_cost_study as S
+ImportError: cannot import name 'selector_cost_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_selector_cost_study (unittest.loader._FailedTest.test_selector_cost_study)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_cost_study
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_selector_cost_study.py", line 10, in <module>
+    from benchmarks import selector_cost_study as study
+ImportError: cannot import name 'selector_cost_study' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_selector_dominance (unittest.loader._FailedTest.test_selector_dominance)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_selector_dominance
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_selector_dominance.py", line 14, in <module>
+    from benchmarks import mdz_pipeline as pipeline
+ImportError: cannot import name 'mdz_pipeline' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_shared_contracts (unittest.loader._FailedTest.test_shared_contracts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_shared_contracts
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_shared_contracts.py", line 4, in <module>
+    from trajectory_common.contracts import (CONTRACTS, MESH_CONTRACT, POINTS_CONTRACT,
+ModuleNotFoundError: No module named 'trajectory_common'
+
+
+======================================================================
+ERROR: test_shared_runtime (unittest.loader._FailedTest.test_shared_runtime)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_shared_runtime
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_shared_runtime.py", line 12, in <module>
+    from trajectory_common import experiment_runtime as runtime
+ModuleNotFoundError: No module named 'trajectory_common'
+
+
+======================================================================
+ERROR: test_shared_transport (unittest.loader._FailedTest.test_shared_transport)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_shared_transport
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_shared_transport.py", line 4, in <module>
+    from trajectory_codec import container
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_spatial_anchors (unittest.loader._FailedTest.test_spatial_anchors)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatial_anchors
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatial_anchors.py", line 7, in <module>
+    from trajectory_codec import container, spatial_anchors as anchors
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_spatial_basis (unittest.loader._FailedTest.test_spatial_basis)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatial_basis
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatial_basis.py", line 7, in <module>
+    from trajectory_codec import spatial_basis as codec, hybrid_common as common, temporal
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_spatiotemporal_api (unittest.loader._FailedTest.test_spatiotemporal_api)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatiotemporal_api
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatiotemporal_api.py", line 3, in <module>
+    from trajectory_codec import encode,decode,audit
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_spatiotemporal_contracts (unittest.loader._FailedTest.test_spatiotemporal_contracts)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatiotemporal_contracts
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatiotemporal_contracts.py", line 8, in <module>
+    from trajectory_codec import api, container, hybrid_common as common
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_spatiotemporal_data (unittest.loader._FailedTest.test_spatiotemporal_data)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatiotemporal_data
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatiotemporal_data.py", line 11, in <module>
+    from benchmarks.spatiotemporal import datasets
+ModuleNotFoundError: No module named 'benchmarks.spatiotemporal'
+
+
+======================================================================
+ERROR: test_spatiotemporal_harness (unittest.loader._FailedTest.test_spatiotemporal_harness)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatiotemporal_harness
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatiotemporal_harness.py", line 7, in <module>
+    from benchmarks.spatiotemporal.harness import METHODS,TARGET,freeze_config,genuine_shared,qualifies_gain,validate
+ModuleNotFoundError: No module named 'benchmarks.spatiotemporal'
+
+
+======================================================================
+ERROR: test_spatiotemporal_report (unittest.loader._FailedTest.test_spatiotemporal_report)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_spatiotemporal_report
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_spatiotemporal_report.py", line 3, in <module>
+    from benchmarks.spatiotemporal.report import OLD, gains
+ModuleNotFoundError: No module named 'benchmarks.spatiotemporal'
+
+
+======================================================================
+ERROR: test_sperr_models (unittest.loader._FailedTest.test_sperr_models)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_sperr_models
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_sperr_models.py", line 5, in <module>
+    from tests import test_sperr_reference as fixtures
+ImportError: cannot import name 'test_sperr_reference' from 'tests' (unknown location)
+
+
+======================================================================
+ERROR: test_sperr_reference (unittest.loader._FailedTest.test_sperr_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_sperr_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_sperr_reference.py", line 7, in <module>
+    from benchmarks import sperr_reference as codec
+ImportError: cannot import name 'sperr_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_splineop_reference (unittest.loader._FailedTest.test_splineop_reference)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_splineop_reference
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_splineop_reference.py", line 11, in <module>
+    from benchmarks import splineop_reference as ref
+ImportError: cannot import name 'splineop_reference' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_temporal_bitplanes (unittest.loader._FailedTest.test_temporal_bitplanes)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_temporal_bitplanes
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_temporal_bitplanes.py", line 8, in <module>
+    from trajectory_codec import container, temporal, temporal_layout as layout
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_temporal_factorial (unittest.loader._FailedTest.test_temporal_factorial)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_temporal_factorial
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_temporal_factorial.py", line 8, in <module>
+    from benchmarks import temporal_factorial as study
+ImportError: cannot import name 'temporal_factorial' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+======================================================================
+ERROR: test_temporal_layout (unittest.loader._FailedTest.test_temporal_layout)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_temporal_layout
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_temporal_layout.py", line 7, in <module>
+    from trajectory_codec import container, grouped_sparse, temporal, temporal_layout as layout
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_temporal_paths (unittest.loader._FailedTest.test_temporal_paths)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_temporal_paths
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_temporal_paths.py", line 9, in <module>
+    from trajectory_codec import temporal, temporal_paths as paths
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_analysis (unittest.loader._FailedTest.test_trajectory_analysis)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_analysis
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_analysis.py", line 7, in <module>
+    from benchmarks.trajectory.analyze import inspect_runs, parallel_pairs, summarize
+ModuleNotFoundError: No module named 'benchmarks.trajectory'
+
+
+======================================================================
+ERROR: test_trajectory_api (unittest.loader._FailedTest.test_trajectory_api)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_api
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_api.py", line 9, in <module>
+    from trajectory_codec import METHODS, audit, decode, encode
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_baseline_runner (unittest.loader._FailedTest.test_trajectory_baseline_runner)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_baseline_runner
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_baseline_runner.py", line 6, in <module>
+    from benchmarks.trajectory_baselines import aggregate, select_profile
+ModuleNotFoundError: No module named 'benchmarks.trajectory_baselines'
+
+
+======================================================================
+ERROR: test_trajectory_cli (unittest.loader._FailedTest.test_trajectory_cli)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_cli
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_cli.py", line 11, in <module>
+    from trajectory_codec import audit
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_coverage (unittest.loader._FailedTest.test_trajectory_coverage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_coverage
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_coverage.py", line 15, in <module>
+    from trajectory_codec import api, container, coverage
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_datasets (unittest.loader._FailedTest.test_trajectory_datasets)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_datasets
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_datasets.py", line 13, in <module>
+    from benchmarks.trajectory import datasets
+ModuleNotFoundError: No module named 'benchmarks.trajectory'
+
+
+======================================================================
+ERROR: test_trajectory_ordering (unittest.loader._FailedTest.test_trajectory_ordering)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_ordering
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_ordering.py", line 7, in <module>
+    from trajectory_codec import hybrid_common, ordering
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_player (unittest.loader._FailedTest.test_trajectory_player)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_player
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_player.py", line 17, in <module>
+    from trajectory_agent import player
+ModuleNotFoundError: No module named 'trajectory_agent'
+
+
+======================================================================
+ERROR: test_trajectory_predictive_extra (unittest.loader._FailedTest.test_trajectory_predictive_extra)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_predictive_extra
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_predictive_extra.py", line 5, in <module>
+    from trajectory_codec import baselines, predictive_extra
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_safety (unittest.loader._FailedTest.test_trajectory_safety)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_safety
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_safety.py", line 17, in <module>
+    from trajectory_codec import api, baselines, container
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_storage (unittest.loader._FailedTest.test_trajectory_storage)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_storage
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_storage.py", line 10, in <module>
+    from benchmarks.trajectory_storage import array_header, archive_framing_bytes, inspect_source, select_files, stratified_files, estimate_dataset, numeric_field
+ModuleNotFoundError: No module named 'benchmarks.trajectory_storage'
+
+
+======================================================================
+ERROR: test_trajectory_temporal (unittest.loader._FailedTest.test_trajectory_temporal)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_temporal
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_temporal.py", line 7, in <module>
+    from trajectory_codec import temporal
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_temporal_lp (unittest.loader._FailedTest.test_trajectory_temporal_lp)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_temporal_lp
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_temporal_lp.py", line 7, in <module>
+    from trajectory_codec import temporal, temporal_lp
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_transforms (unittest.loader._FailedTest.test_trajectory_transforms)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_transforms
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_transforms.py", line 8, in <module>
+    from trajectory_codec import transforms
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_trajectory_zfp_tuned (unittest.loader._FailedTest.test_trajectory_zfp_tuned)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_trajectory_zfp_tuned
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_trajectory_zfp_tuned.py", line 6, in <module>
+    from trajectory_codec import zfp_tuned
+ModuleNotFoundError: No module named 'trajectory_codec'
+
+
+======================================================================
+ERROR: test_unified (unittest.loader._FailedTest.test_unified)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_unified
+Traceback (most recent call last):
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 407, in _find_test_path
+    module = self._get_module_from_name(name)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/unittest/loader.py", line 350, in _get_module_from_name
+    __import__(name)
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/tests/test_unified.py", line 10, in <module>
+    from benchmarks import unified
+ImportError: cannot import name 'unified' from 'benchmarks' (/home/mingyang/.local/lib/python3.11/site-packages/benchmarks/__init__.py)
+
+
+----------------------------------------------------------------------
+Ran 175 tests in 20.838s
+
+FAILED (errors=94)

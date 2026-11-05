@@ -21,7 +21,7 @@ One recorded baseline source cohort; three repetitions per encoder and isolated 
 
 The optional **lossless framing follow-up** stores the same accepted Native grouped motion inner archive in **129,747 B**, versus **137,297 B** for HRTC with the same envelope (5.50% fewer bytes). At the same 0.5-unit maximum-error ceiling, RMS is 0.26675 versus 0.24941. This changes framing, not fitting; paired source-free decoding and full source audits are reported separately. Wrapper packing time is not whole encoder time.
 
-[Temporal contribution and related-work audit](docs/research/temporal-contribution-audit.md) · [Exact selector search-cost comparison](docs/demos/selector-cost/README.md) · [Common bounded archive decoder and compact CLI](docs/guides/archive-decoding.md)
+[Temporal contribution and related-work audit](docs/research/temporal-contribution-audit.md) · [Knot-allocation comparison and mathematical report](docs/benchmarks/knot-allocation/README.md) · [Exact selector search-cost comparison](docs/demos/selector-cost/README.md) · [Common bounded archive decoder and compact CLI](docs/guides/archive-decoding.md)
 <!-- cross-dataset-results:end -->
 
 ## Quickstart

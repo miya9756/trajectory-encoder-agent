@@ -6,6 +6,10 @@ These pages index saved measurements. The unified cloth study measures an explic
 
 The [fresh matched table](matched-three-dataset/README.md) covers GrowFields, cloth and DeformingThings4D with current-source complete bytes, verified encoding, isolated decoding and actual distortion. Five pinned author cores are measured on all three input scopes. Mesh rows retain all three original error ceilings; GrowFields retains its absolute 0.5-unit ceiling, births and labels. The [temporal contribution audit](../research/temporal-contribution-audit.md) separates component ablations and related work from codec rankings. The [previous scorecard](cross-dataset/README.md) retains its historical timing cohorts and evidence gaps as originally recorded. [Reference coverage and surface-RD scope](cross-dataset/reference-coverage.md) keeps modern surface-RD methods separate from original-trajectory guarantees.
 
+## Knot allocation: controlled small-window comparison
+
+The separate [knot-allocation study](knot-allocation/README.md) compares seven same-grammar native policies with two pinned SPOP/SplineOP author profiles on the historical six cloth windows (8 tracks × 64 frames). It reports complete bytes, actual error, parameter counts and source-free timing, with a mathematical report explaining distinct objectives and scoped DP optimality. These small development-known windows do not replace the complete-field scorecard.
+
 ## GrowFields: measured complete bake
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.

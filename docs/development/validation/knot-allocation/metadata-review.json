@@ -1,0 +1,168 @@
+{
+  "accepted_rows": 162,
+  "archive_witnesses_checked": 162,
+  "author_catalogue_fits": 1728,
+  "author_child_limit_receipts_checked": 1728,
+  "author_global_beta_hard_bound_eligible": 153,
+  "author_global_beta_hard_bound_ineligible": 63,
+  "author_global_beta_points": 216,
+  "catalogue_actual_sse_matches_summed_track_sse": true,
+  "codecs_run": false,
+  "elapsed_seconds": 0.2184895141981542,
+  "entropy_exceptions": [
+    {
+      "dp_additive_bytes": 357,
+      "dp_bytes": 1291,
+      "epsilon_ratio": 0.0005,
+      "final_byte_difference": 3,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 391,
+      "rival_bytes": 1288,
+      "sample_id": "garment_anim_all__sim_00023"
+    },
+    {
+      "dp_additive_bytes": 7752,
+      "dp_bytes": 5014,
+      "epsilon_ratio": 0.0001,
+      "final_byte_difference": 14,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 7752,
+      "rival_bytes": 5000,
+      "sample_id": "grasp_all_case1__sim_00437"
+    },
+    {
+      "dp_additive_bytes": 4199,
+      "dp_bytes": 3236,
+      "epsilon_ratio": 0.0005,
+      "final_byte_difference": 19,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 4199,
+      "rival_bytes": 3217,
+      "sample_id": "grasp_all_case1__sim_00437"
+    },
+    {
+      "dp_additive_bytes": 7157,
+      "dp_bytes": 4509,
+      "epsilon_ratio": 0.0001,
+      "final_byte_difference": 6,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 7157,
+      "rival_bytes": 4503,
+      "sample_id": "grasp_all_case1__sim_00855"
+    },
+    {
+      "dp_additive_bytes": 5530,
+      "dp_bytes": 3519,
+      "epsilon_ratio": 0.0005,
+      "final_byte_difference": 5,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 5542,
+      "rival_bytes": 3514,
+      "sample_id": "grasp_all_case1__sim_00855"
+    },
+    {
+      "dp_additive_bytes": 4658,
+      "dp_bytes": 3055,
+      "epsilon_ratio": 0.001,
+      "final_byte_difference": 25,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 4658,
+      "rival_bytes": 3030,
+      "sample_id": "grasp_all_case1__sim_00855"
+    },
+    {
+      "dp_additive_bytes": 3281,
+      "dp_bytes": 2751,
+      "epsilon_ratio": 0.0001,
+      "final_byte_difference": 15,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 3281,
+      "rival_bytes": 2736,
+      "sample_id": "collision_all_static_1k__sim_00759"
+    },
+    {
+      "dp_additive_bytes": 532,
+      "dp_bytes": 1294,
+      "epsilon_ratio": 0.001,
+      "final_byte_difference": 4,
+      "grammar": "linear",
+      "rival": "greedy",
+      "rival_additive_bytes": 532,
+      "rival_bytes": 1290,
+      "sample_id": "collision_all_static_1k__sim_00204"
+    }
+  ],
+  "group_peak_individual_rss_mib": 325.03515625,
+  "independent": true,
+  "input_sha256": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/primary/protocol.json": "caa6f824895bafda55cd141c4c53a28df7a8f3244cf285547f4bda1ca3210d65",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/primary/report.json": "19ca94a3182270317c5d48b3c3c2cc77d55b41d77c64e519ab056433ad4569e4",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/docs/benchmarks/knot-allocation/build.json": "44c22f469dd2d03f6ae816abfcf7184882a2e2496c36069b7ad8197738919c4d",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/docs/benchmarks/knot-allocation/summary.json": "08c088deac3a8f888d557d5d6d97713111925ecf679aa0be70464876f4d1a767",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/docs/benchmarks/knot-allocation/table.md": "7709179d68894c027360e57be2dd7a22480a285ae57869f98473d03b01ed8a07",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/product/scripts/build_knot_comparison_report.py": "643192d3cf6979fea1e7ea3ddf8feadb6be22a9cc31a90655aedc725003a509c"
+  },
+  "interpretation": [
+    "Summary arithmetic and table formatting match all preserved hard-bound rows.",
+    "RMS is root-mean-square of six normalized per-window RMS values; equal 512-observation windows justify equal weights.",
+    "E sums six separately verified searches; D sums six three-replay medians. Neither is a repeated encoding-time estimate.",
+    "Native JIT warmup is excluded from policy E; SplineOP repeats construction in 48 child launches/profile. Documentation explicitly limits speed interpretation to these adapters.",
+    "Native versus SplineOP changes model family, continuity, coefficient storage and attained RMS. Documentation avoids same-family allocation superiority.",
+    "Current generated figures plot selected hard-bound operating points, not the full retained objective-native beta catalogue."
+  ],
+  "middle_table_rows_checked": 9,
+  "pairwise_additive_checks": [
+    {
+      "additive_ties": 11,
+      "cases": 18,
+      "grammar": "linear",
+      "rival": "greedy",
+      "strict_additive_improvements": 7,
+      "violations": 0
+    },
+    {
+      "additive_ties": 3,
+      "cases": 18,
+      "grammar": "linear",
+      "rival": "uniform",
+      "strict_additive_improvements": 15,
+      "violations": 0
+    },
+    {
+      "additive_ties": 3,
+      "cases": 18,
+      "grammar": "mixed",
+      "rival": "greedy",
+      "strict_additive_improvements": 15,
+      "violations": 0
+    },
+    {
+      "additive_ties": 3,
+      "cases": 18,
+      "grammar": "mixed",
+      "rival": "uniform",
+      "strict_additive_improvements": 15,
+      "violations": 0
+    }
+  ],
+  "points": 18,
+  "provenance_and_source_snapshot_hashes_verified": true,
+  "report_sha256": "19ca94a3182270317c5d48b3c3c2cc77d55b41d77c64e519ab056433ad4569e4",
+  "reviewer_sha256": "80091f957a9f68c536e25a6e0ac5f2f3c4bf78cf709a5f925d8acb9a6e378811",
+  "selected_author_packet_modes": {
+    "additive-track-mixture": 21,
+    "global-beta": 15
+  },
+  "source_arrays_loaded": false,
+  "status": "pass",
+  "study_disk_bytes": 41936398,
+  "summary_numeric_fields_checked": 243,
+  "worker_groups": 54
+}

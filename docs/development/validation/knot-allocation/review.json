@@ -1,0 +1,51 @@
+{
+  "benchmark": {
+    "author_fit_count": 1728,
+    "elapsed_seconds": 109.61756126722321,
+    "eligible_beta_points": 153,
+    "global_beta_points": 216,
+    "passed": 162,
+    "peak_individual_process_rss_mib": 325.03515625,
+    "points": 18,
+    "policy_rows": 162,
+    "worker_groups": 54
+  },
+  "changed_original_files": [
+    "README.md",
+    "docs/README.md",
+    "docs/benchmarks/README.md",
+    "docs/development/README.md"
+  ],
+  "existing_archives_and_reports_changed": false,
+  "external_accepted_packets": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/primary/trials",
+  "external_measurement_copy": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/knot-allocation-round/measurement",
+  "heavy_jobs_serialized": true,
+  "original_tracked_files": 851,
+  "pdf_qa": {
+    "all_pages_rendered_and_visually_reviewed": true,
+    "bundled_renderer_glibc_incompatible": true,
+    "final_pdf_sha256": "e000cc045e0e92a1abd5c674409e52d1357e249cf90b3d2e8e1a4096a8f05fc7",
+    "pages": 5,
+    "renderer": "/usr/bin/pdftoppm",
+    "tex_overflow_warnings": 0
+  },
+  "post_measurement_maintenance": "Remove one trailing space from the current harness; measured-source.zip and original measurement fingerprints remain unchanged.",
+  "production_numerical_modules_changed": false,
+  "regression": {
+    "distinct_tests": 836,
+    "full_suite_initial": {
+      "errors": 1,
+      "failures": 2,
+      "reason": "NUMBA_NUM_THREADS=1 conflicts with three tests explicitly requesting multiple Numba workers"
+    },
+    "launcher_import_path_failure_preserved": true,
+    "optional_skips": 8,
+    "passed": 828,
+    "targeted_thread_rerun": {
+      "numba_max_workers": 8,
+      "one_cpu_affinity": true,
+      "passed": 3
+    }
+  },
+  "status": "pass"
+}
