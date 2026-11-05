@@ -96,10 +96,11 @@ def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=
 
 
 def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
-                    max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,_context=None):
+                    max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,_context=None,_max_bytes=None):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_common.reference_encoding import EncodingWork
+    from trajectory_common.reference_encoding import EncodingWork, validate_byte_limit
+    validate_byte_limit(_max_bytes)
     context = _context or EncodingWork((0,0,0),0,max_work_bytes)
     context.increment("payload_builds")
     budget=_Budget(wall_seconds);max_work_bytes=_work(max_work_bytes)
@@ -109,6 +110,13 @@ def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUT
     binary,digest=_binary(binary);epsilon=float(epsilon);scalar=math.nextafter(epsilon/math.sqrt(3),0.)
     if scalar<=0:raise ValueError("epsilon too small for scalar bound")
     n,t,_=X.shape;arrays={};total=0;started=time.monotonic()
+    # These bytes appear unchanged in the uncompressed complete container.
+    # Omit all undecided streams and framing from the lower bound.
+    topology = context.topology(faces,n) if _max_bytes is not None else None
+    mandatory = len(topology)+clock.nbytes if topology is not None else 0
+    if topology is not None and own+mandatory*4>max_work_bytes:
+        raise MemoryError('MDZ mandatory archive bytes exceed workspace')
+    context.check_bound(mandatory,_max_bytes,'mdz mandatory clock/topology')
     with tempfile.TemporaryDirectory(prefix="mdz-encode-") as temp:
         directory=Path(temp)
         for axis in range(3):
@@ -119,8 +127,9 @@ def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUT
             if not target.is_file() or not 0<target.stat().st_size<=MAX_STREAM_BYTES-total:raise ValueError("MDZ encoder produced no bounded stream")
             payload=target.read_bytes();total+=len(payload);arrays[f"stream{axis}"]=np.frombuffer(payload,np.uint8)
             source.unlink();target.unlink()
+            context.check_bound(mandatory+total,_max_bytes,f'mdz completed axis {axis}')
     if _binary(binary)[1]!=digest:raise ValueError("MDZ binary changed during encoding")
-    topology=context.topology(faces,n)
+    if topology is None:topology=context.topology(faces,n)
     if own+(total+len(topology)+clock.nbytes)*4>max_work_bytes:raise MemoryError("MDZ complete archive exceeds workspace")
     arrays.update(times=clock,topology=np.frombuffer(topology,np.uint8))
     metadata=dict(schema=1,kind="mdz-mesh-reference",shape=list(X.shape),dtype="<f4",full_coverage=True,

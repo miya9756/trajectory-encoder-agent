@@ -49,6 +49,7 @@ class ReferenceExecutionContracts(unittest.TestCase):
         self.permutation=np.array([8,1,10,3,6,5,0,7,4,9,2,11],np.int32)
 
     def portfolio(self, **options):
+        options.setdefault('prune_dominated',False)
         with patch.object(mdz,'_run',side_effect=PortfolioAuthor()):
             return pipeline.encode_candidate(self.X,self.clock,self.faces,.005,binary=self.binary,
                 model_profile='lattice',ordering_profile='morton',combined_profile='morton-lattice',**options)
@@ -186,7 +187,7 @@ class ReferenceExecutionContracts(unittest.TestCase):
         with patch.object(mdz,'_run',side_effect=PortfolioAuthor()), \
                 patch.object(mdz,'encode_candidate',side_effect=fail_after_payload):
             blob,row=pipeline.encode_candidate(self.X,self.clock,self.faces,.005,binary=self.binary,
-                normal_diagnostics=False,max_work_bytes=64<<20)
+                normal_diagnostics=False,max_work_bytes=64<<20,prune_dominated=False)
         self.assertEqual(len(calls),2)
         self.assertLess(calls[0][0],64<<20)
         self.assertEqual(calls[1][0],64<<20)
@@ -229,7 +230,7 @@ class ReferenceExecutionContracts(unittest.TestCase):
                     with self.assertRaisesRegex(ValueError,'normal_diagnostics'):
                         module.encode_candidate(self.X,self.clock,self.faces,.005,binary=self.binary,
                             profile=profile,normal_diagnostics=value)
-        for key in ('normal_diagnostics','reuse_work'):
+        for key in ('normal_diagnostics','reuse_work','prune_dominated'):
             with patch.object(mdz,'_run',side_effect=AssertionError('must not launch')):
                 with self.assertRaisesRegex(ValueError,key):
                     pipeline.encode_candidate(self.X,self.clock,self.faces,.005,binary=self.binary,**{key:1})

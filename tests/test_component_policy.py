@@ -27,9 +27,10 @@ class ComponentPolicyTests(unittest.TestCase):
                 calls.append((name,kw));return b'x'*20,dict(complete_bytes=20,audit_passed=True,full_coverage=True,max_error=0.,rms_error=0.)
             return types.SimpleNamespace(PROFILES=('lattice','morton','morton-lattice'),encode_candidate=encode)
         with patch.object(mdz_pipeline.mdz,'_binary',return_value=(Path('/fake'),'a'*64)),patch.object(mdz_pipeline.importlib,'import_module',side_effect=module):
-            # Mock packets exercise option forwarding only. Complete fresh winner
-            # decode/normal acceptance is covered with real transport in test_mdz_execution.
-            _,r=mdz_pipeline.encode_candidate(x,t,f,.01,binary='/fake',model_profile='lattice',ordering_profile='morton',combined_profile='morton-lattice',normal_diagnostics=False)
+            # Mock public members exercise eager-path option forwarding only.
+            # The private bounded path has real transport coverage in
+            # test_selector_dominance and test_mdz_byte_bounds.
+            _,r=mdz_pipeline.encode_candidate(x,t,f,.01,binary='/fake',model_profile='lattice',ordering_profile='morton',combined_profile='morton-lattice',normal_diagnostics=False,prune_dominated=False)
         self.assertEqual(r['model_storage'],'auto-bitplanes')
         for name,kw in calls:
             if name in ('benchmarks.mdz_models','benchmarks.mdz_ordered_models'):self.assertEqual(kw['model_storage'],'auto-bitplanes')

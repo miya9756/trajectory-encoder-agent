@@ -14,6 +14,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Compare cloth encoders | [MDZ/HRTC baselines](demos/cloth/trajectory-baselines/README.md), [MDZ compositions](demos/cloth/mdz-hybrids/README.md), and [Morton + lattice with RD/temporal analysis](demos/cloth/morton-lattice/README.md) |
 | Borrow baseline components | [Reversible packing, entropy-aware allocation and residual-engine measurements](demos/cloth/components/README.md) |
 | Inspect execution improvements | [Same-data speed comparison, exact packet checks and cache-off ablation](demos/cloth/performance/README.md) |
+| Reduce selector search cost | [Exact byte bounds, paired old/new timings and unchanged winning packets](demos/selector-cost/README.md) |
 | Check transfer to fresh meshes | [Frozen DeformingThings4D comparison, codec regret and indexed-access trade-offs](demos/deformingthings4d/README.md) |
 | Compress and seek long mesh sequences | [Independent indexed temporal blocks and bounded NPY/CLI workflow](guides/mesh-sequences.md) |
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |

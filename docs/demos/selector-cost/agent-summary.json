@@ -1,0 +1,172 @@
+{
+  "details": "summary.json",
+  "evidence": "evidence/manifest.json",
+  "report": "README.md",
+  "schema": 1,
+  "studies": [
+    {
+      "all_pairs_exact": true,
+      "cases": 72,
+      "comparisons": [
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "cloth",
+          "decode_speedup": 1.000456560072306,
+          "epsilon_ratio": 0.0001,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 5680397,
+          "old_complete_bytes": 5680397,
+          "verified_encode_speedup": 1.0580665857866332
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "cloth",
+          "decode_speedup": 1.0411262021085619,
+          "epsilon_ratio": 0.0005,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 3347677,
+          "old_complete_bytes": 3347677,
+          "verified_encode_speedup": 1.0635156265652417
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "cloth",
+          "decode_speedup": 0.9992425365504526,
+          "epsilon_ratio": 0.001,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 2611800,
+          "old_complete_bytes": 2611800,
+          "verified_encode_speedup": 1.0760810229184805
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.0008540530289574,
+          "epsilon_ratio": 0.0001,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 3661314,
+          "old_complete_bytes": 3661314,
+          "verified_encode_speedup": 1.1479488771321464
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.0248754549882924,
+          "epsilon_ratio": 0.0005,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 2360344,
+          "old_complete_bytes": 2360344,
+          "verified_encode_speedup": 1.1669213188880738
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 0.9995017091547329,
+          "epsilon_ratio": 0.001,
+          "indexed_frame_speedup": null,
+          "method": "selector-four",
+          "new_complete_bytes": 1927544,
+          "old_complete_bytes": 1927544,
+          "verified_encode_speedup": 1.1453003535211295
+        }
+      ],
+      "failed_cases": 0,
+      "pairs": 36,
+      "scope": "primary",
+      "unequal_pairs": 0
+    },
+    {
+      "all_pairs_exact": true,
+      "cases": 72,
+      "comparisons": [
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.003673649293804,
+          "epsilon_ratio": 0.0001,
+          "indexed_frame_speedup": 0.996859903233687,
+          "method": "sequence-b64",
+          "new_complete_bytes": 4374915,
+          "old_complete_bytes": 4374915,
+          "verified_encode_speedup": 1.138036449649983
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.0197812198563772,
+          "epsilon_ratio": 0.0005,
+          "indexed_frame_speedup": 1.0123759504625927,
+          "method": "sequence-b64",
+          "new_complete_bytes": 2983222,
+          "old_complete_bytes": 2983222,
+          "verified_encode_speedup": 1.1691961257311922
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 0.9724769483118172,
+          "epsilon_ratio": 0.001,
+          "indexed_frame_speedup": 0.9958035954469869,
+          "method": "sequence-b64",
+          "new_complete_bytes": 2558020,
+          "old_complete_bytes": 2558020,
+          "verified_encode_speedup": 1.1675115532566767
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.0077031854696092,
+          "epsilon_ratio": 0.0001,
+          "indexed_frame_speedup": 1.002837402392153,
+          "method": "sequence-whole",
+          "new_complete_bytes": 3906486,
+          "old_complete_bytes": 3906486,
+          "verified_encode_speedup": 1.1437535652243902
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 0.9838492659129209,
+          "epsilon_ratio": 0.0005,
+          "indexed_frame_speedup": 1.0065354947569718,
+          "method": "sequence-whole",
+          "new_complete_bytes": 2605513,
+          "old_complete_bytes": 2605513,
+          "verified_encode_speedup": 1.157927044992843
+        },
+        {
+          "all_pairs_exact": true,
+          "comparison_complete": true,
+          "corpus": "dt4d",
+          "decode_speedup": 1.0007620193672087,
+          "epsilon_ratio": 0.001,
+          "indexed_frame_speedup": 0.9923228210321576,
+          "method": "sequence-whole",
+          "new_complete_bytes": 2172711,
+          "old_complete_bytes": 2172711,
+          "verified_encode_speedup": 1.1317416252703074
+        }
+      ],
+      "failed_cases": 0,
+      "pairs": 36,
+      "scope": "sequence",
+      "unequal_pairs": 0
+    }
+  ]
+}

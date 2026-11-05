@@ -1,0 +1,198 @@
+{
+  "base_commit": "dd202f10b2c986bb0ddfa921852ab30e6d5d1ded",
+  "diagnostics": "Initial preflight smoke picked a cloth calibration descriptor absent from selector evaluation rows and stopped before any cloth encoding. Corrected cloth-only smoke preserved the historical packet. Initial log/harness and the legacy fixture failure remain in the bundle; no completed scientific case was retried.",
+  "historical_evidence": {
+    "all_bytes_equal_to_baseline": true,
+    "files": 253
+  },
+  "logs": {
+    "files": 22,
+    "path": "process-logs.zip",
+    "sha256": "12a9597cdc3d9a6854c42f9954d06adf6afa32a4d0ebc302216b12618b87a4c5"
+  },
+  "numerical_source": {
+    "files": 80,
+    "old_snapshot_files": 79,
+    "source_freeze_sha256": "77e910954f975e5fce622c400e9039303e1e0cd619c50ac9f060d9e789ed39f1",
+    "unchanged_after_measurements": true
+  },
+  "portable_replay": {
+    "harness_sha256": "c3a4d14d1e363d654ec3f289d1acc79111210af2c5afb71b2a2b17044d4b8912",
+    "proof": {
+      "agent_summary_bytes": 5651,
+      "all_derived_summary_fields_identical_except_repacked_evidence_zip_identities": true,
+      "attempted_forbidden_renderer_opens": 0,
+      "extracted": {
+        "primary": {
+          "cloth-new": {
+            "configuration_files": 8,
+            "phase_files": 180
+          },
+          "cloth-old": {
+            "configuration_files": 8,
+            "phase_files": 180
+          },
+          "dt4d-new": {
+            "configuration_files": 8,
+            "phase_files": 180
+          },
+          "dt4d-old": {
+            "configuration_files": 8,
+            "phase_files": 180
+          }
+        },
+        "sequence": {
+          "dt4d-new": {
+            "configuration_files": 8,
+            "phase_files": 360
+          },
+          "dt4d-old": {
+            "configuration_files": 8,
+            "phase_files": 360
+          }
+        }
+      },
+      "guard_rejection_probes": 3,
+      "identical_builder_sha256": "bd7af5d7ce64cb49e083d32bce61b1103230535f8fd056d04e7a407fc9cbaa25",
+      "opened_files": 4862,
+      "original_studies_arrays_archives_and_binaries_forbidden": true,
+      "replay_scope": "Copied raw paired/historical metadata and source snapshots only; repacked ZIP identities may differ with file timestamps",
+      "scopes": {
+        "primary": {
+          "cases": 72,
+          "failed_cases": 0,
+          "pairs": 36,
+          "unequal_pairs": 0
+        },
+        "sequence": {
+          "cases": 72,
+          "failed_cases": 0,
+          "pairs": 36,
+          "unequal_pairs": 0
+        }
+      },
+      "source_provenance": {
+        "at_utc": "2026-11-05T10:00:19.221208+00:00",
+        "base_commit": "dd202f10b2c986bb0ddfa921852ab30e6d5d1ded",
+        "files": {
+          "baseline.json": "dab1b7419747bc7aafcaebb3cc3294cedc64d30eb6fe3b7e5d8399bab318f71a",
+          "old-source-manifest.json": "d42a0d6c55d2c09b9ce733e5dc92e1a614ff44c4d32c0d4253d7b10ec19cebe7",
+          "source-freeze.json": "77e910954f975e5fce622c400e9039303e1e0cd619c50ac9f060d9e789ed39f1"
+        },
+        "methods_configuration_sha256": "3f621e8f52847195768b61c81442357049d6f11f07228bbaeb651c3f235a454e",
+        "new_source_files": 80,
+        "old_source_files": 79
+      },
+      "status": "pass",
+      "subprocesses_forbidden": true
+    },
+    "proof_sha256": "9af0b46af98080df74521d007827e9624328b83d3db3e77daa752315a8f8e510",
+    "supervisor": {
+      "command": [
+        "python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/selector-cost-round/portable_report_check.py"
+      ],
+      "cpu_seconds": 4.6197930000000005,
+      "limits": {
+        "address_space_bytes": 805306368,
+        "cpu_seconds": 90,
+        "group_wall_seconds": 120,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 127.23828125,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 4.626014398876578
+    }
+  },
+  "regression": {
+    "distinct_tests": 742,
+    "explanation": "The full suite had one legacy option-forwarding fixture that mocked only public members. It now explicitly exercises prune_dominated=False; new private-path tests independently cover bounds and acceptance. The unchanged numerical implementation passed the follow-up. Counts include distinct test identities once, with seven optional ZFP skips.",
+    "final_report_tests": {
+      "command": [
+        "python",
+        "-c",
+        "import sys,unittest; suite=unittest.TestLoader().discover(\"tests\",pattern=\"test_selector_cost*.py\"); result=unittest.TextTestRunner(verbosity=2).run(suite); sys.exit(not result.wasSuccessful())"
+      ],
+      "cpu_seconds": 0.105985,
+      "limits": {
+        "address_space_bytes": 402653184,
+        "cpu_seconds": 30,
+        "group_wall_seconds": 45,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 27.421875,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.11545425793156028
+    },
+    "followup": {
+      "command": [
+        "python",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/selector-cost-round/preflight_followup.py"
+      ],
+      "cpu_seconds": 0.212344,
+      "limits": {
+        "address_space_bytes": 805306368,
+        "cpu_seconds": 90,
+        "group_wall_seconds": 120,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 66.015625,
+      "returncode": 0,
+      "timed_out": false,
+      "wall_seconds": 0.26595067186281085
+    },
+    "full_suite": {
+      "command": [
+        "python",
+        "scripts/run_tests.py",
+        "--memory-mib",
+        "1536",
+        "--cpu-seconds",
+        "300",
+        "--wall-seconds",
+        "350"
+      ],
+      "cpu_seconds": 123.25525400000001,
+      "limits": {
+        "address_space_bytes": 1610612736,
+        "cpu_seconds": 300,
+        "group_wall_seconds": 360,
+        "one_cpu": true
+      },
+      "max_individual_rss_mib": 342.375,
+      "returncode": 1,
+      "timed_out": false,
+      "wall_seconds": 127.69689352298155
+    },
+    "isolated_modules": 89,
+    "optional_skips": 7,
+    "passed": 735
+  },
+  "report": "../../../demos/selector-cost/README.md",
+  "resource_semantics": "One numerical CPU/thread. Each paired study: 256 MiB work, 768 MiB worker/author ceilings, 384 MiB coordinator and declared combined ceiling 1920 MiB; 90-second phases, 2700-second study deadline and 1 GiB disk cap. Address-space caps are not observed simultaneous RSS. Full regression workers used 1536 MiB per-process ceilings.",
+  "review": "Independent reviews of source-bound proof, acceptance/failure semantics, paired source isolation, timing boundaries and per-corpus/bound arm counterbalance completed.",
+  "schema": 1,
+  "scope": "Exact incumbent byte bounds and lazy acceptance in the unchanged finite four-way MDZ portfolio; both corpora development-known",
+  "studies": {
+    "primary": {
+      "cases": 72,
+      "elapsed_seconds": 979.1873346120119,
+      "exact_pairs": 36,
+      "failed_cases": 0,
+      "protocol_sha256": "88d129a6051edd1d2d722f00a7ed97bc52ae20610ff6950bb86a81964a91b4d8",
+      "report_sha256": "b4cb4cd52f5d84654aadd80fe2917639ac622534d46ecc1ca4e88c3def8d2e03",
+      "unequal_pairs": 0
+    },
+    "sequence-study": {
+      "cases": 72,
+      "elapsed_seconds": 1278.4151578648016,
+      "exact_pairs": 36,
+      "failed_cases": 0,
+      "protocol_sha256": "fae0d698fb0c33545278cf9e63aff303d6b76425b4b251caeba5994a622dab7e",
+      "report_sha256": "0b91aae4ee89f0037251b84180d0bfffc759a42fc1357e64a403f52e695f5453",
+      "unequal_pairs": 0
+    }
+  }
+}

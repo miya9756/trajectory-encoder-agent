@@ -94,6 +94,8 @@ The [performance validation record](validation/performance/review.json) retains 
 
 The [fresh mesh-sequence evaluation](../demos/deformingthings4d/README.md) measures the frozen twelve-method portfolio on six new complete animation fields, indexed whole-file versus 64-frame blocks, and a separate static per-frame Draco reference. Its [reproduction guide](../demos/deformingthings4d/reproduce.md) describes the input/source freeze and metadata-only report rebuild. All 270 planned cases passed. The [validation record](validation/mesh-sequence-round/review.json) retains 705 passing checks, seven optional skips and bounded process logs, counting each distinct test once across the full suite and final metadata follow-up. Two localhost fixtures initially encountered sandbox socket restrictions; their unchanged module passed with loopback permitted, and both attempts remain recorded.
 
+The [exact selector-cost round](../demos/selector-cost/README.md) compares frozen old and optimized workers on the same cloth/animation inputs and bounds. All 144 arm-cases passed; every one of 72 pairs preserves winning packet bytes, decoded geometry, quality and choices, including indexed frames. Its [method note](../demos/selector-cost/method.md) proves the mandatory-byte bound. The [validation record](validation/selector-cost/review.json) retains 735 passing checks, seven optional skips, original diagnostics and the metadata-only replay proof. Old reports and archives remain unchanged.
+
 ## Build the local/offline viewers
 
 ```bash

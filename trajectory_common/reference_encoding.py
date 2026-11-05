@@ -13,6 +13,37 @@ import time
 MAX_CACHE_BYTES = 32 << 20
 
 
+def validate_byte_limit(value):
+    """A private complete-packet ceiling; never an estimated compression size."""
+    if value is not None and (type(value) is not int or value <= 0):
+        raise ValueError('Byte limit must be a positive Python int or None')
+    return value
+
+
+class DominatedPayload(Exception):
+    """Unverified work stopped by a monotone complete-packet byte bound."""
+    def __init__(self, lower_bound, byte_limit, stage):
+        if type(lower_bound) is not int or lower_bound < 0:
+            raise ValueError('Byte lower bound must be a nonnegative Python int')
+        if validate_byte_limit(byte_limit) is None:
+            raise ValueError('A dominance certificate needs a byte limit')
+        if not isinstance(stage, str) or not stage:
+            raise ValueError('A dominance certificate needs a stage')
+        if lower_bound < byte_limit:
+            raise ValueError('A dominance certificate must meet its byte limit')
+        self.lower_bound = lower_bound
+        self.byte_limit = byte_limit
+        self.stage = stage
+        super().__init__(f'{stage}: mandatory bytes {lower_bound} >= incumbent {byte_limit}')
+
+    def prepend(self, prefix, stage):
+        """Translate a nested certificate into its uncompressed outer domain."""
+        if type(prefix) is not int or prefix < 0:
+            raise ValueError('Mandatory prefix bytes must be a nonnegative Python int')
+        return DominatedPayload(self.lower_bound + prefix, self.byte_limit + prefix,
+                                stage + ' / ' + self.stage)
+
+
 def boolean(value, name):
     if type(value) is not bool:
         raise ValueError(name + ' must be a bool')
@@ -55,7 +86,17 @@ class EncodingWork:
             'payload_builds', 'author_encode_streams', 'source_position_audits',
             'normal_diagnostic_audits', 'order_executions', 'order_cache_hits',
             'topology_executions', 'topology_cache_hits', 'cache_peak_bytes',
-            'cache_reservation_fallbacks')}
+            'cache_reservation_fallbacks', 'byte_bound_stops')}
+
+    def check_bound(self, lower_bound, byte_limit, stage):
+        validate_byte_limit(byte_limit)
+        if type(lower_bound) is not int or lower_bound < 0:
+            raise ValueError('Byte lower bound must be a nonnegative Python int')
+        if not isinstance(stage, str) or not stage:
+            raise ValueError('A byte bound needs a stage')
+        if byte_limit is not None and lower_bound >= byte_limit:
+            self.increment('byte_bound_stops')
+            raise DominatedPayload(lower_bound, byte_limit, stage)
 
     def increment(self, name):
         self.counters[name] += 1

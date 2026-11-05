@@ -141,10 +141,11 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
 
 def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES,
-                    wall_seconds=88, model_storage="legacy", _context=None):
+                    wall_seconds=88, model_storage="legacy", _context=None, _max_bytes=None):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_common.reference_encoding import EncodingWork
+    from trajectory_common.reference_encoding import EncodingWork, DominatedPayload, validate_byte_limit
+    validate_byte_limit(_max_bytes)
     context = _context or EncodingWork((0,0,0), 0, max_work_bytes)
     context.increment("payload_builds")
     budget = mdz._Budget(wall_seconds)
@@ -169,6 +170,7 @@ def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
     # still come from the serialized-and-decoded numerical predictor.
     model = (_fit_model(X, profile) if model_storage == "legacy" else
              _fit_model(X, profile, storage=model_storage, max_work_bytes=max_work_bytes))
+    context.check_bound(len(model),_max_bytes,'shared model bytes')
     arrays, features = _decode_model(model, X.shape, profile, max_work_bytes)
     model_identity = container.packet_info(model)["metadata"]
     model_layout = model_identity.get("lossless_layout", {}).get("name", "legacy")
@@ -189,9 +191,13 @@ def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
     inner_budget = max_work_bytes - X.nbytes - len(model) * 4 - (8 << 20)
     if inner_budget < 1 << 20:
         raise MemoryError("Shared-model MDZ encoder workspace exhausted")
-    inner, inner_metrics = mdz._encode_payload(residual, clock, faces, residual_epsilon,
-        binary=binary, profile=RESIDUAL_PROFILE, author_commit=AUTHOR_COMMIT,
-        max_work_bytes=inner_budget, wall_seconds=budget.remaining()[0], _context=context)
+    try:
+        inner, inner_metrics = mdz._encode_payload(residual, clock, faces, residual_epsilon,
+            binary=binary, profile=RESIDUAL_PROFILE, author_commit=AUTHOR_COMMIT,
+            max_work_bytes=inner_budget, wall_seconds=budget.remaining()[0], _context=context,
+            _max_bytes=None if _max_bytes is None else _max_bytes-len(model))
+    except DominatedPayload as stopped:
+        raise stopped.prepend(len(model),'shared model') from None
     del residual
     m = _metadata(X.shape, profile, epsilon, digest)
     _guard(list(X.shape), max_work_bytes, faces=len(faces), packet_bytes=len(model) + len(inner) + (1 << 20))

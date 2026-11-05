@@ -21,6 +21,9 @@ class PortfolioContracts(unittest.TestCase):
 
     def run_portfolio(self, modules, **kwargs):
         kwargs.setdefault("normal_diagnostics",False)
+        # These historical public-member mocks exercise the eager ablation.
+        # Private construction/dominance has separate source-audit tests.
+        kwargs.setdefault("prune_dominated",False)
         with patch.object(pipeline.mdz, "_binary", return_value=(Path("/fake"), "a"*64)), \
              patch.object(pipeline.importlib, "import_module", side_effect=lambda name: modules[name]):
             return pipeline.encode_candidate(self.X, self.times, self.faces, .01, binary="/fake", **kwargs)

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "python",
+    "build_validation.py"
+  ],
+  "returncode": 0,
+  "timed_out": false,
+  "wall_seconds": 0.1154574858956039,
+  "cpu_seconds": 0.093889,
+  "max_individual_rss_mib": 22.80859375,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 402653184,
+    "cpu_seconds": 30,
+    "group_wall_seconds": 45
+  }
+}

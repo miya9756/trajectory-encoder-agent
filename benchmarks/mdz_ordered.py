@@ -87,10 +87,11 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
 
 def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
                     author_commit=AUTHOR_COMMIT, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88,
-                    _context=None):
+                    _context=None, _max_bytes=None):
     import numpy as np
     from trajectory_codec import container, ordering
-    from trajectory_common.reference_encoding import EncodingWork
+    from trajectory_common.reference_encoding import EncodingWork, DominatedPayload, validate_byte_limit
+    validate_byte_limit(_max_bytes)
     budget = base._Budget(wall_seconds); max_work_bytes = base._work(max_work_bytes)
     context = _context or EncodingWork((0,0,0),0,max_work_bytes)
     context.increment("payload_builds")
@@ -104,10 +105,15 @@ def _encode_payload(X, times, triangles, epsilon, *, binary, profile,
     started = time.monotonic()
     order, order_stats, ordered_x, ordered_faces = context.ordered(X, clock, faces, profile, max_work_bytes)
     ordering_seconds = time.monotonic() - started
+    context.check_bound(order.nbytes,_max_bytes,'ordered permutation bytes')
     wall, cpu = budget.remaining()
-    inner, inner_metrics = base._encode_payload(ordered_x, clock, ordered_faces, float(epsilon), binary=binary,
-        profile="adp-full", author_commit=author_commit, max_work_bytes=max_work_bytes,
-        wall_seconds=min(wall, cpu), _context=context)
+    try:
+        inner, inner_metrics = base._encode_payload(ordered_x, clock, ordered_faces, float(epsilon), binary=binary,
+            profile="adp-full", author_commit=author_commit, max_work_bytes=max_work_bytes,
+            wall_seconds=min(wall, cpu), _context=context,
+            _max_bytes=None if _max_bytes is None else _max_bytes-order.nbytes)
+    except DominatedPayload as stopped:
+        raise stopped.prepend(order.nbytes,'ordered permutation') from None
     budget.remaining()
     metadata = dict(schema=1, kind=KIND, dtype="<f4", shape=list(X.shape), profile=profile,
         inner_profile="adp-full", full_coverage=True, author_commit=author_commit,

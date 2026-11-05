@@ -1,0 +1,40 @@
+{
+  "aggregate_metadata_input_bytes": 5847020,
+  "external_dependencies": "Decoder binaries/JARs and source arrays remain external; identities and portable configuration/calibration contents are preserved.",
+  "files": {
+    "configuration.zip": {
+      "files": 8,
+      "path": "configuration.zip",
+      "sha256": "6420f11e36ec63452203fe0e0513c5516cabdeb1d9b9e57da7eb2d7317c0f498",
+      "uncompressed_input_bytes": 8826
+    },
+    "phase-records.zip": {
+      "files": 180,
+      "path": "phase-records.zip",
+      "sha256": "b612cb448cc9c42aa75ee0e6b06726f09b030988e6984bd5a9a6b8e82baaa497",
+      "uncompressed_input_bytes": 4503512
+    },
+    "protocol.json": {
+      "path": "protocol.json.gz",
+      "stored_sha256": "013e14865261b57862b6adf770072550e55217ad084a209758ddb7a5cea38e7c",
+      "uncompressed_sha256": "d5a01d2ae212bf9d8e867d6f29bff07b863f52ed71f3fe1f9808f3f785a79db7"
+    },
+    "report.json": {
+      "path": "report.json.gz",
+      "stored_sha256": "0dedb6720558f532e823e13467646b39256c725cc04d28cde80aeaecdabf4ecb",
+      "uncompressed_sha256": "68644c41bf8eedb7d3b4b1b199982323f1c0dc79c83a7ef31acdcf105f7b3ff8"
+    },
+    "source": {
+      "path": "measured-source.zip",
+      "sha256": "97372b467110f221bb9f34aee2ea825d3f21ffcdbd1207abbc86981ac0ba748e"
+    }
+  },
+  "limits": {
+    "metadata_input_bytes": 67108864,
+    "phase_file_bytes": 16777216,
+    "phase_files": 10000,
+    "source_uncompressed_bytes": 33554432,
+    "source_zip_bytes": 8388608
+  },
+  "schema": 1
+}

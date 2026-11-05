@@ -324,7 +324,7 @@ for suffix, variants, role in (
                 docs=['docs/demos/cloth/morton-lattice/usage.md', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
     card['limits']['max_configurable_work_bytes'] = 256 << 20
     card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness', 'model_storage',
-                                                         'max_work_bytes', 'wall_seconds', 'normal_diagnostics', 'reuse_work']) if suffix == 'mdz-portfolio' else
+                                                         'max_work_bytes', 'wall_seconds', 'normal_diagnostics', 'reuse_work', 'prune_dominated']) if suffix == 'mdz-portfolio' else
                        dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds', 'normal_diagnostics'] +
                             (['model_storage'] if suffix in ('mdz-models','mdz-ordered-models') else [])))
     if suffix in ('mdz-models','mdz-ordered-models','mdz-portfolio'):
@@ -338,6 +338,10 @@ for suffix, variants, role in (
         intermediate_payloads='Private unverified composition parts cannot be selected as accepted archives',
         normal_diagnostics='When enabled, once on the complete public result; the portfolio defers these diagnostics until selecting its winner')
     if suffix == 'mdz-portfolio':
+        card['options']['normal_diagnostics']['note'] = 'Normals describe the final decoded source geometry; every potential winner receives fresh complete source-position acceptance'
+        card['options']['prune_dominated'] = dict(default=True, type='bool',
+            note='Exact incumbent byte bounds stop unverified branches that cannot beat an already audited winner; ties retain the earlier candidate. No sampled quality prediction or profile removal.')
+        card['validation']['dominated_payloads'] = 'Unverified and ineligible to win; ledger records mandatory byte lower bound and accepted incumbent, not passing distortion or partial winning bytes'
         card['options']['reuse_work'] = dict(default=True, type='bool',
             maximum_cache_bytes=32 << 20,
             note='Bounded request-local exact ordering/input/topology reuse, charged against max_work_bytes; no cross-request cache or reordered-model approximation')

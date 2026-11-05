@@ -50,7 +50,7 @@ def _audit(X, clock, faces, epsilon, blob, binary, budget, work, *,
 
 def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None, ordering_profile=None, combined_profile=None,
                      native_witness=None, model_storage='auto-bitplanes', max_work_bytes=256 << 20, wall_seconds=88,
-                     normal_diagnostics=True, reuse_work=True):
+                     normal_diagnostics=True, reuse_work=True, prune_dominated=True):
     """Return the smallest passing complete archive and a finite decision record.
 
     Direct MDZ always competes. Optional model/ordering profiles should be frozen
@@ -59,9 +59,13 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
     is identified in its existing header. Failures remain in the decision.
     Caller-owned source arrays and an optional caller-owned native witness are
     excluded from workspace; internally retained packets and caches are charged.
+    With exact byte pruning, a private payload that cannot beat an already
+    source-audited incumbent is discarded without being accepted or decoded.
+    All potential winners still require fresh complete source acceptance.
     """
-    from trajectory_common.reference_encoding import EncodingWork, boolean
+    from trajectory_common.reference_encoding import EncodingWork, DominatedPayload, accept, boolean
     boolean(normal_diagnostics,'normal_diagnostics');boolean(reuse_work,'reuse_work')
+    boolean(prune_dominated,'prune_dominated')
     if model_storage not in ('legacy','auto-bitplanes'):raise ValueError('Unknown lossless shared-model storage policy')
     budget = mdz._Budget(wall_seconds); work = mdz._work(max_work_bytes)
     clock, faces, _ = mdz._inputs(X, times, triangles, epsilon, work)
@@ -97,19 +101,51 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
             member_work=context.member_work()-retained_bytes
             reservation_active=context.enabled
             before=context.snapshot();attempt_started=time.monotonic()
-            result=None;failure=None;retry=False
+            result=None;failure=None;dominance=None;retry=False
+            byte_limit=len(best[0]) if prune_dominated and best is not None else None
             try:
                 if member_work<1<<20:
                     raise MemoryError('Retained packet/cache leave less than 1 MiB member workspace')
-                blob,metrics=importlib.import_module(module).encode_candidate(X,clock,faces,epsilon,
-                    binary=binary,profile=profile,max_work_bytes=member_work,wall_seconds=min(wall,cpu),
-                    normal_diagnostics=False,_context=context,**model_options)
+                codec=importlib.import_module(module)
+                if prune_dominated:
+                    attempt_cpu=budget.cpu()
+                    blob,metrics=codec._encode_payload(X,clock,faces,epsilon,
+                        binary=binary,profile=profile,max_work_bytes=member_work,wall_seconds=min(wall,cpu),
+                        _context=context,_max_bytes=byte_limit,**model_options)
+                    if not isinstance(blob,bytes) or not 0<len(blob)<=42<<20 or not isinstance(metrics,dict):
+                        raise ValueError('Reference failed bounded private-payload contract')
+                    # Also enforce the complete packet bound here. A private
+                    # builder may conservatively stop only on a partial bound.
+                    context.check_bound(len(blob),byte_limit,'complete-candidate')
+                    decode_options={'source_live_bytes':X.nbytes} if label in ('model','combined') else {}
+                    metrics=accept(X,clock,faces,epsilon,blob,metrics,
+                        lambda packet:codec._decode(packet,binary,digest,member_work,budget,**decode_options),
+                        max_work_bytes=member_work,budget=budget,context=context,
+                        normal_diagnostics=False,error_message='Portfolio fresh complete-source Euclidean error')
+                    metrics.update(execution_counters=context.delta(before),
+                        total_including_author_child_cpu_seconds=budget.cpu()-attempt_cpu)
+                else:
+                    # Keep the eager public-member path as a controlled
+                    # ablation. It audits every complete candidate as before.
+                    blob,metrics=codec.encode_candidate(X,clock,faces,epsilon,
+                        binary=binary,profile=profile,max_work_bytes=member_work,wall_seconds=min(wall,cpu),
+                        normal_diagnostics=False,_context=context,**model_options)
                 if (not isinstance(blob,bytes) or not 0<len(blob)<=42<<20
+                        or not isinstance(metrics,dict)
                         or not metrics.get('audit_passed') or not metrics.get('full_coverage')
                         or not math.isfinite(metrics['max_error']) or metrics['max_error']>epsilon
                         or metrics['complete_bytes']!=len(blob)):
                     raise ValueError('Reference failed complete-packet contract')
                 result=(blob,metrics)
+            except DominatedPayload as error:
+                if (byte_limit is None or type(error.lower_bound) is not int
+                        or type(error.byte_limit) is not int or error.byte_limit!=byte_limit
+                        or not 0<error.byte_limit<=error.lower_bound):
+                    failure=dict(type='ValueError',error='Invalid byte-dominance evidence without an accepted incumbent')
+                else:
+                    dominance=dict(lower_bound=error.lower_bound,byte_limit=error.byte_limit,
+                        stage=error.stage,accepted_incumbent_bytes=byte_limit,
+                        bound_scope='complete-candidate-packet')
             except MemoryError as error:
                 failure=dict(type=type(error).__name__,error=str(error))
                 retry=reservation_active
@@ -117,15 +153,20 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
                 failure=dict(type=type(error).__name__,error=str(error))
             # No exception object/traceback survives this point. A bounded retry
             # releases failed allocations and retains the same outer deadline.
-            attempts.append(dict(status='pass' if result is not None else 'failed',
+            status='dominated' if dominance is not None else ('pass' if result is not None else 'failed')
+            attempts.append(dict(status=status,
                 max_work_bytes=member_work,retained_packet_bytes=retained_bytes,seconds=time.monotonic()-attempt_started,
-                execution_counters=context.delta(before),**(failure or {})))
+                execution_counters=context.delta(before),**(dominance or failure or {})))
             if retry:
                 blob=None;metrics=None;result=None
                 context.clear('member '+label+' needs original workspace: '+failure['error'],fallback=True)
                 budget.remaining()
                 continue
-            if result is None:
+            if dominance is not None:
+                rows.append(dict(label=label,profile=profile,status='dominated',complete_bytes=None,
+                    audit_passed=False,audit_status='not-source-audited-byte-dominated',
+                    **dominance,attempts=attempts))
+            elif result is None:
                 rows.append(dict(label=label,profile=profile,status='failed',complete_bytes=None,
                     error=failure['error'],attempts=attempts))
             else:
@@ -141,7 +182,8 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
     if mdz._binary(binary)[1] != digest: raise ValueError("MDZ binary changed during selection")
     blob, metrics, label = best
     # Drop request-local arrays before the final whole-source normal diagnostic.
-    # Every competing public member has already passed its own fresh XYZ audit.
+    # Every accepted incumbent has already passed its own fresh XYZ audit;
+    # byte-dominated private work has no accepted source-audit status.
     context.clear('selection complete')
     final_work=work-(len(blob) if label!="native-witness" else 0)
     if normal_diagnostics:
@@ -153,6 +195,7 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, model_profile=None
         external_decoder_required=label != "native-witness", portfolio_wrapper_bytes=0, model_storage=model_storage,
         normal_diagnostics_performed=normal_diagnostics,final_audit_work_bytes=final_work,
         reuse_work_requested=reuse_work,
+        prune_dominated_requested=prune_dominated,
         execution_counters=context.snapshot(),cache_reserved_bytes=context.reserved_bytes,
         cache_events=context.events,portfolio_encode_seconds=time.monotonic()-started,
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
