@@ -1,0 +1,15 @@
+{
+  "address_space_bytes": 402653184,
+  "cpu_seconds": 30,
+  "error": "MemoryError saving PNG (Pillow copy) at dpi220 under384MiB AS",
+  "error_type": "MemoryError",
+  "evidence_source": "Parent observed tool result; this record preserves the reported failure without inventing a traceback",
+  "input_summary_sha256": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
+  "output_files": [],
+  "plotter_sha256": "554ad3048fad9144ccd4a835ddce5c9465003225383b734c7750b9dd7ef08c74",
+  "png_dpi": 220,
+  "preserved_plotter": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/plot-attempt-220dpi.plotter.py",
+  "stage": "PNG saving / Pillow image copy",
+  "status": "failed",
+  "wall_seconds": 45
+}

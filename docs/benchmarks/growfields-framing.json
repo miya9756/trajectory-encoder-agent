@@ -1,0 +1,3910 @@
+{
+  "analysis": "saved-accepted-growfields-framing-v1",
+  "analyzer": {
+    "path": "scripts/analyze_growfields_framing.py",
+    "sha256": "485b690ecb2cf0d9c6fb69c4ed9034036fbf2f5e44de25f9556ea3e9fb160f93"
+  },
+  "codecs_executed": false,
+  "inputs": {
+    "measured_source_sha256": {
+      "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+      "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+      "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+      "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+      "benchmarks/component_study.py": "216fb45c857dcc80860511cba5267248dfd0aac88cf48e9841b32e029eec4148",
+      "benchmarks/draco_reference.py": "b63d3bd9c270012fecec8d9e14f7103c404b7ba1b9f5899d1c2927c8df55b841",
+      "benchmarks/draco_study.py": "cb901eaeb0514cdb3853d2bf2f48bcb8f369ad6185e0e3972a32baa56ccb61ab",
+      "benchmarks/dt4d_data.py": "fc172aa5bca011c267c50966f76c5628edc090be7b0b4dff8ddd99307f6b9430",
+      "benchmarks/dt4d_sequence.py": "0a659c767134d938acf6f8fceb791f670f292a8209c5ce457d1c3b63c6bb779a",
+      "benchmarks/dt4d_study.py": "9df9f490ceeb5d7abf7475f13367a0ee4febb946ebfb213dc1d9be8a1f469365",
+      "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+      "benchmarks/growfields_study.py": "7df11a185d5271bbd9963cb4f630b7cbfaab21a81c5d8565e1da16cda386d0e5",
+      "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+      "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+      "benchmarks/knot_paths.py": "bd6daa998686340543b95283e89ab2b516cba21a70eb6267bf7282373623c869",
+      "benchmarks/matched_study.py": "d3d3025d5e88fcbc6711ac54c7ff5ec21ec6b3fde1523c1903bf4d486bd4af4f",
+      "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+      "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+      "benchmarks/mdz_models.py": "ab5fe38097501632c036ed8981d672d3c5948b82591c0135b6df4d46b0847ffc",
+      "benchmarks/mdz_ordered.py": "4c36772be8a4c5ed5f8f549acc116caddd4ba2184386e2d17f5124d975e612f7",
+      "benchmarks/mdz_ordered_models.py": "87212d665ecb9a58b1cba45ae57e0fbb1a5953345985d3c037b3678cc11efd31",
+      "benchmarks/mdz_pipeline.py": "055631fb01ed60d6b313e540694f31d740a183c24206aa3191982e633d5aff01",
+      "benchmarks/mdz_reference.py": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "benchmarks/observed_reference.py": "d052123142f083842e91f0b25a0e3d1cf628698ffdb7b059d263e0bdb956b893",
+      "benchmarks/performance_study.py": "9f0feff1598b5fee08a053614c4e4ef65488cc2991798aaa3bb985c8dc05c959",
+      "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+      "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+      "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+      "benchmarks/selector_cost_study.py": "3b109378a1a258da967d788abb51483b77ce92020d0bc53d8e10fca90ff1ce7f",
+      "benchmarks/sperr_models.py": "98d3483d12da5da366d16c7dd2f0ba5c65e66719ce5e953b002cbf3a7f0350ef",
+      "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "benchmarks/temporal_factorial.py": "cedee0b5ce09f1138e3b0b1b294c41502d694dfeb96363e64bd519db1b3eaf53",
+      "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+      "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+      "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+      "benchmarks/unified.py": "d041aa142e77c29fb99904031dcdad90570cfe8815d38e5177da29b5186b70a4",
+      "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+      "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+      "trajectory_agent/cli.py": "673f9ad8f1636eebe053677a6c43385155154e4ea0445169a2ff13f66d1706b4",
+      "trajectory_agent/mesh.py": "3f058031192d5bb4ea6bbcf487b83ce31206a5b359201917045857e82ce972af",
+      "trajectory_agent/mesh_sequence.py": "9a929d96be341f8d4ba50a9c5b373271b3431098577fa943726007e63f200827",
+      "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+      "trajectory_agent/selection.py": "36dfd35dda8c980e2aed315be31293555e0dec798cfc5e76bb44e490688b4333",
+      "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+      "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+      "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+      "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+      "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+      "trajectory_codec/cli.py": "cc6e780749e1c921306a113282f31aeb10d17a9775154c820ac7c104c6d68482",
+      "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+      "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+      "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+      "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+      "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+      "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+      "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+      "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+      "trajectory_codec/mesh_sequence.py": "df14c9fed5089ae25dc06e2908f23c2eaa1fa2bd29d8ab1c072850ddda051791",
+      "trajectory_codec/motion_model.py": "789f57269226c29e925b7da394356e460ae5d04e9fbe68845a683cdb7b7aa4e7",
+      "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+      "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+      "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+      "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+      "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+      "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+      "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+      "trajectory_codec/temporal_layout.py": "f8bbf8cafaa957232c2c65db7c7e25ac76850bef5a20d4a929ea32df14181beb",
+      "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+      "trajectory_codec/temporal_paths.py": "c6d38f034444bce2e804d20dff2e6147b573335f7d1e2e2853b38139743b81a2",
+      "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+      "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+      "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+      "trajectory_common/capabilities.py": "9ff6a49e775c9e18c70816a6dcf606b153a39669d9198bc9e170fbaa19303d35",
+      "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+      "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+      "trajectory_common/npy_io.py": "c9b2ae14aaba643e8e9a5b9798d8f659812abcde3eb8584ba07f4f8fd8ceec57",
+      "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+      "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+      "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+      "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+    },
+    "measured_source_zip_sha256": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+    "protocol": {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields/protocol.json",
+      "sha256": "a657f7b52d30ab983697b8e90ee9ccf3bd56ed2e95c98bb843124a4f294efd35"
+    },
+    "report": {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields/report.json",
+      "sha256": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060"
+    }
+  },
+  "interpretation": [
+    "Only measured saved bytes and declared array shapes are attributed; no coordinate decoder, encoder or original-source array is invoked.",
+    "Native packet compressed payload jointly contains controls, indexes, masks and clocks; it cannot be assigned compressed costs per array from these headers.",
+    "Author native stream bytes include each author format own internal framing; stripping that framing is not assumed.",
+    "Component bytes describe the retained first accepted packet; all three successful encode repetition sizes/hashes remain visible, including author output variability.",
+    "Polynomial control positions are serialized control triples, not distinct knots, globally optimal allocations or an error guarantee between timestamps.",
+    "Native temporal fitting is per trajectory; 128-track packets bound origins, entropy/layout context and framing. Three author visibility groups provide different stream contexts; they do not imply joint spatial motion prediction.",
+    "Compact/shared headers, separating encoder-only diagnostics, and larger bounded entropy contexts are hypotheses for a subsequent frozen study. Required array descriptors, quantization, origins, masks and identities must still decode exactly; no redesigned compression win is measured here.",
+    "Any header compression or common outer packing should be separately ablated for both native and author transports under equal coverage, error bounds and resource caps."
+  ],
+  "limits": {
+    "address_space_bytes": 134217728,
+    "cpu_seconds": 10,
+    "cumulative_archive_bytes": 67108864,
+    "header_bytes": 1048576,
+    "maximum_arrays": 64,
+    "per_file_bytes": 8388608,
+    "threads": 1
+  },
+  "methods": [
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 2608484,
+        "complete_bytes_minimum": 2608484,
+        "repetitions": [
+          {
+            "complete_bytes": 2608484,
+            "sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4"
+          },
+          {
+            "complete_bytes": 2608484,
+            "sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4"
+          },
+          {
+            "complete_bytes": 2608484,
+            "sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.0,
+        "rms_error": 0.0,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/000-lossless-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+      "complete_bytes": 2608484,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "lossless",
+      "native_stream": {
+        "complete_bytes": 2601462,
+        "compressed_packet_payload_bytes": 2590266,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute": 24
+        },
+        "packet_header_bytes": 10919,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 136502,
+            "compressed_payload_bytes": 136046,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 0,
+            "layout": "absolute",
+            "sha256": "7334d23b93a5f2daceee850c13c00103c88767edf67322394415814f9cd8bd00",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 136123,
+            "compressed_payload_bytes": 135667,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 1,
+            "layout": "absolute",
+            "sha256": "a186695af065c8d1bf26804fae483937467a2db7d5c971fa67949b722a161c1f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135958,
+            "compressed_payload_bytes": 135502,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 2,
+            "layout": "absolute",
+            "sha256": "e47c2a0e64abefc537ee23edbc1cd956765e5cef5eed036d97b282c36ef0c7a9",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135948,
+            "compressed_payload_bytes": 135492,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 3,
+            "layout": "absolute",
+            "sha256": "e6e44cce7dbb5365d9246c06cf666f70b6387d79b2eb485df31e8b746dffe4fa",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135636,
+            "compressed_payload_bytes": 135180,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 4,
+            "layout": "absolute",
+            "sha256": "964773e1d39069eaaa543c3fce8a18a9249485da0489aa303e3ece800e3bf93c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135404,
+            "compressed_payload_bytes": 134948,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 5,
+            "layout": "absolute",
+            "sha256": "6cb8210d58622a487098281b699dcc44774fdddca1e238886ddc4d9f694e7014",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 136268,
+            "compressed_payload_bytes": 135812,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 6,
+            "layout": "absolute",
+            "sha256": "b1ef43271ab77b95d3869f60fa019a271d36d99ba96fb015af5f33af09998d7d",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135574,
+            "compressed_payload_bytes": 135118,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 7,
+            "layout": "absolute",
+            "sha256": "3352b6cf66855248ce9b984b8c9191729b46176e407d71fdd35b9472c44edd3a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135892,
+            "compressed_payload_bytes": 135436,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 8,
+            "layout": "absolute",
+            "sha256": "ccfd2d668e4a4bc8260a7ad23b0cd4c8ef09419e5222112b3616b80effdcbbf5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 135986,
+            "compressed_payload_bytes": 135530,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 9,
+            "layout": "absolute",
+            "sha256": "b9d53d59bb48e8b629f6c472d56a56b061790100a55d38f22314dbb4e620a17e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 136012,
+            "compressed_payload_bytes": 135556,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 10,
+            "layout": "absolute",
+            "sha256": "109268cab5183712d086cb4e424cc97ad3a8b8d28a9537eab46aea41cdf98d92",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 136324,
+            "compressed_payload_bytes": 135868,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 11,
+            "layout": "absolute",
+            "sha256": "6c5a8376e40a667264321ef6102b3d550e30d2a73de1fe02c3682e2ec31a1ee8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 138255,
+            "compressed_payload_bytes": 137799,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 12,
+            "layout": "absolute",
+            "sha256": "63d45d9cf61e23c78f107247c152682d1ea9f351dbcdaca169571aed0d8761e4",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 138123,
+            "compressed_payload_bytes": 137667,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 13,
+            "layout": "absolute",
+            "sha256": "000701c087cf89e36c2680030c9e91c31e8fec9c916d088a3b68742be1d85b57",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 138214,
+            "compressed_payload_bytes": 137758,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 14,
+            "layout": "absolute",
+            "sha256": "32fc06d56bd4df5ed54c94956a82794031fd8e0d591f19ce6555c833533b252d",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 138201,
+            "compressed_payload_bytes": 137745,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 456,
+            "index": 15,
+            "layout": "absolute",
+            "sha256": "f3e7029ef1a0564293c4020fcf994f06827d6e2a54fd81b99984515ac6dc8664",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 103112,
+            "compressed_payload_bytes": 102657,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 455,
+            "index": 16,
+            "layout": "absolute",
+            "sha256": "45fb9ba5a9de32df4c814978fd9b5e9ba93d8aed98d23b89d38e4f120ca7ae56",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 103392,
+            "compressed_payload_bytes": 102937,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 455,
+            "index": 17,
+            "layout": "absolute",
+            "sha256": "3413bd472cf13870da8be5092a2e2924d513cd2cdb7c693d23e8f628b589072c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 103453,
+            "compressed_payload_bytes": 102998,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 455,
+            "index": 18,
+            "layout": "absolute",
+            "sha256": "575d8cd6cd9c936662031b2941c97f385334e234c34fcda6a5f19df5911834fe",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 43719,
+            "compressed_payload_bytes": 43266,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 453,
+            "index": 19,
+            "layout": "absolute",
+            "sha256": "d7ede441ee223007bed29476a65f725fa31a9bec5a3dbb938136061a3b6d909f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 19012,
+            "compressed_payload_bytes": 18559,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 453,
+            "index": 20,
+            "layout": "absolute",
+            "sha256": "e161e6f79f7bb26ce1d8ffea7217ac37ca34ee8755ba71e62df5c81ad3907c65",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 19019,
+            "compressed_payload_bytes": 18566,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 453,
+            "index": 21,
+            "layout": "absolute",
+            "sha256": "541f4595bcfa4b70dab6e1a81b64feff30049544bf1ed12ddbd2d5f8a00e98b1",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 19050,
+            "compressed_payload_bytes": 18597,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 453,
+            "index": 22,
+            "layout": "absolute",
+            "sha256": "889508b7c75757484b7456ee2468622c4ae531583ce2f43b27fde36264144ee7",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6008,
+            "compressed_payload_bytes": 5562,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 446,
+            "index": 23,
+            "layout": "absolute",
+            "sha256": "211e6249479952dea292ddc9eb6ab8959b590814311db248828c7e7889740778",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 0,
+        "polynomial_packets": 0,
+        "polynomial_segments": 0,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "values": 2832540
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 344
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 286215,
+        "complete_bytes_minimum": 286215,
+        "repetitions": [
+          {
+            "complete_bytes": 286215,
+            "sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624"
+          },
+          {
+            "complete_bytes": 286215,
+            "sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624"
+          },
+          {
+            "complete_bytes": 286215,
+            "sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.47055821440641254,
+        "rms_error": 0.27433331265765587,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/002-delta-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+      "complete_bytes": 286215,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "delta",
+      "native_stream": {
+        "complete_bytes": 279196,
+        "compressed_packet_payload_bytes": 267592,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute": 24
+        },
+        "packet_header_bytes": 11327,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 11358,
+            "compressed_payload_bytes": 10885,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 0,
+            "layout": "absolute",
+            "sha256": "cecfc7e2556aba923910377bc4d87fe39abbe5075800c6d2a3550eba9505df6c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11386,
+            "compressed_payload_bytes": 10913,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 1,
+            "layout": "absolute",
+            "sha256": "70dfd4d8ba6408b2f3ce5e6a8a95a7f5b27330a6182cd0fa400640fb42d2a71d",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11666,
+            "compressed_payload_bytes": 11193,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 2,
+            "layout": "absolute",
+            "sha256": "4f879f31c2393684a20adab09c192521656dc75a4d28abb733048eac163cf73f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11511,
+            "compressed_payload_bytes": 11038,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 3,
+            "layout": "absolute",
+            "sha256": "4308b401e0415dd04bdd36155f76f97e2ae4cf5cac61ebe358f2dace4eb953fc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11203,
+            "compressed_payload_bytes": 10730,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 4,
+            "layout": "absolute",
+            "sha256": "2c65dc5c388b88d9a482659b04afa5b6143527f616e6e226af17799a85a0eb92",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11093,
+            "compressed_payload_bytes": 10620,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 5,
+            "layout": "absolute",
+            "sha256": "c6fc3231c8e981bc7e34963a7fc839b3b8b255e5825ef9981c705aeced7d00dc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 10991,
+            "compressed_payload_bytes": 10518,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 6,
+            "layout": "absolute",
+            "sha256": "2176a5610462b21550d723f1f82de8254f25c36f3ea3090512bd4ed627138238",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 11159,
+            "compressed_payload_bytes": 10686,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 7,
+            "layout": "absolute",
+            "sha256": "8e3a241405fd61824de5e4920d3cc8bb90b9c2b05486c862c138d65a50b1dbfc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14763,
+            "compressed_payload_bytes": 14290,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 8,
+            "layout": "absolute",
+            "sha256": "d589f773a1c363742929f2c992d623ee73dc7e0be62194879736003235ae5dbc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14679,
+            "compressed_payload_bytes": 14206,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 9,
+            "layout": "absolute",
+            "sha256": "5b0c2594294a5632f29711432f20c5a89d041c9488dc7a2121b7e2ac53444f97",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14823,
+            "compressed_payload_bytes": 14350,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 10,
+            "layout": "absolute",
+            "sha256": "67f957bb3102b727396d324b4f070567732245a469fa7e454049099b29df46a9",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14659,
+            "compressed_payload_bytes": 14186,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 11,
+            "layout": "absolute",
+            "sha256": "0445fad7ac90be987930fe02c06b1e2b6ec33eb05bfadbdf6486d529e82fc3d8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 16157,
+            "compressed_payload_bytes": 15684,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 12,
+            "layout": "absolute",
+            "sha256": "65ee25adaff70645736d90d68eeacd8960557a82232d48e140ff59bb5ae91cff",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 15441,
+            "compressed_payload_bytes": 14968,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 13,
+            "layout": "absolute",
+            "sha256": "0d25fb149bc5361134b3a20655411e6c9e4f47f705fef1a70d60a6d43a5daff5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 16221,
+            "compressed_payload_bytes": 15748,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 14,
+            "layout": "absolute",
+            "sha256": "94c284dea575c986fb9f3168bde8fc70e39fa1d5d1abc1bd9208ee8af3aed680",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 16304,
+            "compressed_payload_bytes": 15831,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 473,
+            "index": 15,
+            "layout": "absolute",
+            "sha256": "5992051c27e1ecfeeb7f6bdafe25b492990c8d88b920ce7f72bfc90d9cab14bc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 12923,
+            "compressed_payload_bytes": 12451,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 16,
+            "layout": "absolute",
+            "sha256": "5e16747a4022d5bdf9265b636fd75b25fbdc228284c9438a71814860736798c2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 13592,
+            "compressed_payload_bytes": 13120,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 17,
+            "layout": "absolute",
+            "sha256": "f969b9f1f8e8afe752c2bb386dad39fe3d8543b694929fb9029236ab09d75ac1",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 13532,
+            "compressed_payload_bytes": 13060,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 18,
+            "layout": "absolute",
+            "sha256": "664735d157986a4c438a45e517ed899daa647059db8843791bd9058f71ca2925",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7846,
+            "compressed_payload_bytes": 7376,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 470,
+            "index": 19,
+            "layout": "absolute",
+            "sha256": "8b8a0773b584db1fda0514dc9cc892c3410dda1044f901a55dd2faccb5ee9b66",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5168,
+            "compressed_payload_bytes": 4698,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 470,
+            "index": 20,
+            "layout": "absolute",
+            "sha256": "4d182a9743c8cca71b7ba792b15f38d2a91a6c94f6577b79a5148087128d9bde",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5221,
+            "compressed_payload_bytes": 4751,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 470,
+            "index": 21,
+            "layout": "absolute",
+            "sha256": "6bc1eab6458c49e7bf0f176b8d1eac7771b78c9e0738f16d52a7fa09b777b248",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5091,
+            "compressed_payload_bytes": 4621,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 470,
+            "index": 22,
+            "layout": "absolute",
+            "sha256": "aafd7817ac05adb760597ae3d2f8c8934f27aca83b665e7bcf0397ad5d98ec74",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 2132,
+            "compressed_payload_bytes": 1669,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 463,
+            "index": 23,
+            "layout": "absolute",
+            "sha256": "b6749127d33685da9a3b03374b454dc9cea4c06d8699d95c9f461d1fb16d73cd",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 0,
+        "polynomial_packets": 0,
+        "polynomial_segments": 0,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "values": 2832540
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 334555,
+        "complete_bytes_minimum": 334555,
+        "repetitions": [
+          {
+            "complete_bytes": 334555,
+            "sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f"
+          },
+          {
+            "complete_bytes": 334555,
+            "sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f"
+          },
+          {
+            "complete_bytes": 334555,
+            "sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.47055821440641254,
+        "rms_error": 0.27433331265765587,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/004-delta2-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+      "complete_bytes": 334555,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "delta2",
+      "native_stream": {
+        "complete_bytes": 327536,
+        "compressed_packet_payload_bytes": 315884,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute": 24
+        },
+        "packet_header_bytes": 11375,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 14036,
+            "compressed_payload_bytes": 13561,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 0,
+            "layout": "absolute",
+            "sha256": "688a7cc87080bff11a41dbdb473c58ad95c475bf741ddaeef34cef8b66a625b7",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14244,
+            "compressed_payload_bytes": 13769,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 1,
+            "layout": "absolute",
+            "sha256": "734d24aea21190452ae42f5896ea7e7a59e96336d83dd8b44e1ad8e90ba33ec5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14434,
+            "compressed_payload_bytes": 13959,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 2,
+            "layout": "absolute",
+            "sha256": "b3d627469a1ea6c620d7a661aefbf21c2a81bad881f0af70b295befc431a3e1f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14190,
+            "compressed_payload_bytes": 13715,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 3,
+            "layout": "absolute",
+            "sha256": "b29e861d3e70b9e8c058c47d322fcae8fd3f7274dd707a82b850314475d0f402",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14912,
+            "compressed_payload_bytes": 14437,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 4,
+            "layout": "absolute",
+            "sha256": "e380bb6acf4bc5e2dc0ebfb3b18f0b59da69b8de468dd7c0bb46fc5eb07aedb2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14921,
+            "compressed_payload_bytes": 14446,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 5,
+            "layout": "absolute",
+            "sha256": "7e047b9db117f51cbbf6669027f1a7c3ccbf1da39f224ecf437a04122f2228ab",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14515,
+            "compressed_payload_bytes": 14040,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 6,
+            "layout": "absolute",
+            "sha256": "81133e474843258c1878bf63bb0879f6068b70bf79e6f121354104cce60797e3",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14740,
+            "compressed_payload_bytes": 14265,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 7,
+            "layout": "absolute",
+            "sha256": "3333371530ff43fb11a713b60aa0d6609214c2e29d4d0dd4f5313c4b95d1ba6a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17528,
+            "compressed_payload_bytes": 17053,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 8,
+            "layout": "absolute",
+            "sha256": "c692869c7f7b7b35a803684e27fa7692239d7be3048343a5c32b851ec73b36fd",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17645,
+            "compressed_payload_bytes": 17170,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 9,
+            "layout": "absolute",
+            "sha256": "aeb30ea3dfdfc3b5a56cef939f093844d716ce6f47708896e676a542ada2e3fa",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17616,
+            "compressed_payload_bytes": 17141,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 10,
+            "layout": "absolute",
+            "sha256": "991ecfa5be87a260b3aca678b50f158de33c055df13d156d05370abe6cf63559",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17637,
+            "compressed_payload_bytes": 17162,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 11,
+            "layout": "absolute",
+            "sha256": "1741757ffe7b3c3166abb534d715a68aaacd6fd33a4fc109459ede64032b8e36",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17648,
+            "compressed_payload_bytes": 17173,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 12,
+            "layout": "absolute",
+            "sha256": "8971caa897e65374da6fd888bf4e5ccdbff27d311ce1f749b9a566b5fad07403",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17365,
+            "compressed_payload_bytes": 16890,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 13,
+            "layout": "absolute",
+            "sha256": "7c39a0533590fa8a82ddeafc7d62b635647cc75a93f93837e9b3c08a197582eb",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17710,
+            "compressed_payload_bytes": 17235,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 14,
+            "layout": "absolute",
+            "sha256": "db7a0d096b3aac6b5282d1edaf7e01cfceab741c9bc25884f6cb0d476441da80",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 17883,
+            "compressed_payload_bytes": 17408,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 475,
+            "index": 15,
+            "layout": "absolute",
+            "sha256": "02dc4a1f9c1c5e078af97cd9d226b9a316be605e0ece940c300458feae09becf",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14010,
+            "compressed_payload_bytes": 13536,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 474,
+            "index": 16,
+            "layout": "absolute",
+            "sha256": "3d2f1c6b1db125dd78404f9214604e1c76f84df1054dc799ed12b2feec904e5c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14242,
+            "compressed_payload_bytes": 13768,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 474,
+            "index": 17,
+            "layout": "absolute",
+            "sha256": "f9bae550e2f5eee06cbd4489fc0719d08228d275e195ab5d98cda58506c61730",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 14276,
+            "compressed_payload_bytes": 13802,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 474,
+            "index": 18,
+            "layout": "absolute",
+            "sha256": "244b4108a71bd4b16636002e3f0bc34c8f5ff2835278302ccda1114cc1b4a013",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8544,
+            "compressed_payload_bytes": 8072,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 19,
+            "layout": "absolute",
+            "sha256": "bc645b0a7e98dc48ce93aafcecd0f142d18e79a9872393a4a115cf3f313718e8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5600,
+            "compressed_payload_bytes": 5128,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 20,
+            "layout": "absolute",
+            "sha256": "aa311b40e02ebf86d047d9da33ab0a27b06153bf3b5b06da34099a6c68d09ea4",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5628,
+            "compressed_payload_bytes": 5156,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 21,
+            "layout": "absolute",
+            "sha256": "a6dff4fb803bca2dec8d627c6043c32e99ca2bd1d268453cfb15e694be88d782",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5661,
+            "compressed_payload_bytes": 5189,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 472,
+            "index": 22,
+            "layout": "absolute",
+            "sha256": "a427236b305e607e1be6cb4bd352869fb0fbf983af19a25398995dae0a3810c4",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 2274,
+            "compressed_payload_bytes": 1809,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 465,
+            "index": 23,
+            "layout": "absolute",
+            "sha256": "b573e8b666830ad98943df30aa9cb284d49f5f0bf90bb59709502bc8555eb1b3",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 0,
+        "polynomial_packets": 0,
+        "polynomial_segments": 0,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "values": 2832540
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 152992,
+        "complete_bytes_minimum": 152992,
+        "repetitions": [
+          {
+            "complete_bytes": 152992,
+            "sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408"
+          },
+          {
+            "complete_bytes": 152992,
+            "sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408"
+          },
+          {
+            "complete_bytes": 152992,
+            "sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/006-temporal-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+      "complete_bytes": 152992,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "temporal",
+      "native_stream": {
+        "complete_bytes": 145973,
+        "compressed_packet_payload_bytes": 120744,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute-shuffle": 1,
+          "delta-shuffle": 23
+        },
+        "packet_header_bytes": 24952,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 5889,
+            "compressed_payload_bytes": 4850,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 0,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1172,
+            "polynomial_segments": 383,
+            "sha256": "ddc56f08e53ee2281b870f8b2eccad4764672ce246283771821f0d66941ba4dd",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5868,
+            "compressed_payload_bytes": 4827,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1041,
+            "index": 1,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1161,
+            "polynomial_segments": 377,
+            "sha256": "4f99f394c22cf9feca495d8a8a8302e05c8a3b1b342e3363dd0240f01bf0adf2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5893,
+            "compressed_payload_bytes": 4854,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 2,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1175,
+            "polynomial_segments": 385,
+            "sha256": "bf5dc430b5ad498ee9001e2e43e27d8c17f36a494bfc2ee18779fa55763e578d",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5876,
+            "compressed_payload_bytes": 4836,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1040,
+            "index": 3,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1200,
+            "polynomial_segments": 386,
+            "sha256": "4340fcf6d92e10bdfc4d172cbd865d96a8593d92300ef3207e5b3b26ac1d075b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5412,
+            "compressed_payload_bytes": 4373,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 4,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 976,
+            "polynomial_segments": 339,
+            "sha256": "cb200d110d6f1f19b8364988aa190044311274fd25f774e26a0971bc6b815542",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5483,
+            "compressed_payload_bytes": 4439,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1044,
+            "index": 5,
+            "layout": "absolute-shuffle",
+            "polynomial_control_positions": 978,
+            "polynomial_segments": 344,
+            "sha256": "74ce3d733a291151de534fc7fdd87301d401d095cba2eb6b00075ade1b50826e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5155,
+            "compressed_payload_bytes": 4113,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1042,
+            "index": 6,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 948,
+            "polynomial_segments": 329,
+            "sha256": "47eb2a0cd829151a9a81488ec3c45235bd38fff4d881466939e7a1d4c9702fe7",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5138,
+            "compressed_payload_bytes": 4099,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 7,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 967,
+            "polynomial_segments": 343,
+            "sha256": "d21a48c4c9c66de4c638672fc4bd4faa0f8646e0eb436b510e127fdbffc9af2b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6187,
+            "compressed_payload_bytes": 5148,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 8,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1196,
+            "polynomial_segments": 400,
+            "sha256": "2a4baa4ef0a8c97230817b78480a540ec15d548c9aa07aff88a26356269c47f6",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6045,
+            "compressed_payload_bytes": 5004,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1041,
+            "index": 9,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1190,
+            "polynomial_segments": 395,
+            "sha256": "2ea10541e09afe0f49e40abfd76b7ef80a036975e58a94ebc912aa9eb60f4397",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6427,
+            "compressed_payload_bytes": 5388,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 10,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1203,
+            "polynomial_segments": 407,
+            "sha256": "c5e52013c8024be977d00c52fca03562cc251f856a434437b1519e4158fce8bc",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6345,
+            "compressed_payload_bytes": 5307,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1038,
+            "index": 11,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1170,
+            "polynomial_segments": 391,
+            "sha256": "b4df3d580454f6df70b7b0a493b97c7871d1f6c00b58668ec4109ffbc74bd57b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6575,
+            "compressed_payload_bytes": 5535,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1040,
+            "index": 12,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1351,
+            "polynomial_segments": 447,
+            "sha256": "d878ef8399ddeae279b43c13c4ee873d5d1c813bbcab4c84bcd4fb865991d4b0",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6921,
+            "compressed_payload_bytes": 5881,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1040,
+            "index": 13,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1306,
+            "polynomial_segments": 435,
+            "sha256": "f5568a2d20fd49fc27c2bcf2025d39cec203da15e2c02e95ea57ccf01b601668",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6815,
+            "compressed_payload_bytes": 5776,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 14,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1342,
+            "polynomial_segments": 443,
+            "sha256": "918b5cc59f1ef77e398c51ec303f03670fda084680be3b6e04dc313e7a97960f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7238,
+            "compressed_payload_bytes": 6196,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1042,
+            "index": 15,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1361,
+            "polynomial_segments": 451,
+            "sha256": "c97aa34e1fb85fa488a94ee26a1a219523830339868c805fdacaa6363d638fc9",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6958,
+            "compressed_payload_bytes": 5917,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1041,
+            "index": 16,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1358,
+            "polynomial_segments": 456,
+            "sha256": "ec99a1b00cd4d231cbca699d3ca3456e30ad84283f7bb4e86748b593445047b8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7442,
+            "compressed_payload_bytes": 6402,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1040,
+            "index": 17,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1410,
+            "polynomial_segments": 473,
+            "sha256": "2228153e99c2fc2fe43e373a30072aeedd82afc84c3cb417e027c7d48473cbde",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6957,
+            "compressed_payload_bytes": 5916,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1041,
+            "index": 18,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1434,
+            "polynomial_segments": 482,
+            "sha256": "2f4b0a9396a1676b9fd3c3984fd08f5a9135d65d7c63a5f41ffbc341b7ad6743",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6275,
+            "compressed_payload_bytes": 5236,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1039,
+            "index": 19,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1204,
+            "polynomial_segments": 404,
+            "sha256": "181831382c9ea253a6585b31ca8a2a9f70e9d91433f7424c92e6f22878d05e51",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5976,
+            "compressed_payload_bytes": 4933,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1043,
+            "index": 20,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1154,
+            "polynomial_segments": 383,
+            "sha256": "11b970d0b2c783792b46600882039c741f74823b5ab470103ee8d51cf8c86a95",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5991,
+            "compressed_payload_bytes": 4948,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1043,
+            "index": 21,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1159,
+            "polynomial_segments": 383,
+            "sha256": "9d97972d69f4e3b436b1f4df9461ad5c7668475faced993b37a4985b22353721",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6155,
+            "compressed_payload_bytes": 5114,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1041,
+            "index": 22,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1158,
+            "polynomial_segments": 383,
+            "sha256": "9aef167051dd0bfcb31d22f6a4480385ac9131a84d89e537be5012426dc2a3fb",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 2675,
+            "compressed_payload_bytes": 1652,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1023,
+            "index": 23,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 332,
+            "polynomial_segments": 109,
+            "sha256": "6037f169a7c44dc439dc1c55712073be73f7cbaaf71b5e96fc4ca4da3ebcb3a8",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 27905,
+        "polynomial_packets": 24,
+        "polynomial_segments": 9328,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "controls": 334860,
+          "degrees": 9328,
+          "ends": 37312,
+          "run_controls": 24040,
+          "run_segments": 24040
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 171071,
+        "complete_bytes_minimum": 171071,
+        "repetitions": [
+          {
+            "complete_bytes": 171071,
+            "sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def"
+          },
+          {
+            "complete_bytes": 171071,
+            "sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def"
+          },
+          {
+            "complete_bytes": 171071,
+            "sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/008-grouped-motion-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+      "complete_bytes": 171071,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "grouped-motion",
+      "native_stream": {
+        "complete_bytes": 164052,
+        "compressed_packet_payload_bytes": 117861,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 18455,
+        "layouts": {
+          "delta-shuffle": 13,
+          "spatial-delta-shuffle": 11
+        },
+        "packet_header_bytes": 45914,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 6420,
+            "compressed_payload_bytes": 4499,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 773,
+            "header_bytes": 1921,
+            "index": 0,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1172,
+            "polynomial_segments": 383,
+            "sha256": "12274fbe6049e9cbddbd7654793b047da566b11b77c0bbbe83854918e2db2638",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6297,
+            "compressed_payload_bytes": 4376,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 771,
+            "header_bytes": 1921,
+            "index": 1,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1161,
+            "polynomial_segments": 377,
+            "sha256": "056421cf084e56810b1e9ac8796d936b6bf2ee9ce6d8ac572712635b8bbedb96",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6493,
+            "compressed_payload_bytes": 4608,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 745,
+            "header_bytes": 1885,
+            "index": 2,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1175,
+            "polynomial_segments": 385,
+            "sha256": "c513e6158fadf6ba8af8ab70b259946e207c51fcdc217c577e0368b8a2831b89",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6549,
+            "compressed_payload_bytes": 4635,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 773,
+            "header_bytes": 1914,
+            "index": 3,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1200,
+            "polynomial_segments": 386,
+            "sha256": "21aae72d731e6b2420cc6b3453723b958f2b189fff3860321176f4dca7b29238",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5913,
+            "compressed_payload_bytes": 4086,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 687,
+            "header_bytes": 1827,
+            "index": 4,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 976,
+            "polynomial_segments": 339,
+            "sha256": "d9c6d3183ec5857398e1cc4be77a9f73fc644ac88319fef8bff18aa86d8fc990",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6027,
+            "compressed_payload_bytes": 4171,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 714,
+            "header_bytes": 1856,
+            "index": 5,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 978,
+            "polynomial_segments": 344,
+            "sha256": "10eb0fd49dadf11207cf9d9f7e1b8dbba2782c1599b8313b6df809347b60b54f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6102,
+            "compressed_payload_bytes": 4238,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 713,
+            "header_bytes": 1864,
+            "index": 6,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 948,
+            "polynomial_segments": 329,
+            "sha256": "164649092685983950ae18e9081c63ac0548fdcbbaac2db008e855f0a4f87d81",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6113,
+            "compressed_payload_bytes": 4252,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 713,
+            "header_bytes": 1861,
+            "index": 7,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 967,
+            "polynomial_segments": 343,
+            "sha256": "0b59fb8ee129c79838eeaf7b7ad9164fd942a9f8324b4c95703d5f7ecb2e5cd3",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7061,
+            "compressed_payload_bytes": 5141,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 772,
+            "header_bytes": 1920,
+            "index": 8,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1196,
+            "polynomial_segments": 400,
+            "sha256": "06cf053b3e5726488f97d7a4616ee7717512dbff2118903abfb009bf51093369",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7087,
+            "compressed_payload_bytes": 5165,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 772,
+            "header_bytes": 1922,
+            "index": 9,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1190,
+            "polynomial_segments": 395,
+            "sha256": "0439ffc1b00770b730cf80231aec4cb9600f86fdb9d768b3df6042d37ee98994",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7072,
+            "compressed_payload_bytes": 5187,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 745,
+            "header_bytes": 1885,
+            "index": 10,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1203,
+            "polynomial_segments": 407,
+            "sha256": "b4c45937bc139dd6c4caa6f914b0c18935383b5357814bb6a55c0a48c1b2bb52",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6887,
+            "compressed_payload_bytes": 5003,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 745,
+            "header_bytes": 1884,
+            "index": 11,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1170,
+            "polynomial_segments": 391,
+            "sha256": "4ae28da00c86ac3a64913daee561b53ef3b529a8f2e5c1c839b69e039c715867",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7570,
+            "compressed_payload_bytes": 5602,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 827,
+            "header_bytes": 1968,
+            "index": 12,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1351,
+            "polynomial_segments": 447,
+            "sha256": "0e9f6ebfa2783d922ff72ef603f49f67bbd02a74f72bd13c60030f47f0caa723",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7323,
+            "compressed_payload_bytes": 5356,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 826,
+            "header_bytes": 1967,
+            "index": 13,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1306,
+            "polynomial_segments": 435,
+            "sha256": "04c5596d679e759a63aba2039436c9681cc36afd94d260eb31a8aa82eeb8da79",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7681,
+            "compressed_payload_bytes": 5742,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 799,
+            "header_bytes": 1939,
+            "index": 14,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1342,
+            "polynomial_segments": 443,
+            "sha256": "d400782890bbb60704152e1e9a9d7568d18a4a35866a09b43d63bdd45d22d83e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7811,
+            "compressed_payload_bytes": 5833,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 827,
+            "header_bytes": 1978,
+            "index": 15,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1361,
+            "polynomial_segments": 451,
+            "sha256": "0ce288efc8465f107af23b5a91e56b8ce8dd889d09b6846eef9525211fca7917",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7803,
+            "compressed_payload_bytes": 5824,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 829,
+            "header_bytes": 1979,
+            "index": 16,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1358,
+            "polynomial_segments": 456,
+            "sha256": "26cd70beddea5361cf3383ac3c2319b6d7a9d2df68550f8b628d747fdab3e422",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8087,
+            "compressed_payload_bytes": 6090,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 856,
+            "header_bytes": 1997,
+            "index": 17,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1410,
+            "polynomial_segments": 473,
+            "sha256": "5517cec6ff0d769513a356e648db61a9134e4e90c0a0c1948a8cf4d9f63c8f0b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7993,
+            "compressed_payload_bytes": 5994,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 857,
+            "header_bytes": 1999,
+            "index": 18,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1434,
+            "polynomial_segments": 482,
+            "sha256": "f31da9313e6d6f7b916526fe02b4bf0bcd65427d10fd161175cf8e4fdffcfd46",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7387,
+            "compressed_payload_bytes": 5356,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 883,
+            "header_bytes": 2031,
+            "index": 19,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1204,
+            "polynomial_segments": 404,
+            "sha256": "cb65c5472a505082b7c16ad451f60c55a0d027e8e941d3582afe8deb97440476",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6674,
+            "compressed_payload_bytes": 4815,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 715,
+            "header_bytes": 1859,
+            "index": 20,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1154,
+            "polynomial_segments": 383,
+            "sha256": "2d631730a2f079df1dc438c9d18729b76e05569e189dcf30a579efddae23cc2f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7021,
+            "compressed_payload_bytes": 5154,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 715,
+            "header_bytes": 1867,
+            "index": 21,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1159,
+            "polynomial_segments": 383,
+            "sha256": "ac5445ae19c9856e27e8fb9b0367c3afcc05dceac74fbd64e2d178bb8e9c1db5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6916,
+            "compressed_payload_bytes": 5051,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 715,
+            "header_bytes": 1865,
+            "index": 22,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1158,
+            "polynomial_segments": 383,
+            "sha256": "18cbd79014e7f0822b1183f6fc082ab34e04f3fa7d740933e57ba5fc5e5b7ba2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 3488,
+            "compressed_payload_bytes": 1683,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 683,
+            "header_bytes": 1805,
+            "index": 23,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 332,
+            "polynomial_segments": 109,
+            "sha256": "bf091afd47764a87e1f4296cad99fb42c2d4f90edc0aa43a1e64cbc1ab00332a",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 27905,
+        "polynomial_packets": 24,
+        "polynomial_segments": 9328,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "controls": 334860,
+          "degrees": 9328,
+          "ends": 37312,
+          "run_controls": 24040,
+          "run_segments": 24040,
+          "track_order": 11924
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 173405,
+        "complete_bytes_minimum": 173405,
+        "repetitions": [
+          {
+            "complete_bytes": 173405,
+            "sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a"
+          },
+          {
+            "complete_bytes": 173405,
+            "sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a"
+          },
+          {
+            "complete_bytes": 173405,
+            "sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/010-grouped-plas-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+      "complete_bytes": 173405,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "grouped-plas",
+      "native_stream": {
+        "complete_bytes": 166386,
+        "compressed_packet_payload_bytes": 118946,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 19704,
+        "layouts": {
+          "delta-shuffle": 13,
+          "spatial-delta-shuffle": 11
+        },
+        "packet_header_bytes": 47163,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 6708,
+            "compressed_payload_bytes": 4735,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 825,
+            "header_bytes": 1973,
+            "index": 0,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1172,
+            "polynomial_segments": 383,
+            "sha256": "2bdd5efbd9604fba3f8d0ba353459da0b3f2120cfa06f75d49caac0c7f9f9474",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6594,
+            "compressed_payload_bytes": 4621,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 823,
+            "header_bytes": 1973,
+            "index": 1,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1161,
+            "polynomial_segments": 377,
+            "sha256": "c9bebd0ca1ef6cc87144974cc036cde195851df35b02e19eff096f7301a54d51",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6799,
+            "compressed_payload_bytes": 4863,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 796,
+            "header_bytes": 1936,
+            "index": 2,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1175,
+            "polynomial_segments": 385,
+            "sha256": "29e73011595cca0d21bca15918907d0bb20e1181120558b305c101ddbf220971",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6748,
+            "compressed_payload_bytes": 4774,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 825,
+            "header_bytes": 1974,
+            "index": 3,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1200,
+            "polynomial_segments": 386,
+            "sha256": "b4833d4a0a608a65988a597ed408c969557d7b9519bf6b507463d515476ad516",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5994,
+            "compressed_payload_bytes": 4107,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 739,
+            "header_bytes": 1887,
+            "index": 4,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 976,
+            "polynomial_segments": 339,
+            "sha256": "0d0b56d7a4e821adeb2215df53fe06634721f94631fe9421144f43ba23218e98",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6101,
+            "compressed_payload_bytes": 4186,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 765,
+            "header_bytes": 1915,
+            "index": 5,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 978,
+            "polynomial_segments": 344,
+            "sha256": "60cb90e4f71c8b8eccb693ee771f89a7fd6f7fab7499fead620bbd73d0152c54",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6100,
+            "compressed_payload_bytes": 4192,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 765,
+            "header_bytes": 1908,
+            "index": 6,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 948,
+            "polynomial_segments": 329,
+            "sha256": "7caae18bb49a06bf9e7bdde05b805a184b5bf5d73e89af0e6f71fa9c3f000eb5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6186,
+            "compressed_payload_bytes": 4281,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 765,
+            "header_bytes": 1905,
+            "index": 7,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 967,
+            "polynomial_segments": 343,
+            "sha256": "123d306728dca68db35d451db7556ef42933c96fb4f1eef56a2f7426f88898c8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7172,
+            "compressed_payload_bytes": 5208,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 824,
+            "header_bytes": 1964,
+            "index": 8,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1196,
+            "polynomial_segments": 400,
+            "sha256": "6466ad6d49ed3ffca5992a5b9ed27c2b886259766f887d43df982da1030da602",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7077,
+            "compressed_payload_bytes": 5110,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 825,
+            "header_bytes": 1967,
+            "index": 9,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1190,
+            "polynomial_segments": 395,
+            "sha256": "6afe3432af59385b259b93b70c5924a63a4163bfc84b9ba13be38e08a2f7134a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7073,
+            "compressed_payload_bytes": 5135,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 798,
+            "header_bytes": 1938,
+            "index": 10,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1203,
+            "polynomial_segments": 407,
+            "sha256": "0c974e0fd572c94d81b0783d4cdffaa96a0967ef5497ca79729dace5bf1bf7de",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6873,
+            "compressed_payload_bytes": 4936,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 798,
+            "header_bytes": 1937,
+            "index": 11,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1170,
+            "polynomial_segments": 391,
+            "sha256": "43c36a16340ca3546295f8aa9c99e97f9b97d82f932e12b5845fc5e88007f70a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7704,
+            "compressed_payload_bytes": 5675,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 880,
+            "header_bytes": 2029,
+            "index": 12,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1351,
+            "polynomial_segments": 447,
+            "sha256": "f62c17a42c602f909245febb5aaea21695d442caa71edd89f092edbcd583bcd2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7349,
+            "compressed_payload_bytes": 5330,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 878,
+            "header_bytes": 2019,
+            "index": 13,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1306,
+            "polynomial_segments": 435,
+            "sha256": "03ea567770ec348ded4b4f228811a0ba30fdafd5f4ed5d3a1efea7bc3bac724a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7799,
+            "compressed_payload_bytes": 5808,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 851,
+            "header_bytes": 1991,
+            "index": 14,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1342,
+            "polynomial_segments": 443,
+            "sha256": "39c723d2279a72305c356bafe8bb352e4645b4de4e185f3bb23c74b8979c9708",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7940,
+            "compressed_payload_bytes": 5909,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 880,
+            "header_bytes": 2031,
+            "index": 15,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1361,
+            "polynomial_segments": 451,
+            "sha256": "36d53e039a0c1f0b5a15509ae1c9edd8184cdbb9c01b5aa501ef873ba9f1a6cd",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8039,
+            "compressed_payload_bytes": 6016,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 881,
+            "header_bytes": 2023,
+            "index": 16,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1358,
+            "polynomial_segments": 456,
+            "sha256": "e9743453763ed1553d44cc2b3dac9b83137052ef4ae6cd11c1bde777b4775de6",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8078,
+            "compressed_payload_bytes": 6029,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 908,
+            "header_bytes": 2049,
+            "index": 17,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1410,
+            "polynomial_segments": 473,
+            "sha256": "9c5f8284cd8a27fd77042994f8a5d2e33064b277e2c5bedeb3dc8faa32d52793",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8235,
+            "compressed_payload_bytes": 6175,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 910,
+            "header_bytes": 2060,
+            "index": 18,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1434,
+            "polynomial_segments": 482,
+            "sha256": "68fd4fbe649027f864e249061c41a2723c5c182cac2b23c16417ad0d50fa8d6e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7405,
+            "compressed_payload_bytes": 5322,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 935,
+            "header_bytes": 2083,
+            "index": 19,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1204,
+            "polynomial_segments": 404,
+            "sha256": "3a29eabbe0869209e30bd3c0b2de18f0a67b8cc162beede633087c454ef2aabb",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6774,
+            "compressed_payload_bytes": 4854,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 768,
+            "header_bytes": 1920,
+            "index": 20,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1154,
+            "polynomial_segments": 383,
+            "sha256": "a2cf3519d884d990759128255dd935eed944417f8c53634618c2085b07451694",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6943,
+            "compressed_payload_bytes": 5033,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 766,
+            "header_bytes": 1910,
+            "index": 21,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 1159,
+            "polynomial_segments": 383,
+            "sha256": "683725101f38b15c6ffef7915795166efc0a22006940c6dcb5d71af7ec7c6c67",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6892,
+            "compressed_payload_bytes": 4977,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 765,
+            "header_bytes": 1915,
+            "index": 22,
+            "layout": "spatial-delta-shuffle",
+            "polynomial_control_positions": 1158,
+            "polynomial_segments": 383,
+            "sha256": "b9600882f7ca2cd1e642ede8053e966e26456d168606bac45d944ee7b7c46da8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 3526,
+            "compressed_payload_bytes": 1670,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 734,
+            "header_bytes": 1856,
+            "index": 23,
+            "layout": "delta-shuffle",
+            "polynomial_control_positions": 332,
+            "polynomial_segments": 109,
+            "sha256": "4942f881c9c85a2c2c6455464cd05745c27a77574c7ba7feafd12e8b81eb216d",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 27905,
+        "polynomial_packets": 24,
+        "polynomial_segments": 9328,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "controls": 334860,
+          "degrees": 9328,
+          "ends": 37312,
+          "run_controls": 24040,
+          "run_segments": 24040,
+          "track_order": 11924
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 184296,
+        "complete_bytes_minimum": 184296,
+        "repetitions": [
+          {
+            "complete_bytes": 184296,
+            "sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f"
+          },
+          {
+            "complete_bytes": 184296,
+            "sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f"
+          },
+          {
+            "complete_bytes": 184296,
+            "sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4749743197268373,
+        "rms_error": 0.25129469137109306,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/012-affine-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+      "complete_bytes": 184296,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "affine",
+      "native_stream": {
+        "complete_bytes": 177277,
+        "compressed_packet_payload_bytes": 160425,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute": 24
+        },
+        "packet_header_bytes": 16575,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 7322,
+            "compressed_payload_bytes": 6632,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 0,
+            "layout": "absolute",
+            "sha256": "8668f1bee4b00aa60b617763d54f2a16a2bf5aada50a963cb9febab3ea1d245b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7210,
+            "compressed_payload_bytes": 6520,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 1,
+            "layout": "absolute",
+            "sha256": "36201fa5e9e36bb0c0be1ea24a531ef5e91da8c0c5bbdb087f1ffe46a26ec9d6",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7347,
+            "compressed_payload_bytes": 6657,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 2,
+            "layout": "absolute",
+            "sha256": "cb5c8c640dba7d3825b109023328b84d440b0f54bdf27bfd145e05c3cc7759ec",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7415,
+            "compressed_payload_bytes": 6725,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 3,
+            "layout": "absolute",
+            "sha256": "f75007b99fbb985e9be45864ba96efea17e63fb28df61516a7775de6c4fcf97c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5870,
+            "compressed_payload_bytes": 5178,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 4,
+            "layout": "absolute",
+            "sha256": "ce47e6e3490949976567302b7543f60f9bd8bdd969f5151abfcff55a379f8e47",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5893,
+            "compressed_payload_bytes": 5201,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 5,
+            "layout": "absolute",
+            "sha256": "a69310a6a46b2807c2724b03be23f76d38197eee820f9147fadc076f63d28fab",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5878,
+            "compressed_payload_bytes": 5186,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 6,
+            "layout": "absolute",
+            "sha256": "78a0d79c3ed65ae1041a3dda1f62f6c633858ad040532a4bc459a36926ac4355",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 5990,
+            "compressed_payload_bytes": 5298,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 7,
+            "layout": "absolute",
+            "sha256": "89e4e482b816a83bd1e4d4209f9eb76090be8effa0c55c58f69bee7cddf6b66f",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7368,
+            "compressed_payload_bytes": 6676,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 8,
+            "layout": "absolute",
+            "sha256": "7bbcdb8459e5022aabb4f7c06e1fe057952534f8319b1e4b5798f0f965b69e9b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7198,
+            "compressed_payload_bytes": 6506,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 9,
+            "layout": "absolute",
+            "sha256": "ed42d4a2938ddf1dbb52a0dbd09565a34f58ca8188c6ebec8bc3fe1e71972bde",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7400,
+            "compressed_payload_bytes": 6708,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 10,
+            "layout": "absolute",
+            "sha256": "9d0d59d0cffaa5bbbddf8299f86a284ca6264277bb2965775a2727fdbbaaa5f6",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7316,
+            "compressed_payload_bytes": 6624,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 11,
+            "layout": "absolute",
+            "sha256": "8048580d32330e2b419b2f669ad857b0719248928145cdc48c8308827cb1cecb",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8955,
+            "compressed_payload_bytes": 8263,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 12,
+            "layout": "absolute",
+            "sha256": "fb8f25a1c4b7790d49a993c1021d5582156cd03ec6dec8a2f33f24015f59fc75",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8997,
+            "compressed_payload_bytes": 8307,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 13,
+            "layout": "absolute",
+            "sha256": "f24774f4ccb92f693eeec13dcd95ec8489093c1bbc9c51098f88191f79f941c3",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9055,
+            "compressed_payload_bytes": 8363,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 14,
+            "layout": "absolute",
+            "sha256": "3f6d707c6cb67f528f9071718776aa85e108a5f71a9786aa2109b239154fa16b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9059,
+            "compressed_payload_bytes": 8367,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 15,
+            "layout": "absolute",
+            "sha256": "894955875470baf50f7c13ebd738ecf21518895e6a69a0c4d620d43b9a908ce7",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8997,
+            "compressed_payload_bytes": 8307,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 16,
+            "layout": "absolute",
+            "sha256": "44b3f4f6d12112ae9a3771dddaf9eebcc25ea90cda7682ed6de116b84dc4250e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9384,
+            "compressed_payload_bytes": 8692,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 692,
+            "index": 17,
+            "layout": "absolute",
+            "sha256": "1820db2edfc04dcb3c83780f02fa62f9ce5e9b4b5a1af5769906e4b044021ce0",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9677,
+            "compressed_payload_bytes": 8987,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 18,
+            "layout": "absolute",
+            "sha256": "df7de437488b4981f50708e644ab422cca71b6672741d86300d07c64c84147c8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9164,
+            "compressed_payload_bytes": 8474,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 19,
+            "layout": "absolute",
+            "sha256": "eceb064d2e5f899d831466e2e725f63ce6eac6a51a6d7d5a22e28c0e8337035e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6130,
+            "compressed_payload_bytes": 5440,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 20,
+            "layout": "absolute",
+            "sha256": "c3d091091086ed34419ed2aa4067635ca1e85bd74d17a952a8baa5d41d730953",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6271,
+            "compressed_payload_bytes": 5581,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 21,
+            "layout": "absolute",
+            "sha256": "99bc5e6e5fb4fcbae609e327e5d6da2335d9f7dff52ebfe5da16b219e40d6ebe",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6076,
+            "compressed_payload_bytes": 5386,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 690,
+            "index": 22,
+            "layout": "absolute",
+            "sha256": "f16f082c60749d2a5d715eb3b7b8db1f49cdb3a96da28b3c584a265f68b837f5",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 3028,
+            "compressed_payload_bytes": 2347,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 681,
+            "index": 23,
+            "layout": "absolute",
+            "sha256": "769c4671ef827e130b12f96bf4740e923da0ef20645430f7cd1e906f73848ba8",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 0,
+        "polynomial_packets": 0,
+        "polynomial_segments": 0,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "offsets": 384,
+          "order": 11924,
+          "streams": 512698
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 193350,
+        "complete_bytes_minimum": 193350,
+        "repetitions": [
+          {
+            "complete_bytes": 193350,
+            "sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05"
+          },
+          {
+            "complete_bytes": 193350,
+            "sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05"
+          },
+          {
+            "complete_bytes": 193350,
+            "sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4749879507802678,
+        "rms_error": 0.24814904335147742,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/014-rigid-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+      "complete_bytes": 193350,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          }
+        ],
+        "complete_bytes": 6678,
+        "compressed_payload_bytes": 6377,
+        "compression": "zstd",
+        "header_bytes": 301,
+        "raw_payload_bytes": 23848
+      },
+      "method": "rigid",
+      "native_stream": {
+        "complete_bytes": 186331,
+        "compressed_packet_payload_bytes": 153635,
+        "final_packet_tracks": 37,
+        "grouping_diagnostic_json_bytes": 0,
+        "layouts": {
+          "absolute": 24
+        },
+        "packet_header_bytes": 32419,
+        "packet_length_bytes": 192,
+        "packet_summaries": [
+          {
+            "complete_bytes": 7853,
+            "compressed_payload_bytes": 6495,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 0,
+            "layout": "absolute",
+            "sha256": "d83ffaf4621c2ec8ccd871b26535c175a1431e41afe185cdd05fc18d1535098c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7689,
+            "compressed_payload_bytes": 6331,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 1,
+            "layout": "absolute",
+            "sha256": "ab6d26eec1c150cc7f9f8bef014941b0d7d22d01a9336ab131f7555c481c4db2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8079,
+            "compressed_payload_bytes": 6737,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 2,
+            "layout": "absolute",
+            "sha256": "ff1fcef9ae9741c75e7eddb03d419b99b632d112a3ff4ee6259c5ceb14a7162a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8396,
+            "compressed_payload_bytes": 7054,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 3,
+            "layout": "absolute",
+            "sha256": "6d79ba4d9a7e0f4b685268ef02d03fb2ce375ca18232ca54d02cfadeb78490f6",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7285,
+            "compressed_payload_bytes": 5927,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 4,
+            "layout": "absolute",
+            "sha256": "d5f38f24f8b82edee1d5dfbddcb728c5533dc851f7d32831126fd795b325b4a0",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7179,
+            "compressed_payload_bytes": 5821,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 5,
+            "layout": "absolute",
+            "sha256": "0c7d83248960631384a4cc1bef444ec2782d20c40434b6c71b1debb02649a2d7",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7459,
+            "compressed_payload_bytes": 6117,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 6,
+            "layout": "absolute",
+            "sha256": "c5e3470acb493573f93fb63077ef69aac4ab065998dabed4adde99fd8b7b87c3",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7559,
+            "compressed_payload_bytes": 6201,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 7,
+            "layout": "absolute",
+            "sha256": "ace99bde240bd371d98cf7575e2375109d88f564a4e5ce399f80592dbcf74e3e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8441,
+            "compressed_payload_bytes": 7099,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 8,
+            "layout": "absolute",
+            "sha256": "a4eca8a87d566fc92adbd13acfa86008941a488ce64208ba1e6abf052a9add6d",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8340,
+            "compressed_payload_bytes": 6998,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 9,
+            "layout": "absolute",
+            "sha256": "9482d1ca0e7a66feea5f1c7f876e42597ded6b4076ed84e1c9e1b4f5b7b4f832",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8216,
+            "compressed_payload_bytes": 6858,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 10,
+            "layout": "absolute",
+            "sha256": "5a55123c98d38be90b1397bc8c82a581cd383fd616d157a582415f7ca7f6755e",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8196,
+            "compressed_payload_bytes": 6838,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 11,
+            "layout": "absolute",
+            "sha256": "79b8134897bfc00d80956410e138282d462ea44a8837eb3699bdb3e742fce33b",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8278,
+            "compressed_payload_bytes": 6920,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 12,
+            "layout": "absolute",
+            "sha256": "3f9b9d1230430bc8549b6bd8e1939d66625f39287d172e44e08d0bbd1c6d0ef2",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8068,
+            "compressed_payload_bytes": 6710,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 13,
+            "layout": "absolute",
+            "sha256": "6fc406423edb6adc14dd77e235622b56435fac6d25a32ff07367fba654cd35ef",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8327,
+            "compressed_payload_bytes": 6969,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 14,
+            "layout": "absolute",
+            "sha256": "27f0bcf11efb880f0a33b2b478b64d19dc1804b77eb4f19783be723dac68190a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8413,
+            "compressed_payload_bytes": 7055,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 15,
+            "layout": "absolute",
+            "sha256": "5b26d32e5d8a284a103948128b4b4e76fbc2022b46ee2de0ef11184bc4d88fcf",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 7769,
+            "compressed_payload_bytes": 6411,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 16,
+            "layout": "absolute",
+            "sha256": "e7a1bc57a3fc54eebd79b511367c667ddc2413cfb1ccdd1c7a49d2cfb9351eb1",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8247,
+            "compressed_payload_bytes": 6889,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 17,
+            "layout": "absolute",
+            "sha256": "bfb25881e184d1b7994c884f4a23573890e78c9a02a76191850861541982db5c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 8458,
+            "compressed_payload_bytes": 7100,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1358,
+            "index": 18,
+            "layout": "absolute",
+            "sha256": "435ccadd3cbc77505a55d2d2696d545684a0a45da0e7cfef696250b3983730ff",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 9710,
+            "compressed_payload_bytes": 8368,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 19,
+            "layout": "absolute",
+            "sha256": "a53a8480cb2e9ba7c1cc95b562db4fce7692e3522821135fbfb38025ef10058a",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6816,
+            "compressed_payload_bytes": 5474,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 20,
+            "layout": "absolute",
+            "sha256": "03ee17dc063dccb4fa921f4e4c4c3134f580f19f0fc8f377b493ebb322af24f8",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6853,
+            "compressed_payload_bytes": 5511,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 21,
+            "layout": "absolute",
+            "sha256": "8fe0d8293db5a8128a04e8b8ee8dbff725553a08a8a3c3d687dc3f14cf855450",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 6719,
+            "compressed_payload_bytes": 5377,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1342,
+            "index": 22,
+            "layout": "absolute",
+            "sha256": "0c6f78652cd6e54915d7bdbe78f33839aaab1e77dcb8e09746d0bed454bed59c",
+            "tracks": 128
+          },
+          {
+            "complete_bytes": 3704,
+            "compressed_payload_bytes": 2375,
+            "compression": "zstd",
+            "grouping_diagnostic_json_bytes": 0,
+            "header_bytes": 1329,
+            "index": 23,
+            "layout": "absolute",
+            "sha256": "0c5b5db0a67a6f2267cc3e2c66457c059391a9dd3ca2bfda28f4163b0fc3d977",
+            "tracks": 37
+          }
+        ],
+        "packets": 24,
+        "polynomial_control_positions": 0,
+        "polynomial_packets": 0,
+        "polynomial_segments": 0,
+        "raw_component_bytes": {
+          "_times": 18624,
+          "_valid": 36145,
+          "offsets": 384,
+          "order": 11924,
+          "streams": 514054
+        },
+        "stream_header_bytes": 85,
+        "tracks_per_packet": 128
+      },
+      "outer_compression": "none",
+      "outer_header_bytes": 341
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 148781,
+        "complete_bytes_minimum": 147453,
+        "repetitions": [
+          {
+            "complete_bytes": 147453,
+            "sha256": "4dd548b938a81fc2e70e009d1d3cc10bed1fc985d081c032255c64b7223037a0"
+          },
+          {
+            "complete_bytes": 147453,
+            "sha256": "4dd548b938a81fc2e70e009d1d3cc10bed1fc985d081c032255c64b7223037a0"
+          },
+          {
+            "complete_bytes": 148781,
+            "sha256": "5aa739da6231c066f82163af49671ba7deb90e3e96d9cb7bc0007aea38dfd8a3"
+          }
+        ],
+        "stable_complete_bytes": false,
+        "stable_packet_hashes": false
+      },
+      "accepted_error": {
+        "max_error": 0.4962420534716794,
+        "rms_error": 0.2873317693193396,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/016-mdz-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "4dd548b938a81fc2e70e009d1d3cc10bed1fc985d081c032255c64b7223037a0",
+      "author_stream_bytes": 138322,
+      "author_streams": [
+        {
+          "bytes": 33179,
+          "name": "g0000_s0"
+        },
+        {
+          "bytes": 32729,
+          "name": "g0000_s1"
+        },
+        {
+          "bytes": 36765,
+          "name": "g0000_s2"
+        },
+        {
+          "bytes": 7654,
+          "name": "g0001_s0"
+        },
+        {
+          "bytes": 7268,
+          "name": "g0001_s1"
+        },
+        {
+          "bytes": 8884,
+          "name": "g0001_s2"
+        },
+        {
+          "bytes": 3464,
+          "name": "g0002_s0"
+        },
+        {
+          "bytes": 3759,
+          "name": "g0002_s1"
+        },
+        {
+          "bytes": 4620,
+          "name": "g0002_s2"
+        }
+      ],
+      "complete_bytes": 147453,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "routes",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 776,
+            "dtype": "<f8",
+            "name": "times",
+            "shape": [
+              97
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 289157,
+            "dtype": "|b1",
+            "name": "valid",
+            "shape": [
+              2981,
+              97
+            ]
+          }
+        ],
+        "complete_bytes": 7134,
+        "compressed_payload_bytes": 6610,
+        "compression": "zstd",
+        "header_bytes": 524,
+        "raw_payload_bytes": 325705
+      },
+      "method": "mdz",
+      "outer_compression": "none",
+      "outer_header_bytes": 1997,
+      "source_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+      "visibility_groups": [
+        {
+          "parameters": {
+            "adaptive_method": -1,
+            "batch_size": 0,
+            "block_size": 128,
+            "layout": "planes-tn",
+            "quantbin_count": 1024,
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 0,
+          "rows": 2048,
+          "start": 0,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "adaptive_method": -1,
+            "batch_size": 0,
+            "block_size": 128,
+            "layout": "planes-tn",
+            "quantbin_count": 1024,
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 2048,
+          "rows": 421,
+          "start": 24,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "adaptive_method": -1,
+            "batch_size": 0,
+            "block_size": 128,
+            "layout": "planes-tn",
+            "quantbin_count": 1024,
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 2469,
+          "rows": 512,
+          "start": 84,
+          "stop": 97,
+          "storage": "author"
+        }
+      ]
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 141180,
+        "complete_bytes_minimum": 141180,
+        "repetitions": [
+          {
+            "complete_bytes": 141180,
+            "sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc"
+          },
+          {
+            "complete_bytes": 141180,
+            "sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc"
+          },
+          {
+            "complete_bytes": 141180,
+            "sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.44690474588499546,
+        "rms_error": 0.24940906633828072,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/018-hrtc-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+      "author_stream_bytes": 132537,
+      "author_streams": [
+        {
+          "bytes": 90244,
+          "name": "g0000_s0"
+        },
+        {
+          "bytes": 23945,
+          "name": "g0001_s0"
+        },
+        {
+          "bytes": 18348,
+          "name": "g0002_s0"
+        }
+      ],
+      "complete_bytes": 141180,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "routes",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 776,
+            "dtype": "<f8",
+            "name": "times",
+            "shape": [
+              97
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 289157,
+            "dtype": "|b1",
+            "name": "valid",
+            "shape": [
+              2981,
+              97
+            ]
+          }
+        ],
+        "complete_bytes": 7134,
+        "compressed_payload_bytes": 6610,
+        "compression": "zstd",
+        "header_bytes": 524,
+        "raw_payload_bytes": 325705
+      },
+      "method": "hrtc",
+      "outer_compression": "none",
+      "outer_header_bytes": 1509,
+      "source_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+      "visibility_groups": [
+        {
+          "parameters": {
+            "block_size": 1024,
+            "integer_encoding": 14,
+            "qp_ratio": 0.25,
+            "scalar_tolerance": 0.28867513459481287,
+            "source_bound": 184.19238281250003
+          },
+          "route_start": 0,
+          "rows": 2048,
+          "start": 0,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "block_size": 1024,
+            "integer_encoding": 14,
+            "qp_ratio": 0.25,
+            "scalar_tolerance": 0.28867513459481287,
+            "source_bound": 286.60202026367193
+          },
+          "route_start": 2048,
+          "rows": 421,
+          "start": 24,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "block_size": 1024,
+            "integer_encoding": 14,
+            "qp_ratio": 0.25,
+            "scalar_tolerance": 0.28867513459481287,
+            "source_bound": 263.46105957031256
+          },
+          "route_start": 2469,
+          "rows": 512,
+          "start": 84,
+          "stop": 97,
+          "storage": "author"
+        }
+      ]
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 253968,
+        "complete_bytes_minimum": 253968,
+        "repetitions": [
+          {
+            "complete_bytes": 253968,
+            "sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b"
+          },
+          {
+            "complete_bytes": 253968,
+            "sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b"
+          },
+          {
+            "complete_bytes": 253968,
+            "sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4971556932121138,
+        "rms_error": 0.28844807721885213,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/020-pfpl-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+      "author_stream_bytes": 244893,
+      "author_streams": [
+        {
+          "bytes": 54690,
+          "name": "g0000_s0"
+        },
+        {
+          "bytes": 62550,
+          "name": "g0000_s1"
+        },
+        {
+          "bytes": 69975,
+          "name": "g0000_s2"
+        },
+        {
+          "bytes": 11634,
+          "name": "g0001_s0"
+        },
+        {
+          "bytes": 12391,
+          "name": "g0001_s1"
+        },
+        {
+          "bytes": 18223,
+          "name": "g0001_s2"
+        },
+        {
+          "bytes": 5044,
+          "name": "g0002_s0"
+        },
+        {
+          "bytes": 4792,
+          "name": "g0002_s1"
+        },
+        {
+          "bytes": 5594,
+          "name": "g0002_s2"
+        }
+      ],
+      "complete_bytes": 253968,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "routes",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 776,
+            "dtype": "<f8",
+            "name": "times",
+            "shape": [
+              97
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 289157,
+            "dtype": "|b1",
+            "name": "valid",
+            "shape": [
+              2981,
+              97
+            ]
+          }
+        ],
+        "complete_bytes": 7134,
+        "compressed_payload_bytes": 6610,
+        "compression": "zstd",
+        "header_bytes": 524,
+        "raw_payload_bytes": 325705
+      },
+      "method": "pfpl",
+      "outer_compression": "none",
+      "outer_header_bytes": 1941,
+      "source_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+      "visibility_groups": [
+        {
+          "parameters": {
+            "effective_scalar_tolerance_f32": 0.28867512941360474,
+            "layout": "planes-nt",
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 0,
+          "rows": 2048,
+          "start": 0,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "effective_scalar_tolerance_f32": 0.28867512941360474,
+            "layout": "planes-nt",
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 2048,
+          "rows": 421,
+          "start": 24,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "effective_scalar_tolerance_f32": 0.28867512941360474,
+            "layout": "planes-nt",
+            "scalar_tolerance": 0.28867513459481287
+          },
+          "route_start": 2469,
+          "rows": 512,
+          "start": 84,
+          "stop": 97,
+          "storage": "author"
+        }
+      ]
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 251465,
+        "complete_bytes_minimum": 251465,
+        "repetitions": [
+          {
+            "complete_bytes": 251465,
+            "sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58"
+          },
+          {
+            "complete_bytes": 251465,
+            "sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58"
+          },
+          {
+            "complete_bytes": 251465,
+            "sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.4541173065466371,
+        "rms_error": 0.13847577658987065,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/022-sperr-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+      "author_stream_bytes": 242423,
+      "author_streams": [
+        {
+          "bytes": 56897,
+          "name": "g0000_s0"
+        },
+        {
+          "bytes": 61675,
+          "name": "g0000_s1"
+        },
+        {
+          "bytes": 74534,
+          "name": "g0000_s2"
+        },
+        {
+          "bytes": 10758,
+          "name": "g0001_s0"
+        },
+        {
+          "bytes": 11323,
+          "name": "g0001_s1"
+        },
+        {
+          "bytes": 13263,
+          "name": "g0001_s2"
+        },
+        {
+          "bytes": 4210,
+          "name": "g0002_s0"
+        },
+        {
+          "bytes": 4535,
+          "name": "g0002_s1"
+        },
+        {
+          "bytes": 5228,
+          "name": "g0002_s2"
+        }
+      ],
+      "complete_bytes": 251465,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "routes",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 776,
+            "dtype": "<f8",
+            "name": "times",
+            "shape": [
+              97
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 289157,
+            "dtype": "|b1",
+            "name": "valid",
+            "shape": [
+              2981,
+              97
+            ]
+          }
+        ],
+        "complete_bytes": 7134,
+        "compressed_payload_bytes": 6610,
+        "compression": "zstd",
+        "header_bytes": 524,
+        "raw_payload_bytes": 325705
+      },
+      "method": "sperr",
+      "outer_compression": "none",
+      "outer_header_bytes": 1908,
+      "source_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+      "visibility_groups": [
+        {
+          "parameters": {
+            "layout": "planes-tn",
+            "quality_mode": "absolute-PWE",
+            "scalar_tolerance": 0.28867513459481287,
+            "threads": 1
+          },
+          "route_start": 0,
+          "rows": 2048,
+          "start": 0,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "layout": "planes-tn",
+            "quality_mode": "absolute-PWE",
+            "scalar_tolerance": 0.28867513459481287,
+            "threads": 1
+          },
+          "route_start": 2048,
+          "rows": 421,
+          "start": 24,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "layout": "planes-tn",
+            "quality_mode": "absolute-PWE",
+            "scalar_tolerance": 0.28867513459481287,
+            "threads": 1
+          },
+          "route_start": 2469,
+          "rows": 512,
+          "start": 84,
+          "stop": 97,
+          "storage": "author"
+        }
+      ]
+    },
+    {
+      "accepted_encode_witness": {
+        "byte_scope": "retained first accepted encode repetition, source-free decoded and audited",
+        "complete_bytes_maximum": 237675,
+        "complete_bytes_minimum": 237675,
+        "repetitions": [
+          {
+            "complete_bytes": 237675,
+            "sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779"
+          },
+          {
+            "complete_bytes": 237675,
+            "sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779"
+          },
+          {
+            "complete_bytes": 237675,
+            "sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779"
+          }
+        ],
+        "stable_complete_bytes": true,
+        "stable_packet_hashes": true
+      },
+      "accepted_error": {
+        "max_error": 0.49841155323508046,
+        "rms_error": 0.30113293513213607,
+        "visible_samples": 236045
+      },
+      "archive_path": "trials/024-mixpiece-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+      "author_stream_bytes": 228446,
+      "author_streams": [
+        {
+          "bytes": 54699,
+          "name": "g0000_s0"
+        },
+        {
+          "bytes": 50875,
+          "name": "g0000_s1"
+        },
+        {
+          "bytes": 52676,
+          "name": "g0000_s2"
+        },
+        {
+          "bytes": 11872,
+          "name": "g0001_s0"
+        },
+        {
+          "bytes": 11567,
+          "name": "g0001_s1"
+        },
+        {
+          "bytes": 16350,
+          "name": "g0001_s2"
+        },
+        {
+          "bytes": 9549,
+          "name": "g0002_s0"
+        },
+        {
+          "bytes": 9954,
+          "name": "g0002_s1"
+        },
+        {
+          "bytes": 10904,
+          "name": "g0002_s2"
+        }
+      ],
+      "complete_bytes": 237675,
+      "identity": {
+        "arrays": [
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "organ_labels",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "routes",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 776,
+            "dtype": "<f8",
+            "name": "times",
+            "shape": [
+              97
+            ]
+          },
+          {
+            "bytes": 11924,
+            "dtype": "<u4",
+            "name": "track_ids",
+            "shape": [
+              2981
+            ]
+          },
+          {
+            "bytes": 289157,
+            "dtype": "|b1",
+            "name": "valid",
+            "shape": [
+              2981,
+              97
+            ]
+          }
+        ],
+        "complete_bytes": 7134,
+        "compressed_payload_bytes": 6610,
+        "compression": "zstd",
+        "header_bytes": 524,
+        "raw_payload_bytes": 325705
+      },
+      "method": "mixpiece",
+      "outer_compression": "none",
+      "outer_header_bytes": 2095,
+      "source_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+      "visibility_groups": [
+        {
+          "parameters": {
+            "layout": "flat-nt",
+            "scalar_tolerance": 0.28867512941360474
+          },
+          "route_start": 0,
+          "rows": 2048,
+          "start": 0,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "layout": "flat-nt",
+            "scalar_tolerance": 0.28867512941360474
+          },
+          "route_start": 2048,
+          "rows": 421,
+          "start": 24,
+          "stop": 97,
+          "storage": "author"
+        },
+        {
+          "parameters": {
+            "layout": "flat-nt",
+            "scalar_tolerance": 0.28867512941360474
+          },
+          "route_start": 2469,
+          "rows": 512,
+          "start": 84,
+          "stop": 97,
+          "storage": "author"
+        }
+      ]
+    }
+  ],
+  "payloads_decompressed": false,
+  "raw": {
+    "dense_coordinate_bytes": 3469884,
+    "static_organ_bytes": 11924,
+    "timestamp_bytes": 776,
+    "total_bytes": 3771741,
+    "visibility_bytes": 289157,
+    "visible_only_packed_total_bytes": 3134397
+  },
+  "schema": 1,
+  "source_arrays_loaded": false,
+  "temporal_hrtc": {
+    "complete_gap_bytes": 11812,
+    "framing_gap_bytes": 24061,
+    "header_only_break_even_reduction_fraction": 0.47338890670086564,
+    "identity_gap_bytes": -456,
+    "payload_gap_bytes": -11793,
+    "temporal_header_fraction": 0.1630934950847103,
+    "temporal_over_hrtc_percent": 8.36662416772914,
+    "temporal_reduction_needed_percent": 7.720665132817402
+  },
+  "visibility_context": {
+    "contiguous_runs": 2981,
+    "groups": [
+      {
+        "start": 0,
+        "stop": 97,
+        "tracks": 2048
+      },
+      {
+        "start": 24,
+        "stop": 97,
+        "tracks": 421
+      },
+      {
+        "start": 84,
+        "stop": 97,
+        "tracks": 512
+      }
+    ],
+    "interval_groups": 3
+  }
+}

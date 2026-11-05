@@ -4,7 +4,7 @@ These pages index saved measurements. The unified cloth study measures an explic
 
 ## Three-dataset scorecard
 
-The [consolidated table](cross-dataset/README.md) covers GrowFields, cloth and DeformingThings4D, with complete bytes, encoding/decoding times, actual distortion, all mesh error ceilings and explicit timing cohorts. It marks shipped paths and records missing comparisons. GrowFields has demo evidence without matched academic baselines; the two mesh corpora have five matched author references. [Reference coverage and remaining SOTA gaps](cross-dataset/reference-coverage.md) keeps modern surface-RD methods separate from the original-trajectory error contract.
+The [fresh matched table](matched-three-dataset/README.md) covers GrowFields, cloth and DeformingThings4D with current-source complete bytes, verified encoding, isolated decoding and actual distortion. Five pinned author cores are measured on all three input scopes. Mesh rows retain all three original error ceilings; GrowFields retains its absolute 0.5-unit ceiling, births and labels. The [temporal contribution audit](../research/temporal-contribution-audit.md) separates component ablations and related work from codec rankings. The [previous scorecard](cross-dataset/README.md) retains its historical timing cohorts and evidence gaps as originally recorded. [Reference coverage and surface-RD scope](cross-dataset/reference-coverage.md) keeps modern surface-RD methods separate from original-trajectory guarantees.
 
 ## GrowFields: measured complete bake
 

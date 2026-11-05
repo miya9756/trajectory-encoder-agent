@@ -18,7 +18,10 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Check transfer to fresh meshes | [Frozen DeformingThings4D comparison, codec regret and indexed-access trade-offs](demos/deformingthings4d/README.md) |
 | Compress and seek long mesh sequences | [Independent indexed temporal blocks and bounded NPY/CLI workflow](guides/mesh-sequences.md) |
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
-| Compare across the three datasets | [Shipped outputs, reference methods, timing cohorts and evidence gaps](benchmarks/cross-dataset/README.md) |
+| Compare across the three datasets | [Fresh matched author baselines, complete bytes and all-method timings](benchmarks/matched-three-dataset/README.md) |
+| Assess the research contribution | [Temporal ablations, finite-allocation guarantees and related work](research/temporal-contribution-audit.md) |
+| Extend the pipeline or decoder | [Codec boundaries, versioned formats, dependency handling and acceptance tests](guides/extending-codecs.md) |
+| Decode or compact a supported archive | [Bounded file commands, dependency paths, saved fields and source-free limits](guides/archive-decoding.md) |
 | Contribute or reproduce | [Tests, builds and CI](development/README.md) |
 
 Historical reports and raw evidence remain at their original paths so saved hashes, citations and reproduction commands keep working.

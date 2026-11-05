@@ -1,5 +1,9 @@
 # Development and reproduction
 
+The [matched three-dataset refresh](../benchmarks/matched-three-dataset/README.md) records **445/445 baseline cases**, **12/12 temporal component cells** and **13/13 lossless framing cases** passing under bounded execution. The final product suite runs **815 tests across 100 isolated modules: 807 pass and eight skip**. [Validation, resource measurements and portable rebuild checks](validation/matched-three-round/review.json) distinguish the baseline and framing source versions. All 80 previously existing numerical modules remain byte-identical; the common archive decoder, shared observed-field framing and compact envelope are additive modules.
+
+The [archive extension guide](../guides/extending-codecs.md) and [bounded decoder CLI](../guides/archive-decoding.md) describe the new public boundary. Offline wheel packaging verifies the new modules and console entry without global installation or network access. Numerical witnesses, prior reports and source snapshots retain their original identities.
+
 Read [AGENTS.md](../../AGENTS.md) before changing the project. Keep the decoded source-sample error and coverage contracts intact, count complete packets, and use explicit CPU, memory, workspace and time limits. Frozen reports are evidence; new algorithm measurements need new configurations and source identities.
 
 ## Shared infrastructure

@@ -1,0 +1,25 @@
+{
+  "builder_sha256": "13d68d3d4799f8b83e383c9f65caa11b21fc6fb97e6467c7c55f1ad295a1ab8b",
+  "html_helper_sha256": "9655948a72ed6988b908938e84fab11a1b7fa490bebe08f0cc3654bf0c06a85b",
+  "metadata_archive_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+  "schema": 1,
+  "sources": {
+    "cloth/measured-source.zip": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+    "cloth/protocol.json": "b5d46bd6e7b811e2aa7a028b057d6467aa550f4d5ba467ff0ea52495abc294a0",
+    "cloth/report.json": "11e4ca6a6c4a86e269e442fcbeade5ee61450afe6b025ad31316120783921c3d",
+    "dt4d/measured-source.zip": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+    "dt4d/protocol.json": "abad5ddc5949d342e102efc5b7fd480ae72fde0aa77dbf3dbda9b0a80ccf18a5",
+    "dt4d/report.json": "e1c6ec9b7dd4ae889260932f54929be3adc2e5392b5faccc2e0d824b12586d34",
+    "factorial-cases.json": "a20bd7db078282d9bf0f2aa9f7d3d877d6067d0f46eb6d32807a8b7e536d3e35",
+    "factorial/measured-source.zip": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+    "factorial/protocol.json": "a4cb0a55cc01f7cb040660a6556b6950c145c30c03387481429e72e3e711b7d5",
+    "factorial/report.json": "3cafdfedf7c5866c6eb8a39b3ff708a207522a448721f0cd53a95bc1f2938402",
+    "framing/measured-source.zip": "7f28096290673edff454444380d4a4d7b237a6874d5cb5bef17f1b97239df62b",
+    "framing/protocol.json": "dd5c875e45bdcc871d8a95baccafb734dc4f4ae6c84390a172878e1b962a0567",
+    "framing/report.json": "3d6a4c2ad3c14d5dd7a4e470459ac1b41ecb098ae60eeda0b3f27a24ce3875e5",
+    "growfields/measured-source.zip": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+    "growfields/protocol.json": "a657f7b52d30ab983697b8e90ee9ccf3bd56ed2e95c98bb843124a4f294efd35",
+    "growfields/report.json": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060",
+    "round-plan.json": "b8fa9277c43d6c452d70e7be2dec99b2793b616ee145abf452639f00f007d22f"
+  }
+}

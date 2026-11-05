@@ -1,0 +1,55 @@
+{
+  "command": [
+    "/media/disk1/anaconda3/bin/python",
+    "-m",
+    "pip",
+    "wheel",
+    "--no-deps",
+    "--no-build-isolation",
+    "--no-index",
+    "--wheel-dir",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/product-packaging-check/wheels",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/product-packaging-check/source"
+  ],
+  "console_scripts": {
+    "trajectory-agent": "trajectory_agent.cli:main",
+    "trajectory-archive": "trajectory_agent.archive_cli:main",
+    "trajectory-codec": "trajectory_codec.cli:main",
+    "trajectory-mesh": "trajectory_agent.mesh:main",
+    "trajectory-mesh-sequence": "trajectory_agent.mesh_sequence:main",
+    "trajectory-player": "trajectory_agent.player:main"
+  },
+  "cpu_seconds_including_children": 3.3511119999999996,
+  "elapsed_seconds": 3.4738165992312133,
+  "entrypoint_verified": true,
+  "global_environment_modified": false,
+  "limits": {
+    "address_space": [
+      402653184,
+      402653184
+    ],
+    "affinity": [
+      1
+    ],
+    "cpu_seconds": [
+      20,
+      20
+    ],
+    "wall_seconds": 30
+  },
+  "max_individual_rss_mib": 102.04296875,
+  "network": "disabled by pip --no-index/PIP_NO_INDEX; no dependency resolution/build isolation",
+  "required_module_sha256": {
+    "trajectory_agent/archive.py": "3b52f4d06bd5268cc2183c2a0ec017788e0b78f87a5d427a677eb4c4802783ee",
+    "trajectory_agent/archive_cli.py": "8278435f7f688c4a4381d765c78c518a00f697087cca9416ae7256d25eacb009",
+    "trajectory_codec/archive_envelope.py": "afe28f048a4d144d8c0155d9bc20c9e73569e0d59db48eb070bb7e460631af8c",
+    "trajectory_codec/observed_archive.py": "bf0fa5f32ae45b7250a3d32eb4ad7d6f0ca99b386cef6ab219fc8f47b74934c8"
+  },
+  "required_modules_verified": true,
+  "schema": 1,
+  "status": "pass",
+  "wheel": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/product-packaging-check/wheels/trajectory_encoder_agent-0.3.0-py3-none-any.whl",
+  "wheel_bytes": 3483624,
+  "wheel_only_help_passed": true,
+  "wheel_sha256": "fc90a29c6d7fc8a5e0b375e393187eb0d1f749f9cc08f092237697eceb88fa5f"
+}
