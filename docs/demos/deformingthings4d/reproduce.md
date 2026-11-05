@@ -1,5 +1,14 @@
 # Reproduce the frozen fresh-field evaluation
 
+To refresh only the shipped-selector marker and styling from this report's saved numeric summary:
+
+```bash
+python scripts/build_dt4d_report.py --presentation-only \
+  --output-dir docs/demos/deformingthings4d
+```
+
+The display continues to label its frozen pre-pruning timing version and links to the current implementation's paired timings. Numeric summaries and evidence archives remain byte-identical; a separate `presentation.json` binds the display builder and files to the original numeric summary. Apply the bounded rendering limits below.
+
 The [report](README.md) separates two measurements: the twelve existing in-memory encoders on six fresh animation fields, and the real [indexed file wrapper](../../guides/mesh-sequences.md) using one whole-sequence block versus at most 64 frames per block. Profiles and input identifiers were fixed before decoding source coordinates. The original cloth evidence remains unchanged.
 
 ## Data and predeclaration

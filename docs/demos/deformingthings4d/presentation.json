@@ -1,0 +1,16 @@
+{
+  "files": {
+    "README.md": "e366e959d6f4ba823cf435696ac925a3e973ddc317b92fabe5ce68c062d1d9b0",
+    "figures/mesh-sequences.png": "f046550829b9263e1ec941556a0d6cb498aaa6ed845dfc2e8f0ee585a00545d8",
+    "figures/mesh-sequences.svg": "9316fecb082ebe82b114ec9f84d819c978836eacecdc64a1177136bee6dac54b",
+    "report.html": "c385f125eaa24d939c24814e55a4ba3b37b4423454162a16fe3057a079021823"
+  },
+  "marker": "\u2605 Shipped selector",
+  "numeric_builder_sha256": "2d4e701da88bcbd853491dbd19f113dba5258e2bbf54b63d78c620b581fd9c7f",
+  "numeric_summary_sha256": "8e09053a54c0f6fea40d16a1efd5957c8adba4ee995960fa38c1cc60c0ad9032",
+  "presentation_builder_sha256": "1875f90658d986fea0c0420b71fd3d5b912cece8fc2c7583ae40e9ccded4611d",
+  "schema": 1,
+  "scope": "Display-only shipped-policy marker; historical timings and numerical evidence unchanged",
+  "shipped_policy_family": "selector-four",
+  "timing_version": "frozen pre-pruning implementation"
+}

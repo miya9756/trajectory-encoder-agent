@@ -316,7 +316,7 @@ def primary_table(rows,*,show_bound=False):
     prefix=' ε / D0 |' if show_bound else ''
     lines=['|'+prefix+' Frozen method | Complete MB | Raw/archive | RMS / D0 (%) | max / ε | Verified encode s | Full decode s | Pass |',
         '|'+(' ---: |' if show_bound else '')+' --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |']
-    for r in rows:lines.append('| '+' | '.join(((f"{100*r['epsilon_ratio']:.2f}%",) if show_bound else ())+(LABELS.get(r['method'],r['method']),n(r['complete_bytes']/1e6 if r['complete_bytes'] else None),
+    for r in rows:lines.append('| '+' | '.join(((f"{100*r['epsilon_ratio']:.2f}%",) if show_bound else ())+(('**★ Shipped selector**' if r['method']=='selector-four' else LABELS.get(r['method'],r['method'])),n(r['complete_bytes']/1e6 if r['complete_bytes'] else None),
         n(r['raw_to_complete_ratio'],2)+'×' if r['raw_to_complete_ratio'] is not None else '—',n(r['rms_percent_D0'],5),n(r['max_over_epsilon']),seconds(r['verified_encode_seconds']),
         seconds(r['decode_seconds']),f"{r['passing_clips']}/{r['expected_clips']}"))+' |')
     return '\n'.join(lines)
@@ -328,6 +328,8 @@ def markdown(summary):
     joint=next(r for r in middle if r['method']=='mdz-combined')
     lines=['# Fresh animation meshes and indexed temporal blocks','',
         '![Fresh-field rate, distortion, encoding, decoding and indexed-frame access](figures/mesh-sequences.png)','',
+        '**★ Shipped selector** identifies the four-way MDZ policy family. This page retains its frozen pre-pruning timings; '
+        'the [current shipped implementation and paired timings](../selector-cost/README.md) preserve the same winning packets.','',
         'The primary input/profile recipe was frozen before any source coordinates were decoded: three animal species and three humanoid subjects, '
         f"**{summary['vertex_frames']:,} original vertex–frame positions**, every original vertex and every source frame. "
         'All twelve prior profiles transfer unchanged from the cloth study. These fields were fresh to this compression evaluation at selection time; '
@@ -530,14 +532,14 @@ def figure(summary,directory):
     for method in methods:
         rows=[r for r in all_groups if r['method']==method and r['comparison_complete']]
         axes[0,0].plot([r['rms_percent_D0'] for r in rows],[r['complete_bytes']/1e6 for r in rows],
-            marker='D' if method=='draco' else 'o',color=colors[method],lw=1.2,ms=4)
+            marker='*' if method=='selector-four' else 'D' if method=='draco' else 'o',color=colors[method],lw=1.2,ms=7 if method=='selector-four' else 4)
     axes[0,0].set(xscale='log',xlabel='Measured RMS / D0 (%) — log scale',ylabel='Complete archive MB',title='A  Fresh fields: actual rate–distortion')
     rows=[r for r in all_groups if r['epsilon_ratio']==.0005 and r['comparison_complete']]
     ax=axes[0,1]
     for i,row in enumerate(rows):
-        t=row['verified_encode_seconds'];ax.errorbar(t['median'],i,fmt='o',color=colors[row['method']],
-            xerr=[[t['median']-t['minimum']],[t['maximum']-t['median']]],capsize=2,ms=4)
-    ax.set_yticks(range(len(rows)),[SHORT.get(r['method'],r['method']) for r in rows]);ax.invert_yaxis()
+        t=row['verified_encode_seconds'];ax.errorbar(t['median'],i,fmt='*' if row['method']=='selector-four' else 'o',color=colors[row['method']],
+            xerr=[[t['median']-t['minimum']],[t['maximum']-t['median']]],capsize=2,ms=7 if row['method']=='selector-four' else 4)
+    ax.set_yticks(range(len(rows)),['★ Shipped selector' if r['method']=='selector-four' else SHORT.get(r['method'],r['method']) for r in rows]);ax.invert_yaxis()
     ax.set(xscale='log',xlabel='Verified encode seconds — log scale',title='B  Middle bound: complete accepted-output latency')
     for method,color,marker in [('sequence-whole','#8295a5','o'),('sequence-b64','#007f8b','s')]:
         rows=[r for r in summary['sequence_groups'] if r['method']==method and r['comparison_complete'] and r['indexed_frame']]
@@ -549,7 +551,7 @@ def figure(summary,directory):
     axes[1,1].set(xlabel='Verified file encode seconds',ylabel='Full file decode seconds',title='D  Matched file-wrapper encoding and decoding')
     for ax in axes[1]:ax.legend(frameon=False,fontsize=8)
     for ax in axes.ravel():ax.grid(alpha=.18);ax.set_axisbelow(True);ax.spines[['top','right']].set_visible(False)
-    handles=[Line2D([],[],marker='o',color=colors[m],label=LABELS.get(m,m),ms=4,lw=1) for m in methods]
+    handles=[Line2D([],[],marker='*' if m=='selector-four' else 'o',color=colors[m],label='★ Shipped selector' if m=='selector-four' else LABELS.get(m,m),ms=7 if m=='selector-four' else 4,lw=1) for m in methods]
     fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.53,.052),ncol=3,frameon=False,fontsize=8)
     fig.suptitle('Fresh DT4D evaluation and indexed temporal blocks',fontsize=15)
     fig.text(.53,.018,'All original vertices/frames · three fixed error ceilings · three local repetitions · one CPU\nPanels A/B use in-memory APIs; C/D use matched real file wrappers. Frame access is warmed local I/O.',ha='center',fontsize=8)
@@ -560,11 +562,40 @@ def figure(summary,directory):
     plt.close(fig)
 
 
+def present(result,out):
+    """Refresh readable method markers without rewriting numerical evidence."""
+    import re
+    figure(result,out/'figures');text=markdown(result);(out/'README.md').write_text(text)
+    html=U.html_report(result,text,out/'figures/mesh-sequences.png').replace('Unified trajectory compression benchmark','Fresh animation meshes and indexed temporal blocks').replace(
+        'Same already-seen cloth corpus.','Predeclared fresh DT4D corpus.').replace('Unified rate distortion, encoding, decoding, selection and memory measurements','Fresh-field compression and complete indexed-container file comparisons')
+    html=re.sub(r'<tr>(.*?)</tr>',lambda match:'<tr class="shipped-row">'+match[1]+'</tr>' if '★ Shipped selector' in match[1] else match[0],html,flags=re.S)
+    html=html.replace('</style>','.shipped-row td{background:#eff9f7}.shipped-row td:first-child{border-left:3px solid #007f8b}.shipped-row strong{color:#005965}</style>')
+    (out/'report.html').write_text(html)
+    names=('README.md','report.html','figures/mesh-sequences.png','figures/mesh-sequences.svg')
+    value=dict(schema=1,scope='Display-only shipped-policy marker; historical timings and numerical evidence unchanged',
+        marker='★ Shipped selector',shipped_policy_family='selector-four',timing_version='frozen pre-pruning implementation',
+        numeric_summary_sha256=U.digest(out/'summary.json'),numeric_builder_sha256=result['builder_sha256'],
+        presentation_builder_sha256=U.digest(__file__),files={name:U.digest(out/name) for name in names})
+    (out/'presentation.json').write_text(json.dumps(value,indent=2,sort_keys=True)+'\n')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    for name in ('primary-study','sequence-study','prepared-metadata','output-dir'):parser.add_argument('--'+name,type=Path,required=True)
+    for name in ('primary-study','sequence-study','prepared-metadata'):parser.add_argument('--'+name,type=Path)
+    parser.add_argument('--output-dir',type=Path,required=True)
     parser.add_argument('--draco-study',type=Path)
-    args=parser.parse_args();manifest,plan,inputs=provenance(args.prepared_metadata)
+    parser.add_argument('--presentation-only',action='store_true',help='Refresh display files from the saved summary without rewriting numerical evidence')
+    args=parser.parse_args()
+    if args.presentation_only:
+        if any(getattr(args,name) is not None for name in ('primary_study','sequence_study','prepared_metadata','draco_study')):
+            parser.error('Presentation-only mode reads the existing output summary; omit study paths')
+        out=args.output_dir.resolve();result=U.read(out/'summary.json');before=U.digest(out/'summary.json');present(result,out)
+        if U.digest(out/'summary.json')!=before:raise ValueError('Presentation changed the numerical summary')
+        print(json.dumps(dict(output=str(out),presentation_only=True,numeric_summary_unchanged=True)))
+        return
+    if any(getattr(args,name) is None for name in ('primary_study','sequence_study','prepared_metadata')):
+        parser.error('Need study/prepared metadata paths unless using --presentation-only')
+    manifest,plan,inputs=provenance(args.prepared_metadata)
     primary=U.load_study(args.primary_study);sequence=U.load_study(args.sequence_study)
     certify_metrics(primary,args.primary_study);certify_metrics(sequence,args.sequence_study)
     validate_primary(primary,manifest,plan)
@@ -599,10 +630,7 @@ def main():
     if draco:result['input_reports_sha256']['draco']=U.digest(args.draco_study/'report.json')
     (out/'summary.json').write_text(json.dumps(result,indent=2,sort_keys=True)+'\n')
     (out/'agent-summary.json').write_text(json.dumps(compact_summary(result),indent=2,sort_keys=True)+'\n')
-    figure(result,out/'figures');text=markdown(result);(out/'README.md').write_text(text)
-    html=U.html_report(result,text,out/'figures/mesh-sequences.png').replace('Unified trajectory compression benchmark','Fresh animation meshes and indexed temporal blocks').replace(
-        'Same already-seen cloth corpus.','Predeclared fresh DT4D corpus.').replace('Unified rate distortion, encoding, decoding, selection and memory measurements','Fresh-field compression and complete indexed-container file comparisons')
-    (out/'report.html').write_text(html)
+    present(result,out)
     print(json.dumps(dict(primary_cases=result['primary_cases'],sequence_cases=result['sequence_cases'],output=str(out))))
 
 

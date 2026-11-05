@@ -1,0 +1,16 @@
+{
+  "control_arm": "old",
+  "files": {
+    "README.md": "5cca3bd2da0e1ce485a29e0e536b314e3ee17b2466c0ec3d1b05ac8b04724b97",
+    "figures/selector-cost.png": "3bdaf3f69fe9469eadc64ed8afacfd6e23fb72392374b053e4037895584061e4",
+    "figures/selector-cost.svg": "3863653506cfeeffdd1c3101e8b24a0f8c4678e6e8d220cbbc348f83bb1df8ca",
+    "report.html": "d26be9176beb50817ec1fd292f44066180ac9967c7268d8da5ba9af4d362f299"
+  },
+  "marker": "\u2605 Shipped",
+  "numeric_builder_sha256": "bd7af5d7ce64cb49e083d32bce61b1103230535f8fd056d04e7a407fc9cbaa25",
+  "numeric_summary_sha256": "ba09b0349942a510172dc2553eb9bf29fceb92ac2097e0dd6e0a6f10bc6d1973",
+  "presentation_builder_sha256": "8230505b67a45553bafd715840e06b2a94803829fd0a7cf5e7e357aee7b718a8",
+  "schema": 1,
+  "scope": "Display labels and styling only; numerical summary and measurement evidence unchanged",
+  "shipped_arm": "new"
+}

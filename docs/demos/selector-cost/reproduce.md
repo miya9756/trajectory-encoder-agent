@@ -1,5 +1,14 @@
 # Reproduce the exact selector cost comparison
 
+For display-only updates, refresh the shipped-method badge, row highlights and figure legends from the saved summary:
+
+```bash
+python scripts/build_selector_cost_report.py --presentation-only \
+  --output-dir docs/demos/selector-cost
+```
+
+This mode preserves `summary.json`, compact numeric metadata and every evidence archive byte-for-byte. `presentation.json` separately records the numeric-summary identity, original numeric builder and current display builder/artifacts. Run it under the same bounded report-rendering limits below.
+
 This round keeps the complete, already-seen evaluation fields and policies from the cloth and DeformingThings4D reports. It changes implementation work only. Every new archive is retained separately; previous reports, archives and measurements are immutable.
 
 [Method and byte-bound proof](method.md)

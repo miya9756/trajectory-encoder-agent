@@ -2,6 +2,8 @@
 
 ![Fresh-field rate, distortion, encoding, decoding and indexed-frame access](figures/mesh-sequences.png)
 
+**★ Shipped selector** identifies the four-way MDZ policy family. This page retains its frozen pre-pruning timings; the [current shipped implementation and paired timings](../selector-cost/README.md) preserve the same winning packets.
+
 The primary input/profile recipe was frozen before any source coordinates were decoded: three animal species and three humanoid subjects, **2,532,020 original vertex–frame positions**, every original vertex and every source frame. All twelve prior profiles transfer unchanged from the cloth study. These fields were fresh to this compression evaluation at selection time; they become known development data after this frozen evaluation.
 
 [Self-contained HTML](report.html) · [metadata](summary.json) · [evidence](evidence/manifest.json) · [reproduction](reproduce.md) · [indexed file format and CLI](../../guides/mesh-sequences.md)
@@ -27,7 +29,7 @@ The post hoc envelope of passing first packets across the twelve primary methods
 | Native temporal, auto packing | 4.570 | 6.78× | 0.02190 | 1.000 | 17.626 [17.610, 19.555] | 0.877 [0.875, 0.889] | 6/6 |
 | Native temporal, bit planes | 4.044 | 7.66× | 0.02190 | 1.000 | 18.606 [18.576, 20.477] | 1.151 [1.149, 1.160] | 6/6 |
 | PFPL | 4.823 | 6.43× | 0.02886 | 0.999 | 3.714 [3.655, 3.767] | 0.494 [0.473, 0.551] | 6/6 |
-| Measured four-way MDZ selector | 2.360 | 13.13× | 0.02815 | 0.998 | 20.772 [20.603, 21.449] | 0.653 [0.630, 0.660] | 6/6 |
+| **★ Shipped selector** | 2.360 | 13.13× | 0.02815 | 0.998 | 20.772 [20.603, 21.449] | 0.653 [0.630, 0.660] | 6/6 |
 | SPERR | 3.764 | 8.23× | 0.01715 | 0.966 | 5.743 [5.734, 5.809] | 1.179 [1.173, 1.196] | 6/6 |
 | Morton + lattice + SPERR | 3.279 | 9.45× | 0.01679 | 0.915 | 9.183 [9.119, 9.881] | 1.205 [1.202, 1.243] | 6/6 |
 
@@ -140,7 +142,7 @@ The preserved final source freeze is dated `2026-11-04T09:36:51.055924+00:00` an
 | Native temporal, auto packing | 6.643 | 4.67× | 0.00393 | 1.000 | 22.876 [22.852, 26.982] | 0.996 [0.994, 1.009] | 6/6 |
 | Native temporal, bit planes | 6.076 | 5.10× | 0.00393 | 1.000 | 24.032 [23.991, 25.933] | 1.288 [1.285, 1.300] | 6/6 |
 | PFPL | 6.787 | 4.57× | 0.00577 | 0.995 | 3.699 [3.658, 3.762] | 0.514 [0.480, 0.545] | 6/6 |
-| Measured four-way MDZ selector | 3.661 | 8.46× | 0.00565 | 0.996 | 20.863 [20.695, 21.662] | 0.659 [0.638, 0.678] | 6/6 |
+| **★ Shipped selector** | 3.661 | 8.46× | 0.00565 | 0.996 | 20.863 [20.695, 21.662] | 0.659 [0.638, 0.678] | 6/6 |
 | SPERR | 5.370 | 5.77× | 0.00364 | 0.955 | 5.964 [5.873, 6.067] | 1.280 [1.274, 1.292] | 6/6 |
 | Morton + lattice + SPERR | 4.881 | 6.35× | 0.00370 | 0.962 | 9.401 [9.374, 10.147] | 1.290 [1.285, 1.296] | 6/6 |
 
@@ -157,7 +159,7 @@ The preserved final source freeze is dated `2026-11-04T09:36:51.055924+00:00` an
 | Native temporal, auto packing | 4.570 | 6.78× | 0.02190 | 1.000 | 17.626 [17.610, 19.555] | 0.877 [0.875, 0.889] | 6/6 |
 | Native temporal, bit planes | 4.044 | 7.66× | 0.02190 | 1.000 | 18.606 [18.576, 20.477] | 1.151 [1.149, 1.160] | 6/6 |
 | PFPL | 4.823 | 6.43× | 0.02886 | 0.999 | 3.714 [3.655, 3.767] | 0.494 [0.473, 0.551] | 6/6 |
-| Measured four-way MDZ selector | 2.360 | 13.13× | 0.02815 | 0.998 | 20.772 [20.603, 21.449] | 0.653 [0.630, 0.660] | 6/6 |
+| **★ Shipped selector** | 2.360 | 13.13× | 0.02815 | 0.998 | 20.772 [20.603, 21.449] | 0.653 [0.630, 0.660] | 6/6 |
 | SPERR | 3.764 | 8.23× | 0.01715 | 0.966 | 5.743 [5.734, 5.809] | 1.179 [1.173, 1.196] | 6/6 |
 | Morton + lattice + SPERR | 3.279 | 9.45× | 0.01679 | 0.915 | 9.183 [9.119, 9.881] | 1.205 [1.202, 1.243] | 6/6 |
 
@@ -174,7 +176,7 @@ The preserved final source freeze is dated `2026-11-04T09:36:51.055924+00:00` an
 | Native temporal, auto packing | 3.719 | 8.33× | 0.04639 | 1.000 | 15.037 [14.975, 16.913] | 0.830 [0.828, 0.840] | 6/6 |
 | Native temporal, bit planes | 3.272 | 9.47× | 0.04639 | 1.000 | 15.833 [15.815, 17.735] | 1.074 [1.071, 1.084] | 6/6 |
 | PFPL | 4.059 | 7.63× | 0.05770 | 0.997 | 3.708 [3.620, 3.793] | 0.475 [0.453, 0.516] | 6/6 |
-| Measured four-way MDZ selector | 1.928 | 16.08× | 0.05613 | 0.995 | 20.641 [20.431, 21.499] | 0.661 [0.651, 0.680] | 6/6 |
+| **★ Shipped selector** | 1.928 | 16.08× | 0.05613 | 0.995 | 20.641 [20.431, 21.499] | 0.661 [0.651, 0.680] | 6/6 |
 | SPERR | 3.160 | 9.81× | 0.03306 | 0.966 | 5.676 [5.556, 5.776] | 1.151 [1.142, 1.198] | 6/6 |
 | Morton + lattice + SPERR | 2.712 | 11.42× | 0.03170 | 0.973 | 8.703 [8.594, 9.390] | 1.094 [1.086, 1.101] | 6/6 |
 

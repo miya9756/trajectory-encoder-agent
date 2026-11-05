@@ -8,6 +8,7 @@ import gzip
 import importlib.util
 import json
 from pathlib import Path
+import re
 import shutil
 import statistics
 import sys
@@ -188,6 +189,10 @@ def number(value,digits=3):return '—' if value is None else f'{value:.{digits}
 def factor(value):return '—' if value is None else f'{value:.2f}×'
 
 
+def arm_label(arm):
+    return {'old':'Frozen control','new':'**★ Shipped**'}[arm]
+
+
 def markdown(summaries,source_provenance=None):
     lines=['# Exact selector search-cost round','',
         '![Contemporaneous verified encoding cost with unchanged packets](figures/selector-cost.png)','',
@@ -195,6 +200,9 @@ def markdown(summaries,source_provenance=None):
         'Both corpora are now development data. Every comparison runs the frozen old source and current source in separate workers, '
         'alternating which arm runs first. The earlier reports are independent packet/decoded-geometry witnesses, not headline timing controls.','',
         '[Method and proof](method.md) · [metadata](summary.json) · [evidence](evidence/manifest.json) · [reproduction](reproduce.md)','']
+    lines += ['**★ Shipped** identifies the current four-way MDZ selector with exact byte pruning. '
+        'The marker follows implementation status, independently of the best value in a column. '
+        'Frozen controls retain the earlier implementation.','']
     if source_provenance:
         lines += [f"The pre-run source freeze at `{source_provenance['at_utc']}` binds {source_provenance['new_source_files']} current Python files "
             f"against the exact {source_provenance['old_source_files']}-file control snapshot, the admitted method configuration and both 72-case plans. "
@@ -223,10 +231,10 @@ def markdown(summaries,source_provenance=None):
             '| --- | ---: | --- | ---: | ---: | ---: | ---: |']
         for group in sorted(summary['groups'],key=lambda g:(g['corpus'],g['method'],g['epsilon_ratio'],S.ARMS.index(g['arm']))):
             label=group['corpus']+'/'+group['method']
-            lines.append('| '+' | '.join((label,f"{100*group['epsilon_ratio']:.2f}%",group['arm'],
+            lines.append('| '+' | '.join((label,f"{100*group['epsilon_ratio']:.2f}%",arm_label(group['arm']),
                 number(group['complete_bytes']/1e6 if group['complete_bytes'] else None),time_text(group['verified_encode_seconds']),
                 time_text(group['decode_seconds']),f"{group['passing_clips']}/{group['expected_clips']}"))+' |')
-        lines += ['', '| Corpus / policy | ε / D0 | Verified encode speedup | Full decode speedup | Indexed-frame speedup |',
+        lines += ['', '| Corpus / policy | ε / D0 | Shipped/control encode speedup | Full decode speedup | Indexed-frame speedup |',
             '| --- | ---: | ---: | ---: | ---: |']
         for row in summary['comparisons']:
             lines.append('| '+' | '.join((row['corpus']+'/'+row['method'],f"{100*row['epsilon_ratio']:.2f}%",
@@ -244,7 +252,7 @@ def markdown(summaries,source_provenance=None):
                     ('source_position_audits','normal_diagnostic_audits','author_encode_streams','byte_bound_stops')]
                 values += [str(stops[key]) if key in stops else '—' for key in ('complete_candidate','mandatory_partial_bytes')]
                 values += [number(counters['cache_peak_bytes']/(1<<20),2) if 'cache_peak_bytes' in counters else '—']
-                lines.append('| '+' | '.join([group['corpus'],group['arm']]+values)+' |')
+                lines.append('| '+' | '.join([group['corpus'],arm_label(group['arm'])]+values)+' |')
             lines += ['', 'Counters describe only the first verified encoder call for each of six fields; they are not multiplied by the three timing repetitions. '
                 'Invocation counts sum across fields; cache bytes use the maximum. Position-audit counts refer to the selector acceptance function, '
                 'excluding the common worker audit and individual internal distance calculations. Byte-bound stops include complete and partial stops. '
@@ -297,9 +305,10 @@ def figure(summaries,directory):
             for arm,color in [('old','#8796a5'),('new','#007f8b')]:
                 row=lookup[key+(arm,)];timing=row['verified_encode_seconds']
                 if timing:
-                    values.append(timing['median']);ax.errorbar(timing['median'],y,fmt='o',color=color,
+                    values.append(timing['median']);ax.errorbar(timing['median'],y,fmt='*' if arm=='new' else 'o',color=color,
+                        markersize=8 if arm=='new' else 5,
                         xerr=[[timing['median']-timing['minimum']],[timing['maximum']-timing['median']]],
-                        capsize=2,label=arm if y==0 else None,zorder=3)
+                        capsize=2,label=('★ Shipped' if arm=='new' else 'Frozen control') if y==0 else None,zorder=3)
             if len(values)==2:ax.plot(values,[y,y],color='#c7cfd6',lw=1,zorder=1)
         ax.set_yticks(range(len(keys)),labels);ax.invert_yaxis()
         ax.set(xlabel='Verified encoder seconds',title='Whole-field APIs' if summary['scope']=='primary' else 'Real indexed-file workflows')
@@ -313,11 +322,42 @@ def figure(summaries,directory):
     plt.close(fig)
 
 
+def present(result,out):
+    """Render display files; numerical summaries and evidence are read-only."""
+    figure(result['studies'],out/'figures')
+    text=markdown(result['studies'],result.get('source_provenance'))
+    (out/'README.md').write_text(text)
+    html=U.html_report(result,text,out/'figures/selector-cost.png').replace('Unified trajectory compression benchmark','Exact selector search-cost round').replace(
+        'Same already-seen cloth corpus.','Same complete cloth and DT4D fields; contemporaneous frozen-source controls.')
+    html=re.sub(r'<tr>(.*?)</tr>',lambda match:
+        '<tr class="shipped-row">'+match[1]+'</tr>' if '<strong>★ Shipped</strong>' in match[1] else match[0],html,flags=re.S)
+    html=html.replace('</style>',
+        '.shipped-row td{background:#eff9f7}.shipped-row td:first-child{border-left:3px solid #007f8b}'
+        '.shipped-row strong{color:#005965}</style>')
+    (out/'report.html').write_text(html)
+    names=('README.md','report.html','figures/selector-cost.png','figures/selector-cost.svg')
+    presentation=dict(schema=1,scope='Display labels and styling only; numerical summary and measurement evidence unchanged',
+        marker='★ Shipped',shipped_arm='new',control_arm='old',
+        numeric_summary_sha256=U.digest(out/'summary.json'),numeric_builder_sha256=result['builder_sha256'],
+        presentation_builder_sha256=U.digest(__file__),files={name:U.digest(out/name) for name in names})
+    (out/'presentation.json').write_text(json.dumps(presentation,indent=2,sort_keys=True)+'\n')
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--primary-study',type=Path,required=True);parser.add_argument('--sequence-study',type=Path)
+    parser.add_argument('--primary-study',type=Path);parser.add_argument('--sequence-study',type=Path)
+    parser.add_argument('--presentation-only',action='store_true',help='Refresh display files from the saved summary without rewriting numerical evidence')
     parser.add_argument('--output-dir',type=Path,required=True);args=parser.parse_args()
     out=args.output_dir.resolve();out.mkdir(parents=True,exist_ok=True);summaries=[];evidence={};loaded=[]
+    if args.presentation_only:
+        if args.primary_study is not None or args.sequence_study is not None:
+            parser.error('Presentation-only mode reads the existing output summary; omit study paths')
+        result=read(out/'summary.json');before=U.digest(out/'summary.json')
+        present(result,out)
+        if U.digest(out/'summary.json')!=before:raise ValueError('Presentation changed the numerical summary')
+        print(json.dumps(dict(output=str(out),presentation_only=True,numeric_summary_unchanged=True)))
+        return
+    if args.primary_study is None:parser.error('Need --primary-study unless using --presentation-only')
     for scope,path in [('primary',args.primary_study),('sequence',args.sequence_study)]:
         if path is None:continue
         report,views,folders=load_study(path)
@@ -351,10 +391,7 @@ def main():
     if len(raw.encode())>12<<10:raise MemoryError('Discovery summary exceeds 12 KiB')
     (out/'agent-summary.json').write_text(raw)
     manifest=out/'evidence/manifest.json';manifest.write_text(json.dumps(evidence,indent=2,sort_keys=True)+'\n')
-    figure(summaries,out/'figures');text=markdown(summaries,origin);(out/'README.md').write_text(text)
-    html=U.html_report(result,text,out/'figures/selector-cost.png').replace('Unified trajectory compression benchmark','Exact selector search-cost round').replace(
-        'Same already-seen cloth corpus.','Same complete cloth and DT4D fields; contemporaneous frozen-source controls.')
-    (out/'report.html').write_text(html)
+    present(result,out)
     print(json.dumps(dict(output=str(out),studies=[dict(scope=s['scope'],cases=s['cases'],exact=s['all_pairs_exact']) for s in summaries])))
 
 
