@@ -1,0 +1,75 @@
+{
+  "baseline_head": "c8d3a0665ab9f0de1148eec8a954ddaa76b93745",
+  "changed_original_files": [
+    "docs/README.md",
+    "docs/benchmarks/README.md",
+    "docs/development/README.md",
+    "docs/guides/README.md",
+    "tests/test_capabilities.py",
+    "tests/test_trajectory_temporal_lp.py",
+    "trajectory_codec/temporal_lp.py",
+    "trajectory_common/capabilities.py"
+  ],
+  "figure_qa": {
+    "labels_and_legend_clear": true,
+    "viewed": true
+  },
+  "historical_reports_and_archives_unchanged": true,
+  "new_external_dependencies": false,
+  "numerical_core_scope": "Only experimental temporal_lp changed; ordinary temporal kernels/DP and decoder are unchanged",
+  "original_tracked_files": 889,
+  "post_study_changes": "New explicit recipe and capability preferred strategy changed from incumbent to scan after negative ROI evidence; no measured fitter/harness changes",
+  "product_framing": {
+    "cases": 18,
+    "new_fits_run": false,
+    "packet_audits": 36,
+    "source_arrays_loaded": true,
+    "unified_native_decoder": true
+  },
+  "result": {
+    "default_portfolios_changed": false,
+    "guided_complete_byte_savings": [
+      0,
+      0,
+      0
+    ],
+    "ordinary_ls_dp_recommended_for_small_windows": true,
+    "recipe_explicit_preferred_strategy": "scan",
+    "scan_complete_byte_savings": [
+      10,
+      5,
+      3
+    ],
+    "scan_improving_clip": "garment_anim_all__sim_00023 at each original bound"
+  },
+  "scientific_study": {
+    "declared_work_bytes": 67108864,
+    "decoder_wall_seconds": 30,
+    "elapsed_seconds": 115.71674086386338,
+    "expected": 54,
+    "numerical_threads": 1,
+    "numerical_worker_cpu_and_wall_seconds": 60,
+    "one_cpu": true,
+    "passed": 54,
+    "peak_individual_process_rss_mib": 326.39453125,
+    "points": 18,
+    "policies": 3,
+    "worker_address_space_bytes": 805306368,
+    "workers": 72
+  },
+  "source_snapshot_preserved": true,
+  "status": "pass",
+  "validation": {
+    "affected_rerun_passed": 33,
+    "distinct_tests": 856,
+    "full_suite_initial_memory_errors": 32,
+    "full_suite_old_capability_expectation_failure": 1,
+    "milp_subprocess_compatibility_passed_at_standard_cap": true,
+    "new_recipe_edge_case_passed": true,
+    "optional_skips": 8,
+    "original_diagnostics_preserved": true,
+    "passed": 848,
+    "unit_cpu_affinity_one": true,
+    "unit_limits_address_space_bytes": 1610612736
+  }
+}

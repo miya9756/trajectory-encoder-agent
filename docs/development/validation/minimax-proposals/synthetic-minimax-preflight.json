@@ -1,0 +1,2011 @@
+{
+  "elapsed_seconds": 21.634345225058496,
+  "groups": [
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/accepted.trc",
+      "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+      "complete_bytes": 1821,
+      "elapsed_seconds": 15.97104964312166,
+      "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+      "evidence_unchanged": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "metrics": {
+        "additive_arc_bytes": 1086,
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "audit_passed": true,
+        "baseline": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "baseline_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "complete_bytes": 1821,
+        "compressed_payload_bytes": 1075,
+        "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+        "cpu_seconds": 0.011911070000000024,
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "degree_histogram": {
+          "0": 0,
+          "1": 4,
+          "2": 4,
+          "3": 22
+        },
+        "elapsed_seconds": 0.011940272990614176,
+        "epsilon": 0.001,
+        "exact_identity_bytes": 544,
+        "full_coverage": true,
+        "header_bytes": 746,
+        "integer_width": 4,
+        "lp": null,
+        "max_error": 0.0009820629775012465,
+        "method": "same-grammar bounded coefficient-proposal comparison",
+        "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+        "options": {
+          "compression": "zstd",
+          "decoder_metadata": "identical dp-mixed profile for every arm",
+          "level": 3,
+          "lp": null,
+          "temporal": {
+            "chunk_tracks": 8,
+            "max_candidate_evaluations": 16128,
+            "max_run_samples": 64,
+            "max_sample_evaluations": 365568,
+            "max_span": 64,
+            "quantization_ratio": 0.5,
+            "threads": 1
+          }
+        },
+        "parameter_scalars": 258,
+        "preentropy_bytes": 1870,
+        "profile": "ls-dp",
+        "raw_coordinate_bytes": 6144,
+        "raw_fallback": false,
+        "raw_proposal": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "raw_proposal_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "rms_error": 0.0004733650051725954,
+        "segments": 30,
+        "selected": "ls-incumbent",
+        "source_dtype": "<f4",
+        "source_shape": [
+          8,
+          64,
+          3
+        ],
+        "stored_control_vectors": 86,
+        "temporal_payload_bytes": 1326,
+        "visible_samples": 512
+      },
+      "process_returncode": 0,
+      "profile": "ls-dp",
+      "resources": {
+        "cpu_seconds": 15.991421,
+        "max_individual_process_rss_mib": 324.5234375
+      },
+      "source_load_and_hash_seconds_excluded": true,
+      "source_unchanged": true,
+      "status": "pass",
+      "supervisor_timeout": false,
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 0.01241335878148675,
+      "warmup_seconds": 15.90812614094466,
+      "witnesses": {
+        "baseline": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/baseline.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        },
+        "raw_proposal": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/raw_proposal.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        }
+      }
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/accepted.trc",
+      "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+      "complete_bytes": 1821,
+      "elapsed_seconds": 1.2268152330070734,
+      "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+      "evidence_unchanged": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "metrics": {
+        "additive_arc_bytes": 1086,
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "audit_passed": true,
+        "baseline": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "baseline_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "complete_bytes": 1821,
+        "compressed_payload_bytes": 1075,
+        "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+        "cpu_seconds": 0.8903145350000001,
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "degree_histogram": {
+          "0": 0,
+          "1": 4,
+          "2": 4,
+          "3": 22
+        },
+        "elapsed_seconds": 0.8918032050132751,
+        "epsilon": 0.001,
+        "exact_identity_bytes": 544,
+        "full_coverage": true,
+        "header_bytes": 746,
+        "integer_width": 4,
+        "lp": {
+          "accepted": 12,
+          "baseline_work_bytes": 63269888,
+          "calls": 768,
+          "dispatch_seconds": 0.8788166949525476,
+          "eligible_queue_exhausted": false,
+          "last_proposal": {
+            "begin": 2,
+            "degree": 3,
+            "end": 31,
+            "track": 0
+          },
+          "ls_admitted_arcs": 7963,
+          "ls_arc_evaluations": 16128,
+          "optimal_calls": 768,
+          "priority_opportunities_scanned": 0,
+          "priority_recomputations": 0,
+          "priority_scans": 0,
+          "replaced_arcs": 12,
+          "runs_considered": 8,
+          "stop_reason": "candidate-budget",
+          "strategy": "scan",
+          "tracks_attempted": [
+            0
+          ],
+          "tracks_considered": 8,
+          "trials": 256,
+          "truncated": true,
+          "workspace_estimate_bytes": 3838976
+        },
+        "max_error": 0.0009820629775012465,
+        "method": "same-grammar bounded coefficient-proposal comparison",
+        "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+        "options": {
+          "compression": "zstd",
+          "decoder_metadata": "identical dp-mixed profile for every arm",
+          "level": 3,
+          "lp": {
+            "lp_candidate_budget": 256,
+            "lp_solver_call_budget": 768,
+            "lp_time_limit": 0.1,
+            "lp_wall_time": 10.0,
+            "strategy": "scan"
+          },
+          "temporal": {
+            "chunk_tracks": 8,
+            "max_candidate_evaluations": 16128,
+            "max_run_samples": 64,
+            "max_sample_evaluations": 365568,
+            "max_span": 64,
+            "quantization_ratio": 0.5,
+            "threads": 1
+          }
+        },
+        "parameter_scalars": 258,
+        "preentropy_bytes": 1870,
+        "profile": "scan-lp",
+        "raw_coordinate_bytes": 6144,
+        "raw_fallback": false,
+        "raw_proposal": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "raw_proposal_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "rms_error": 0.0004733650051725954,
+        "segments": 30,
+        "selected": "ls-incumbent",
+        "source_dtype": "<f4",
+        "source_shape": [
+          8,
+          64,
+          3
+        ],
+        "stored_control_vectors": 86,
+        "temporal_payload_bytes": 1326,
+        "visible_samples": 512
+      },
+      "process_returncode": 0,
+      "profile": "scan-lp",
+      "resources": {
+        "cpu_seconds": 1.2835759999999998,
+        "max_individual_process_rss_mib": 215.18359375
+      },
+      "source_load_and_hash_seconds_excluded": true,
+      "source_unchanged": true,
+      "status": "pass",
+      "supervisor_timeout": false,
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 0.8922650809399784,
+      "warmup_seconds": 0.2837865208275616,
+      "witnesses": {
+        "baseline": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/baseline.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        },
+        "raw_proposal": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/raw_proposal.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        }
+      }
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/accepted.trc",
+      "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+      "complete_bytes": 1821,
+      "elapsed_seconds": 3.1285389522090554,
+      "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+      "evidence_unchanged": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "metrics": {
+        "additive_arc_bytes": 1086,
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "audit_passed": true,
+        "baseline": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "baseline_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "complete_bytes": 1821,
+        "compressed_payload_bytes": 1075,
+        "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+        "cpu_seconds": 2.793163524,
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "degree_histogram": {
+          "0": 0,
+          "1": 4,
+          "2": 4,
+          "3": 22
+        },
+        "elapsed_seconds": 2.7945230966433883,
+        "epsilon": 0.001,
+        "exact_identity_bytes": 544,
+        "full_coverage": true,
+        "header_bytes": 746,
+        "integer_width": 4,
+        "lp": {
+          "accepted": 0,
+          "baseline_work_bytes": 51077120,
+          "calls": 768,
+          "dispatch_seconds": 2.781109963078052,
+          "eligible_queue_exhausted": false,
+          "last_proposal": {
+            "begin": 2,
+            "degree": 2,
+            "end": 62,
+            "track": 2
+          },
+          "ls_admitted_arcs": 7963,
+          "ls_arc_evaluations": 16128,
+          "optimal_calls": 768,
+          "priority_opportunities_scanned": 4764032,
+          "priority_recomputations": 8,
+          "priority_scans": 256,
+          "replaced_arcs": 0,
+          "runs_considered": 8,
+          "stop_reason": "candidate-budget",
+          "strategy": "incumbent",
+          "tracks_attempted": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7
+          ],
+          "tracks_considered": 8,
+          "trials": 256,
+          "truncated": true,
+          "workspace_estimate_bytes": 16031744
+        },
+        "max_error": 0.0009820629775012465,
+        "method": "same-grammar bounded coefficient-proposal comparison",
+        "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+        "options": {
+          "compression": "zstd",
+          "decoder_metadata": "identical dp-mixed profile for every arm",
+          "level": 3,
+          "lp": {
+            "lp_candidate_budget": 256,
+            "lp_solver_call_budget": 768,
+            "lp_time_limit": 0.1,
+            "lp_wall_time": 10.0,
+            "strategy": "incumbent"
+          },
+          "temporal": {
+            "chunk_tracks": 8,
+            "max_candidate_evaluations": 16128,
+            "max_run_samples": 64,
+            "max_sample_evaluations": 365568,
+            "max_span": 64,
+            "quantization_ratio": 0.5,
+            "threads": 1
+          }
+        },
+        "parameter_scalars": 258,
+        "preentropy_bytes": 1870,
+        "profile": "incumbent-lp",
+        "raw_coordinate_bytes": 6144,
+        "raw_fallback": false,
+        "raw_proposal": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "max_error": 0.0009820629775012465,
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326
+        },
+        "raw_proposal_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "rms_error": 0.0004733650051725954,
+        "segments": 30,
+        "selected": "ls-incumbent",
+        "source_dtype": "<f4",
+        "source_shape": [
+          8,
+          64,
+          3
+        ],
+        "stored_control_vectors": 86,
+        "temporal_payload_bytes": 1326,
+        "visible_samples": 512
+      },
+      "process_returncode": 0,
+      "profile": "incumbent-lp",
+      "resources": {
+        "cpu_seconds": 3.189673,
+        "max_individual_process_rss_mib": 209.28125
+      },
+      "source_load_and_hash_seconds_excluded": true,
+      "source_unchanged": true,
+      "status": "pass",
+      "supervisor_timeout": false,
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "producer_did_not_record",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 2.794952825177461,
+      "warmup_seconds": 0.283377424813807,
+      "witnesses": {
+        "baseline": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/baseline.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        },
+        "raw_proposal": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/raw_proposal.trc",
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821
+        }
+      }
+    },
+    {
+      "candidates": [
+        {
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.0007230192422866821,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.0006739338859915733,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.000636981800198555,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.0007230192422866821,
+            "median": 0.0006739338859915733,
+            "minimum": 0.000636981800198555,
+            "samples": [
+              0.0007230192422866821,
+              0.0006739338859915733,
+              0.000636981800198555
+            ]
+          },
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "independent_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "profile": "ls-dp",
+          "status": "pass",
+          "warmup": {
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "seconds": 0.30834992602467537
+          }
+        },
+        {
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.0006148000247776508,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.0005998862907290459,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.0006765821017324924,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.0006765821017324924,
+            "median": 0.0006148000247776508,
+            "minimum": 0.0005998862907290459,
+            "samples": [
+              0.0006148000247776508,
+              0.0005998862907290459,
+              0.0006765821017324924
+            ]
+          },
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "independent_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "profile": "scan-lp",
+          "status": "pass",
+          "warmup": {
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "seconds": 0.0003858511336147785
+          }
+        },
+        {
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "complete_bytes": 1821,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.0006375182420015335,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.0006027291528880596,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            },
+            {
+              "decode_seconds": 0.000578031875193119,
+              "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.0006375182420015335,
+            "median": 0.0006027291528880596,
+            "minimum": 0.000578031875193119,
+            "samples": [
+              0.0006375182420015335,
+              0.0006027291528880596,
+              0.000578031875193119
+            ]
+          },
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "independent_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "profile": "incumbent-lp",
+          "status": "pass",
+          "warmup": {
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "seconds": 0.0003801989369094372
+          }
+        }
+      ],
+      "elapsed_seconds": 0.4322064449079335,
+      "evidence_unchanged": true,
+      "inner_decoder_work_bytes": 58709330,
+      "process_returncode": 0,
+      "resources": {
+        "cpu_seconds": 0.489452,
+        "max_individual_process_rss_mib": 184.04296875
+      },
+      "retained_archive_workspace_bytes": 8399534,
+      "source_loaded_after_all_decode_timers": true,
+      "source_unchanged": true,
+      "status": "complete",
+      "supervisor_timeout": false
+    }
+  ],
+  "resources": {
+    "cpu_seconds": 21.561299,
+    "max_individual_process_rss_mib": 324.5234375
+  },
+  "rows": [
+    {
+      "complete_bytes": 1821,
+      "decode_seconds": {
+        "maximum": 0.0007230192422866821,
+        "median": 0.0006739338859915733,
+        "minimum": 0.000636981800198555,
+        "samples": [
+          0.0007230192422866821,
+          0.0006739338859915733,
+          0.000636981800198555
+        ]
+      },
+      "decoding": {
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.0007230192422866821,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.0006739338859915733,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.000636981800198555,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.0007230192422866821,
+          "median": 0.0006739338859915733,
+          "minimum": 0.000636981800198555,
+          "samples": [
+            0.0007230192422866821,
+            0.0006739338859915733,
+            0.000636981800198555
+          ]
+        },
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "profile": "ls-dp",
+        "status": "pass",
+        "warmup": {
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "seconds": 0.30834992602467537
+        }
+      },
+      "encoding": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/accepted.trc",
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "elapsed_seconds": 15.97104964312166,
+        "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "evidence_unchanged": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "metrics": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "baseline": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "baseline_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+          "cpu_seconds": 0.011911070000000024,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "elapsed_seconds": 0.011940272990614176,
+          "epsilon": 0.001,
+          "exact_identity_bytes": 544,
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "lp": null,
+          "max_error": 0.0009820629775012465,
+          "method": "same-grammar bounded coefficient-proposal comparison",
+          "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+          "options": {
+            "compression": "zstd",
+            "decoder_metadata": "identical dp-mixed profile for every arm",
+            "level": 3,
+            "lp": null,
+            "temporal": {
+              "chunk_tracks": 8,
+              "max_candidate_evaluations": 16128,
+              "max_run_samples": 64,
+              "max_sample_evaluations": 365568,
+              "max_span": 64,
+              "quantization_ratio": 0.5,
+              "threads": 1
+            }
+          },
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "profile": "ls-dp",
+          "raw_coordinate_bytes": 6144,
+          "raw_fallback": false,
+          "raw_proposal": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "raw_proposal_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "selected": "ls-incumbent",
+          "source_dtype": "<f4",
+          "source_shape": [
+            8,
+            64,
+            3
+          ],
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326,
+          "visible_samples": 512
+        },
+        "process_returncode": 0,
+        "profile": "ls-dp",
+        "resources": {
+          "cpu_seconds": 15.991421,
+          "max_individual_process_rss_mib": 324.5234375
+        },
+        "source_load_and_hash_seconds_excluded": true,
+        "source_unchanged": true,
+        "status": "pass",
+        "supervisor_timeout": false,
+        "trial_result": {
+          "byte_scope": "complete producer-declared decodable packet including required metadata",
+          "complete_bytes": 1821,
+          "contract_id": "knot-pilot-euclidean-v1",
+          "coverage": {
+            "full_coverage": true,
+            "policy": "strict"
+          },
+          "failure": null,
+          "observation_scope": "declared original track/window subset at original timestamps",
+          "raw_status": "pass",
+          "raw_status_field": "status",
+          "resources": {
+            "cpu_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "cpu_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "elapsed_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "elapsed_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "max_individual_process_rss_mib": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "max_individual_process_rss_mib",
+              "unit": "MiB",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "process_wall_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "process_wall_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            }
+          },
+          "schema": "trajectory-trial-result-v1",
+          "status": "pass"
+        },
+        "verified_encode_seconds": 0.01241335878148675,
+        "warmup_seconds": 15.90812614094466,
+        "witnesses": {
+          "baseline": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/baseline.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          },
+          "raw_proposal": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/ls-dp/raw_proposal.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          }
+        }
+      },
+      "epsilon": 0.001,
+      "epsilon_ratio": 0.0005,
+      "full_coverage": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "profile": "ls-dp",
+      "resource_measurement_missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+      "sample_id": "synthetic-smooth-perturbed",
+      "source_loaded_after_all_decode_timers": true,
+      "split": "evaluation",
+      "status": "pass",
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 0.01241335878148675
+    },
+    {
+      "complete_bytes": 1821,
+      "decode_seconds": {
+        "maximum": 0.0006765821017324924,
+        "median": 0.0006148000247776508,
+        "minimum": 0.0005998862907290459,
+        "samples": [
+          0.0006148000247776508,
+          0.0005998862907290459,
+          0.0006765821017324924
+        ]
+      },
+      "decoding": {
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.0006148000247776508,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.0005998862907290459,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.0006765821017324924,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.0006765821017324924,
+          "median": 0.0006148000247776508,
+          "minimum": 0.0005998862907290459,
+          "samples": [
+            0.0006148000247776508,
+            0.0005998862907290459,
+            0.0006765821017324924
+          ]
+        },
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "profile": "scan-lp",
+        "status": "pass",
+        "warmup": {
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "seconds": 0.0003858511336147785
+        }
+      },
+      "encoding": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/accepted.trc",
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "elapsed_seconds": 1.2268152330070734,
+        "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "evidence_unchanged": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "metrics": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "baseline": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "baseline_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+          "cpu_seconds": 0.8903145350000001,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "elapsed_seconds": 0.8918032050132751,
+          "epsilon": 0.001,
+          "exact_identity_bytes": 544,
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "lp": {
+            "accepted": 12,
+            "baseline_work_bytes": 63269888,
+            "calls": 768,
+            "dispatch_seconds": 0.8788166949525476,
+            "eligible_queue_exhausted": false,
+            "last_proposal": {
+              "begin": 2,
+              "degree": 3,
+              "end": 31,
+              "track": 0
+            },
+            "ls_admitted_arcs": 7963,
+            "ls_arc_evaluations": 16128,
+            "optimal_calls": 768,
+            "priority_opportunities_scanned": 0,
+            "priority_recomputations": 0,
+            "priority_scans": 0,
+            "replaced_arcs": 12,
+            "runs_considered": 8,
+            "stop_reason": "candidate-budget",
+            "strategy": "scan",
+            "tracks_attempted": [
+              0
+            ],
+            "tracks_considered": 8,
+            "trials": 256,
+            "truncated": true,
+            "workspace_estimate_bytes": 3838976
+          },
+          "max_error": 0.0009820629775012465,
+          "method": "same-grammar bounded coefficient-proposal comparison",
+          "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+          "options": {
+            "compression": "zstd",
+            "decoder_metadata": "identical dp-mixed profile for every arm",
+            "level": 3,
+            "lp": {
+              "lp_candidate_budget": 256,
+              "lp_solver_call_budget": 768,
+              "lp_time_limit": 0.1,
+              "lp_wall_time": 10.0,
+              "strategy": "scan"
+            },
+            "temporal": {
+              "chunk_tracks": 8,
+              "max_candidate_evaluations": 16128,
+              "max_run_samples": 64,
+              "max_sample_evaluations": 365568,
+              "max_span": 64,
+              "quantization_ratio": 0.5,
+              "threads": 1
+            }
+          },
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "profile": "scan-lp",
+          "raw_coordinate_bytes": 6144,
+          "raw_fallback": false,
+          "raw_proposal": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "raw_proposal_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "selected": "ls-incumbent",
+          "source_dtype": "<f4",
+          "source_shape": [
+            8,
+            64,
+            3
+          ],
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326,
+          "visible_samples": 512
+        },
+        "process_returncode": 0,
+        "profile": "scan-lp",
+        "resources": {
+          "cpu_seconds": 1.2835759999999998,
+          "max_individual_process_rss_mib": 215.18359375
+        },
+        "source_load_and_hash_seconds_excluded": true,
+        "source_unchanged": true,
+        "status": "pass",
+        "supervisor_timeout": false,
+        "trial_result": {
+          "byte_scope": "complete producer-declared decodable packet including required metadata",
+          "complete_bytes": 1821,
+          "contract_id": "knot-pilot-euclidean-v1",
+          "coverage": {
+            "full_coverage": true,
+            "policy": "strict"
+          },
+          "failure": null,
+          "observation_scope": "declared original track/window subset at original timestamps",
+          "raw_status": "pass",
+          "raw_status_field": "status",
+          "resources": {
+            "cpu_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "cpu_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "elapsed_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "elapsed_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "max_individual_process_rss_mib": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "max_individual_process_rss_mib",
+              "unit": "MiB",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "process_wall_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "process_wall_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            }
+          },
+          "schema": "trajectory-trial-result-v1",
+          "status": "pass"
+        },
+        "verified_encode_seconds": 0.8922650809399784,
+        "warmup_seconds": 0.2837865208275616,
+        "witnesses": {
+          "baseline": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/baseline.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          },
+          "raw_proposal": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/scan-lp/raw_proposal.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          }
+        }
+      },
+      "epsilon": 0.001,
+      "epsilon_ratio": 0.0005,
+      "full_coverage": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "profile": "scan-lp",
+      "resource_measurement_missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+      "sample_id": "synthetic-smooth-perturbed",
+      "source_loaded_after_all_decode_timers": true,
+      "split": "evaluation",
+      "status": "pass",
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 0.8922650809399784
+    },
+    {
+      "complete_bytes": 1821,
+      "decode_seconds": {
+        "maximum": 0.0006375182420015335,
+        "median": 0.0006027291528880596,
+        "minimum": 0.000578031875193119,
+        "samples": [
+          0.0006375182420015335,
+          0.0006027291528880596,
+          0.000578031875193119
+        ]
+      },
+      "decoding": {
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.0006375182420015335,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.0006027291528880596,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          },
+          {
+            "decode_seconds": 0.000578031875193119,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.0006375182420015335,
+          "median": 0.0006027291528880596,
+          "minimum": 0.000578031875193119,
+          "samples": [
+            0.0006375182420015335,
+            0.0006027291528880596,
+            0.000578031875193119
+          ]
+        },
+        "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "profile": "incumbent-lp",
+        "status": "pass",
+        "warmup": {
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "seconds": 0.0003801989369094372
+        }
+      },
+      "encoding": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/accepted.trc",
+        "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+        "complete_bytes": 1821,
+        "elapsed_seconds": 3.1285389522090554,
+        "encode_decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+        "evidence_unchanged": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "exact_original_timestamps": true,
+          "exact_original_track_ids": true,
+          "full_coverage": true,
+          "max_error": 0.0009820629775012465,
+          "rms_error": 0.0004733650051725954,
+          "visible_samples": 512
+        },
+        "metrics": {
+          "additive_arc_bytes": 1086,
+          "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+          "audit_passed": true,
+          "baseline": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "baseline_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1821,
+          "compressed_payload_bytes": 1075,
+          "count_scope": "All polynomial control vectors, including initial endpoints and interior handles",
+          "cpu_seconds": 2.793163524,
+          "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+          "degree_histogram": {
+            "0": 0,
+            "1": 4,
+            "2": 4,
+            "3": 22
+          },
+          "elapsed_seconds": 2.7945230966433883,
+          "epsilon": 0.001,
+          "exact_identity_bytes": 544,
+          "full_coverage": true,
+          "header_bytes": 746,
+          "integer_width": 4,
+          "lp": {
+            "accepted": 0,
+            "baseline_work_bytes": 51077120,
+            "calls": 768,
+            "dispatch_seconds": 2.781109963078052,
+            "eligible_queue_exhausted": false,
+            "last_proposal": {
+              "begin": 2,
+              "degree": 2,
+              "end": 62,
+              "track": 2
+            },
+            "ls_admitted_arcs": 7963,
+            "ls_arc_evaluations": 16128,
+            "optimal_calls": 768,
+            "priority_opportunities_scanned": 4764032,
+            "priority_recomputations": 8,
+            "priority_scans": 256,
+            "replaced_arcs": 0,
+            "runs_considered": 8,
+            "stop_reason": "candidate-budget",
+            "strategy": "incumbent",
+            "tracks_attempted": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "tracks_considered": 8,
+            "trials": 256,
+            "truncated": true,
+            "workspace_estimate_bytes": 16031744
+          },
+          "max_error": 0.0009820629775012465,
+          "method": "same-grammar bounded coefficient-proposal comparison",
+          "optimality_scope": "Exact additive path over admitted LS/LP union; no complete coefficient or entropy-global claim",
+          "options": {
+            "compression": "zstd",
+            "decoder_metadata": "identical dp-mixed profile for every arm",
+            "level": 3,
+            "lp": {
+              "lp_candidate_budget": 256,
+              "lp_solver_call_budget": 768,
+              "lp_time_limit": 0.1,
+              "lp_wall_time": 10.0,
+              "strategy": "incumbent"
+            },
+            "temporal": {
+              "chunk_tracks": 8,
+              "max_candidate_evaluations": 16128,
+              "max_run_samples": 64,
+              "max_sample_evaluations": 365568,
+              "max_span": 64,
+              "quantization_ratio": 0.5,
+              "threads": 1
+            }
+          },
+          "parameter_scalars": 258,
+          "preentropy_bytes": 1870,
+          "profile": "incumbent-lp",
+          "raw_coordinate_bytes": 6144,
+          "raw_fallback": false,
+          "raw_proposal": {
+            "additive_arc_bytes": 1086,
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "audit_passed": true,
+            "complete_bytes": 1821,
+            "compressed_payload_bytes": 1075,
+            "decoded_sha256": "739b9994ba97b45f012d0f18b8b66ace86ebc0e0b71e9053e998c4e5ffabd7dd",
+            "degree_histogram": {
+              "0": 0,
+              "1": 4,
+              "2": 4,
+              "3": 22
+            },
+            "full_coverage": true,
+            "header_bytes": 746,
+            "integer_width": 4,
+            "max_error": 0.0009820629775012465,
+            "parameter_scalars": 258,
+            "preentropy_bytes": 1870,
+            "rms_error": 0.0004733650051725954,
+            "segments": 30,
+            "stored_control_vectors": 86,
+            "temporal_payload_bytes": 1326
+          },
+          "raw_proposal_audit": {
+            "audit_passed": true,
+            "exact_original_timestamps": true,
+            "exact_original_track_ids": true,
+            "full_coverage": true,
+            "max_error": 0.0009820629775012465,
+            "rms_error": 0.0004733650051725954,
+            "visible_samples": 512
+          },
+          "rms_error": 0.0004733650051725954,
+          "segments": 30,
+          "selected": "ls-incumbent",
+          "source_dtype": "<f4",
+          "source_shape": [
+            8,
+            64,
+            3
+          ],
+          "stored_control_vectors": 86,
+          "temporal_payload_bytes": 1326,
+          "visible_samples": 512
+        },
+        "process_returncode": 0,
+        "profile": "incumbent-lp",
+        "resources": {
+          "cpu_seconds": 3.189673,
+          "max_individual_process_rss_mib": 209.28125
+        },
+        "source_load_and_hash_seconds_excluded": true,
+        "source_unchanged": true,
+        "status": "pass",
+        "supervisor_timeout": false,
+        "trial_result": {
+          "byte_scope": "complete producer-declared decodable packet including required metadata",
+          "complete_bytes": 1821,
+          "contract_id": "knot-pilot-euclidean-v1",
+          "coverage": {
+            "full_coverage": true,
+            "policy": "strict"
+          },
+          "failure": null,
+          "observation_scope": "declared original track/window subset at original timestamps",
+          "raw_status": "pass",
+          "raw_status_field": "status",
+          "resources": {
+            "cpu_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "cpu_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "elapsed_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "elapsed_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "max_individual_process_rss_mib": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "max_individual_process_rss_mib",
+              "unit": "MiB",
+              "value": null,
+              "worker_reported_snapshot": null
+            },
+            "process_wall_seconds": {
+              "known": false,
+              "missing_reason": "producer_did_not_record",
+              "snapshot_scope": null,
+              "source_field": "process_wall_seconds",
+              "unit": "seconds",
+              "value": null,
+              "worker_reported_snapshot": null
+            }
+          },
+          "schema": "trajectory-trial-result-v1",
+          "status": "pass"
+        },
+        "verified_encode_seconds": 2.794952825177461,
+        "warmup_seconds": 0.283377424813807,
+        "witnesses": {
+          "baseline": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/baseline.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          },
+          "raw_proposal": {
+            "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/synthetic-minimax-preflight/incumbent-lp/raw_proposal.trc",
+            "archive_sha256": "4b381386a3ce942aef15ee0e04a150ae9807462670acd63ec37c1b940cd67472",
+            "complete_bytes": 1821
+          }
+        }
+      },
+      "epsilon": 0.001,
+      "epsilon_ratio": 0.0005,
+      "full_coverage": true,
+      "independent_audit": {
+        "audit_passed": true,
+        "exact_original_timestamps": true,
+        "exact_original_track_ids": true,
+        "full_coverage": true,
+        "max_error": 0.0009820629775012465,
+        "rms_error": 0.0004733650051725954,
+        "visible_samples": 512
+      },
+      "profile": "incumbent-lp",
+      "resource_measurement_missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+      "sample_id": "synthetic-smooth-perturbed",
+      "source_loaded_after_all_decode_timers": true,
+      "split": "evaluation",
+      "status": "pass",
+      "trial_result": {
+        "byte_scope": "complete producer-declared decodable packet including required metadata",
+        "complete_bytes": 1821,
+        "contract_id": "knot-pilot-euclidean-v1",
+        "coverage": {
+          "full_coverage": true,
+          "policy": "strict"
+        },
+        "failure": null,
+        "observation_scope": "declared original track/window subset at original timestamps",
+        "raw_status": "pass",
+        "raw_status_field": "status",
+        "resources": {
+          "cpu_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "cpu_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "elapsed_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "elapsed_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "max_individual_process_rss_mib": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "max_individual_process_rss_mib",
+            "unit": "MiB",
+            "value": null,
+            "worker_reported_snapshot": null
+          },
+          "process_wall_seconds": {
+            "known": false,
+            "missing_reason": "Encoding and decoder process resource receipts remain separate nested records",
+            "snapshot_scope": null,
+            "source_field": "process_wall_seconds",
+            "unit": "seconds",
+            "value": null,
+            "worker_reported_snapshot": null
+          }
+        },
+        "schema": "trajectory-trial-result-v1",
+        "status": "pass"
+      },
+      "verified_encode_seconds": 2.794952825177461
+    }
+  ],
+  "source": "Eight analytic perturbed smooth XYZ tracks; no real evaluation data",
+  "status": "complete"
+}

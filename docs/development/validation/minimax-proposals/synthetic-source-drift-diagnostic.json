@@ -1,0 +1,11 @@
+{
+  "complete_bytes": null,
+  "elapsed_seconds": 15.92931613419205,
+  "error": "Measured source or original inputs changed during worker",
+  "error_type": "ValueError",
+  "resources": {
+    "cpu_seconds": 15.95352,
+    "max_individual_process_rss_mib": 324.3203125
+  },
+  "status": "failed"
+}

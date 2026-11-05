@@ -1,0 +1,7 @@
+# Validation of bounded minimax proposals
+
+`review.json` combines the matched 54-row scientific study, independent metadata review, product framing replay and 856 distinct regression outcomes. Original diagnostics are retained: the 768 MiB targeted engine run hit its cap in a pre-existing MILP/Numba subprocess fixture; that fixture passes under the standard 1.5 GiB suite cap. The full-suite eight-worker configuration hit the same 1.5 GiB address-space cap later; the affected checks pass in a fresh one-worker process under that unchanged cap. One capability test was updated for the new explicit 2D recipe card. No failed scientific case was retried and no study resource cap was enlarged.
+
+The full suite plus isolated follow-ups account for 848 passing checks and eight optional skips, counting each distinct test once (`distinct-tests.json`). The numerical study uses one CPU and one numerical thread; explicit multithread identity tests share one CPU through affinity. The 18-case product-framing replay reuses already fitted parameters, performs 36 full-source packet audits and invokes the unified decoder; it is not a new encoder timing benchmark.
+
+Scripts in this directory are exact captured launch/review scripts from the external working layout. Their `product`, `primary` and cache paths describe that layout and are provenance rather than installed commands. The portable metadata-only report builder is `scripts/build_minimax_report.py`. Existing reports, original source snapshots and accepted external witnesses remain intact.

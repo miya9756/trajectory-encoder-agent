@@ -1,0 +1,10 @@
+test_actual_guided_lp_is_audited_and_complete_bytes_cannot_regress (test_temporal_refinement.RefinementPacketContracts.test_actual_guided_lp_is_audited_and_complete_bytes_cannot_regress) ... ok
+test_bad_proposal_cannot_replace_accepted_baseline (test_temporal_refinement.RefinementPacketContracts.test_bad_proposal_cannot_replace_accepted_baseline) ... ok
+test_source_shape_and_resource_guards_precede_fitting (test_temporal_refinement.RefinementPacketContracts.test_source_shape_and_resource_guards_precede_fitting) ... ok
+test_standard_decoder_replays_float32_float64_gaps_and_clock (test_temporal_refinement.RefinementPacketContracts.test_standard_decoder_replays_float32_float64_gaps_and_clock) ... ok
+test_two_dimensions_extreme_fallback_empty_visibility_and_singleton (test_temporal_refinement.RefinementPacketContracts.test_two_dimensions_extreme_fallback_empty_visibility_and_singleton) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.268s
+
+OK

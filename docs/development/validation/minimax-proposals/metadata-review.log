@@ -1,0 +1,8 @@
+{
+  "status": "pass",
+  "archive_checks": 162,
+  "baseline_hash_checks": 54,
+  "source_free_replays": 216,
+  "summary_fields": 162,
+  "elapsed_seconds": 0.2304068822413683
+}

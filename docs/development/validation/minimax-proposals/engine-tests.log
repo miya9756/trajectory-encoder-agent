@@ -1,0 +1,62 @@
+test_candidate_call_and_size_caps (test_trajectory_temporal_lp.TemporalLPPilot.test_candidate_call_and_size_caps) ... ok
+test_disabled_budgets_retain_exact_baseline_without_solver_or_catalogue (test_trajectory_temporal_lp.TemporalLPPilot.test_disabled_budgets_retain_exact_baseline_without_solver_or_catalogue) ... ok
+test_guided_caps_and_declared_cache_guard (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_caps_and_declared_cache_guard) ... ok
+test_guided_empty_queue_uses_no_lp_and_failure_retains_work_receipt (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_empty_queue_uses_no_lp_and_failure_retains_work_receipt) ... ok
+test_guided_priority_compares_opportunities_across_all_runs (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_priority_compares_opportunities_across_all_runs) ... ok
+test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once) ... ok
+test_invalids_stationary_singletons_and_union (test_trajectory_temporal_lp.TemporalLPPilot.test_invalids_stationary_singletons_and_union) ... ok
+test_milp_scheduler_initialization_does_not_disable_lp_proposals (test_trajectory_temporal_lp.TemporalLPPilot.test_milp_scheduler_initialization_does_not_disable_lp_proposals) ... FAIL
+test_minimax_proposal_can_recover_a_cheaper_quadratic (test_trajectory_temporal_lp.TemporalLPPilot.test_minimax_proposal_can_recover_a_cheaper_quadratic) ... ok
+test_zero_lp_budget_preserves_base_array_bytes (test_trajectory_temporal_lp.TemporalLPPilot.test_zero_lp_budget_preserves_base_array_bytes) ... ok
+
+======================================================================
+FAIL: test_milp_scheduler_initialization_does_not_disable_lp_proposals (test_trajectory_temporal_lp.TemporalLPPilot.test_milp_scheduler_initialization_does_not_disable_lp_proposals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/product/tests/test_trajectory_temporal_lp.py", line 100, in test_milp_scheduler_initialization_does_not_disable_lp_proposals
+    self.assertEqual(child.returncode, 0, child.stdout + child.stderr)
+AssertionError: 1 != 0 : Traceback (most recent call last):
+  File "<string>", line 10, in <module>
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/minimax-allocation-round/product/trajectory_codec/temporal.py", line 187, in encode
+    result = kernels.encode_chunk(
+             ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/mingyang/.local/lib/python3.11/site-packages/numba/core/dispatcher.py", line 352, in _compile_for_args
+    self._compilation_chain_init_hook()
+  File "/home/mingyang/.local/lib/python3.11/site-packages/numba/core/dispatcher.py", line 245, in _compilation_chain_init_hook
+    entrypoints.init_all()
+  File "/home/mingyang/.local/lib/python3.11/site-packages/numba/core/entrypoints.py", line 36, in init_all
+    eps = importlib_metadata.entry_points()
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 1040, in entry_points
+    return SelectableGroups.load(eps).select(**params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 476, in load
+    ordered = sorted(eps, key=by_group)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 1038, in <genexpr>
+    dist.entry_points for dist in _unique(distributions())
+    ^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 636, in entry_points
+    return EntryPoints._from_text_for(self.read_text('entry_points.txt'), self)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 402, in _from_text_for
+    return cls(ep._for(dist) for ep in cls._from_text(text))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 402, in <genexpr>
+    return cls(ep._for(dist) for ep in cls._from_text(text))
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 406, in <genexpr>
+    return (
+           ^
+  File "/media/disk1/anaconda3/lib/python3.11/importlib/metadata/__init__.py", line 102, in <genexpr>
+    section._replace(value=Pair.parse(section.value))
+  File "/media/disk1/anaconda3/lib/python3.11/collections/__init__.py", line 453, in _replace
+    result = self._make(_map(kwds.pop, field_names, self))
+             ^^^^^^^^^^
+MemoryError
+
+
+----------------------------------------------------------------------
+Ran 10 tests in 16.652s
+
+FAILED (failures=1)

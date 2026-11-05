@@ -1,0 +1,7 @@
+test_implicit_and_explicit_lp_defaults_have_same_search_identity (test_trajectory_temporal_lp.TemporalLPPilot.test_implicit_and_explicit_lp_defaults_have_same_search_identity) ... ok
+test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.235s
+
+OK

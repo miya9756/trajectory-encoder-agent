@@ -1,0 +1,11 @@
+{
+  "tests": 10,
+  "errors": 0,
+  "failures": 1,
+  "skipped": 0,
+  "elapsed_seconds": 16.84819351369515,
+  "cpu_seconds": 16.501043000000003,
+  "max_individual_process_rss_mib": 341.49609375,
+  "address_space_bytes": 805306368,
+  "one_cpu": true
+}

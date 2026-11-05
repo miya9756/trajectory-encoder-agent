@@ -36,6 +36,8 @@ Strict compression keeps every original track, timestamp and visible observation
 
 Temporal curves store polynomial control vectors, including interior curve parameters, rather than only a subset of original positions. They still reconstruct every retained observation. A smaller control count and a smaller complete archive measure different things; the [cloth control-count and RD analysis](../demos/cloth/morton-lattice/README.md#temporal-sparsification-in-context) reports both.
 
+For an explicit short-window fitting experiment, the [bounded temporal refinement recipe](temporal-refinement.md) compares LS and LP-enhanced complete native packets while retaining the LS incumbent. Its eight-track, 64-frame limits are separate from this streaming CLI. The matched cloth study found negligible gains at much higher encoding cost, so this recipe remains outside default profiles.
+
 ## Inspect, select, compress and decode
 
 Use a fresh run directory for each action:

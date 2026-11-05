@@ -10,6 +10,8 @@ The [fresh matched table](matched-three-dataset/README.md) covers GrowFields, cl
 
 The separate [knot-allocation study](knot-allocation/README.md) compares seven same-grammar native policies with two pinned SPOP/SplineOP author profiles on the historical six cloth windows (8 tracks × 64 frames). It reports complete bytes, actual error, parameter counts and source-free timing, with a mathematical report explaining distinct objectives and scoped DP optimality. These small development-known windows do not replace the complete-field scorecard.
 
+The [matched minimax-proposal follow-up](minimax-proposals/README.md) measures ordinary LS DP, LP scan and guided LP on those identical windows and bounds. All 54 cases pass; LP scan saves only 10/5/3 complete bytes across the three ceilings, while guided saves none at substantially greater encoding cost. Ordinary DP remains recommended for these small windows; the bounded refinement recipe is explicit and excluded from default portfolios.
+
 ## GrowFields: measured complete bake
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.

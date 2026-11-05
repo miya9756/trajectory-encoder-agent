@@ -1,0 +1,858 @@
+{
+  "cases": 18,
+  "elapsed_seconds": 0.5249460670165718,
+  "numerical_fits_run": false,
+  "packet_audits": 36,
+  "peak_individual_rss_mib": 191.6484375,
+  "rows": [
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        2243,
+        1637,
+        457,
+        536,
+        2935,
+        1070,
+        1967,
+        1665
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.00010589489417505945,
+            "p99_error": 0.00010381511965814686,
+            "passed": true,
+            "rms_error": 4.9568830542833906e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1609,
+          "name": "baseline",
+          "sha256": "e3dbe13c8e3364d4b377b116678ba5f09f2e5a8054e70de1a78681bcf8ab575b"
+        },
+        {
+          "audit": {
+            "max_error": 0.00010589489417505945,
+            "p99_error": 0.00010381511965814686,
+            "passed": true,
+            "rms_error": 4.994323674335315e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1600,
+          "name": "raw_proposal",
+          "sha256": "f5e5a91574c56b4fb2746f2998b0799d1589c297dbc61bcb326390d65134281e"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00023",
+      "selected": "raw_proposal",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        2243,
+        1637,
+        457,
+        536,
+        2935,
+        1070,
+        1967,
+        1665
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0005089891866490486,
+            "p99_error": 0.0004968643137809797,
+            "passed": true,
+            "rms_error": 0.00022278107336783104,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1346,
+          "name": "baseline",
+          "sha256": "a107099538573f76e351fe9e8ddd746b37311ec7dd09b3357fe7e50e83184869"
+        },
+        {
+          "audit": {
+            "max_error": 0.0005315687239320622,
+            "p99_error": 0.000507506380671062,
+            "passed": true,
+            "rms_error": 0.0002275404919089029,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1342,
+          "name": "raw_proposal",
+          "sha256": "d85d66238921942c6d1b77a9ecbb66a395f3478c1290d7a20f4958314338876b"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00023",
+      "selected": "raw_proposal",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        2243,
+        1637,
+        457,
+        536,
+        2935,
+        1070,
+        1967,
+        1665
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0010321870633134105,
+            "p99_error": 0.0009626644301431297,
+            "passed": true,
+            "rms_error": 0.00035399226709427397,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1287,
+          "name": "baseline",
+          "sha256": "a83e08027a0dc00b694152a54be1bca2d25a8b754b3fb33af2d4b763c049b9f0"
+        },
+        {
+          "audit": {
+            "max_error": 0.0009897372605986892,
+            "p99_error": 0.0009673513336990894,
+            "passed": true,
+            "rms_error": 0.0003568114726306402,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1283,
+          "name": "raw_proposal",
+          "sha256": "f0bde20fdbc5ffc36873dadcfed82bc65a48ac637de9317b17fc2b7431e788bc"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00023",
+      "selected": "raw_proposal",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        1337,
+        3591,
+        2369,
+        242,
+        3551,
+        696,
+        1902,
+        1132
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 2.7204688866421217e-05,
+            "p99_error": 2.3367384994655945e-05,
+            "passed": true,
+            "rms_error": 1.1696398953181514e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1177,
+          "name": "baseline",
+          "sha256": "c458d53c87ae1b3f10016e1b15ae4468791d1a44e587199db3f3f40630e250d4"
+        },
+        {
+          "audit": {
+            "max_error": 2.7204688866421217e-05,
+            "p99_error": 2.3367384994655945e-05,
+            "passed": true,
+            "rms_error": 1.1696398953181514e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1177,
+          "name": "raw_proposal",
+          "sha256": "c458d53c87ae1b3f10016e1b15ae4468791d1a44e587199db3f3f40630e250d4"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00022",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        1337,
+        3591,
+        2369,
+        242,
+        3551,
+        696,
+        1902,
+        1132
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 9.18723380564204e-05,
+            "p99_error": 8.924292391488596e-05,
+            "passed": true,
+            "rms_error": 5.497991441468571e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1149,
+          "name": "baseline",
+          "sha256": "150d90295f04c381b2b242d66c2808f220a5f1863a26f7ce3d7f3ef1e8d3d58e"
+        },
+        {
+          "audit": {
+            "max_error": 9.18723380564204e-05,
+            "p99_error": 8.924292391488596e-05,
+            "passed": true,
+            "rms_error": 5.497991441468571e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1149,
+          "name": "raw_proposal",
+          "sha256": "150d90295f04c381b2b242d66c2808f220a5f1863a26f7ce3d7f3ef1e8d3d58e"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00022",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        1337,
+        3591,
+        2369,
+        242,
+        3551,
+        696,
+        1902,
+        1132
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.00016934294353885244,
+            "p99_error": 0.00015977192924905123,
+            "passed": true,
+            "rms_error": 0.00010435502073706459,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1108,
+          "name": "baseline",
+          "sha256": "4288bdc9da88d9fe8d318501fa0b2ea24e8df14a441579500022b13b99e4ee2c"
+        },
+        {
+          "audit": {
+            "max_error": 0.00016934294353885244,
+            "p99_error": 0.00015977192924905123,
+            "passed": true,
+            "rms_error": 0.00010435502073706459,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1108,
+          "name": "raw_proposal",
+          "sha256": "4288bdc9da88d9fe8d318501fa0b2ea24e8df14a441579500022b13b99e4ee2c"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "garment_anim_all__sim_00022",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        3959,
+        783,
+        812,
+        497,
+        2174,
+        3044,
+        826,
+        1951
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0001078854608220856,
+            "p99_error": 0.0001062047255876481,
+            "passed": true,
+            "rms_error": 5.2915773026162834e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 4014,
+          "name": "baseline",
+          "sha256": "db9a6ca5d86cc72bc4a627094cfa6ac5fa5c396d909ce8840fc2ad7ec2c8ac2d"
+        },
+        {
+          "audit": {
+            "max_error": 0.0001078854608220856,
+            "p99_error": 0.0001062047255876481,
+            "passed": true,
+            "rms_error": 5.2915773026162834e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 4014,
+          "name": "raw_proposal",
+          "sha256": "db9a6ca5d86cc72bc4a627094cfa6ac5fa5c396d909ce8840fc2ad7ec2c8ac2d"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        3959,
+        783,
+        812,
+        497,
+        2174,
+        3044,
+        826,
+        1951
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0005396150670390132,
+            "p99_error": 0.0005300661376174262,
+            "passed": true,
+            "rms_error": 0.0003115540986023875,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2583,
+          "name": "baseline",
+          "sha256": "43a9bec6195c2c345f420a4590a0ac2a98e62a8551f68abb76f46a9c621299c8"
+        },
+        {
+          "audit": {
+            "max_error": 0.0005396150670390132,
+            "p99_error": 0.0005300661376174262,
+            "passed": true,
+            "rms_error": 0.0003115540986023875,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2583,
+          "name": "raw_proposal",
+          "sha256": "43a9bec6195c2c345f420a4590a0ac2a98e62a8551f68abb76f46a9c621299c8"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        3959,
+        783,
+        812,
+        497,
+        2174,
+        3044,
+        826,
+        1951
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.001078621937937538,
+            "p99_error": 0.001057813031333791,
+            "passed": true,
+            "rms_error": 0.0006026006323128455,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2091,
+          "name": "baseline",
+          "sha256": "bc3b9074d8625c8b58df5a6930cd6ed4a0f481cdd507a39509fe92e378a617a3"
+        },
+        {
+          "audit": {
+            "max_error": 0.001078621937937538,
+            "p99_error": 0.001057813031333791,
+            "passed": true,
+            "rms_error": 0.0006026006323128455,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2091,
+          "name": "raw_proposal",
+          "sha256": "bc3b9074d8625c8b58df5a6930cd6ed4a0f481cdd507a39509fe92e378a617a3"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        368,
+        1903,
+        1711,
+        3374,
+        1018,
+        1721,
+        3076,
+        1751
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.00010432476524100461,
+            "p99_error": 9.902305904501335e-05,
+            "passed": true,
+            "rms_error": 4.600852381350457e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 3381,
+          "name": "baseline",
+          "sha256": "d70712b7b3761885225c66389fe188bf9699f7955306d6f5d25e1023b1e1c27c"
+        },
+        {
+          "audit": {
+            "max_error": 0.00010432476524100461,
+            "p99_error": 9.902305904501335e-05,
+            "passed": true,
+            "rms_error": 4.600852381350457e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 3381,
+          "name": "raw_proposal",
+          "sha256": "d70712b7b3761885225c66389fe188bf9699f7955306d6f5d25e1023b1e1c27c"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        368,
+        1903,
+        1711,
+        3374,
+        1018,
+        1721,
+        3076,
+        1751
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0005218719554044641,
+            "p99_error": 0.0005143479032362951,
+            "passed": true,
+            "rms_error": 0.00025967410486898827,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2405,
+          "name": "baseline",
+          "sha256": "9ce81a2deaa1a81bd472f6b103c3f1394748fd52a38ed969c2ccab5c28899ecc"
+        },
+        {
+          "audit": {
+            "max_error": 0.0005218719554044641,
+            "p99_error": 0.0005143479032362951,
+            "passed": true,
+            "rms_error": 0.00025967410486898827,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2405,
+          "name": "raw_proposal",
+          "sha256": "9ce81a2deaa1a81bd472f6b103c3f1394748fd52a38ed969c2ccab5c28899ecc"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        368,
+        1903,
+        1711,
+        3374,
+        1018,
+        1721,
+        3076,
+        1751
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0010477703827219103,
+            "p99_error": 0.0010233332854909674,
+            "passed": true,
+            "rms_error": 0.0005300786482649215,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2092,
+          "name": "baseline",
+          "sha256": "da2d344913f362fdae05a33b2e6fc45d84d41582c21e2d7ddf7c6aa12bea3326"
+        },
+        {
+          "audit": {
+            "max_error": 0.0010477703827219103,
+            "p99_error": 0.0010233332854909674,
+            "passed": true,
+            "rms_error": 0.0005300786482649215,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2092,
+          "name": "raw_proposal",
+          "sha256": "da2d344913f362fdae05a33b2e6fc45d84d41582c21e2d7ddf7c6aa12bea3326"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        2805,
+        1920,
+        1527,
+        380,
+        3247,
+        413,
+        1661,
+        1583
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.00014059665869654877,
+            "p99_error": 0.00013892806964046207,
+            "passed": true,
+            "rms_error": 6.395259876426076e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2484,
+          "name": "baseline",
+          "sha256": "af476e4c72f71b9f446606ce8b23db94f92e96df8345ebe0fbe666547fdc93d8"
+        },
+        {
+          "audit": {
+            "max_error": 0.00014059665869654877,
+            "p99_error": 0.00013892806964046207,
+            "passed": true,
+            "rms_error": 6.395259876426076e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 2484,
+          "name": "raw_proposal",
+          "sha256": "af476e4c72f71b9f446606ce8b23db94f92e96df8345ebe0fbe666547fdc93d8"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        2805,
+        1920,
+        1527,
+        380,
+        3247,
+        413,
+        1661,
+        1583
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.000698284041820193,
+            "p99_error": 0.0006575274223923394,
+            "passed": true,
+            "rms_error": 0.0003260719820405232,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1892,
+          "name": "baseline",
+          "sha256": "c3c393ba1c60fab3d1323da3d4cf309d2fbd1d1f1bd65c93f72aea044ab2ac41"
+        },
+        {
+          "audit": {
+            "max_error": 0.000698284041820193,
+            "p99_error": 0.0006575274223923394,
+            "passed": true,
+            "rms_error": 0.0003260719820405232,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1892,
+          "name": "raw_proposal",
+          "sha256": "c3c393ba1c60fab3d1323da3d4cf309d2fbd1d1f1bd65c93f72aea044ab2ac41"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        2805,
+        1920,
+        1527,
+        380,
+        3247,
+        413,
+        1661,
+        1583
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0014019559483421792,
+            "p99_error": 0.0013423377590698552,
+            "passed": true,
+            "rms_error": 0.0005963746428519066,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1741,
+          "name": "baseline",
+          "sha256": "66003069b664765b9cab485e4a46112ef9646c3c607fefdb350f6b4a434df067"
+        },
+        {
+          "audit": {
+            "max_error": 0.0014019559483421792,
+            "p99_error": 0.0013423377590698552,
+            "passed": true,
+            "rms_error": 0.0005963746428519066,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1741,
+          "name": "raw_proposal",
+          "sha256": "66003069b664765b9cab485e4a46112ef9646c3c607fefdb350f6b4a434df067"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0001,
+      "original_track_ids": [
+        1071,
+        2478,
+        1170,
+        95,
+        2661,
+        2608,
+        533,
+        2483
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0001397575149968823,
+            "p99_error": 0.00013562280987606954,
+            "passed": true,
+            "rms_error": 7.331534692164031e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1631,
+          "name": "baseline",
+          "sha256": "d3338dfe6edf138882d868187a5a4ac1454285857f704b97e267e7ea38673457"
+        },
+        {
+          "audit": {
+            "max_error": 0.0001397575149968823,
+            "p99_error": 0.00013562280987606954,
+            "passed": true,
+            "rms_error": 7.331534692164031e-05,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1631,
+          "name": "raw_proposal",
+          "sha256": "d3338dfe6edf138882d868187a5a4ac1454285857f704b97e267e7ea38673457"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.0005,
+      "original_track_ids": [
+        1071,
+        2478,
+        1170,
+        95,
+        2661,
+        2608,
+        533,
+        2483
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.0006924406884958441,
+            "p99_error": 0.0006744499152541716,
+            "passed": true,
+            "rms_error": 0.0003445713893251143,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1376,
+          "name": "baseline",
+          "sha256": "bff727c11c4478a3316f0d02445933ba89050855c1140c47217d976915e1f71f"
+        },
+        {
+          "audit": {
+            "max_error": 0.0006924406884958441,
+            "p99_error": 0.0006744499152541716,
+            "passed": true,
+            "rms_error": 0.0003445713893251143,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1376,
+          "name": "raw_proposal",
+          "sha256": "bff727c11c4478a3316f0d02445933ba89050855c1140c47217d976915e1f71f"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    },
+    {
+      "epsilon_ratio": 0.001,
+      "original_track_ids": [
+        1071,
+        2478,
+        1170,
+        95,
+        2661,
+        2608,
+        533,
+        2483
+      ],
+      "packets": [
+        {
+          "audit": {
+            "max_error": 0.00136611328354188,
+            "p99_error": 0.0012857474809861906,
+            "passed": true,
+            "rms_error": 0.0006177299390592251,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1289,
+          "name": "baseline",
+          "sha256": "8a97df7dbb3a80b39b478ee0227ecd0ba9e863765fd918bc655ef2517f856e26"
+        },
+        {
+          "audit": {
+            "max_error": 0.00136611328354188,
+            "p99_error": 0.0012857474809861906,
+            "passed": true,
+            "rms_error": 0.0006177299390592251,
+            "visible_samples": 512
+          },
+          "complete_bytes": 1289,
+          "name": "raw_proposal",
+          "sha256": "8a97df7dbb3a80b39b478ee0227ecd0ba9e863765fd918bc655ef2517f856e26"
+        }
+      ],
+      "point_row_identity": "original selected array order; globalIDs retained in this validation receipt, not the point packet",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "selected": "baseline",
+      "source_shape": [
+        8,
+        64,
+        3
+      ]
+    }
+  ],
+  "scope": "Reuse measured fitted parameters and validate existing native point framing/unified decoder; not a new encode benchmark",
+  "source_arrays_loaded": true,
+  "status": "pass"
+}

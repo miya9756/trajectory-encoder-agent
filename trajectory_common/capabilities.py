@@ -134,6 +134,8 @@ def _native_info(method):
              'candidate_options': {'note': 'Options keyed by each selected child method; bounded by backend'}})
     if method == 'dp-mixed-lp':
         return 'temporal-polynomial', 'trajectory_codec.temporal_lp', {
+            'lp_strategy': {'default': 'scan', 'values': ['scan', 'incumbent'],
+                            'note': 'Incumbent prioritizes positive one-edge storage opportunities; it may miss cooperating arcs'},
             'lp_candidate_budget': {'default': 256, 'minimum': 0, 'maximum': 2000},
             'lp_solver_call_budget': {'default': 768, 'minimum': 0, 'maximum': 6000},
             'lp_time_limit': {'default': 0.1, 'exclusive_minimum': 0.0, 'maximum': 1.0},
@@ -386,6 +388,30 @@ _CARDS['pilot/native-allocation'] = dict(
     objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
     input_notes=['Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'],
     docs=['docs/demos/cloth/round2/protocol.md'])
+
+_CARDS['pilot/temporal-refinement'] = dict(
+    id='pilot/temporal-refinement', name='bounded temporal packet refinement',
+    kind='encoder-pilot', family='temporal-polynomial', scope='pilot', maturity='experimental',
+    execution_scope='explicit small-window library recipe; excluded from streaming defaults',
+    contract_id=POINTS_CONTRACT,
+    supports=dict(dimensions=[2,3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
+    selectable_in=[], entrypoint='trajectory_codec.temporal_refinement:encode',
+    decoder=dict(entrypoint='trajectory_codec.api:decode',external=False,source_required=False),
+    dependencies=dict(python=['numpy','scipy','numba','zstandard','threadpoolctl'],external=[],availability='not-probed'),
+    limits=dict(max_tracks=8,max_frames=64,max_dimensions=3,threads=1,
+                default_max_work_bytes=64<<20,max_configurable_work_bytes=64<<20,
+                default_wall_seconds=88,max_wall_seconds=90,process_limits_required=True),
+    options=dict(lp_strategy={'default':'scan','values':['scan','incumbent']},
+                 lp_candidate_budget={'default':256,'minimum':0,'maximum':2000},
+                 lp_solver_call_budget={'default':768,'minimum':0,'maximum':6000},
+                 lp_time_limit={'default':.1,'maximum':1.},lp_wall_time={'default':10.,'maximum':30.},
+                 quantization_ratio={'default':.5,'exclusive_minimum':0.,'maximum':1.}),
+    objective='Compare accepted LS and bounded LP-union complete packets under identical native point framing; ties retain LS',
+    output='(native point packet, separate bounded search evidence); existing native decoder format',
+    input_notes=['All original observed samples, canonical float64 timestamps and visibility remain in scope',
+                 'Row identity is original input array order; explicit global IDs require a separate identity transport',
+                 'LP search cost is charged even when the complete LS packet wins; no entropy-global or coefficient-completeness claim'],
+    docs=['docs/guides/temporal-refinement.md','docs/research/minimax-proposals.md'])
 
 # Newly measured components stay explicit; existing generic/mesh profiles are unchanged.
 _card=deepcopy(_CARDS['reference/sperr'])

@@ -1,0 +1,16 @@
+{
+  "address_space_bytes": 1610612736,
+  "blas_threads": 1,
+  "cpu_limit_seconds": 240,
+  "cpu_seconds": 47.582418,
+  "elapsed_seconds": 94.77586341556162,
+  "errors": 32,
+  "failures": 1,
+  "max_individual_process_rss_mib": 502.2578125,
+  "max_numba_workers": 8,
+  "one_cpu": true,
+  "passed": 814,
+  "skipped": 8,
+  "tests": 855,
+  "wall_limit_seconds": 300
+}

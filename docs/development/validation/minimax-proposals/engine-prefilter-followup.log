@@ -1,0 +1,9 @@
+test_guided_low_cost_witness_skips_catalogue_before_proposals (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_low_cost_witness_skips_catalogue_before_proposals) ... ok
+test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_search_recovers_quadratic_and_reuses_exact_baseline_once) ... ok
+test_guided_priority_compares_opportunities_across_all_runs (test_trajectory_temporal_lp.TemporalLPPilot.test_guided_priority_compares_opportunities_across_all_runs) ... ok
+test_disabled_budgets_retain_exact_baseline_without_solver_or_catalogue (test_trajectory_temporal_lp.TemporalLPPilot.test_disabled_budgets_retain_exact_baseline_without_solver_or_catalogue) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.236s
+
+OK

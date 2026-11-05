@@ -141,6 +141,8 @@ Each measured code version is retained in its report's source ZIP. The current p
 
 ## CI configuration
 
+The [minimax-proposal validation record](validation/minimax-proposals/review.json) retains 54 passing matched scientific cases, exact preceding-study LS witnesses, independent metadata checks and the 18-case product-framing replay. Regression evidence accounts for 856 distinct checks (848 pass, eight optional skips), retaining the full-suite address-space failure diagnostics and the successful isolated affected-check rerun at the same cap. The [study](../benchmarks/minimax-proposals/README.md) records the negative return on extra LP effort; the [usage guide](../guides/temporal-refinement.md) keeps the optional recipe and unchanged production defaults explicit.
+
 The [knot-allocation validation record](validation/knot-allocation/review.json) preserves the 162-case matched SplineOP/native comparison, independent metadata review and 836 distinct regression checks (828 pass, eight optional skips). The first suite launcher had an import-path error; a later single-worker configuration conflicted with three explicit thread-identity tests. Original diagnostics and the successful one-CPU, multiworker identity rerun are retained. The [study guide](../benchmarks/knot-allocation/README.md) links the mathematical report, provenance and metadata-only figure builder. Existing production numerical modules and earlier measured reports are unchanged.
 
 The supplied [GitLab CI configuration](../../.gitlab-ci.yml) runs Python contracts and browser tests, then builds the static viewers as downloadable artifacts. The repository does not currently contain a GitHub Actions workflow; pushing to GitHub alone does not run the GitLab configuration there.

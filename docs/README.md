@@ -20,7 +20,8 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Interpret results | [Benchmarks and storage estimates](benchmarks/README.md) |
 | Compare across the three datasets | [Fresh matched author baselines, complete bytes and all-method timings](benchmarks/matched-three-dataset/README.md) |
 | Assess the research contribution | [Temporal ablations, finite-allocation guarantees and related work](research/temporal-contribution-audit.md) |
-| Compare knot allocation | [Matched SplineOP comparison, allocation ablations and mathematical report](benchmarks/knot-allocation/README.md) |
+| Compare knot allocation | [Matched SplineOP comparison and mathematical report](benchmarks/knot-allocation/README.md) · [Minimax-proposal follow-up and practical recommendation](benchmarks/minimax-proposals/README.md) |
+| Refine a small temporal window | [Explicit bounded LP recipe, native decoder and effort limits](guides/temporal-refinement.md) |
 | Extend the pipeline or decoder | [Codec boundaries, versioned formats, dependency handling and acceptance tests](guides/extending-codecs.md) |
 | Decode or compact a supported archive | [Bounded file commands, dependency paths, saved fields and source-free limits](guides/archive-decoding.md) |
 | Contribute or reproduce | [Tests, builds and CI](development/README.md) |
