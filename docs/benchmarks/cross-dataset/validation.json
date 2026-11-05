@@ -1,0 +1,63 @@
+{
+  "build": {
+    "command": [
+      "python",
+      "scripts/build_cross_dataset_report.py",
+      "--output-dir",
+      "docs/benchmarks/cross-dataset",
+      "--update-readme"
+    ],
+    "cpu_seconds": 0.121751,
+    "limits": {
+      "address_space_bytes": 402653184,
+      "cpu_seconds": 30,
+      "group_wall_seconds": 45,
+      "one_cpu": true
+    },
+    "max_individual_rss_mib": 26.66796875,
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 0.16596939181908965
+  },
+  "current_selector_commit": "f0e70e74128ff565cb99a52135f96d10ede4b90e",
+  "diagnostics": "Initial replay guard also blocked the validator reading its original output for comparison after rendering. The final harness preloads expected outputs before installing the guard; initial log and harness are retained. No source measurements changed.",
+  "primary_reference_audit": "reference-coverage.md",
+  "proof": {
+    "forbidden_renderer_opens": 0,
+    "growfields_rows": 8,
+    "guard_rejection_probes": 2,
+    "historical_hpez_points": 3,
+    "identical_replayed_files": [
+      "summary.json",
+      "source-manifest.json",
+      "README.md",
+      "report.html",
+      "evidence/source-metadata.zip"
+    ],
+    "mesh_rows": 87,
+    "protected_files_unchanged": 453,
+    "source_json_files": 7,
+    "status": "pass",
+    "subprocesses_forbidden": true
+  },
+  "replay": {
+    "command": [
+      "python",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cross-dataset-round/verify.py"
+    ],
+    "cpu_seconds": 0.204334,
+    "limits": {
+      "address_space_bytes": 402653184,
+      "cpu_seconds": 30,
+      "group_wall_seconds": 45,
+      "one_cpu": true
+    },
+    "max_individual_rss_mib": 28.953125,
+    "returncode": 0,
+    "timed_out": false,
+    "wall_seconds": 0.21783842099830508
+  },
+  "review": "Independent dataset extraction and SOTA coverage audit; review corrected the GrowFields headline to compare the closest browser alternative rather than calling Delta the smallest comparator.",
+  "schema": 1,
+  "scope": "Metadata-only consolidation; no new compression experiments"
+}

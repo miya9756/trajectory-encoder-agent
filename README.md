@@ -4,24 +4,27 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 
 ![GrowFields trajectory compression: 21.31 times smaller than dense playback records, with full observation coverage and maximum position error below 0.5 source units.](docs/assets/readme-teaser.png)
 
-## Tested examples
+## Results
 
-| Example | Tested scope | Recorded result |
-| --- | --- | --- |
-| [GrowFields plant growth](docs/demos/growfields/README.md) | One local bake: 2,981 tracks, 97 times, 236,045 observations | 3.77 MB → 177 kB browser trajectory data, **21.31×**, maximum error ≤ 0.5 source units (~mm) |
-| [Cloth: size, error and speed](docs/demos/cloth/performance/README.md) | 12 methods; 6 already-seen clips, all 240 frames; 3 bounds and 3 repetitions | At the middle bound: **19.02×** compression, **21.14 s** verified selection/encoding and **0.67 s** decoding across six clips; **2.26×** faster selection than the earlier unified run |
-| [Fresh animated meshes](docs/demos/deformingthings4d/README.md) | 6 frozen DeformingThings4D animations, 2.53 million vertex–frames; 12 methods and 3 bounds | At the middle bound: complete geometry **30.99 MB → 2.36 MB (13.13×)**; **20.77 s** verified selection/encoding and **0.65 s** decoding across six fields |
-| [**★ Shipped mesh selector**](docs/demos/selector-cost/README.md) | Same 6 cloth and 6 animation fields; paired frozen/optimized source, 3 bounds | **Identical winning archives**; at the middle bound, **5.97% less encoding time on cloth** and **14.30% less on animations**, using contemporaneous controls |
-| [Components from baselines](docs/demos/cloth/components/README.md) | Same cloth clips and error bounds; 240 bounded trials | Native temporal branch **18.80% smaller** with identical decoded geometry; separate controlled knot-allocation pilots |
-| [Mixed 2D/3D trajectories](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) | Historical 12-clip codec comparison: Kubric, ADT, PStudio and DriveTrack | Strict grouped Auto uses **8.74% fewer packet bytes** with **5.39× encoding time** versus previous Auto |
+<!-- cross-dataset-results:start -->
+[Full three-dataset scorecard and reference coverage](docs/benchmarks/cross-dataset/README.md) · [Search-cost comparison](docs/demos/selector-cost/README.md)
 
-These examples preserve full observation coverage. **★ Shipped** identifies the current mesh selector in comparisons; historical pages retain their measured timing version. Storage scopes and coordinate units differ; the linked reports give accounting and provenance. The optional MDZ mesh API is separate from the generic streaming profiles.
+| Dataset / shipped path | ★ Complete shipped output | Measured size comparison | Current encode / decode |
+| --- | --- | --- | --- |
+| [GrowFields browser demo](docs/demos/growfields/README.md) | **177,001 B (21.31×)** | **0.26% fewer bytes** than the best other browser candidate (grouped-plas); academic baselines unmeasured | Unified timing not yet measured |
+| [Cloth](docs/demos/cloth/performance/README.md) | **3.348 MB (19.02×)** | **23.91% fewer bytes** than MDZ | **22.77 / 0.84 s** |
+| [DeformingThings4D](docs/demos/deformingthings4d/README.md) | **2.360 MB (13.13×)** | **7.04% fewer bytes** than MDZ | **17.72 / 0.64 s** |
 
-![Source and decoded cloth example, with the measured six-clip compression results.](docs/assets/cloth-teaser.png)
+Mesh rows use `epsilon = 0.0005 × D0`. Each dataset has six complete fields; times sum six per-field medians from three repetitions. The latest encoding/decoding times are from the paired shipped-code run; reference bytes come from the full-catalogue studies and remain comparable through exact packet equality. Current all-reference timing reruns are still missing.
 
-The cloth illustration records the earlier 18.85× study; the performance report above gives the current size and timing measurements. All 216 before/after archive and decoded-array hashes match. Timings compare earlier and current same-host runs; the report retains repetition ranges and unchanged reference controls.
+GrowFields is one local bake with 236,045 visible samples and a 0.5 source-unit (~mm) bound. Its browser bundle excludes application code and the optional comparison reference. Its exploratory candidate-only times do not satisfy the mesh benchmark timing contract. Browser/native objectives have different winners.
 
-[Cloth pipeline usage and MDZ attribution](docs/demos/cloth/morton-lattice/usage.md) · [Performance follow-up](docs/demos/cloth/performance/README.md) · [Original unified comparison](docs/demos/cloth/unified/README.md) · [PFPL, SPERR, Mix-Piece and knot-allocation tests](docs/demos/cloth/round2/README.md)
+All results retain full observation coverage. ★ identifies the shipped output for each input scope; the GrowFields browser path and optional MDZ mesh selector are distinct. **The evidence supports useful storage gains on both mesh corpora, with paid selection cost; it does not yet establish SOTA across all three datasets.**
+
+The latest exact search optimization preserves winning packets while reducing verified encoding time by **5.97% on cloth** and **14.30% on DT4D** against contemporaneous frozen controls. Priority gaps are GrowFields author-codec coverage, current all-method timings, and a fresh multi-sequence holdout.
+
+[Component and knot-allocation studies](docs/demos/cloth/components/README.md) · [Historical mixed-trajectory comparison](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) · [Mesh pipeline and attribution](docs/demos/cloth/morton-lattice/usage.md)
+<!-- cross-dataset-results:end -->
 
 ## Quickstart
 

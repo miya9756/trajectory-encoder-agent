@@ -1,0 +1,18 @@
+{
+  "builder_sha256": "9655948a72ed6988b908938e84fab11a1b7fa490bebe08f0cc3654bf0c06a85b",
+  "helper_sha256": {
+    "cross_dataset_growfields.py": "e75dee38bdf590b1cf54ffc9332b5fb0006a3a15324e463652348055f5424f6c",
+    "cross_dataset_mesh.py": "6fb505d856a1f673e90f6f90a2c8c18d0a2e771088149d865c7d9bdda90287be"
+  },
+  "metadata_archive_sha256": "7f78320c0acf7568b06fb969cff758327203d2d2a736a323e0785b9e202c2c29",
+  "schema": 1,
+  "sources": {
+    "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+    "docs/demos/cloth/academic-baselines/summary.json": "bcb0c3c59866341904504c24dacb420533982296d378b80d53fd75ab4c1a57f7",
+    "docs/demos/cloth/performance/summary.json": "ecad7dddfda6731586c734f12525ec212627906fa33d2b4a66258ec1c7194b56",
+    "docs/demos/deformingthings4d/summary.json": "8e09053a54c0f6fea40d16a1efd5957c8adba4ee995960fa38c1cc60c0ad9032",
+    "docs/demos/growfields/README.md": "ecb25d0317c99792d903ef6076da89efb53352e8e97d2cef7b8431025ca3d754",
+    "docs/demos/selector-cost/summary.json": "ba09b0349942a510172dc2553eb9bf29fceb92ac2097e0dd6e0a6f10bc6d1973",
+    "trajectory_agent/web/growfields/report.json": "75fc168b4d9fdcb159f2aeedead520fc01f3b5463ebad0c941bf900a2ab677b4"
+  }
+}

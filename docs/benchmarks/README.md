@@ -2,6 +2,10 @@
 
 These pages index saved measurements. The unified cloth study measures an explicit four-way mesh selector. Historical codec comparisons and pilot extrapolations retain their own scopes and do not establish performance of the generic streaming pilot selector.
 
+## Three-dataset scorecard
+
+The [consolidated table](cross-dataset/README.md) covers GrowFields, cloth and DeformingThings4D, with complete bytes, encoding/decoding times, actual distortion, all mesh error ceilings and explicit timing cohorts. It marks shipped paths and records missing comparisons. GrowFields has demo evidence without matched academic baselines; the two mesh corpora have five matched author references. [Reference coverage and remaining SOTA gaps](cross-dataset/reference-coverage.md) keeps modern surface-RD methods separate from the original-trajectory error contract.
+
 ## GrowFields: measured complete bake
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.
