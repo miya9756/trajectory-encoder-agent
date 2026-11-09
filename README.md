@@ -1,14 +1,12 @@
 # Trajectory Encoder Agent
 
-**A practical cookbook and CPU tool for dense spatiotemporal trajectory compression.** Measure compatible encoders, select by complete storage, and verify the reconstructed observations under explicit resource limits. No hosted model or API key is required.
+**A modular CPU toolkit and practical cookbook for dense spatiotemporal trajectory compression.** Combine established temporal and spatial methods, compare complete archive sizes, and verify reconstructed observations under explicit error and resource limits. No hosted model or API key is required.
 
-**Our conclusion:** encoder choice and representation matter more than increasingly elaborate knot allocation on the fields we tested. Spatial ordering and shared predictors around the existing MDZ compressor give the strongest measured mesh results. Temporal sparsification remains useful for suitable trajectories, including GrowFields, but fewer control vectors do not guarantee fewer encoded bytes. We are closing the knot-search refinement round and retaining its implementation and evidence.
+**Our conclusion:** our strongest contribution is a practical encoding/selection system and reproducible empirical cookbook. The technical work is in compatible codec compositions, selection by complete decodable bytes, explicit data/decoder contracts, full observation audits and bounded execution. On the fields tested, representation and encoder choice matter more than increasingly elaborate knot allocation. These measurements do not establish a new compression principle or a generally superior knot-allocation algorithm; the underlying methods retain their references.
 
-The contribution is a reusable, bounded selection and verification pipeline with a documented set of recipes. The underlying compression ideas have established references; the results support the tested workloads rather than a universal SOTA claim.
+**Long-term direction:** a reusable trajectory-compression component for **dynamic Gaussian compression**, beginning with position trajectories, persistent identities, births and retirement. Current validation covers trajectory and mesh reconstruction. A complete Gaussian codec and evaluation of rendered quality remain future work.
 
 **Read the cookbook:** [HTML](docs/cookbook/report.html) · [PDF](docs/cookbook/report.pdf) · [editable source](docs/cookbook/report.md)
-
-![GrowFields trajectory compression and reconstructed playback.](docs/assets/readme-teaser.png)
 
 ## What we measured
 
