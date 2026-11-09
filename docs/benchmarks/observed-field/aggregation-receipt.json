@@ -1,0 +1,14 @@
+{
+  "aggregator_sha256": "29bef016b4fe5556195c76026b0156ffc6043733c3cda6afa378b8e880c2d2cb",
+  "cases_checked": 12,
+  "geometry_packets_copied": 0,
+  "live_ledgers_checked": 2,
+  "metadata_only": true,
+  "numerical_imports": false,
+  "original_arrays_read": 0,
+  "points_csv_sha256": "d200d0332c2b524dfeb8c382fb53e8fa4e0dfa9d9db501bb77945e8512d3a8e2",
+  "report_sha256": "c12370c5297395ecf41f165c49cc218ccc743f49b55f774903e2536a94c47cf1",
+  "schema": 1,
+  "status": "PASS",
+  "summary_sha256": "8ef4b37623fe3c4d389562e5473ae64fd2515d5328cf6cb300adf200ee2c6558"
+}

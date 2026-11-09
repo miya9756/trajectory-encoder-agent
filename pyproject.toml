@@ -19,6 +19,7 @@ trajectory-player = "trajectory_agent.player:main"
 trajectory-mesh = "trajectory_agent.mesh:main"
 trajectory-mesh-sequence = "trajectory_agent.mesh_sequence:main"
 trajectory-archive = "trajectory_agent.archive_cli:main"
+trajectory-field = "trajectory_agent.observed:main"
 
 [tool.setuptools.packages.find]
 include = ["trajectory_agent*", "trajectory_codec*", "trajectory_common*", "benchmarks*"]

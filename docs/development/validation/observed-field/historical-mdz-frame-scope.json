@@ -1,0 +1,504 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Saved protocol/shape metadata only; confirms exposure to this one identified adaptive-probe bug, not general native-code correctness.",
+  "whole_field_cohorts": [
+    {
+      "cohort": "matched anchors",
+      "corpus": "cloth",
+      "source": {
+        "path": "docs/benchmarks/matched-three-dataset/evidence/source-metadata.zip",
+        "container_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+        "member": "cloth/protocol.json",
+        "member_sha256": "b5d46bd6e7b811e2aa7a028b057d6467aa550f4d5ba467ff0ea52495abc294a0"
+      },
+      "samples": [
+        {
+          "id": "garment_anim_all__sim_00023",
+          "frames": 240,
+          "vertices": 3111
+        },
+        {
+          "id": "garment_anim_all__sim_00022",
+          "frames": 240,
+          "vertices": 3616
+        },
+        {
+          "id": "grasp_all_case1__sim_00437",
+          "frames": 240,
+          "vertices": 4000
+        },
+        {
+          "id": "grasp_all_case1__sim_00855",
+          "frames": 240,
+          "vertices": 4000
+        },
+        {
+          "id": "collision_all_static_1k__sim_00759",
+          "frames": 240,
+          "vertices": 3600
+        },
+        {
+          "id": "collision_all_static_1k__sim_00204",
+          "frames": 240,
+          "vertices": 3600
+        }
+      ],
+      "unsafe_full_probe_lengths_present": []
+    },
+    {
+      "cohort": "matched anchors",
+      "corpus": "dt4d",
+      "source": {
+        "path": "docs/benchmarks/matched-three-dataset/evidence/source-metadata.zip",
+        "container_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+        "member": "dt4d/protocol.json",
+        "member_sha256": "abad5ddc5949d342e102efc5b7fd480ae72fde0aa77dbf3dbda9b0a80ccf18a5"
+      },
+      "samples": [
+        {
+          "id": "elephantLN0_act1",
+          "frames": 67,
+          "vertices": 5105
+        },
+        {
+          "id": "foxXAT_Lie",
+          "frames": 121,
+          "vertices": 4689
+        },
+        {
+          "id": "zebraBM_eat",
+          "frames": 60,
+          "vertices": 4505
+        },
+        {
+          "id": "AJ_Snatch",
+          "frames": 164,
+          "vertices": 4194
+        },
+        {
+          "id": "TY_OneHandClubCombo",
+          "frames": 110,
+          "vertices": 2931
+        },
+        {
+          "id": "arissa_Standing1HMagicAttack03",
+          "frames": 70,
+          "vertices": 4887
+        }
+      ],
+      "unsafe_full_probe_lengths_present": []
+    },
+    {
+      "cohort": "additional RD ceilings",
+      "corpus": "cloth",
+      "source": {
+        "path": "docs/benchmarks/rd-three/evidence/new-source-metadata.zip",
+        "container_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+        "member": "cloth/protocol.json",
+        "member_sha256": "331d5adc340204ef518e4645a5f2df9ef1e2119ab5d6cfee215d0c641bbdfcf2"
+      },
+      "samples": [
+        {
+          "id": "garment_anim_all__sim_00023",
+          "frames": 240,
+          "vertices": 3111
+        },
+        {
+          "id": "garment_anim_all__sim_00022",
+          "frames": 240,
+          "vertices": 3616
+        },
+        {
+          "id": "grasp_all_case1__sim_00437",
+          "frames": 240,
+          "vertices": 4000
+        },
+        {
+          "id": "grasp_all_case1__sim_00855",
+          "frames": 240,
+          "vertices": 4000
+        },
+        {
+          "id": "collision_all_static_1k__sim_00759",
+          "frames": 240,
+          "vertices": 3600
+        },
+        {
+          "id": "collision_all_static_1k__sim_00204",
+          "frames": 240,
+          "vertices": 3600
+        }
+      ],
+      "unsafe_full_probe_lengths_present": []
+    },
+    {
+      "cohort": "additional RD ceilings",
+      "corpus": "dt4d",
+      "source": {
+        "path": "docs/benchmarks/rd-three/evidence/new-source-metadata.zip",
+        "container_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+        "member": "dt4d/protocol.json",
+        "member_sha256": "5cff548cf92e192e620e2be704fcad3839cec63171653a386f4cc5e25519e8f8"
+      },
+      "samples": [
+        {
+          "id": "elephantLN0_act1",
+          "frames": 67,
+          "vertices": 5105
+        },
+        {
+          "id": "foxXAT_Lie",
+          "frames": 121,
+          "vertices": 4689
+        },
+        {
+          "id": "zebraBM_eat",
+          "frames": 60,
+          "vertices": 4505
+        },
+        {
+          "id": "AJ_Snatch",
+          "frames": 164,
+          "vertices": 4194
+        },
+        {
+          "id": "TY_OneHandClubCombo",
+          "frames": 110,
+          "vertices": 2931
+        },
+        {
+          "id": "arissa_Standing1HMagicAttack03",
+          "frames": 70,
+          "vertices": 4887
+        }
+      ],
+      "unsafe_full_probe_lengths_present": []
+    }
+  ],
+  "indexed_sequence_cohorts": [
+    {
+      "source": {
+        "path": "docs/demos/deformingthings4d/evidence/sequence/protocol.json.gz",
+        "stored_sha256": "4fab675bba1305868fbd396bc21f3ed4f6af5aea3c868d879b47df1596394773",
+        "uncompressed_sha256": "5f21c8a4604ef76710fcfe6acf33bc406ccd33a837cc36e47060e18b74c78ebc"
+      },
+      "fields": [
+        {
+          "id": "elephantLN0_act1",
+          "frames": 67,
+          "vertices": 5105,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            3
+          ],
+          "last_block_frames": 3,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "foxXAT_Lie",
+          "frames": 121,
+          "vertices": 4689,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            57
+          ],
+          "last_block_frames": 57,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "zebraBM_eat",
+          "frames": 60,
+          "vertices": 4505,
+          "block_frames": 64,
+          "block_lengths": [
+            60
+          ],
+          "last_block_frames": 60,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "AJ_Snatch",
+          "frames": 164,
+          "vertices": 4194,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            64,
+            36
+          ],
+          "last_block_frames": 36,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "TY_OneHandClubCombo",
+          "frames": 110,
+          "vertices": 2931,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            46
+          ],
+          "last_block_frames": 46,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "arissa_Standing1HMagicAttack03",
+          "frames": 70,
+          "vertices": 4887,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            6
+          ],
+          "last_block_frames": 6,
+          "unsafe_full_probe_lengths": []
+        }
+      ],
+      "unsafe_remainders_present": false
+    },
+    {
+      "source": {
+        "path": "docs/demos/selector-cost/evidence/sequence/dt4d-old/protocol.json.gz",
+        "stored_sha256": "4e363785db3b4b4d4b1d1ac956eb0f65fc4d629f7c46e6601e13c0a468400509",
+        "uncompressed_sha256": "92f2efce8c1e2829ae8f907df5d14fe638a822a9e2fc2b574d6bd0066c2ae1ef"
+      },
+      "fields": [
+        {
+          "id": "elephantLN0_act1",
+          "frames": 67,
+          "vertices": 5105,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            3
+          ],
+          "last_block_frames": 3,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "foxXAT_Lie",
+          "frames": 121,
+          "vertices": 4689,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            57
+          ],
+          "last_block_frames": 57,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "zebraBM_eat",
+          "frames": 60,
+          "vertices": 4505,
+          "block_frames": 64,
+          "block_lengths": [
+            60
+          ],
+          "last_block_frames": 60,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "AJ_Snatch",
+          "frames": 164,
+          "vertices": 4194,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            64,
+            36
+          ],
+          "last_block_frames": 36,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "TY_OneHandClubCombo",
+          "frames": 110,
+          "vertices": 2931,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            46
+          ],
+          "last_block_frames": 46,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "arissa_Standing1HMagicAttack03",
+          "frames": 70,
+          "vertices": 4887,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            6
+          ],
+          "last_block_frames": 6,
+          "unsafe_full_probe_lengths": []
+        }
+      ],
+      "unsafe_remainders_present": false
+    },
+    {
+      "source": {
+        "path": "docs/demos/selector-cost/evidence/sequence/dt4d-new/protocol.json.gz",
+        "stored_sha256": "e9b5267f69b472b84651925f85591233495e1c5bdbbb59e85d6eefbd5c47af3d",
+        "uncompressed_sha256": "b9837bb4790f37a38093cb7aefad248221fe77c11eafbcf9483a298c83faadba"
+      },
+      "fields": [
+        {
+          "id": "elephantLN0_act1",
+          "frames": 67,
+          "vertices": 5105,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            3
+          ],
+          "last_block_frames": 3,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "foxXAT_Lie",
+          "frames": 121,
+          "vertices": 4689,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            57
+          ],
+          "last_block_frames": 57,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "zebraBM_eat",
+          "frames": 60,
+          "vertices": 4505,
+          "block_frames": 64,
+          "block_lengths": [
+            60
+          ],
+          "last_block_frames": 60,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "AJ_Snatch",
+          "frames": 164,
+          "vertices": 4194,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            64,
+            36
+          ],
+          "last_block_frames": 36,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "TY_OneHandClubCombo",
+          "frames": 110,
+          "vertices": 2931,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            46
+          ],
+          "last_block_frames": 46,
+          "unsafe_full_probe_lengths": []
+        },
+        {
+          "id": "arissa_Standing1HMagicAttack03",
+          "frames": 70,
+          "vertices": 4887,
+          "block_frames": 64,
+          "block_lengths": [
+            64,
+            6
+          ],
+          "last_block_frames": 6,
+          "unsafe_full_probe_lengths": []
+        }
+      ],
+      "unsafe_remainders_present": false
+    }
+  ],
+  "selector_cost_pairing": {
+    "source": {
+      "path": "docs/demos/selector-cost/evidence/sequence/protocol.json.gz",
+      "stored_sha256": "8413ba729fb392166254186f8b241d935a022b3fce81dc44b1e42de4966e617e",
+      "uncompressed_sha256": "fae0d698fb0c33545278cf9e63aff303d6b76425b4b251caeba5994a622dab7e"
+    },
+    "pairs": 36,
+    "arms": [
+      "old",
+      "new"
+    ],
+    "sample_ids": [
+      "AJ_Snatch",
+      "TY_OneHandClubCombo",
+      "arissa_Standing1HMagicAttack03",
+      "elephantLN0_act1",
+      "foxXAT_Lie",
+      "zebraBM_eat"
+    ],
+    "additional_unsafe_remainders_found": false
+  },
+  "growfields_curve_scope": {
+    "source": {
+      "path": "docs/benchmarks/rd-three/evidence/new-source-metadata.zip",
+      "container_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+      "member": "growfields/protocol.json",
+      "member_sha256": "1bd2836ec3114312f0c3745108d03e403c524378f6af41552abd00a95f2c4bb5"
+    },
+    "original_mask_sha256": "91638dfb732ade574a95971abbbb7531cae74bb430aa72676658c89003737219",
+    "visibility_group_frames": [
+      97,
+      73,
+      13
+    ],
+    "unsafe_group_frames": [
+      13
+    ],
+    "direct_MDZ_profile": "adp-full",
+    "interpretation": "All five historical GrowFields MDZ RD ceilings use this same13-frame author-eligible group. Retain raw points but mark that authored-MDZ curve diagnostic/withdraw it from current production comparison. Envelope points inherit the same affected inner encoder."
+  },
+  "summary": {
+    "cloth_whole_frames": [
+      240,
+      240,
+      240,
+      240,
+      240,
+      240
+    ],
+    "dt4d_whole_frames": [
+      67,
+      121,
+      60,
+      164,
+      110,
+      70
+    ],
+    "dt4d_64_block_final_lengths": [
+      3,
+      57,
+      60,
+      36,
+      46,
+      6
+    ],
+    "unsafe11_to18_whole_lengths_found": false,
+    "unsafe11_to18_indexed_remainders_found": false
+  },
+  "all_source_artifacts_match_pre_round_baseline": true,
+  "source_arrays_opened": false,
+  "product_modules_imported": false,
+  "tests_fits_or_geometry_decodes_run": 0,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 30
+  }
+}

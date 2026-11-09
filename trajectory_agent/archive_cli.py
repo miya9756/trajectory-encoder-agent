@@ -26,6 +26,7 @@ import tempfile
 import time
 
 from trajectory_common.archive_registry import AUTHOR_FAMILIES
+from trajectory_common.publication import publish_directory as _publish_directory
 
 MAX_INPUT_BYTES = 64 << 20
 MAX_METADATA_BYTES = 1 << 20
@@ -297,23 +298,6 @@ def _directory_bytes(path, *, live=False):
             if stat.S_ISREG(info.st_mode):
                 total += info.st_size
     return total
-
-
-def _publish_directory(stage, target):
-    # os.rename can replace an existing empty directory. Linux RENAME_NOREPLACE
-    # provides the required atomic no-clobber publication, including races.
-    import ctypes
-    libc = ctypes.CDLL(None, use_errno=True)
-    operation = getattr(libc, 'renameat2', None)
-    if operation is None:
-        raise RuntimeError('Atomic new-directory publication requires Linux renameat2')
-    operation.argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
-    operation.restype = ctypes.c_int
-    if operation(-100, os.fsencode(stage), -100, os.fsencode(target), 1):
-        code = ctypes.get_errno()
-        if code == errno.EEXIST:
-            raise FileExistsError('Output appeared before publication: '+str(target))
-        raise OSError(code, os.strerror(code), str(target))
 
 
 def _signal(signum, frame):

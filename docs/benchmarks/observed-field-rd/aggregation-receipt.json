@@ -1,0 +1,18 @@
+{
+  "aggregator_sha256": "4ac06e5b3d619d2a6acec9176ba7484fcb68657caec1a0b012251919152a49c9",
+  "geometry_decodes": 0,
+  "live_ledgers_checked": 10,
+  "member_csv_sha256": "6df379d3a08a9b13e43bfa3c1fe216bdb5bc371983c67f02c02cc944e7b033d6",
+  "member_rows": 100,
+  "metadata_only": true,
+  "new_fits": 0,
+  "numerical_imports": false,
+  "original_arrays_read": 0,
+  "plot_rows": 30,
+  "points_csv_sha256": "63f66e02feb8c3610706aa21da85076f9a2f9b643314a10a9aa9f493d8f70a34",
+  "report_sha256": "4720eb89603c10fdcb8904aca659ea959710c989e7ca9eff31aca2520e0c0afe",
+  "schema": 1,
+  "selector_cases_checked": 10,
+  "status": "PASS",
+  "summary_sha256": "ef6b244a50b1b04eaeba38da798899626121e582978ab260cb48fc2b3c4fdf23"
+}

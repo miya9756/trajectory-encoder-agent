@@ -52,6 +52,8 @@ _ROUTES = (
     DecoderRoute('sperr-shared-model-reference', 'trajectory_codec.reference_sperr_models', 'decode_archive', 'sperr', 'mesh'),
     DecoderRoute('mixpiece-mesh-reference', REFERENCE_MODULES['mixpiece'], 'decode_archive', 'mixpiece', 'mesh'),
     DecoderRoute('observed-author-reference', 'trajectory_codec.reference_observed', 'decode_archive', None, 'observed'),
+    DecoderRoute('observed-mdz-spatial-reference', 'trajectory_codec.reference_observed_mdz', 'decode_archive', 'mdz', 'observed'),
+    DecoderRoute('observed-mdz-spatial-reference-v2', 'trajectory_codec.reference_observed_mdz', 'decode_archive', 'mdz', 'observed'),
 )
 ARCHIVE_DECODERS = MappingProxyType({route.kind: route for route in _ROUTES})
 AUTHOR_DECODER_KINDS = MappingProxyType({

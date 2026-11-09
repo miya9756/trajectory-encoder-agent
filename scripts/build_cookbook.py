@@ -22,13 +22,15 @@ import time
 from urllib.parse import unquote, urlsplit
 
 ANCHORS = ('conclusions', 'data-contract', 'architecture', 'codec-families',
-           'temporal-allocation', 'selection', 'recipes', 'archive-decoding',
+           'temporal-allocation', 'selection', 'recipes', 'observed-field', 'archive-decoding',
            'mesh-sequences', 'playback', 'evidence', 'extension', 'resources',
            'reproduction', 'references')
 EVIDENCE = {
     'matched': 'docs/benchmarks/matched-three-dataset/summary.json',
     'rd': 'docs/benchmarks/rd-three/summary.json',
     'shared': 'docs/benchmarks/shared-temporal-knots/summary.json',
+    'observed': 'docs/benchmarks/observed-field/summary.json',
+    'observed_rd': 'docs/benchmarks/observed-field-rd/summary.json',
 }
 COLORS = {'temporal':'#2374ab', 'hrtc':'#cc650c', 'mdz':'#6745a6',
           'selector-four':'#14795a', 'native-bitplanes':'#2374ab'}
@@ -107,14 +109,33 @@ def evidence_tables(evidence):
                      f"{_number(r,'isolated_decode_seconds'):.3f}"])
     shared = _table(['Method (middle ceiling)','MB','RMS (% D0)','E (s)','D (s)'],rows)
     shared += '\n\nBoth scorecards use decimal MB (1,000,000 bytes). The held-out table is at `epsilon / D0 = 0.0005`; its E is one verified encode per field and D is the sum of three-replay medians. Its timing cohort is separate from the matched table.'
-    return {'matched':matched,'shared':shared}, {'matched':selected,'shared':selected_shared}
+    observed=evidence['observed']
+    if (not observed.get('all_cases_passed') or observed.get('passing_cases')!=12
+            or observed.get('expected_cases')!=12 or not observed.get('source_inputs_binaries_unchanged')):
+        raise ValueError('Incomplete observed-field validation')
+    selected_observed=[];rows=[]
+    for case,label in [('observed-selector-plain','Plain / temporal'),
+                       ('observed-selector-compact','Compact / grouped motion')]:
+        found=[r for r in observed['points'] if r['case_id']==case]
+        if len(found)!=1 or found[0]['status']!='pass':
+            raise ValueError('Missing observed-field winner')
+        r=found[0];selected_observed.append(r)
+        expected_member='native-temporal' if case.endswith('-plain') else 'native-grouped-motion'
+        if r.get('selected')!=expected_member:
+            raise ValueError('Observed-field scorecard label needs review')
+        rows.append([label,str(int(_number(r,'complete_bytes'))),
+                     f"{_number(r,'max_error'):.6f}",f"{_number(r,'rms_error'):.6f}",
+                     f"{_number(r,'verified_encode_seconds'):.3f}",
+                     f"{_number(r,'sourcefree_decode_median_seconds'):.3f}"])
+    observed_table=_table(['Objective / chosen member','Bytes','Max L2','RMS','E (s)','D (s)'],rows)
+    return {'matched':matched,'shared':shared,'observed':observed_table}, {'matched':selected,'shared':selected_shared,'observed':selected_observed}
 
 
 def expand_source(source, tables, *, refresh=False):
     if len(source.encode())>MAX_INPUT_BYTES:
         raise ValueError('Canonical source too large')
     regions={'table:'+name:value for name,value in tables.items()}
-    regions['figure:rd']='![Selected measured RD curves. Each point uses complete archive bytes and actual observation-weighted RMS; the full preserved grid remains available separately.](assets/rd-overview.svg)'
+    regions['figure:rd']='![Measured RD curves with the shipped selectors marked by hollow stars. GrowFields plain and compact panels use matched candidates from the same live searches; stars remain visible when selector and baseline points coincide. Cloth and DT4D retain their original measured curves.](assets/rd-overview.svg)'
     for name,value in regions.items():
         start='<!-- generated:'+name+':start -->';end='<!-- generated:'+name+':end -->'
         expected=start+'\n\n'+value+'\n\n'+end
@@ -322,6 +343,9 @@ def render_tex(tokens,headings):
 
 
 def render_rd(evidence,out):
+    if not (evidence['observed_rd'].get('all_new_cases_passed')
+            and evidence['observed_rd'].get('all_points_complete')):
+        raise ValueError('Incomplete observed-field RD study')
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
@@ -329,22 +353,50 @@ def render_rd(evidence,out):
     plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'svg.hashsalt':'trajectory-cookbook-rd-v1',
                          'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':'#25343e',
                          'axes.edgecolor':'#75838c','xtick.color':'#435360','ytick.color':'#435360'})
-    fig,axes=plt.subplots(1,3,figsize=(6.45,2.65),layout='constrained')
+    fig,axes=plt.subplots(2,2,figsize=(6.45,4.55),layout='constrained')
+    axes[0,1].sharex(axes[0,0]);axes[0,1].sharey(axes[0,0])
     counts={}
-    for ax,dataset,title in zip(axes,('growfields','cloth','dt4d'),('GrowFields','Cloth','DT4D')):
-        methods=('temporal','hrtc','mdz') if dataset=='growfields' else ('native-bitplanes','hrtc','mdz','selector-four')
+    for ax,transport in zip(axes[0],('plain','compact')):
+        for method,label,color,marker in (
+                ('native-temporal','Native temporal','#2374ab','o'),
+                ('hrtc','HRTC','#cc650c','s'),
+                ('selector-balanced','★ Shipped selector','#14795a','*')):
+            rows=sorted([r for r in evidence['observed_rd']['points']
+                         if r['method']==method and r['transport']==transport],key=lambda r:r['ceiling'])
+            if ([r['ceiling'] for r in rows]!=[.125,.25,.5,1.,2.]
+                    or any(not r['complete'] or r['passing']!=r['fields'] for r in rows)):
+                raise ValueError('Incomplete matched observed-field RD curve')
+            x=[_number(r,'rms_percent_D0') for r in rows]
+            y=[_number(r,'bits_per_observed_position') for r in rows]
+            shipped=method=='selector-balanced'
+            ax.plot(x,y,marker=marker,ms=7.2 if shipped else 3.2,
+                    markerfacecolor='white' if shipped else color,
+                    markeredgewidth=1.0 if shipped else .6,
+                    linestyle='--' if shipped else '-',lw=1.45 if shipped else 1.1,
+                    color=color,label=label,zorder=5 if shipped else 2)
+            counts['growfields/'+transport+'/'+method]=len(rows)
+        ax.set_title('GrowFields · '+transport,fontweight='bold',loc='left')
+    for ax,dataset,title in zip(axes[1],('cloth','dt4d'),('Cloth','DT4D')):
+        methods=('native-bitplanes','hrtc','mdz','selector-four')
         for method in methods:
             rows=sorted([r for r in evidence['rd']['points'] if r['dataset']==dataset and r['method']==method and r['transport']=='plain'],key=lambda r:r['ceiling'])
             if len(rows)!=5 or any(not r['complete'] or r['passing']!=r['fields'] for r in rows):
                 raise ValueError('Incomplete RD curve')
             x=[_number(r,'rms_percent_D0') for r in rows]; y=[_number(r,'bits_per_observed_position') for r in rows]
-            ax.plot(x,y,'o-',ms=3,lw=1.3,color=COLORS[method],label=LABELS[method])
+            shipped=method=='selector-four'
+            ax.plot(x,y,marker='*' if shipped else 'o',ms=7.2 if shipped else 3,
+                    markerfacecolor='white' if shipped else COLORS[method],
+                    linestyle='--' if shipped else '-',lw=1.45 if shipped else 1.1,
+                    color=COLORS[method],label='★ Shipped selector' if shipped else LABELS[method],
+                    zorder=5 if shipped else 2)
             counts[dataset+'/'+method]=len(rows)
-        ax.set_title(title,fontweight='bold',loc='left');ax.set_xlabel('Actual RMS (% D0)')
+        ax.set_title(title,fontweight='bold',loc='left')
+    for ax in axes.flat:
+        ax.set_xlabel('Actual RMS (% D0)')
         ax.grid(alpha=.18);ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(4))
         ax.ticklabel_format(axis='x',style='plain',useOffset=False)
-        ax.legend(loc='upper right',frameon=False,fontsize=5.8,handlelength=1.3,handletextpad=.4)
-    axes[0].set_ylabel('Complete bits / observed XYZ')
+        ax.legend(loc='upper right',frameon=False,fontsize=6.4,handlelength=1.3,handletextpad=.4)
+    for ax in axes[:,0]:ax.set_ylabel('Complete bits / observed XYZ')
     out.mkdir(parents=True,exist_ok=True)
     for ext in ('pdf','svg','png'):
         metadata={'Creator':'Trajectory Encoder Agent cookbook','CreationDate':None,'ModDate':None} if ext=='pdf' else {'Date':None} if ext=='svg' else {'Software':'Trajectory Encoder Agent cookbook'}

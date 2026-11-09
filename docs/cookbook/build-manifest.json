@@ -121,6 +121,16 @@
       "title": "Explicit allocation experiments"
     },
     {
+      "anchor": "observed-field",
+      "level": 2,
+      "title": "Recipes: select a codec with births and retirement"
+    },
+    {
+      "anchor": "engineering-validation-on-the-complete-growfields-bake",
+      "level": 3,
+      "title": "Engineering validation on the complete GrowFields bake"
+    },
+    {
       "anchor": "archive-decoding",
       "level": 2,
       "title": "Recipes: decode, compact and preserve identity"
@@ -361,6 +371,36 @@
         "visible_samples": 2532020
       }
     ],
+    "observed": [
+      {
+        "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+        "candidate": null,
+        "case_id": "observed-selector-plain",
+        "complete_bytes": 138915,
+        "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+        "max_error": 0.4999882129245536,
+        "objective": "plain",
+        "rms_error": 0.2667512200571361,
+        "selected": "native-temporal",
+        "sourcefree_decode_median_seconds": 0.10283018462359905,
+        "status": "pass",
+        "verified_encode_seconds": 9.697594305034727
+      },
+      {
+        "archive_sha256": "40c4e0121fb1a99bd0f42e4a726ccf0233777bb0eca6699545cbb17af5a9dcd1",
+        "candidate": null,
+        "case_id": "observed-selector-compact",
+        "complete_bytes": 114260,
+        "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+        "max_error": 0.4999882129245536,
+        "objective": "compact",
+        "rms_error": 0.2667512200571361,
+        "selected": "native-grouped-motion",
+        "sourcefree_decode_median_seconds": 0.10608938289806247,
+        "status": "pass",
+        "verified_encode_seconds": 9.765606487169862
+      }
+    ],
     "shared": [
       {
         "bits_per_observed_position": 35.44347721914884,
@@ -504,6 +544,8 @@
   },
   "inputs": {
     "docs/benchmarks/matched-three-dataset/summary.json": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
+    "docs/benchmarks/observed-field-rd/summary.json": "ef6b244a50b1b04eaeba38da798899626121e582978ab260cb48fc2b3c4fdf23",
+    "docs/benchmarks/observed-field/summary.json": "8ef4b37623fe3c4d389562e5473ae64fd2515d5328cf6cb300adf200ee2c6558",
     "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
     "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
     "docs/cookbook/assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
@@ -514,14 +556,14 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "7377e8c9f6ba0e4d3bf360d6361dbe0c8dd49eb838315478f4ba98dcba0f583c",
+    "docs/cookbook/report.md": "af3577af95e67a4f2f288d5ad522edeb1c3bad133119aff2b00c2780fadc40a4",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
-    "pyproject.toml": "10bd070bf2bca1ee2c18d99addf96894f3038286c76418e4407612186d9bea90",
-    "scripts/build_cookbook.py": "8328c240792b8cb208dfd1bf647ead591b20216374b0096f622097a9cd4d8191"
+    "pyproject.toml": "4bdf022537773aab55c13f0ee997c5aa30ba1d16ec1be5d6d68f4a5db92a284c",
+    "scripts/build_cookbook.py": "46acfbd0d06af9ebc07593508955944d3b79bce5d830473ac870821d382cbc10"
   },
   "latex": {
     "overfull_boxes": [],
-    "pages": 19,
+    "pages": 23,
     "passes": 2,
     "requested": true
   },
@@ -531,8 +573,14 @@
     "#ref-hrtc",
     "#ref-spop",
     "#evidence",
+    "../benchmarks/observed-field/points.csv",
+    "../benchmarks/observed-field/summary.json",
+    "../benchmarks/observed-field/metadata-evidence.zip",
     "../../benchmarks/reference_drivers/README.md",
     "../demos/cloth/mdz-hybrids/attribution.md",
+    "../benchmarks/observed-field-rd/points.csv",
+    "../benchmarks/observed-field-rd/summary.json",
+    "../benchmarks/observed-field-rd/metadata-evidence.zip",
     "../benchmarks/rd-three/rd-points.csv",
     "../evidence.md",
     "../history/narrative-snapshot.zip",
@@ -570,18 +618,18 @@
     "assets/math-c016a525580c.svg": "fae432556da99ead692371de90a8cdd9c1f0bfea82b90d5afe64a22ff78d44b6",
     "assets/math-cbed41d9422d.svg": "0ee21f38c08bef49ac881950fa6cb83da309f85696748aacb05390de746d36d6",
     "assets/math-f72981dfde51.svg": "eec07d847d2e925976acff114d37da3003cc1b6f5e5c921dc3af9a5fb51e7bbd",
-    "assets/rd-overview.pdf": "585f87eebc89b8afebab952504c664c659cd6981dd3ad6d293eb9dce306d02d8",
-    "assets/rd-overview.png": "51207ebd8f34a556ffa3e4aa0898e68b1111da4e4a54b899d5b9e89d080bec21",
-    "assets/rd-overview.svg": "780dc639626be3a3b1bde0d82a30db673f6bede0a04358a83f0d40894e41916d",
+    "assets/rd-overview.pdf": "c3f56ab35b6fdf3769154529ef8f582d5da4e4312a4d7d470c8090b7680a6d15",
+    "assets/rd-overview.png": "701970795b330587aaefb840565d117accb945e01b6a1e63d565e099636c7cbe",
+    "assets/rd-overview.svg": "13c0d9536abb8917f254f2a3c9480377e8bd9a3f529b2b0536eba8679d67c73e",
     "assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
     "assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
     "assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "c643b998545e0a406e1fb71e341ad933f65292a2d3f899b1542b5b0643af9f09",
-    "report.pdf": "63aecffa3a7e17ae1a05c08d905db6248a08d507bf89c43d356b5cf05d7d622b",
-    "report.tex": "06313493ad20e3afbfa8f4ff5a64b1bdcfad7b454749e98ea0a6b1d78877f634"
+    "report.html": "fd316ba78bb94aaf08dc59ec96bcde1bdb3205b493bbf523b709afd4ec4c2a4e",
+    "report.pdf": "1ee552e582cfbac3d358407c245ccd8a10c3cc5c001f5f81a43d9e1791a71618",
+    "report.tex": "800afa6d43fccc7d46358b12a3539563e36209c2cd9872bf617bce0d8466bb26"
   },
   "rd_curve_point_counts": {
     "cloth/hrtc": 5,
@@ -592,9 +640,12 @@
     "dt4d/mdz": 5,
     "dt4d/native-bitplanes": 5,
     "dt4d/selector-four": 5,
-    "growfields/hrtc": 5,
-    "growfields/mdz": 5,
-    "growfields/temporal": 5
+    "growfields/compact/hrtc": 5,
+    "growfields/compact/native-temporal": 5,
+    "growfields/compact/selector-balanced": 5,
+    "growfields/plain/hrtc": 5,
+    "growfields/plain/native-temporal": 5,
+    "growfields/plain/selector-balanced": 5
   },
   "rebuild_note": "Timestamps excluded. Same-source toolchain rebuilds should be byte identical; runtime/resource QA is recorded separately.",
   "schema": 1,

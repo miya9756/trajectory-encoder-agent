@@ -9,17 +9,18 @@ For a first use, choose the workflow from the data rather than from a codec name
 
 | Your input or goal | Start here | Main distinction |
 | --- | --- | --- |
-| Points with births, gaps or many track rows | Generic streaming workflow | A bounded pilot proposes a method; final batches receive full audits. |
+| Bounded XYZ points with births, retirement or gaps | Observed-field portfolio | Complete native and optional MDZ/HRTC candidates retain exact visibility and identity. |
+| Larger point fields or 2D data | Generic streaming workflow | A bounded pilot proposes a method; final batches receive full audits. |
 | A complete small fixed-topology mesh | Native mesh workflow | Every original vertex/frame and the triangles remain in scope. |
 | Complete float32 meshes and an installed MDZ binary | Optional four-member MDZ selector | Direct MDZ, lattice, Morton and combined archives compete. |
 | A long fixed-topology sequence or random frame access | Indexed sequence workflow | Independent temporal blocks preserve the original global clock. |
 | Read an existing supported bounded archive | Common archive decoder | It reconstructs stored data without refitting or original positions. |
 
-**Current recommendation.** Keep the generic native profiles for ordinary point fields and visibility gaps. For the tested complete mesh fields, the optional MDZ compositions give the strongest measured storage results. Keep the new shared-temporal-knot method experimental: its held-out test missed the predeclared practical size/cost target at all three error ceilings. A smaller knot count is not the objective; complete decodable bytes are.
+**Current recommendation.** Use the bounded observed-field portfolio when births, retirement or gaps must be supported across native codecs and optional MDZ/HRTC candidates. Keep the generic native streaming profiles for larger point fields and 2D data. For the tested complete mesh fields, the optional MDZ compositions give the strongest measured storage results. Keep the new shared-temporal-knot method experimental: its held-out test missed the predeclared practical size/cost target at all three error ceilings. A smaller knot count is not the objective; complete decodable bytes are.
 
 The word *agentic* describes the inspect, propose, measure, select and verify workflow. The shipped selector is deterministic software. An external coding agent can drive its interfaces, but an LLM is not part of the numerical decoder or a requirement for reproducibility. A finite measured search does not establish an optimum over all possible encoders.
 
-The handbook separates four statements that are easy to mix up: a method can preserve all observations, meet a maximum error, reduce bytes, and be fast enough for the application. Each statement needs its own evidence. The [evidence index](../evidence.md) points to preserved machine-readable measurements and source snapshots; no new compression measurements are introduced here.
+The handbook separates four statements that are easy to mix up: a method can preserve all observations, meet a maximum error, reduce bytes, and be fast enough for the application. Each statement needs its own evidence. The [evidence index](../evidence.md) points to the machine-readable measurements, exact source snapshots and independent reviews behind each cohort.
 
 <a id="data-contract"></a>
 ## Data, fidelity and complete storage
@@ -250,6 +251,57 @@ Use `method="dp-mixed"` in the native packet call for the additive byte-DAG allo
 
 The separate `trajectory_codec.shared_temporal.encode(X, times, epsilon, policy="entropy", group_size=32, max_work_bytes=256 << 20, threads=1)` returns `(field_blob, evidence)`. Use `policy="additive"` for its retained K-best seed control; `decode(field_blob, ...)` returns the typed native record. This experimental API accepts fully observed XYZ float32/64 arrays only, up to 8,192 rows and 512 frames, with groups at most 32 and K at most 8. Defaults use `max_span=16`, `quantization_ratio=0.5`, `k_paths=8`, a library wall deadline of 88 seconds, 20 million candidate fits and one billion conservative sample visits. The frozen held-out protocol raises the declared sample-visit cap to two billion before measurement; it keeps all other fixed search settings and the hard process supervisor. These caps include reconstruction refits. Shape admission does not guarantee a request fits work, fit-count or wall limits. `pack_mesh(field_blob, faces, ...)` and `decode_mesh(...)` provide the explicit topology wrapper. It is not automatically added to native or MDZ default searches.
 
+<a id="observed-field"></a>
+## Recipes: select a codec with births and retirement
+
+Births and retirement are visibility events, not permission to remove trajectories. A row may become visible late, retire early, appear for one sample, remain entirely hidden or contain several disjoint observed runs. The observed-field portfolio retains every original row and timestamp, exact visibility, source position dtype, integer track IDs and optional organ labels. Hidden coordinates reconstruct as NaN. It never connects gaps by invented observations.
+
+The bounded complete-field selector compares native delta, temporal, grouped and affine candidates with optional direct MDZ/HRTC and group-local MDZ spatial compositions. The `quick`, `balanced` and `thorough` profiles contain four, ten and twelve named candidates. Their shared static policy definitions drive execution and capability discovery. A missing author executable or an incompatible float64 source is recorded as an ineligible candidate; the source is never narrowed to float32. A failed numerical trial records no winning partial size. A whole-action timeout leaves an explicitly incomplete plan and supplies no certified winner.
+
+```bash
+python -m trajectory_agent capabilities --scope observed-field
+python -m trajectory_agent.observed compress tracks.npy \
+  --times times.npy --valid visible.npy --track-ids ids.npy \
+  --organ-labels organ_ids.npy --epsilon 0.5 --profile balanced \
+  --decoder mdz=/absolute/path/to/mdz_transport \
+  --decoder hrtc=/absolute/path/to/hrtc_binary_io \
+  --objective plain --memory-mib 768 --work-mib 256 \
+  --cpu-seconds 120 --wall-seconds 120 --output-dir observed.run
+trajectory-archive decode observed.run/archive.trc \
+  --decoder mdz=/absolute/path/to/mdz_transport \
+  --decoder hrtc=/absolute/path/to/hrtc_binary_io \
+  --output-dir decoded-observed
+```
+
+`trajectory-field compress` is the installed equivalent. Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.
+
+Publication creates one fresh directory containing the complete archive, decision and summary only after acceptance and input-identity checks. Decoding uses the registered bounded archive interface. The native streaming file decoder and browser bundle parsers remain separate interfaces.
+
+The default objective counts each complete plain archive. Explicit `--objective compact` compares every complete candidate after the same lossless envelope, including all framing. It does not wrap only the plain winner or reuse inner-byte dominance bounds. Stable byte ties keep the earlier configured candidate. Candidate encoding, fresh decoding, full original-source acceptance and the retained incumbent share one workspace and cumulative deadline.
+
+The portfolio's logical MDZ policy is `adp-safe`. It selects the existing `adp-batch10` mode for the whole field when any author-eligible visibility run has 11-18 frames, and otherwise retains `adp-full`. Exact raw fallback groups are excluded from this decision. Both requested and effective profiles are recorded. This avoids an out-of-range adaptive probe in the pinned author implementation without changing its executable or numerical kernels. Explicit full-mode encoding requests on affected inputs reject before invoking the author program; old recorded archives remain decodable. Spatial archives use an explicit version-2 kind that stores the effective inner profile and policy.
+
+MDZ spatial candidates group rows by identical contiguous observed intervals. Within each fully observed group they may apply Morton ordering, a serialized-and-decoded lattice predictor, or both; corrections are coded by the unchanged author core. A row can have different local permutations in separate runs. Exact small/singleton-group fallbacks remain in scope. Models, permutations, routes, masks, labels and fallback samples all count in storage. Models are never fitted by filling missing source coordinates, and no triangle topology is fabricated. Every accepted output still faces the original-time source-dtype Euclidean audit.
+
+This interface deliberately bounds a complete XYZ field to at most 8,192 rows, 4,096 frames and 1,048,576 track-time slots, with at most 256 MiB declared work. Optional author transports additionally bound visibility groups and routes. Those are admission ceilings, not a promise that every shape/profile fits the budget. Use the generic native streaming workflow for larger fields; whole-field selection does not establish million-trajectory throughput.
+
+### Engineering validation on the complete GrowFields bake
+
+The guarded-policy run compares all ten balanced candidates separately, then runs the actual selector for plain and compact objectives. All twelve cases pass at a maximum Euclidean error ceiling of 0.5 source units, retaining all 2,981 rows, 97 timestamps and 236,045 observed positions, including the late-born 13-frame group. Original signed labels, uint32 row IDs and visibility are exact. This known bake primarily tests births; synthetic contract tests additionally cover retirement, repeated gaps, singleton and entirely hidden rows.
+
+<!-- generated:table:observed:start -->
+
+| Objective / chosen member | Bytes | Max L2 | RMS | E (s) | D (s) |
+| --- | --- | --- | --- | --- | --- |
+| Plain / temporal | 138915 | 0.499988 | 0.266751 | 9.698 | 0.103 |
+| Compact / grouped motion | 114260 | 0.499988 | 0.266751 | 9.766 | 0.106 |
+
+<!-- generated:table:observed:end -->
+
+E measures the complete selection plus fresh common decoding and independent acceptance. D is the median of three source-free replays after one warm decode, with original arrays loaded only afterward. Imports, input/hash I/O and the common tiny native warmup are outside E but inside the hard action budget. This is a separate engineering timing/identity cohort from the historical table: labels retain their original signed dtype, and MDZ uses the guarded policy. Do not pool the timings or compare inner bytes with complete envelopes. The compact winner is selected by measuring every framed candidate; framing only the plain winner would yield 115,154 bytes instead of 114,260.
+
+Every phase uses one CPU/thread, a 256 MiB declared workspace, 768 MiB worker address space and 120 CPU/wall seconds; an optional serial author child has its own 768 MiB cap. The study also has a 600-second wall limit and a 2 GiB monitored disk cap. Source identities and executable hashes are frozen before measurement and rechecked afterward. See [all twelve points](../benchmarks/observed-field/points.csv), [the summary](../benchmarks/observed-field/summary.json) and [portable receipts and measured source](../benchmarks/observed-field/metadata-evidence.zip). This validates compatibility and complete-byte selection on this bake, rather than establishing unseen-data generalization or optimality over every encoder.
+
 <a id="archive-decoding"></a>
 ## Recipes: decode, compact and preserve identity
 
@@ -398,7 +450,7 @@ The native packet contexts and author whole-field contexts differ. Original cloc
 
 ### Rate versus actual distortion
 
-The RD extension covers a finite five-ceiling grid for every declared method: 12 mesh policies and 13 GrowFields candidates. The x-axis uses observation-weighted actual RMS normalized by each field's initial diagonal; the rate uses complete bits per observed XYZ vector:
+The historical RD extension covers a finite five-ceiling grid for every declared method: 12 mesh policies and 13 GrowFields candidates. The current GrowFields panels instead use the shipped ten-candidate observed-field selector, with native temporal and HRTC comparators taken from each same-objective live search. Plain and compact envelopes have separate panels. The x-axis uses observation-weighted actual RMS normalized by each field's initial diagonal; the rate uses complete bits per observed XYZ vector:
 
 ```math
 D_{\mathrm{RMS}}=100\sqrt{\frac{\sum_i n_i(\mathrm{RMS}_i/D_{0,i})^2}{\sum_i n_i}}.
@@ -406,13 +458,21 @@ D_{\mathrm{RMS}}=100\sqrt{\frac{\sum_i n_i(\mathrm{RMS}_i/D_{0,i})^2}{\sum_i n_i
 
 <!-- generated:figure:rd:start -->
 
-![Selected measured RD curves. Each point uses complete archive bytes and actual observation-weighted RMS; the full preserved grid remains available separately.](assets/rd-overview.svg)
+![Measured RD curves with the shipped selectors marked by hollow stars. GrowFields plain and compact panels use matched candidates from the same live searches; stars remain visible when selector and baseline points coincide. Cloth and DT4D retain their original measured curves.](assets/rd-overview.svg)
 
 <!-- generated:figure:rd:end -->
 
-The compact overview selects a few named families for readability; the [full RD CSV](../benchmarks/rd-three/rd-points.csv) preserves all 250 aggregate points, including the separate GrowFields envelope comparison. Straight segments join measured points in ceiling order. They do not invent intermediate outputs or a continuous optimal frontier. Zero-error lossless points stay at zero. Missing complete-field cases cannot contribute partial winning rates.
+The GrowFields panels show five maximum-error ceilings: 0.125, 0.25, 0.5, 1 and 2 source units. Hollow stars mark the actual shipped selector. A star can overlap a comparator when the selector chooses that candidate; coincident points remain visibly marked. Selection minimizes complete bytes among accepted candidates at the requested ceiling. It does not minimize rate at a fixed attained RMS, so the selected curve need not form the lower envelope on this actual-RMS axis.
 
-The three mesh anchors retain their original timing cohort; two added mesh ceilings and the fresh five-point GrowFields curve have one encode per case. Do not pool those timings into a new speed claim. GrowFields catalogue minima are post-hoc comparisons, not a deployed thirteen-way selector. The mesh selector's most frequent branch is Morton+MDZ in 28/60 field/bound choices, a plurality; these branches contain no temporal-knot DP.
+The half-unit plain/compact selector results are reused from the preceding guarded validation after exact implementation, input, binary and framing identity checks. The other four ceilings receive new live searches and source-free winner replays. Same-request comparators use the current native representation and original signed labels, avoiding an artificial selection gain against older representations. See [all matched RD points](../benchmarks/observed-field-rd/points.csv), [every candidate and decision](../benchmarks/observed-field-rd/summary.json) and [portable receipts and measured source](../benchmarks/observed-field-rd/metadata-evidence.zip). The two measured cohorts retain their own timing identities.
+
+On this bake, plain selection chooses native temporal at 0.125, 0.25 and 0.5 units, then HRTC at 1 and 2 units. Compact selection chooses grouped motion at the three tighter ceilings, then native temporal at the two looser ceilings. These are actual finite-portfolio decisions, including all ten complete candidates per request. The eight new searches take 112.16 seconds for the whole bounded study; the two reused anchors retain their earlier timings. Peak measured individual-process RSS is 406.24 MiB, within the unchanged process/work budgets.
+
+The current figure omits the historical GrowFields MDZ curve. That observed transport used full-mode adaptive selection on a 13-frame visibility group, which exposes the pinned author's short-run probe issue. Its reconstruction audits passed, but those encoder results are retained as diagnostics rather than current performance evidence. Original CSV, source snapshots and archives are preserved. The new selector uses the guarded MDZ policy. The whole-field cloth and DT4D curves use longer complete fields and retain their original measured points.
+
+The overview selects a few named families for readability; the [historical full RD CSV](../benchmarks/rd-three/rd-points.csv) preserves all 250 aggregate points, including the older GrowFields envelope comparison. The new GrowFields CSV is separate. Straight segments join measured points in ceiling order. They do not invent intermediate outputs or a continuous optimal frontier. Zero-error lossless points stay at zero. Missing complete-field cases cannot contribute partial winning rates.
+
+The three mesh anchors retain their original timing cohort; two added mesh ceilings and historical GrowFields extensions have one encode per case. Do not pool those timings into a new speed claim. Historical thirteen-member GrowFields catalogue minima remain post-hoc comparisons; the new starred curves measure the shipped ten-member selector. The mesh selector's most frequent branch is Morton+MDZ in 28/60 field/bound choices, a plurality; these branches contain no temporal-knot DP.
 
 ### What the controlled allocation studies show
 

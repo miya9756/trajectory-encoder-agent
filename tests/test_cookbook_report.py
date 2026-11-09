@@ -27,6 +27,7 @@ class CookbookReportTests(unittest.TestCase):
     def test_generated_values_match_complete_source_rows(self):
         self.assertEqual(len(self.selected['matched']),6)
         self.assertEqual(len(self.selected['shared']),6)
+        self.assertEqual(len(self.selected['observed']),2)
         self.assertIn('5.001',self.tables['shared'])
         self.assertIn('1.312',self.tables['shared'])
         for r in self.selected['matched']:
@@ -73,8 +74,8 @@ class CookbookReportTests(unittest.TestCase):
         self.assertEqual(tex.count('\\[\n'),self.source.count('```math'))
         for anchor in B.ANCHORS:
             self.assertIn('\\hypertarget{'+anchor+'}',tex)
-        self.assertEqual(tex.count('\\begin{tabular}'),5)
-        self.assertEqual(tex.count('\\begin{minipage}'),5)
+        self.assertEqual(tex.count('\\begin{tabular}'),6)
+        self.assertEqual(tex.count('\\begin{minipage}'),6)
         self.assertNotIn('{{table:',tex)
         self.assertIn('\\pdfinfoomitdate=1',tex)
 
@@ -115,6 +116,15 @@ class CookbookReportTests(unittest.TestCase):
         self.assertNotIn('src="http',page)
         self.assertIn('data:image/svg+xml;base64,',page)
         self.assertNotIn('ANCHOR-COOKBOOK-',page)
+
+    def test_rd_manifest_includes_both_shipped_growfields_objectives(self):
+        manifest=json.loads((ROOT/'docs/cookbook/build-manifest.json').read_text())
+        counts=manifest['rd_curve_point_counts']
+        for transport in ('plain','compact'):
+            for method in ('native-temporal','hrtc','selector-balanced'):
+                self.assertEqual(counts['growfields/'+transport+'/'+method],5)
+        self.assertEqual(len(counts),14)
+        self.assertTrue(all(count==5 for count in counts.values()))
 
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "status": "primary-cohort-retained-as-diagnostic; affected MDZ encoding paths not approved for shipping",
+  "primary_protocol_sha256": "dc54a7181afa81be5f88f64a9090020771b0ca5c636e7d50090184ae18a18607",
+  "original_metadata_witness_review_sha256": "7ed54cefbb2af617ce164a743b01a464ef07881d0fdb69f9d577528141c86b31",
+  "adaptive_probe_review_sha256": "8b588c3250205423662cddf34439362fb6ff3a5a7a5606bf0e03f71a48e2e851",
+  "scope": "Post-run static source inspection discovered active out-of-bounds adaptive testing on the13-frame visibility group. This addendum changes interpretation, never original measurement bytes.",
+  "facts_preserved": [
+    "12acceptedarchives and24normalE/D witnesses still match their own hashes.",
+    "Recorded fresh complete-source distortion/identity/clock/coverage audits pass.",
+    "Each plain/compact selector is the exact minimum within its own actual ledger.",
+    "Recorded source/resource/timing bindings remain intact."
+  ],
+  "shipping_and_claim_limit": "Do not classify affected adp-full short-group encodes or their live searches as validated production performance merely because their final decoded fields passed. Preserve diagnostic records and implement a clearly versioned safe input/policy guard before future use.",
+  "independently_confirmed_unsafe_full_lengths": [
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "length19_is_safe": true,
+  "unaffected_retained_native_and_HRTC_witnesses": "Their numerical cores did not use the affected MDZ probe. Their recorded archive sizes/error audits remain factual; new selector execution timing under a changed safe policy still needs new measurement.",
+  "new_measurement_policy": "A guard/profile/source change is a new planned cohort with new source/protocol identities. Do not retry or replace primary cases or selectively retain an improved result."
+}

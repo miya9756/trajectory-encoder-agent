@@ -1,0 +1,171 @@
+{
+  "members": {
+    "aggregate_observed_rd.py": {
+      "bytes": 15640,
+      "sha256": "4ac06e5b3d619d2a6acec9176ba7484fcb68657caec1a0b012251919152a49c9"
+    },
+    "final-tree-review.json": {
+      "bytes": 668,
+      "sha256": "cdb4f3f4af7238f6752b8c646b2f445d2f4e42ea2211dcc57cf513a143f18e00"
+    },
+    "install_rd.py": {
+      "bytes": 2836,
+      "sha256": "48d496aa8d19031c0d8f608290d557609f21590897d9ef34b545dddec6a48b05"
+    },
+    "make_observed_rd_plan.py": {
+      "bytes": 7427,
+      "sha256": "275df355ba707a856c0789fedfbcd48458b364aeb7c52b59f527afc97883e963"
+    },
+    "measurement-preflight.json": {
+      "bytes": 1661,
+      "sha256": "d640a9e1bac9fe87f3a5059effaec79654d897857d1e8dc1be0cd6be124aa30d"
+    },
+    "observed-input-audit.json": {
+      "bytes": 6172,
+      "sha256": "f6622a33cac2077bc1ff9d57c453a25f213a3cadb68b8b5eabd47ab9d0346cdd"
+    },
+    "observed-rd-aggregate-resources.txt": {
+      "bytes": 764,
+      "sha256": "272c7e56885d8bbe51e45088f058af3206d3c1a613df52183d7cc7bf05b9a7bb"
+    },
+    "observed-rd-aggregate.log": {
+      "bytes": 246,
+      "sha256": "5acb60cb8a48498eae59a2cf137a3c7a70eb41953296c3273ef8e2cd37ffb429"
+    },
+    "observed-rd-dry-run.json": {
+      "bytes": 1661,
+      "sha256": "d640a9e1bac9fe87f3a5059effaec79654d897857d1e8dc1be0cd6be124aa30d"
+    },
+    "observed-rd-freeze.json": {
+      "bytes": 15808,
+      "sha256": "58b0ab97ea22264fcf6650b4892ad050c1fb12e5d63674796b21b03625768186"
+    },
+    "observed-rd-harness-tests-before-fixture-extension.log": {
+      "bytes": 3558,
+      "sha256": "1537ef4f9fc75417e3a634bcf8823f41fbc2ed3520e353b6aa1bd828066ae954"
+    },
+    "observed-rd-harness-tests.log": {
+      "bytes": 2627,
+      "sha256": "8c934c11ef466bf74d143d89c541fcc30a22e2394361d43d60b7e48d95f31ba2"
+    },
+    "observed-rd-independent-review.json": {
+      "bytes": 4733,
+      "sha256": "2a751bccaa6e5fd9f32399ae1e20aba505da7b6a335cb5965476ab0f9b5393e2"
+    },
+    "observed-rd-independent-review.log": {
+      "bytes": 1166,
+      "sha256": "51d8939f93b9fba85ee269d88f3ed4e9b668be1fd5559b2dc278ba46f2505789"
+    },
+    "observed-rd-plan.json": {
+      "bytes": 29538,
+      "sha256": "a8153bc839533d835028f121b9c52cd0dd551bdfeab59ee37af00f9ed8dc5995"
+    },
+    "observed-rd-prepare-resources.txt": {
+      "bytes": 786,
+      "sha256": "d0b2c4b68f41e8020d6af14a056f3abb42a431924ec8d2dfd8c0d78071d6384b"
+    },
+    "observed-rd-prepare.log": {
+      "bytes": 249,
+      "sha256": "34489a7163ccb1817064ba23f0a191db63671f45b72f08bc1081737456c274a4"
+    },
+    "observed-rd-public-independent-review.json": {
+      "bytes": 1816,
+      "sha256": "740e96d3d40b7f0ba9b7740fb798209929a6f20ec6916149b015bbbcc8276542"
+    },
+    "observed-rd-public-independent-review.log": {
+      "bytes": 893,
+      "sha256": "354a3d8fe78966a51e743c683838866b0ce6d15217f0d657cbfa7cdca20f3d06"
+    },
+    "observed-rd-public-review-initial-origin-name.log": {
+      "bytes": 601,
+      "sha256": "c336a697cf4d8a5a3fa658a25e58b4e6668567f13b28ee6e6095450ab2e4f0f2"
+    },
+    "observed_rd.py": {
+      "bytes": 24452,
+      "sha256": "b2d2945afabac26f82992ec875232f0782613100826c0bdd2f51588a76357eec"
+    },
+    "observed_rd_worker.py": {
+      "bytes": 15609,
+      "sha256": "c3e877f63d51b948c3645ae974a76e687b51c815dbe97be194aeb63c8f392527"
+    },
+    "package_validation.py": {
+      "bytes": 1544,
+      "sha256": "cd3be698fac8d02385d35ab3cd3a3acd1a925cf44fc35303db41bdbd9666c725"
+    },
+    "prepared-rd-independent-review.json": {
+      "bytes": 1232,
+      "sha256": "761d9130aa8473ad8b0b18f408d8a28906fc667a2be097ccd800756179367f15"
+    },
+    "prepared-rd-review-initial-zip-shape.log": {
+      "bytes": 394,
+      "sha256": "843a498dc97c22adde477808c270782f15d02c756014b869268de760ff982902"
+    },
+    "prepared-rd-review.log": {
+      "bytes": 1162,
+      "sha256": "b7d534feba455b4494de78565c4870ff27920b2f7e81f01c614c7776b26c83a6"
+    },
+    "rd-primary-run.log": {
+      "bytes": 100,
+      "sha256": "682cb099ecf76f9a04555208686817f3c46ca0c1464f3972b46ddaed02136d65"
+    },
+    "report-build.log": {
+      "bytes": 52,
+      "sha256": "dc5f3ab278d6589c942fceaff0219f34303f0e9315d467fd5bf250ff2e4c3d5c"
+    },
+    "report-portable.log": {
+      "bytes": 52,
+      "sha256": "dc5f3ab278d6589c942fceaff0219f34303f0e9315d467fd5bf250ff2e4c3d5c"
+    },
+    "report-qa.json": {
+      "bytes": 824,
+      "sha256": "0c0381df042a1db4fbdb4162d9959ea226329ed38c02008c90ef19c9d952cd5c"
+    },
+    "report-qa.log": {
+      "bytes": 529,
+      "sha256": "554d88e994de5ff2feab75d899e5d2881769fdcd83d9a5a3d2fdc0e3363c2760"
+    },
+    "report-render.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "report-tests.log": {
+      "bytes": 2081,
+      "sha256": "face5135f1278e2c44dde4375d38ee5bebf00e3a91d9caa3ef029d62d098ac8e"
+    },
+    "report-text.txt": {
+      "bytes": 81064,
+      "sha256": "9d557e736c70e9690272608f2cca324608f7d5c6616b3306b66730be6f173a92"
+    },
+    "review_observed_rd_results.py": {
+      "bytes": 7474,
+      "sha256": "813090e0f190590abbaa27214b500bc1f4c4894c7b68d1623e162479a81a0594"
+    },
+    "review_prepared_rd.py": {
+      "bytes": 6433,
+      "sha256": "101fb2c7b08d0c046c65b25a9d3410cefdead777ce59f28b64d968505c165095"
+    },
+    "review_published_observed_rd.py": {
+      "bytes": 6795,
+      "sha256": "90844aa55446085474ae6f04f0ca40e4f681091c60925bbb09c7aa4443c33218"
+    },
+    "review_tree.py": {
+      "bytes": 3078,
+      "sha256": "8f6924d5c856ba679288704133e4faf21195bdd5b7b4b9a55092d1fc5b00e9f9"
+    },
+    "test_observed_rd_harness.py": {
+      "bytes": 7584,
+      "sha256": "b3f7c58889f73733ce9410193c15fa017b8c756d1d5ed537491004a2415fd6da"
+    },
+    "verify_report.py": {
+      "bytes": 3284,
+      "sha256": "5da3adb42a432aabd49b01e6f33f39c5a9833f6fb7dcfa24b56129982022c5fb"
+    }
+  },
+  "metadata_only": true,
+  "numerical_fits": 0,
+  "original_arrays_loaded": 0,
+  "schema": 1,
+  "scope": "Detached RD plan, measurement harness, preparation/test/audit and documentation QA receipts. Measured raw study and source are in docs/benchmarks/observed-field-rd/metadata-evidence.zip; originalhalf-unitcohort is retained separately.",
+  "zip_bytes": 97060,
+  "zip_sha256": "9c444e6429c5aecbb53ed0a1956e0ded843caae308b93d6544c62a3e2ac7a7fd"
+}

@@ -10,6 +10,7 @@ import json,math,tempfile,time
 from pathlib import Path
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
 from trajectory_common.reference_transport import mesh_identity
+from trajectory_common.mdz_policy import unsafe_full_probe
 _runtime = ReferenceRuntime(ReferencePolicy('MDZ'))
 _Budget = _runtime.budget
 _binary = _runtime.binary
@@ -106,6 +107,8 @@ def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUT
     budget=_Budget(wall_seconds);max_work_bytes=_work(max_work_bytes)
     clock,faces,own=_inputs(X,times,triangles,epsilon,max_work_bytes)
     if profile not in PROFILES:raise ValueError("Unknown frozen MDZ profile")
+    if profile=='adp-full' and unsafe_full_probe(X.shape[1]):
+        raise ValueError('MDZ adp-full has an unsafe adaptive probe on11..18 frames; use adp-batch10')
     if not isinstance(author_commit,str) or len(author_commit)!=40 or any(c not in "0123456789abcdef" for c in author_commit):raise ValueError("Expected pinned MDZ author commit")
     binary,digest=_binary(binary);epsilon=float(epsilon);scalar=math.nextafter(epsilon/math.sqrt(3),0.)
     if scalar<=0:raise ValueError("epsilon too small for scalar bound")

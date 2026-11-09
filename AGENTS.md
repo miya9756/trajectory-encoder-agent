@@ -11,7 +11,7 @@ python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 ```
 
-Use the cookbook's [recipes](docs/cookbook/report.md#recipes) for generic observed points and fully visible fixed-topology meshes. These scopes and their profiles are distinct. Long sequences use [indexed temporal blocks](docs/cookbook/report.md#mesh-sequences). Optional author engines require their pinned decoder dependencies. Follow the [extension recipe](docs/cookbook/report.md#extension) when changing a codec or route.
+Use the cookbook's [observed-field recipe](docs/cookbook/report.md#observed-field) to compare native and optional author codecs on bounded XYZ fields with births, retirement or gaps. Discover `--scope observed-field`; all original identities and observations remain in scope. Use the [recipes](docs/cookbook/report.md#recipes) for larger native streaming point fields and fully visible fixed-topology meshes. These scopes and their profiles are distinct. Long sequences use [indexed temporal blocks](docs/cookbook/report.md#mesh-sequences). Optional author engines require their pinned decoder dependencies. Follow the [extension recipe](docs/cookbook/report.md#extension) when changing a codec or route.
 
 ## Preserve acceptance and evidence
 

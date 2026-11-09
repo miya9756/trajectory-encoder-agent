@@ -1,0 +1,499 @@
+{
+  "aggregation_behavior": {
+    "geometry_decodes": 0,
+    "metadata_only": true,
+    "new_fits": 0,
+    "original_arrays_read": 0
+  },
+  "all_cases_passed": true,
+  "disk_bytes": 7980335,
+  "elapsed_study_seconds": 73.26582403900102,
+  "exact_cross_case_identity": {
+    "organ_labels": {
+      "dtype": "<i4",
+      "sha256": "c92a1cc1bd51624277c2effc8fc5ed215e12791880754384b8a77c6741edbd92",
+      "shape": [
+        2981
+      ]
+    },
+    "times": {
+      "dtype": "<f8",
+      "sha256": "bc0c7882795ec15f3c1adfa14935f1d2f53535d8e92ced04be48b73f90dd0cb0",
+      "shape": [
+        97
+      ]
+    },
+    "track_ids": {
+      "dtype": "<u4",
+      "sha256": "96ab229565bc8073f6fab4a35703e5c2d3f08f25f0231c1ada19816eb6338666",
+      "shape": [
+        2981
+      ]
+    },
+    "valid": {
+      "dtype": "|b1",
+      "sha256": "36a2475a90b39e7d756d3c809cf5de4f22bb0d97555b03eba4faa76470cf9e8f",
+      "shape": [
+        2981,
+        97
+      ]
+    }
+  },
+  "executed_decode_phases": 12,
+  "executed_encode_phases": 12,
+  "expected_cases": 12,
+  "failed_or_incomplete_cases": 0,
+  "guarded_mdz_policy": {
+    "expected_physical_profile_for_this_bake": "adp-batch10",
+    "guard": "Reject explicit unsafe full-mode calls before invoking author; preserve legacy decoding.",
+    "logical_profile": "adp-safe",
+    "reason": "Original third visibility group has512rows and13frames. This correctness fix was specified before new measurements; input/error/coverage/resource/case grid unchanged.",
+    "selection": "Use existing adp-batch10 for the entire field if any author-eligible contiguous visibility group has11..18frames; otherwise existing adp-full. Exact raw groups do not participate. Actual per-field physical profile is stored in archive metadata and reported in metrics.",
+    "spatial_kind": "observed-mdz-spatial-reference-v2",
+    "spatial_policy": "fieldwide-safe-adaptive-mdz-v1",
+    "vendor_binary_changed": false
+  },
+  "input_audit_sha256": "f6622a33cac2077bc1ff9d57c453a25f213a3cadb68b8b5eabd47ab9d0346cdd",
+  "live_ledgers": [
+    {
+      "accepted_members": 10,
+      "all_comparable_plain_archives_equal": true,
+      "compact_private_packet_scope": null,
+      "complete_bytes": 138915,
+      "objective": "plain",
+      "stable_minimum_verified": true,
+      "standalone_plain_parity": [
+        {
+          "candidate": "native-delta",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 286262,
+          "standalone_complete_bytes": 286262
+        },
+        {
+          "candidate": "native-temporal",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 138915,
+          "standalone_complete_bytes": 138915
+        },
+        {
+          "candidate": "native-grouped-motion",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 157628,
+          "standalone_complete_bytes": 157628
+        },
+        {
+          "candidate": "native-grouped-plas",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 160097,
+          "standalone_complete_bytes": 160097
+        },
+        {
+          "candidate": "native-affine",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 184343,
+          "standalone_complete_bytes": 184343
+        },
+        {
+          "candidate": "mdz",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 226570,
+          "standalone_complete_bytes": 226570
+        },
+        {
+          "candidate": "mdz-morton",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 204058,
+          "standalone_complete_bytes": 204058
+        },
+        {
+          "candidate": "mdz-lattice",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 252192,
+          "standalone_complete_bytes": 252192
+        },
+        {
+          "candidate": "mdz-morton-lattice",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 235859,
+          "standalone_complete_bytes": 235859
+        },
+        {
+          "candidate": "hrtc",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 141180,
+          "standalone_complete_bytes": 141180
+        }
+      ],
+      "status": "pass",
+      "total_members": 10,
+      "winner": "native-temporal"
+    },
+    {
+      "accepted_members": 10,
+      "all_comparable_plain_archives_equal": true,
+      "compact_private_packet_scope": "Private compact members are represented by the source-bound measured ledger; only the returned winner has an outer archive file.",
+      "complete_bytes": 114260,
+      "objective": "compact",
+      "stable_minimum_verified": true,
+      "standalone_plain_parity": [
+        {
+          "candidate": "native-delta",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 286262,
+          "standalone_complete_bytes": 286262
+        },
+        {
+          "candidate": "native-temporal",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 138915,
+          "standalone_complete_bytes": 138915
+        },
+        {
+          "candidate": "native-grouped-motion",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 157628,
+          "standalone_complete_bytes": 157628
+        },
+        {
+          "candidate": "native-grouped-plas",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 160097,
+          "standalone_complete_bytes": 160097
+        },
+        {
+          "candidate": "native-affine",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 184343,
+          "standalone_complete_bytes": 184343
+        },
+        {
+          "candidate": "mdz",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 226570,
+          "standalone_complete_bytes": 226570
+        },
+        {
+          "candidate": "mdz-morton",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 204058,
+          "standalone_complete_bytes": 204058
+        },
+        {
+          "candidate": "mdz-lattice",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 252192,
+          "standalone_complete_bytes": 252192
+        },
+        {
+          "candidate": "mdz-morton-lattice",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 235859,
+          "standalone_complete_bytes": 235859
+        },
+        {
+          "candidate": "hrtc",
+          "plain_archive_sha256_equal": true,
+          "plain_bytes_equal": true,
+          "recorded_live_plain_bytes": 141180,
+          "standalone_complete_bytes": 141180
+        }
+      ],
+      "status": "pass",
+      "total_members": 10,
+      "winner": "native-grouped-motion"
+    }
+  ],
+  "maximum_measured_individual_rss_mib": 378.70703125,
+  "measured_source_zip_sha256": "a1f32cd62f7abbe3c3464f0b5ab15fa48c0133bb147c62c8086cf7ee2a1717cb",
+  "metadata_bundle": {
+    "bytes": 707225,
+    "entries": 148,
+    "path": "metadata-evidence.zip",
+    "sha256": "8ae65fff5567d2142790a070da738df7e463eb63943b88fce15e26967df9c65e"
+  },
+  "passing_cases": 12,
+  "phase_cpu_seconds_sum": 65.77930899999998,
+  "plan_sha256": "0b124d852a25bfb6adc2236a56989e070862c7168a2d43dc1ea467c11cd93f1e",
+  "points": [
+    {
+      "archive_sha256": "b7787e357450b817e7f053e36d3d7066935c0dc7935e1e424884ee8a0699e86c",
+      "candidate": "native-delta",
+      "case_id": "native-delta",
+      "complete_bytes": 286262,
+      "decoded_sha256": "3ba17f3de218220465ad8156c9ebd55098177a33a25884e99b0bf854c99db11d",
+      "max_error": 0.47055821440641254,
+      "objective": "plain",
+      "rms_error": 0.27433331265765587,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.029342301189899445,
+      "status": "pass",
+      "verified_encode_seconds": 0.29758520796895027
+    },
+    {
+      "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+      "candidate": "native-temporal",
+      "case_id": "native-temporal",
+      "complete_bytes": 138915,
+      "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+      "max_error": 0.4999882129245536,
+      "objective": "plain",
+      "rms_error": 0.2667512200571361,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.10050642117857933,
+      "status": "pass",
+      "verified_encode_seconds": 3.091717189643532
+    },
+    {
+      "archive_sha256": "0836805b93c0c0a6e93edb3d0254f363af65e4b3dea9888f1247d9d2e3707d16",
+      "candidate": "native-grouped-motion",
+      "case_id": "native-grouped-motion",
+      "complete_bytes": 157628,
+      "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+      "max_error": 0.4999882129245536,
+      "objective": "plain",
+      "rms_error": 0.2667512200571361,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.10396713297814131,
+      "status": "pass",
+      "verified_encode_seconds": 0.9405986350029707
+    },
+    {
+      "archive_sha256": "780690d3be11c531e4d07be5ff900f68b401fef1eb6daeab4445d6786a4b3734",
+      "candidate": "native-grouped-plas",
+      "case_id": "native-grouped-plas",
+      "complete_bytes": 160097,
+      "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+      "max_error": 0.4999882129245536,
+      "objective": "plain",
+      "rms_error": 0.2667512200571361,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.1027868390083313,
+      "status": "pass",
+      "verified_encode_seconds": 1.0409664413891733
+    },
+    {
+      "archive_sha256": "9cf1bb434f4f9e1beda40e35c81af9fdf40d9093731effa57236083e13647ff0",
+      "candidate": "native-affine",
+      "case_id": "native-affine",
+      "complete_bytes": 184343,
+      "decoded_sha256": "8aab5f0cc553e0daacdc5b7a6d2d39b1a0f3043ada1eabf8d4822289c6167535",
+      "max_error": 0.4749743197268373,
+      "objective": "plain",
+      "rms_error": 0.2512946913710931,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.05983606539666653,
+      "status": "pass",
+      "verified_encode_seconds": 1.5546514578163624
+    },
+    {
+      "archive_sha256": "62085e4bf13573b5c6d8f53387d281e4a642bfd14606ad18bb9b446c2468255b",
+      "candidate": "mdz",
+      "case_id": "mdz",
+      "complete_bytes": 226570,
+      "decoded_sha256": "cc1811e66c14498c363ba3c0e4ead53a3fa099cc4d83a10a879ac29ddda11aa8",
+      "max_error": 0.4962384776910441,
+      "objective": "plain",
+      "rms_error": 0.286968267527731,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.21193275740370154,
+      "status": "pass",
+      "verified_encode_seconds": 1.4411022919230163
+    },
+    {
+      "archive_sha256": "4e3a471a1775d8275fb7b9c88a5b875199589bbb788130be27674e176cdf7f21",
+      "candidate": "mdz-morton",
+      "case_id": "mdz-morton",
+      "complete_bytes": 204058,
+      "decoded_sha256": "7d4d3a4bebe5dc55722cdc3ddcfbd1c2c7782610fb90e3c8da0f2275dd6052d7",
+      "max_error": 0.4962384776910441,
+      "objective": "plain",
+      "rms_error": 0.2874968718981216,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.2697739130817354,
+      "status": "pass",
+      "verified_encode_seconds": 1.5711870132945478
+    },
+    {
+      "archive_sha256": "be7de2930cef512f9fd84e5f27f9dca3ca1e5bc8841c1c42692dd46f078fb61c",
+      "candidate": "mdz-lattice",
+      "case_id": "mdz-lattice",
+      "complete_bytes": 252192,
+      "decoded_sha256": "c21f91ab6a8a8b0db7de56c52d9648d90f002c4e602f16e259d7223ca7b7c845",
+      "max_error": 0.49402084229672427,
+      "objective": "plain",
+      "rms_error": 0.283581598799081,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.27802595403045416,
+      "status": "pass",
+      "verified_encode_seconds": 1.5165850231423974
+    },
+    {
+      "archive_sha256": "91f3b79fbe8c44771510ec8089e93077f6dbef149d4909b86779a82683f12a30",
+      "candidate": "mdz-morton-lattice",
+      "case_id": "mdz-morton-lattice",
+      "complete_bytes": 235859,
+      "decoded_sha256": "32f1f729ed0af0cb0adac8e6821ce1206c3a0d10d1c0ddf52cab152918ab3e9c",
+      "max_error": 0.4940164286375676,
+      "objective": "plain",
+      "rms_error": 0.28393714836083184,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.28327143378555775,
+      "status": "pass",
+      "verified_encode_seconds": 1.5701364525593817
+    },
+    {
+      "archive_sha256": "c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c",
+      "candidate": "hrtc",
+      "case_id": "hrtc",
+      "complete_bytes": 141180,
+      "decoded_sha256": "c19eb4b93e53724098def048e32553a06df2a9968a0ee0b72fea5505c49ad062",
+      "max_error": 0.44690474588499546,
+      "objective": "plain",
+      "rms_error": 0.24940906633828067,
+      "selected": null,
+      "sourcefree_decode_median_seconds": 0.12081810273230076,
+      "status": "pass",
+      "verified_encode_seconds": 0.6709362156689167
+    },
+    {
+      "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+      "candidate": null,
+      "case_id": "observed-selector-plain",
+      "complete_bytes": 138915,
+      "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+      "max_error": 0.4999882129245536,
+      "objective": "plain",
+      "rms_error": 0.2667512200571361,
+      "selected": "native-temporal",
+      "sourcefree_decode_median_seconds": 0.10283018462359905,
+      "status": "pass",
+      "verified_encode_seconds": 9.697594305034727
+    },
+    {
+      "archive_sha256": "40c4e0121fb1a99bd0f42e4a726ccf0233777bb0eca6699545cbb17af5a9dcd1",
+      "candidate": null,
+      "case_id": "observed-selector-compact",
+      "complete_bytes": 114260,
+      "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+      "max_error": 0.4999882129245536,
+      "objective": "compact",
+      "rms_error": 0.2667512200571361,
+      "selected": "native-grouped-motion",
+      "sourcefree_decode_median_seconds": 0.10608938289806247,
+      "status": "pass",
+      "verified_encode_seconds": 9.765606487169862
+    }
+  ],
+  "previous_diagnostic_cohort": {
+    "interpretation": "Retain all prior witnesses unchanged as reconstruction/contract diagnostics; MDZ encodes and selectors used an unsupported full-mode short-run probe and are not shipping performance evidence.",
+    "plan_sha256": "b85947d37c3e530b42cc24ed643e01c79b967e7fbe954412aa0a851e778c6798",
+    "protocol_sha256": "dc54a7181afa81be5f88f64a9090020771b0ca5c636e7d50090184ae18a18607"
+  },
+  "protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+  "schema": 1,
+  "scope": "Previously known model bake, signed original labels; distinct identity/timing cohort from historical uint32-label studies. Existing safe batch10 profile selected fieldwide because an eligible13-frame birth group makes full adaptive probing unsafe. Vendor executable unchanged. Earlier unsafe-full cohort is diagnostic only. Same maximum0.5L2 ceiling; attained RMS differs. End-to-end adapter/process/format costs, not intrinsic author-core speed.",
+  "source": {
+    "cohort": "Previously benchmarked local GrowFields model bake; preserve original signed labels. Historical studies used canonical uint32 labels, so new complete packets/timings are a distinct source/identity cohort.",
+    "dtype": "<f4",
+    "epsilon": 0.5,
+    "organ_labels_dtype": "<i4",
+    "organ_labels_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/organ_ids.npy",
+    "positions_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/X.npy",
+    "preserve_all_rows_frames_observations": true,
+    "shape": [
+      2981,
+      97,
+      3
+    ],
+    "times_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/times.npy",
+    "topology": null,
+    "track_ids": "original row indices 0..2980 as explicit <u4; no source ID file exists",
+    "valid_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/valid.npy",
+    "visible_positions": 236045
+  },
+  "source_inputs_binaries_unchanged": true,
+  "status": "complete",
+  "timing": "One verified public encode/selection plus independent common freshdecode/sourceaudit perE. D: oneuntimedwarm+median3 sourcefree replays; originalarraysloaded afterward. Imports/hash/input I/O/tinycommonwarm are outsideE but inside phase/study budgets.",
+  "title": "Observed-field selector: guarded MDZ on one known GrowFields bake",
+  "verified_physical_profiles": [
+    {
+      "candidate": "mdz",
+      "physical_profile": "adp-batch10",
+      "scope": "mdz"
+    },
+    {
+      "candidate": "mdz-morton",
+      "physical_profile": "adp-batch10",
+      "scope": "mdz-morton"
+    },
+    {
+      "candidate": "mdz-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "mdz-lattice"
+    },
+    {
+      "candidate": "mdz-morton-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "mdz-morton-lattice"
+    },
+    {
+      "candidate": "mdz",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-plain"
+    },
+    {
+      "candidate": "mdz-morton",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-plain"
+    },
+    {
+      "candidate": "mdz-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-plain"
+    },
+    {
+      "candidate": "mdz-morton-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-plain"
+    },
+    {
+      "candidate": "mdz",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-compact"
+    },
+    {
+      "candidate": "mdz-morton",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-compact"
+    },
+    {
+      "candidate": "mdz-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-compact"
+    },
+    {
+      "candidate": "mdz-morton-lattice",
+      "physical_profile": "adp-batch10",
+      "scope": "observed-selector-compact"
+    }
+  ]
+}

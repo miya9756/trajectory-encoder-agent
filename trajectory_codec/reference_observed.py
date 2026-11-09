@@ -30,6 +30,7 @@ import time
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.reference_transport import hexadecimal
 from trajectory_common.archive_registry import REFERENCE_MODULES
+from trajectory_common.mdz_policy import effective_profile, unsafe_full_probe
 
 DEFAULT_WORK_BYTES = 256 << 20
 MAX_STREAM_BYTES = 64 << 20
@@ -137,6 +138,27 @@ def _raw_group(rows, frames):
     return rows < 2 or frames < 2 or rows*frames < MIN_AUTHOR_SAMPLES
 
 
+def safe_mdz_profile(valid):
+    """Choose one existing MDZ profile for all authored intervals in a field.
+
+    Only groups actually sent to the author count. Exact fallback groups retain
+    their original samples and need no adaptive probe, including all-hidden
+    fields. This changes no author executable, grouping or packet format.
+    """
+    import numpy as np
+    if not isinstance(valid,np.ndarray) or valid.dtype!=np.bool_ or valid.ndim!=2:
+        raise ValueError('MDZ safety policy requires bounded original boolean visibility')
+    _runtime.shape([*valid.shape,3])
+    groups,_=_groups(valid)
+    return effective_profile(g['stop']-g['start'] for g in groups if g['storage']=='author')
+
+
+def _guard_mdz_profile(method,profile,groups):
+    if method=='mdz' and profile=='adp-full' and any(
+            g['storage']=='author' and unsafe_full_probe(g['stop']-g['start']) for g in groups):
+        raise ValueError('MDZ adp-full has an unsafe adaptive probe on eligible11..18-frame intervals; use adp-batch10')
+
+
 def _parameters(method, profile, epsilon, module, *, source_bound=None):
     scalar = math.nextafter(float(epsilon)/math.sqrt(3), 0.)
     if scalar <= 0:
@@ -159,6 +181,8 @@ def _native_group(X, method, profile, epsilon, module, binary, budget, stream_al
     """Invoke existing pinned native drivers; retain their original algorithms."""
     import numpy as np
     n, t, _ = X.shape
+    if method=='mdz' and profile=='adp-full' and unsafe_full_probe(t):
+        raise ValueError('MDZ adp-full has an unsafe adaptive probe on11..18 frames; use adp-batch10')
     bound = math.nextafter(max(1., float(np.max(np.abs(X.astype(np.float64))))), math.inf)
     p = _parameters(method, profile, epsilon, module, source_bound=bound if method == 'hrtc' else None)
     if method in ('hrtc', 'mixpiece') and sys.byteorder != 'little':
@@ -446,6 +470,9 @@ def encode_candidate(X, times, valid, epsilon, *, method, binary, profile,
     binary, digest = _runtime.binary(binary)
     dependencies = module._dependencies(binary) if method == 'mixpiece' else None
     groups, routes = _groups(mask)
+    # Preflight the COMPLETE interval family before starting even its first
+    # safe native command: a later short birth/retirement run cannot be hidden.
+    _guard_mdz_profile(method,profile,groups)
     side = dict(times=clock, valid=mask, track_ids=ids, routes=routes)
     if labels is not None:
         side['organ_labels'] = labels

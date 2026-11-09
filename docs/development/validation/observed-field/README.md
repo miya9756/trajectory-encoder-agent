@@ -1,0 +1,9 @@
+# Observed-field implementation validation
+
+Use the [canonical cookbook](../../../cookbook/report.md#observed-field) for the current method and commands. The [guarded study](../../../benchmarks/observed-field/summary.json) and its portable metadata/source ZIP contain the twelve measured cases. This directory is a validation index, not a second guide.
+
+`validation-metadata.zip` contains bounded test scripts, test logs, source/packet reviews, plan/freeze records, packaging checks and documentation QA. Consult `validation-manifest.json` for exact member hashes. The final guarded full suite has 982 distinct tests: 974 passes and eight optional-dependency skips. Smaller focused suites overlap and must not be added to this total. The documented CLI roundtrip is synthetic; its timing is not a dataset benchmark. Final wheel verification checks all 142 packaged Python source modules and lazy discovery without numerical or benchmark imports; the preserved earlier verification attempt used the wrong static-profile accessor and did not indicate a product failure.
+
+The first complete measurement is preserved byte-for-byte in `diagnostic-primary.zip`. Its original fidelity audits passed, but a subsequent static review identified the pinned MDZ full-adaptive short-run probe issue. `diagnostic-interpretation.json` withdraws affected encoding performance claims without rewriting that cohort. The final guarded source/protocol and safe measurement are separate. `historical-mdz-frame-scope.json` records the narrow audit of earlier saved cohorts.
+
+No original coordinate arrays, native/JIT caches, fitted geometry archives, author binaries or wheel payloads are included in this validation metadata directory. The safe benchmark's measured-source ZIP preserves the exact implementation and detached measurement harness used for its numbers.

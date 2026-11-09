@@ -2,8 +2,9 @@
 
 The numerical packets are the ordinary ``trajectory_codec.api`` formats. This
 layer frames their exact clock and visibility per batch, and stores explicit
-uint32 track IDs and organ labels once. It adds no geometry loss. The version-1
-bytes match the original GrowFields benchmark transport.
+integer track IDs and optional organ labels once. It adds no geometry loss.
+Legacy uint32 identities retain their version-1 bytes. A version-2 identity
+sidepacket preserves absent labels and other signed/unsigned integer dtypes.
 """
 from __future__ import annotations
 
@@ -31,9 +32,11 @@ def _budget(value):
 
 def _identity(track_ids, organ_labels, tracks):
     import numpy as np
-    if any(not isinstance(a, np.ndarray) or a.shape != (tracks,) or a.dtype != np.dtype('<u4')
-           for a in (track_ids, organ_labels)):
-        raise ValueError('Expected explicit original uint32 track IDs and organ labels')
+    arrays = (track_ids,) if organ_labels is None else (track_ids, organ_labels)
+    if any(not isinstance(a, np.ndarray) or a.shape != (tracks,)
+           or a.dtype.kind not in 'iu' or a.dtype.itemsize not in (1, 2, 4, 8) or not a.dtype.isnative
+           for a in arrays):
+        raise ValueError('Expected exact native-endian integer track IDs and optional integer organ labels')
     if len(np.unique(track_ids)) != tracks:
         raise ValueError('Original track IDs must be unique')
 
@@ -72,13 +75,27 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         raise MemoryError('Observed native dense output exceeds bounded scope')
     identity_blob = arrays['identity'].tobytes()
     ii, dd = mesh_archive._layout(identity_blob)
-    if (ii['metadata'] != {'schema': 1, 'kind': 'original-row-and-organ-identity'}
-            or set(dd) != {'track_ids', 'organ_labels'}
-            or any(s != (shape[0],) or d != np.dtype('<u4') or length != shape[0]*4
-                   for s, d, length in dd.values())):
-        raise ValueError('Malformed exact row/organ identity sidepacket')
-    identity, _ = container.unpack(identity_blob, max_bytes=shape[0]*8)
-    _identity(identity['track_ids'], identity['organ_labels'], shape[0])
+    identity_schema = meta.get('identity_schema', 1)
+    if type(identity_schema) is not int or identity_schema not in (1, 2):
+        raise ValueError('Unsupported observed identity schema')
+    if identity_schema == 1:
+        if (ii['metadata'] != {'schema': 1, 'kind': 'original-row-and-organ-identity'}
+                or set(dd) != {'track_ids', 'organ_labels'}
+                or any(s != (shape[0],) or d != np.dtype('<u4') or length != shape[0]*4
+                       for s, d, length in dd.values())):
+            raise ValueError('Malformed exact row/organ identity sidepacket')
+    else:
+        im = ii['metadata']
+        if (not isinstance(im, dict) or type(im.get('schema')) is not int or im['schema'] != 2
+                or im.get('kind') != 'original-observed-row-identity'
+                or type(im.get('organ_labels_present')) is not bool
+                or set(im) != {'schema', 'kind', 'organ_labels_present'}
+                or set(dd) != ({'track_ids', 'organ_labels'} if im['organ_labels_present'] else {'track_ids'})
+                or any(s != (shape[0],) or d.kind not in 'iu' or d.itemsize not in (1, 2, 4, 8)
+                       or length != shape[0]*d.itemsize for s, d, length in dd.values())):
+            raise ValueError('Malformed version-2 observed identity sidepacket')
+    identity, _ = container.unpack(identity_blob, max_bytes=shape[0]*16)
+    _identity(identity['track_ids'], identity.get('organ_labels'), shape[0])
     live = math.prod(shape)*dtype.itemsize*3 + math.prod(shape[:2])*2 + len(blob)*4 + (8 << 20)
     remaining = budget-live
     if remaining < 1 << 20:
@@ -118,10 +135,10 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         packets += 1
     if row != shape[0] or packets != (shape[0]+header['batch_tracks']-1)//header['batch_tracks']:
         raise ValueError('Observed native packet partition differs')
-    return ObservedRecord(positions, clock, valid, identity['track_ids'], identity['organ_labels'], meta)
+    return ObservedRecord(positions, clock, valid, identity['track_ids'], identity.get('organ_labels'), meta)
 
 
-def encode_candidate(X, times, valid, epsilon, *, method, track_ids, organ_labels,
+def encode_candidate(X, times, valid, epsilon, *, method, track_ids, organ_labels=None,
                      options=None, batch_tracks=128, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     """Encode and audit a complete bounded field without dropping observations."""
     import numpy as np
@@ -147,22 +164,34 @@ def encode_candidate(X, times, valid, epsilon, *, method, track_ids, organ_label
         raise MemoryError('Observed native framing leaves insufficient packet workspace')
     X, clock, mask = api._inputs(X, times, valid)
     _identity(track_ids, organ_labels, len(X))
-    remaining = budget-(X.nbytes*4 + mask.nbytes*4 + track_ids.nbytes + organ_labels.nbytes + (8 << 20))
+    remaining = budget-(X.nbytes*4 + mask.nbytes*4 + track_ids.nbytes + (0 if organ_labels is None else organ_labels.nbytes) + (8 << 20))
     if remaining < 1 << 20:
         raise MemoryError('Observed native framing leaves insufficient packet workspace')
     packets = [api.encode(X[first:first+batch_tracks], clock, mask[first:first+batch_tracks], epsilon,
                    method=method, threads=1, max_work_bytes=remaining, verify=True, **options)
                for first in range(0, len(X), batch_tracks)]
     native = mesh_archive.native_archive(packets, X.shape, X.dtype, batch_tracks, max_work_bytes=budget)
-    identity = container.pack(dict(track_ids=track_ids, organ_labels=organ_labels),
-        dict(schema=1, kind='original-row-and-organ-identity'), compression='zstd')
+    legacy_identity = (track_ids.dtype == np.dtype('<u4') and organ_labels is not None
+                       and organ_labels.dtype == np.dtype('<u4'))
+    identity_arrays = dict(track_ids=track_ids)
+    if organ_labels is not None:
+        identity_arrays['organ_labels'] = organ_labels
+    identity_metadata = (dict(schema=1, kind='original-row-and-organ-identity') if legacy_identity else
+                         dict(schema=2, kind='original-observed-row-identity',
+                              organ_labels_present=organ_labels is not None))
+    identity = container.pack(identity_arrays, identity_metadata, compression='zstd')
+    metadata = dict(schema=1, kind='observed-native', shape=list(X.shape),
+                    dtype=X.dtype.str, full_coverage=True)
+    if not legacy_identity:
+        metadata['identity_schema'] = 2
     blob = container.pack(dict(trajectories=np.frombuffer(native, dtype=np.uint8),
-        identity=np.frombuffer(identity, dtype=np.uint8)), dict(schema=1, kind='observed-native',
-        shape=list(X.shape), dtype=X.dtype.str, full_coverage=True), compression='none')
+        identity=np.frombuffer(identity, dtype=np.uint8)), metadata, compression='none')
     restored = decode_archive(blob, max_work_bytes=budget)
     if (restored.times.tobytes() != clock.tobytes() or not np.array_equal(restored.valid, mask)
-            or not np.array_equal(restored.track_ids, track_ids)
-            or not np.array_equal(restored.organ_labels, organ_labels)):
+            or restored.track_ids.dtype != track_ids.dtype or restored.track_ids.tobytes() != track_ids.tobytes()
+            or ((restored.organ_labels is None) != (organ_labels is None))
+            or (organ_labels is not None and (restored.organ_labels.dtype != organ_labels.dtype
+                or restored.organ_labels.tobytes() != organ_labels.tobytes()))):
         raise ValueError('Observed native archive changed original identities/visibility')
     quality = api.audit(X, restored.positions, mask, epsilon)
     if not quality['passed']:

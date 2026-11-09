@@ -14,8 +14,8 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 6
-SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence')
+CATALOGUE_VERSION = 7
+SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence', 'observed-field')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
 TOPOLOGY = ('none', 'fixed-triangles', 'changing')
@@ -512,6 +512,63 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
         'Original row identity is implicit and preserved; mesh framing additionally preserves lossless faces',
         'No global entropy-byte optimum, joint coefficient optimum or default selector promotion'],
     docs=['docs/cookbook/report.md#temporal-allocation'])
+
+# One static policy source serves both discovery and observed-field execution.
+from .observed_policies import PROFILES as OBSERVED_PROFILES, candidate_descriptions as observed_candidates
+
+_CARDS['observed-field/portfolio'] = dict(
+    id='observed-field/portfolio', name='visibility-aware field portfolio', kind='field-selector',
+    family='observed-native-and-author-portfolio', scope='observed-field', maturity='experimental',
+    contract_id=POINTS_CONTRACT, execution_scope='Complete bounded XYZ field including births, retirement and multiple visibility runs',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
+    selectable_in=[], entrypoint='trajectory_agent.observed:select_field_encoder',
+    decoder=dict(entrypoint='trajectory_agent.archive:decode_archive',external=False,source_required=False,
+                 optional_author_families=['mdz','hrtc'],identity='Exact dependency identities from the selected archive'),
+    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ and/or HRTC executable'],availability='not-probed'),
+    profiles=list(OBSERVED_PROFILES),profile_members={name:list(labels) for name,labels in OBSERVED_PROFILES.items()},
+    candidate_descriptions=observed_candidates(),
+    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
+                max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
+                max_candidates=12,default_wall_seconds=120),
+    options=dict(profile=dict(default='balanced',values=list(OBSERVED_PROFILES)),
+                 objective=dict(default='plain',values=['plain','compact']),batch_tracks=dict(default=128),
+                 strict_coverage=True,decoder_binaries='Trusted explicit mdz/hrtc paths; missing/incompatible candidates are recorded'),
+    objective='Smallest freshly source-audited complete available candidate; compact mode ranks every full envelope',
+    input_notes=['Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
+        'Missing IDs explicitly use original row indices; author candidates require original float32 XYZ',
+        'No gaps are filled, no observations removed, and no mesh faces fabricated',
+        'Whole-field bounded selection is distinct from the generic native streaming pilot',
+        'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win'],
+    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#data-contract'])
+
+_CARDS['reference/mdz-observed-spatial'] = dict(
+    id='reference/mdz-observed-spatial',name='observed MDZ spatial compositions',kind='experimental-composition',
+    family='observed-shared-motion-correction',scope='reference',maturity='experimental',contract_id=POINTS_CONTRACT,
+    supports=dict(dimensions=[3],dtypes=['float32'],visibility=['complete','gaps'],topology=['none']),
+    selectable_in=[],entrypoint='trajectory_codec.reference_observed_mdz:encode_candidate',
+    decoder=dict(entrypoint='trajectory_codec.reference_observed_mdz:decode_archive',external=True,source_required=False,
+                 identity='Exact pinned MDZ executable identity'),
+    dependencies=dict(python=['numpy','zstandard'],external=['pinned MDZ executable'],availability='not-probed'),
+    profiles=['morton','lattice','morton-lattice'],
+    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_work_bytes=256<<20,
+                max_groups=512,max_routes=65536,max_archive_bytes=64<<20,effective_wall_seconds=88),
+    options=dict(required=['binary','profile'],optional=['track_ids','organ_labels','model_storage','max_work_bytes','wall_seconds']),
+    objective='Group-local reversible ordering and decoded lattice prediction with authored MDZ corrections',
+    input_notes=['Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
+                 'Exact small-group fallbacks and all route/model/order/identity bytes count',
+                 'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
+                 'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory'],
+    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#references'])
+
+# Field selection is an explicit new scope; existing trajectory/mesh defaults
+# remain unchanged. Advertise each component's availability in that scope.
+for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:
+    _component = ('trajectory/' + _member['method'] if _member['engine'] == 'native' else
+                  'reference/mdz-observed-spatial' if _member['engine'] == 'mdz-spatial' else
+                  'reference/' + _member['family'])
+    _member['capability_id'] = _component
+    if 'observed-field/portfolio' not in _CARDS[_component]['selectable_in']:
+        _CARDS[_component]['selectable_in'].append('observed-field/portfolio')
 
 PROFILE_IDS = tuple(_PROFILE_MAP)
 CAPABILITY_IDS = tuple(_CARDS)

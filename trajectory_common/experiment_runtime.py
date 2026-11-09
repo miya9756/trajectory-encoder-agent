@@ -66,8 +66,12 @@ def record_worker_result(row, *, contract_id=MESH_CONTRACT, phase='trial', origi
     for key,value in worker_usage().items():row.setdefault(key,value)
     return attach_trial_result(row,contract_id=contract_id,origin=origin,phase=phase)
 
-def execute_worker(folder, *, root, worker_module, wall_seconds, scratch=None):
-    """One worker process group; returns observed exit/deadline/launch outcome."""
+def execute_worker(folder, *, root, worker_module, wall_seconds, scratch=None, monitor=None):
+    """One worker process group; optional bounded monitor shares its deadline.
+
+    Monitor exceptions kill the complete worker group before propagating.
+    Existing callers without a monitor retain the single blocking wait.
+    """
     folder=Path(folder);env=dict(os.environ)
     if scratch is not None:env['TMPDIR']=str(scratch)
     process=None;timed_out=False;launch_error=None
@@ -75,13 +79,25 @@ def execute_worker(folder, *, root, worker_module, wall_seconds, scratch=None):
         try:
             process=subprocess.Popen([sys.executable,'-m',worker_module,'--worker',str(folder/'request.json')],
                 cwd=root,env=env,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
-            process.wait(timeout=wall_seconds)
+            if monitor is None:
+                process.wait(timeout=wall_seconds)
+            else:
+                deadline=time.monotonic()+wall_seconds
+                while process.poll() is None:
+                    monitor()
+                    remaining=deadline-time.monotonic()
+                    if remaining<=0:
+                        raise subprocess.TimeoutExpired(process.args,wall_seconds)
+                    try:process.wait(timeout=min(.1,remaining))
+                    except subprocess.TimeoutExpired:
+                        if time.monotonic()>=deadline:raise
         except subprocess.TimeoutExpired:
             timed_out=True
             try:os.killpg(process.pid,signal.SIGKILL)
             except ProcessLookupError:pass
             process.wait()
         except OSError as error:
+            if monitor is not None and process is not None:raise
             launch_error=error
         finally:
             if process is not None:

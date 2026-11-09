@@ -44,12 +44,28 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 6)
+        self.assertEqual(result['catalogue_version'], 7)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
         self.assertEqual(detailed['author_commit'], '9a16ab0ea3af8f4d534634a51d51d65acb9fcb37')
         self.assertTrue(detailed['decoder']['external'])
+
+    def test_observed_portfolio_reuses_static_policies_and_declares_visibility(self):
+        from trajectory_common.observed_policies import PROFILES, candidate_descriptions
+        result=self.discovery('--scope','observed-field','--visibility','gaps')
+        self.assertEqual([x['id'] for x in result['capabilities']],['observed-field/portfolio'])
+        card=c.describe_capability('observed-field/portfolio')
+        self.assertEqual(card['profile_members'],{k:list(v) for k,v in PROFILES.items()})
+        self.assertEqual([x['label'] for x in card['candidate_descriptions']],[x['label'] for x in candidate_descriptions()])
+        self.assertEqual(len(PROFILES['balanced']),10)
+        self.assertEqual(card['options']['objective']['default'],'plain')
+        self.assertEqual(card['supports']['visibility'],['complete','gaps'])
+        self.assertEqual(card['limits']['max_track_time_slots'],1048576)
+        self.assertFalse(card['decoder']['source_required'])
+        self.assertEqual(c.describe_capability('reference/mdz-observed-spatial')['supports']['dtypes'],['float32'])
+        card['profile_members']['balanced'].clear()
+        self.assertEqual(len(c.describe_capability('observed-field/portfolio')['profile_members']['balanced']),10)
 
     def test_mdz_performance_options_preserve_mandatory_position_acceptance(self):
         direct = c.describe_capability('reference/mdz')
@@ -129,7 +145,7 @@ raise SystemExit(main(sys.argv[1:]))
         for card in c.list_capabilities(scope='reference') + c.list_capabilities(scope='pilot'):
             detail = c.describe_capability(card['id'])
             self.assertEqual(detail['default_profiles'], [])
-            self.assertEqual(detail['selectable_in'], [])
+            self.assertTrue(set(detail['selectable_in']).issubset({'observed-field/portfolio'}))
 
     def test_conservative_compatibility_filters_and_cli_profiles(self):
         self.assertEqual(c.list_capabilities(scope='reference', dtype='float64'), [])
