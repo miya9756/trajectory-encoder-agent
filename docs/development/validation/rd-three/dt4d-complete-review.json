@@ -1,0 +1,3804 @@
+{
+  "archive_payload_decompression": false,
+  "archives": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/000-mdz-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 646812,
+      "decoded_sha256": "1ba3bab0a59c8f065eb2c9db8b763a71e7961d20be3dbbcde5619c09238c1163",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "bc2fd3ac03c21f355d8daf9151a762347591694a473110435731ecb903f1653e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/002-hrtc-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 1240768,
+      "decoded_sha256": "da5bc5cd1427d0785413790e2963f1b940f4889f54d3f93fdddd65838b97e55b",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "6fa5bf09716510e65ebc6628103262792c8961f96be9cf8fe460ef10179b24e9"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/004-pfpl-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 957738,
+      "decoded_sha256": "4fdff487f292692de7182bc0c15ff2c93ad9f1ad2e76d5875bc61b3af6da2432",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "aee9ec7b3955584e63dfda761480014ebe9f08da80974741c6c893ec7acd196d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/006-sperr-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 760849,
+      "decoded_sha256": "92881d958bd9b22fb29ae0c2c17872405d49c69944df9f01f756f95694bb0f3b",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "32bbe63bd49d28ed2edb7d94a46f15bf9618d76a6079db84890ee0d38cfcc1b1"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/008-mixpiece-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 1880006,
+      "decoded_sha256": "a8953bc4584f7f3f3d153523afac5fc590d2a01ca4ae214999c4e5e26bf02340",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "662ba011a48b378aa00fd8bf8e06b9dcaa7c692546264c8b712011b4b0999b82"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/010-native-auto-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 1024685,
+      "decoded_sha256": "df3d1def52f12b4cb5b5d4794aa8c39a8fb114599f496a9f123fdd01be76e822",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "4771d1c20c7ea0a6450b5888eeba1fb7a442a30b39c8a6f86f7f1294f07d7d2b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/012-native-bitplanes-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 934085,
+      "decoded_sha256": "df3d1def52f12b4cb5b5d4794aa8c39a8fb114599f496a9f123fdd01be76e822",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "0588831894cb53388555cdbd8d9d128772d9ce2c5f1c8d6e1d1283bd6874e84e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/014-mdz-lattice-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 727164,
+      "decoded_sha256": "056a69a0e7230a4aaa12bd3257ab9716ff80af02f448958fc75ade0ab0abb1b4",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "4dff67f3d29e22ab23478e363c5806cccc5626f2dec27dc35353417e926e9b0b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/016-mdz-morton-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 536651,
+      "decoded_sha256": "260246e81d33b28d5d0b2386c1a7730db4310053872fe53a4214497968ff8e43",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "9a67d03ff4e72572350d1c76e14b8349edb71f4d7570c43dc503f5bdd78d81aa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/018-mdz-combined-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 610905,
+      "decoded_sha256": "b62c2418848afc56f0efc94cfb26b35603dd9e4030ad621dd1b3e75911b14c64",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "e477ac775278c20580d0a6576288f220891cb01a83a168efa73a1d5b74024f63"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/020-sperr-lattice-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 693956,
+      "decoded_sha256": "1e85d6189a0d86331232482e0f8293621011d35296669bbb2657d1df9d52046e",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "29fe2340dd464f7a735d6521db14e623ac108359d974ecdd9fdada30480a6418"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/022-selector-four-elephantLN0_act1-0.0002-encode/archive.bin": {
+      "bytes": 536651,
+      "decoded_sha256": "260246e81d33b28d5d0b2386c1a7730db4310053872fe53a4214497968ff8e43",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "9a67d03ff4e72572350d1c76e14b8349edb71f4d7570c43dc503f5bdd78d81aa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/024-hrtc-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 858355,
+      "decoded_sha256": "d5691299f33fd741813d9e7bd07b388bd9b120a912206e79e4153ff0a8e1b5cd",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "e0b463b20f6e6c925b71a3008b227b9f860bd59f079752f4440a72acee51aadd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/026-pfpl-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 720961,
+      "decoded_sha256": "865bd7d64564118c6fa842e465579c3da1c68ad79f6c67c66670dafe19419c6a",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "df2902c7c07772a798bd6f3775452f383e1363161292307d4f7cc341fbbc07bf"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/028-sperr-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 564958,
+      "decoded_sha256": "7bd454abd7af4fdffa5e6bbeb018b9da25ae0df09b8fb4fa4009208c2ee43fa4",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "27f7a32c291244bc930831f49cf1fbcb1a2830f63fe13d3e7b3380bac4afa121"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/030-mixpiece-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 1356484,
+      "decoded_sha256": "283eaca3dd8eceb781127a7abd4bb2b3002fddaf36a301f033267865f213a9d4",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "e6658a34142539cb4099c89ae391ea3d84a91c218a1da35ed5c728cab0d00de9"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/032-native-auto-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 754866,
+      "decoded_sha256": "5428fe6eb54c6bf3ef7c311fb81e4d220d68a58f768993b26e819685b9445ff1",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "cad014a9365c7057015d201c7e0bb852b4fe32055bf64f6aba104278c73db088"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/034-native-bitplanes-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 675786,
+      "decoded_sha256": "5428fe6eb54c6bf3ef7c311fb81e4d220d68a58f768993b26e819685b9445ff1",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "a7b8c40abfc2e9a40ae34e7b52b756a05f3dd1daf575e39a0fbfba76e723c288"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/036-mdz-lattice-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 511103,
+      "decoded_sha256": "5d7c08b4eb48927909608e7e1f21ffaec8a2e9f8b5452e43b0c9504644430200",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "95d647247e658ebd53611336e0edb49d044a16212b3753715d5f7532488f1dd0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/038-mdz-morton-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 352638,
+      "decoded_sha256": "0e0da661143becee4d074e302be6204d75e9da624771d1290a1014911cb9f14d",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "aec47c37c7aae9f8ab13fbc1dd4ff09fcb0a85983eff2de23d90888c295855d8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/040-mdz-combined-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 413776,
+      "decoded_sha256": "5905e1f0faaae5db0bebea64ddbc8988800ce95e666e36e3ffed673281cea130",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "c44a3248f1c835e58fa721d66629725a7d0eada73dc5c45d99d8459b8ec24f11"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/042-sperr-lattice-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 497810,
+      "decoded_sha256": "818acaf50ba161709b89484f8a955c8b584c88d037b2f8fbc072c911eee61233",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "8527a9878a9a9e319566ecffe2d149d0e66e18c1f6e69a16ee1695333b7cfde8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/044-selector-four-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 352638,
+      "decoded_sha256": "0e0da661143becee4d074e302be6204d75e9da624771d1290a1014911cb9f14d",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "aec47c37c7aae9f8ab13fbc1dd4ff09fcb0a85983eff2de23d90888c295855d8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/046-mdz-elephantLN0_act1-0.00075-encode/archive.bin": {
+      "bytes": 440956,
+      "decoded_sha256": "71f423087063b695e137bb7a069bf5233f7048a38c1c59e776a5b11680a91ab5",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "elephantLN0_act1",
+      "sha256": "bcceed93bfaec8be2fd1d5e7ff646b549d2454b728243f4ee67b7e228ab90277"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/048-selector-four-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 474351,
+      "decoded_sha256": "b75e0bf3b80b8e9ecf6be57cc77d579ea917ab1d2ff44b0350d3524b45b2bf51",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "f04c43043fb06c31f2a7a9771abd1f10a5ad0e1378630d27e526c0f168d50699"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/050-sperr-lattice-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 833648,
+      "decoded_sha256": "3c967c845570e41b76af5e08c140241a2bbd8a8103f3466c8ddbee88b2ee3dfb",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "1d2ac41d4c2f479615edc0d4d5fd3d29b705a28a49cbbb2affd1f27f0e5b6008"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/052-mdz-combined-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 609820,
+      "decoded_sha256": "24cf18836f2c157e71d4f25d6ac940cd9a6b2e4803e1a0fe8a2572d9fdd933c6",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "43873b4dc52f11c699315c8ecc029915ffbf234ecfc4d396caa3b09f8692fe67"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/054-mdz-morton-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 491433,
+      "decoded_sha256": "d8a2dafa58e272b9a58af5681ed4e61f763c25fe193369280cf5f25df0393844",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "83cade5f1b1659c94e9a72180cebfcb3c95a95cfaaef4bcc146e31d548defd78"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/056-mdz-lattice-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 593103,
+      "decoded_sha256": "8fb3e54fe609dc3398974f1ad7636fa031b7078541a0dd97b977fb77c5fa5103",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "003ce534117c2e5e1b5f073c75eef78f9be6ffe5e7e4a5456ce8eacbf2f323fc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/058-native-bitplanes-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 509435,
+      "decoded_sha256": "d611da26734a82bbca0ecabb1b549cc4f5876d760d870e182f2d7c1a3c939ea1",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "e8bd1a0164bbb7cf93a11fab7c302aa2a5c7959768f1e89f2cb7bfcc3b3d3a7b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/060-native-auto-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 552013,
+      "decoded_sha256": "d611da26734a82bbca0ecabb1b549cc4f5876d760d870e182f2d7c1a3c939ea1",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "21cc86ea8a0624e17251cdb69ba0e7c283a8b4974da5589dcb7b1ef870bde071"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/062-mixpiece-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 1382610,
+      "decoded_sha256": "ef3915f121fbeafab6db80d0ec4596289eb1ddfb362ef3102f6a5714e0427bc4",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "5ebfecfa5bc9964aa351cf433137d75aad047e6256fe95a467f98c26d8cf7443"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/064-sperr-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 822113,
+      "decoded_sha256": "b8bd642fa40f791080714a3ce4c410559c1ff2665763f5a857a73de14ec03a39",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "e880d70aef12b8162de6fdfb48cabd25af33b60450ffebf7fb572ad77609fd8d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/066-pfpl-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 1003149,
+      "decoded_sha256": "07261ec2f267d54e02009eec71dc1e75114b67552fdaed2edc14c291d00da902",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "9ddc163cb56007c00ff5c7783a1741567f3ce63545732d189d1cb70aba7d4d02"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/068-hrtc-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 859505,
+      "decoded_sha256": "ee6f5daa49025497023c0b0ef54cacf1c949c2e41a6bcefce9abd066907cc5fc",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "c75cb88f18752c4d333d028c8a2034bf9eda7f9c507032894547bf9ea734ac73"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/070-mdz-foxXAT_Lie-0.0002-encode/archive.bin": {
+      "bytes": 474351,
+      "decoded_sha256": "b75e0bf3b80b8e9ecf6be57cc77d579ea917ab1d2ff44b0350d3524b45b2bf51",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "f04c43043fb06c31f2a7a9771abd1f10a5ad0e1378630d27e526c0f168d50699"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/072-mdz-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 331451,
+      "decoded_sha256": "82e574b77d2b87e05983586285ca9962c2b451dac3d72c16cf05fca6b3f234b8",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "9cc1dc72d099baa7237ddce0f33964bdac3532e57d93e9d01943613b7fbee56d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/074-selector-four-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 331451,
+      "decoded_sha256": "82e574b77d2b87e05983586285ca9962c2b451dac3d72c16cf05fca6b3f234b8",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "9cc1dc72d099baa7237ddce0f33964bdac3532e57d93e9d01943613b7fbee56d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/076-sperr-lattice-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 592692,
+      "decoded_sha256": "9c5996a73ec38b093f9b60005f31809259fcac59399bc2be26b4b3bb8fe8e018",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "2d1a8b0af7f25e03e276d493843496befb65c03f71dc41358a98fea62b7332cd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/078-mdz-combined-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 414499,
+      "decoded_sha256": "0417f72267649a50425d10abeadf2251f44c26d89500ecdf8dce6784eedc8b3f",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "b69e0acddb4e346f00d0ee35b7470b85d306e2b31cbba158ae9f370f1ea2516a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/080-mdz-morton-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 384570,
+      "decoded_sha256": "bd08c4272ba434aa05be215a7e1ea7146a6a0193611e8feef46a2fcb5024ff03",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "3d468bcb0acc7ba6da301d2515722efe34203b74175429241a43e3d0ae33afcf"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/082-mdz-lattice-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 400885,
+      "decoded_sha256": "40ea30427b58a56ad1c58caa8857c2063e629bb076046051712dcb33425033d2",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "ec4109f0f7f2488de6efdb18a836ab1afd94581163cd95f0c9516e7427f5d166"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/084-native-bitplanes-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 433674,
+      "decoded_sha256": "9eb214a4f7fbaa69fc1eb16a5fba89fbc9abd057f1e26d326223b343d49b475e",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "ca304a2b157db5eceeef29dede7e44b4ef263659d8621b681230767f2935f28f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/086-native-auto-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 469540,
+      "decoded_sha256": "9eb214a4f7fbaa69fc1eb16a5fba89fbc9abd057f1e26d326223b343d49b475e",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "a0655302ccd178b1a5ab65dd00a519ad43e865bb5b0797a29f3f971cbfb2d0c3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/088-mixpiece-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 874203,
+      "decoded_sha256": "38d4029981f827894e06a02d7736576007ac466b754dce4b394faf624fb8382e",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "207dc23c26f9342c08febc92bbe8c7d7220a834daf20630bdf3bad21dad9e47b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/090-sperr-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 601191,
+      "decoded_sha256": "ad925c4cda3ae997e20765980a9318fddcc661c08a1c456540b958afe3dab8e6",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "c7c7b35d24799d3c11742f634e23c16d9550a403eacd91d7dffab9428b9e19e8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/092-pfpl-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 715021,
+      "decoded_sha256": "71eb74a694242881bcae65e550646fd7184d6a1171f037eb12a18281faf4b235",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "8e95fefa1fdeae074b287d1bbb756dd0efa397e6e864e48226caa15d0a9ab4c6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/094-hrtc-foxXAT_Lie-0.00075-encode/archive.bin": {
+      "bytes": 511151,
+      "decoded_sha256": "51fd0bcd806d85cfae888d96c713595eccbd0e511658c197481c9c309d1e4a2e",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "foxXAT_Lie",
+      "sha256": "b4d7764f4313db949e76ed6bb7b6990ce7cfc617b9b4a6ab709fce78225fbc13"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/096-mixpiece-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 183117,
+      "decoded_sha256": "b598124e93310c293d521f6878868e4b8a8403b055c2358b657d15668171f6a5",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "zebraBM_eat",
+      "sha256": "020b159d17a7963fe1b17978fe2185b95d35c17f2b6fac55af94e358c51b6bf5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/098-native-auto-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 172492,
+      "decoded_sha256": "ef69ac83efb518a087391b3500006bbbf37655822db6b6d80432f6ba22b689f9",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "zebraBM_eat",
+      "sha256": "b5760ea4536df85290af33df66d2e30aa338c58eeae7ccd727a1001f0d4ce777"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/100-native-bitplanes-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 169515,
+      "decoded_sha256": "ef69ac83efb518a087391b3500006bbbf37655822db6b6d80432f6ba22b689f9",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "zebraBM_eat",
+      "sha256": "86b5563ec9e79b70980c0f1b4866f4f71cd0f0dc85fff193150b6e4066be09c3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/102-mdz-lattice-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 226954,
+      "decoded_sha256": "434ddfde6d304edfdff07b5b22ff90767f00fe8f3c1f6348bbdd9eeb5be05cad",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "zebraBM_eat",
+      "sha256": "aeea2bc8fe264806e552a6b8ab70445454f3d69207e16bb716cca2c1736abeab"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/104-mdz-morton-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 176255,
+      "decoded_sha256": "d906c1f1118a066d73b878ac0943462c3b9dc78476315d815d99ee53077b1267",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "zebraBM_eat",
+      "sha256": "1a63cdad6f20ed748a213aa39730b9349d7a1676a1eeb4bacef739c1d52e0b7c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/106-mdz-combined-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 221039,
+      "decoded_sha256": "9479676cf1619b121190f6c0cbac57fb1afb50935f43d4ddc309b4d229fda1ce",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "zebraBM_eat",
+      "sha256": "11fe17617bf865bce844de54d03e8d12fddfdb75440f7856a1b8591b1c5cef27"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/108-sperr-lattice-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 219399,
+      "decoded_sha256": "6b15257a4277a0940b8bd09f6ef833b50cf5b7521ed836e01196ef14d3db8674",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "zebraBM_eat",
+      "sha256": "f3a24b718faed2fcbaf38adb3dfb2bdeb5e98b7ae91db313c48f39c5fd8db6a8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/110-selector-four-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 158904,
+      "decoded_sha256": "d906c1f1118a066d73b878ac0943462c3b9dc78476315d815d99ee53077b1267",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "zebraBM_eat",
+      "sha256": "4b4c441f877f2f7e80302ed7a9cef8c43eafd57313825125ed959d6b3cf963ca"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/112-mdz-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 158904,
+      "decoded_sha256": "d906c1f1118a066d73b878ac0943462c3b9dc78476315d815d99ee53077b1267",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "zebraBM_eat",
+      "sha256": "4b4c441f877f2f7e80302ed7a9cef8c43eafd57313825125ed959d6b3cf963ca"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/114-hrtc-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 145706,
+      "decoded_sha256": "f2f6729665d06e0b1669366c95738c7967ceb6fd605deb49936d7b23a804aa4c",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "zebraBM_eat",
+      "sha256": "01a569a91c63f81c03a9183d98172f4fa077fe47a92ad576e0d9a916982b1fba"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/116-pfpl-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 270022,
+      "decoded_sha256": "da0f24ee49523bf2e666433ff1f7507cd4c929107d38d49eeffd5d62b81f0711",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "zebraBM_eat",
+      "sha256": "ea642b7b1ebd85e50748013aaff95445b984d33c994f93a64063b3bb17b990a0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/118-sperr-zebraBM_eat-0.0002-encode/archive.bin": {
+      "bytes": 388724,
+      "decoded_sha256": "fc74efa240240e0d317dcf592a3ac826da2dc39448d63b4c848f2b23bb802ac0",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "zebraBM_eat",
+      "sha256": "953a67471a01de6a5564b68f4f30848b4fb99ce38cede42bb56be6fa57091e35"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/120-native-auto-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 152483,
+      "decoded_sha256": "f277a2cd9ab085649e5f76bdd91ad40935617723973cc75f94cf1fe9b6a2d1d9",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "zebraBM_eat",
+      "sha256": "267b8ed0d5070296b76f50709e9f5396e436056a95aac50f3967b0bb8f94e50e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/122-native-bitplanes-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 150001,
+      "decoded_sha256": "f277a2cd9ab085649e5f76bdd91ad40935617723973cc75f94cf1fe9b6a2d1d9",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "zebraBM_eat",
+      "sha256": "ba13deec1bbba48c3f9a46b0db0e040d6f03019d98c35eaa6a5923aa07cb867e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/124-mdz-lattice-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 151152,
+      "decoded_sha256": "46eece885d5afc32a4aa6b58890931e23389352a18a873c0a8b0a2667005f0e1",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "zebraBM_eat",
+      "sha256": "db65d9f9810ed027e7691faca9f0c76faf3fd165dd356c9f159d13dafbb76308"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/126-mdz-morton-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 140851,
+      "decoded_sha256": "22f0d89f20e8867854255d8fa02f042c655e88c223d5eb9245f17eada9d8fcf8",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "zebraBM_eat",
+      "sha256": "bc1fbbf4dba736b4a0a25cf03ef57946dbca32f206af2c0c32bfb907833af051"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/128-mdz-combined-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 167533,
+      "decoded_sha256": "3a044addc6679fc50116e92e97e728a94717881efe6a4ed7ab8a5501188a7efb",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "zebraBM_eat",
+      "sha256": "c024971dac2849a10653a05e3e5ca7dc6c9ffff430fe0891b5478ab85dbc943f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/130-sperr-lattice-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 163956,
+      "decoded_sha256": "20577422f83fa9f4c5fba49b23f7cb137663519af92137af477b070da43a44e4",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "zebraBM_eat",
+      "sha256": "5e45a84785489d211d7f593ee078b5ef9aa35ed94e353d6e598d2518181699e7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/132-selector-four-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 123005,
+      "decoded_sha256": "22f0d89f20e8867854255d8fa02f042c655e88c223d5eb9245f17eada9d8fcf8",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "zebraBM_eat",
+      "sha256": "d49c4ffe125b0754700b3c93d10232d3e0d2fe087771ba5ba5b0f9d3ac79645c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/134-mdz-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 123005,
+      "decoded_sha256": "22f0d89f20e8867854255d8fa02f042c655e88c223d5eb9245f17eada9d8fcf8",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "zebraBM_eat",
+      "sha256": "d49c4ffe125b0754700b3c93d10232d3e0d2fe087771ba5ba5b0f9d3ac79645c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/136-hrtc-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 111302,
+      "decoded_sha256": "8705defb92b669c02273dc52ba80e61b370746c265a65966c0f05cbe23acb019",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "zebraBM_eat",
+      "sha256": "c63d66109975d56a2499d7a0d844bfad7a4e2e11221ac9f5ee97036b7720c661"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/138-pfpl-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 197540,
+      "decoded_sha256": "9d95a10809f8f6c0631fffebc872b63af22ed1f086273a84a1e39ef1734b91fb",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "zebraBM_eat",
+      "sha256": "69c9720fb69afcf7ed662df52db3cade0de7a9e0ab17ebd8e5c4f15f413f9d2d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/140-sperr-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 314910,
+      "decoded_sha256": "96f42c2f1d835289984dcf4d786f05625f9f8d8dbac889d0fa1a3dc0c8944904",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "zebraBM_eat",
+      "sha256": "f55aef303a1d08f10d1402718f942eb8b364fb5311b59bc0cd0ff15b6a9b2d34"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/142-mixpiece-zebraBM_eat-0.00075-encode/archive.bin": {
+      "bytes": 127460,
+      "decoded_sha256": "bbe820ee1cc088534a48ddd4c926949bb47621ac176dd6da656e21b55bc87e6f",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "zebraBM_eat",
+      "sha256": "f64fe95fe7a20878614362a1faad5e86a1b20bb2054104a36480453d2b413437"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/144-sperr-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 1248245,
+      "decoded_sha256": "99392de3813520c61be51c5fe7938b22882ff87b85fee2bdeeeacc91cafa1c69",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "AJ_Snatch",
+      "sha256": "72e54bfa4d1006df4dca94c591cd83fc1b35fbb05c2bbc21ed0866de878afea0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/146-pfpl-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 1711675,
+      "decoded_sha256": "162cacd3882a537085862ddc69aaf6fd9a08ec42ea9808ba315f9e6189ba858a",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "AJ_Snatch",
+      "sha256": "1cb5c0e6549ca1bf65dcc8d199cdb9afdfea2c1d77c140edaf7ed6fdb8cf1f83"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/148-hrtc-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 2246351,
+      "decoded_sha256": "c82e8e2651e1ac3a243ad9168dfac6904bb6351af35291d74bdf0a406b82bb2c",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "AJ_Snatch",
+      "sha256": "d9304ea3404b99dc5721441039417382be08c8c14ec1e665e2b06ad9a35ecd83"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/150-mdz-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 868448,
+      "decoded_sha256": "f6a2a6a3c3925daeb14ab6a431c21d14a42e38d46cf26dcf30b85679a3a8bd77",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "AJ_Snatch",
+      "sha256": "b09285eb2c6043f98d3d9f7645c2e54a4054e5edf6e0eaffc05099215dcfaa23"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/152-selector-four-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 776337,
+      "decoded_sha256": "bff38f3a4664148bd371e205b3e29490a47a67510ccf601ac6be49eb4a100ff8",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "AJ_Snatch",
+      "sha256": "f8bbfb4246b69a0701412a06d05ca99bf04874d1ed619efb06d288a2d9f19172"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/154-sperr-lattice-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 1051133,
+      "decoded_sha256": "e53047d0eb78df5a1f379334d58d3b8c96448e91784cad4907427a6b28d04286",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "AJ_Snatch",
+      "sha256": "8161fe38f92e3f59a8b7cbe41d5de5e6f54724bdfe42696877b7839fe6718811"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/156-mdz-combined-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 870613,
+      "decoded_sha256": "0f2eed60df690a617a4adab4fd5886de8cb98f961b16d998ec751fcfbb3abcdf",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "AJ_Snatch",
+      "sha256": "991540f43f90717413a5e2702ab2fd4bc6198c29d7c2e2cba2bf1cca2dbfe7c1"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/158-mdz-morton-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 776337,
+      "decoded_sha256": "bff38f3a4664148bd371e205b3e29490a47a67510ccf601ac6be49eb4a100ff8",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "AJ_Snatch",
+      "sha256": "f8bbfb4246b69a0701412a06d05ca99bf04874d1ed619efb06d288a2d9f19172"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/160-mdz-lattice-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 970939,
+      "decoded_sha256": "105bd059d6203ee8bd66b3592f07656857e1aa9b7352e28f9cbaf423b9e54c74",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "AJ_Snatch",
+      "sha256": "8595186f30c3581f94fe390fa55df7e81ca678ed568bb13b5c76a81d40d63630"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/162-native-bitplanes-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 1475292,
+      "decoded_sha256": "cc118b088f78f6705197612fb4c09981adee1db370cc9a40e5598b2687ec90a4",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "AJ_Snatch",
+      "sha256": "648b77cc5d16ded19e092e02667e26532deab89f9d3fcbfdfb2e41d5eda27df3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/164-native-auto-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 1703272,
+      "decoded_sha256": "cc118b088f78f6705197612fb4c09981adee1db370cc9a40e5598b2687ec90a4",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "AJ_Snatch",
+      "sha256": "8a270dddda805ee28ecea587ac7aed755183810ae472e9c8f4372db4b07d2700"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/166-mixpiece-AJ_Snatch-0.0002-encode/archive.bin": {
+      "bytes": 3489375,
+      "decoded_sha256": "8ed9b0ed5a2598bc3f03a04dd436b2a3a02cded729abfdc7e3e65b0054dcebc9",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "AJ_Snatch",
+      "sha256": "62b5a6e10fc25ee67506c8083bcc83d82198c9481fc92db08d3b3372da1a11aa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/168-mixpiece-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 2272667,
+      "decoded_sha256": "dfc0f8cb7551aa955d81e8f6634c74ee114a408777adc1f47bd779f8ca2fe58d",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "AJ_Snatch",
+      "sha256": "b4c3a2ed2b8ed5c14472de7754def43d5771e361a9b4fec5f5ffcfcc1d40dc5d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/170-sperr-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 898635,
+      "decoded_sha256": "1557629e15dc3a71f6ae59b9a9917f123a1a58938a85780450b6689fa50f3504",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "AJ_Snatch",
+      "sha256": "902949d998ee5f21a0c82c50669347d651e5adc5d3f29e9632709c5f20eba1f4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/172-pfpl-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 1227809,
+      "decoded_sha256": "1930f1e695e18e07f4a3e17a278ad1afc9d7c658fcb2faf4a3e866dabcc39cc0",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "AJ_Snatch",
+      "sha256": "cb866229d9d59779ce3ec298f22b8a42cd41ec23e887d7eb6b4fdcdaff2e8003"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/174-hrtc-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 1388716,
+      "decoded_sha256": "df8551d7ee240dbd2e8a4226455ce591e8a7e65d3bede66635c6ba2c309cd3d4",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "AJ_Snatch",
+      "sha256": "2583e6587fabea870e0a8655acfb81d6cccef73b39c2493e4e73b44bba4da910"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/176-mdz-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 610970,
+      "decoded_sha256": "c05c281128c35e7f69e1da18f6975b1bd08b4a2945148e7a71090329ae8ee9e0",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "AJ_Snatch",
+      "sha256": "0ae9792258a7b274d21508e357d7709175a07527b2d5c1290de3af2a152d1d67"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/178-selector-four-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 574361,
+      "decoded_sha256": "205ccb0432691638cc01148038eb8f13d6f1fa84497f5b51d4f5f84ec8e82041",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "AJ_Snatch",
+      "sha256": "0234dc04a978cab2196cae99898f841ace4f1fc3f9bb967b43b44dd9532e0d1e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/180-sperr-lattice-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 729551,
+      "decoded_sha256": "1252faf707e9a7d5b0c270879184cb42e848f98ea78f7248bd3ead0400920bfb",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "AJ_Snatch",
+      "sha256": "11761d79e3c26c43e446c78e2f9b71701a17345fb4ea433a85bd7019b045ae9b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/182-mdz-combined-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 582213,
+      "decoded_sha256": "b7e63cd3df312b3909717bf85d9f5cf0348356093abe02d7d1791a6a9c187d53",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "AJ_Snatch",
+      "sha256": "123111b6b4fc7886fef785728ce7b3490bafdc93420c697f4a8db291c9fc3eca"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/184-mdz-morton-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 574361,
+      "decoded_sha256": "205ccb0432691638cc01148038eb8f13d6f1fa84497f5b51d4f5f84ec8e82041",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "AJ_Snatch",
+      "sha256": "0234dc04a978cab2196cae99898f841ace4f1fc3f9bb967b43b44dd9532e0d1e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/186-mdz-lattice-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 633471,
+      "decoded_sha256": "ae4ae6dadc84cd7d7ce42bbbf4c0f34f4a7078144e65cf531627fd493dc4910c",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "AJ_Snatch",
+      "sha256": "fa97b597a661cca564f103361f752ec8b2ea999031d5a7359be4b404be542987"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/188-native-bitplanes-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 923339,
+      "decoded_sha256": "4739286a5b51400575d6e03b72e2269364b39d61a14c5df331303d755375995a",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "AJ_Snatch",
+      "sha256": "06449d0d2ca2533a97a60a02ad9aa3a338c5df80a970cff6e47271f032d9174a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/190-native-auto-AJ_Snatch-0.00075-encode/archive.bin": {
+      "bytes": 1073026,
+      "decoded_sha256": "4739286a5b51400575d6e03b72e2269364b39d61a14c5df331303d755375995a",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "AJ_Snatch",
+      "sha256": "7427857f68f0b489418a142b115f26645cf99fecc4d3719d5e1093fb3cf0495b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/192-mdz-morton-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 591034,
+      "decoded_sha256": "8da29d91fe9a841ae6b5711dc700885f2bdedf887b657c6af6b144281ae38f91",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "2135c5c44e5f043839f22ba066177ed5de043716ff55fcc1217287e36694c47c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/194-mdz-combined-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 659844,
+      "decoded_sha256": "26ae9deb118f10d101b561ac545627b5d5eec6fa1d2b44b8dc72ea4802084434",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "1c61055025d616af5b5c7b7aef5c50bbbda5002d52451b74f4b55bc67d8d6bed"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/196-sperr-lattice-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 739941,
+      "decoded_sha256": "d410e07d6a39028167e150bd963b0d173d10140b76d6d4e2796333637f58d9f4",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "38a8c67d1646bab8ed1e1898b2b24e107e3e4f166bf5d189f754929887e61fc0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/198-selector-four-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 591034,
+      "decoded_sha256": "8da29d91fe9a841ae6b5711dc700885f2bdedf887b657c6af6b144281ae38f91",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "2135c5c44e5f043839f22ba066177ed5de043716ff55fcc1217287e36694c47c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/200-mdz-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 640914,
+      "decoded_sha256": "bcd4cdc5ab846d54fd8a27944731ed17eeb77955b2bd320b01fe034ec93725de",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "e1940b4a4aa07765bfcce8be0e61c3d466a70e330c3c5c031417c1cf321fad40"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/202-hrtc-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 1353671,
+      "decoded_sha256": "95729e51e7e50f35c22683de3d2e37859665b2743123e989c0ec2dc99274ba0f",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "9723bf66cc11ab57c0e573594181fc31135e8653ccd285a8644406960aa4f2ba"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/204-pfpl-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 1045026,
+      "decoded_sha256": "df4954f6d662211b2024e346a4cf9836140f14ad6331da3629c3762b5914dd38",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "cb9b3b6596184b76980bdc806819b964b0c23a3d0a395e2c8a74cd7e7e977c53"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/206-sperr-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 756550,
+      "decoded_sha256": "d09a0f828f8029d95075a8b8a8ba693560376977f82aaa465b95d6d52a8aab6b",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "30c836ba1bd462ac7d6e857d4b54ea27c996a2a01f3f3acdc79690a8a3d5a8d5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/208-mixpiece-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 1987462,
+      "decoded_sha256": "8d1209d2b2f132a55fce929bb9724c59e332d5fa33c38523dce59de9ee04172d",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "7b6f0a73f83e07b43f3e701c782a569e17dda9928a7d5d53b810b97cafb57ae3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/210-native-auto-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 1204910,
+      "decoded_sha256": "8e183398da7378c95a1de39b01bfbd5b6104d8cb2adc4bef8dd3eaa6e51c912b",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "c9473d6636cf04780dd5a8e8757d556fdc5a075918a3582d7b2cb95b04304867"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/212-native-bitplanes-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 1077137,
+      "decoded_sha256": "8e183398da7378c95a1de39b01bfbd5b6104d8cb2adc4bef8dd3eaa6e51c912b",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "da9c8a65176b5c0aec2b17099212ea804f63ffc87848aad42e826fc3f738c8fb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/214-mdz-lattice-TY_OneHandClubCombo-0.0002-encode/archive.bin": {
+      "bytes": 718105,
+      "decoded_sha256": "f44f85e12efce3f72dc6a9dd7e15a3ab2057e146aa59ed3946337e78bcf854b6",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "5f298d96fd6a7c027aecf7450bbc6e32687784f285345ba147a07d86ed753d63"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/216-mdz-combined-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 453172,
+      "decoded_sha256": "b3fa144d85c305f9eff576b8098547cd228add68bbb5893d3d53c68fd679757b",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "1428284d556c19072eeaa6d0768d03eefc31439148a9814b1a9cd066d44ab077"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/218-sperr-lattice-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 533260,
+      "decoded_sha256": "5ebde20ba764105cfd814a75ead53d47a379c4aedf023ffb2dc96615c75e7a30",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "df8f69a2ce19e56aa2f1adc3688632663ba0d4ef9d74edb7ce7b9224020fee95"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/220-selector-four-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 388860,
+      "decoded_sha256": "b91232bce15a912d91e7d1f4dfb60fd42836494eefb2667149aecf4d3ebcfd80",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "cd467b225bf5f47f200bfbb6b82be47982af215e9f2955e8fd42a7d10bb0bc92"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/222-mdz-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 433652,
+      "decoded_sha256": "46f2453879a60fa6861d02892bdf7fdde53b51e8e23402b371d1f0928fbe0018",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "ff4819aa5b682b6c23ff95a264083eaf4eba7ed529933c1fd7fb276acb6cf782"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/224-hrtc-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 1002282,
+      "decoded_sha256": "53e4d14ac2794b12c7c61bf51077ddeee85025a87b9c0f68e0f7a789973be635",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "e8a16230c124fe68d0b39d64bdb2f8246521568d913206281c7a3228a1449caa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/226-pfpl-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 811995,
+      "decoded_sha256": "75d6fb03fe29128ee7bb3d0c0e1a879058886fc16909bdfd1061e72133e30320",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "ea4c3e31860120c8b4551864cafb6c8fb414a51c7934e4e5761c274e5cd28e19"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/228-sperr-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 551620,
+      "decoded_sha256": "4a76a474b8351195bb6a4f8f54d1140f9cc374bf10165baa048455e01bd7d279",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "4a55ad780267eda6ca660c61f7ada4471c9b7ad5ba2d04a82207f6c292f15f50"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/230-mixpiece-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 1596901,
+      "decoded_sha256": "8152f75630294baff7babed014733b45fe1e197808021d9476692088d0c2aa40",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "9d11fda65e25352e97a05c7bef7efce534b5166cbfc2b5f6d954bf9fae83199e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/232-native-auto-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 907618,
+      "decoded_sha256": "6e64e1a2f4a0460b7c9e410713bfdcdb552237f937884217bbfdfcb753926f7d",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "bac33dbbbb6c6a3dfecbd14b25654931993e63a0d2f6e226f84161f049c66906"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/234-native-bitplanes-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 776695,
+      "decoded_sha256": "6e64e1a2f4a0460b7c9e410713bfdcdb552237f937884217bbfdfcb753926f7d",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "8c475c51de8b134713373605f313ba48e6592138fee7a4717f0e328537a13134"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/236-mdz-lattice-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 504058,
+      "decoded_sha256": "3b06d0a8f87c7de57a94edbe47253db695355078372b3ec5e3b59d804dfe2862",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "18f5f0627e325dfef94cf4802eac076c8b2a69595afb562ef96e2edaf9798fab"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/238-mdz-morton-TY_OneHandClubCombo-0.00075-encode/archive.bin": {
+      "bytes": 388860,
+      "decoded_sha256": "b91232bce15a912d91e7d1f4dfb60fd42836494eefb2667149aecf4d3ebcfd80",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "TY_OneHandClubCombo",
+      "sha256": "cd467b225bf5f47f200bfbb6b82be47982af215e9f2955e8fd42a7d10bb0bc92"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/240-mdz-lattice-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 579743,
+      "decoded_sha256": "5a36db8eb77354c6e5a24963203932b711542ba5fb83bcd137ab2b2361f1120c",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "6d6ea1d543b7d1ab4afdbb779805e12ede1d91b761090917a71395767606219e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/242-native-bitplanes-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 971831,
+      "decoded_sha256": "24b67119cb104c8f4cf39b50066ab90dc6f2966af186c156be9adfe3d40c77f1",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "33e236c105ea1c075799b93e37e55d029e95c7375ffca13db3f5eb7c6c63a637"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/244-native-auto-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 1083106,
+      "decoded_sha256": "24b67119cb104c8f4cf39b50066ab90dc6f2966af186c156be9adfe3d40c77f1",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "4184bbc76d2d0108c1046d26c3a61ff726d5fe73ab13755a4130a31fe18c390b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/246-mixpiece-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 1926051,
+      "decoded_sha256": "d5e84d65582e50777b44fb6ba2093b2e0da22f5194d15eca2af8db12f9f43c76",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "423cd5df830a03b9b5df58a12ae7803d5f4316ffa6d00616507625a2eea9effd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/248-sperr-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 671757,
+      "decoded_sha256": "31e74ddcc9ba4c515abc3f028c1ca1a2527678d8bc5e46b45553952b71e228e6",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "216ffda8aa6f7ee1ee243c793bea4e17247f9d75aa1912265ed054f0bec23a4e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/250-pfpl-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 933662,
+      "decoded_sha256": "add0639bf8dd53c9d96ef0675c19a0dcc2c2cdad7700b59e6a93b6cfed261ce5",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "4e838fb44930983ce5838522f7b51a22092f1b7558637ff7ad3f29418eaf6815"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/252-hrtc-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 1222242,
+      "decoded_sha256": "5e33388e508edb4c15afa67f198473de6c248958f75479d091b76465d0e9b162",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "deaa93c157cf50449d00bc0d2d741086bcede462fb56fc689614d98f1103ca71"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/254-mdz-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 539890,
+      "decoded_sha256": "3064e3710e9ba93372c9140f2e2d3db6a2c8210e6dc40d7aa04969a25cb69b84",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "406159e8968ab3a30fdc7a0a644e7aaa117e79e4273d5467864ef69cfe7dd5c6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/256-selector-four-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 490050,
+      "decoded_sha256": "0e6e2d5367ba56a9a219b9668c1bfbf8690951f15ced33e73929e88101ff589a",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "e7310e1c4d4c11bb516bdee18ad536f3f8bf5de333dc6536d66388b3f838c0c6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/258-sperr-lattice-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 606412,
+      "decoded_sha256": "7c41672a3133d6f3f526d8133ae0b4e76b2fd783761efa3d5d81a17775cbbb9d",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "0cdc9a57d948544eb8ecc6d806941934ffd1eb63f12cc723710ad4f26b48efe5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/260-mdz-combined-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 537559,
+      "decoded_sha256": "0a4706e06639c33b57295e2f2c8a49bdd59ee6fb612827f5f0983cfcd16e4b2c",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "1da731b485dd229ca0a047c4dbd76fdb78dedffe84b7cb0e8181e27625b53c4a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/262-mdz-morton-arissa_Standing1HMagicAttack03-0.0002-encode/archive.bin": {
+      "bytes": 490050,
+      "decoded_sha256": "0e6e2d5367ba56a9a219b9668c1bfbf8690951f15ced33e73929e88101ff589a",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "e7310e1c4d4c11bb516bdee18ad536f3f8bf5de333dc6536d66388b3f838c0c6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/264-mdz-morton-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 323786,
+      "decoded_sha256": "c26a92d1e836de46c1d7ee558b32387b08e5c518aebf26ce497532ce2d2c4023",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "0723fbaf0afc91e0afde507548205a2ff8fac9984f7915c230577f32389b57bc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/266-mdz-lattice-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 381850,
+      "decoded_sha256": "f3846d9c057ab4e6a3c7556bb64729bdb06e541aebe25e9a3c53c07694b0273f",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "60efc3996afc7fd4c03508a71baa671ac53678b6cc8c7f879cfa43ac43c7dc1b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/268-native-bitplanes-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 613125,
+      "decoded_sha256": "7b923759bc2389406bb4d6d6ae35dd1f89f2ed9054fb0b961873ee386a69e0e4",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "35b5ac4a97d428d217bb31a7d6e28704a06991c7578e8d72cf76300496a3c6f6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/270-native-auto-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 694928,
+      "decoded_sha256": "7b923759bc2389406bb4d6d6ae35dd1f89f2ed9054fb0b961873ee386a69e0e4",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "2c734ccdaf16a3058d2dacfd397d5bd5e50bbaf96d38d82e8c61d3752fa2c578"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/272-mixpiece-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 1313285,
+      "decoded_sha256": "4c53659fba66db49ab1dc87eeed101c6797773b94476ee5849e9f90fd78b890a",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "2b151bfb3108e5991e61f1e7f290976a45e8a16c3ff4d8120cf829d6dfd099da"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/274-sperr-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 472827,
+      "decoded_sha256": "c9a117e98832f6190101c1f7df5f677ca0be689df42d5deed7c90372e9de1b12",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "4fa4a7d13fcdbfd619cba32c05b31153ad0259d2c9c6e2635451feb19b63156a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/276-pfpl-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 685314,
+      "decoded_sha256": "739be90892b3745d39abe9a274f39a0722e50a236d933962bb5d6d4694ae1281",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "66b272da0358e9286a0265d59fcca659f1d1bd438bacad45a2959cbf9fe46be2"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/278-hrtc-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 814129,
+      "decoded_sha256": "5a6f346a5aecb9ac03a7a2a6dfd54a994808eec516f7a8986e5e6724bcc52819",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "fbc221a6207cd4720e78248ad6573b6e7bf56f84f9627a40335d065fca1696bc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/280-mdz-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 349273,
+      "decoded_sha256": "d29b088a6d9741cc6ebe3d98e051e1903105d34e2536fd806474689d3c7ebafe",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "d86f43014910f134ace2c3f6188bce92c3aba23ae14f90d1aa07662a4bae5880"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/282-selector-four-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 323786,
+      "decoded_sha256": "c26a92d1e836de46c1d7ee558b32387b08e5c518aebf26ce497532ce2d2c4023",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "0723fbaf0afc91e0afde507548205a2ff8fac9984f7915c230577f32389b57bc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/284-sperr-lattice-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 422141,
+      "decoded_sha256": "1d1f2174b9c77aeecb1c53f94e37a3e481c38ac43831651d00dc533e8fda6398",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "98fc1aeaf2f3b95e5c13ac0796a314d57471a435f488e08ef6f076a1ea0a99e7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/trials/286-mdz-combined-arissa_Standing1HMagicAttack03-0.00075-encode/archive.bin": {
+      "bytes": 363099,
+      "decoded_sha256": "4967b7b97d9eeb2468a8e1db8c131775c913f07ccc8c6076c03c974ce9bd77c0",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "sha256": "73d53c9c5c3cfae00e2a189b71cc1b02a1ee64f876ba5b43ed55baa28f53057b"
+    }
+  },
+  "cases": 144,
+  "corpus": "dt4d",
+  "decodes_run": false,
+  "full_original_shape_clock_and_topology_audit_receipts": 288,
+  "input_hashes": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/measured-source.zip": "f57297ac16b8662012248513aba098fa79add84600546248e7c61bb3a3e17f80",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/protocol.json": "5cff548cf92e192e620e2be704fcad3839cec63171653a386f4cc5e25519e8f8",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/dt4d/report.json": "477d036a5f59f5d595da77c47771ab8b92d4ae6cb53df475e7cb52131415e184"
+  },
+  "max_individual_process_rss_mib": 323.26171875,
+  "max_phase_cpu_seconds": 17.468043,
+  "max_phase_wall_seconds": 18.061617136001587,
+  "method_order_plan_exact_and_counterbalanced": true,
+  "methods_authors_data_and_runtime_match_anchors": true,
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "parity_receipt_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+  "participating_mesh_modules_equal_to_anchors": 37,
+  "processes": {
+    "000-mdz-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 17.468043,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 323.26171875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 18.061617136001587
+    },
+    "001-mdz-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.531625,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 70.08984375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7240876550786197
+    },
+    "002-hrtc-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.6114929999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.7739874590188265
+    },
+    "003-hrtc-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.655511,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 77.5234375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7735192920081317
+    },
+    "004-pfpl-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.207442,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 190.859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.3235644390806556
+    },
+    "005-pfpl-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.481204,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 71.19140625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.569850352127105
+    },
+    "006-sperr-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.4713990000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.723995823878795
+    },
+    "007-sperr-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.8211419999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 70.99609375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.1284031723625958
+    },
+    "008-mixpiece-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 6.0386619999999995,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 6.487455163616687
+    },
+    "009-mixpiece-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 5.264473,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 78.203125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 5.843150621280074
+    },
+    "010-native-auto-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 5.819565999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 271.6953125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 5.979501033667475
+    },
+    "011-native-auto-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 1.27825,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 199.390625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.3691584710031748
+    },
+    "012-native-bitplanes-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 3.8549290000000003,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 236.69140625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 3.9745597280561924
+    },
+    "013-native-bitplanes-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 1.467343,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 197.1015625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.5691549889743328
+    },
+    "014-mdz-lattice-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.7393279999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.0267963809892535
+    },
+    "015-mdz-lattice-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.730605,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 155.04296875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.9720266638323665
+    },
+    "016-mdz-morton-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.7331759999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.134215521160513
+    },
+    "017-mdz-morton-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.5415469999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 72.47265625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7219775998964906
+    },
+    "018-mdz-combined-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 1.7763499999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.0772399310953915
+    },
+    "019-mdz-combined-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.751026,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 155.94140625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.9694701987318695
+    },
+    "020-sperr-lattice-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 2.0742469999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.4318957622162998
+    },
+    "021-sperr-lattice-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.99906,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 159.10546875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.3799839923158288
+    },
+    "022-selector-four-elephantLN0_act1-0.0002-encode": {
+      "cpu_seconds": 3.4800180000000003,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 4.2425365331582725
+    },
+    "023-selector-four-elephantLN0_act1-0.0002-decode": {
+      "cpu_seconds": 0.543361,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 73.6875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7717445171438158
+    },
+    "024-hrtc-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.518201,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.6745073469355702
+    },
+    "025-hrtc-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.6211800000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 77.0859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.8253849539905787
+    },
+    "026-pfpl-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.2147029999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.3230555369518697
+    },
+    "027-pfpl-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.471258,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 70.79296875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.5685377330519259
+    },
+    "028-sperr-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.4384279999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.7288209716789424
+    },
+    "029-sperr-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.7706409999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 70.21875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.1302745901048183
+    },
+    "030-mixpiece-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 5.197419,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 5.587993170134723
+    },
+    "031-mixpiece-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 4.8020689999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 77.09765625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 5.289076190907508
+    },
+    "032-native-auto-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 3.260205,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 237.6796875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 3.3737188139930367
+    },
+    "033-native-auto-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 1.2389409999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 198.8671875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.3692960059270263
+    },
+    "034-native-bitplanes-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 3.3773950000000004,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 235.98828125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 3.474267997778952
+    },
+    "035-native-bitplanes-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 1.404446,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 197.7265625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.5198523281142116
+    },
+    "036-mdz-lattice-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.7391860000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.0245333150960505
+    },
+    "037-mdz-lattice-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.731309,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 154.453125,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.9735805774107575
+    },
+    "038-mdz-morton-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.7355749999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.026368170045316
+    },
+    "039-mdz-morton-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.53867,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 71.81640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7224622066132724
+    },
+    "040-mdz-combined-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.78567,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.0800132541917264
+    },
+    "041-mdz-combined-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.757544,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 155.15625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.9746766900643706
+    },
+    "042-sperr-lattice-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 2.025947,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 190.859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 2.3277202895842493
+    },
+    "043-sperr-lattice-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.924875,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 158.75390625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.2265218161046505
+    },
+    "044-selector-four-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 3.5005100000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 4.246229230891913
+    },
+    "045-selector-four-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.539666,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 72.83984375,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7257867432199419
+    },
+    "046-mdz-elephantLN0_act1-0.00075-encode": {
+      "cpu_seconds": 1.7187620000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 1.9733058959245682
+    },
+    "047-mdz-elephantLN0_act1-0.00075-decode": {
+      "cpu_seconds": 0.5269569999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 69.9296875,
+      "sample_id": "elephantLN0_act1",
+      "wall_seconds": 0.7218376998789608
+    },
+    "048-selector-four-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 3.676461,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 206.4765625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 4.288888270966709
+    },
+    "049-selector-four-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.6030139999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 76.1484375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.768313298933208
+    },
+    "050-sperr-lattice-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 2.5438799999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 218.375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.8299973378889263
+    },
+    "051-sperr-lattice-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 1.09967,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 175.90625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.427392311859876
+    },
+    "052-mdz-combined-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 2.0149809999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 212.28125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.2735219509340823
+    },
+    "053-mdz-combined-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.834184,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 169.5390625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.0207711402326822
+    },
+    "054-mdz-morton-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.9395129999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.180709277279675
+    },
+    "055-mdz-morton-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.6146099999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 79.90625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7705912152305245
+    },
+    "056-mdz-lattice-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.9768629999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 207.89453125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.2281219852156937
+    },
+    "057-mdz-lattice-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.82742,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 168.42578125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.9730541040189564
+    },
+    "058-native-bitplanes-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 3.918958,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 250.78125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 4.02438694704324
+    },
+    "059-native-bitplanes-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 1.345346,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 202.15234375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.4697013581171632
+    },
+    "060-native-auto-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 3.802029,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 250.640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 3.926164458040148
+    },
+    "061-native-auto-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 1.2471100000000002,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 202.58984375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.3692676140926778
+    },
+    "062-mixpiece-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 5.658781,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 6.038336083292961
+    },
+    "063-mixpiece-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 5.103381,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 84.1015625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 5.531415598001331
+    },
+    "064-sperr-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.6600139999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.8738668053410947
+    },
+    "065-sperr-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.8722169999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 77.9609375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.176240008790046
+    },
+    "066-pfpl-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.37811,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.5738252741284668
+    },
+    "067-pfpl-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.52939,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 78.37890625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7752639572136104
+    },
+    "068-hrtc-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.6136069999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.7734457370825112
+    },
+    "069-hrtc-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.6384949999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 87.90625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.8723093559965491
+    },
+    "070-mdz-foxXAT_Lie-0.0002-encode": {
+      "cpu_seconds": 1.892473,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.265625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.1276295026764274
+    },
+    "071-mdz-foxXAT_Lie-0.0002-decode": {
+      "cpu_seconds": 0.598338,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 76.8984375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7731249346397817
+    },
+    "072-mdz-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.892347,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.1281974278390408
+    },
+    "073-mdz-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.589241,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 76.6484375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7744073928333819
+    },
+    "074-selector-four-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 3.648511,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 206.6875,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 4.297186543233693
+    },
+    "075-selector-four-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.592603,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 75.921875,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7730047893710434
+    },
+    "076-sperr-lattice-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 2.4088009999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 218.015625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.779721056111157
+    },
+    "077-sperr-lattice-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 1.058883,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 174.9375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.4265191974118352
+    },
+    "078-mdz-combined-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.984413,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 212.34375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.2297207857482135
+    },
+    "079-mdz-combined-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.8347439999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 168.609375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.0236985981464386
+    },
+    "080-mdz-morton-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.9076039999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.1752955969423056
+    },
+    "081-mdz-morton-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.594372,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 79.4453125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7715821587480605
+    },
+    "082-mdz-lattice-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.9680619999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 207.73828125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 2.2302671489305794
+    },
+    "083-mdz-lattice-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.8308549999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 167.8671875,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.023846685886383
+    },
+    "084-native-bitplanes-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 3.541405,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 250.859375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 3.674452986102551
+    },
+    "085-native-bitplanes-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 1.328249,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 202.02734375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.4196221949532628
+    },
+    "086-native-auto-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 3.4807480000000006,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 251.43359375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 3.626528962980956
+    },
+    "087-native-auto-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 1.2249610000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 203.4609375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.318720918148756
+    },
+    "088-mixpiece-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 5.0911729999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 5.435884355567396
+    },
+    "089-mixpiece-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 4.834376000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 83.11328125,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 5.18845821544528
+    },
+    "090-sperr-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.626024,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.874083993025124
+    },
+    "091-sperr-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.835715,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 77.3359375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.1757174921222031
+    },
+    "092-pfpl-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.376094,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.5722615448758006
+    },
+    "093-pfpl-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.5256449999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 77.66015625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.7749900678172708
+    },
+    "094-hrtc-foxXAT_Lie-0.00075-encode": {
+      "cpu_seconds": 1.4675319999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 1.6229099868796766
+    },
+    "095-hrtc-foxXAT_Lie-0.00075-decode": {
+      "cpu_seconds": 0.5208029999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 87.21484375,
+      "sample_id": "foxXAT_Lie",
+      "wall_seconds": 0.6203686757944524
+    },
+    "096-mixpiece-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 3.23834,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 3.6313979062251747
+    },
+    "097-mixpiece-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 3.055899,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 72.71875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 3.639563189819455
+    },
+    "098-native-auto-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.6707830000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 226.65234375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.771146411076188
+    },
+    "099-native-auto-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 1.002026,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 195.84765625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1188582950271666
+    },
+    "100-native-bitplanes-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.693269,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 226.66796875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.8212505537085235
+    },
+    "101-native-bitplanes-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 1.0206229999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 195.828125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1191846700385213
+    },
+    "102-mdz-lattice-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.6113559999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.7765204780735075
+    },
+    "103-mdz-lattice-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.719851,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 149.48828125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.9755039629526436
+    },
+    "104-mdz-morton-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.519188,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.672739871777594
+    },
+    "105-mdz-morton-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.482019,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 68.6796875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.571387009229511
+    },
+    "106-mdz-combined-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.646522,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.8245022860355675
+    },
+    "107-mdz-combined-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.706097,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 149.92578125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.9219899172894657
+    },
+    "108-sperr-lattice-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.7086540000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.8751456839963794
+    },
+    "109-sperr-lattice-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.7383339999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 151.77734375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.9190384037792683
+    },
+    "110-selector-four-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 2.7959590000000003,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 3.0802300861105323
+    },
+    "111-selector-four-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.4736699999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 66.484375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5707807973958552
+    },
+    "112-mdz-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.500275,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.6229636752977967
+    },
+    "113-mdz-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.475058,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 67.20703125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5179824638180435
+    },
+    "114-hrtc-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.018453,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.15625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1224712142720819
+    },
+    "115-hrtc-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.35651999999999995,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 72.1796875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.4177280580624938
+    },
+    "116-pfpl-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.08565,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.171080126427114
+    },
+    "117-pfpl-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.45499900000000004,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 67.515625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5173874096944928
+    },
+    "118-sperr-zebraBM_eat-0.0002-encode": {
+      "cpu_seconds": 1.2054589999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.3205965179949999
+    },
+    "119-sperr-zebraBM_eat-0.0002-decode": {
+      "cpu_seconds": 0.598197,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 67.61328125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.7199808056466281
+    },
+    "120-native-auto-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.641283,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 226.5078125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.7705894401296973
+    },
+    "121-native-auto-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.994023,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 195.59375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1194342742674053
+    },
+    "122-native-bitplanes-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.6536,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 226.453125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.7718270462937653
+    },
+    "123-native-bitplanes-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.994412,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 195.78515625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1195236793719232
+    },
+    "124-mdz-lattice-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.5879879999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.7204354610294104
+    },
+    "125-mdz-lattice-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.667584,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 149.0390625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.7677692431025207
+    },
+    "126-mdz-morton-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.505831,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.6232580319046974
+    },
+    "127-mdz-morton-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.480002,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 69.2734375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5682524158619344
+    },
+    "128-mdz-combined-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.6331859999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.827252799179405
+    },
+    "129-mdz-combined-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.6997429999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 149.41015625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.8728873478248715
+    },
+    "130-sperr-lattice-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.6590079999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.8736684578470886
+    },
+    "131-sperr-lattice-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.711935,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 151.64453125,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.9231626060791314
+    },
+    "132-selector-four-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 2.6656050000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 2.92804911499843
+    },
+    "133-selector-four-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.47196899999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 66.40625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.568578879814595
+    },
+    "134-mdz-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.4887839999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.6221777689643204
+    },
+    "135-mdz-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.47284499999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 67.19140625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5711232190951705
+    },
+    "136-hrtc-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 0.996043,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.0709993401542306
+    },
+    "137-hrtc-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.346599,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 72.21875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.41804362274706364
+    },
+    "138-pfpl-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.083297,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.1736203478649259
+    },
+    "139-pfpl-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.45377599999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 67.0390625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.5179841993376613
+    },
+    "140-sperr-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 1.1892470000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 1.3254680917598307
+    },
+    "141-sperr-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 0.581886,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 68.3515625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 0.7227023467421532
+    },
+    "142-mixpiece-zebraBM_eat-0.00075-encode": {
+      "cpu_seconds": 3.104758,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 3.5881032668985426
+    },
+    "143-mixpiece-zebraBM_eat-0.00075-decode": {
+      "cpu_seconds": 2.964126,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 72.3671875,
+      "sample_id": "zebraBM_eat",
+      "wall_seconds": 3.5903834188356996
+    },
+    "144-sperr-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 1.939123,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.128366644959897
+    },
+    "145-sperr-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 1.044849,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 82.62109375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.1734163332730532
+    },
+    "146-pfpl-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 1.514098,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.6734307841397822
+    },
+    "147-pfpl-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.5646229999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 83.76171875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7748818821273744
+    },
+    "148-hrtc-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.373251,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.4744018740020692
+    },
+    "149-hrtc-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 1.009294,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 96.359375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.1214738409034908
+    },
+    "150-mdz-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.0217169999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.224670898169279
+    },
+    "151-mdz-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.643621,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 81.375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7685004430823028
+    },
+    "152-selector-four-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 3.9715979999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 237.5859375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 4.537443238776177
+    },
+    "153-selector-four-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.662796,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 87.6484375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7697055418975651
+    },
+    "154-sperr-lattice-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.8435189999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 229.75,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 3.131214558146894
+    },
+    "155-sperr-lattice-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 1.249533,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 185.3515625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.420001344755292
+    },
+    "156-mdz-combined-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.136433,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 222.6171875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.378887032158673
+    },
+    "157-mdz-combined-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.9067339999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 178.22265625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.071053811814636
+    },
+    "158-mdz-morton-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.057972,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.2770758806727827
+    },
+    "159-mdz-morton-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.6600839999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 85.13671875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7694961130619049
+    },
+    "160-mdz-lattice-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 2.096499,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 222.12890625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.3295828169211745
+    },
+    "161-mdz-lattice-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 0.88937,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 176.7421875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.021063338033855
+    },
+    "162-native-bitplanes-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 8.6278,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 268.76953125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 8.732100628316402
+    },
+    "163-native-bitplanes-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 1.728728,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 207.6640625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.8200587020255625
+    },
+    "164-native-auto-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 8.308831999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 268.0546875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 8.428877476137131
+    },
+    "165-native-auto-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 1.3896349999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 208.91015625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.5198439881205559
+    },
+    "166-mixpiece-AJ_Snatch-0.0002-encode": {
+      "cpu_seconds": 8.686437,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 9.0427102050744
+    },
+    "167-mixpiece-AJ_Snatch-0.0002-decode": {
+      "cpu_seconds": 7.422618000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 96.76953125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 7.834935144055635
+    },
+    "168-mixpiece-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 6.92747,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 7.287009886000305
+    },
+    "169-mixpiece-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 6.306528,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 91.63671875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 6.688632086850703
+    },
+    "170-sperr-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 1.8423539999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.265625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.079281506128609
+    },
+    "171-sperr-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.9313579999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 81.671875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.1741469949483871
+    },
+    "172-pfpl-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 1.517263,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.6744364770129323
+    },
+    "173-pfpl-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.5536829999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 82.54296875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7719761501066387
+    },
+    "174-hrtc-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.074049,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.225662655197084
+    },
+    "175-hrtc-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.8566349999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 94.6640625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.0764697259292006
+    },
+    "176-mdz-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.000364,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.2250290559604764
+    },
+    "177-mdz-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.627351,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 80.89453125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7680342998355627
+    },
+    "178-selector-four-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 3.9911239999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 232.31640625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 4.592917466070503
+    },
+    "179-selector-four-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.6474009999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 86.84375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.7702510775998235
+    },
+    "180-sperr-lattice-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.7071359999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 235.21484375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.9784427448175848
+    },
+    "181-sperr-lattice-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 1.1352909999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 184.10546875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.4217384047806263
+    },
+    "182-mdz-combined-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.1495729999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 227.8046875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.3748788656666875
+    },
+    "183-mdz-combined-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.9020449999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 176.8359375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.070843311958015
+    },
+    "184-mdz-morton-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.031662,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.233518179040402
+    },
+    "185-mdz-morton-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.6467229999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 84.4609375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 0.768998053856194
+    },
+    "186-mdz-lattice-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 2.0838699999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 221.9765625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 2.32825111085549
+    },
+    "187-mdz-lattice-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 0.8833289999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 175.74609375,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.019579784013331
+    },
+    "188-native-bitplanes-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 6.311523,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 264.04296875,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 6.430150747764856
+    },
+    "189-native-bitplanes-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 1.5201049999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 205.95703125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.6200170302763581
+    },
+    "190-native-auto-AJ_Snatch-0.00075-encode": {
+      "cpu_seconds": 6.027815,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 265.8828125,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 6.127948762848973
+    },
+    "191-native-auto-AJ_Snatch-0.00075-decode": {
+      "cpu_seconds": 1.202242,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 207.15625,
+      "sample_id": "AJ_Snatch",
+      "wall_seconds": 1.3192942119203508
+    },
+    "192-mdz-morton-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.506702,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.6753830988891423
+    },
+    "193-mdz-morton-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.535119,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 71.8515625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.7254290441051126
+    },
+    "194-mdz-combined-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.622753,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.8762052180245519
+    },
+    "195-mdz-combined-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.738768,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 155.15625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.9709808868356049
+    },
+    "196-sperr-lattice-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 2.022376,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 2.377297528088093
+    },
+    "197-sperr-lattice-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.9953430000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 157.89453125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.3754599206149578
+    },
+    "198-selector-four-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 2.816661,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 3.2336791632696986
+    },
+    "199-selector-four-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.5341279999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 71.59375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.7211186136119068
+    },
+    "200-mdz-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.489601,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.6224898407235742
+    },
+    "201-mdz-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.529019,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 69.50390625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.7239160193130374
+    },
+    "202-hrtc-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.592816,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.725369962863624
+    },
+    "203-hrtc-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.6517139999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 76.94921875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.774204621091485
+    },
+    "204-pfpl-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.1795929999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.273155985865742
+    },
+    "205-pfpl-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.47672499999999995,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 70.90234375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.5688174129463732
+    },
+    "206-sperr-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.44929,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.678326180204749
+    },
+    "207-sperr-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.8101069999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 70.21484375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.1253859670832753
+    },
+    "208-mixpiece-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 6.327437,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 6.735592231154442
+    },
+    "209-mixpiece-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 5.484826,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 77.69921875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 6.038702720310539
+    },
+    "210-native-auto-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 5.324322,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 231.296875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 5.428791518788785
+    },
+    "211-native-auto-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 1.0692800000000002,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 198.76171875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.1691998559981585
+    },
+    "212-native-bitplanes-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 5.553239,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 230.64453125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 5.678509766701609
+    },
+    "213-native-bitplanes-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 1.318298,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 197.47265625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.419509256258607
+    },
+    "214-mdz-lattice-TY_OneHandClubCombo-0.0002-encode": {
+      "cpu_seconds": 1.5909820000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.8283325769007206
+    },
+    "215-mdz-lattice-TY_OneHandClubCombo-0.0002-decode": {
+      "cpu_seconds": 0.7228819999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 154.015625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.9721551882103086
+    },
+    "216-mdz-combined-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.631341,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 190.8671875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.872522619087249
+    },
+    "217-mdz-combined-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.73886,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 154.109375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.9726383313536644
+    },
+    "218-sperr-lattice-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.9819989999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 2.3763137008063495
+    },
+    "219-sperr-lattice-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.9645849999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 156.9921875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.382570588029921
+    },
+    "220-selector-four-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 2.8223469999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 3.237306912895292
+    },
+    "221-selector-four-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.530867,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 70.60546875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.7252057162113488
+    },
+    "222-mdz-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.551832,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.7236195942386985
+    },
+    "223-mdz-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.524631,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 69.1171875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.7219528071582317
+    },
+    "224-hrtc-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.535841,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.6720773125998676
+    },
+    "225-hrtc-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.6390619999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 76.3046875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.8216703217476606
+    },
+    "226-pfpl-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.176186,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.3240061928518116
+    },
+    "227-pfpl-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.472798,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 70.4765625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.5687823123298585
+    },
+    "228-sperr-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.4119670000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 190.859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.6778111201711
+    },
+    "229-sperr-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.777129,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 69.6015625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.131946031935513
+    },
+    "230-mixpiece-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 5.371369,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 5.888265973888338
+    },
+    "231-mixpiece-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 4.914305,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 76.9296875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 5.487769677769393
+    },
+    "232-native-auto-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 4.541863,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 228.97265625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 4.673204943072051
+    },
+    "233-native-auto-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.98037,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 197.984375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.0689215678721666
+    },
+    "234-native-bitplanes-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 4.764005000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 227.34765625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 4.876709996256977
+    },
+    "235-native-bitplanes-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 1.250178,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 197.48046875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.369529103860259
+    },
+    "236-mdz-lattice-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.5911239999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.8228765539824963
+    },
+    "237-mdz-lattice-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.722988,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 153.2421875,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.9715460110455751
+    },
+    "238-mdz-morton-TY_OneHandClubCombo-0.00075-encode": {
+      "cpu_seconds": 1.4976639999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 1.6232318435795605
+    },
+    "239-mdz-morton-TY_OneHandClubCombo-0.00075-decode": {
+      "cpu_seconds": 0.53091,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 71.03515625,
+      "sample_id": "TY_OneHandClubCombo",
+      "wall_seconds": 0.723105444572866
+    },
+    "240-mdz-lattice-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.722175,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.9797835447825491
+    },
+    "241-mdz-lattice-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.735258,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 154.44921875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.9724636031314731
+    },
+    "242-native-bitplanes-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 4.519099,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 232.78125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 4.626310372259468
+    },
+    "243-native-bitplanes-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 1.5052349999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 198.0703125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.6201528669334948
+    },
+    "244-native-auto-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 4.346286,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 234.28515625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 4.478218857198954
+    },
+    "245-native-auto-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 1.280774,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 198.46875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.3689268878661096
+    },
+    "246-mixpiece-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 6.117419,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 6.539286283776164
+    },
+    "247-mixpiece-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 5.372489,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 78.0859375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 5.938929392024875
+    },
+    "248-sperr-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.438131,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 190.8671875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.6762318150140345
+    },
+    "249-sperr-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.799215,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 70.7109375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.1303695738315582
+    },
+    "250-pfpl-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.195427,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.2725867717526853
+    },
+    "251-pfpl-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.478155,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 71.3984375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.5679299389012158
+    },
+    "252-hrtc-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.604828,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.7739296201616526
+    },
+    "253-hrtc-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.656425,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 77.5234375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.8235369212925434
+    },
+    "254-mdz-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.682221,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.9777542408555746
+    },
+    "255-mdz-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.52751,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 70.2265625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7219646647572517
+    },
+    "256-selector-four-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 3.470068,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 4.195727952755988
+    },
+    "257-selector-four-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.541295,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 73.203125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7218167209066451
+    },
+    "258-sperr-lattice-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 2.010297,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 2.3819580767303705
+    },
+    "259-sperr-lattice-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.983876,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 158.70703125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.3774435389786959
+    },
+    "260-mdz-combined-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.766211,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 191.265625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 2.0297408350743353
+    },
+    "261-mdz-combined-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.7524759999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 155.69921875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.974121036939323
+    },
+    "262-mdz-morton-arissa_Standing1HMagicAttack03-0.0002-encode": {
+      "cpu_seconds": 1.7083079999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.9778941059485078
+    },
+    "263-mdz-morton-arissa_Standing1HMagicAttack03-0.0002-decode": {
+      "cpu_seconds": 0.5382790000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 72.32421875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7233738722279668
+    },
+    "264-mdz-morton-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.711746,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.9793059299699962
+    },
+    "265-mdz-morton-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.5345679999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 71.4375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7229475136846304
+    },
+    "266-mdz-lattice-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.7295729999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 2.0278236838057637
+    },
+    "267-mdz-lattice-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.736943,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 154.109375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.9722722480073571
+    },
+    "268-native-bitplanes-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 3.545294,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 231.3828125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 3.7245635972358286
+    },
+    "269-native-bitplanes-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 1.3645230000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 197.5703125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.4699130556546152
+    },
+    "270-native-auto-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 3.389409,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 234.328125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 3.526501949876547
+    },
+    "271-native-auto-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 1.204516,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 198.68359375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.3192248190753162
+    },
+    "272-mixpiece-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 5.072748,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 5.4343296475708485
+    },
+    "273-mixpiece-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 4.75792,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 76.8515625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 5.294518752023578
+    },
+    "274-sperr-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.397961,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.677698628976941
+    },
+    "275-sperr-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.771246,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 70.1328125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.1798833119682968
+    },
+    "276-pfpl-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.193298,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.3231139509007335
+    },
+    "277-pfpl-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.469375,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 70.5546875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.5201736772432923
+    },
+    "278-hrtc-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.477696,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.624508248642087
+    },
+    "279-hrtc-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.613143,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 76.8046875,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.8261228031478822
+    },
+    "280-mdz-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.6832610000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 1.9769318089820445
+    },
+    "281-mdz-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.523428,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 69.8359375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7218978269957006
+    },
+    "282-selector-four-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 3.4648399999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 4.244197368156165
+    },
+    "283-selector-four-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.539568,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 72.52734375,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.7215153463184834
+    },
+    "284-sperr-lattice-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.916213,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 2.0750870858319104
+    },
+    "285-sperr-lattice-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.8491289999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 158.20703125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.9234383292496204
+    },
+    "286-mdz-combined-arissa_Standing1HMagicAttack03-0.00075-encode": {
+      "cpu_seconds": 1.775798,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 2.078643302898854
+    },
+    "287-mdz-combined-arissa_Standing1HMagicAttack03-0.00075-decode": {
+      "cpu_seconds": 0.748501,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 154.80078125,
+      "sample_id": "arissa_Standing1HMagicAttack03",
+      "wall_seconds": 0.9713347628712654
+    }
+  },
+  "reserved_disk_bytes": 285212672,
+  "resource_scope": "Normal supervised worker CPU/wall/RSS receipts and frozen author runtime bindings; no fabricated separate per-child receipt",
+  "review_elapsed_seconds": 0.21871776226907969,
+  "runtime_receipt_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+  "schema": 1,
+  "scope": "Independent metadata/storage witness audit of completed mesh RD extension",
+  "selector_ledger_status_counts": {
+    "dominated": 28,
+    "pass": 20
+  },
+  "selector_votes": {
+    "MDZ": 4,
+    "ordering": 8
+  },
+  "selector_votes_by_bound": {
+    "0.0002": {
+      "MDZ": 2,
+      "ordering": 4
+    },
+    "0.00075": {
+      "MDZ": 2,
+      "ordering": 4
+    }
+  },
+  "source_array_bytes_read": false,
+  "source_arrays_loaded": false,
+  "source_free_decode_calls": 576,
+  "source_snapshot_entries_verified": 94,
+  "stable_tie_events": 0,
+  "status": "pass",
+  "study_disk_bytes": 119091219,
+  "study_elapsed_seconds": 636.5698588793166,
+  "timed_source_free_decode_calls": 432,
+  "verified_packet_hashes": 144,
+  "worker_phases": 288
+}

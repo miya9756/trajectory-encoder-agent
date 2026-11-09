@@ -1,0 +1,546 @@
+{
+  "all_author_fresh_valid": true,
+  "anchor_input_snapshot": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/growfields-anchor-input.json",
+    "sha256": "0ed174d41d6acaeb2edc151ae374fdc3851eb7ead4950bda7af0011454535800"
+  },
+  "author_cases": 5,
+  "compact_cases_passed": 13,
+  "comparisons": [
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "d18fba3ca898f531887e0a97e3bed6c598dfb9353feb89879dc9c77bb9e85171",
+      "compact_bytes": 168717,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "fresh_errors": {
+        "max_error": 0.4749743197268373,
+        "rms_error": 0.25129469137109306
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4749743197268373,
+          0.4749743197268373,
+          0.4749743197268373
+        ],
+        "rms_error": [
+          0.25129469137109306,
+          0.25129469137109306,
+          0.25129469137109306
+        ]
+      },
+      "method": "affine",
+      "native": true,
+      "old_byte_repetition_range": [
+        184296,
+        184296
+      ],
+      "old_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "old_first_archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+      "old_first_bytes": 184296,
+      "passed": true,
+      "plain_archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+      "plain_complete_bytes": 184296
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "61aebbba36ce8cec6180bf7bab4d7b120e18ddb067b0723bb71fad4653fae1db",
+      "compact_bytes": 275175,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "fresh_errors": {
+        "max_error": 0.47055821440641254,
+        "rms_error": 0.27433331265765587
+      },
+      "historical_errors": {
+        "max_error": [
+          0.47055821440641254,
+          0.47055821440641254,
+          0.47055821440641254
+        ],
+        "rms_error": [
+          0.27433331265765587,
+          0.27433331265765587,
+          0.27433331265765587
+        ]
+      },
+      "method": "delta",
+      "native": true,
+      "old_byte_repetition_range": [
+        286215,
+        286215
+      ],
+      "old_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "old_first_archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+      "old_first_bytes": 286215,
+      "passed": true,
+      "plain_archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+      "plain_complete_bytes": 286215
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "c22f843fadebfeb9bf2cc885e3755d616be915d70969c700778bc2692880ade9",
+      "compact_bytes": 323800,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "fresh_errors": {
+        "max_error": 0.47055821440641254,
+        "rms_error": 0.27433331265765587
+      },
+      "historical_errors": {
+        "max_error": [
+          0.47055821440641254,
+          0.47055821440641254,
+          0.47055821440641254
+        ],
+        "rms_error": [
+          0.27433331265765587,
+          0.27433331265765587,
+          0.27433331265765587
+        ]
+      },
+      "method": "delta2",
+      "native": true,
+      "old_byte_repetition_range": [
+        334555,
+        334555
+      ],
+      "old_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "old_first_archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+      "old_first_bytes": 334555,
+      "passed": true,
+      "plain_archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+      "plain_complete_bytes": 334555
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "437673a3bd02a7cbef68665bdf07a38a2e37d9dece1b527ce32dfa4f12ba3989",
+      "compact_bytes": 129747,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "fresh_errors": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4999882129245536,
+          0.4999882129245536,
+          0.4999882129245536
+        ],
+        "rms_error": [
+          0.26675122005713614,
+          0.26675122005713614,
+          0.26675122005713614
+        ]
+      },
+      "method": "grouped-motion",
+      "native": true,
+      "old_byte_repetition_range": [
+        171071,
+        171071
+      ],
+      "old_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "old_first_archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+      "old_first_bytes": 171071,
+      "passed": true,
+      "plain_archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+      "plain_complete_bytes": 171071
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "f8bc8eceb3d273c8893fd62d9d25ad51a5ce18db27c5555e495ae23e3b1e62f5",
+      "compact_bytes": 131880,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "fresh_errors": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4999882129245536,
+          0.4999882129245536,
+          0.4999882129245536
+        ],
+        "rms_error": [
+          0.26675122005713614,
+          0.26675122005713614,
+          0.26675122005713614
+        ]
+      },
+      "method": "grouped-plas",
+      "native": true,
+      "old_byte_repetition_range": [
+        173405,
+        173405
+      ],
+      "old_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "old_first_archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+      "old_first_bytes": 173405,
+      "passed": true,
+      "plain_archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+      "plain_complete_bytes": 173405
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "9669af86aeae7858f269f0d84c048fba5c0cef458eed3e07468e0e8c90f461db",
+      "compact_bytes": 137297,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "fresh_errors": {
+        "max_error": 0.44690474588499546,
+        "rms_error": 0.24940906633828072
+      },
+      "historical_errors": {
+        "max_error": [
+          0.44690474588499546,
+          0.44690474588499546,
+          0.44690474588499546
+        ],
+        "rms_error": [
+          0.24940906633828072,
+          0.24940906633828072,
+          0.24940906633828072
+        ]
+      },
+      "method": "hrtc",
+      "native": false,
+      "old_byte_repetition_range": [
+        141180,
+        141180
+      ],
+      "old_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "old_first_archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+      "old_first_bytes": 141180,
+      "passed": true,
+      "plain_archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+      "plain_complete_bytes": 141180
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "8cadc25c16b0e729d6d5e3025cfe40ed994355ae349f2b5f1dcf2a0325446d55",
+      "compact_bytes": 2606752,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "fresh_errors": {
+        "max_error": 0.0,
+        "rms_error": 0.0
+      },
+      "historical_errors": {
+        "max_error": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "rms_error": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "method": "lossless",
+      "native": true,
+      "old_byte_repetition_range": [
+        2608484,
+        2608484
+      ],
+      "old_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "old_first_archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+      "old_first_bytes": 2608484,
+      "passed": true,
+      "plain_archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+      "plain_complete_bytes": 2608484
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "12a670c80316c61666d3a57327af2f50b5923c512eadaa89b42e0de739a448c7",
+      "compact_bytes": 149089,
+      "compact_valid": true,
+      "exact_first_plain_packet": false,
+      "exact_old_compact_packet": false,
+      "exact_old_decoded_content": false,
+      "exact_old_error_values": false,
+      "fresh_bytes_within_old_range": false,
+      "fresh_decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+      "fresh_errors": {
+        "max_error": 0.4962420534716794,
+        "rms_error": 0.2870703265323794
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4962420534716794,
+          0.4962420534716794,
+          0.4962420534716794
+        ],
+        "rms_error": [
+          0.2873317693193396,
+          0.2873317693193396,
+          0.2872141129482031
+        ]
+      },
+      "method": "mdz",
+      "native": false,
+      "old_byte_repetition_range": [
+        147453,
+        148781
+      ],
+      "old_decoded_sha256": "128ad1f9e8404b75254e8ac7c9fc5995c3049f1e5a7d6aa278f4a3a388d53876",
+      "old_first_archive_sha256": "4dd548b938a81fc2e70e009d1d3cc10bed1fc985d081c032255c64b7223037a0",
+      "old_first_bytes": 147453,
+      "passed": true,
+      "plain_archive_sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+      "plain_complete_bytes": 149565
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "8b30879e918324e059d0205b999bd4be7c4f66d3ca5b43896b7052dbcb0e56e2",
+      "compact_bytes": 237762,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "fresh_errors": {
+        "max_error": 0.49841155323508046,
+        "rms_error": 0.30113293513213607
+      },
+      "historical_errors": {
+        "max_error": [
+          0.49841155323508046,
+          0.49841155323508046,
+          0.49841155323508046
+        ],
+        "rms_error": [
+          0.30113293513213607,
+          0.30113293513213607,
+          0.30113293513213607
+        ]
+      },
+      "method": "mixpiece",
+      "native": false,
+      "old_byte_repetition_range": [
+        237675,
+        237675
+      ],
+      "old_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "old_first_archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+      "old_first_bytes": 237675,
+      "passed": true,
+      "plain_archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+      "plain_complete_bytes": 237675
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "1e3241123423f682aa9b54fd80e9c241f06043ebe680a27ae945634ae7094e9d",
+      "compact_bytes": 186056,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "fresh_errors": {
+        "max_error": 0.4971556932121138,
+        "rms_error": 0.28844807721885213
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4971556932121138,
+          0.4971556932121138,
+          0.4971556932121138
+        ],
+        "rms_error": [
+          0.28844807721885213,
+          0.28844807721885213,
+          0.28844807721885213
+        ]
+      },
+      "method": "pfpl",
+      "native": false,
+      "old_byte_repetition_range": [
+        253968,
+        253968
+      ],
+      "old_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "old_first_archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+      "old_first_bytes": 253968,
+      "passed": true,
+      "plain_archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+      "plain_complete_bytes": 253968
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "ca63ff6de33f9d806f644d79b87837a0f5ab739d9ae2cad95a5d18c38b7238d7",
+      "compact_bytes": 162166,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "fresh_errors": {
+        "max_error": 0.4749879507802678,
+        "rms_error": 0.24814904335147742
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4749879507802678,
+          0.4749879507802678,
+          0.4749879507802678
+        ],
+        "rms_error": [
+          0.24814904335147742,
+          0.24814904335147742,
+          0.24814904335147742
+        ]
+      },
+      "method": "rigid",
+      "native": true,
+      "old_byte_repetition_range": [
+        193350,
+        193350
+      ],
+      "old_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "old_first_archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+      "old_first_bytes": 193350,
+      "passed": true,
+      "plain_archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+      "plain_complete_bytes": 193350
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "df4bda6ebaacdb04ec332ffb9cee063cd01a2c56de144420f360fba2e6fee89f",
+      "compact_bytes": 241007,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "fresh_errors": {
+        "max_error": 0.4541173065466371,
+        "rms_error": 0.13847577658987065
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4541173065466371,
+          0.4541173065466371,
+          0.4541173065466371
+        ],
+        "rms_error": [
+          0.13847577658987065,
+          0.13847577658987065,
+          0.13847577658987065
+        ]
+      },
+      "method": "sperr",
+      "native": false,
+      "old_byte_repetition_range": [
+        251465,
+        251465
+      ],
+      "old_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "old_first_archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+      "old_first_bytes": 251465,
+      "passed": true,
+      "plain_archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+      "plain_complete_bytes": 251465
+    },
+    {
+      "author_nondeterminism_policy": "Record any accepted new byte/error variation; exact old first packet is not required for author cores",
+      "compact_archive_sha256": "35f9cbf5cf7cf51880320e345a1aafeb6612ebf3a9bfee68680d2bb34396bcaa",
+      "compact_bytes": 131236,
+      "compact_valid": true,
+      "exact_first_plain_packet": true,
+      "exact_old_compact_packet": true,
+      "exact_old_decoded_content": true,
+      "exact_old_error_values": true,
+      "fresh_bytes_within_old_range": true,
+      "fresh_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "fresh_errors": {
+        "max_error": 0.4999882129245536,
+        "rms_error": 0.26675122005713614
+      },
+      "historical_errors": {
+        "max_error": [
+          0.4999882129245536,
+          0.4999882129245536,
+          0.4999882129245536
+        ],
+        "rms_error": [
+          0.26675122005713614,
+          0.26675122005713614,
+          0.26675122005713614
+        ]
+      },
+      "method": "temporal",
+      "native": true,
+      "old_byte_repetition_range": [
+        152992,
+        152992
+      ],
+      "old_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "old_first_archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+      "old_first_bytes": 152992,
+      "passed": true,
+      "plain_archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+      "plain_complete_bytes": 152992
+    }
+  ],
+  "decodes_run": false,
+  "fresh_report": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/report.json",
+    "sha256_at_read": "5f80afabe5970f8b89c7382c10329eb6ca1b7e807b28d05e5f80833d8289c5e3"
+  },
+  "legacy_bundle_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+  "native_cases": 8,
+  "native_exact_legacy_matches": 8,
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "old_report_sha256": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060",
+  "schema": 1,
+  "scope": "Fresh absolute epsilon=.5 anchor; native exact legacy packet/content/source-error check, valid authored variations allowed; compact source-free equality required",
+  "source_arrays_loaded": false,
+  "status": "pass"
+}

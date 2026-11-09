@@ -12,6 +12,10 @@ The separate [knot-allocation study](knot-allocation/README.md) compares seven s
 
 The [matched minimax-proposal follow-up](minimax-proposals/README.md) measures ordinary LS DP, LP scan and guided LP on those identical windows and bounds. All 54 cases pass; LP scan saves only 10/5/3 complete bytes across the three ceilings, while guided saves none at substantially greater encoding cost. Ordinary DP remains recommended for these small windows; the bounded refinement recipe is explicit and excluded from default portfolios.
 
+## Five-point rate-distortion and pipeline choices
+
+The [three-dataset RD report](rd-three/README.md) covers a complete five-tolerance grid for every common method: twelve mesh policies on six complete fields per corpus and thirteen GrowFields candidates on the complete bake. Curves use actual observation-weighted RMS and complete bits per observed XYZ position. Recorded shipped mesh choices are counted once per field/bound; GrowFields catalogue minima and its optional same-envelope comparison remain separate. The report preserves the historical three mesh anchors and their timing cohort, adding two matched mesh tolerances and five fresh GrowFields points.
+
 ## GrowFields: measured complete bake
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.

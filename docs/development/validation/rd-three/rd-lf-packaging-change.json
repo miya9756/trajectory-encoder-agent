@@ -1,0 +1,29 @@
+{
+  "scope": "Only CSV record terminators and builder EOF whitespace change; no measured or numerical source changes",
+  "builder_before_sha256": "6e74148533c0162e9f2529382dc429ee1b838a6d0e8ad548aeef9fd1f0a8591c",
+  "builder_after_sha256": "e3d68c97b9d2d1fda167fe1c3e631a6a42c014d0144a5356f22e08917045eb8f",
+  "builder_diff": "--- before-lf\n+++ after-lf\n@@ -575,10 +575,10 @@\n             f\"{p['rms_error']:.7g}\" if p['complete'] else '\u2014',p['cohort']])\n     (out/'rd-table.md').write_text(markdown_table(['Dataset','Transport','Method','Ceiling\u00b9','Pass','Complete B','bits / XYZ','RMS / D0 (%)','RMS units','Cohort'],rows)+'\\n\\n\u00b9 Mesh ceilings are epsilon/D0; GrowFields ceilings are absolute source units.\\n')\n     with (out/'rd-points.csv').open('w',newline='') as f:\n-        fields=list(summary['points'][0]);w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(summary['points'])\n+        fields=list(summary['points'][0]);w=csv.DictWriter(f,fieldnames=fields,lineterminator='\\n');w.writeheader();w.writerows(summary['points'])\n     with (out/'selector-choices.csv').open('w',newline='') as f:\n         fields=['dataset','sample_id','epsilon','epsilon_ratio','cohort','encode_repeats','complete_bytes','selected_label','selected_pipeline','profile','model_storage','repeated_choice_labels','choice_stable_across_encode_repeats']\n-        w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(summary['choices']['records'])\n+        w=csv.DictWriter(f,fieldnames=fields,lineterminator='\\n');w.writeheader();w.writerows(summary['choices']['records'])\n \n \n def readme(summary):\n@@ -871,5 +871,3 @@\n \n ROOT=Path(__file__).resolve().parents[1]\n if __name__=='__main__':main()\n-\n-\n",
+  "csvs": {
+    "rd-points.csv": {
+      "before_sha256": "d914beb69fe125bdb4845b749dac73d9cbd0d9170e92e1754d7cfc757bb1ffb6",
+      "before_crlf_lines": 251,
+      "expected_lf_sha256": "e595a27a446e08c3febd9555bbd40dff827b1643235cf0cf7cf7bb6929ec7eef",
+      "actual_after_sha256": "e595a27a446e08c3febd9555bbd40dff827b1643235cf0cf7cf7bb6929ec7eef"
+    },
+    "selector-choices.csv": {
+      "before_sha256": "ad777a22b7ca0bb0af5575b7351ef36aeeb7b5c98931dde745a82edd5ff66be0",
+      "before_crlf_lines": 61,
+      "expected_lf_sha256": "c5280adb74e96a7868c0a6eec0c6fa3cf0a5d5a6c3d5cdcbeac8d5d003f04162",
+      "actual_after_sha256": "c5280adb74e96a7868c0a6eec0c6fa3cf0a5d5a6c3d5cdcbeac8d5d003f04162"
+    }
+  },
+  "prior_manifest_sha256": "724989b9f121f211a03360be6161c3296bd40f21f443717beed0ec32fd637127",
+  "status": "pass",
+  "changed_report_outputs": [
+    "rd-points.csv",
+    "selector-choices.csv"
+  ],
+  "all14_scientific_outputs_byte_identical": true,
+  "summary_html_readme_and_evidence_byte_identical": true,
+  "measured_input_hashes_unchanged": true
+}

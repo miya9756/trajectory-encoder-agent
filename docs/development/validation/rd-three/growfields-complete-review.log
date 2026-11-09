@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "cases": 65,
+  "transports": 130,
+  "worker_phases": 130,
+  "source_free_decode_calls": 520,
+  "max_individual_process_rss_mib": 323.49609375,
+  "study_disk_bytes": 60010483,
+  "review_elapsed_seconds": 0.2458430272527039
+}

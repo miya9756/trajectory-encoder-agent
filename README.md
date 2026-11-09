@@ -9,6 +9,8 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 <!-- cross-dataset-results:start -->
 [Fresh matched three-dataset table, all methods and error ceilings](docs/benchmarks/matched-three-dataset/README.md)
 
+[Five-point RD curves and the most frequently selected pipelines](docs/benchmarks/rd-three/README.md)
+
 | Dataset / tested path | Complete archive | Matched authored reference | Verified encode / decode |
 | --- | --- | --- | --- |
 | GrowFields native candidate | **0.153 MB** (Native temporal (greedy)) | 8.37% more bytes than HRTC | 0.65 / 0.09 s |

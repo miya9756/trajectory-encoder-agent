@@ -1,0 +1,3807 @@
+{
+  "archive_payload_decompression": false,
+  "archives": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/000-mdz-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1051098,
+      "decoded_sha256": "7b644ccb44215f11d6dcfe3aeab815ac1e3e8e6a6ce6536d9cbe1e954f12fa7b",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "fa19245e1292a2ea49e16814d54965d137b7aca59ba8ef90fb5389b34978fe81"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/002-hrtc-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1240195,
+      "decoded_sha256": "ad51c74f6646110d975b59d3c6d47ad8699f4bea5be2a9dd017c414721ce5cc9",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "a82f5f69c29ebfe532a46a9d718885666302e978587ffcc4a834c5ef8a63c5d4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/004-pfpl-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1270959,
+      "decoded_sha256": "1b7b7ff26a8cd26133a84dba1fd00789895f4faa959b8448eab851027206d411",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "ae95b2844d9b54c103900379139a3f8e4f02e558a1f044c8966625a7a1bc68b6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/006-sperr-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1510500,
+      "decoded_sha256": "86b9ff000b3b77457a1b3f2d7a270d7d47325b51f2f8a78a744d5f3aa7ec1a23",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "92cf8e25359e020826fd575e50cc5730df908f4a3d0cc56b10e7fbb4700120d5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/008-mixpiece-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1959850,
+      "decoded_sha256": "394dd2ddb6b90623d8ad4f2b75311105042fff8467441e0e42f29ce06797494f",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "0a1f5ee6277eb373acbbe9e5bd749624a314145b0f971c7ef4c73f3e409b185e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/010-native-auto-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1341575,
+      "decoded_sha256": "26212af872983a44826d24ebf1b64c38ad87a5ba7213e1dc3aae99bbbd8bf256",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "e45523ce8cdf5362872d072f53b6467367b94cb968f2ed25636254bee7645d62"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/012-native-bitplanes-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1043241,
+      "decoded_sha256": "26212af872983a44826d24ebf1b64c38ad87a5ba7213e1dc3aae99bbbd8bf256",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "5232d98110f0773c1f35891a978c8455e32e09e5a79a97d37425b5de3eead654"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/014-mdz-lattice-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 985620,
+      "decoded_sha256": "1f97e27eaa8b42b83cc658ddd7220f40e990b1a7cebd3245e93db7b53fadfef8",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "d75f6a462901a1faf4d0c9841293fecad5a1239de9d92e6d2044dfb89a51f5bd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/016-mdz-morton-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 867971,
+      "decoded_sha256": "3cc0e103917054f4a74dfd5b419ec7625e291a34b6321ecaf0ed6fa074589f4b",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "48c6f180abe0dfb828a76f250ed31258b1c9b41ef2783f2c1f92242ab61fc0dd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/018-mdz-combined-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 830280,
+      "decoded_sha256": "b32859c0e66d8326a7bd0bf78d982c0213b861c9b12df90d6e90ae5ac896faac",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "1cf9655e2b4bde02982cd11bca870727a33712d828ca022a600c1b6fe29ec915"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/020-sperr-lattice-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 1196990,
+      "decoded_sha256": "0a52139c2443529ec0d2010edc07c9b74fd29d5b2e0dace90ee68f74d8d8413d",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "56d272413fe3dcd3067630bc5938d9757f87bf329681cf197e3e6deeef8bab39"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/022-selector-four-garment_anim_all__sim_00023-0.0002-encode/archive.bin": {
+      "bytes": 830280,
+      "decoded_sha256": "b32859c0e66d8326a7bd0bf78d982c0213b861c9b12df90d6e90ae5ac896faac",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "1cf9655e2b4bde02982cd11bca870727a33712d828ca022a600c1b6fe29ec915"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/024-hrtc-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 859643,
+      "decoded_sha256": "7b9f8de9e3ba8e3ee0559f6b26017b91b1e67330c93d49cbc24cc2b267d98d84",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "548b6fc2679de17cf584895ed2775461d24267eb92a27dfe13a0d06510d483f4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/026-pfpl-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 894083,
+      "decoded_sha256": "8bc04fe775360eac9cd426f83b7fc8256a10b2797511e49847478bfca7838d6f",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "7911e2fb4beaf962a7cd17d0d3a7d94e661d441aabe13448811b998342141e90"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/028-sperr-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 1189742,
+      "decoded_sha256": "88e8679d489d64e742241dd04278f74fd025440e153a520051a5bbc91d4c0dad",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "d7809dd0cdeecf868ed224f91e999e62561406b6ea2a4b82d726edb840150890"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/030-mixpiece-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 1372531,
+      "decoded_sha256": "79c14f9ecdbc55ec738eafd7dad3c9186b66b327d52fbf7e2df39c10f7d757ee",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "f6101c06ac58d9992d5d5dbe6451e303954255ac0020109a04018dc2ea132a4c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/032-native-auto-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 906865,
+      "decoded_sha256": "48b74a322078758f0d1e76c8fe08d7b4560b6041291a8db7bd8e0c674f982515",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "b2a1773d7ba3799f02b15c285467c4b0f1e3583029aab4ad348461a02aff7472"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/034-native-bitplanes-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 742304,
+      "decoded_sha256": "48b74a322078758f0d1e76c8fe08d7b4560b6041291a8db7bd8e0c674f982515",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "b9801120574a57d4d613b351e09c2811db9513d52e4362d4b8ce3bcdbed1734a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/036-mdz-lattice-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 622587,
+      "decoded_sha256": "3a2a5e3a0bb9a08e062a3287fed049f3d6822eef8a668afb1d4c10fb6be917bc",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "e449b2e993fdd06e84079018babdbaec6524730173fb582580d41f42ad5c7551"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/038-mdz-morton-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 538523,
+      "decoded_sha256": "aac772a04ee7093a9c95c297876f4eba51b5e9a40bfd759d811846137513d197",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "e97f2cc3cb095dbc91dcba754a316956bbf6600c01a51f94fc8a9233fc83fa55"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/040-mdz-combined-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 527723,
+      "decoded_sha256": "1124012dd2d9635e2e4ce7cb91e329b27cf93f22e0bf8cb461c6e24b86b819b4",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "abfc6ba7480cd3c48f9817b0c819288ad0765470f9ec7dd8004c2897ec1f982c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/042-sperr-lattice-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 888075,
+      "decoded_sha256": "dddc120b504d648b38008d0434ac0a57496e4a98530ff0d1ffa52ba9a8fac9a7",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "9731b74d320c5881b94674fc92d3da221611753dbec22f1eec45687793d7e1fb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/044-selector-four-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 527723,
+      "decoded_sha256": "1124012dd2d9635e2e4ce7cb91e329b27cf93f22e0bf8cb461c6e24b86b819b4",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "abfc6ba7480cd3c48f9817b0c819288ad0765470f9ec7dd8004c2897ec1f982c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/046-mdz-garment_anim_all__sim_00023-0.00075-encode/archive.bin": {
+      "bytes": 669856,
+      "decoded_sha256": "c2242aab4e1037b7e02168eda59fbb88bdd1f4b771520e782f9ffaed799e39d9",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "garment_anim_all__sim_00023",
+      "sha256": "54682e3ec324a47ae672ea7f3e65b56a763da06042a22b6c169d4a6218eee801"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/048-selector-four-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 540662,
+      "decoded_sha256": "b91f8b5da9f286d1a27fc0da38ca987a1396dc249fe6f01368b077b32560b0b1",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "9ac172c5e5eac50e24d9fcd1b38f841668c43cb9cc9616c2673e00cc410a822f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/050-sperr-lattice-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 1178555,
+      "decoded_sha256": "58b973524f6472e35df9312670010a25fa325c7e98eaa8d1a77f3b00bf6e60e6",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "882b2ab2c34a353b38fe8aead016c37eaa26f5fccd080d36a42d7b4c7f0ab822"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/052-mdz-combined-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 540662,
+      "decoded_sha256": "b91f8b5da9f286d1a27fc0da38ca987a1396dc249fe6f01368b077b32560b0b1",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "9ac172c5e5eac50e24d9fcd1b38f841668c43cb9cc9616c2673e00cc410a822f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/054-mdz-morton-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 706724,
+      "decoded_sha256": "3a38418011356c2b20a3e4884d45a5b97d57a52a6bcc2974ae37a287b39ec0e5",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "38773b0672c9450fbcfbfa6681616daf4fad26503e361dce30ce21ee8ebcfdef"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/056-mdz-lattice-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 615715,
+      "decoded_sha256": "66c37c0e0a4688961bf70faed7b8c85dd743f5cd4b56beb3a87ff4c70b802744",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "440186f078844ed4f3eb00a0fe056ad4030aa20bf71b9a06c9684ca2424ff6c8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/058-native-bitplanes-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 845131,
+      "decoded_sha256": "36053cf9a3b0f177b603d1cd4482d5c886d778779dd0ad3d384632145273440f",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "bac0c9e1cc7156d8a2af9361ac0405a228a664c85d620f96961d90854c81d5b2"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/060-native-auto-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 1006233,
+      "decoded_sha256": "36053cf9a3b0f177b603d1cd4482d5c886d778779dd0ad3d384632145273440f",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "bd636b616a373176abb5dc8c8b34f84e4866b8cfcaa29c22eed92cd9eb481acb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/062-mixpiece-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 1356749,
+      "decoded_sha256": "41f28ce03c562aa470f575f9b98a0ae2fb795b8557f6c97b092da861dd339114",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "302a0a1cadc7a9873699c955feb4757019935eb9889e85ec2b0dbd44b32d153c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/064-sperr-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 1589102,
+      "decoded_sha256": "c16103e5c0cdabed217d839021966ff5931d4b0d04011236a8f1b97ab11a0690",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "df18e178d2c47ae5e228cbbd83f93ad5050c929ef457eb81ff80fb371cd15f57"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/066-pfpl-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 1026682,
+      "decoded_sha256": "3fb3e9cff660e5150b387a49d179178125b903c3c594b734a61234733e1aba4a",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "77d59430bb4aecba0cbfb706125c897228c78a57abdbe0b922002d0982c89810"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/068-hrtc-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 927845,
+      "decoded_sha256": "07dbe7f325639ef757666129a6c393482aee09e09273236f97437b9893c7346a",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "360edbc0d379594667c74ea8d51cd89a2db3000415a164e6def48d8dd2c56d73"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/070-mdz-garment_anim_all__sim_00022-0.0002-encode/archive.bin": {
+      "bytes": 751694,
+      "decoded_sha256": "3e5aab2e61f7638956c935c27df317d5db91aafb08eeef67d94ee859c358847c",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "3d0249592b1ba570bd8619655290d785ddf1ca767c7ceaabc184d21006edc7c8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/072-mdz-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 484441,
+      "decoded_sha256": "10b9c11e55331540752f9644ae09ccf5a09ad8cf8936f36a8b804054313654b4",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "2b3e2a4063d3eba172c45f459993a3167f0e391377ad7a294af829a61916fdcf"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/074-selector-four-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 362074,
+      "decoded_sha256": "fa256198bc41be82acffd25ddbb896ec598706d01836001ffcef38c2c404ddb6",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "a8f4bf3966e3fba13c2e1502302879fd16216712f03386e703fad76a1a009bb5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/076-sperr-lattice-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 883909,
+      "decoded_sha256": "9b41485d0360e15cb91779d38ce6e81bf18cff727b6e8d6aac4740c5c1d98859",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "d848b62debc71760f016d068fee6b912a0992e55f804caa9a835c46cba186b4e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/078-mdz-combined-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 362074,
+      "decoded_sha256": "fa256198bc41be82acffd25ddbb896ec598706d01836001ffcef38c2c404ddb6",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "a8f4bf3966e3fba13c2e1502302879fd16216712f03386e703fad76a1a009bb5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/080-mdz-morton-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 446672,
+      "decoded_sha256": "3fba79afdb862437857793db1601cbe07bcd1bd8a5b53890a02bb4841176d883",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "ab1af5ee7ff2415e8d44eeb0f8def0076226872bbb73f66e62f4a5274bceb02d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/082-mdz-lattice-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 421647,
+      "decoded_sha256": "350abd996b83dc7a632485f16f94671700640b57d098af7cb51ce5d859ad988d",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "9b28377f5bdf5297389e0399882b2dc450d30e8276d378922c7b641e1911e4cb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/084-native-bitplanes-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 670870,
+      "decoded_sha256": "1d426aa7e9262d920870e5c2d12443bdf3caac8b765081a40b40dd4f8d98e256",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "cbccd013e6477fc29c5007f588cd0b0d0ed2cd2ff02a8f8a1db71740f8271987"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/086-native-auto-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 800905,
+      "decoded_sha256": "1d426aa7e9262d920870e5c2d12443bdf3caac8b765081a40b40dd4f8d98e256",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "e614c24499094023e94defdde9945c434317239d5818fb72c4669f1118b948e5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/088-mixpiece-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 1093397,
+      "decoded_sha256": "b030ef7f7406950f77e2acc6ce99b9c4d5319c64d3c20ba1c58f8303abee6168",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "b29da5f272a548232a02d4323c05f07d0a38c5531ab6fc76bfa4c8af502c0fc6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/090-sperr-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 1289414,
+      "decoded_sha256": "820f0e8a5ad107b3f6431e4af373b4bfd4ca12a15d1110c4f9d1dae5a86da876",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "9ecabe3028990598f8e2a3f0cc09fe252119d090435767098cc16317d8b043ce"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/092-pfpl-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 749664,
+      "decoded_sha256": "a758e8bb592591b58726ac3e06fd4a656abf21347cbf0b096a47818a6bfa738d",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "eb055ede0ffaf12bf35bc3f98c7d32903e55e1d670fd085c45d85e2c2fdd065a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/094-hrtc-garment_anim_all__sim_00022-0.00075-encode/archive.bin": {
+      "bytes": 713780,
+      "decoded_sha256": "190ffa2c0de2a062273353937cc7d9f226d881c17e2a082560fba2586218793a",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "garment_anim_all__sim_00022",
+      "sha256": "aee48cebadee7c35d3b3f8df09d997f1be7d16397c7769aed89bb253fee2e362"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/096-mixpiece-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 4209863,
+      "decoded_sha256": "f29fde21c9a2b9d737feadd59d7624c9c029f8c9f1c1c6a7442ff14dc6ad1530",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "398c06e567f812b0b95ed5fc3200f821d6c3502b45a1ac12e568c753657e85de"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/098-native-auto-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 2403332,
+      "decoded_sha256": "920fe504c0c12724504d9e1cea4dbe43a0b4939e3fb0ad4dd7775507e039f7a4",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "4f6e7e7e7a4d1b670b41a8682dab151a966c2e8b468a1cf6fcfc69e3ef1adb79"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/100-native-bitplanes-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1841841,
+      "decoded_sha256": "920fe504c0c12724504d9e1cea4dbe43a0b4939e3fb0ad4dd7775507e039f7a4",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "b31dfedf7793e83c8d08b05750cca4bf12fe8d4e09baffa2001e7ff3e28d7f05"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/102-mdz-lattice-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1738707,
+      "decoded_sha256": "77bead7983665a2910da1526c5282798ab47cc0f6129eb315ac06c6171525a2a",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "dc5baa6257dbab3d75a06ab8b54048a812c2fe5c25586133c30e4d29ae089951"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/104-mdz-morton-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1422670,
+      "decoded_sha256": "c056fdd220590036044f03c2808f14b855d68196301de29df8c9b9742b592684",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "7d3d63b571729ce8816699cfcb81273ad416d4d0cf339fadc14bb186518a354b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/106-mdz-combined-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1504586,
+      "decoded_sha256": "2166bebf9fbc6f4661573603881301ac9fb787bee5bfaec71f7c15847abd21cd",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "f5eea28725f2e6dbb0afb043cd14f706e393b0ed3aa10f0895bc70e02f2343b7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/108-sperr-lattice-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1846647,
+      "decoded_sha256": "55a6776a0c513fae69299acb83485181f291acd36b753918fe63fb663b7b9dff",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "fefba3ec650a6ff852d580fed2a5c3da08406c830128faf5c38f747fdbf00769"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/110-selector-four-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 1422670,
+      "decoded_sha256": "c056fdd220590036044f03c2808f14b855d68196301de29df8c9b9742b592684",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "7d3d63b571729ce8816699cfcb81273ad416d4d0cf339fadc14bb186518a354b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/112-mdz-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 2065866,
+      "decoded_sha256": "0432761d4e1724b994604b0f5a472b420705be46d629367cfda9ef35d6ebdad3",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "8f0348ee7c9c01ed1b5650fb6315428205fd87a56cc3d15808a3065f061d08cc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/114-hrtc-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 2730907,
+      "decoded_sha256": "23fd269be148663b33b8268fd8f81b4449c878490905d74e6684544abeb8c087",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "6c9fdfb8a63ede72adc339b8c84c7de0438280b60447dfb9fad71aaee86be22d"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/116-pfpl-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 2305784,
+      "decoded_sha256": "9e97acbe3e03a0e7f3e2d3c640badcc4157dc016aa957bb1c42266f7a18d2de1",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "7fbe2464669b274be3e3b356546b7c0e16dfdcf035b185e4baed88375470f7e4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/118-sperr-grasp_all_case1__sim_00437-0.0002-encode/archive.bin": {
+      "bytes": 2161641,
+      "decoded_sha256": "ccc72e815b8bd558802e47aefb4eec138bc71d202d64889087cacf7c06bce604",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "1f2c1723609413eaff88ab9464599ff823397eac3213c269d152f70d00f29418"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/120-native-auto-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1368692,
+      "decoded_sha256": "c10b86f0bda70965b72319c43b27da3a7c8f39d655ab14f5ecbeb440ec97fb0d",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "10e5af9b3ac2c1d61b5632998b45f5ac68e28b7bd780883d7cdbc1bfe40bbabd"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/122-native-bitplanes-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1077614,
+      "decoded_sha256": "c10b86f0bda70965b72319c43b27da3a7c8f39d655ab14f5ecbeb440ec97fb0d",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "01005a1c41f969a999c81362778277a4fa5c93c71277ec6f333d132bc96d1e26"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/124-mdz-lattice-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1005782,
+      "decoded_sha256": "825549666377f79f1c4da3eba9139cb4188f65857c1e1db721f7a35e46bdd51a",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "641f08902cbdbdbb61f833c0ace3e5bca30c73f1661a3a2da4bd0dccc3a7f156"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/126-mdz-morton-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 882092,
+      "decoded_sha256": "91c73240aab936496e4ad41f7dd6d319beea68a7272c7ca9ddc781a749ce9494",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "3384528d2067e5843950e980cff556b6f4cd848bc88746be3aaea5deff8d7b1b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/128-mdz-combined-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 938461,
+      "decoded_sha256": "74faf5c1cb57cff54abd122729e239e202cdbd368cc50b10e08efbe6fba3094b",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "9694dae029fdd220a532ad7c80f4129a5831d442d2ba8884cb3b896a70198b91"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/130-sperr-lattice-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1301230,
+      "decoded_sha256": "085572493e4240ad1b2759580cba15c0056d304a7e765aecf95a7d5e9bfabc43",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "b6b69ab78ddf7db311ceddd7396d0b1ab024d225b803c86a16801bcd8e13ecb2"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/132-selector-four-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 882092,
+      "decoded_sha256": "91c73240aab936496e4ad41f7dd6d319beea68a7272c7ca9ddc781a749ce9494",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "3384528d2067e5843950e980cff556b6f4cd848bc88746be3aaea5deff8d7b1b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/134-mdz-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1289193,
+      "decoded_sha256": "26064863a028608cdecb9d042c03af8290d0e184e7e60519bed06b7f18db67a4",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "355f244e6f3a564ccb90a3263a5efb5cde548b4b245522365690d6679b12b4fe"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/136-hrtc-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1529266,
+      "decoded_sha256": "f4d7939f6497870873ffdfa50cbcb1f3bdd426e54181048993817abbbc68d9ed",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "93f1150190b554653993220b071bd1e5947325f76852acf2006767b44060c4ed"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/138-pfpl-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1657799,
+      "decoded_sha256": "51a21df35b2859890bcd8c4490d664d4f8cfab14f7a395a194290e978390b333",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "801cd3e31682534bba40a6a62c36755b883192fe9acf7f23546451006ac1a606"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/140-sperr-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 1566076,
+      "decoded_sha256": "995571c4caf62320977575b62b446d3600b4dbce53edcd359bf8c42865de359f",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "370892acb9440bdd4c2b907a317faa7f01a0d02fce5aa28dc7cc16f5d67af43f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/142-mixpiece-grasp_all_case1__sim_00437-0.00075-encode/archive.bin": {
+      "bytes": 2491143,
+      "decoded_sha256": "e93d44befe7591fc27168adb129d003451aaef6861dd392e152736b5229a08b6",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "grasp_all_case1__sim_00437",
+      "sha256": "ca5acc555d27e2c65ed0b5c5655d377f01bf71197fe12006d497e4cdad4f777e"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/144-sperr-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1632815,
+      "decoded_sha256": "939aeb2285a2c5ae56d244ded7a4aaf7a0e08765405e155165a677700eb06434",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "716cbe141b12a688664e4f70c154f1f38cc3ed7a24baeba034d552338977ee7c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/146-pfpl-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1277004,
+      "decoded_sha256": "85ece9eb042bfaffa7d1d3964769d5cb2cf194e197317d2538bc5c8ed1080a61",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "57f386b8fdbfccf1eceb4f53055d0216bcdac18c5bd3974026a75fe6dd590bc1"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/148-hrtc-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1050147,
+      "decoded_sha256": "195c51b3936a25deb6ab11ad8a16a9aead856d2f3e3aead6ee9fd0e28b3195fd",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "7fac705d9942cd9c96e4b9da2557d3abc56fb0a9c3ff9f385364851b38a83db7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/150-mdz-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 862062,
+      "decoded_sha256": "c445e8d6d97146adbe25540aa48e36fc3e65761bd5ce24d75c40909da5b830c0",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "902d3f6e3d46de793e0216b7f7a945ce47de90a9dfb015b9c9abbc39344cf281"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/152-selector-four-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 744375,
+      "decoded_sha256": "6574e538a45ccdfda3d59ff95406c8d8269573bafabec1da14552091e8451293",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "5a6e7c123314dfe0a7cba68fa4a2046b02741e9d01617f5142ae32946ec017b0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/154-sperr-lattice-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1377356,
+      "decoded_sha256": "2b111f20a2e02ab13ad34c8e0588646e6c9efa99e4b5473a61b8708a2110e06b",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "322e9ed3b98a8ece0081ce5af484dc28e1622671ab0bde6ac3dd0b94799981d4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/156-mdz-combined-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 744375,
+      "decoded_sha256": "6574e538a45ccdfda3d59ff95406c8d8269573bafabec1da14552091e8451293",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "5a6e7c123314dfe0a7cba68fa4a2046b02741e9d01617f5142ae32946ec017b0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/158-mdz-morton-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 795288,
+      "decoded_sha256": "b1fcbc3f8ff37b5c3758fd5d7683f1083f24dea27ba6219dcbcc742a24e7400d",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "e083ed6987539596ad76f7f172d8366cdc2c4a935fc8b80fc5b628c4ef165f96"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/160-mdz-lattice-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 804187,
+      "decoded_sha256": "df8fb178671c96b019905d10783d48643969ad8a55d5247f89d71f0e2434ed15",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "e0107bac2699fdcb0e5ceae034365db2be86af685ccfe8045d63e2c2d8066b39"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/162-native-bitplanes-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 848063,
+      "decoded_sha256": "2db3da10b2051bc793af59107aa0c4bba69b24deb28b959ffd50fc89282523b9",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "e7bc717cef2606ab722001e1cdc173f58b8755738b63c5955b5520a4a7d86891"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/164-native-auto-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1044799,
+      "decoded_sha256": "2db3da10b2051bc793af59107aa0c4bba69b24deb28b959ffd50fc89282523b9",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "984d372ba47436a0001a56d66b68d17a15e2ecc110c5c42ddebbe4cca579a0e0"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/166-mixpiece-grasp_all_case1__sim_00855-0.0002-encode/archive.bin": {
+      "bytes": 1746985,
+      "decoded_sha256": "d9096c4e87ff5952d41919895aea0358450a6a2ef65a0b77643f8e6df351fb69",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "8b5ff0108ab2b9482e75d9f95b6287245e832012e8466bd7050871249f1c7ffa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/168-mixpiece-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 1053291,
+      "decoded_sha256": "30f1fb42f6211668eebcbdaf8bd81223dfd24e1160532d2a56cd8431c4a16644",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "228f70cd010cf814c4917919f537c93ca2208fd3a97ac1172836e74fa8e703b1"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/170-sperr-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 1263973,
+      "decoded_sha256": "0fd299f201f98c2a0e6918f2af5a24700a290054014d44d1628e36977fc4409e",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "6d93d5dca20358102ca1fe9ad3e3793d196ce323e2b34eb9476bdfb21f89ebeb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/172-pfpl-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 841162,
+      "decoded_sha256": "b0cd8c3e8af63703f025cdd315d050e275e59471b8304b4fdf4c12570b2387c3",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "fa44825b1756311ad2a0c65a234bfa3e894fa490cbe6df0efc12f399a8e96d02"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/174-hrtc-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 672237,
+      "decoded_sha256": "76db7b13f57b493cdf5da4958d124ed6721c5b200201915fcd7cec1813334223",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "a1ad0f45d5ce0d372e9dfaaa67790539c85a712fc31b19d7a6704be7861a3721"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/176-mdz-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 487197,
+      "decoded_sha256": "08fbc5e81c128e60a7916b86b506ea2c00cb7fd465ad3ff1f2687471f16db2d4",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "ab842581825ec267feb09cb7b3ca4b2b952db515cfb44df6c502bb37f5b3585a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/178-selector-four-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 451143,
+      "decoded_sha256": "3ed6c9050798f38b2f93bef362e9f60be3a7c3aa44b4554f8811bbaf6dbe9794",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "c6f258280d5e550d21ffe0780dcd783fe574b80c75f408a3a37dca2c534db10a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/180-sperr-lattice-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 1027940,
+      "decoded_sha256": "00ba9f029226d5f8453026360ddad7fc5cfef31cc0067c18d63582d59264b487",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "72b9be1c4899d097631f8d6b2805b6a5c6154a2216a1dbbaac9550b0d1e51bc2"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/182-mdz-combined-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 467292,
+      "decoded_sha256": "9424ab565e7b178e6ba5f5f4743eaa54690b34083f3caa745b3a0bbce5e08ace",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "8fc81791eadc3a76bc8f24c5f8abfd5e4137159e9eec0061aa25f6a376e79d9b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/184-mdz-morton-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 451143,
+      "decoded_sha256": "3ed6c9050798f38b2f93bef362e9f60be3a7c3aa44b4554f8811bbaf6dbe9794",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "c6f258280d5e550d21ffe0780dcd783fe574b80c75f408a3a37dca2c534db10a"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/186-mdz-lattice-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 478529,
+      "decoded_sha256": "0b5a5364b3ea3d7c1cd8471cefbd970c08ed92457574014266da082563138812",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "732efd389c9316266bed837f4c397b0b6a8f366af8c5c04c6956105d5f00432c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/188-native-bitplanes-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 548901,
+      "decoded_sha256": "d7897fae4aa7ea13d8977b05f2d113ffe3b05a78405daeb9fa653c19b3a82e85",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "eb634b62b3d3f7b8b597b220f6440e329dee83a67a26c961a3cbe279ae2e55bc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/190-native-auto-grasp_all_case1__sim_00855-0.00075-encode/archive.bin": {
+      "bytes": 664754,
+      "decoded_sha256": "d7897fae4aa7ea13d8977b05f2d113ffe3b05a78405daeb9fa653c19b3a82e85",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "grasp_all_case1__sim_00855",
+      "sha256": "4fcc2c271a96e23005efa24582332e63cff9e3e0fccda8d7e2667966cbe68266"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/192-mdz-morton-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 365401,
+      "decoded_sha256": "23b51b2eb4b9169a61c9c2edb400087f3d53faf63ae8c30eccaec66371c7c3a4",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "3e705cfdecf01ef71c14428b18199ffd0b785fb893190cfe1cf9ccca4480f546"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/194-mdz-combined-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 366673,
+      "decoded_sha256": "ecf27534edd1248296745594069b6e80e2a2b160f11904f7756d890533c215e5",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "1484e08fc6e23ffd2855c261d70ca13f720acd501ccc335b630a5d5480a4c788"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/196-sperr-lattice-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 986280,
+      "decoded_sha256": "3aa7490632e1dd530247fd28c4df45128353251265acdafbd79501a1ac9fb82e",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "efb980bed2f4014fc0a3da48423d367a6e39c36aca64b2f92996abb701b6e675"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/198-selector-four-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 328315,
+      "decoded_sha256": "c3cd876e78963b4a01aaabe15558f7025fd5948faf88f1e7f43ce6b1363849c2",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "230f65a7ece80ed0cf2b2355760e2df8018356abefc944213edb71c497b19214"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/200-mdz-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 350918,
+      "decoded_sha256": "23b51b2eb4b9169a61c9c2edb400087f3d53faf63ae8c30eccaec66371c7c3a4",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "38288865c82432a6a0b36f991d7778ed6a67d997243f6646c254c9697515a426"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/202-hrtc-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 495728,
+      "decoded_sha256": "bf56037b43f0a8b974937684025ca62e23246196a5d7ce05679823af071d584a",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "58d5444d83f84115465f09eebe10a9a29b630cb871710d5fb197f0faf107b2fc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/204-pfpl-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 701530,
+      "decoded_sha256": "b9b72ce060c363712d8886844b589ea2e42b0e29227410e6dce9ae24e5e08c99",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "71a05ef81edd5a38f6f2c3b734b38be73afc958bb167344e4da630417c16fe3f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/206-sperr-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 776316,
+      "decoded_sha256": "b7c69cf3f8ad658d0ecb7f52707255b82916e64daecd9b208d14905a5656b71a",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "c88252100c7597dd30c43881190bb0746b0fca1141989b481b6302c6e775caaa"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/208-mixpiece-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 629988,
+      "decoded_sha256": "d47b52b757a16e4b2b21cf6e0c6a8bd3acdc60ede21ddadbe4a5c8b9793ed5ae",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "532283df64fbeeb0790b1348d69b2de2fec05b7617a2226e5f5ff4fb4dff7f30"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/210-native-auto-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 479057,
+      "decoded_sha256": "71c487ffe46f982da2af5ca5be9a2abcd66f1f1924df83801d3ad141cdbe3e51",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "5391fda3d79cf12b9c24e2efd053f1c87a3aa5ac5eb3a4f9e325abfb37a8b359"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/212-native-bitplanes-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 420100,
+      "decoded_sha256": "71c487ffe46f982da2af5ca5be9a2abcd66f1f1924df83801d3ad141cdbe3e51",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "f9c867dc5b6dd5ad8eec5d752b679ab977a286ec032cdff8041ebc53f42470c3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/214-mdz-lattice-collision_all_static_1k__sim_00759-0.0002-encode/archive.bin": {
+      "bytes": 328315,
+      "decoded_sha256": "c3cd876e78963b4a01aaabe15558f7025fd5948faf88f1e7f43ce6b1363849c2",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "230f65a7ece80ed0cf2b2355760e2df8018356abefc944213edb71c497b19214"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/216-mdz-combined-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 229693,
+      "decoded_sha256": "7ce3e56b43bb3e1acfc87f9bc310fc3e8f38fdc639b94ec40985e0f3208d0bf7",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "6a68d4b32333950e9140a98265a73b176790c022d3f5839fad0eda64906c55c7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/218-sperr-lattice-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 745412,
+      "decoded_sha256": "16ae3ab2aebd6faf260869bc8aa4830e9beef32bae618fa760ab124970c2d223",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "68a8f104bc9a762682b63b3e471ca94f3d2c6da63494ed9e7c56c5c3437d56b5"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/220-selector-four-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 196792,
+      "decoded_sha256": "e17269809cd1a844d4e55480b5aa12186eac480b6a33d7b57de9b37219b010f2",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "2967428c126b71c65737e7ad3fdca014764eeab55a285373c91382ceb0081537"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/222-mdz-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 215735,
+      "decoded_sha256": "ea3e8cfb9ef59bf655e32e5f5b01b11e2311a2907d4a5fbb3e580a3f3779fe31",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "e964fe3b364f3126d67cebfc6e04f0aff38339af30f77900650bfb0115e62261"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/224-hrtc-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 346535,
+      "decoded_sha256": "ace88ff2391125415c00a2e93e21792ddaaf6f8e3e43ce72d518c7026bba9f20",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "847102b6bd7d4e9b2c35e4f2fc358be3253e8978d48d2e86e4db69c3d827d6e7"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/226-pfpl-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 501190,
+      "decoded_sha256": "ceed430db18c4b1347af19fa5c2c5dc5c7c4e3d1fcdd7181c6581c406f95a95f",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "f97983c25a4b5361e935a79c67a9f2f9067947c18daa44a3657931ff79178b30"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/228-sperr-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 537425,
+      "decoded_sha256": "571666c968dd5a8105df234d31f399ecc0ff668a167fb3c603727666119275c3",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "ca12ae62f12fff02d1292ab375ddac21a50cb42d492317c61c9d91139c2cb4e8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/230-mixpiece-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 394134,
+      "decoded_sha256": "7025bfbed2690e085b831084d2bac1cc657ad0dd4269f7c9658330db0d6c25e4",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "d68f35e4e4060c27dc56c7514859ad57228cc0dc580dd29dcf4f0a62e2f03a4b"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/232-native-auto-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 328768,
+      "decoded_sha256": "45744f6e8fb8b66516ba4c996fe34e4e75a526e99729ea8941cf6e1a6529aebb",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "674c61e411d2f67debbe1e6feee8826f6a253bb56b14ac9a6306398684bdc6f3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/234-native-bitplanes-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 298160,
+      "decoded_sha256": "45744f6e8fb8b66516ba4c996fe34e4e75a526e99729ea8941cf6e1a6529aebb",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "f1759394f9814674cda094051118c6efbe912b4c82ccaa51fb96a2e1a6fe3fec"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/236-mdz-lattice-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 196792,
+      "decoded_sha256": "e17269809cd1a844d4e55480b5aa12186eac480b6a33d7b57de9b37219b010f2",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "2967428c126b71c65737e7ad3fdca014764eeab55a285373c91382ceb0081537"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/238-mdz-morton-collision_all_static_1k__sim_00759-0.00075-encode/archive.bin": {
+      "bytes": 230066,
+      "decoded_sha256": "ea3e8cfb9ef59bf655e32e5f5b01b11e2311a2907d4a5fbb3e580a3f3779fe31",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "sha256": "6dd0b01930924b08f46b77baec10e93b25c4c30371376b017fd57ece3f1ed1cf"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/240-mdz-lattice-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 719973,
+      "decoded_sha256": "de881548224c48582f40a12824080b2220934a3c87e5cbff72e9a69fe896a991",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "255a22f5f36b0274150a50002a1e5069b9625c9d0bd878bd3e77df31cebe2280"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/242-native-bitplanes-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 847857,
+      "decoded_sha256": "b99eee4ee69ad0993d25e5b6b46f6f40b2f629bfc3efae487afa1d3e08a01591",
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "82e68d314baaa05d008ecb016bc59dfa8ae531a20d20c260ddd0b9493ad2b06c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/244-native-auto-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1044459,
+      "decoded_sha256": "b99eee4ee69ad0993d25e5b6b46f6f40b2f629bfc3efae487afa1d3e08a01591",
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "8b5c744a9271f68328116f09da049d30cbe53427fc957c241ab8446903d4b15f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/246-mixpiece-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1919080,
+      "decoded_sha256": "1dfaa262ddfaba802d9836051ca328f38cc5ff574773e5cd1eb8ed26eb4b8622",
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "0eb9d228eb51de5d4bb9b042d2988b74948015c17c6b7c929e4851cbe3ca45e4"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/248-sperr-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 895362,
+      "decoded_sha256": "099b3b154daee01ab822e85a7a26156ea2d93022deae81053278dd63f81c0368",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "7d562c14a2dc21fd630febdcf7cc9440b75a4f3d4c5891acf6b5ba6355eb52d9"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/250-pfpl-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1335184,
+      "decoded_sha256": "fe96482db1e05283164c4c2cc4ebb2d13baeb643dc763c6201b104df5dbb7fe7",
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "d1e88bbc8dc2223fd59055a7fc3ddd613021dd134a7e874a6c536107f927e8b3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/252-hrtc-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1234889,
+      "decoded_sha256": "3241d4b8bb4f40e62c96839cf9b7c123867891b08c4888e68379a96cdba75817",
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "8f17ff04cec0cc45d677786fa28406a9ce3bad96592fc68c718f09f49deeb231"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/254-mdz-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1035232,
+      "decoded_sha256": "ef8365f54fba38ccc6396998fc86de9424a39722462a50f42dc1d19c3be333be",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "adbc552482cdd40c18c8a16d8e3fb3698e977f7ddb02cabfce7ad0dc7af672b6"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/256-selector-four-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 719973,
+      "decoded_sha256": "de881548224c48582f40a12824080b2220934a3c87e5cbff72e9a69fe896a991",
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "255a22f5f36b0274150a50002a1e5069b9625c9d0bd878bd3e77df31cebe2280"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/258-sperr-lattice-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1143085,
+      "decoded_sha256": "91e42c3050e556ec56e749b64ae3fbf469d186c0909aa01019e1fd2224c1675b",
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "faa54ad5329fa18842a2d19956576026d42086d4f2cd676cc45f82c9175a8065"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/260-mdz-combined-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 807683,
+      "decoded_sha256": "eea5c922ff973ef9d7cffd93e99b52044b96105af09357615f771f8be90c6125",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "c136b47686ae49edafdac2fdeef89cd52d4c72e0e8bec2bf3efd1bb9fa4a9acc"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/262-mdz-morton-collision_all_static_1k__sim_00204-0.0002-encode/archive.bin": {
+      "bytes": 1046969,
+      "decoded_sha256": "ef8365f54fba38ccc6396998fc86de9424a39722462a50f42dc1d19c3be333be",
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "2c47f1978ba475d133bbbfe627f9857f651dcb274f06b7adfe89283127c67426"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/264-mdz-morton-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 603211,
+      "decoded_sha256": "5186f58b15d135c0ffcb288141cac1db2b6f9587e57d42e151ad8059f06c56a3",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "a87794210c23b63ba2072db06f17881fa204213073b255476d27f5774c0ba300"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/266-mdz-lattice-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 472060,
+      "decoded_sha256": "c6e4a02910f002810218f817ff9b3c12ad90db488e4d562bfd6c6bac8fd8b45b",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "e6517c40d80dfda76262fae4e5f0c79f2936daaa7038b4e9bf66b52d30681403"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/268-native-bitplanes-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 530769,
+      "decoded_sha256": "be2e4eda44d4a5a0fd4639cbd5fd8e3d27adf25f4ae5994e300ce060db34d9d6",
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "9ac68bca962baaadb14107258840cdf8b5a0673f04c61f3ad9ba968a6a3f724f"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/270-native-auto-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 640421,
+      "decoded_sha256": "be2e4eda44d4a5a0fd4639cbd5fd8e3d27adf25f4ae5994e300ce060db34d9d6",
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "9a6ead88928b1bc46c902ae5b46d20b915472fb4760f8732c0862f644b89a0fb"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/272-mixpiece-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 1105834,
+      "decoded_sha256": "2d661782e53e7a3e4c7f16a6b4d36978f55f5561e6579b2a2344b7cfb8699433",
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "bc6e2f1eee01b710ce333d0b4bd8d1a1f5269e2fdd62aefbb1c89dd265966824"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/274-sperr-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 599996,
+      "decoded_sha256": "c52a657e63a1d5ee8fbaaf32bfb933881550b7edb57d9cec1b23ade03ba8cc71",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "3a589f70dcc6c7d1ff4f4e10f714296aa5bb6898a044c3d2ce3ad1a2c168593c"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/276-pfpl-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 917329,
+      "decoded_sha256": "970929f1bb5748c8850eeeb38bb11df7dfea4fa847d20e57dacde8ab72e873f5",
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "210ce0531e8c11b723c0532883419b40c5b1c63183a055b62c4f43ddb2fe5b61"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/278-hrtc-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 732683,
+      "decoded_sha256": "a0881a146b214e97687f239ab45ebc0405dee844a716ec889800d3091169806f",
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "4112cf0ee3e8e1e2c54efd0145ff7e6919fd3fdd6b4937a87e56670c029120b8"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/280-mdz-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 589916,
+      "decoded_sha256": "5186f58b15d135c0ffcb288141cac1db2b6f9587e57d42e151ad8059f06c56a3",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "b151bfb9f0fa406eac7685f1210106e1bac7683c5e72bfc38a8280a72c851457"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/282-selector-four-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 472060,
+      "decoded_sha256": "c6e4a02910f002810218f817ff9b3c12ad90db488e4d562bfd6c6bac8fd8b45b",
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "e6517c40d80dfda76262fae4e5f0c79f2936daaa7038b4e9bf66b52d30681403"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/284-sperr-lattice-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 837012,
+      "decoded_sha256": "d485b73a9adf51a609d37b498a6054a159e462e6e83baaf5f6478c47197f4476",
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "26e40fda69ad069cecffea2529735d98617534add4023146554a23f32942a8e3"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/trials/286-mdz-combined-collision_all_static_1k__sim_00204-0.00075-encode/archive.bin": {
+      "bytes": 512367,
+      "decoded_sha256": "5e9999ca2babb0f37a3203f150b9c793c8709329f9a37f7596fc9eae4e79a861",
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "sha256": "6264ff0730c93e1422cb75b4d2aad4ed6436193f33e9aa9d8621b6eb9d1fe667"
+    }
+  },
+  "cases": 144,
+  "corpus": "cloth",
+  "decodes_run": false,
+  "full_original_shape_clock_and_topology_audit_receipts": 288,
+  "input_hashes": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/measured-source.zip": "f57297ac16b8662012248513aba098fa79add84600546248e7c61bb3a3e17f80",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/protocol.json": "331d5adc340204ef518e4645a5f2df9ef1e2119ab5d6cfee215d0c641bbdfcf2",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/cloth/report.json": "75705e6b3c11892c61fd50ee3d819a69435d4bf947b7607ff31d7bffd13953cd"
+  },
+  "max_individual_process_rss_mib": 323.1015625,
+  "max_phase_cpu_seconds": 18.266562,
+  "max_phase_wall_seconds": 18.510606335941702,
+  "method_order_plan_exact_and_counterbalanced": true,
+  "methods_authors_data_and_runtime_match_anchors": true,
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "parity_receipt_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+  "participating_mesh_modules_equal_to_anchors": 37,
+  "processes": {
+    "000-mdz-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 18.266562,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 323.1015625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 18.510606335941702
+    },
+    "001-mdz-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 0.7115769999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 83.64453125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8184774587862194
+    },
+    "002-hrtc-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 2.204424,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.377043596934527
+    },
+    "003-hrtc-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 0.7908939999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 97.3359375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.9184484789147973
+    },
+    "004-pfpl-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 1.8260399999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.0242531672120094
+    },
+    "005-pfpl-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 0.648189,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 84.8046875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8223908711224794
+    },
+    "006-sperr-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 2.146722,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.430477427318692
+    },
+    "007-sperr-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.215489,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 85.1953125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.5263860649429262
+    },
+    "008-mixpiece-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 6.97814,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 7.3378102239221334
+    },
+    "009-mixpiece-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 6.228063,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 92.40234375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 6.6932354480959475
+    },
+    "010-native-auto-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 9.392365,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 307.53515625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 9.532120971940458
+    },
+    "011-native-auto-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.1613200000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 210.75390625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.2692400431260467
+    },
+    "012-native-bitplanes-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 7.569514,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 271.46875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 7.677847691811621
+    },
+    "013-native-bitplanes-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.517716,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 208.73046875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.6192593174055219
+    },
+    "014-mdz-lattice-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 2.147657,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 228.6015625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.2717487453483045
+    },
+    "015-mdz-lattice-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 0.9517599999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 179.9375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1209906339645386
+    },
+    "016-mdz-morton-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 2.178725,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.3777308049611747
+    },
+    "017-mdz-morton-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 0.7377659999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 87.83984375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8710141298361123
+    },
+    "018-mdz-combined-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 2.237916,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 234.6875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.373692142777145
+    },
+    "019-mdz-combined-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.0068639999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 181.3203125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1203005141578615
+    },
+    "020-sperr-lattice-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 3.0902779999999996,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 236.8828125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 3.328072872944176
+    },
+    "021-sperr-lattice-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.375057,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 190.22265625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.5212755296379328
+    },
+    "022-selector-four-garment_anim_all__sim_00023-0.0002-encode": {
+      "cpu_seconds": 4.355491,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 246.13671875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 4.784318811725825
+    },
+    "023-selector-four-garment_anim_all__sim_00023-0.0002-decode": {
+      "cpu_seconds": 1.0096749999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 181.34375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1216480359435081
+    },
+    "024-hrtc-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 1.8981009999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.0766575187444687
+    },
+    "025-hrtc-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.7492169999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 96.828125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.9185088989324868
+    },
+    "026-pfpl-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 1.619451,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.7709681992419064
+    },
+    "027-pfpl-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.630721,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 83.6875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8202183311805129
+    },
+    "028-sperr-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.0413099999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.27871718397364
+    },
+    "029-sperr-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 1.096114,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 84.40234375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.2245467519387603
+    },
+    "030-mixpiece-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 6.057281000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 6.4898202870972455
+    },
+    "031-mixpiece-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 5.497362,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 89.7265625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 5.883452391717583
+    },
+    "032-native-auto-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 5.7306289999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 270.36328125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 5.825216152239591
+    },
+    "033-native-auto-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 1.050026,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 209.29296875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1690794271416962
+    },
+    "034-native-bitplanes-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 5.973012999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 270.08984375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 6.075433650054038
+    },
+    "035-native-bitplanes-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 1.4072149999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 208.03125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.520273260306567
+    },
+    "036-mdz-lattice-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.1220109999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 228.51171875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.325100518297404
+    },
+    "037-mdz-lattice-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.9509029999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 178.8828125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.124659223947674
+    },
+    "038-mdz-morton-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.045717,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.2250453461892903
+    },
+    "039-mdz-morton-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.722746,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 86.47265625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8721396322362125
+    },
+    "040-mdz-combined-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.198573,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 234.69921875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.3237511720508337
+    },
+    "041-mdz-combined-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.990641,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 179.73828125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1192560852505267
+    },
+    "042-sperr-lattice-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.959421,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 242.51171875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 3.2804184276610613
+    },
+    "043-sperr-lattice-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 1.2724209999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 189.02734375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.5256978939287364
+    },
+    "044-selector-four-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 4.194336,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 240.15234375,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 4.691244581248611
+    },
+    "045-selector-four-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 1.002689,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 179.8671875,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 1.1698616701178253
+    },
+    "046-mdz-garment_anim_all__sim_00023-0.00075-encode": {
+      "cpu_seconds": 2.00501,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 2.1711673997342587
+    },
+    "047-mdz-garment_anim_all__sim_00023-0.00075-decode": {
+      "cpu_seconds": 0.703355,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 82.89453125,
+      "sample_id": "garment_anim_all__sim_00023",
+      "wall_seconds": 0.8220409885980189
+    },
+    "048-selector-four-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 4.340621,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 253.80078125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 4.738222509156913
+    },
+    "049-selector-four-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.043758,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 187.3359375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1705071809701622
+    },
+    "050-sperr-lattice-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 3.228122,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 252.82421875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 3.528061213903129
+    },
+    "051-sperr-lattice-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.4094769999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 198.82421875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.5724681438878179
+    },
+    "052-mdz-combined-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 2.327765,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 250.63671875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.5779020939953625
+    },
+    "053-mdz-combined-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.038354,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 187.39453125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1709921802394092
+    },
+    "054-mdz-morton-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 2.197173,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.3242870713584125
+    },
+    "055-mdz-morton-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 0.750262,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 91.22265625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.8723747371695936
+    },
+    "056-mdz-lattice-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 2.225898,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 243.82421875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.3273155041970313
+    },
+    "057-mdz-lattice-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 0.9891639999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 186.453125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1712372596375644
+    },
+    "058-native-bitplanes-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 6.17093,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 282.21484375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 6.276756799779832
+    },
+    "059-native-bitplanes-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.49246,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 211.09765625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.620177763979882
+    },
+    "060-native-auto-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 6.090072,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 282.421875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 6.2266446109861135
+    },
+    "061-native-auto-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.334144,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 211.2265625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.4197130273096263
+    },
+    "062-mixpiece-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 6.37727,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.2578125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 6.8923150431364775
+    },
+    "063-mixpiece-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 5.631768,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 98.375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 6.084759172983468
+    },
+    "064-sperr-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 2.213003,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0859375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.5826860698871315
+    },
+    "065-sperr-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 1.295826,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 89.453125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.9349774178117514
+    },
+    "066-pfpl-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 1.6994589999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.8751916638575494
+    },
+    "067-pfpl-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 0.6558289999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 87.703125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.8727922509424388
+    },
+    "068-hrtc-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 1.928273,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.122659099753946
+    },
+    "069-hrtc-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 0.73946,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 102.90234375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.9722927529364824
+    },
+    "070-mdz-garment_anim_all__sim_00022-0.0002-encode": {
+      "cpu_seconds": 2.159446,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.2728997468948364
+    },
+    "071-mdz-garment_anim_all__sim_00022-0.0002-decode": {
+      "cpu_seconds": 0.729967,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 86.76953125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.870559339877218
+    },
+    "072-mdz-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 2.110032,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.272928573656827
+    },
+    "073-mdz-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 0.7184659999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 86.1953125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.8689101450145245
+    },
+    "074-selector-four-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 4.267965,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 253.625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 4.685465093702078
+    },
+    "075-selector-four-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.0405689999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 186.5390625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1686914917081594
+    },
+    "076-sperr-lattice-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 3.140675,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 259.6875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 3.4813220691867173
+    },
+    "077-sperr-lattice-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.3494779999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 197.6484375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.5737315150909126
+    },
+    "078-mdz-combined-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 2.3408759999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 250.50390625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.6301875580102205
+    },
+    "079-mdz-combined-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.049337,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 186.46875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1693420698866248
+    },
+    "080-mdz-morton-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 2.237857,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.372902528848499
+    },
+    "081-mdz-morton-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 0.7483709999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 90.3125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.8710899869911373
+    },
+    "082-mdz-lattice-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 2.359508,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 243.98046875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.5232280460186303
+    },
+    "083-mdz-lattice-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 0.996224,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 185.796875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.1730475039221346
+    },
+    "084-native-bitplanes-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 5.641396,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 281.8828125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 5.778571729082614
+    },
+    "085-native-bitplanes-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.4553819999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 210.734375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.5695956218987703
+    },
+    "086-native-auto-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 5.429396,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 283.3359375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 5.574958840385079
+    },
+    "087-native-auto-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.1975290000000003,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 211.875,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.3190729371272027
+    },
+    "088-mixpiece-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 5.849566,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 6.190143204759806
+    },
+    "089-mixpiece-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 5.407388000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 97.22265625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 5.837165223900229
+    },
+    "090-sperr-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 2.1241519999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.326706368010491
+    },
+    "091-sperr-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 1.134594,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 88.46484375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.2213361309841275
+    },
+    "092-pfpl-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 1.668559,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 1.8218957367353141
+    },
+    "093-pfpl-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 0.645818,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 87.21484375,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.8734901836141944
+    },
+    "094-hrtc-garment_anim_all__sim_00022-0.00075-encode": {
+      "cpu_seconds": 1.9663940000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 2.1747543560341
+    },
+    "095-hrtc-garment_anim_all__sim_00022-0.00075-decode": {
+      "cpu_seconds": 0.7187709999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 102.2578125,
+      "sample_id": "garment_anim_all__sim_00022",
+      "wall_seconds": 0.9756366745568812
+    },
+    "096-mixpiece-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 9.676929,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 9.99199100304395
+    },
+    "097-mixpiece-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 8.175761999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 121.79296875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 8.695705774240196
+    },
+    "098-native-auto-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 10.922237,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 298.31640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 11.033758367877454
+    },
+    "099-native-auto-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.527471,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 217.56640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.6198390359058976
+    },
+    "100-native-bitplanes-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 11.310401000000002,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 295.31640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 11.43477243790403
+    },
+    "101-native-bitplanes-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.975308,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 215.59765625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.07052392186597
+    },
+    "102-mdz-lattice-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.469978,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 254.79296875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.67482688697055
+    },
+    "103-mdz-lattice-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.073618,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 195.26953125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.1697822962887585
+    },
+    "104-mdz-morton-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.4400199999999996,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.6264574048109353
+    },
+    "105-mdz-morton-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 0.8427809999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 97.16015625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.9245961969718337
+    },
+    "106-mdz-combined-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.6182459999999996,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 254.87890625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.824702582322061
+    },
+    "107-mdz-combined-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.139421,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 197.69921875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.2710801530629396
+    },
+    "108-sperr-lattice-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 3.8822469999999996,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 265.0,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 4.340031697880477
+    },
+    "109-sperr-lattice-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.803966,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 207.93359375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.235764091834426
+    },
+    "110-selector-four-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 4.993988,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 278.48828125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 5.639040335081518
+    },
+    "111-selector-four-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 0.8374119999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 97.0078125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.9184686169028282
+    },
+    "112-mdz-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.387578,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.576958161778748
+    },
+    "113-mdz-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 0.7964199999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 91.92578125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.8685544850304723
+    },
+    "114-hrtc-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.956403,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 3.0716360239312053
+    },
+    "115-hrtc-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.272467,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 110.59765625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.3725448879413307
+    },
+    "116-pfpl-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 1.867733,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.0225466904230416
+    },
+    "117-pfpl-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 0.701103,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 93.96484375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.871062302030623
+    },
+    "118-sperr-grasp_all_case1__sim_00437-0.0002-encode": {
+      "cpu_seconds": 2.6562829999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.9820888321846724
+    },
+    "119-sperr-grasp_all_case1__sim_00437-0.0002-decode": {
+      "cpu_seconds": 1.568578,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 93.3046875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.8773555140942335
+    },
+    "120-native-auto-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 7.332846999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 293.76953125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 7.482563986908644
+    },
+    "121-native-auto-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.1753159999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 215.14453125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.2693445524200797
+    },
+    "122-native-bitplanes-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 7.69151,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 291.796875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 7.828667965251952
+    },
+    "123-native-bitplanes-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.697121,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 213.70703125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.8197311009280384
+    },
+    "124-mdz-lattice-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.4689349999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 254.8671875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.673676127102226
+    },
+    "125-mdz-lattice-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.0524369999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 193.046875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.1726929051801562
+    },
+    "126-mdz-morton-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.619266,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.8275354779325426
+    },
+    "127-mdz-morton-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 0.828302,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 95.2109375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.9729128768667579
+    },
+    "128-mdz-combined-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.563474,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 262.44921875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.773805486038327
+    },
+    "129-mdz-combined-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.104625,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 194.88671875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.1686252118088305
+    },
+    "130-sperr-lattice-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 3.695168,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 264.8828125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 4.231639131903648
+    },
+    "131-sperr-lattice-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.6475649999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 205.94921875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.232829201966524
+    },
+    "132-selector-four-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 5.018,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 270.43359375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 5.6439681448973715
+    },
+    "133-selector-four-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 0.826522,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 94.7109375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.8683410151861608
+    },
+    "134-mdz-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.3748519999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.26171875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.5739684659056365
+    },
+    "135-mdz-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 0.7823829999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 90.71875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.8716885200701654
+    },
+    "136-hrtc-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.4780239999999996,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.6233193948864937
+    },
+    "137-hrtc-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 0.9947429999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 108.3359375,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.1720716329291463
+    },
+    "138-pfpl-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 1.830724,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.9730066689662635
+    },
+    "139-pfpl-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 0.677289,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 92.26953125,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 0.8729540058411658
+    },
+    "140-sperr-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 2.443219,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.1796875,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 2.7794202058576047
+    },
+    "141-sperr-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 1.405882,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 91.890625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 1.9370793239213526
+    },
+    "142-mixpiece-grasp_all_case1__sim_00437-0.00075-encode": {
+      "cpu_seconds": 7.798212,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 8.085242465138435
+    },
+    "143-mixpiece-grasp_all_case1__sim_00437-0.00075-decode": {
+      "cpu_seconds": 7.105562999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 108.5,
+      "sample_id": "grasp_all_case1__sim_00437",
+      "wall_seconds": 7.538588601630181
+    },
+    "144-sperr-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.4023190000000003,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.7802279898896813
+    },
+    "145-sperr-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.3592490000000002,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 92.25390625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.9361716052517295
+    },
+    "146-pfpl-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 1.7978439999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.9255163222551346
+    },
+    "147-pfpl-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 0.6792400000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 91.44140625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8712972048670053
+    },
+    "148-hrtc-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.173534,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.3221999406814575
+    },
+    "149-hrtc-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 0.838381,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 107.50390625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.9692354998551309
+    },
+    "150-mdz-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.3201650000000003,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.525227567180991
+    },
+    "151-mdz-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 0.7616049999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 89.7578125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8690235000103712
+    },
+    "152-selector-four-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 5.044901,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 277.578125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 5.740989081095904
+    },
+    "153-selector-four-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.081176,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 193.80078125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.1692070472054183
+    },
+    "154-sperr-lattice-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 3.586312,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 264.7265625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 4.140087039675564
+    },
+    "155-sperr-lattice-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.583376,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 205.90625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.184850881807506
+    },
+    "156-mdz-combined-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.4909810000000006,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 262.1796875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.6756597300991416
+    },
+    "157-mdz-combined-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.088401,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 193.8125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.171125730033964
+    },
+    "158-mdz-morton-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.365682,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.573123865760863
+    },
+    "159-mdz-morton-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 0.7828579999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 94.8125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8743669330142438
+    },
+    "160-mdz-lattice-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 2.3804659999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 254.80859375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.623045404907316
+    },
+    "161-mdz-lattice-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.029477,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 192.80078125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.1702748970128596
+    },
+    "162-native-bitplanes-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 6.71261,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 291.6015625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 6.8268476370722055
+    },
+    "163-native-bitplanes-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.579861,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 213.234375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.6694418340921402
+    },
+    "164-native-auto-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 6.414875,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 292.52734375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 6.526136029977351
+    },
+    "165-native-auto-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 1.1434129999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 214.6953125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.2698639589361846
+    },
+    "166-mixpiece-grasp_all_case1__sim_00855-0.0002-encode": {
+      "cpu_seconds": 6.692254,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 7.036396048031747
+    },
+    "167-mixpiece-grasp_all_case1__sim_00855-0.0002-decode": {
+      "cpu_seconds": 6.076427000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 100.1640625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 6.64207607973367
+    },
+    "168-mixpiece-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 5.997659999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 6.337566778063774
+    },
+    "169-mixpiece-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 5.527572,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 98.44140625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 5.937765970826149
+    },
+    "170-sperr-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.232485,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.426020415034145
+    },
+    "171-sperr-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.1863329999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 91.26171875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.3707979852333665
+    },
+    "172-pfpl-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 1.7641729999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.9228616203181446
+    },
+    "173-pfpl-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 0.6680149999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 90.2265625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8727900241501629
+    },
+    "174-hrtc-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.0090179999999997,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.175643276888877
+    },
+    "175-hrtc-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 0.756485,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 106.8125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.974514523986727
+    },
+    "176-mdz-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.2542349999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.4749851198866963
+    },
+    "177-mdz-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 0.745654,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 88.94921875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8693513949401677
+    },
+    "178-selector-four-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 4.537364,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 269.7890625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 5.0947752660140395
+    },
+    "179-selector-four-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 0.775682,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 92.98046875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8693815348669887
+    },
+    "180-sperr-lattice-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 3.3690709999999995,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 272.328125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 3.6291381460614502
+    },
+    "181-sperr-lattice-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.399702,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 205.03125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.5719243353232741
+    },
+    "182-mdz-combined-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.450369,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 262.38671875,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.6767216199077666
+    },
+    "183-mdz-combined-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.063998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 192.44140625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.1708401921205223
+    },
+    "184-mdz-morton-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.305995,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.4741569492034614
+    },
+    "185-mdz-morton-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 0.763454,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 93.4609375,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 0.8698968817479908
+    },
+    "186-mdz-lattice-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 2.346904,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 254.8828125,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 2.574557488784194
+    },
+    "187-mdz-lattice-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.019148,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 191.66015625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.172586599830538
+    },
+    "188-native-bitplanes-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 5.006584999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 290.56640625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 5.1244362271390855
+    },
+    "189-native-bitplanes-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.463407,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 212.6640625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.5703608109615743
+    },
+    "190-native-auto-grasp_all_case1__sim_00855-0.00075-encode": {
+      "cpu_seconds": 4.8299,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 291.72265625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 4.974667800124735
+    },
+    "191-native-auto-grasp_all_case1__sim_00855-0.00075-decode": {
+      "cpu_seconds": 1.122048,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 213.84765625,
+      "sample_id": "grasp_all_case1__sim_00855",
+      "wall_seconds": 1.2194040841422975
+    },
+    "192-mdz-morton-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 1.8828509999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.0788905364461243
+    },
+    "193-mdz-morton-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 0.7155279999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 89.90625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.8711136607453227
+    },
+    "194-mdz-combined-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 2.2918659999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 249.04296875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.5270559531636536
+    },
+    "195-mdz-combined-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.010084,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 185.6640625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.124918025918305
+    },
+    "196-sperr-lattice-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 3.0604679999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 251.48046875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 3.381031546741724
+    },
+    "197-sperr-lattice-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.3080049999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 197.49609375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.524012546055019
+    },
+    "198-selector-four-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 3.6797269999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 236.3203125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 4.286263458896428
+    },
+    "199-selector-four-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.0121399999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 185.140625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.1255615539848804
+    },
+    "200-mdz-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 1.8445,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.26953125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.0751166800037026
+    },
+    "201-mdz-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 0.6961289999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 85.7890625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.868775533977896
+    },
+    "202-hrtc-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 1.746803,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 190.85546875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.8717236071825027
+    },
+    "203-hrtc-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 0.647375,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 101.69921875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.7187051386572421
+    },
+    "204-pfpl-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 1.6321539999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.7737255389802158
+    },
+    "205-pfpl-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 0.644477,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 86.83203125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.8241086392663419
+    },
+    "206-sperr-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 1.9997169999999997,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.276227390859276
+    },
+    "207-sperr-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.0237699999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 87.1015625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.2267007119953632
+    },
+    "208-mixpiece-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 5.475219999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 5.836922460235655
+    },
+    "209-mixpiece-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 5.045941,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 92.78515625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 5.542509564198554
+    },
+    "210-native-auto-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 3.900311,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 281.73828125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 4.022842425853014
+    },
+    "211-native-auto-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.132663,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 211.2265625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.218872987665236
+    },
+    "212-native-bitplanes-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 4.056864999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 280.94921875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 4.173423840198666
+    },
+    "213-native-bitplanes-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.3553780000000002,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 210.43359375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.469697784166783
+    },
+    "214-mdz-lattice-collision_all_static_1k__sim_00759-0.0002-encode": {
+      "cpu_seconds": 2.298532,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 248.73046875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.6340777119621634
+    },
+    "215-mdz-lattice-collision_all_static_1k__sim_00759-0.0002-decode": {
+      "cpu_seconds": 1.0110780000000001,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 185.203125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.119230265263468
+    },
+    "216-mdz-combined-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 2.275083,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 251.96484375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.526839440688491
+    },
+    "217-mdz-combined-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 1.012314,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 185.734375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.169533803127706
+    },
+    "218-sperr-lattice-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 2.924914,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 258.21484375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 3.175303769297898
+    },
+    "219-sperr-lattice-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 1.252826,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 196.30078125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.5235863626003265
+    },
+    "220-selector-four-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 3.6278630000000005,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 256.1796875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 4.29498147033155
+    },
+    "221-selector-four-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.9983509999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 184.85546875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.1211192100308836
+    },
+    "222-mdz-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 1.824242,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.0250778351910412
+    },
+    "223-mdz-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.694047,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 85.38671875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.8246398270130157
+    },
+    "224-hrtc-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 1.6696239999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.774878870230168
+    },
+    "225-hrtc-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.6130199999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 101.2734375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.7181353489868343
+    },
+    "226-pfpl-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 1.6230360000000001,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.7732066828757524
+    },
+    "227-pfpl-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.6486589999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 86.35546875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.8731285738758743
+    },
+    "228-sperr-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 1.907832,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.0752202132716775
+    },
+    "229-sperr-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.962305,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 86.24609375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.2285977262072265
+    },
+    "230-mixpiece-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 5.113503,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 5.383608130272478
+    },
+    "231-mixpiece-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 4.977068,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 94.0546875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 5.433492039795965
+    },
+    "232-native-auto-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 3.291747,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 281.453125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 3.4226358919404447
+    },
+    "233-native-auto-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 1.1969089999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 210.921875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.3191133388318121
+    },
+    "234-native-bitplanes-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 3.356823,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 280.23828125,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 3.472313574049622
+    },
+    "235-native-bitplanes-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 1.2883959999999999,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 210.18359375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.3696412676945329
+    },
+    "236-mdz-lattice-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 2.219384,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 248.8046875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.4810022418387234
+    },
+    "237-mdz-lattice-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.995251,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 184.63671875,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 1.1205580770038068
+    },
+    "238-mdz-morton-collision_all_static_1k__sim_00759-0.00075-encode": {
+      "cpu_seconds": 1.8691989999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 2.0778355868533254
+    },
+    "239-mdz-morton-collision_all_static_1k__sim_00759-0.00075-decode": {
+      "cpu_seconds": 0.708162,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 89.43359375,
+      "sample_id": "collision_all_static_1k__sim_00759",
+      "wall_seconds": 0.8711313833482563
+    },
+    "240-mdz-lattice-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 2.3132679999999994,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 241.86328125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.530290415044874
+    },
+    "241-mdz-lattice-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.0283159999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 186.0078125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.1241162810474634
+    },
+    "242-native-bitplanes-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 6.41387,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 281.6015625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 6.525857260916382
+    },
+    "243-native-bitplanes-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.5236999999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 211.15625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.6196372187696397
+    },
+    "244-native-auto-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 6.140579999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 283.37109375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 6.275820285081863
+    },
+    "245-native-auto-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.12812,
+      "epsilon_ratio": 0.0002,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 212.37109375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.218513869214803
+    },
+    "246-mixpiece-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 7.207856,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 7.584870179649442
+    },
+    "247-mixpiece-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 6.467552,
+      "epsilon_ratio": 0.0002,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 100.06640625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 6.942041805014014
+    },
+    "248-sperr-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 2.1196749999999995,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.326178800780326
+    },
+    "249-sperr-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.110379,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 87.41015625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.2244861917570233
+    },
+    "250-pfpl-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 1.707081,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.8745392081327736
+    },
+    "251-pfpl-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 0.6556489999999999,
+      "epsilon_ratio": 0.0002,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 88.59375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.8741462249308825
+    },
+    "252-hrtc-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 2.193179,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0546875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.2734877029433846
+    },
+    "253-hrtc-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 0.865373,
+      "epsilon_ratio": 0.0002,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 102.99609375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.9183813352137804
+    },
+    "254-mdz-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 1.946561,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.128054666798562
+    },
+    "255-mdz-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 0.729913,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 87.0859375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.8702684165909886
+    },
+    "256-selector-four-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 3.805524,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 236.734375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 4.385290278121829
+    },
+    "257-selector-four-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.031675,
+      "epsilon_ratio": 0.0002,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 186.23046875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.1238033017143607
+    },
+    "258-sperr-lattice-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 3.237879,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 251.57421875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 3.4782055960968137
+    },
+    "259-sperr-lattice-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.3936149999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 198.2578125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.5220348411239684
+    },
+    "260-mdz-combined-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 2.369144,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 248.99609375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.6239788117818534
+    },
+    "261-mdz-combined-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 1.0452169999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 187.6171875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.1691817068494856
+    },
+    "262-mdz-morton-collision_all_static_1k__sim_00204-0.0002-encode": {
+      "cpu_seconds": 1.9808009999999998,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.1773751829750836
+    },
+    "263-mdz-morton-collision_all_static_1k__sim_00204-0.0002-decode": {
+      "cpu_seconds": 0.754963,
+      "epsilon_ratio": 0.0002,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 92.5078125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.8744005030021071
+    },
+    "264-mdz-morton-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 1.962268,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.1773271318525076
+    },
+    "265-mdz-morton-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 0.736433,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-morton",
+      "phase": "decode",
+      "rss_mib": 90.78515625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.9773130058310926
+    },
+    "266-mdz-lattice-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 2.309455,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "encode",
+      "rss_mib": 242.39453125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.5277193039655685
+    },
+    "267-mdz-lattice-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.023959,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-lattice",
+      "phase": "decode",
+      "rss_mib": 185.453125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.1196574713103473
+    },
+    "268-native-bitplanes-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 4.694592,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "encode",
+      "rss_mib": 281.34375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 4.8242379035800695
+    },
+    "269-native-bitplanes-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.414227,
+      "epsilon_ratio": 0.00075,
+      "method": "native-bitplanes",
+      "phase": "decode",
+      "rss_mib": 210.58203125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.5199157018214464
+    },
+    "270-native-auto-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 4.510431,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "encode",
+      "rss_mib": 282.1640625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 4.623752765357494
+    },
+    "271-native-auto-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.106493,
+      "epsilon_ratio": 0.00075,
+      "method": "native-auto",
+      "phase": "decode",
+      "rss_mib": 211.63671875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.2188596823252738
+    },
+    "272-mixpiece-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 5.873038,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 6.2353701260872185
+    },
+    "273-mixpiece-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 5.3712670000000005,
+      "epsilon_ratio": 0.00075,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 97.953125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 5.789480451028794
+    },
+    "274-sperr-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 2.017864,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.280292436014861
+    },
+    "275-sperr-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.001881,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 86.5546875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.2245424832217395
+    },
+    "276-pfpl-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 1.696338,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.8729795617982745
+    },
+    "277-pfpl-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 0.652007,
+      "epsilon_ratio": 0.00075,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 87.296875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.8750262497924268
+    },
+    "278-hrtc-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 1.9496170000000002,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.123722632881254
+    },
+    "279-hrtc-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 0.755042,
+      "epsilon_ratio": 0.00075,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 102.12109375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.9706093943677843
+    },
+    "280-mdz-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 1.928097,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.123090336099267
+    },
+    "281-mdz-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 0.712037,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 86.21875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 0.8697063378058374
+    },
+    "282-selector-four-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 3.805391,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "encode",
+      "rss_mib": 236.80859375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 4.391393227037042
+    },
+    "283-selector-four-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.027588,
+      "epsilon_ratio": 0.00075,
+      "method": "selector-four",
+      "phase": "decode",
+      "rss_mib": 185.52734375,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.1185887092724442
+    },
+    "284-sperr-lattice-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 3.138916,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "encode",
+      "rss_mib": 258.16796875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 3.4820553259924054
+    },
+    "285-sperr-lattice-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.29781,
+      "epsilon_ratio": 0.00075,
+      "method": "sperr-lattice",
+      "phase": "decode",
+      "rss_mib": 197.1171875,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.5226276549510658
+    },
+    "286-mdz-combined-collision_all_static_1k__sim_00204-0.00075-encode": {
+      "cpu_seconds": 2.345774,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "encode",
+      "rss_mib": 248.98828125,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 2.576341113075614
+    },
+    "287-mdz-combined-collision_all_static_1k__sim_00204-0.00075-decode": {
+      "cpu_seconds": 1.0319379999999998,
+      "epsilon_ratio": 0.00075,
+      "method": "mdz-combined",
+      "phase": "decode",
+      "rss_mib": 186.62890625,
+      "sample_id": "collision_all_static_1k__sim_00204",
+      "wall_seconds": 1.171401001047343
+    }
+  },
+  "reserved_disk_bytes": 285212672,
+  "resource_scope": "Normal supervised worker CPU/wall/RSS receipts and frozen author runtime bindings; no fabricated separate per-child receipt",
+  "review_elapsed_seconds": 0.5532190380617976,
+  "runtime_receipt_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+  "schema": 1,
+  "scope": "Independent metadata/storage witness audit of completed mesh RD extension",
+  "selector_ledger_status_counts": {
+    "dominated": 13,
+    "pass": 35
+  },
+  "selector_votes": {
+    "combined": 5,
+    "model": 4,
+    "ordering": 3
+  },
+  "selector_votes_by_bound": {
+    "0.0002": {
+      "combined": 3,
+      "model": 2,
+      "ordering": 1
+    },
+    "0.00075": {
+      "combined": 2,
+      "model": 2,
+      "ordering": 2
+    }
+  },
+  "source_array_bytes_read": false,
+  "source_arrays_loaded": false,
+  "source_free_decode_calls": 576,
+  "source_snapshot_entries_verified": 94,
+  "stable_tie_events": 0,
+  "status": "pass",
+  "study_disk_bytes": 155888077,
+  "study_elapsed_seconds": 811.4486085739918,
+  "timed_source_free_decode_calls": 432,
+  "verified_packet_hashes": 144,
+  "worker_phases": 288
+}

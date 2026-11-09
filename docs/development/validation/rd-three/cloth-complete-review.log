@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "corpus": "cloth",
+  "cases": 144,
+  "worker_phases": 288,
+  "verified_packet_hashes": 144,
+  "selector_votes": {
+    "combined": 5,
+    "ordering": 3,
+    "model": 4
+  },
+  "study_disk_bytes": 155888077,
+  "max_individual_process_rss_mib": 323.1015625,
+  "review_elapsed_seconds": 0.5532190380617976
+}

@@ -1,0 +1,2120 @@
+{
+  "archive_decompression": false,
+  "archive_witnesses": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/000-lossless-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 2608532,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.125,
+      "method": "lossless",
+      "sha256": "9c2fde061fac0e67802c3a9ee4418949219b592f443c20eb0a558e979fe5794d",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/000-lossless-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 2606781,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.125,
+      "method": "lossless",
+      "sha256": "1d1e644718a472bf24327ea602b6140e06e4611a194eeb63819f23b1ea719d9d",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/002-delta-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 420408,
+      "decoded_sha256": "dec4a4d1f2794153e56c879439f99cc07b05686e1c8f0dd37b536d06326343bf",
+      "epsilon": 0.125,
+      "method": "delta",
+      "sha256": "91a5df312fdf35826d038108c2664c580f16128d2ab354c963054adc52c8c0aa",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/002-delta-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 409592,
+      "decoded_sha256": "dec4a4d1f2794153e56c879439f99cc07b05686e1c8f0dd37b536d06326343bf",
+      "epsilon": 0.125,
+      "method": "delta",
+      "sha256": "bcedf9a80c4de4552a9eaf49703d387783b5f04a19b0177e2fc475725f1ff4a0",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/004-delta2-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 411840,
+      "decoded_sha256": "dec4a4d1f2794153e56c879439f99cc07b05686e1c8f0dd37b536d06326343bf",
+      "epsilon": 0.125,
+      "method": "delta2",
+      "sha256": "74b2db5d2885d3eea5b3189d184ed66194130c5d3043275dd20e355330a0ba1a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/004-delta2-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 401620,
+      "decoded_sha256": "dec4a4d1f2794153e56c879439f99cc07b05686e1c8f0dd37b536d06326343bf",
+      "epsilon": 0.125,
+      "method": "delta2",
+      "sha256": "63578481f692f5720b9465e6bf782ed19baa53c138641637d1175f5acfe63dc6",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/006-temporal-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 214116,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "temporal",
+      "sha256": "f8b757aa7b3880113b4850d6388de4e399f85feb8ee7781aaaf6c7c212b92cbc",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/006-temporal-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 192029,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "temporal",
+      "sha256": "68778462ce4b9c035f4f24bdb5a3c357ce1c8f3bb065d7cc996f2552c5762035",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/008-grouped-motion-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 228315,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "grouped-motion",
+      "sha256": "f6fd1b6f85a41778b51b70b0476c10803be3c14bdfadc3afaf044f07227cc25d",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/008-grouped-motion-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 185849,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "grouped-motion",
+      "sha256": "6f7e7dc2c168c63b914a7fa5add1e00d02f97610d1cf3cf3e1c38ec2615c05e5",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/010-grouped-plas-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 229882,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "grouped-plas",
+      "sha256": "36aa67a234d81a49f3e41c8ce805a8b08ef85dbb8026a51383f9edea4f9ec4a8",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/010-grouped-plas-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 187430,
+      "decoded_sha256": "4024d46d4708d21de076d753895d579cc68392668789691e5b0eabf675e0df05",
+      "epsilon": 0.125,
+      "method": "grouped-plas",
+      "sha256": "b5f4e1d535e30991fbcaa51ae0edae6e71cf12f69601afacaeadbd033d9efce7",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/012-affine-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 273276,
+      "decoded_sha256": "60a9b35daadf26200408187138849901983d2f181c7202560d6323bd948e304a",
+      "epsilon": 0.125,
+      "method": "affine",
+      "sha256": "9a3ff98dc14e1646ea665f467fec87bfdf494232bd3e5e767c7db65e14b6bb4c",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/012-affine-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 257602,
+      "decoded_sha256": "60a9b35daadf26200408187138849901983d2f181c7202560d6323bd948e304a",
+      "epsilon": 0.125,
+      "method": "affine",
+      "sha256": "1680edffd50fdca9a1aa648cd077c58972b21978debbdcb5102da057347dafd5",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/014-rigid-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 256028,
+      "decoded_sha256": "d1108a9f91e8585a6e1c38c05cf397de7035a0c0a1e3c6b99374f352cc29bb61",
+      "epsilon": 0.125,
+      "method": "rigid",
+      "sha256": "332cf728fcf3b21d052c0aff5331624b51977b2dfe4d6200cbc1de4882caccce",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/014-rigid-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 224811,
+      "decoded_sha256": "d1108a9f91e8585a6e1c38c05cf397de7035a0c0a1e3c6b99374f352cc29bb61",
+      "epsilon": 0.125,
+      "method": "rigid",
+      "sha256": "3953b14dba6b5c44de06b326f1ef3583f6242a187656a4c1634872154e6dff1a",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/016-mdz-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 249055,
+      "decoded_sha256": "97fbafd23225929158dff318595d0c0ee1ca184f73e1b12d95c5f53edc53b63a",
+      "epsilon": 0.125,
+      "method": "mdz",
+      "sha256": "0571c8a119b1928139a7259959b49f50641b48e63b6770e82a1cfffef1907ac1",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/016-mdz-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 249142,
+      "decoded_sha256": "97fbafd23225929158dff318595d0c0ee1ca184f73e1b12d95c5f53edc53b63a",
+      "epsilon": 0.125,
+      "method": "mdz",
+      "sha256": "b20fffa5fb91a1f26fd2832c46d8d1f3ab3c7fd7d6a49da7f51ce87af0399ef6",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/018-hrtc-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 257505,
+      "decoded_sha256": "208d9be27fa66a0be802756ef702f84ce471502ce25f5754f14d687c6cb638e5",
+      "epsilon": 0.125,
+      "method": "hrtc",
+      "sha256": "c9d5018ca71df62352d3c0a11d251f6b5c96db53b896c3620c8a0e8a442e5570",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/018-hrtc-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 254555,
+      "decoded_sha256": "208d9be27fa66a0be802756ef702f84ce471502ce25f5754f14d687c6cb638e5",
+      "epsilon": 0.125,
+      "method": "hrtc",
+      "sha256": "d38492a7cf3931c65ee7e4dd6bb149685fdab1545d9a09d95ae643fd0e345f32",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/020-pfpl-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 360079,
+      "decoded_sha256": "ab3a9cbbc4adc352a7484d250ebb08edc3e594b2d5ce68c62cdb197d4305bf51",
+      "epsilon": 0.125,
+      "method": "pfpl",
+      "sha256": "df64abfafa761c3d46a6214795fc97269b395897265a3d09f17b8bb09ff99239",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/020-pfpl-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 281939,
+      "decoded_sha256": "ab3a9cbbc4adc352a7484d250ebb08edc3e594b2d5ce68c62cdb197d4305bf51",
+      "epsilon": 0.125,
+      "method": "pfpl",
+      "sha256": "3ced99cc9d029e6f3ec594bf7fc7339847ebfffb9e5eb3438a1216983006f9b7",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/022-sperr-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 327694,
+      "decoded_sha256": "aa76e13debc02fc5acbbaee74b04fbde494e5b1c586f7ea67e3b09e1808142b9",
+      "epsilon": 0.125,
+      "method": "sperr",
+      "sha256": "eb67673c023e175bebe85355447c5440a5875977deb6abb40361b2ecbff00345",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/022-sperr-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 319885,
+      "decoded_sha256": "aa76e13debc02fc5acbbaee74b04fbde494e5b1c586f7ea67e3b09e1808142b9",
+      "epsilon": 0.125,
+      "method": "sperr",
+      "sha256": "2c2af2c77e3fb4372d6bfd7689f59e971058c4a81d2c7335e3c4c56708fdf0f9",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/024-mixpiece-growfields-local-bake-0.00123035-encode/archive.bin": {
+      "bytes": 446304,
+      "decoded_sha256": "f0a73001ec6b5c40eb311a04f8f1f1422b52f24df6f20f9a93ea0a16179ec0df",
+      "epsilon": 0.125,
+      "method": "mixpiece",
+      "sha256": "2d1501eca3413832493cc4db90a7483a71cebd056021e0ba2b11ece7df59cc97",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/024-mixpiece-growfields-local-bake-0.00123035-encode/compact.trc": {
+      "bytes": 446397,
+      "decoded_sha256": "f0a73001ec6b5c40eb311a04f8f1f1422b52f24df6f20f9a93ea0a16179ec0df",
+      "epsilon": 0.125,
+      "method": "mixpiece",
+      "sha256": "b52b90422db4ad7741220b41f35244597c3a6f8f9fa731072231252527c5b041",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/026-delta2-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 378347,
+      "decoded_sha256": "fe3503f826ae4fe99595e5d745dd4721df0c9fc053e7cffc521d49800237c9d7",
+      "epsilon": 0.25,
+      "method": "delta2",
+      "sha256": "72ccebba4b7e12fe4570b7a61106aac9d77bd42655c524e20d69307c617b380f",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/026-delta2-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 367636,
+      "decoded_sha256": "fe3503f826ae4fe99595e5d745dd4721df0c9fc053e7cffc521d49800237c9d7",
+      "epsilon": 0.25,
+      "method": "delta2",
+      "sha256": "1a061ffadddb94b010ccd7ea94df7ac70f863b6ef48b109b7a08378ee1b72ced",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/028-delta-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 350467,
+      "decoded_sha256": "fe3503f826ae4fe99595e5d745dd4721df0c9fc053e7cffc521d49800237c9d7",
+      "epsilon": 0.25,
+      "method": "delta",
+      "sha256": "6b21ece3b185aeae7836a60c67b6a90753937a9c34099f21e1ffee57153b3b01",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/028-delta-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 339815,
+      "decoded_sha256": "fe3503f826ae4fe99595e5d745dd4721df0c9fc053e7cffc521d49800237c9d7",
+      "epsilon": 0.25,
+      "method": "delta",
+      "sha256": "32d9811395d40ec8305161270511278b09a59ba88fe7f488e2de0129f588fa99",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/030-lossless-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 2608508,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.25,
+      "method": "lossless",
+      "sha256": "ad73bc6514565943c1d99d3b31bc9640e1b9f1fb48f17c3248aef616cf319139",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/030-lossless-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 2608650,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.25,
+      "method": "lossless",
+      "sha256": "bf0e89734d3337666baf8b4fe1bc7ae090561013bc331921a2455cfa86249c04",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/032-mixpiece-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 330035,
+      "decoded_sha256": "b8afc53b64e1447dbfe7942333fe32596b095e956371ad3a15f8e9fd91cc3974",
+      "epsilon": 0.25,
+      "method": "mixpiece",
+      "sha256": "3726a910c6f0279b73ab3f58a162ca164151eedbdc03196472dc1a2219f3517b",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/032-mixpiece-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 330125,
+      "decoded_sha256": "b8afc53b64e1447dbfe7942333fe32596b095e956371ad3a15f8e9fd91cc3974",
+      "epsilon": 0.25,
+      "method": "mixpiece",
+      "sha256": "d651ccbf182c8c76f5050bcf7797fa0ba8c0ef724d334da22ca528ff8778cd73",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/034-sperr-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 288473,
+      "decoded_sha256": "653b51e4b590eb602ec2ca2ac237161eac3bfe71cb416bc7402b44c266c53f98",
+      "epsilon": 0.25,
+      "method": "sperr",
+      "sha256": "a2bb03f3702621865cc9acd1f702161564c7f437889c88e4f461b27363ec8b85",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/034-sperr-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 280556,
+      "decoded_sha256": "653b51e4b590eb602ec2ca2ac237161eac3bfe71cb416bc7402b44c266c53f98",
+      "epsilon": 0.25,
+      "method": "sperr",
+      "sha256": "8f91941fb091705b74bf114b3e359a1ebfd6d98f4755d5644337018240a0e2c3",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/036-pfpl-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 304835,
+      "decoded_sha256": "f37db6eb16587283d5d8c62af19f614d1e84bde983ce1964be4f0b13456868c9",
+      "epsilon": 0.25,
+      "method": "pfpl",
+      "sha256": "38888f8fdc53464996cb2678382931c08440d88ea1b11bbd483641f14a37f819",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/036-pfpl-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 231524,
+      "decoded_sha256": "f37db6eb16587283d5d8c62af19f614d1e84bde983ce1964be4f0b13456868c9",
+      "epsilon": 0.25,
+      "method": "pfpl",
+      "sha256": "c4f9498d403fe8f9755562d26dac2093ff2ee742513b9098c9fa6cc59e2d9f5d",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/038-hrtc-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 188174,
+      "decoded_sha256": "ada79db6565a9a8d685b1482de707166f81a38ee76fcc42202ffc113fe1b279c",
+      "epsilon": 0.25,
+      "method": "hrtc",
+      "sha256": "afeafd66b476f3e01e007e5a452bef7e4b21b221a361be57bf0c243859ddb605",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/038-hrtc-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 184948,
+      "decoded_sha256": "ada79db6565a9a8d685b1482de707166f81a38ee76fcc42202ffc113fe1b279c",
+      "epsilon": 0.25,
+      "method": "hrtc",
+      "sha256": "53bde97ba8f9e9feb2b15a1e645dba31cad04db338a478489068ac61f3a38bfe",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/040-mdz-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 193767,
+      "decoded_sha256": "343c2e42afdb10a669a3ed8da7dbb180d2ec08f57c61064b9402e621425396ba",
+      "epsilon": 0.25,
+      "method": "mdz",
+      "sha256": "ce2817e27f7d8562bacec6c99f16fcce1472d94666fbcfd0f9f25b368490dc53",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/040-mdz-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 193854,
+      "decoded_sha256": "343c2e42afdb10a669a3ed8da7dbb180d2ec08f57c61064b9402e621425396ba",
+      "epsilon": 0.25,
+      "method": "mdz",
+      "sha256": "7510d161a096e2e7bbbe234c665aabd24a3f74362ed09f48e0195b55608584fd",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/042-rigid-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 222183,
+      "decoded_sha256": "d1a72f58a91be9e36f2de4cf97976f4f2ea19e3cf1e8f8fcc170a49ea3767b64",
+      "epsilon": 0.25,
+      "method": "rigid",
+      "sha256": "7fcba2a1d443ade88ae716b7e9f77b3b8882c28b35e44ccc1db685356af4d221",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/042-rigid-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 191086,
+      "decoded_sha256": "d1a72f58a91be9e36f2de4cf97976f4f2ea19e3cf1e8f8fcc170a49ea3767b64",
+      "epsilon": 0.25,
+      "method": "rigid",
+      "sha256": "1b780f48de11148523aa6335705dd782156134ec0d527a6aecbd6250aa33cbf1",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/044-affine-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 223148,
+      "decoded_sha256": "71df43454cb78a692c8dbf235f01d6ba5a6ea6ef6e95bc434b0e7b6978d25d1a",
+      "epsilon": 0.25,
+      "method": "affine",
+      "sha256": "8bd7b1618b7d31d5ce0f310863872c3ed5d71dd582db34541e242c92959dbc15",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/044-affine-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 207442,
+      "decoded_sha256": "71df43454cb78a692c8dbf235f01d6ba5a6ea6ef6e95bc434b0e7b6978d25d1a",
+      "epsilon": 0.25,
+      "method": "affine",
+      "sha256": "1c6debe65d156e6a62d8eebc2449b60ca752bc86f9af06a7e8870632a1849a70",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/046-grouped-plas-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 201223,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "grouped-plas",
+      "sha256": "17926dee4d2cc41aef9951ea823076ca8f1ba80cf9b93313eb9524aa4af714b2",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/046-grouped-plas-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 159343,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "grouped-plas",
+      "sha256": "3f50c69c2ca0725bb760a454c342117fbbd47e3b2cf9aedea4ac71a24b2df090",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/048-grouped-motion-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 199464,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "grouped-motion",
+      "sha256": "807e29af5a93522e4d4405027845959732621d491b020e1c56d0e85da7d87cb6",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/048-grouped-motion-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 157607,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "grouped-motion",
+      "sha256": "6a90d06ef927402eab40b1615d5e44ab4008e33fdd563195d3e06490fdf5c2f5",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/050-temporal-growfields-local-bake-0.0024607-encode/archive.bin": {
+      "bytes": 181534,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "temporal",
+      "sha256": "79b411945c5b6d2e6c05cab081fc97de18fe7b02ee1761d5b48ac4cc1efa1b60",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/050-temporal-growfields-local-bake-0.0024607-encode/compact.trc": {
+      "bytes": 159420,
+      "decoded_sha256": "31320e7c9ebb07f93990361c114b98fe47d2c5ddb3fab9b1e0472363ca1d36a2",
+      "epsilon": 0.25,
+      "method": "temporal",
+      "sha256": "5a20e50dd90ce2777fca5850feef3792b6d8add54be1e6272dcb431e3b68d16f",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/052-affine-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 184296,
+      "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "epsilon": 0.5,
+      "method": "affine",
+      "sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/052-affine-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 168717,
+      "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "epsilon": 0.5,
+      "method": "affine",
+      "sha256": "d18fba3ca898f531887e0a97e3bed6c598dfb9353feb89879dc9c77bb9e85171",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/054-rigid-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 193350,
+      "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "epsilon": 0.5,
+      "method": "rigid",
+      "sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/054-rigid-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 162166,
+      "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "epsilon": 0.5,
+      "method": "rigid",
+      "sha256": "ca63ff6de33f9d806f644d79b87837a0f5ab739d9ae2cad95a5d18c38b7238d7",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/056-mdz-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 149565,
+      "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+      "epsilon": 0.5,
+      "method": "mdz",
+      "sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/056-mdz-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 149089,
+      "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+      "epsilon": 0.5,
+      "method": "mdz",
+      "sha256": "12a670c80316c61666d3a57327af2f50b5923c512eadaa89b42e0de739a448c7",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/058-hrtc-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 141180,
+      "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "epsilon": 0.5,
+      "method": "hrtc",
+      "sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/058-hrtc-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 137297,
+      "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "epsilon": 0.5,
+      "method": "hrtc",
+      "sha256": "9669af86aeae7858f269f0d84c048fba5c0cef458eed3e07468e0e8c90f461db",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/060-pfpl-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 253968,
+      "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "epsilon": 0.5,
+      "method": "pfpl",
+      "sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/060-pfpl-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 186056,
+      "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "epsilon": 0.5,
+      "method": "pfpl",
+      "sha256": "1e3241123423f682aa9b54fd80e9c241f06043ebe680a27ae945634ae7094e9d",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/062-sperr-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 251465,
+      "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "epsilon": 0.5,
+      "method": "sperr",
+      "sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/062-sperr-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 241007,
+      "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "epsilon": 0.5,
+      "method": "sperr",
+      "sha256": "df4bda6ebaacdb04ec332ffb9cee063cd01a2c56de144420f360fba2e6fee89f",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/064-mixpiece-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 237675,
+      "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "epsilon": 0.5,
+      "method": "mixpiece",
+      "sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/064-mixpiece-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 237762,
+      "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "epsilon": 0.5,
+      "method": "mixpiece",
+      "sha256": "8b30879e918324e059d0205b999bd4be7c4f66d3ca5b43896b7052dbcb0e56e2",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/066-lossless-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 2608484,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.5,
+      "method": "lossless",
+      "sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/066-lossless-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 2606752,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 0.5,
+      "method": "lossless",
+      "sha256": "8cadc25c16b0e729d6d5e3025cfe40ed994355ae349f2b5f1dcf2a0325446d55",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/068-delta-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 286215,
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "epsilon": 0.5,
+      "method": "delta",
+      "sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/068-delta-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 275175,
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "epsilon": 0.5,
+      "method": "delta",
+      "sha256": "61aebbba36ce8cec6180bf7bab4d7b120e18ddb067b0723bb71fad4653fae1db",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/070-delta2-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 334555,
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "epsilon": 0.5,
+      "method": "delta2",
+      "sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/070-delta2-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 323800,
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "epsilon": 0.5,
+      "method": "delta2",
+      "sha256": "c22f843fadebfeb9bf2cc885e3755d616be915d70969c700778bc2692880ade9",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/072-temporal-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 152992,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "temporal",
+      "sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/072-temporal-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 131236,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "temporal",
+      "sha256": "35f9cbf5cf7cf51880320e345a1aafeb6612ebf3a9bfee68680d2bb34396bcaa",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/074-grouped-motion-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 171071,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "grouped-motion",
+      "sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/074-grouped-motion-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 129747,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "grouped-motion",
+      "sha256": "437673a3bd02a7cbef68665bdf07a38a2e37d9dece1b527ce32dfa4f12ba3989",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/076-grouped-plas-growfields-local-bake-0.0049214-encode/archive.bin": {
+      "bytes": 173405,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "grouped-plas",
+      "sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/076-grouped-plas-growfields-local-bake-0.0049214-encode/compact.trc": {
+      "bytes": 131880,
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "epsilon": 0.5,
+      "method": "grouped-plas",
+      "sha256": "f8bc8eceb3d273c8893fd62d9d25ad51a5ce18db27c5555e495ae23e3b1e62f5",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/078-mdz-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 115986,
+      "decoded_sha256": "1de068c27bd0a7690676bb9c459def68b8b36a1463719e376d621041ecf26ea1",
+      "epsilon": 1.0,
+      "method": "mdz",
+      "sha256": "3c32db52d8f675042e8e654b387400c6c8724e443db4c44d44f64cc5b036d500",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/078-mdz-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 114135,
+      "decoded_sha256": "1de068c27bd0a7690676bb9c459def68b8b36a1463719e376d621041ecf26ea1",
+      "epsilon": 1.0,
+      "method": "mdz",
+      "sha256": "0bc8f430d04b62ba9ccbde774b27d7b803a1d5c3e2aee20dfd7e85ea3408f06a",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/080-rigid-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 168160,
+      "decoded_sha256": "1837947e529a21c164970c62e2a763b1d25e09fec388bda79138772dad78d42c",
+      "epsilon": 1.0,
+      "method": "rigid",
+      "sha256": "19d7956579ef7aa9f81523eda269b17ef21b1671f63e7c0910115e6763ce5f0a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/080-rigid-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 136803,
+      "decoded_sha256": "1837947e529a21c164970c62e2a763b1d25e09fec388bda79138772dad78d42c",
+      "epsilon": 1.0,
+      "method": "rigid",
+      "sha256": "7b05450a27541a921f54143f74d581f9b90b78b02741d3acafae5828a92c16b0",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/082-affine-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 152012,
+      "decoded_sha256": "5901764d33459668264b7229dba972bb2d7a3b9c27a04ac31def15de012518bf",
+      "epsilon": 1.0,
+      "method": "affine",
+      "sha256": "b7ed2ab485f17017f06beabede2407732d8a1b6de6dc1c2cdc9445a027b71136",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/082-affine-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 136086,
+      "decoded_sha256": "5901764d33459668264b7229dba972bb2d7a3b9c27a04ac31def15de012518bf",
+      "epsilon": 1.0,
+      "method": "affine",
+      "sha256": "671c49af36127131e2349d70d70f387a01b06f6558238bd7abbd3883629c3216",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/084-grouped-plas-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 148684,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "grouped-plas",
+      "sha256": "55254f98ca2bd7beb4d17613e8a1e9ea93cd226bdca074e6e81890201f482eca",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/084-grouped-plas-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 107960,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "grouped-plas",
+      "sha256": "6d2c7a08211beb82e89d755cb8e08cbe7e0433472fd1539fd90373c4c67df149",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/086-grouped-motion-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 146869,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "grouped-motion",
+      "sha256": "6d0967f2b2dccf3949741ac5d022b6e98f2da109138d7f175f1395d2901838c3",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/086-grouped-motion-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 106259,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "grouped-motion",
+      "sha256": "6f75f412ce4a7f327dc524964d9455e3ad05d843b5d1f383bb83c4f0cd877f57",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/088-temporal-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 128617,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "temporal",
+      "sha256": "1bfc3b7699eb4e7c94b1a93533a50a1edf5be8e1f6c22ab5e90e3acffa2ce6c1",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/088-temporal-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 106814,
+      "decoded_sha256": "f0aa72db45adaf0068b8166ef73d8a5c31a2d5a223312838af8b042cfb395bdb",
+      "epsilon": 1.0,
+      "method": "temporal",
+      "sha256": "1321f6a681eecbff91cf785c5d2bd5ff78b9d0a97d478e6d10630db8b0644f43",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/090-delta2-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 282781,
+      "decoded_sha256": "ecd34537fe0f4552569b3ea164ec367f89815e2df57e527b86ed44a0bda663dc",
+      "epsilon": 1.0,
+      "method": "delta2",
+      "sha256": "aa7cc93d633d680e89537f8c76b9c4957bfaff164c12bdd4962cb9a0000a1815",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/090-delta2-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 271828,
+      "decoded_sha256": "ecd34537fe0f4552569b3ea164ec367f89815e2df57e527b86ed44a0bda663dc",
+      "epsilon": 1.0,
+      "method": "delta2",
+      "sha256": "dd143cc6e09409e774dec38926adb3461542d4ee7d6a883edf7f9634bef2f1c8",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/092-delta-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 231932,
+      "decoded_sha256": "ecd34537fe0f4552569b3ea164ec367f89815e2df57e527b86ed44a0bda663dc",
+      "epsilon": 1.0,
+      "method": "delta",
+      "sha256": "24fb06fa00bbdc92122d8843d21cc0b4a4d0543631cfff447cdefad0266f7c7a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/092-delta-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 220937,
+      "decoded_sha256": "ecd34537fe0f4552569b3ea164ec367f89815e2df57e527b86ed44a0bda663dc",
+      "epsilon": 1.0,
+      "method": "delta",
+      "sha256": "6f44982243dbefdb03d659b31a445000904772d65f4523d245df9554f1e7be8f",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/094-lossless-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 2608484,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 1.0,
+      "method": "lossless",
+      "sha256": "74c82e1fee4142741b4f58a013a12e5a6266ef59c90633361442a5310af03ee3",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/094-lossless-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 2606752,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 1.0,
+      "method": "lossless",
+      "sha256": "a6525ce6d51911ac0c1c631dd809005cc142902148802fbaab3de0816fa29344",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/096-mixpiece-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 167832,
+      "decoded_sha256": "e02ff114dcbed4526d31dc57450942743eaf79947d91ff32e69c1782b1e6cf31",
+      "epsilon": 1.0,
+      "method": "mixpiece",
+      "sha256": "23470eb15d2e6ec9f845bec37ffb55acbe2bfab8eaf82309a75ccf12861a6c65",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/096-mixpiece-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 167919,
+      "decoded_sha256": "e02ff114dcbed4526d31dc57450942743eaf79947d91ff32e69c1782b1e6cf31",
+      "epsilon": 1.0,
+      "method": "mixpiece",
+      "sha256": "45fb8eb670bc8a4fdf09b01561c83bf66981efed45cc1d0fbc9ffb5a4808bbd3",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/098-sperr-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 216340,
+      "decoded_sha256": "1595176188039a56c4b09bc27d0c9ff8cba688507cab5962baad63b842d34837",
+      "epsilon": 1.0,
+      "method": "sperr",
+      "sha256": "35772f18a483c0fa111a0bfc794747c91eb2a66702eb100aa345eeada17220e0",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/098-sperr-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 205649,
+      "decoded_sha256": "1595176188039a56c4b09bc27d0c9ff8cba688507cab5962baad63b842d34837",
+      "epsilon": 1.0,
+      "method": "sperr",
+      "sha256": "be33a7dfb7049ab3cb6d2af662ea50ebab539051442884a32b671bd39001f04b",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/100-pfpl-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 204154,
+      "decoded_sha256": "0c2f470b202c9633e82074ae75039f74d20cb40982b52508e96d5665e211ca63",
+      "epsilon": 1.0,
+      "method": "pfpl",
+      "sha256": "9650bb91301a79902fd3a3a55ced89a8ddff9a6c14c89f4de17f4bea352833cf",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/100-pfpl-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 143406,
+      "decoded_sha256": "0c2f470b202c9633e82074ae75039f74d20cb40982b52508e96d5665e211ca63",
+      "epsilon": 1.0,
+      "method": "pfpl",
+      "sha256": "cd73d95750bbd8d23bb00cdb40b78fa366a196309e5e15c5386727e557827f90",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/102-hrtc-growfields-local-bake-0.0098428-encode/archive.bin": {
+      "bytes": 106877,
+      "decoded_sha256": "290956a6a1c887feeeab0b41e38483ef1bf5c7b539ef6a1e9587166591054ced",
+      "epsilon": 1.0,
+      "method": "hrtc",
+      "sha256": "bf18fe7bb0d2a1a46b00d653cfd469308fe4b18354af90aa4e79e83c13ef9033",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/102-hrtc-growfields-local-bake-0.0098428-encode/compact.trc": {
+      "bytes": 101657,
+      "decoded_sha256": "290956a6a1c887feeeab0b41e38483ef1bf5c7b539ef6a1e9587166591054ced",
+      "epsilon": 1.0,
+      "method": "hrtc",
+      "sha256": "c4446471963f8fa9e490bf4d27bd385e7eeea194ef0940169240cb62144d875a",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/104-mixpiece-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 111147,
+      "decoded_sha256": "6fd450d66985811eb8ddb16797ae78d26158ad72410fdcb0130ca5362ecd746e",
+      "epsilon": 2.0,
+      "method": "mixpiece",
+      "sha256": "ae16fcf22dfa1644bdbf53c2267406a6dfc5bf50230b6cfe1445ce4b1eb4606b",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/104-mixpiece-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 111231,
+      "decoded_sha256": "6fd450d66985811eb8ddb16797ae78d26158ad72410fdcb0130ca5362ecd746e",
+      "epsilon": 2.0,
+      "method": "mixpiece",
+      "sha256": "453d74b1e3ad63487767a369d5dce85165b3a3e2406b5c5251de7f41ebdb606f",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/106-lossless-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 2608484,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 2.0,
+      "method": "lossless",
+      "sha256": "19c6208ee831ef42e4358a4e7c811f169ec3fce8d6073c2c00fe3c093a2a1a51",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/106-lossless-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 2606752,
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "epsilon": 2.0,
+      "method": "lossless",
+      "sha256": "a83b0bd721ac34e5b6897612279e3dff50aa38269ab3d1da1bb654493aafb476",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/108-delta-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 184159,
+      "decoded_sha256": "e053bc2464d05f4e682afb87ea6c1ddcd07c09adf4348d49e8121889db624740",
+      "epsilon": 2.0,
+      "method": "delta",
+      "sha256": "0cfaa4d7ce485e4f881236010945eadcc76d00335c4ef4e2568339fb6cff0153",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/108-delta-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 172726,
+      "decoded_sha256": "e053bc2464d05f4e682afb87ea6c1ddcd07c09adf4348d49e8121889db624740",
+      "epsilon": 2.0,
+      "method": "delta",
+      "sha256": "9fc4a9c8136cbe5a2d4baa08d8d768d6da611124f6876159e4d9e4521944aaf3",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/110-delta2-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 232339,
+      "decoded_sha256": "e053bc2464d05f4e682afb87ea6c1ddcd07c09adf4348d49e8121889db624740",
+      "epsilon": 2.0,
+      "method": "delta2",
+      "sha256": "a7006a97431b00306f2e28cf2c9a72dce444970896cbcaaf3817f81a5c825995",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/110-delta2-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 221191,
+      "decoded_sha256": "e053bc2464d05f4e682afb87ea6c1ddcd07c09adf4348d49e8121889db624740",
+      "epsilon": 2.0,
+      "method": "delta2",
+      "sha256": "a753a02688f81c69dd6de9c5a33769a41253333d32018d470c6dd62da4fab206",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/112-temporal-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 105895,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "temporal",
+      "sha256": "5cab51bd3e285fb0ca993fb7ed7bcec14aee4ee023199ea4dd51bd5e850912d6",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/112-temporal-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 84115,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "temporal",
+      "sha256": "a7230bd28a441ad8b24c647f32a85e84d43ccc5d2a4a613d7e699aa52a2a7fe4",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/114-grouped-motion-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 125750,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "grouped-motion",
+      "sha256": "9599411946fc9ee15de116816bad8f0ef7c53220f6e4710ad57b7daec7e475bf",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/114-grouped-motion-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 85101,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "grouped-motion",
+      "sha256": "bb01b92810874e928c4bb9334f959014700c6f2c9c57827a288731c4d0f7363e",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/116-grouped-plas-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 127380,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "grouped-plas",
+      "sha256": "3ca86e8c16438c0eaa6c7677b9794067b04425a0d75ecba12e9b0ff576b6615a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/116-grouped-plas-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 86840,
+      "decoded_sha256": "997da5cf42e9151a3741aaaf41aa86607e685afb02e2539500b2f0e4086a644a",
+      "epsilon": 2.0,
+      "method": "grouped-plas",
+      "sha256": "f6366b97f3d6b30087e39c673d991a67f21aca0e820f4cd2ec49fbbd357e58b4",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/118-affine-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 124375,
+      "decoded_sha256": "00efd5405e226833d78f1f8a24d0c88eaa67fa8ca92b9c6cc4eba9642d2e8795",
+      "epsilon": 2.0,
+      "method": "affine",
+      "sha256": "16d76cd72261a6478115c1c95fbfc78094f2ba95eb2ea696370cd31f432731e1",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/118-affine-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 108420,
+      "decoded_sha256": "00efd5405e226833d78f1f8a24d0c88eaa67fa8ca92b9c6cc4eba9642d2e8795",
+      "epsilon": 2.0,
+      "method": "affine",
+      "sha256": "13f08319f3b2e185f67fa7b5dddd55255f06941aac66de5e7de06d1b6f258a3e",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/120-rigid-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 147839,
+      "decoded_sha256": "c0d836bd439dedc090bdcebec084604b060a4e432cbd70ec8e84e8d3bdb382b4",
+      "epsilon": 2.0,
+      "method": "rigid",
+      "sha256": "f622ab21dd5ef39c4a2bf136501e6b19ae6091259ab42e74ef725a59cebade75",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/120-rigid-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 116304,
+      "decoded_sha256": "c0d836bd439dedc090bdcebec084604b060a4e432cbd70ec8e84e8d3bdb382b4",
+      "epsilon": 2.0,
+      "method": "rigid",
+      "sha256": "ade05d8d6de54f7dd65adf3bbf5251310c1ce29aee33792a335377564a9871ce",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/122-mdz-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 95131,
+      "decoded_sha256": "21c6d1098240256ddf291f138bc1f76e3126882dfaefc4fb2da99b42561c0b10",
+      "epsilon": 2.0,
+      "method": "mdz",
+      "sha256": "bbe6091de96769537fff1529c66cdd2de7ab8653c358844871c08678fb77da18",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/122-mdz-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 93190,
+      "decoded_sha256": "21c6d1098240256ddf291f138bc1f76e3126882dfaefc4fb2da99b42561c0b10",
+      "epsilon": 2.0,
+      "method": "mdz",
+      "sha256": "5e872fcbc05a9a9d1473493335711ed9bdcb21202cf161880c59addc9cd8a1c6",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/124-hrtc-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 81310,
+      "decoded_sha256": "006f7bc1697de018bbefe54b09864377c384fb6e1fa0a34f07756affd12ba940",
+      "epsilon": 2.0,
+      "method": "hrtc",
+      "sha256": "8d9665c619f7bf59c33560e16c36097bcf64d7443be1084102b23724551a2a53",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/124-hrtc-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 77130,
+      "decoded_sha256": "006f7bc1697de018bbefe54b09864377c384fb6e1fa0a34f07756affd12ba940",
+      "epsilon": 2.0,
+      "method": "hrtc",
+      "sha256": "9d95ac77e963d8d56789ce593fa7e717750ab4a7a83ce94fa38d6775d7587793",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/126-pfpl-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 166900,
+      "decoded_sha256": "bbf5ec5cd17f30e4020bb8cff2e1b2840c1588acec6a5a8a2d028479ecb3dd35",
+      "epsilon": 2.0,
+      "method": "pfpl",
+      "sha256": "9588bab037de54fb968f06e39613cc4ca972cb443657454955f49363567bb2e5",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/126-pfpl-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 109562,
+      "decoded_sha256": "bbf5ec5cd17f30e4020bb8cff2e1b2840c1588acec6a5a8a2d028479ecb3dd35",
+      "epsilon": 2.0,
+      "method": "pfpl",
+      "sha256": "bfc393e7d5a6f125184b0888e96d2d697d21ff03d47356eb989ddb629a2c3eb4",
+      "transport": "compact"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/128-sperr-growfields-local-bake-0.0196856-encode/archive.bin": {
+      "bytes": 182589,
+      "decoded_sha256": "6f33835a7f2daf03caaf5ea799ee59ca81d4eea25829a3d305e6538350e8e535",
+      "epsilon": 2.0,
+      "method": "sperr",
+      "sha256": "9a1b4847ac773651cc6e93020f438309becd9bf59afc33cdaf47671450697f7a",
+      "transport": "plain"
+    },
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/128-sperr-growfields-local-bake-0.0196856-encode/compact.trc": {
+      "bytes": 171942,
+      "decoded_sha256": "6f33835a7f2daf03caaf5ea799ee59ca81d4eea25829a3d305e6538350e8e535",
+      "epsilon": 2.0,
+      "method": "sperr",
+      "sha256": "1108c7d1674b154ac7aceba6b273a0e549bb5cb8f3b2c84bcfaab74f4a730e66",
+      "transport": "compact"
+    }
+  },
+  "author_encode_case_limit_receipts": 25,
+  "cases": 65,
+  "data_and_profile_bindings_match_legacy": true,
+  "decodes_run": false,
+  "exact_plain_compact_encoded_output_pairs": 65,
+  "input_hashes": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/measured-source.zip": "f57297ac16b8662012248513aba098fa79add84600546248e7c61bb3a3e17f80",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/protocol.json": "1bd2836ec3114312f0c3745108d03e403c524378f6af41552abd00a95f2c4bb5",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/report.json": "9edc98720b3f9e623a818d43d75e0101490a4c138cd8195b700b2c2f692839d1"
+  },
+  "max_individual_process_rss_mib": 323.49609375,
+  "max_phase_cpu_seconds": 16.722621999999998,
+  "max_phase_wall_seconds": 16.801943755242974,
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "parity_receipt_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+  "processes": {
+    "000-lossless-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 16.722621999999998,
+      "epsilon": 0.125,
+      "method": "lossless",
+      "phase": "encode",
+      "rss_mib": 323.49609375,
+      "wall_seconds": 16.801943755242974
+    },
+    "001-lossless-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 0.5131589999999999,
+      "epsilon": 0.125,
+      "method": "lossless",
+      "phase": "decode",
+      "rss_mib": 100.90234375,
+      "wall_seconds": 0.5680907578207552
+    },
+    "002-delta-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 0.9294849999999999,
+      "epsilon": 0.125,
+      "method": "delta",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 1.0191038311459124
+    },
+    "003-delta-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 0.521441,
+      "epsilon": 0.125,
+      "method": "delta",
+      "phase": "decode",
+      "rss_mib": 91.50390625,
+      "wall_seconds": 0.5679038213565946
+    },
+    "004-delta2-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 0.912148,
+      "epsilon": 0.125,
+      "method": "delta2",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 0.9687453992664814
+    },
+    "005-delta2-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 0.5389470000000001,
+      "epsilon": 0.125,
+      "method": "delta2",
+      "phase": "decode",
+      "rss_mib": 92.3515625,
+      "wall_seconds": 0.5678651412017643
+    },
+    "006-temporal-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 4.022633,
+      "epsilon": 0.125,
+      "method": "temporal",
+      "phase": "encode",
+      "rss_mib": 254.47265625,
+      "wall_seconds": 4.1743590026162565
+    },
+    "007-temporal-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.3814209999999998,
+      "epsilon": 0.125,
+      "method": "temporal",
+      "phase": "decode",
+      "rss_mib": 218.23046875,
+      "wall_seconds": 1.469280821736902
+    },
+    "008-grouped-motion-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 1.898449,
+      "epsilon": 0.125,
+      "method": "grouped-motion",
+      "phase": "encode",
+      "rss_mib": 218.7734375,
+      "wall_seconds": 2.0209241788834333
+    },
+    "009-grouped-motion-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.4199609999999998,
+      "epsilon": 0.125,
+      "method": "grouped-motion",
+      "phase": "decode",
+      "rss_mib": 217.140625,
+      "wall_seconds": 1.5196321988478303
+    },
+    "010-grouped-plas-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 2.0270960000000002,
+      "epsilon": 0.125,
+      "method": "grouped-plas",
+      "phase": "encode",
+      "rss_mib": 218.859375,
+      "wall_seconds": 2.120440754108131
+    },
+    "011-grouped-plas-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.4249549999999997,
+      "epsilon": 0.125,
+      "method": "grouped-plas",
+      "phase": "decode",
+      "rss_mib": 217.3359375,
+      "wall_seconds": 1.5194890960119665
+    },
+    "012-affine-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 6.273483,
+      "epsilon": 0.125,
+      "method": "affine",
+      "phase": "encode",
+      "rss_mib": 269.04296875,
+      "wall_seconds": 6.42781513556838
+    },
+    "013-affine-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.157867,
+      "epsilon": 0.125,
+      "method": "affine",
+      "phase": "decode",
+      "rss_mib": 218.11328125,
+      "wall_seconds": 1.2691454286687076
+    },
+    "014-rigid-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 13.571135,
+      "epsilon": 0.125,
+      "method": "rigid",
+      "phase": "encode",
+      "rss_mib": 226.6796875,
+      "wall_seconds": 13.69445948395878
+    },
+    "015-rigid-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.5630499999999998,
+      "epsilon": 0.125,
+      "method": "rigid",
+      "phase": "decode",
+      "rss_mib": 218.69921875,
+      "wall_seconds": 1.6697975075803697
+    },
+    "016-mdz-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 1.615602,
+      "epsilon": 0.125,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 1.9743703538551927
+    },
+    "017-mdz-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.858469,
+      "epsilon": 0.125,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 90.16015625,
+      "wall_seconds": 2.2778504132293165
+    },
+    "018-hrtc-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 1.146111,
+      "epsilon": 0.125,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.05859375,
+      "wall_seconds": 1.3216978409327567
+    },
+    "019-hrtc-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.169183,
+      "epsilon": 0.125,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 90.125,
+      "wall_seconds": 1.3755240142345428
+    },
+    "020-pfpl-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 1.3420089999999998,
+      "epsilon": 0.125,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.1796875,
+      "wall_seconds": 1.5233496776781976
+    },
+    "021-pfpl-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 1.78543,
+      "epsilon": 0.125,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 90.4140625,
+      "wall_seconds": 2.0784962587058544
+    },
+    "022-sperr-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 1.440474,
+      "epsilon": 0.125,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.6236539469100535
+    },
+    "023-sperr-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 2.077372,
+      "epsilon": 0.125,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 90.57421875,
+      "wall_seconds": 2.431929830927402
+    },
+    "024-mixpiece-growfields-local-bake-0.00123035-encode": {
+      "cpu_seconds": 6.489398,
+      "epsilon": 0.125,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 7.405543908011168
+    },
+    "025-mixpiece-growfields-local-bake-0.00123035-decode": {
+      "cpu_seconds": 14.182131000000002,
+      "epsilon": 0.125,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 90.78125,
+      "wall_seconds": 16.70799513021484
+    },
+    "026-delta2-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 0.9127329999999999,
+      "epsilon": 0.25,
+      "method": "delta2",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 0.9684883239679039
+    },
+    "027-delta2-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 0.533954,
+      "epsilon": 0.25,
+      "method": "delta2",
+      "phase": "decode",
+      "rss_mib": 91.828125,
+      "wall_seconds": 0.5684899347834289
+    },
+    "028-delta-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 0.903682,
+      "epsilon": 0.25,
+      "method": "delta",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 0.968695153016597
+    },
+    "029-delta-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 0.5145139999999999,
+      "epsilon": 0.25,
+      "method": "delta",
+      "phase": "decode",
+      "rss_mib": 91.88671875,
+      "wall_seconds": 0.5681040491908789
+    },
+    "030-lossless-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 0.867711,
+      "epsilon": 0.25,
+      "method": "lossless",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 0.9186283349990845
+    },
+    "031-lossless-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 0.49742,
+      "epsilon": 0.25,
+      "method": "lossless",
+      "phase": "decode",
+      "rss_mib": 100.0234375,
+      "wall_seconds": 0.5182220125570893
+    },
+    "032-mixpiece-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 6.187582,
+      "epsilon": 0.25,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.18359375,
+      "wall_seconds": 7.001963082700968
+    },
+    "033-mixpiece-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 13.648026999999999,
+      "epsilon": 0.25,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 90.4609375,
+      "wall_seconds": 15.703029693104327
+    },
+    "034-sperr-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.447416,
+      "epsilon": 0.25,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 190.86328125,
+      "wall_seconds": 1.6242129150778055
+    },
+    "035-sperr-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 2.050845,
+      "epsilon": 0.25,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 90.09765625,
+      "wall_seconds": 2.4278927790001035
+    },
+    "036-pfpl-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.3372979999999999,
+      "epsilon": 0.25,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.5232417616061866
+    },
+    "037-pfpl-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.7863419999999999,
+      "epsilon": 0.25,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 90.1875,
+      "wall_seconds": 2.07594949984923
+    },
+    "038-hrtc-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.113204,
+      "epsilon": 0.25,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 190.8515625,
+      "wall_seconds": 1.2770171598531306
+    },
+    "039-hrtc-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.11822,
+      "epsilon": 0.25,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 90.0625,
+      "wall_seconds": 1.2760258470661938
+    },
+    "040-mdz-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.61797,
+      "epsilon": 0.25,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.9240270596928895
+    },
+    "041-mdz-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.8509609999999999,
+      "epsilon": 0.25,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 89.9765625,
+      "wall_seconds": 2.17765468172729
+    },
+    "042-rigid-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 13.51251,
+      "epsilon": 0.25,
+      "method": "rigid",
+      "phase": "encode",
+      "rss_mib": 226.5078125,
+      "wall_seconds": 13.642836314160377
+    },
+    "043-rigid-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.539283,
+      "epsilon": 0.25,
+      "method": "rigid",
+      "phase": "decode",
+      "rss_mib": 218.34765625,
+      "wall_seconds": 1.6693755313754082
+    },
+    "044-affine-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 2.6805759999999994,
+      "epsilon": 0.25,
+      "method": "affine",
+      "phase": "encode",
+      "rss_mib": 223.48046875,
+      "wall_seconds": 2.822358587756753
+    },
+    "045-affine-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.144496,
+      "epsilon": 0.25,
+      "method": "affine",
+      "phase": "decode",
+      "rss_mib": 217.69140625,
+      "wall_seconds": 1.2694221292622387
+    },
+    "046-grouped-plas-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.961391,
+      "epsilon": 0.25,
+      "method": "grouped-plas",
+      "phase": "encode",
+      "rss_mib": 218.8515625,
+      "wall_seconds": 2.0702390829101205
+    },
+    "047-grouped-plas-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.4002899999999998,
+      "epsilon": 0.25,
+      "method": "grouped-plas",
+      "phase": "decode",
+      "rss_mib": 217.09375,
+      "wall_seconds": 1.520166243892163
+    },
+    "048-grouped-motion-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.812377,
+      "epsilon": 0.25,
+      "method": "grouped-motion",
+      "phase": "encode",
+      "rss_mib": 218.83203125,
+      "wall_seconds": 1.9197307988069952
+    },
+    "049-grouped-motion-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.3920439999999998,
+      "epsilon": 0.25,
+      "method": "grouped-motion",
+      "phase": "decode",
+      "rss_mib": 217.16796875,
+      "wall_seconds": 1.5204220321029425
+    },
+    "050-temporal-growfields-local-bake-0.0024607-encode": {
+      "cpu_seconds": 1.740837,
+      "epsilon": 0.25,
+      "method": "temporal",
+      "phase": "encode",
+      "rss_mib": 218.3984375,
+      "wall_seconds": 1.8700260603800416
+    },
+    "051-temporal-growfields-local-bake-0.0024607-decode": {
+      "cpu_seconds": 1.3919139999999999,
+      "epsilon": 0.25,
+      "method": "temporal",
+      "phase": "decode",
+      "rss_mib": 216.8515625,
+      "wall_seconds": 1.51998526789248
+    },
+    "052-affine-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 2.421592,
+      "epsilon": 0.5,
+      "method": "affine",
+      "phase": "encode",
+      "rss_mib": 223.88671875,
+      "wall_seconds": 2.520708288066089
+    },
+    "053-affine-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.094336,
+      "epsilon": 0.5,
+      "method": "affine",
+      "phase": "decode",
+      "rss_mib": 218.14453125,
+      "wall_seconds": 1.2195007000118494
+    },
+    "054-rigid-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 12.015296,
+      "epsilon": 0.5,
+      "method": "rigid",
+      "phase": "encode",
+      "rss_mib": 226.6171875,
+      "wall_seconds": 12.139567902777344
+    },
+    "055-rigid-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.4102149999999998,
+      "epsilon": 0.5,
+      "method": "rigid",
+      "phase": "decode",
+      "rss_mib": 219.01171875,
+      "wall_seconds": 1.5200310363434255
+    },
+    "056-mdz-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.60425,
+      "epsilon": 0.5,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.2578125,
+      "wall_seconds": 1.8269800059497356
+    },
+    "057-mdz-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.83611,
+      "epsilon": 0.5,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 89.9140625,
+      "wall_seconds": 2.123768426012248
+    },
+    "058-hrtc-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.083507,
+      "epsilon": 0.5,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 1.2217632080428302
+    },
+    "059-hrtc-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.096323,
+      "epsilon": 0.5,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 90.0,
+      "wall_seconds": 1.27602877933532
+    },
+    "060-pfpl-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.315987,
+      "epsilon": 0.5,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 1.471902352757752
+    },
+    "061-pfpl-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.7773769999999998,
+      "epsilon": 0.5,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 90.0546875,
+      "wall_seconds": 2.0341409952379763
+    },
+    "062-sperr-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.431446,
+      "epsilon": 0.5,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 1.6263861409388483
+    },
+    "063-sperr-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 2.0219,
+      "epsilon": 0.5,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 90.1796875,
+      "wall_seconds": 2.4335666899569333
+    },
+    "064-mixpiece-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 5.885389,
+      "epsilon": 0.5,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 6.857701727654785
+    },
+    "065-mixpiece-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 12.914686999999999,
+      "epsilon": 0.5,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 90.14453125,
+      "wall_seconds": 15.257518163882196
+    },
+    "066-lossless-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 0.8839639999999999,
+      "epsilon": 0.5,
+      "method": "lossless",
+      "phase": "encode",
+      "rss_mib": 190.875,
+      "wall_seconds": 0.9698236430995166
+    },
+    "067-lossless-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 0.500145,
+      "epsilon": 0.5,
+      "method": "lossless",
+      "phase": "decode",
+      "rss_mib": 99.99609375,
+      "wall_seconds": 0.5684441868215799
+    },
+    "068-delta-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 0.9163009999999999,
+      "epsilon": 0.5,
+      "method": "delta",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 1.0200014398433268
+    },
+    "069-delta-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 0.512244,
+      "epsilon": 0.5,
+      "method": "delta",
+      "phase": "decode",
+      "rss_mib": 91.8828125,
+      "wall_seconds": 0.5680333310738206
+    },
+    "070-delta2-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 0.908384,
+      "epsilon": 0.5,
+      "method": "delta2",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 0.9691479988396168
+    },
+    "071-delta2-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 0.5302469999999999,
+      "epsilon": 0.5,
+      "method": "delta2",
+      "phase": "decode",
+      "rss_mib": 91.41015625,
+      "wall_seconds": 0.5676074111834168
+    },
+    "072-temporal-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.680932,
+      "epsilon": 0.5,
+      "method": "temporal",
+      "phase": "encode",
+      "rss_mib": 219.12109375,
+      "wall_seconds": 1.8201961922459304
+    },
+    "073-temporal-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.378599,
+      "epsilon": 0.5,
+      "method": "temporal",
+      "phase": "decode",
+      "rss_mib": 217.98046875,
+      "wall_seconds": 1.469886383973062
+    },
+    "074-grouped-motion-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.7430709999999998,
+      "epsilon": 0.5,
+      "method": "grouped-motion",
+      "phase": "encode",
+      "rss_mib": 218.73828125,
+      "wall_seconds": 1.9224658887833357
+    },
+    "075-grouped-motion-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.4058480000000002,
+      "epsilon": 0.5,
+      "method": "grouped-motion",
+      "phase": "decode",
+      "rss_mib": 216.875,
+      "wall_seconds": 1.5203466969542205
+    },
+    "076-grouped-plas-growfields-local-bake-0.0049214-encode": {
+      "cpu_seconds": 1.822208,
+      "epsilon": 0.5,
+      "method": "grouped-plas",
+      "phase": "encode",
+      "rss_mib": 218.6484375,
+      "wall_seconds": 1.9203988858498633
+    },
+    "077-grouped-plas-growfields-local-bake-0.0049214-decode": {
+      "cpu_seconds": 1.3874199999999999,
+      "epsilon": 0.5,
+      "method": "grouped-plas",
+      "phase": "decode",
+      "rss_mib": 216.86328125,
+      "wall_seconds": 1.5202990877442062
+    },
+    "078-mdz-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.596695,
+      "epsilon": 1.0,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 1.8206789521500468
+    },
+    "079-mdz-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.840904,
+      "epsilon": 1.0,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 89.5859375,
+      "wall_seconds": 2.1227875938639045
+    },
+    "080-rigid-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 10.647962,
+      "epsilon": 1.0,
+      "method": "rigid",
+      "phase": "encode",
+      "rss_mib": 226.58984375,
+      "wall_seconds": 10.840141037013382
+    },
+    "081-rigid-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.3186280000000001,
+      "epsilon": 1.0,
+      "method": "rigid",
+      "phase": "decode",
+      "rss_mib": 218.7890625,
+      "wall_seconds": 1.419838944915682
+    },
+    "082-affine-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 2.228184,
+      "epsilon": 1.0,
+      "method": "affine",
+      "phase": "encode",
+      "rss_mib": 223.5234375,
+      "wall_seconds": 2.3211905690841377
+    },
+    "083-affine-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.0880960000000002,
+      "epsilon": 1.0,
+      "method": "affine",
+      "phase": "decode",
+      "rss_mib": 218.05078125,
+      "wall_seconds": 1.2194831632077694
+    },
+    "084-grouped-plas-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.780206,
+      "epsilon": 1.0,
+      "method": "grouped-plas",
+      "phase": "encode",
+      "rss_mib": 219.70703125,
+      "wall_seconds": 1.9213571539148688
+    },
+    "085-grouped-plas-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.3584140000000002,
+      "epsilon": 1.0,
+      "method": "grouped-plas",
+      "phase": "decode",
+      "rss_mib": 217.765625,
+      "wall_seconds": 1.469593889079988
+    },
+    "086-grouped-motion-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.731545,
+      "epsilon": 1.0,
+      "method": "grouped-motion",
+      "phase": "encode",
+      "rss_mib": 219.25390625,
+      "wall_seconds": 1.870151846203953
+    },
+    "087-grouped-motion-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.347958,
+      "epsilon": 1.0,
+      "method": "grouped-motion",
+      "phase": "decode",
+      "rss_mib": 217.92578125,
+      "wall_seconds": 1.469337692949921
+    },
+    "088-temporal-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.610661,
+      "epsilon": 1.0,
+      "method": "temporal",
+      "phase": "encode",
+      "rss_mib": 218.89453125,
+      "wall_seconds": 1.7195137096568942
+    },
+    "089-temporal-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.315283,
+      "epsilon": 1.0,
+      "method": "temporal",
+      "phase": "decode",
+      "rss_mib": 217.68359375,
+      "wall_seconds": 1.4196266098879278
+    },
+    "090-delta2-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 0.919976,
+      "epsilon": 1.0,
+      "method": "delta2",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 1.0199529761448503
+    },
+    "091-delta2-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 0.5279149999999999,
+      "epsilon": 1.0,
+      "method": "delta2",
+      "phase": "decode",
+      "rss_mib": 91.734375,
+      "wall_seconds": 0.5683390963822603
+    },
+    "092-delta-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 0.90662,
+      "epsilon": 1.0,
+      "method": "delta",
+      "phase": "encode",
+      "rss_mib": 191.07421875,
+      "wall_seconds": 1.0190808502957225
+    },
+    "093-delta-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 0.507859,
+      "epsilon": 1.0,
+      "method": "delta",
+      "phase": "decode",
+      "rss_mib": 91.78515625,
+      "wall_seconds": 0.5687324437312782
+    },
+    "094-lossless-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 0.8655829999999999,
+      "epsilon": 1.0,
+      "method": "lossless",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 0.9190904782153666
+    },
+    "095-lossless-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 0.498808,
+      "epsilon": 1.0,
+      "method": "lossless",
+      "phase": "decode",
+      "rss_mib": 99.9765625,
+      "wall_seconds": 0.5678453291766346
+    },
+    "096-mixpiece-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 5.775884,
+      "epsilon": 1.0,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 6.656468589790165
+    },
+    "097-mixpiece-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 12.588304,
+      "epsilon": 1.0,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 89.94921875,
+      "wall_seconds": 15.023921239189804
+    },
+    "098-sperr-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.428599,
+      "epsilon": 1.0,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 1.6239245529286563
+    },
+    "099-sperr-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 2.013915,
+      "epsilon": 1.0,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 90.1015625,
+      "wall_seconds": 2.4317872640676796
+    },
+    "100-pfpl-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.3099589999999999,
+      "epsilon": 1.0,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 1.4202761468477547
+    },
+    "101-pfpl-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.782449,
+      "epsilon": 1.0,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 89.9765625,
+      "wall_seconds": 2.0794274830259383
+    },
+    "102-hrtc-growfields-local-bake-0.0098428-encode": {
+      "cpu_seconds": 1.069571,
+      "epsilon": 1.0,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 1.2269683140330017
+    },
+    "103-hrtc-growfields-local-bake-0.0098428-decode": {
+      "cpu_seconds": 1.078177,
+      "epsilon": 1.0,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 89.8203125,
+      "wall_seconds": 1.2742591593414545
+    },
+    "104-mixpiece-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 5.563048,
+      "epsilon": 2.0,
+      "method": "mixpiece",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 6.4066196396015584
+    },
+    "105-mixpiece-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 12.468709,
+      "epsilon": 2.0,
+      "method": "mixpiece",
+      "phase": "decode",
+      "rss_mib": 89.80859375,
+      "wall_seconds": 14.763175340369344
+    },
+    "106-lossless-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 0.8807729999999999,
+      "epsilon": 2.0,
+      "method": "lossless",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 0.9696561461314559
+    },
+    "107-lossless-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 0.5023400000000001,
+      "epsilon": 2.0,
+      "method": "lossless",
+      "phase": "decode",
+      "rss_mib": 100.06640625,
+      "wall_seconds": 0.5681646782904863
+    },
+    "108-delta-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 0.9039449999999999,
+      "epsilon": 2.0,
+      "method": "delta",
+      "phase": "encode",
+      "rss_mib": 191.0703125,
+      "wall_seconds": 1.0197015581652522
+    },
+    "109-delta-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 0.498129,
+      "epsilon": 2.0,
+      "method": "delta",
+      "phase": "decode",
+      "rss_mib": 91.5625,
+      "wall_seconds": 0.5680018868297338
+    },
+    "110-delta2-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 0.9090559999999999,
+      "epsilon": 2.0,
+      "method": "delta2",
+      "phase": "encode",
+      "rss_mib": 191.078125,
+      "wall_seconds": 1.0190897062420845
+    },
+    "111-delta2-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 0.5255390000000001,
+      "epsilon": 2.0,
+      "method": "delta2",
+      "phase": "decode",
+      "rss_mib": 91.69140625,
+      "wall_seconds": 0.568165963049978
+    },
+    "112-temporal-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.5257319999999999,
+      "epsilon": 2.0,
+      "method": "temporal",
+      "phase": "encode",
+      "rss_mib": 218.9296875,
+      "wall_seconds": 1.671468896791339
+    },
+    "113-temporal-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.2424469999999999,
+      "epsilon": 2.0,
+      "method": "temporal",
+      "phase": "decode",
+      "rss_mib": 217.53515625,
+      "wall_seconds": 1.3692274489440024
+    },
+    "114-grouped-motion-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.5930019999999998,
+      "epsilon": 2.0,
+      "method": "grouped-motion",
+      "phase": "encode",
+      "rss_mib": 219.5078125,
+      "wall_seconds": 1.7203601310029626
+    },
+    "115-grouped-motion-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.309807,
+      "epsilon": 2.0,
+      "method": "grouped-motion",
+      "phase": "decode",
+      "rss_mib": 217.80859375,
+      "wall_seconds": 1.419035844039172
+    },
+    "116-grouped-plas-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.6703350000000001,
+      "epsilon": 2.0,
+      "method": "grouped-plas",
+      "phase": "encode",
+      "rss_mib": 219.55859375,
+      "wall_seconds": 1.8216031529009342
+    },
+    "117-grouped-plas-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.270249,
+      "epsilon": 2.0,
+      "method": "grouped-plas",
+      "phase": "decode",
+      "rss_mib": 217.65625,
+      "wall_seconds": 1.368944144807756
+    },
+    "118-affine-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 2.018053,
+      "epsilon": 2.0,
+      "method": "affine",
+      "phase": "encode",
+      "rss_mib": 223.5703125,
+      "wall_seconds": 2.1208132030442357
+    },
+    "119-affine-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.087224,
+      "epsilon": 2.0,
+      "method": "affine",
+      "phase": "decode",
+      "rss_mib": 217.8046875,
+      "wall_seconds": 1.219810701906681
+    },
+    "120-rigid-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 9.254384,
+      "epsilon": 2.0,
+      "method": "rigid",
+      "phase": "encode",
+      "rss_mib": 226.6796875,
+      "wall_seconds": 9.437363092787564
+    },
+    "121-rigid-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.2992229999999998,
+      "epsilon": 2.0,
+      "method": "rigid",
+      "phase": "decode",
+      "rss_mib": 218.828125,
+      "wall_seconds": 1.420113726053387
+    },
+    "122-mdz-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.596331,
+      "epsilon": 2.0,
+      "method": "mdz",
+      "phase": "encode",
+      "rss_mib": 191.0625,
+      "wall_seconds": 1.828609589021653
+    },
+    "123-mdz-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.8225479999999998,
+      "epsilon": 2.0,
+      "method": "mdz",
+      "phase": "decode",
+      "rss_mib": 89.79296875,
+      "wall_seconds": 2.02737799892202
+    },
+    "124-hrtc-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.045646,
+      "epsilon": 2.0,
+      "method": "hrtc",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.172123797237873
+    },
+    "125-hrtc-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.060037,
+      "epsilon": 2.0,
+      "method": "hrtc",
+      "phase": "decode",
+      "rss_mib": 89.95703125,
+      "wall_seconds": 1.2748180460184813
+    },
+    "126-pfpl-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.2988049999999998,
+      "epsilon": 2.0,
+      "method": "pfpl",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.422129618935287
+    },
+    "127-pfpl-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.766478,
+      "epsilon": 2.0,
+      "method": "pfpl",
+      "phase": "decode",
+      "rss_mib": 89.95703125,
+      "wall_seconds": 2.074926530942321
+    },
+    "128-sperr-growfields-local-bake-0.0196856-encode": {
+      "cpu_seconds": 1.399498,
+      "epsilon": 2.0,
+      "method": "sperr",
+      "phase": "encode",
+      "rss_mib": 191.06640625,
+      "wall_seconds": 1.5717362216673791
+    },
+    "129-sperr-growfields-local-bake-0.0196856-decode": {
+      "cpu_seconds": 1.9976149999999997,
+      "epsilon": 2.0,
+      "method": "sperr",
+      "phase": "decode",
+      "rss_mib": 90.02734375,
+      "wall_seconds": 2.478770100977272
+    }
+  },
+  "producer_reported_author_command_count": 390,
+  "recorded_runtime_fields_equal": true,
+  "reserved_disk_bytes": 285212672,
+  "review_elapsed_seconds": 0.2458430272527039,
+  "runtime_receipt_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+  "schema": 1,
+  "scope": "Independent complete fresh GrowFields RD metadata and storage-witness review",
+  "source_arrays_loaded": false,
+  "source_free_decode_calls": 520,
+  "source_snapshot_entries_verified": 94,
+  "status": "pass",
+  "study_disk_bytes": 60010483,
+  "study_elapsed_seconds": 368.580549989827,
+  "timed_source_free_decode_calls": 390,
+  "transports": 130,
+  "verified_packet_hashes": 130,
+  "worker_phases": 130
+}

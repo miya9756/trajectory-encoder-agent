@@ -1,0 +1,729 @@
+{
+  "approved_rd_plan": {
+    "decode_warmups": 1,
+    "grow_absolute_epsilons": [
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "grow_profiles": 13,
+    "grow_transports": [
+      "plain",
+      "compact"
+    ],
+    "historical_encode_repetitions": 3,
+    "lossless_wrapping_is_not_a_new_fit": true,
+    "mesh_compaction": false,
+    "mesh_fields_per_corpus": 6,
+    "mesh_new_ratios": [
+      0.0002,
+      0.00075
+    ],
+    "mesh_profiles": 12,
+    "mesh_ratios": [
+      0.0001,
+      0.0002,
+      0.0005,
+      0.00075,
+      0.001
+    ],
+    "mesh_reused_ratios": [
+      0.0001,
+      0.0005,
+      0.001
+    ],
+    "new_decode_repetitions": 3,
+    "new_encode_repetitions": 1,
+    "timing_mix_forbidden": true
+  },
+  "calibration_evidence_sha256": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-components/models-study/calibration-selection.json": "166c5e39d2091e652b51b77ee87e5a397143610363cfd6b7637303300ed56c04",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-components/sperr-study/calibration-selection.json": "ee1c4fd2866b90b2a949461eb69f7b3517d85e0cbd27f57ce8be67023b6d563f",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/codec-study/calibration-selection.json": "d7ddf6bd14ff8618efa48a437e83529f41565f54114eb12ac0ba55d917afd0d9",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/mixpiece-runtime-study/calibration-selection.json": "3102821d010bd3c3e27b2ad967f989b0d2495a1ff018ad5cd5cfb375c3059130",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/combined-study/calibration-selection.json": "f4c6207ac00a813d68951ef3f872301929fe42b8f109dc6614454e646b9581e5",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/calibration-selection.json": "569de4cb2193244c6c076b4ae6569ada097fc873875ac235d26b86f1e5579892",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/study/calibration-selection.json": "b44cfcd26bdca9dd4010d3dae787f4d2b7b68e6097627a5668fd86bfa8c1a568"
+  },
+  "data": [
+    {
+      "dataset": "cloth",
+      "id": "garment_anim_all__sim_00023",
+      "initial_bbox_diagonal": 1.0652317037513865,
+      "shape": [
+        3111,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "cloth",
+      "id": "garment_anim_all__sim_00022",
+      "initial_bbox_diagonal": 0.9393959857337942,
+      "shape": [
+        3616,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "cloth",
+      "id": "grasp_all_case1__sim_00437",
+      "initial_bbox_diagonal": 1.080045408433549,
+      "shape": [
+        4000,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "cloth",
+      "id": "grasp_all_case1__sim_00855",
+      "initial_bbox_diagonal": 1.0517945929625792,
+      "shape": [
+        4000,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "cloth",
+      "id": "collision_all_static_1k__sim_00759",
+      "initial_bbox_diagonal": 1.4142135623730951,
+      "shape": [
+        3600,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "cloth",
+      "id": "collision_all_static_1k__sim_00204",
+      "initial_bbox_diagonal": 1.4142135623730951,
+      "shape": [
+        3600,
+        240,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "elephantLN0_act1",
+      "initial_bbox_diagonal": 8.545998103363868,
+      "shape": [
+        5105,
+        67,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "foxXAT_Lie",
+      "initial_bbox_diagonal": 0.5713347973956606,
+      "shape": [
+        4689,
+        121,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "zebraBM_eat",
+      "initial_bbox_diagonal": 3.368036123527669,
+      "shape": [
+        4505,
+        60,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "AJ_Snatch",
+      "initial_bbox_diagonal": 1.6757873204604576,
+      "shape": [
+        4194,
+        164,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "TY_OneHandClubCombo",
+      "initial_bbox_diagonal": 2.3536100481962783,
+      "shape": [
+        2931,
+        110,
+        3
+      ]
+    },
+    {
+      "dataset": "dt4d",
+      "id": "arissa_Standing1HMagicAttack03",
+      "initial_bbox_diagonal": 2.2530984854930747,
+      "shape": [
+        4887,
+        70,
+        3
+      ]
+    },
+    {
+      "dataset": "growfields",
+      "id": "growfields-local-bake",
+      "initial_bbox_diagonal": 101.59707538909203,
+      "shape": [
+        2981,
+        97,
+        3
+      ]
+    }
+  ],
+  "distortion_axis": "100 * sqrt(sum(n_i*(RMS_i/D0_i)^2)/sum(n_i)); actual decoded source-dtype RMS",
+  "elapsed_seconds": 0.2201355379074812,
+  "grow_native_packing": {
+    "all_normalized_expressions_equal": true,
+    "author_anchor_expectation": "Fresh accepted source audit; retain original byte/error ranges and any valid nondeterminism without falsely failing the method",
+    "batch_tracks": 128,
+    "common_work_bytes": 268435456,
+    "current_observed_archive_sha256": "bf0fa5f32ae45b7250a3d32eb4ad7d6f0ca99b386cef6ab219fc8f47b74934c8",
+    "fresh_epsilon_half_anchor_checked": false,
+    "fresh_epsilon_half_anchor_required": true,
+    "native_anchor_expectation": "Exact plain archive SHA/bytes and decoded content/audits when controls/options match",
+    "new_encoder": "trajectory_codec.observed_archive:encode_candidate",
+    "old_encoder": "benchmarks.growfields_study:encode_native",
+    "scope": "Source-level equality of five encoding expressions on already valid original arrays; current validator/record class has additional checks",
+    "statements": [
+      {
+        "assignment": "remaining",
+        "equal": true,
+        "normalized_ast_sha256": "7b776434458e18d3b35cd449dca2534534ad3e8e188ca36697938f21ea71cfd7"
+      },
+      {
+        "assignment": "packets",
+        "equal": true,
+        "normalized_ast_sha256": "bd80a211e7bf9429553f30a8c28546633a3b27cf3182442a2c8bed706ab02662"
+      },
+      {
+        "assignment": "native",
+        "equal": true,
+        "normalized_ast_sha256": "9bec3920d3e4cb7276eb43e5e9290603e65fdfc9f648fc0a84aaa52539832990"
+      },
+      {
+        "assignment": "identity",
+        "equal": true,
+        "normalized_ast_sha256": "f9475d03b04826763178f950ba8fc5338bc41b9023a8462139f7150c07180415"
+      },
+      {
+        "assignment": "blob",
+        "equal": true,
+        "normalized_ast_sha256": "68b0fdb939ddb5242a44e75b172d3f9f933f4b20407d2eed65a17c7fdd790bd0"
+      }
+    ],
+    "unchanged_other_grow_functions": [
+      "audit_record",
+      "check_files",
+      "decode_call",
+      "decoded_digest",
+      "definitions",
+      "encode_call",
+      "load_source",
+      "main",
+      "prepare_sample",
+      "run",
+      "worker"
+    ],
+    "variable_mapping": {
+      "LIMITS_max_work_bytes": "budget",
+      "definition_options": "options",
+      "definition_profile": "method",
+      "ids": "track_ids",
+      "labels": "organ_labels",
+      "literal_128": "batch_tracks",
+      "valid": "mask",
+      "x": "X"
+    }
+  },
+  "legacy_bundle": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/matched-three-dataset/evidence/source-metadata.zip",
+    "sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672"
+  },
+  "legacy_selector_choices": {
+    "cloth": {
+      "by_bound": {
+        "0.0001": {
+          "combined": 3,
+          "model": 2,
+          "ordering": 1
+        },
+        "0.0005": {
+          "combined": 2,
+          "model": 2,
+          "ordering": 2
+        },
+        "0.001": {
+          "combined": 2,
+          "model": 2,
+          "ordering": 2
+        }
+      },
+      "count_repetitions_as_independent": false,
+      "first_accepted_choices": {
+        "combined": 7,
+        "model": 6,
+        "ordering": 5
+      }
+    },
+    "dt4d": {
+      "by_bound": {
+        "0.0001": {
+          "MDZ": 2,
+          "ordering": 4
+        },
+        "0.0005": {
+          "MDZ": 3,
+          "ordering": 3
+        },
+        "0.001": {
+          "MDZ": 1,
+          "ordering": 5
+        }
+      },
+      "count_repetitions_as_independent": false,
+      "first_accepted_choices": {
+        "MDZ": 6,
+        "ordering": 12
+      }
+    },
+    "growfields": {
+      "by_bound": {},
+      "count_repetitions_as_independent": false,
+      "first_accepted_choices": {}
+    }
+  },
+  "legacy_studies": {
+    "cloth": {
+      "cases": 216,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/cloth",
+      "protocol_sha256": "b5d46bd6e7b811e2aa7a028b057d6467aa550f4d5ba467ff0ea52495abc294a0",
+      "report_sha256": "11e4ca6a6c4a86e269e442fcbeade5ee61450afe6b025ad31316120783921c3d",
+      "source_zip_sha256": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466"
+    },
+    "dt4d": {
+      "cases": 216,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/dt4d",
+      "protocol_sha256": "abad5ddc5949d342e102efc5b7fd480ae72fde0aa77dbf3dbda9b0a80ccf18a5",
+      "report_sha256": "e1c6ec9b7dd4ae889260932f54929be3adc2e5392b5faccc2e0d824b12586d34",
+      "source_zip_sha256": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466"
+    },
+    "growfields": {
+      "cases": 13,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields",
+      "protocol_sha256": "a657f7b52d30ab983697b8e90ee9ccf3bd56ed2e95c98bb843124a4f294efd35",
+      "report_sha256": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060",
+      "source_zip_sha256": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466"
+    }
+  },
+  "methods_config": {
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/unified-benchmark/methods.json",
+    "sha256": "3f621e8f52847195768b61c81442357049d6f11f07228bbaeb651c3f235a454e"
+  },
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "observed_rate_axis": "8 * complete_archive_bytes / observed_3D_positions",
+  "schema": 1,
+  "source_parity": {
+    "byte_equal": [
+      "benchmarks/__init__.py",
+      "benchmarks/academic_hpez.py",
+      "benchmarks/bbsolver_reference.py",
+      "benchmarks/cloth_mesh.py",
+      "benchmarks/component_study.py",
+      "benchmarks/draco_reference.py",
+      "benchmarks/draco_study.py",
+      "benchmarks/dt4d_data.py",
+      "benchmarks/dt4d_sequence.py",
+      "benchmarks/dt4d_study.py",
+      "benchmarks/growfields_bake.py",
+      "benchmarks/hpez_reference.py",
+      "benchmarks/hrtc_reference.py",
+      "benchmarks/knot_allocation.py",
+      "benchmarks/knot_paths.py",
+      "benchmarks/matched_study.py",
+      "benchmarks/mdz_combined_study.py",
+      "benchmarks/mdz_hybrid_study.py",
+      "benchmarks/mdz_models.py",
+      "benchmarks/mdz_ordered.py",
+      "benchmarks/mdz_ordered_models.py",
+      "benchmarks/mdz_pipeline.py",
+      "benchmarks/mdz_reference.py",
+      "benchmarks/mixpiece_reference.py",
+      "benchmarks/observed_reference.py",
+      "benchmarks/performance_study.py",
+      "benchmarks/pfpl_reference.py",
+      "benchmarks/round2_codecs.py",
+      "benchmarks/round2_knots.py",
+      "benchmarks/round2_knots_validation.py",
+      "benchmarks/selector_cost_study.py",
+      "benchmarks/sperr_models.py",
+      "benchmarks/sperr_reference.py",
+      "benchmarks/temporal_factorial.py",
+      "benchmarks/trajectory_baselines.py",
+      "benchmarks/trajectory_grouped.py",
+      "benchmarks/trajectory_storage.py",
+      "benchmarks/unified.py",
+      "trajectory_agent/__init__.py",
+      "trajectory_agent/__main__.py",
+      "trajectory_agent/browser_codec.py",
+      "trajectory_agent/cli.py",
+      "trajectory_agent/mesh.py",
+      "trajectory_agent/mesh_sequence.py",
+      "trajectory_agent/player.py",
+      "trajectory_agent/selection.py",
+      "trajectory_codec/__init__.py",
+      "trajectory_codec/_temporal_kernels.py",
+      "trajectory_codec/affine_field.py",
+      "trajectory_codec/api.py",
+      "trajectory_codec/baselines.py",
+      "trajectory_codec/cli.py",
+      "trajectory_codec/container.py",
+      "trajectory_codec/control_field.py",
+      "trajectory_codec/coverage.py",
+      "trajectory_codec/grouped_sparse.py",
+      "trajectory_codec/hybrid_common.py",
+      "trajectory_codec/mesh_archive.py",
+      "trajectory_codec/mesh_graph.py",
+      "trajectory_codec/mesh_metrics.py",
+      "trajectory_codec/mesh_sequence.py",
+      "trajectory_codec/motion_model.py",
+      "trajectory_codec/ordering.py",
+      "trajectory_codec/predictive_extra.py",
+      "trajectory_codec/rigid_groups.py",
+      "trajectory_codec/search.py",
+      "trajectory_codec/spatial_anchors.py",
+      "trajectory_codec/spatial_basis.py",
+      "trajectory_codec/temporal.py",
+      "trajectory_codec/temporal_layout.py",
+      "trajectory_codec/temporal_paths.py",
+      "trajectory_codec/transforms.py",
+      "trajectory_codec/zfp_tuned.py",
+      "trajectory_common/__init__.py",
+      "trajectory_common/contracts.py",
+      "trajectory_common/experiment_runtime.py",
+      "trajectory_common/npy_io.py",
+      "trajectory_common/reference_encoding.py",
+      "trajectory_common/reference_exec.py",
+      "trajectory_common/reference_runtime.py",
+      "trajectory_common/reference_transport.py"
+    ],
+    "changed": {
+      "benchmarks/growfields_study.py": {
+        "current": "2c7807e124e6abe469b764a72dab8c9d1edadea708e5ed52486c7d3ee9533c6b",
+        "legacy": "7df11a185d5271bbd9963cb4f630b7cbfaab21a81c5d8565e1da16cda386d0e5"
+      },
+      "trajectory_codec/temporal_lp.py": {
+        "current": "68e4b5c098f6daf8a221625d4dd33a53dda24d4c545700e14e8cef8d875ffc8b",
+        "legacy": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d"
+      },
+      "trajectory_common/capabilities.py": {
+        "current": "e4f4a91d70d67f7fe188f2db5bc2407afd7303da4cf1b70c7b61473ec0f1bf6b",
+        "legacy": "9ff6a49e775c9e18c70816a6dcf606b153a39669d9198bc9e170fbaa19303d35"
+      }
+    },
+    "classifications": {
+      "benchmarks/growfields_study.py": "Native transport entry points now delegate to observed_archive; definitions and normalized packing expressions agree; stricter validation is not a numerical parity theorem",
+      "trajectory_codec/temporal_lp.py": "Changed experimental LP proposal backend; no mesh/Grow main catalogue profile selects it",
+      "trajectory_common/capabilities.py": "Changed static descriptive metadata; it does not encode or decode main catalogue packets"
+    },
+    "current_hashes": {
+      "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+      "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+      "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+      "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+      "benchmarks/component_study.py": "216fb45c857dcc80860511cba5267248dfd0aac88cf48e9841b32e029eec4148",
+      "benchmarks/draco_reference.py": "b63d3bd9c270012fecec8d9e14f7103c404b7ba1b9f5899d1c2927c8df55b841",
+      "benchmarks/draco_study.py": "cb901eaeb0514cdb3853d2bf2f48bcb8f369ad6185e0e3972a32baa56ccb61ab",
+      "benchmarks/dt4d_data.py": "fc172aa5bca011c267c50966f76c5628edc090be7b0b4dff8ddd99307f6b9430",
+      "benchmarks/dt4d_sequence.py": "0a659c767134d938acf6f8fceb791f670f292a8209c5ce457d1c3b63c6bb779a",
+      "benchmarks/dt4d_study.py": "9df9f490ceeb5d7abf7475f13367a0ee4febb946ebfb213dc1d9be8a1f469365",
+      "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+      "benchmarks/growfields_study.py": "2c7807e124e6abe469b764a72dab8c9d1edadea708e5ed52486c7d3ee9533c6b",
+      "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+      "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+      "benchmarks/knot_paths.py": "bd6daa998686340543b95283e89ab2b516cba21a70eb6267bf7282373623c869",
+      "benchmarks/matched_study.py": "d3d3025d5e88fcbc6711ac54c7ff5ec21ec6b3fde1523c1903bf4d486bd4af4f",
+      "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+      "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+      "benchmarks/mdz_models.py": "ab5fe38097501632c036ed8981d672d3c5948b82591c0135b6df4d46b0847ffc",
+      "benchmarks/mdz_ordered.py": "4c36772be8a4c5ed5f8f549acc116caddd4ba2184386e2d17f5124d975e612f7",
+      "benchmarks/mdz_ordered_models.py": "87212d665ecb9a58b1cba45ae57e0fbb1a5953345985d3c037b3678cc11efd31",
+      "benchmarks/mdz_pipeline.py": "055631fb01ed60d6b313e540694f31d740a183c24206aa3191982e633d5aff01",
+      "benchmarks/mdz_reference.py": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "benchmarks/observed_reference.py": "d052123142f083842e91f0b25a0e3d1cf628698ffdb7b059d263e0bdb956b893",
+      "benchmarks/performance_study.py": "9f0feff1598b5fee08a053614c4e4ef65488cc2991798aaa3bb985c8dc05c959",
+      "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+      "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+      "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+      "benchmarks/selector_cost_study.py": "3b109378a1a258da967d788abb51483b77ce92020d0bc53d8e10fca90ff1ce7f",
+      "benchmarks/sperr_models.py": "98d3483d12da5da366d16c7dd2f0ba5c65e66719ce5e953b002cbf3a7f0350ef",
+      "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "benchmarks/temporal_factorial.py": "cedee0b5ce09f1138e3b0b1b294c41502d694dfeb96363e64bd519db1b3eaf53",
+      "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+      "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+      "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+      "benchmarks/unified.py": "d041aa142e77c29fb99904031dcdad90570cfe8815d38e5177da29b5186b70a4",
+      "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+      "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+      "trajectory_agent/cli.py": "673f9ad8f1636eebe053677a6c43385155154e4ea0445169a2ff13f66d1706b4",
+      "trajectory_agent/mesh.py": "3f058031192d5bb4ea6bbcf487b83ce31206a5b359201917045857e82ce972af",
+      "trajectory_agent/mesh_sequence.py": "9a929d96be341f8d4ba50a9c5b373271b3431098577fa943726007e63f200827",
+      "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+      "trajectory_agent/selection.py": "36dfd35dda8c980e2aed315be31293555e0dec798cfc5e76bb44e490688b4333",
+      "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+      "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+      "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+      "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+      "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+      "trajectory_codec/cli.py": "cc6e780749e1c921306a113282f31aeb10d17a9775154c820ac7c104c6d68482",
+      "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+      "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+      "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+      "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+      "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+      "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+      "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+      "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+      "trajectory_codec/mesh_sequence.py": "df14c9fed5089ae25dc06e2908f23c2eaa1fa2bd29d8ab1c072850ddda051791",
+      "trajectory_codec/motion_model.py": "789f57269226c29e925b7da394356e460ae5d04e9fbe68845a683cdb7b7aa4e7",
+      "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+      "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+      "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+      "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+      "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+      "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+      "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+      "trajectory_codec/temporal_layout.py": "f8bbf8cafaa957232c2c65db7c7e25ac76850bef5a20d4a929ea32df14181beb",
+      "trajectory_codec/temporal_lp.py": "68e4b5c098f6daf8a221625d4dd33a53dda24d4c545700e14e8cef8d875ffc8b",
+      "trajectory_codec/temporal_paths.py": "c6d38f034444bce2e804d20dff2e6147b573335f7d1e2e2853b38139743b81a2",
+      "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+      "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+      "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+      "trajectory_common/capabilities.py": "e4f4a91d70d67f7fe188f2db5bc2407afd7303da4cf1b70c7b61473ec0f1bf6b",
+      "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+      "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+      "trajectory_common/npy_io.py": "c9b2ae14aaba643e8e9a5b9798d8f659812abcde3eb8584ba07f4f8fd8ceec57",
+      "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+      "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+      "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+      "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+    },
+    "explicit_participating_modules_byte_equal": [
+      "benchmarks/unified.py",
+      "benchmarks/matched_study.py",
+      "benchmarks/dt4d_study.py",
+      "benchmarks/cloth_mesh.py",
+      "benchmarks/dt4d_data.py",
+      "benchmarks/component_study.py",
+      "benchmarks/mdz_pipeline.py",
+      "benchmarks/mdz_reference.py",
+      "benchmarks/mdz_models.py",
+      "benchmarks/mdz_ordered.py",
+      "benchmarks/mdz_ordered_models.py",
+      "benchmarks/sperr_models.py",
+      "benchmarks/hrtc_reference.py",
+      "benchmarks/pfpl_reference.py",
+      "benchmarks/sperr_reference.py",
+      "benchmarks/mixpiece_reference.py",
+      "benchmarks/observed_reference.py",
+      "benchmarks/growfields_bake.py",
+      "trajectory_agent/mesh.py",
+      "trajectory_codec/api.py",
+      "trajectory_codec/container.py",
+      "trajectory_codec/mesh_archive.py",
+      "trajectory_codec/_temporal_kernels.py",
+      "trajectory_codec/temporal.py",
+      "trajectory_codec/temporal_layout.py",
+      "trajectory_codec/grouped_sparse.py",
+      "trajectory_codec/affine_field.py",
+      "trajectory_codec/rigid_groups.py",
+      "trajectory_codec/baselines.py",
+      "trajectory_codec/motion_model.py",
+      "trajectory_codec/search.py",
+      "trajectory_common/reference_encoding.py",
+      "trajectory_common/reference_transport.py",
+      "trajectory_common/reference_runtime.py",
+      "trajectory_common/reference_exec.py",
+      "trajectory_common/experiment_runtime.py",
+      "trajectory_common/contracts.py"
+    ],
+    "legacy_inventory": {
+      "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+      "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+      "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+      "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+      "benchmarks/component_study.py": "216fb45c857dcc80860511cba5267248dfd0aac88cf48e9841b32e029eec4148",
+      "benchmarks/draco_reference.py": "b63d3bd9c270012fecec8d9e14f7103c404b7ba1b9f5899d1c2927c8df55b841",
+      "benchmarks/draco_study.py": "cb901eaeb0514cdb3853d2bf2f48bcb8f369ad6185e0e3972a32baa56ccb61ab",
+      "benchmarks/dt4d_data.py": "fc172aa5bca011c267c50966f76c5628edc090be7b0b4dff8ddd99307f6b9430",
+      "benchmarks/dt4d_sequence.py": "0a659c767134d938acf6f8fceb791f670f292a8209c5ce457d1c3b63c6bb779a",
+      "benchmarks/dt4d_study.py": "9df9f490ceeb5d7abf7475f13367a0ee4febb946ebfb213dc1d9be8a1f469365",
+      "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+      "benchmarks/growfields_study.py": "7df11a185d5271bbd9963cb4f630b7cbfaab21a81c5d8565e1da16cda386d0e5",
+      "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+      "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+      "benchmarks/knot_paths.py": "bd6daa998686340543b95283e89ab2b516cba21a70eb6267bf7282373623c869",
+      "benchmarks/matched_study.py": "d3d3025d5e88fcbc6711ac54c7ff5ec21ec6b3fde1523c1903bf4d486bd4af4f",
+      "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+      "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+      "benchmarks/mdz_models.py": "ab5fe38097501632c036ed8981d672d3c5948b82591c0135b6df4d46b0847ffc",
+      "benchmarks/mdz_ordered.py": "4c36772be8a4c5ed5f8f549acc116caddd4ba2184386e2d17f5124d975e612f7",
+      "benchmarks/mdz_ordered_models.py": "87212d665ecb9a58b1cba45ae57e0fbb1a5953345985d3c037b3678cc11efd31",
+      "benchmarks/mdz_pipeline.py": "055631fb01ed60d6b313e540694f31d740a183c24206aa3191982e633d5aff01",
+      "benchmarks/mdz_reference.py": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "benchmarks/observed_reference.py": "d052123142f083842e91f0b25a0e3d1cf628698ffdb7b059d263e0bdb956b893",
+      "benchmarks/performance_study.py": "9f0feff1598b5fee08a053614c4e4ef65488cc2991798aaa3bb985c8dc05c959",
+      "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+      "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+      "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+      "benchmarks/selector_cost_study.py": "3b109378a1a258da967d788abb51483b77ce92020d0bc53d8e10fca90ff1ce7f",
+      "benchmarks/sperr_models.py": "98d3483d12da5da366d16c7dd2f0ba5c65e66719ce5e953b002cbf3a7f0350ef",
+      "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "benchmarks/temporal_factorial.py": "cedee0b5ce09f1138e3b0b1b294c41502d694dfeb96363e64bd519db1b3eaf53",
+      "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+      "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+      "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+      "benchmarks/unified.py": "d041aa142e77c29fb99904031dcdad90570cfe8815d38e5177da29b5186b70a4",
+      "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+      "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+      "trajectory_agent/cli.py": "673f9ad8f1636eebe053677a6c43385155154e4ea0445169a2ff13f66d1706b4",
+      "trajectory_agent/mesh.py": "3f058031192d5bb4ea6bbcf487b83ce31206a5b359201917045857e82ce972af",
+      "trajectory_agent/mesh_sequence.py": "9a929d96be341f8d4ba50a9c5b373271b3431098577fa943726007e63f200827",
+      "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+      "trajectory_agent/selection.py": "36dfd35dda8c980e2aed315be31293555e0dec798cfc5e76bb44e490688b4333",
+      "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+      "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+      "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+      "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+      "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+      "trajectory_codec/cli.py": "cc6e780749e1c921306a113282f31aeb10d17a9775154c820ac7c104c6d68482",
+      "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+      "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+      "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+      "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+      "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+      "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+      "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+      "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+      "trajectory_codec/mesh_sequence.py": "df14c9fed5089ae25dc06e2908f23c2eaa1fa2bd29d8ab1c072850ddda051791",
+      "trajectory_codec/motion_model.py": "789f57269226c29e925b7da394356e460ae5d04e9fbe68845a683cdb7b7aa4e7",
+      "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+      "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+      "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+      "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+      "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+      "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+      "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+      "trajectory_codec/temporal_layout.py": "f8bbf8cafaa957232c2c65db7c7e25ac76850bef5a20d4a929ea32df14181beb",
+      "trajectory_codec/temporal_lp.py": "4b4f5f96015a2c949a5a944aeea0b8e7b02438e31150a6ca322c5f32c66e612d",
+      "trajectory_codec/temporal_paths.py": "c6d38f034444bce2e804d20dff2e6147b573335f7d1e2e2853b38139743b81a2",
+      "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+      "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+      "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+      "trajectory_common/capabilities.py": "9ff6a49e775c9e18c70816a6dcf606b153a39669d9198bc9e170fbaa19303d35",
+      "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+      "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+      "trajectory_common/npy_io.py": "c9b2ae14aaba643e8e9a5b9798d8f659812abcde3eb8584ba07f4f8fd8ceec57",
+      "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+      "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+      "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+      "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+    },
+    "legacy_inventory_count": 84,
+    "new_modules": [
+      "benchmarks/framing_study.py",
+      "benchmarks/knot_comparison.py",
+      "benchmarks/minimax_allocation.py",
+      "benchmarks/rd_sweep.py",
+      "benchmarks/splineop_reference.py",
+      "trajectory_agent/archive.py",
+      "trajectory_agent/archive_cli.py",
+      "trajectory_codec/archive_envelope.py",
+      "trajectory_codec/observed_archive.py",
+      "trajectory_codec/temporal_refinement.py"
+    ]
+  },
+  "status": "pass",
+  "status_scope": "Pre-measurement source/data parity; fresh GrowFields anchor comparison remains separately required",
+  "verified_input_dependency_files": 61,
+  "verified_input_dependency_sha256": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/author_manifest_arena1.json": "3f779c2f1260ce8ad4ea4be468bac59436959f1546ee3b0b0c7aad898fdf6e10",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/native/libzstd-jni-1.5.4-2.so": "cc3e9a79a21f79cf70d74b61d49887c70b09cc6313964491684e4ab5e0c56ce6",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/zstd-jni-1.5.4-2.jar": "d697a4c06cc06b507123a113a3eb4d2b83e69e531c3ee40f3e2658785992fd1f",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece-transport.jar": "0f278f4b7691cd44ad610724b903ed5d65f29a7a9c60dac71c32be34c0c42763",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1": "f143f9a32ed8a78e5504a6105fd6f7eab4308feade311e514c0a80024bc62ef9",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1.deps.json": "869a9c4c277870b9505f9265481195275fc9c5889bf59e3c1e24387073ed2067",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/author_manifest.json": "30b898c15e6fe27c6198f22f466b49f0d1d1f9131fdb2b9706a701749422ee17",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/build/pfpl_transport": "174d9f8aaf0fcc0f078621a97720d9942b9e3291fbf3bb910ba756104520bee7",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/author_manifest.json": "5e5525e04751d9aef1d6ef427cc4c004355586e69a4746f57c3bc4dc41165796",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/build/bin/sperr2d": "088c66222bd839213cdf910784195d69e4a8fcab3dd0d1d6d601884cc8a49110",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/X.npy": "3541634cecb511055851898a47e2db35617a81383a9aec1a77dcb1b6125b63c2",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/triangles.npy": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/valid.npy": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/X.npy": "9bc949c558c752bac8ec3572b057cd35032cb5d7b82f610f7b93b86c69a088aa",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/triangles.npy": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/valid.npy": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/X.npy": "def6d331ca55141d97b5469bf3a98a8027095b3a66322915481e2e2953b28246",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/triangles.npy": "85c86254cf8d7e01bad7226868d3bfcec316341718c1772b7b72dcd0dbbdf3e1",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/valid.npy": "72c095e27ec3bb55431376d989645c29563bec608b2deb7e5bc05cba8e4ff9f9",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/X.npy": "7a04a4fac1740f02766bd0831d6dcdf4839bc94495928dc834ba3d08229d55e9",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/triangles.npy": "adb1ae485f9e35b0d5fc85e5c8a910eaaee9c8db3bc2a1786fdc471d2222c222",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/valid.npy": "60ae32af3da929da94dff5192b7e4ca4fb9bf569b242452cae955ee6447d37d9",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/X.npy": "1c180b024d527bc2e17a5242a2fa2a3542ba5df43ffd6743e80c79de278ab115",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/triangles.npy": "84ecdf69aa83d00e8081740a4544151107d9eacfcf2125642ebf90636de71cb2",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/valid.npy": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/X.npy": "4c71e1f6de47d5bfc14182536b3dabc4698c7eb6b77afbbb234ee1e366e7cc02",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/times.npy": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/triangles.npy": "26fd109d1006d5d675285f98c14f70e8932bd716fde8abfade83b578bb6c9d46",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/valid.npy": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/X.npy": "792a8ea271474fca749ef17f029f79a8f3816ef4fb4073a8a20a9e4633ac8e99",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/organ_ids.npy": "593843c4e41c5a26c6d4c5ef7f1635cfdf3e0beed3d3ee53e1edb78c26728921",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/provenance.json": "5360cf25543df6ff06d98c2f4854710fd44101795291c24d168457877228dfee",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/times.npy": "b00533008864442c07ab2e2ad4fa3945eed9ef7c2f9bf886465abfffb002b2f5",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/valid.npy": "91638dfb732ade574a95971abbbb7531cae74bb430aa72676658c89003737219",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/X.npy": "550a50dd999469e124330899ee429a53e6743c87d1bdfaa5ff9fa456c6fe0ab4",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/times.npy": "2325de0073439723a03c66cd0838352a7b8954ca14aa2e52d97abfbbc6fec6b5",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/triangles.npy": "0ffe95abe9f8759e49802753d5f9d2e6c7e299fda678cd0f65050998b5658a39",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/X.npy": "b018aa61a9a58f253644c0e1b6d9e9192a33e0dd3c0f4282b3e2036f5c4d404c",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/times.npy": "3996e62be3935b66fe4014d27a1149dc978b1495b5a7a7fe1c33b81b8ece1e29",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/triangles.npy": "7c2821f188c86402c55e10ab392921f3dcb5909dedf7893fdf434519672ef508",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/X.npy": "aec10df3a5a749d625a7a2acccdb43d1afe0e9f0ee1e7c64eac3449456267829",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/times.npy": "dd7c86c738fe03e2432b68e377d351ac953f90adeb34245fee5d0d3aa265c666",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/triangles.npy": "af5ae6d42e50e8eb81c3e3f4b031e728a3b9e78068c62a6d61942a36bf1e9e41",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/X.npy": "2cf06de08a6dc760ad11084305cbb10a13fe4460cbdb7e180adf84d7c358fed8",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/times.npy": "9c1b85ec3368c80758363947405b74d424f1c3472046737547bee79d2f241f3f",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/triangles.npy": "cece9b4aa952f97e05cc04e9dcdb115ecb32ac23b581d71d23edbe5fde4be8b3",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/X.npy": "07963dba2a616579ab9ef717e2e2e88fac3d36d8f810ea9b5a86b0b0893e45ab",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/times.npy": "05ec08d4f968040ef91b605e1f44bde495f7e534aeca6407e0db71948729b86b",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/triangles.npy": "dab4626cdc03a298e37ee496cfa698f91278950e595b37e124faa5267cac1306",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/X.npy": "80038ae9fd4345e8a4185d58ade8d3d7679e756dbbc95833b8518440555e9051",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/times.npy": "13e234ec1551955bd5fef473c90ba79b8e555ad472b181a4674b3b37bbc1b255",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/triangles.npy": "c232f1d2731433b50636b5568d7d5bf32276729c93a3d34990eb9d735121ee12",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/author_manifest.json": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/author_manifest.json": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3"
+  }
+}

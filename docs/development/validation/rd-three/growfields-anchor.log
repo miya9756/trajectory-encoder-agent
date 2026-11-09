@@ -1,0 +1,6 @@
+{
+  "status": "pass",
+  "receipt": "validation/growfields-anchor.json",
+  "native_exact_matches": 8,
+  "compact_passed": 13
+}

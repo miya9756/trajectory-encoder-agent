@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "tests": 9,
+  "elapsed_seconds": 0.040056779980659485,
+  "max_rss_mib": 19.09375,
+  "forbidden_imports": [],
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_mib": 256
+}

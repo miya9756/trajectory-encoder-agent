@@ -1,0 +1,78 @@
+{
+  "status": "pass",
+  "command": [
+    "/media/disk1/anaconda3/bin/python",
+    "scripts/build_rd_three_report.py",
+    "--baseline-metadata",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/baseline-source-metadata.zip",
+    "--studies-dir",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/rd-portable-rebuild-lf/studies",
+    "--parity-proof",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/source-parity.json",
+    "--output-dir",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/rd-portable-rebuild-lf/report"
+  ],
+  "elapsed_seconds": 5.896840457804501,
+  "max_child_rss_mib": 168.9453125,
+  "cpu_affinity": [
+    0
+  ],
+  "child_address_space_mib": 512,
+  "child_cpu_limit_seconds": 90,
+  "wall_limit_seconds": 120,
+  "input_bundle_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+  "aggregate_points": 250,
+  "plain_cases": 785,
+  "compact_cases": 65,
+  "normalized_summary_equal_except_receipt_source_paths": true,
+  "receipt_source_path_differences": {
+    "cloth-complete-review.json": {
+      "original": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/cloth-complete-review.json",
+      "portable": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/cloth-complete-review.json"
+    },
+    "dt4d-complete-review.json": {
+      "original": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/dt4d-complete-review.json",
+      "portable": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/dt4d-complete-review.json"
+    },
+    "growfields-anchor.json": {
+      "original": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/growfields-anchor.json",
+      "portable": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/growfields-anchor.json"
+    },
+    "growfields-complete-review.json": {
+      "original": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/growfields-complete-review.json",
+      "portable": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/evidence/growfields-complete-review.json"
+    }
+  },
+  "figure_byte_equality": {
+    "figures/rd-overview.png": true,
+    "figures/cloth-plain.svg": true,
+    "figures/selection-frequency.svg": true,
+    "figures/rd-overview.svg": true,
+    "figures/dt4d-plain.svg": true,
+    "figures/dt4d-plain.png": true,
+    "figures/cloth-plain.png": true,
+    "figures/growfields-compact.png": true,
+    "figures/most-frequent-pipeline.png": true,
+    "figures/most-frequent-pipeline.svg": true,
+    "figures/growfields-compact.svg": true,
+    "figures/growfields-plain.svg": true,
+    "figures/selection-frequency.png": true,
+    "figures/growfields-plain.png": true
+  },
+  "table_and_readme_byte_equality": {
+    "README.md": true,
+    "rd-table.md": true,
+    "rd-points.csv": true,
+    "selector-choices.csv": true
+  },
+  "new_source_metadata_zip_byte_equal": true,
+  "html_equal_except_receipt_source_paths": true,
+  "manifest_input_hashes_exactly_equal": true,
+  "expected_relocated_output_hash_differences": [
+    "report.html",
+    "summary.json"
+  ],
+  "numerical_fits_run": false,
+  "source_arrays_loaded": false,
+  "note": "LF packaging version: summary and inline HTML differ only in four receipt source paths; all normalized data, tables, scientific images and bundled source metadata match exactly."
+}

@@ -1,0 +1,19 @@
+{
+  "address_space_bytes": 805306368,
+  "cpu_seconds": 0.25965099999999997,
+  "elapsed_seconds": 0.2183127859607339,
+  "errors": 0,
+  "failures": 0,
+  "modules": [
+    "test_rd_sweep",
+    "test_rd_three_report",
+    "test_matched_study",
+    "test_matched_report",
+    "test_matched_three_plot"
+  ],
+  "one_cpu": true,
+  "passed": 33,
+  "peak_individual_rss_mib": 63.578125,
+  "skipped": 0,
+  "tests": 33
+}

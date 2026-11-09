@@ -1,0 +1,23 @@
+{
+  "status": "pass",
+  "scope": "Visual inspection of all seven scientific PNG figures after final build",
+  "reviewed_png_sha256": {
+    "cloth-plain.png": "10cfb8618ab1c5288ef7f4c63b57470bcf9f107adf1f275ccd019e41998dfe3c",
+    "dt4d-plain.png": "28961e5b30c7c8bcfe6e26f6530940ea5944e60041f0a873fe815b86045d34fc",
+    "growfields-compact.png": "d455dc07af0a2519fb802ea372e9a5e1e76314206b8dae587468216210058c7f",
+    "growfields-plain.png": "b1c9a9bf4d319fa03c713b4509c11359155626fa1c0f71ca556a05fe26985e6d",
+    "most-frequent-pipeline.png": "59e58ee7a4db5d1359d3c3800441c01b26979df565985bf6820427f4c909ed2a",
+    "rd-overview.png": "469501ba328419663e5b85f0470acb0fa322c89420e689de9137bf56ce950467",
+    "selection-frequency.png": "5501f6f2ab89b6ca301a0a7c907d06ee30483210a741e634c9e1da11777117a2"
+  },
+  "checks": [
+    "All panel titles, axes, legends and pipeline stages readable",
+    "No observed overlapping or clipped labels",
+    "True-zero GrowFields lossless reference visible",
+    "Shipped mesh selector has gold star marks only",
+    "Recorded choice counts are30/30/60 and pooled mode28/60 is not called a majority",
+    "Pipeline labels authored MDZ and explicit post-decode original-time Euclidean source audit; no temporal-knot DP"
+  ],
+  "numerical_fits": false,
+  "source_arrays_loaded": false
+}

@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/review_rd_report.py", line 596, in <module>
+    main()
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/review_rd_report.py", line 535, in main
+    need(manifest['inputs'] == input_hashes, 'Public input manifest inventory/hash differs')
+  File "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/review_rd_report.py", line 61, in need
+    raise ValueError(message)
+ValueError: Public input manifest inventory/hash differs

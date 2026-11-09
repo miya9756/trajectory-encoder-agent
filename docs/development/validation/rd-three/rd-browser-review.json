@@ -1,0 +1,22 @@
+{
+  "checks": {
+    "both_rate_axes": true,
+    "decision_disclosure_rows": 60,
+    "frequency_and_pipeline_figures_visually_readable": true,
+    "growfields_plain_and_compact": true,
+    "keyboard_point_tooltip": true,
+    "legend_and_reference_filter": true,
+    "page_console_errors": 0,
+    "three_dataset_switching": true
+  },
+  "initial_locator_diagnostics": [
+    "getByLabel did not match the accessibility-named select; getByRole(combobox) succeeded",
+    "details summary exposed as generic to Playwright; exact text click succeeded"
+  ],
+  "numerical_work": false,
+  "preview_lifecycle": "Temporary test-server session ended; restarted same bounded read-only server as a detached process, verified final report in a fresh IAB tab and marked it as deliverable.",
+  "report_html_sha256": "484138b72b04f61b95ea3563d1843b1ff8828b2bc559e7a2139662ebe45545e0",
+  "status": "pass",
+  "surface": "ChatGPT in-app browser",
+  "url": "http://127.0.0.1:8774/report.html"
+}

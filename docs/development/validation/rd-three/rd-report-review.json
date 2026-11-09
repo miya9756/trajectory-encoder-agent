@@ -1,0 +1,228 @@
+{
+  "aggregate_entries": 250,
+  "all_public_csv_markdown_and_inline_html_data_match": true,
+  "applicable_mesh_source_parity": true,
+  "calibration_evidence_hash_bindings": 7,
+  "checked_manifest_outputs": 28,
+  "compact_cases": 65,
+  "complete_aggregate_entries": 250,
+  "decodes_run": false,
+  "growfields_catalogue_minima": [
+    {
+      "complete": true,
+      "complete_bytes": 214116,
+      "epsilon": 0.125,
+      "label": "Native temporal (greedy)",
+      "method": "temporal",
+      "rms_error": 0.06616501573025457,
+      "rms_percent_D0": 0.06512492163466191,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "plain"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 181534,
+      "epsilon": 0.25,
+      "label": "Native temporal (greedy)",
+      "method": "temporal",
+      "rms_error": 0.135303516144664,
+      "rms_percent_D0": 0.13317658567088128,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "plain"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 141180,
+      "epsilon": 0.5,
+      "label": "HRTC",
+      "method": "hrtc",
+      "rms_error": 0.24940906633828072,
+      "rms_percent_D0": 0.2454884310233388,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "plain"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 106877,
+      "epsilon": 1.0,
+      "label": "HRTC",
+      "method": "hrtc",
+      "rms_error": 0.4900703459115203,
+      "rms_percent_D0": 0.4823665878517373,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "plain"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 81310,
+      "epsilon": 2.0,
+      "label": "HRTC",
+      "method": "hrtc",
+      "rms_error": 0.953403131352075,
+      "rms_percent_D0": 0.938415921620552,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "plain"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 185849,
+      "epsilon": 0.125,
+      "label": "Native grouped motion",
+      "method": "grouped-motion",
+      "rms_error": 0.06616501573025457,
+      "rms_percent_D0": 0.06512492163466191,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "compact"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 157607,
+      "epsilon": 0.25,
+      "label": "Native grouped motion",
+      "method": "grouped-motion",
+      "rms_error": 0.135303516144664,
+      "rms_percent_D0": 0.13317658567088128,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "compact"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 129747,
+      "epsilon": 0.5,
+      "label": "Native grouped motion",
+      "method": "grouped-motion",
+      "rms_error": 0.26675122005713614,
+      "rms_percent_D0": 0.2625579713151624,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "compact"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 101657,
+      "epsilon": 1.0,
+      "label": "HRTC",
+      "method": "hrtc",
+      "rms_error": 0.4900703459115203,
+      "rms_percent_D0": 0.4823665878517373,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "compact"
+    },
+    {
+      "complete": true,
+      "complete_bytes": 77130,
+      "epsilon": 2.0,
+      "label": "HRTC",
+      "method": "hrtc",
+      "rms_error": 0.953403131352075,
+      "rms_percent_D0": 0.938415921620552,
+      "role": "Post-hoc measured catalogue minimum; not a deployed thirteen-way selector",
+      "transport": "compact"
+    }
+  ],
+  "growfields_true_zero_lossless_entries": 10,
+  "input_hashes": {
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three/source-manifest.json": "36f197c90c7468f3c0041f679e32440764b36d6618f45a2fb01667a5dc6ba933",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/parity.json": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/runtime-parity.json": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031"
+  },
+  "max_individual_process_rss_mib": 323.49609375,
+  "metadata_and_source_zips_inspected": true,
+  "new_cases": 353,
+  "numerical_archives_opened": false,
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "old_mesh_first_packet_cases": 432,
+  "original_data_dependency_hash_bindings": 61,
+  "original_recorded_runtime_equal": true,
+  "original_source_arrays_or_author_binary_files_opened": false,
+  "plain_cases": 785,
+  "public_output_hashes": {
+    "README.md": "d602f150026511690dff6a03449cbaeb1e30995b50c5a0266c18b21542ee6480",
+    "evidence/baseline-source-metadata.zip": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+    "evidence/cloth-complete-review.json": "bad920f31d3983b95a3e485e7e11c8dd32c356a73e32bf831504470bcfc3bde9",
+    "evidence/dt4d-complete-review.json": "f621834b4e1b684c387bd17fc68e9e23e5593f5554be4d411b731659722c1c83",
+    "evidence/growfields-anchor.json": "e277c49723ead0c2c6286aeb1bfb2696c981dc7be8254f1e45a50e9386619e6f",
+    "evidence/growfields-complete-review.json": "99e733511affd7658b3e74a80059c2937630ded7deb1203e7e69a85d8b1078d6",
+    "evidence/new-source-metadata.zip": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+    "evidence/runtime-parity.json": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+    "evidence/source-parity.json": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+    "figures/cloth-plain.png": "10cfb8618ab1c5288ef7f4c63b57470bcf9f107adf1f275ccd019e41998dfe3c",
+    "figures/cloth-plain.svg": "d59e7d03e29eb01577a740fc40a291ad3e4ba73ab0e347a92eaec7aa47562b4c",
+    "figures/dt4d-plain.png": "28961e5b30c7c8bcfe6e26f6530940ea5944e60041f0a873fe815b86045d34fc",
+    "figures/dt4d-plain.svg": "033cf280f128dd0f461ec38538b1ef0d217df86b18662af40c9cfdc05077d5a2",
+    "figures/growfields-compact.png": "d455dc07af0a2519fb802ea372e9a5e1e76314206b8dae587468216210058c7f",
+    "figures/growfields-compact.svg": "33c74d678b8cfa3e565dbb21f188af9a40cee7c91aa38519df14064df1ce9bdb",
+    "figures/growfields-plain.png": "b1c9a9bf4d319fa03c713b4509c11359155626fa1c0f71ca556a05fe26985e6d",
+    "figures/growfields-plain.svg": "5a5ed9d1b94a4cffe7f13d5324e00c2d2ccd5accb8fe48c491fad47cc9fd2ede",
+    "figures/most-frequent-pipeline.png": "59e58ee7a4db5d1359d3c3800441c01b26979df565985bf6820427f4c909ed2a",
+    "figures/most-frequent-pipeline.svg": "5ff324fbf319363f2fda4430ca11c7b22ca5383b62143eb5414c54a3cd164180",
+    "figures/rd-overview.png": "469501ba328419663e5b85f0470acb0fa322c89420e689de9137bf56ce950467",
+    "figures/rd-overview.svg": "8177473eabab13d0db4d53b8ad2bfdb5f744d45c72d8cf55b4c75a6e6094a0b5",
+    "figures/selection-frequency.png": "5501f6f2ab89b6ca301a0a7c907d06ee30483210a741e634c9e1da11777117a2",
+    "figures/selection-frequency.svg": "fa890b6ba895cfe1de523662f868f2924b2d851fbc5828d574465f39e3a166c9",
+    "rd-points.csv": "e595a27a446e08c3febd9555bbd40dff827b1643235cf0cf7cf7bb6929ec7eef",
+    "rd-table.md": "5ebebda77a8685c0cfddbfa16f83d86c85c187a9274ba722cfec0fe7a6f8ecb0",
+    "report.html": "484138b72b04f61b95ea3563d1843b1ff8828b2bc559e7a2139662ebe45545e0",
+    "selector-choices.csv": "c5280adb74e96a7868c0a6eec0c6fa3cf0a5d5a6c3d5cdcbeac8d5d003f04162",
+    "summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062"
+  },
+  "review_seconds": 0.291596092749387,
+  "schema": 1,
+  "scope": "Independent public finite-grid RD aggregation, selection, provenance and displayed-data audit",
+  "selector_decisions": 60,
+  "selector_groups": {
+    "cloth": {
+      "accepted_decisions": 30,
+      "counts": {
+        "MDZ": 0,
+        "combined": 12,
+        "failed": 0,
+        "model": 10,
+        "ordering": 8
+      },
+      "decisions": 30,
+      "most_frequent": "combined",
+      "most_frequent_count": 12,
+      "most_frequent_percent": 40.0,
+      "strict_majority": false
+    },
+    "dt4d": {
+      "accepted_decisions": 30,
+      "counts": {
+        "MDZ": 10,
+        "combined": 0,
+        "failed": 0,
+        "model": 0,
+        "ordering": 20
+      },
+      "decisions": 30,
+      "most_frequent": "ordering",
+      "most_frequent_count": 20,
+      "most_frequent_percent": 66.66666666666667,
+      "strict_majority": true
+    },
+    "pooled-mesh": {
+      "accepted_decisions": 60,
+      "counts": {
+        "MDZ": 10,
+        "combined": 12,
+        "failed": 0,
+        "model": 10,
+        "ordering": 28
+      },
+      "decisions": 60,
+      "most_frequent": "ordering",
+      "most_frequent_count": 28,
+      "most_frequent_percent": 46.666666666666664,
+      "strict_majority": false
+    }
+  },
+  "source_arrays_loaded": false,
+  "source_exceptions": [
+    "benchmarks/growfields_study.py",
+    "trajectory_codec/temporal_lp.py",
+    "trajectory_common/capabilities.py"
+  ],
+  "status": "pass",
+  "transport_cases": 850
+}

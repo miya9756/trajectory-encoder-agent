@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "returncode": 0,
+  "elapsed_seconds": 0.163486170116812,
+  "max_child_rss_mib": 56.734375,
+  "cpu_affinity": [
+    0
+  ],
+  "address_space_mib": 512,
+  "node_max_old_space_mib": 48,
+  "cpu_limit_seconds": 10,
+  "stdout": "{\"status\":\"pass\",\"report_sha256\":\"484138b72b04f61b95ea3563d1843b1ff8828b2bc559e7a2139662ebe45545e0\",\"states\":[\"GrowFields plain\",\"GrowFields compact\",\"GrowFields compact MB\",\"Cloth plain\",\"Cloth author cores plus shipped\",\"Cloth all methods restored\",\"Cloth method checkbox\",\"DeformingThings4D plain\"],\"mesh_decision_rows\":60,\"grow_minimum_rows\":10,\"true_zero_lossless_markers\":5,\"network_script_or_image_dependencies\":0,\"dom\":\"minimal deterministic DOM; actual report JavaScript; not a browser-layout test\"}\n",
+  "stderr": "Warning: disabling flag --expose_wasm due to conflicting flags\n"
+}

@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "receipt": "validation/parity.json",
+  "source_files_equal": 81,
+  "changed_files": [
+    "benchmarks/growfields_study.py",
+    "trajectory_codec/temporal_lp.py",
+    "trajectory_common/capabilities.py"
+  ],
+  "input_dependencies": 61,
+  "calibration_files": 7,
+  "packing_expressions": 5,
+  "elapsed_seconds": 0.2201355379074812
+}

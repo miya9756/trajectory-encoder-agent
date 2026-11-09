@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "returncode": 0,
+  "elapsed_seconds": 5.930410843808204,
+  "max_child_rss_mib": 174.34375,
+  "cpu_affinity": [
+    0
+  ],
+  "child_address_space_mib": 512,
+  "child_cpu_limit_seconds": 90,
+  "wall_limit_seconds": 120,
+  "stdout": "{\"aggregate_points\": 250, \"all_compact_complete\": true, \"all_plain_complete\": true, \"mesh_selector_decisions\": 60, \"most_frequent\": {\"accepted_decisions\": 60, \"counts\": {\"MDZ\": 10, \"combined\": 12, \"failed\": 0, \"model\": 10, \"ordering\": 28}, \"decisions\": 60, \"most_frequent\": \"ordering\", \"most_frequent_count\": 28, \"most_frequent_percent\": 46.666666666666664, \"strict_majority\": false}, \"output_dir\": \"/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/product/docs/benchmarks/rd-three\", \"status\": \"complete\"}\n",
+  "stderr": ""
+}

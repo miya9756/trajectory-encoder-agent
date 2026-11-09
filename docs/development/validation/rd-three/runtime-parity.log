@@ -1,0 +1,29 @@
+{
+  "status": "pass",
+  "receipt": "validation/runtime-parity.json",
+  "current": {
+    "python": "3.11.5",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "machine": "x86_64",
+    "cpu_model": "Intel(R) Core(TM) i9-14900K",
+    "affinity": [
+      0
+    ],
+    "thread_environment": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_THREAD_LIMIT": "1",
+      "NUMBA_THREADING_LAYER": null
+    },
+    "runtime_versions": {
+      "numpy": "1.24.3",
+      "scipy": "1.11.1",
+      "numba": "0.64.0",
+      "zstandard": "0.23.0",
+      "threadpoolctl": "3.5.0"
+    }
+  }
+}

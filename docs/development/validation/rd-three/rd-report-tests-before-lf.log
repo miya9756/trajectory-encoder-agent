@@ -1,0 +1,14 @@
+test_catalogue_minimum_needs_all_methods_and_uses_fixed_tie_order (test_rd_three_report.RDReportContracts.test_catalogue_minimum_needs_all_methods_and_uses_fixed_tie_order) ... ok
+test_compact_can_survive_a_normal_plain_decode_failure (test_rd_three_report.RDReportContracts.test_compact_can_survive_a_normal_plain_decode_failure) ... ok
+test_lossless_zero_is_not_offset (test_rd_three_report.RDReportContracts.test_lossless_zero_is_not_offset) ... ok
+test_missing_bound_breaks_curve_without_sorting_actual_distortion (test_rd_three_report.RDReportContracts.test_missing_bound_breaks_curve_without_sorting_actual_distortion) ... ok
+test_observation_weighted_normalization_and_complete_rate (test_rd_three_report.RDReportContracts.test_observation_weighted_normalization_and_complete_rate) ... ok
+test_old_three_repetitions_do_not_make_three_selection_votes (test_rd_three_report.RDReportContracts.test_old_three_repetitions_do_not_make_three_selection_votes) ... ok
+test_one_failed_field_prevents_partial_aggregate_credit (test_rd_three_report.RDReportContracts.test_one_failed_field_prevents_partial_aggregate_credit) ... ok
+test_passing_resource_receipt_requires_known_bounded_final_usage (test_rd_three_report.RDReportContracts.test_passing_resource_receipt_requires_known_bounded_final_usage) ... ok
+test_selector_uses_recorded_stable_tie_not_recomputed_label (test_rd_three_report.RDReportContracts.test_selector_uses_recorded_stable_tie_not_recomputed_label) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.007s
+
+OK

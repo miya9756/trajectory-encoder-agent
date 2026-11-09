@@ -1,0 +1,176 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="957.24pt" height="223.488pt" viewBox="0 0 957.24 223.488" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.7.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 223.488
+L 957.24 223.488
+L 957.24 0
+L 0 0
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 30.771 152.18352
+L 164.65428 152.18352
+Q 188.22528 152.18352 188.22528 147.96612
+L 188.22528 97.35732
+Q 188.22528 93.13992 164.65428 93.13992
+L 30.771 93.13992
+Q 7.2 93.13992 7.2 97.35732
+L 7.2 147.96612
+Q 7.2 152.18352 30.771 152.18352
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #f1f4f7; stroke: #71929a; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 184.56602 122.66172
+Q 187.753087 122.66172 189.822119 122.66172
+" clip-path="url(#pcb99a5c34e)" style="fill: none; stroke: #50717b; stroke-linecap: round"/>
+    <path d="M 185.422119 120.46172
+L 189.822119 122.66172
+L 185.422119 124.86172
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #50717b; stroke: #50717b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 218.39616 152.18352
+L 352.27944 152.18352
+Q 375.85044 152.18352 375.85044 147.96612
+L 375.85044 97.35732
+Q 375.85044 93.13992 352.27944 93.13992
+L 218.39616 93.13992
+Q 194.82516 93.13992 194.82516 97.35732
+L 194.82516 147.96612
+Q 194.82516 152.18352 218.39616 152.18352
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #edf6f5; stroke: #71929a; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 372.19118 122.66172
+Q 375.378247 122.66172 377.447279 122.66172
+" clip-path="url(#pcb99a5c34e)" style="fill: none; stroke: #50717b; stroke-linecap: round"/>
+    <path d="M 373.047279 120.46172
+L 377.447279 122.66172
+L 373.047279 124.86172
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #50717b; stroke: #50717b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 406.02132 152.18352
+L 539.9046 152.18352
+Q 563.4756 152.18352 563.4756 147.96612
+L 563.4756 97.35732
+Q 563.4756 93.13992 539.9046 93.13992
+L 406.02132 93.13992
+Q 382.45032 93.13992 382.45032 97.35732
+L 382.45032 147.96612
+Q 382.45032 152.18352 406.02132 152.18352
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #edf6f5; stroke: #71929a; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 559.81634 122.66172
+Q 563.003407 122.66172 565.072439 122.66172
+" clip-path="url(#pcb99a5c34e)" style="fill: none; stroke: #50717b; stroke-linecap: round"/>
+    <path d="M 560.672439 120.46172
+L 565.072439 122.66172
+L 560.672439 124.86172
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #50717b; stroke: #50717b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 593.64648 152.18352
+L 727.52976 152.18352
+Q 751.10076 152.18352 751.10076 147.96612
+L 751.10076 97.35732
+Q 751.10076 93.13992 727.52976 93.13992
+L 593.64648 93.13992
+Q 570.07548 93.13992 570.07548 97.35732
+L 570.07548 147.96612
+Q 570.07548 152.18352 593.64648 152.18352
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #f1f4f7; stroke: #71929a; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 747.4415 122.66172
+Q 750.628567 122.66172 752.697599 122.66172
+" clip-path="url(#pcb99a5c34e)" style="fill: none; stroke: #50717b; stroke-linecap: round"/>
+    <path d="M 748.297599 120.46172
+L 752.697599 122.66172
+L 748.297599 124.86172
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #50717b; stroke: #50717b; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 781.27164 152.18352
+L 915.15492 152.18352
+Q 938.72592 152.18352 938.72592 147.96612
+L 938.72592 97.35732
+Q 938.72592 93.13992 915.15492 93.13992
+L 781.27164 93.13992
+Q 757.70064 93.13992 757.70064 97.35732
+L 757.70064 147.96612
+Q 757.70064 152.18352 781.27164 152.18352
+z
+" clip-path="url(#pcb99a5c34e)" style="fill: #f1f4f7; stroke: #71929a; stroke-width: 1.1; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(65.101117 119.680212)">Original XYZ</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(49.382288 131.437915)">vertex trajectories</text>
+   </g>
+   <g id="text_2">
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(227.828152 119.680212)">Lossless Morton order</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(244.950534 131.437915)">from initial XYZ</text>
+   </g>
+   <g id="text_3">
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(413.468155 113.801361)">Authored MDZ adp-full</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(426.810538 125.559064)">predict / quantize</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(438.323624 137.316767)">entropy code</text>
+   </g>
+   <g id="text_4">
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(606.746089 119.680212)">Store MDZ stream +</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(590.572807 131.437915)">permutation / clock / faces</text>
+   </g>
+   <g id="text_5">
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(809.082733 119.680212)">MDZ decode +</text>
+    <text style="font: 10.5px 'DejaVu Sans'" transform="translate(798.380116 131.437915)">restore original IDs</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #415865; font: 10px 'DejaVu Sans'; text-anchor: middle" x="478.62" y="180.86184" transform="rotate(-0 478.62 180.86184)">Returned branch after bounded four-candidate search: source-audit potential winners, then select the smallest accepted complete packet.</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #415865; font: 10px 'DejaVu Sans'; text-anchor: middle" x="478.62" y="201.10536" transform="rotate(-0 478.62 201.10536)">After source-free decoding, encoder acceptance checks source-dtype Euclidean L2 error ≤ ε at every original observed time. No temporal-knot DP.</text>
+   </g>
+  </g>
+  <g id="text_8">
+   <text style="font: 700 16px 'DejaVu Sans'; text-anchor: start" x="21.78" y="19.3575" transform="rotate(-0 21.78 19.3575)">Most frequent measured mesh pipeline: Morton + MDZ</text>
+  </g>
+  <g id="text_9">
+   <text style="fill: #415865; font: 10px 'DejaVu Sans'; text-anchor: start" x="21.78" y="33.336" transform="rotate(-0 21.78 33.336)">28/60 field × ceiling choices (46.7%). This grid frequency is not a universal best-pipeline claim.</text>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pcb99a5c34e">
+   <rect x="7.2" y="47.592" width="942.84" height="168.696"/>
+  </clipPath>
+ </defs>
+</svg>

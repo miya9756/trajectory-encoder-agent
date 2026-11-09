@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "corpus": "dt4d",
+  "cases": 144,
+  "worker_phases": 288,
+  "verified_packet_hashes": 144,
+  "selector_votes": {
+    "ordering": 8,
+    "MDZ": 4
+  },
+  "study_disk_bytes": 119091219,
+  "max_individual_process_rss_mib": 323.26171875,
+  "review_elapsed_seconds": 0.21871776226907969
+}

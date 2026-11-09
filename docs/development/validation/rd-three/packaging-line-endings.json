@@ -1,0 +1,10 @@
+{
+  "stage": "precommit whitespace check",
+  "status": "stopped before commit",
+  "issues": [
+    "CSV default CRLF line endings flagged by git diff --check",
+    "extra blank line at end of report builder"
+  ],
+  "action": "Set deterministic LF CSV lineterminators, trim final blank line; regenerate presentation/provenance only, no fitting rerun",
+  "original_manifest_sha": "8598d6acfdb7db2cf19a3b34c5dba2e5191bf001fd8116a77d012314a33d5813"
+}

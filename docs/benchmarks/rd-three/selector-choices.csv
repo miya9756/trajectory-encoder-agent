@@ -1,0 +1,61 @@
+dataset,sample_id,epsilon,epsilon_ratio,cohort,encode_repeats,complete_bytes,selected_label,selected_pipeline,profile,model_storage,repeated_choice_labels,choice_stable_across_encode_repeats
+cloth,garment_anim_all__sim_00023,0.00010652317037513866,0.0001,"mesh baseline: first witness, 3 encodes",3,1010427,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,garment_anim_all__sim_00023,0.0005326158518756933,0.0005,"mesh baseline: first witness, 3 encodes",3,610747,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,garment_anim_all__sim_00023,0.0010652317037513866,0.001,"mesh baseline: first witness, 3 encodes",3,474599,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,garment_anim_all__sim_00022,9.393959857337943e-05,0.0001,"mesh baseline: first witness, 3 encodes",3,658170,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,garment_anim_all__sim_00022,0.00046969799286689714,0.0005,"mesh baseline: first witness, 3 encodes",3,410584,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,garment_anim_all__sim_00022,0.0009393959857337943,0.001,"mesh baseline: first witness, 3 encodes",3,331921,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,grasp_all_case1__sim_00437,0.0001080045408433549,0.0001,"mesh baseline: first witness, 3 encodes",3,1757863,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+cloth,grasp_all_case1__sim_00437,0.0005400227042167744,0.0005,"mesh baseline: first witness, 3 encodes",3,1036643,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+cloth,grasp_all_case1__sim_00437,0.0010800454084335489,0.001,"mesh baseline: first witness, 3 encodes",3,790645,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+cloth,grasp_all_case1__sim_00855,0.00010517945929625792,0.0001,"mesh baseline: first witness, 3 encodes",3,914135,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,"['combined', 'combined', 'combined']",True
+cloth,grasp_all_case1__sim_00855,0.0005258972964812896,0.0005,"mesh baseline: first witness, 3 encodes",3,528333,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+cloth,grasp_all_case1__sim_00855,0.0010517945929625792,0.001,"mesh baseline: first witness, 3 encodes",3,403530,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+cloth,collision_all_static_1k__sim_00759,0.0001414213562373095,0.0001,"mesh baseline: first witness, 3 encodes",3,425042,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,collision_all_static_1k__sim_00759,0.0007071067811865476,0.0005,"mesh baseline: first witness, 3 encodes",3,228867,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,collision_all_static_1k__sim_00759,0.0014142135623730952,0.001,"mesh baseline: first witness, 3 encodes",3,177765,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,collision_all_static_1k__sim_00204,0.0001414213562373095,0.0001,"mesh baseline: first witness, 3 encodes",3,914760,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,collision_all_static_1k__sim_00204,0.0007071067811865476,0.0005,"mesh baseline: first witness, 3 encodes",3,532503,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,collision_all_static_1k__sim_00204,0.0014142135623730952,0.001,"mesh baseline: first witness, 3 encodes",3,433340,model,Lattice + MDZ,lattice,auto-bitplanes,"['model', 'model', 'model']",True
+cloth,garment_anim_all__sim_00023,0.00021304634075027733,0.0002,RD extension: 1 encode,1,830280,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,['combined'],True
+cloth,garment_anim_all__sim_00023,0.0007989237778135399,0.00075,RD extension: 1 encode,1,527723,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,['combined'],True
+cloth,garment_anim_all__sim_00022,0.00018787919714675886,0.0002,RD extension: 1 encode,1,540662,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,['combined'],True
+cloth,garment_anim_all__sim_00022,0.0007045469893003457,0.00075,RD extension: 1 encode,1,362074,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,['combined'],True
+cloth,grasp_all_case1__sim_00437,0.0002160090816867098,0.0002,RD extension: 1 encode,1,1422670,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+cloth,grasp_all_case1__sim_00437,0.0008100340563251617,0.00075,RD extension: 1 encode,1,882092,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+cloth,grasp_all_case1__sim_00855,0.00021035891859251584,0.0002,RD extension: 1 encode,1,744375,combined,Morton + lattice + MDZ,morton-lattice,auto-bitplanes,['combined'],True
+cloth,grasp_all_case1__sim_00855,0.0007888459447219344,0.00075,RD extension: 1 encode,1,451143,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+cloth,collision_all_static_1k__sim_00759,0.000282842712474619,0.0002,RD extension: 1 encode,1,328315,model,Lattice + MDZ,lattice,auto-bitplanes,['model'],True
+cloth,collision_all_static_1k__sim_00759,0.0010606601717798214,0.00075,RD extension: 1 encode,1,196792,model,Lattice + MDZ,lattice,auto-bitplanes,['model'],True
+cloth,collision_all_static_1k__sim_00204,0.000282842712474619,0.0002,RD extension: 1 encode,1,719973,model,Lattice + MDZ,lattice,auto-bitplanes,['model'],True
+cloth,collision_all_static_1k__sim_00204,0.0010606601717798214,0.00075,RD extension: 1 encode,1,472060,model,Lattice + MDZ,lattice,auto-bitplanes,['model'],True
+dt4d,elephantLN0_act1,0.0008545998103363868,0.0001,"mesh baseline: first witness, 3 encodes",3,645428,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,elephantLN0_act1,0.004272999051681934,0.0005,"mesh baseline: first witness, 3 encodes",3,400887,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,elephantLN0_act1,0.008545998103363869,0.001,"mesh baseline: first witness, 3 encodes",3,323947,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,foxXAT_Lie,5.713347973956606e-05,0.0001,"mesh baseline: first witness, 3 encodes",3,565657,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,foxXAT_Lie,0.0002856673986978303,0.0005,"mesh baseline: first witness, 3 encodes",3,372941,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,foxXAT_Lie,0.0005713347973956606,0.001,"mesh baseline: first witness, 3 encodes",3,317053,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,zebraBM_eat,0.0003368036123527669,0.0001,"mesh baseline: first witness, 3 encodes",3,184338,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,zebraBM_eat,0.0016840180617638345,0.0005,"mesh baseline: first witness, 3 encodes",3,132219,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,zebraBM_eat,0.003368036123527669,0.001,"mesh baseline: first witness, 3 encodes",3,118866,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,AJ_Snatch,0.00016757873204604578,0.0001,"mesh baseline: first witness, 3 encodes",3,964153,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,AJ_Snatch,0.0008378936602302288,0.0005,"mesh baseline: first witness, 3 encodes",3,639290,MDZ,Direct MDZ,adp-full,auto-bitplanes,"['MDZ', 'MDZ', 'MDZ']",True
+dt4d,AJ_Snatch,0.0016757873204604576,0.001,"mesh baseline: first witness, 3 encodes",3,517205,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,TY_OneHandClubCombo,0.00023536100481962784,0.0001,"mesh baseline: first witness, 3 encodes",3,706257,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,TY_OneHandClubCombo,0.0011768050240981392,0.0005,"mesh baseline: first witness, 3 encodes",3,450038,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,TY_OneHandClubCombo,0.0023536100481962785,0.001,"mesh baseline: first witness, 3 encodes",3,351537,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,arissa_Standing1HMagicAttack03,0.0002253098485493075,0.0001,"mesh baseline: first witness, 3 encodes",3,595481,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,arissa_Standing1HMagicAttack03,0.0011265492427465374,0.0005,"mesh baseline: first witness, 3 encodes",3,364969,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,arissa_Standing1HMagicAttack03,0.002253098485493075,0.001,"mesh baseline: first witness, 3 encodes",3,298936,ordering,Morton + MDZ,morton,auto-bitplanes,"['ordering', 'ordering', 'ordering']",True
+dt4d,elephantLN0_act1,0.0017091996206727736,0.0002,RD extension: 1 encode,1,536651,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,elephantLN0_act1,0.006409498577522901,0.00075,RD extension: 1 encode,1,352638,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,foxXAT_Lie,0.00011426695947913213,0.0002,RD extension: 1 encode,1,474351,MDZ,Direct MDZ,adp-full,auto-bitplanes,['MDZ'],True
+dt4d,foxXAT_Lie,0.0004285010980467455,0.00075,RD extension: 1 encode,1,331451,MDZ,Direct MDZ,adp-full,auto-bitplanes,['MDZ'],True
+dt4d,zebraBM_eat,0.0006736072247055338,0.0002,RD extension: 1 encode,1,158904,MDZ,Direct MDZ,adp-full,auto-bitplanes,['MDZ'],True
+dt4d,zebraBM_eat,0.002526027092645752,0.00075,RD extension: 1 encode,1,123005,MDZ,Direct MDZ,adp-full,auto-bitplanes,['MDZ'],True
+dt4d,AJ_Snatch,0.00033515746409209157,0.0002,RD extension: 1 encode,1,776337,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,AJ_Snatch,0.0012568404903453433,0.00075,RD extension: 1 encode,1,574361,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,TY_OneHandClubCombo,0.00047072200963925567,0.0002,RD extension: 1 encode,1,591034,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,TY_OneHandClubCombo,0.0017652075361472089,0.00075,RD extension: 1 encode,1,388860,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,arissa_Standing1HMagicAttack03,0.000450619697098615,0.0002,RD extension: 1 encode,1,490050,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True
+dt4d,arissa_Standing1HMagicAttack03,0.0016898238641198061,0.00075,RD extension: 1 encode,1,323786,ordering,Morton + MDZ,morton,auto-bitplanes,['ordering'],True

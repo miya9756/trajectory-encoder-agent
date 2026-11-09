@@ -1,0 +1,4468 @@
+{
+  "anchor_rows": [
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/052-affine-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/052-affine-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "d18fba3ca898f531887e0a97e3bed6c598dfb9353feb89879dc9c77bb9e85171",
+        "complete_bytes": 168717,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.058114693965762854,
+            "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+          },
+          {
+            "decode_seconds": 0.05802259175106883,
+            "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+          },
+          {
+            "decode_seconds": 0.0574281420558691,
+            "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.058114693965762854,
+          "median": 0.05802259175106883,
+          "minimum": 0.0574281420558691,
+          "samples": [
+            0.058114693965762854,
+            0.05802259175106883,
+            0.0574281420558691
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+        "decoding": {
+          "archive_sha256": "d18fba3ca898f531887e0a97e3bed6c598dfb9353feb89879dc9c77bb9e85171",
+          "complete_bytes": 168717,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.058114693965762854,
+              "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+            },
+            {
+              "decode_seconds": 0.05802259175106883,
+              "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+            },
+            {
+              "decode_seconds": 0.0574281420558691,
+              "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.058114693965762854,
+            "median": 0.05802259175106883,
+            "minimum": 0.0574281420558691,
+            "samples": [
+              0.058114693965762854,
+              0.05802259175106883,
+              0.0574281420558691
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4749743197268373,
+            "p99_error": 0.4567236077997018,
+            "passed": true,
+            "rms_error": 0.25129469137109306,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+          "warmup_seconds": 0.05852558510378003
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/052-affine-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "d18fba3ca898f531887e0a97e3bed6c598dfb9353feb89879dc9c77bb9e85171",
+          "complete_bytes": 168717,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0006521660834550858,
+            "median": 0.0006521660834550858,
+            "minimum": 0.0006521660834550858,
+            "samples": [
+              0.0006521660834550858
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4749743197268373,
+          "p99_error": 0.4567236077997018,
+          "passed": true,
+          "rms_error": 0.25129469137109306,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+        "warmup_seconds": 0.05852558510378003,
+        "wrapper_seconds": {
+          "maximum": 0.0006521660834550858,
+          "median": 0.0006521660834550858,
+          "minimum": 0.0006521660834550858,
+          "samples": [
+            0.0006521660834550858
+          ]
+        }
+      },
+      "complete_bytes": 184296,
+      "decode_process": {
+        "cpu_seconds": 1.094336,
+        "elapsed_seconds": 1.038176329806447,
+        "max_individual_process_rss_mib": 218.14453125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.2195007000118494,
+        "setup_seconds": 0.04655737290158868,
+        "status": "pass",
+        "trial_id": "053-affine-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.36215570010244846
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.05863365298137069,
+          "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+        },
+        {
+          "decode_seconds": 0.05753263318911195,
+          "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+        },
+        {
+          "decode_seconds": 0.05764666898176074,
+          "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.05863365298137069,
+        "median": 0.05764666898176074,
+        "minimum": 0.05753263318911195,
+        "samples": [
+          0.05863365298137069,
+          0.05753263318911195,
+          0.05764666898176074
+        ]
+      },
+      "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "encode_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+      "encode_process": {
+        "cpu_seconds": 2.421592,
+        "elapsed_seconds": 2.3706781938672066,
+        "max_individual_process_rss_mib": 223.88671875,
+        "process_returncode": 0,
+        "process_wall_seconds": 2.520708288066089,
+        "setup_seconds": 0.046378342900425196,
+        "status": "pass",
+        "trial_id": "052-affine-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.433365,
+            "max_individual_process_rss_mib": 191.06640625,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5173099432140589
+        },
+        "warmup_seconds": 0.5173369338735938
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "c16be15955cb8930467bbe0ce198619e1ceb82e79de1d65d0441da121be9f43f",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4749743197268373,
+            "p99_error": 0.4567236077997018,
+            "passed": true,
+            "rms_error": 0.25129469137109306,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 184296,
+          "selected_label": null,
+          "verified_encode_seconds": 1.7559512229636312
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 1.7559512229636312,
+        "median": 1.7559512229636312,
+        "minimum": 1.7559512229636312,
+        "samples": [
+          1.7559512229636312
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4749743197268373,
+        "p99_error": 0.4567236077997018,
+        "passed": true,
+        "rms_error": 0.25129469137109306,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "affine",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4749743197268373,
+          "p99_error": 0.4567236077997018,
+          "passed": true,
+          "rms_error": 0.25129469137109306,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 184296,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "affine-field",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 177277
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "8377ba01ee2b8c165eeffce371e2451860ea5980a84c13b42ef1bc0398a3dd89"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/054-rigid-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/054-rigid-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "ca63ff6de33f9d806f644d79b87837a0f5ab739d9ae2cad95a5d18c38b7238d7",
+        "complete_bytes": 162166,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.09599850885570049,
+            "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+          },
+          {
+            "decode_seconds": 0.0953052737750113,
+            "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+          },
+          {
+            "decode_seconds": 0.0949690961278975,
+            "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.09599850885570049,
+          "median": 0.0953052737750113,
+          "minimum": 0.0949690961278975,
+          "samples": [
+            0.09599850885570049,
+            0.0953052737750113,
+            0.0949690961278975
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+        "decoding": {
+          "archive_sha256": "ca63ff6de33f9d806f644d79b87837a0f5ab739d9ae2cad95a5d18c38b7238d7",
+          "complete_bytes": 162166,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.09599850885570049,
+              "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+            },
+            {
+              "decode_seconds": 0.0953052737750113,
+              "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+            },
+            {
+              "decode_seconds": 0.0949690961278975,
+              "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.09599850885570049,
+            "median": 0.0953052737750113,
+            "minimum": 0.0949690961278975,
+            "samples": [
+              0.09599850885570049,
+              0.0953052737750113,
+              0.0949690961278975
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4749879507802678,
+            "p99_error": 0.4553846778965184,
+            "passed": true,
+            "rms_error": 0.24814904335147742,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+          "warmup_seconds": 0.4163456526584923
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/054-rigid-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "ca63ff6de33f9d806f644d79b87837a0f5ab739d9ae2cad95a5d18c38b7238d7",
+          "complete_bytes": 162166,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0007238080725073814,
+            "median": 0.0007238080725073814,
+            "minimum": 0.0007238080725073814,
+            "samples": [
+              0.0007238080725073814
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4749879507802678,
+          "p99_error": 0.4553846778965184,
+          "passed": true,
+          "rms_error": 0.24814904335147742,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+        "warmup_seconds": 0.4163456526584923,
+        "wrapper_seconds": {
+          "maximum": 0.0007238080725073814,
+          "median": 0.0007238080725073814,
+          "minimum": 0.0007238080725073814,
+          "samples": [
+            0.0007238080725073814
+          ]
+        }
+      },
+      "complete_bytes": 193350,
+      "decode_process": {
+        "cpu_seconds": 1.4102149999999998,
+        "elapsed_seconds": 1.3546583950519562,
+        "max_individual_process_rss_mib": 219.01171875,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.5200310363434255,
+        "setup_seconds": 0.047190926037728786,
+        "status": "pass",
+        "trial_id": "055-rigid-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.09562604827806354
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.09497781284153461,
+          "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+        },
+        {
+          "decode_seconds": 0.0951095619238913,
+          "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+        },
+        {
+          "decode_seconds": 0.09432967891916633,
+          "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.0951095619238913,
+        "median": 0.09497781284153461,
+        "minimum": 0.09432967891916633,
+        "samples": [
+          0.09497781284153461,
+          0.0951095619238913,
+          0.09432967891916633
+        ]
+      },
+      "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "encode_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+      "encode_process": {
+        "cpu_seconds": 12.015296,
+        "elapsed_seconds": 11.971124486997724,
+        "max_individual_process_rss_mib": 226.6171875,
+        "process_returncode": 0,
+        "process_wall_seconds": 12.139567902777344,
+        "setup_seconds": 0.04664657637476921,
+        "status": "pass",
+        "trial_id": "054-rigid-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43199000000000004,
+            "max_individual_process_rss_mib": 191.2734375,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5173050439916551
+        },
+        "warmup_seconds": 0.5173355219885707
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "c11d7c58dd8ec4bd56a3ee6789536fb196ab94a71980bfd6c5fab20355ad6f05",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4749879507802678,
+            "p99_error": 0.4553846778965184,
+            "passed": true,
+            "rms_error": 0.24814904335147742,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 193350,
+          "selected_label": null,
+          "verified_encode_seconds": 11.356155707035214
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 11.356155707035214,
+        "median": 11.356155707035214,
+        "minimum": 11.356155707035214,
+        "samples": [
+          11.356155707035214
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4749879507802678,
+        "p99_error": 0.4553846778965184,
+        "passed": true,
+        "rms_error": 0.24814904335147742,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "rigid",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4749879507802678,
+          "p99_error": 0.4553846778965184,
+          "passed": true,
+          "rms_error": 0.24814904335147742,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 193350,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "rigid-groups",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 186331
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "a19caaf304724e7763db4a81e710789719b08edbb501fd5501b8fbacdec7e4d4"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/056-mdz-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/056-mdz-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "12a670c80316c61666d3a57327af2f50b5923c512eadaa89b42e0de739a448c7",
+        "complete_bytes": 149089,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.21296080574393272,
+            "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+          },
+          {
+            "decode_seconds": 0.2275019190274179,
+            "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+          },
+          {
+            "decode_seconds": 0.23022337816655636,
+            "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.23022337816655636,
+          "median": 0.2275019190274179,
+          "minimum": 0.21296080574393272,
+          "samples": [
+            0.21296080574393272,
+            0.2275019190274179,
+            0.23022337816655636
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+        "decoding": {
+          "archive_sha256": "12a670c80316c61666d3a57327af2f50b5923c512eadaa89b42e0de739a448c7",
+          "complete_bytes": 149089,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.21296080574393272,
+              "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+            },
+            {
+              "decode_seconds": 0.2275019190274179,
+              "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+            },
+            {
+              "decode_seconds": 0.23022337816655636,
+              "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.23022337816655636,
+            "median": 0.2275019190274179,
+            "minimum": 0.21296080574393272,
+            "samples": [
+              0.21296080574393272,
+              0.2275019190274179,
+              0.23022337816655636
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4962420534716794,
+            "p99_error": 0.43659439199006844,
+            "passed": true,
+            "rms_error": 0.2870703265323794,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+          "warmup_seconds": 0.228485525585711
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/056-mdz-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "12a670c80316c61666d3a57327af2f50b5923c512eadaa89b42e0de739a448c7",
+          "complete_bytes": 149089,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.000425832811743021,
+            "median": 0.000425832811743021,
+            "minimum": 0.000425832811743021,
+            "samples": [
+              0.000425832811743021
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4962420534716794,
+          "p99_error": 0.43659439199006844,
+          "passed": true,
+          "rms_error": 0.2870703265323794,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+        "warmup_seconds": 0.228485525585711,
+        "wrapper_seconds": {
+          "maximum": 0.000425832811743021,
+          "median": 0.000425832811743021,
+          "minimum": 0.000425832811743021,
+          "samples": [
+            0.000425832811743021
+          ]
+        }
+      },
+      "complete_bytes": 149565,
+      "decode_process": {
+        "cpu_seconds": 1.83611,
+        "elapsed_seconds": 2.0026881699450314,
+        "max_individual_process_rss_mib": 89.9140625,
+        "process_returncode": 0,
+        "process_wall_seconds": 2.123768426012248,
+        "setup_seconds": 0.006656276993453503,
+        "status": "pass",
+        "trial_id": "057-mdz-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.25502651277929544
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.2300073029473424,
+          "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+        },
+        {
+          "decode_seconds": 0.23020446905866265,
+          "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+        },
+        {
+          "decode_seconds": 0.21425599930807948,
+          "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.23020446905866265,
+        "median": 0.2300073029473424,
+        "minimum": 0.21425599930807948,
+        "samples": [
+          0.2300073029473424,
+          0.23020446905866265,
+          0.21425599930807948
+        ]
+      },
+      "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+      "encode_decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+      "encode_process": {
+        "cpu_seconds": 1.60425,
+        "elapsed_seconds": 1.7478319159708917,
+        "max_individual_process_rss_mib": 191.2578125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.8269800059497356,
+        "setup_seconds": 0.006762558128684759,
+        "status": "pass",
+        "trial_id": "056-mdz-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43173100000000003,
+            "max_individual_process_rss_mib": 191.2578125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5174671239219606
+        },
+        "warmup_seconds": 0.5174890668131411
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "627aa3b97cf06c29fd2be9b531bdecdbe2299225faf9cf726b9b777a53310e9f",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4962420534716794,
+            "p99_error": 0.43659439199006844,
+            "passed": true,
+            "rms_error": 0.2870703265323794,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 149565,
+          "selected_label": null,
+          "verified_encode_seconds": 1.1265427209436893
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 1.1265427209436893,
+        "median": 1.1265427209436893,
+        "minimum": 1.1265427209436893,
+        "samples": [
+          1.1265427209436893
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4962420534716794,
+        "p99_error": 0.43659439199006844,
+        "passed": true,
+        "rms_error": 0.2870703265323794,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "mdz",
+      "metrics": {
+        "audit_passed": true,
+        "audit_seconds": 0.02845245786011219,
+        "author_child_limits_verified": true,
+        "author_command_count": 18,
+        "author_commit": "db2eca3ea8ae526ee1328649a1caf1a691b45873",
+        "author_core_unchanged": true,
+        "author_stream_bytes": 140434,
+        "binary_sha256": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+        "byte_scope": "All native author streams, exact fallback positions, exact clocks/masks/IDs/labels/routing and all framing",
+        "complete_bytes": 149565,
+        "decode_seconds": 0.2297774739563465,
+        "encode_seconds": 0.5833164700306952,
+        "epsilon": 0.5,
+        "error_scope": "Every original observed float32 XYZ sample at exact original times; hidden samples remain NaN",
+        "exact_fallback_coordinate_bytes": 0,
+        "exact_fallback_observations": 0,
+        "full_coverage": true,
+        "identity_packet_bytes": 7134,
+        "max_error": 0.4962420534716794,
+        "method": "mdz",
+        "p99_error": 0.43659439199006844,
+        "prediction_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+        "profile": "adp-full",
+        "raw_coordinate_bytes": 3469884,
+        "resource_limits": {
+          "candidate_cpu_seconds": 90,
+          "candidate_wall_seconds": 86,
+          "child_address_space_bytes": 805306368,
+          "max_groups": 512,
+          "max_routes": 65536,
+          "max_work_bytes": 268435456,
+          "min_author_samples": 64
+        },
+        "rms_error": 0.2870703265323794,
+        "row_routes": 2981,
+        "sample_coverage": 1.0,
+        "small_group_fallback_rule": "exact-f32-if-rows<2-or-frames<2-or-rows*frames<64",
+        "source_dtype": "<f4",
+        "source_shape": [
+          2981,
+          97,
+          3
+        ],
+        "total_including_author_child_cpu_seconds": 0.701117,
+        "track_coverage": 1.0,
+        "visibility_groups": 3,
+        "visible_samples": 236045
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "efd5c7956009bc343da429cb01cd641d7c3fb0dbe1c21bcb3b9ef93250d74a80"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/058-hrtc-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/058-hrtc-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "9669af86aeae7858f269f0d84c048fba5c0cef458eed3e07468e0e8c90f461db",
+        "complete_bytes": 137297,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.11805687239393592,
+            "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+          },
+          {
+            "decode_seconds": 0.11725336872041225,
+            "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+          },
+          {
+            "decode_seconds": 0.11808096431195736,
+            "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.11808096431195736,
+          "median": 0.11805687239393592,
+          "minimum": 0.11725336872041225,
+          "samples": [
+            0.11805687239393592,
+            0.11725336872041225,
+            0.11808096431195736
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+        "decoding": {
+          "archive_sha256": "9669af86aeae7858f269f0d84c048fba5c0cef458eed3e07468e0e8c90f461db",
+          "complete_bytes": 137297,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.11805687239393592,
+              "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+            },
+            {
+              "decode_seconds": 0.11725336872041225,
+              "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+            },
+            {
+              "decode_seconds": 0.11808096431195736,
+              "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.11808096431195736,
+            "median": 0.11805687239393592,
+            "minimum": 0.11725336872041225,
+            "samples": [
+              0.11805687239393592,
+              0.11725336872041225,
+              0.11808096431195736
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.44690474588499546,
+            "p99_error": 0.37789267860499137,
+            "passed": true,
+            "rms_error": 0.24940906633828072,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+          "warmup_seconds": 0.16160343401134014
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/058-hrtc-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "9669af86aeae7858f269f0d84c048fba5c0cef458eed3e07468e0e8c90f461db",
+          "complete_bytes": 137297,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.001180359162390232,
+            "median": 0.001180359162390232,
+            "minimum": 0.001180359162390232,
+            "samples": [
+              0.001180359162390232
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.44690474588499546,
+          "p99_error": 0.37789267860499137,
+          "passed": true,
+          "rms_error": 0.24940906633828072,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+        "warmup_seconds": 0.16160343401134014,
+        "wrapper_seconds": {
+          "maximum": 0.001180359162390232,
+          "median": 0.001180359162390232,
+          "minimum": 0.001180359162390232,
+          "samples": [
+            0.001180359162390232
+          ]
+        }
+      },
+      "complete_bytes": 141180,
+      "decode_process": {
+        "cpu_seconds": 1.096323,
+        "elapsed_seconds": 1.1592200277373195,
+        "max_individual_process_rss_mib": 90.0,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.27602877933532,
+        "setup_seconds": 0.00674746697768569,
+        "status": "pass",
+        "trial_id": "059-hrtc-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.11632515909150243
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.11837561568245292,
+          "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+        },
+        {
+          "decode_seconds": 0.11872288165614009,
+          "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+        },
+        {
+          "decode_seconds": 0.11916961334645748,
+          "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.11916961334645748,
+        "median": 0.11872288165614009,
+        "minimum": 0.11837561568245292,
+        "samples": [
+          0.11837561568245292,
+          0.11872288165614009,
+          0.11916961334645748
+        ]
+      },
+      "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "encode_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+      "encode_process": {
+        "cpu_seconds": 1.083507,
+        "elapsed_seconds": 1.1082053547725081,
+        "max_individual_process_rss_mib": 191.0703125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.2217632080428302,
+        "setup_seconds": 0.0066685061901807785,
+        "status": "pass",
+        "trial_id": "058-hrtc-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43339300000000003,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5175874689593911
+        },
+        "warmup_seconds": 0.5176101769320667
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "246d7584d0aa7b8494edbce46cbe8be1c31ecd8f846f255545cf500656c1ecdc",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.44690474588499546,
+            "p99_error": 0.37789267860499137,
+            "passed": true,
+            "rms_error": 0.24940906633828072,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 141180,
+          "selected_label": null,
+          "verified_encode_seconds": 0.4860599609091878
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.4860599609091878,
+        "median": 0.4860599609091878,
+        "minimum": 0.4860599609091878,
+        "samples": [
+          0.4860599609091878
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.44690474588499546,
+        "p99_error": 0.37789267860499137,
+        "passed": true,
+        "rms_error": 0.24940906633828072,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "hrtc",
+      "metrics": {
+        "audit_passed": true,
+        "audit_seconds": 0.026151977013796568,
+        "author_child_limits_verified": true,
+        "author_command_count": 6,
+        "author_commit": "2281eb34dca09f067ea77b1906cfac15d7b8955c",
+        "author_core_unchanged": true,
+        "author_stream_bytes": 132537,
+        "binary_sha256": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+        "byte_scope": "All native author streams, exact fallback positions, exact clocks/masks/IDs/labels/routing and all framing",
+        "complete_bytes": 141180,
+        "decode_seconds": 0.11673583276569843,
+        "encode_seconds": 0.15263893408700824,
+        "epsilon": 0.5,
+        "error_scope": "Every original observed float32 XYZ sample at exact original times; hidden samples remain NaN",
+        "exact_fallback_coordinate_bytes": 0,
+        "exact_fallback_observations": 0,
+        "full_coverage": true,
+        "identity_packet_bytes": 7134,
+        "max_error": 0.44690474588499546,
+        "method": "hrtc",
+        "p99_error": 0.37789267860499137,
+        "prediction_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+        "profile": "qp25",
+        "raw_coordinate_bytes": 3469884,
+        "resource_limits": {
+          "candidate_cpu_seconds": 90,
+          "candidate_wall_seconds": 86,
+          "child_address_space_bytes": 805306368,
+          "max_groups": 512,
+          "max_routes": 65536,
+          "max_work_bytes": 268435456,
+          "min_author_samples": 64
+        },
+        "rms_error": 0.24940906633828072,
+        "row_routes": 2981,
+        "sample_coverage": 1.0,
+        "small_group_fallback_rule": "exact-f32-if-rows<2-or-frames<2-or-rows*frames<64",
+        "source_dtype": "<f4",
+        "source_shape": [
+          2981,
+          97,
+          3
+        ],
+        "total_including_author_child_cpu_seconds": 0.2721920000000001,
+        "track_coverage": 1.0,
+        "visibility_groups": 3,
+        "visible_samples": 236045
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "a3d6b1dd34ec59f9555f0b4356c19c1ada7e87727fb18405b0baf323e084f6a7"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/060-pfpl-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/060-pfpl-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "1e3241123423f682aa9b54fd80e9c241f06043ebe680a27ae945634ae7094e9d",
+        "complete_bytes": 186056,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.21316902479156852,
+            "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+          },
+          {
+            "decode_seconds": 0.2140693599358201,
+            "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+          },
+          {
+            "decode_seconds": 0.21450163004919887,
+            "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.21450163004919887,
+          "median": 0.2140693599358201,
+          "minimum": 0.21316902479156852,
+          "samples": [
+            0.21316902479156852,
+            0.2140693599358201,
+            0.21450163004919887
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+        "decoding": {
+          "archive_sha256": "1e3241123423f682aa9b54fd80e9c241f06043ebe680a27ae945634ae7094e9d",
+          "complete_bytes": 186056,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.21316902479156852,
+              "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+            },
+            {
+              "decode_seconds": 0.2140693599358201,
+              "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+            },
+            {
+              "decode_seconds": 0.21450163004919887,
+              "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.21450163004919887,
+            "median": 0.2140693599358201,
+            "minimum": 0.21316902479156852,
+            "samples": [
+              0.21316902479156852,
+              0.2140693599358201,
+              0.21450163004919887
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4971556932121138,
+            "p99_error": 0.43719236382206095,
+            "passed": true,
+            "rms_error": 0.28844807721885213,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+          "warmup_seconds": 0.21034258557483554
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/060-pfpl-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "1e3241123423f682aa9b54fd80e9c241f06043ebe680a27ae945634ae7094e9d",
+          "complete_bytes": 186056,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0023470991291105747,
+            "median": 0.0023470991291105747,
+            "minimum": 0.0023470991291105747,
+            "samples": [
+              0.0023470991291105747
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4971556932121138,
+          "p99_error": 0.43719236382206095,
+          "passed": true,
+          "rms_error": 0.28844807721885213,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+        "warmup_seconds": 0.21034258557483554,
+        "wrapper_seconds": {
+          "maximum": 0.0023470991291105747,
+          "median": 0.0023470991291105747,
+          "minimum": 0.0023470991291105747,
+          "samples": [
+            0.0023470991291105747
+          ]
+        }
+      },
+      "complete_bytes": 253968,
+      "decode_process": {
+        "cpu_seconds": 1.7773769999999998,
+        "elapsed_seconds": 1.933391970116645,
+        "max_individual_process_rss_mib": 90.0546875,
+        "process_returncode": 0,
+        "process_wall_seconds": 2.0341409952379763,
+        "setup_seconds": 0.006777746602892876,
+        "status": "pass",
+        "trial_id": "061-pfpl-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.26658877404406667
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.21243498288094997,
+          "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+        },
+        {
+          "decode_seconds": 0.2130841608159244,
+          "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+        },
+        {
+          "decode_seconds": 0.21413568407297134,
+          "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.21413568407297134,
+        "median": 0.2130841608159244,
+        "minimum": 0.21243498288094997,
+        "samples": [
+          0.21243498288094997,
+          0.2130841608159244,
+          0.21413568407297134
+        ]
+      },
+      "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "encode_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+      "encode_process": {
+        "cpu_seconds": 1.315987,
+        "elapsed_seconds": 1.3484753901138902,
+        "max_individual_process_rss_mib": 191.0703125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.471902352757752,
+        "setup_seconds": 0.006813654210418463,
+        "status": "pass",
+        "trial_id": "060-pfpl-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43199599999999994,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5179793583229184
+        },
+        "warmup_seconds": 0.5180053529329598
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "e1f6145e7c39210ad9cfdd5b734f283ec934e10241b53d9206f9d5ed6aba1f5b",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4971556932121138,
+            "p99_error": 0.43719236382206095,
+            "passed": true,
+            "rms_error": 0.28844807721885213,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 253968,
+          "selected_label": null,
+          "verified_encode_seconds": 0.7234251168556511
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.7234251168556511,
+        "median": 0.7234251168556511,
+        "minimum": 0.7234251168556511,
+        "samples": [
+          0.7234251168556511
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4971556932121138,
+        "p99_error": 0.43719236382206095,
+        "passed": true,
+        "rms_error": 0.28844807721885213,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "pfpl",
+      "metrics": {
+        "audit_passed": true,
+        "audit_seconds": 0.028760263230651617,
+        "author_child_limits_verified": true,
+        "author_command_count": 18,
+        "author_commit": "36f5aaef42744ed78b4d1525b03a7fb2168b363c",
+        "author_core_unchanged": true,
+        "author_stream_bytes": 244893,
+        "binary_sha256": "174d9f8aaf0fcc0f078621a97720d9942b9e3291fbf3bb910ba756104520bee7",
+        "byte_scope": "All native author streams, exact fallback positions, exact clocks/masks/IDs/labels/routing and all framing",
+        "complete_bytes": 253968,
+        "decode_seconds": 0.22789480676874518,
+        "encode_seconds": 0.18115817196667194,
+        "epsilon": 0.5,
+        "error_scope": "Every original observed float32 XYZ sample at exact original times; hidden samples remain NaN",
+        "exact_fallback_coordinate_bytes": 0,
+        "exact_fallback_observations": 0,
+        "full_coverage": true,
+        "identity_packet_bytes": 7134,
+        "max_error": 0.4971556932121138,
+        "method": "pfpl",
+        "p99_error": 0.43719236382206095,
+        "prediction_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+        "profile": "abs-serial",
+        "raw_coordinate_bytes": 3469884,
+        "resource_limits": {
+          "candidate_cpu_seconds": 90,
+          "candidate_wall_seconds": 86,
+          "child_address_space_bytes": 805306368,
+          "max_groups": 512,
+          "max_routes": 65536,
+          "max_work_bytes": 268435456,
+          "min_author_samples": 64
+        },
+        "rms_error": 0.28844807721885213,
+        "row_routes": 2981,
+        "sample_coverage": 1.0,
+        "small_group_fallback_rule": "exact-f32-if-rows<2-or-frames<2-or-rows*frames<64",
+        "source_dtype": "<f4",
+        "source_shape": [
+          2981,
+          97,
+          3
+        ],
+        "total_including_author_child_cpu_seconds": 0.41711599999999993,
+        "track_coverage": 1.0,
+        "visibility_groups": 3,
+        "visible_samples": 236045
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "89212d07b1d4dad721f5e029dcab15bcdd26661ba7bf3aac364433f6df1b7715"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/062-sperr-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/062-sperr-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "df4bda6ebaacdb04ec332ffb9cee063cd01a2c56de144420f360fba2e6fee89f",
+        "complete_bytes": 241007,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.2632813942618668,
+            "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+          },
+          {
+            "decode_seconds": 0.26742975506931543,
+            "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+          },
+          {
+            "decode_seconds": 0.2643022146075964,
+            "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.26742975506931543,
+          "median": 0.2643022146075964,
+          "minimum": 0.2632813942618668,
+          "samples": [
+            0.2632813942618668,
+            0.26742975506931543,
+            0.2643022146075964
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+        "decoding": {
+          "archive_sha256": "df4bda6ebaacdb04ec332ffb9cee063cd01a2c56de144420f360fba2e6fee89f",
+          "complete_bytes": 241007,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.2632813942618668,
+              "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+            },
+            {
+              "decode_seconds": 0.26742975506931543,
+              "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+            },
+            {
+              "decode_seconds": 0.2643022146075964,
+              "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.26742975506931543,
+            "median": 0.2643022146075964,
+            "minimum": 0.2632813942618668,
+            "samples": [
+              0.2632813942618668,
+              0.26742975506931543,
+              0.2643022146075964
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4541173065466371,
+            "p99_error": 0.2750868787571602,
+            "passed": true,
+            "rms_error": 0.13847577658987065,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+          "warmup_seconds": 0.30880214320495725
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/062-sperr-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "df4bda6ebaacdb04ec332ffb9cee063cd01a2c56de144420f360fba2e6fee89f",
+          "complete_bytes": 241007,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0018069371581077576,
+            "median": 0.0018069371581077576,
+            "minimum": 0.0018069371581077576,
+            "samples": [
+              0.0018069371581077576
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4541173065466371,
+          "p99_error": 0.2750868787571602,
+          "passed": true,
+          "rms_error": 0.13847577658987065,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+        "warmup_seconds": 0.30880214320495725,
+        "wrapper_seconds": {
+          "maximum": 0.0018069371581077576,
+          "median": 0.0018069371581077576,
+          "minimum": 0.0018069371581077576,
+          "samples": [
+            0.0018069371581077576
+          ]
+        }
+      },
+      "complete_bytes": 251465,
+      "decode_process": {
+        "cpu_seconds": 2.0219,
+        "elapsed_seconds": 2.3397998469881713,
+        "max_individual_process_rss_mib": 90.1796875,
+        "process_returncode": 0,
+        "process_wall_seconds": 2.4335666899569333,
+        "setup_seconds": 0.006691481918096542,
+        "status": "pass",
+        "trial_id": "063-sperr-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.2633312833495438
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.26352372020483017,
+          "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+        },
+        {
+          "decode_seconds": 0.27636668272316456,
+          "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+        },
+        {
+          "decode_seconds": 0.26150195812806487,
+          "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.27636668272316456,
+        "median": 0.26352372020483017,
+        "minimum": 0.26150195812806487,
+        "samples": [
+          0.26352372020483017,
+          0.27636668272316456,
+          0.26150195812806487
+        ]
+      },
+      "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "encode_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+      "encode_process": {
+        "cpu_seconds": 1.431446,
+        "elapsed_seconds": 1.5373639976605773,
+        "max_individual_process_rss_mib": 191.0703125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.6263861409388483,
+        "setup_seconds": 0.006727445870637894,
+        "status": "pass",
+        "trial_id": "062-sperr-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43277099999999996,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5681265010498464
+        },
+        "warmup_seconds": 0.5681539531797171
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "f4451cbe4e5e8b4a081a45beda10a87188bb0a00a3372c54adfa21cc626fdb58",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4541173065466371,
+            "p99_error": 0.2750868787571602,
+            "passed": true,
+            "rms_error": 0.13847577658987065,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 251465,
+          "selected_label": null,
+          "verified_encode_seconds": 0.8548164148814976
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.8548164148814976,
+        "median": 0.8548164148814976,
+        "minimum": 0.8548164148814976,
+        "samples": [
+          0.8548164148814976
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4541173065466371,
+        "p99_error": 0.2750868787571602,
+        "passed": true,
+        "rms_error": 0.13847577658987065,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "sperr",
+      "metrics": {
+        "audit_passed": true,
+        "audit_seconds": 0.027394795324653387,
+        "author_child_limits_verified": true,
+        "author_command_count": 18,
+        "author_commit": "9a16ab0ea3af8f4d534634a51d51d65acb9fcb37",
+        "author_core_unchanged": true,
+        "author_stream_bytes": 242423,
+        "binary_sha256": "088c66222bd839213cdf910784195d69e4a8fcab3dd0d1d6d601884cc8a49110",
+        "byte_scope": "All native author streams, exact fallback positions, exact clocks/masks/IDs/labels/routing and all framing",
+        "complete_bytes": 251465,
+        "decode_seconds": 0.2628539511933923,
+        "encode_seconds": 0.23074767785146832,
+        "epsilon": 0.5,
+        "error_scope": "Every original observed float32 XYZ sample at exact original times; hidden samples remain NaN",
+        "exact_fallback_coordinate_bytes": 0,
+        "exact_fallback_observations": 0,
+        "full_coverage": true,
+        "identity_packet_bytes": 7134,
+        "max_error": 0.4541173065466371,
+        "method": "sperr",
+        "p99_error": 0.2750868787571602,
+        "prediction_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+        "profile": "planes-tn",
+        "raw_coordinate_bytes": 3469884,
+        "resource_limits": {
+          "candidate_cpu_seconds": 90,
+          "candidate_wall_seconds": 86,
+          "child_address_space_bytes": 805306368,
+          "max_groups": 512,
+          "max_routes": 65536,
+          "max_work_bytes": 268435456,
+          "min_author_samples": 64
+        },
+        "rms_error": 0.13847577658987065,
+        "row_routes": 2981,
+        "sample_coverage": 1.0,
+        "small_group_fallback_rule": "exact-f32-if-rows<2-or-frames<2-or-rows*frames<64",
+        "source_dtype": "<f4",
+        "source_shape": [
+          2981,
+          97,
+          3
+        ],
+        "total_including_author_child_cpu_seconds": 0.4913900000000001,
+        "track_coverage": 1.0,
+        "visibility_groups": 3,
+        "visible_samples": 236045
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "42343017eeabb4c5dd6d497b87cea144aa4ffdb1e9a12c1d7a27ee54cdd9d549"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/064-mixpiece-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/064-mixpiece-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "8b30879e918324e059d0205b999bd4be7c4f66d3ca5b43896b7052dbcb0e56e2",
+        "complete_bytes": 237762,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 1.8696252037771046,
+            "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+          },
+          {
+            "decode_seconds": 1.8785538082011044,
+            "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+          },
+          {
+            "decode_seconds": 1.8862643260508776,
+            "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 1.8862643260508776,
+          "median": 1.8785538082011044,
+          "minimum": 1.8696252037771046,
+          "samples": [
+            1.8696252037771046,
+            1.8785538082011044,
+            1.8862643260508776
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+        "decoding": {
+          "archive_sha256": "8b30879e918324e059d0205b999bd4be7c4f66d3ca5b43896b7052dbcb0e56e2",
+          "complete_bytes": 237762,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 1.8696252037771046,
+              "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+            },
+            {
+              "decode_seconds": 1.8785538082011044,
+              "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+            },
+            {
+              "decode_seconds": 1.8862643260508776,
+              "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 1.8862643260508776,
+            "median": 1.8785538082011044,
+            "minimum": 1.8696252037771046,
+            "samples": [
+              1.8696252037771046,
+              1.8785538082011044,
+              1.8862643260508776
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.49841155323508046,
+            "p99_error": 0.4549872901411022,
+            "passed": true,
+            "rms_error": 0.30113293513213607,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+          "warmup_seconds": 1.7741717612370849
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/064-mixpiece-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "8b30879e918324e059d0205b999bd4be7c4f66d3ca5b43896b7052dbcb0e56e2",
+          "complete_bytes": 237762,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0005208626389503479,
+            "median": 0.0005208626389503479,
+            "minimum": 0.0005208626389503479,
+            "samples": [
+              0.0005208626389503479
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.49841155323508046,
+          "p99_error": 0.4549872901411022,
+          "passed": true,
+          "rms_error": 0.30113293513213607,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+        "warmup_seconds": 1.7741717612370849,
+        "wrapper_seconds": {
+          "maximum": 0.0005208626389503479,
+          "median": 0.0005208626389503479,
+          "minimum": 0.0005208626389503479,
+          "samples": [
+            0.0005208626389503479
+          ]
+        }
+      },
+      "complete_bytes": 237675,
+      "decode_process": {
+        "cpu_seconds": 12.914686999999999,
+        "elapsed_seconds": 15.136350469198078,
+        "max_individual_process_rss_mib": 90.14453125,
+        "process_returncode": 0,
+        "process_wall_seconds": 15.257518163882196,
+        "setup_seconds": 0.006634997669607401,
+        "status": "pass",
+        "trial_id": "065-mixpiece-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 1.9208929329179227
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 1.879978618118912,
+          "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+        },
+        {
+          "decode_seconds": 1.8757371408864856,
+          "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+        },
+        {
+          "decode_seconds": 1.8781367843039334,
+          "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 1.879978618118912,
+        "median": 1.8781367843039334,
+        "minimum": 1.8757371408864856,
+        "samples": [
+          1.879978618118912,
+          1.8757371408864856,
+          1.8781367843039334
+        ]
+      },
+      "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "encode_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+      "encode_process": {
+        "cpu_seconds": 5.885389,
+        "elapsed_seconds": 6.777779638767242,
+        "max_individual_process_rss_mib": 191.0625,
+        "process_returncode": 0,
+        "process_wall_seconds": 6.857701727654785,
+        "setup_seconds": 0.006705518811941147,
+        "status": "pass",
+        "trial_id": "064-mixpiece-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43382200000000004,
+            "max_individual_process_rss_mib": 191.0625,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5181786147877574
+        },
+        "warmup_seconds": 0.5182016068138182
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "cf6deed5306f6fa81e5dd546c0f04ee0fb7196218129b918f34c3a8cc01bf779",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.49841155323508046,
+            "p99_error": 0.4549872901411022,
+            "passed": true,
+            "rms_error": 0.30113293513213607,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 237675,
+          "selected_label": null,
+          "verified_encode_seconds": 6.155731020960957
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 6.155731020960957,
+        "median": 6.155731020960957,
+        "minimum": 6.155731020960957,
+        "samples": [
+          6.155731020960957
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.49841155323508046,
+        "p99_error": 0.4549872901411022,
+        "passed": true,
+        "rms_error": 0.30113293513213607,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "mixpiece",
+      "metrics": {
+        "audit_passed": true,
+        "audit_seconds": 0.03088520187884569,
+        "author_child_limits_verified": true,
+        "author_command_count": 18,
+        "author_commit": "f4e875c346d5986660a05d54a9d167a1cdfe023e",
+        "author_core_unchanged": true,
+        "author_stream_bytes": 228446,
+        "binary_sha256": "f143f9a32ed8a78e5504a6105fd6f7eab4308feade311e514c0a80024bc62ef9",
+        "byte_scope": "All native author streams, exact fallback positions, exact clocks/masks/IDs/labels/routing and all framing",
+        "complete_bytes": 237675,
+        "decode_seconds": 1.8785134591162205,
+        "encode_seconds": 2.2912099356763065,
+        "epsilon": 0.5,
+        "error_scope": "Every original observed float32 XYZ sample at exact original times; hidden samples remain NaN",
+        "exact_fallback_coordinate_bytes": 0,
+        "exact_fallback_observations": 0,
+        "full_coverage": true,
+        "identity_packet_bytes": 7134,
+        "max_error": 0.49841155323508046,
+        "method": "mixpiece",
+        "p99_error": 0.4549872901411022,
+        "prediction_context": "Original row order within equal contiguous visibility intervals; no imputation or fabricated topology",
+        "profile": "flat-nt",
+        "raw_coordinate_bytes": 3469884,
+        "resource_limits": {
+          "candidate_cpu_seconds": 90,
+          "candidate_wall_seconds": 86,
+          "child_address_space_bytes": 805306368,
+          "max_groups": 512,
+          "max_routes": 65536,
+          "max_work_bytes": 268435456,
+          "min_author_samples": 64
+        },
+        "rms_error": 0.30113293513213607,
+        "row_routes": 2981,
+        "sample_coverage": 1.0,
+        "small_group_fallback_rule": "exact-f32-if-rows<2-or-frames<2-or-rows*frames<64",
+        "source_dtype": "<f4",
+        "source_shape": [
+          2981,
+          97,
+          3
+        ],
+        "total_including_author_child_cpu_seconds": 3.610528,
+        "track_coverage": 1.0,
+        "visibility_groups": 3,
+        "visible_samples": 236045
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "5b3540fb0fb8bd25130b2b76099c7d0bd7e44456afd9ee5b0beca611be0c58c7"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/066-lossless-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/066-lossless-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "8cadc25c16b0e729d6d5e3025cfe40ed994355ae349f2b5f1dcf2a0325446d55",
+        "complete_bytes": 2606752,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.029159497935324907,
+            "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+          },
+          {
+            "decode_seconds": 0.030351570807397366,
+            "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+          },
+          {
+            "decode_seconds": 0.03034207411110401,
+            "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.030351570807397366,
+          "median": 0.03034207411110401,
+          "minimum": 0.029159497935324907,
+          "samples": [
+            0.029159497935324907,
+            0.030351570807397366,
+            0.03034207411110401
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+        "decoding": {
+          "archive_sha256": "8cadc25c16b0e729d6d5e3025cfe40ed994355ae349f2b5f1dcf2a0325446d55",
+          "complete_bytes": 2606752,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.029159497935324907,
+              "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+            },
+            {
+              "decode_seconds": 0.030351570807397366,
+              "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+            },
+            {
+              "decode_seconds": 0.03034207411110401,
+              "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.030351570807397366,
+            "median": 0.03034207411110401,
+            "minimum": 0.029159497935324907,
+            "samples": [
+              0.029159497935324907,
+              0.030351570807397366,
+              0.03034207411110401
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.0,
+            "p99_error": 0.0,
+            "passed": true,
+            "rms_error": 0.0,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+          "warmup_seconds": 0.04675311082974076
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/066-lossless-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "8cadc25c16b0e729d6d5e3025cfe40ed994355ae349f2b5f1dcf2a0325446d55",
+          "complete_bytes": 2606752,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.005096709355711937,
+            "median": 0.005096709355711937,
+            "minimum": 0.005096709355711937,
+            "samples": [
+              0.005096709355711937
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.0,
+          "p99_error": 0.0,
+          "passed": true,
+          "rms_error": 0.0,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+        "warmup_seconds": 0.04675311082974076,
+        "wrapper_seconds": {
+          "maximum": 0.005096709355711937,
+          "median": 0.005096709355711937,
+          "minimum": 0.005096709355711937,
+          "samples": [
+            0.005096709355711937
+          ]
+        }
+      },
+      "complete_bytes": 2608484,
+      "decode_process": {
+        "cpu_seconds": 0.500145,
+        "elapsed_seconds": 0.44399189623072743,
+        "max_individual_process_rss_mib": 99.99609375,
+        "process_returncode": 0,
+        "process_wall_seconds": 0.5684441868215799,
+        "setup_seconds": 0.046364020090550184,
+        "status": "pass",
+        "trial_id": "067-lossless-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.025132341776043177
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.02443826710805297,
+          "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+        },
+        {
+          "decode_seconds": 0.02461460791528225,
+          "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+        },
+        {
+          "decode_seconds": 0.024523516185581684,
+          "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.02461460791528225,
+        "median": 0.024523516185581684,
+        "minimum": 0.02443826710805297,
+        "samples": [
+          0.02443826710805297,
+          0.02461460791528225,
+          0.024523516185581684
+        ]
+      },
+      "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "encode_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+      "encode_process": {
+        "cpu_seconds": 0.8839639999999999,
+        "elapsed_seconds": 0.8757367162033916,
+        "max_individual_process_rss_mib": 190.875,
+        "process_returncode": 0,
+        "process_wall_seconds": 0.9698236430995166,
+        "setup_seconds": 0.04719101591035724,
+        "status": "pass",
+        "trial_id": "066-lossless-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.436824,
+            "max_individual_process_rss_mib": 190.875,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5684920842759311
+        },
+        "warmup_seconds": 0.5685294112190604
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "8b119e5ff151bd30e929efd77194e37c5f258157a79e955dbc86d914a76eabd4",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.0,
+            "p99_error": 0.0,
+            "passed": true,
+            "rms_error": 0.0,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 2608484,
+          "selected_label": null,
+          "verified_encode_seconds": 0.18558998126536608
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.18558998126536608,
+        "median": 0.18558998126536608,
+        "minimum": 0.18558998126536608,
+        "samples": [
+          0.18558998126536608
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.0,
+        "p99_error": 0.0,
+        "passed": true,
+        "rms_error": 0.0,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "lossless",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.0,
+          "p99_error": 0.0,
+          "passed": true,
+          "rms_error": 0.0,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 2608484,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "raw-zstd",
+        "outer_framing_bytes": 344,
+        "packets": 24,
+        "trajectory_stream_bytes": 2601462
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "678ba46bf74feab1efe02bc9401f3187b69479a6e14042b540975f8a1a275b5d"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/068-delta-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/068-delta-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "61aebbba36ce8cec6180bf7bab4d7b120e18ddb067b0723bb71fad4653fae1db",
+        "complete_bytes": 275175,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.028513994999229908,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          },
+          {
+            "decode_seconds": 0.028328699991106987,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          },
+          {
+            "decode_seconds": 0.028549833223223686,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.028549833223223686,
+          "median": 0.028513994999229908,
+          "minimum": 0.028328699991106987,
+          "samples": [
+            0.028513994999229908,
+            0.028328699991106987,
+            0.028549833223223686
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "decoding": {
+          "archive_sha256": "61aebbba36ce8cec6180bf7bab4d7b120e18ddb067b0723bb71fad4653fae1db",
+          "complete_bytes": 275175,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.028513994999229908,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            },
+            {
+              "decode_seconds": 0.028328699991106987,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            },
+            {
+              "decode_seconds": 0.028549833223223686,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.028549833223223686,
+            "median": 0.028513994999229908,
+            "minimum": 0.028328699991106987,
+            "samples": [
+              0.028513994999229908,
+              0.028328699991106987,
+              0.028549833223223686
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.47055821440641254,
+            "p99_error": 0.4152146275742217,
+            "passed": true,
+            "rms_error": 0.27433331265765587,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "warmup_seconds": 0.029556286986917257
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/068-delta-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "61aebbba36ce8cec6180bf7bab4d7b120e18ddb067b0723bb71fad4653fae1db",
+          "complete_bytes": 275175,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0008426671847701073,
+            "median": 0.0008426671847701073,
+            "minimum": 0.0008426671847701073,
+            "samples": [
+              0.0008426671847701073
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.47055821440641254,
+          "p99_error": 0.4152146275742217,
+          "passed": true,
+          "rms_error": 0.27433331265765587,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "warmup_seconds": 0.029556286986917257,
+        "wrapper_seconds": {
+          "maximum": 0.0008426671847701073,
+          "median": 0.0008426671847701073,
+          "minimum": 0.0008426671847701073,
+          "samples": [
+            0.0008426671847701073
+          ]
+        }
+      },
+      "complete_bytes": 286215,
+      "decode_process": {
+        "cpu_seconds": 0.512244,
+        "elapsed_seconds": 0.4557269550859928,
+        "max_individual_process_rss_mib": 91.8828125,
+        "process_returncode": 0,
+        "process_wall_seconds": 0.5680333310738206,
+        "setup_seconds": 0.04664510302245617,
+        "status": "pass",
+        "trial_id": "069-delta-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.04555858066305518
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.02941130893304944,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        },
+        {
+          "decode_seconds": 0.028285267297178507,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        },
+        {
+          "decode_seconds": 0.02805799199268222,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.02941130893304944,
+        "median": 0.028285267297178507,
+        "minimum": 0.02805799199268222,
+        "samples": [
+          0.02941130893304944,
+          0.028285267297178507,
+          0.02805799199268222
+        ]
+      },
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "encode_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "encode_process": {
+        "cpu_seconds": 0.9163009999999999,
+        "elapsed_seconds": 0.9083451959304512,
+        "max_individual_process_rss_mib": 191.07421875,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.0200014398433268,
+        "setup_seconds": 0.047177660278975964,
+        "status": "pass",
+        "trial_id": "068-delta-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.435132,
+            "max_individual_process_rss_mib": 191.07421875,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5679798438213766
+        },
+        "warmup_seconds": 0.5680140983313322
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "0d5b87f1d6d11166a3269d1b131eca8e5cf4f4114f607761fefd2d3d52e90624",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.47055821440641254,
+            "p99_error": 0.4152146275742217,
+            "passed": true,
+            "rms_error": 0.27433331265765587,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 286215,
+          "selected_label": null,
+          "verified_encode_seconds": 0.23232338903471828
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.23232338903471828,
+        "median": 0.23232338903471828,
+        "minimum": 0.23232338903471828,
+        "samples": [
+          0.23232338903471828
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.47055821440641254,
+        "p99_error": 0.4152146275742217,
+        "passed": true,
+        "rms_error": 0.27433331265765587,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "delta",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.47055821440641254,
+          "p99_error": 0.4152146275742217,
+          "passed": true,
+          "rms_error": 0.27433331265765587,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 286215,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "delta",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 279196
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/070-delta2-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/070-delta2-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "c22f843fadebfeb9bf2cc885e3755d616be915d70969c700778bc2692880ade9",
+        "complete_bytes": 323800,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.03204730711877346,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          },
+          {
+            "decode_seconds": 0.030827476177364588,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          },
+          {
+            "decode_seconds": 0.03076503099873662,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.03204730711877346,
+          "median": 0.030827476177364588,
+          "minimum": 0.03076503099873662,
+          "samples": [
+            0.03204730711877346,
+            0.030827476177364588,
+            0.03076503099873662
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "decoding": {
+          "archive_sha256": "c22f843fadebfeb9bf2cc885e3755d616be915d70969c700778bc2692880ade9",
+          "complete_bytes": 323800,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.03204730711877346,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            },
+            {
+              "decode_seconds": 0.030827476177364588,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            },
+            {
+              "decode_seconds": 0.03076503099873662,
+              "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.03204730711877346,
+            "median": 0.030827476177364588,
+            "minimum": 0.03076503099873662,
+            "samples": [
+              0.03204730711877346,
+              0.030827476177364588,
+              0.03076503099873662
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.47055821440641254,
+            "p99_error": 0.4152146275742217,
+            "passed": true,
+            "rms_error": 0.27433331265765587,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "warmup_seconds": 0.048118722159415483
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/070-delta2-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "c22f843fadebfeb9bf2cc885e3755d616be915d70969c700778bc2692880ade9",
+          "complete_bytes": 323800,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0009880419820547104,
+            "median": 0.0009880419820547104,
+            "minimum": 0.0009880419820547104,
+            "samples": [
+              0.0009880419820547104
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.47055821440641254,
+          "p99_error": 0.4152146275742217,
+          "passed": true,
+          "rms_error": 0.27433331265765587,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "warmup_seconds": 0.048118722159415483,
+        "wrapper_seconds": {
+          "maximum": 0.0009880419820547104,
+          "median": 0.0009880419820547104,
+          "minimum": 0.0009880419820547104,
+          "samples": [
+            0.0009880419820547104
+          ]
+        }
+      },
+      "complete_bytes": 334555,
+      "decode_process": {
+        "cpu_seconds": 0.5302469999999999,
+        "elapsed_seconds": 0.4739064062014222,
+        "max_individual_process_rss_mib": 91.41015625,
+        "process_returncode": 0,
+        "process_wall_seconds": 0.5676074111834168,
+        "setup_seconds": 0.04658334003761411,
+        "status": "pass",
+        "trial_id": "071-delta2-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.031167310196906328
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.0302842129021883,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        },
+        {
+          "decode_seconds": 0.030345436185598373,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        },
+        {
+          "decode_seconds": 0.030210302211344242,
+          "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.030345436185598373,
+        "median": 0.0302842129021883,
+        "minimum": 0.030210302211344242,
+        "samples": [
+          0.0302842129021883,
+          0.030345436185598373,
+          0.030210302211344242
+        ]
+      },
+      "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "encode_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+      "encode_process": {
+        "cpu_seconds": 0.908384,
+        "elapsed_seconds": 0.8561598043888807,
+        "max_individual_process_rss_mib": 191.0703125,
+        "process_returncode": 0,
+        "process_wall_seconds": 0.9691479988396168,
+        "setup_seconds": 0.046540040988475084,
+        "status": "pass",
+        "trial_id": "070-delta2-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.431423,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5175483240745962
+        },
+        "warmup_seconds": 0.5175771890208125
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "eaf1ec39675cc4d9a79d4ba627752fb41f8028fbaf268735565b08c3d8e59c2f",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.47055821440641254,
+            "p99_error": 0.4152146275742217,
+            "passed": true,
+            "rms_error": 0.27433331265765587,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 334555,
+          "selected_label": null,
+          "verified_encode_seconds": 0.2405769918113947
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 0.2405769918113947,
+        "median": 0.2405769918113947,
+        "minimum": 0.2405769918113947,
+        "samples": [
+          0.2405769918113947
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.47055821440641254,
+        "p99_error": 0.4152146275742217,
+        "passed": true,
+        "rms_error": 0.27433331265765587,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "delta2",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.47055821440641254,
+          "p99_error": 0.4152146275742217,
+          "passed": true,
+          "rms_error": 0.27433331265765587,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 334555,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "delta2",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 327536
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "dc6618f76407fe7c4f5d4c98e12929f88b0783a713c8a1bfa20aadaae59c45f1"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/072-temporal-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/072-temporal-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "35f9cbf5cf7cf51880320e345a1aafeb6612ebf3a9bfee68680d2bb34396bcaa",
+        "complete_bytes": 131236,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.0917710061185062,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09238520311191678,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09174068504944444,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.09238520311191678,
+          "median": 0.0917710061185062,
+          "minimum": 0.09174068504944444,
+          "samples": [
+            0.0917710061185062,
+            0.09238520311191678,
+            0.09174068504944444
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "decoding": {
+          "archive_sha256": "35f9cbf5cf7cf51880320e345a1aafeb6612ebf3a9bfee68680d2bb34396bcaa",
+          "complete_bytes": 131236,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.0917710061185062,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09238520311191678,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09174068504944444,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.09238520311191678,
+            "median": 0.0917710061185062,
+            "minimum": 0.09174068504944444,
+            "samples": [
+              0.0917710061185062,
+              0.09238520311191678,
+              0.09174068504944444
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "warmup_seconds": 0.09266787813976407
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/072-temporal-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "35f9cbf5cf7cf51880320e345a1aafeb6612ebf3a9bfee68680d2bb34396bcaa",
+          "complete_bytes": 131236,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0007203929126262665,
+            "median": 0.0007203929126262665,
+            "minimum": 0.0007203929126262665,
+            "samples": [
+              0.0007203929126262665
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "warmup_seconds": 0.09266787813976407,
+        "wrapper_seconds": {
+          "maximum": 0.0007203929126262665,
+          "median": 0.0007203929126262665,
+          "minimum": 0.0007203929126262665,
+          "samples": [
+            0.0007203929126262665
+          ]
+        }
+      },
+      "complete_bytes": 152992,
+      "decode_process": {
+        "cpu_seconds": 1.378599,
+        "elapsed_seconds": 1.3232615902088583,
+        "max_individual_process_rss_mib": 217.98046875,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.469886383973062,
+        "setup_seconds": 0.04731873096898198,
+        "status": "pass",
+        "trial_id": "073-temporal-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.40232287300750613
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.09280847012996674,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.09200236387550831,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.09184167813509703,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.09280847012996674,
+        "median": 0.09200236387550831,
+        "minimum": 0.09184167813509703,
+        "samples": [
+          0.09280847012996674,
+          0.09200236387550831,
+          0.09184167813509703
+        ]
+      },
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_process": {
+        "cpu_seconds": 1.680932,
+        "elapsed_seconds": 1.6315827048383653,
+        "max_individual_process_rss_mib": 219.12109375,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.8201961922459304,
+        "setup_seconds": 0.04665440693497658,
+        "status": "pass",
+        "trial_id": "072-temporal-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.432588,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5181999919004738
+        },
+        "warmup_seconds": 0.5182267217896879
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "43aa5dc369c2891539b189c2054f7ca857f221e347deebd0c9cc4db214822408",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 152992,
+          "selected_label": null,
+          "verified_encode_seconds": 1.0151549787260592
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 1.0151549787260592,
+        "median": 1.0151549787260592,
+        "minimum": 1.0151549787260592,
+        "samples": [
+          1.0151549787260592
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4999882129245536,
+        "p99_error": 0.48234056086332205,
+        "passed": true,
+        "rms_error": 0.26675122005713614,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "temporal",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 152992,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "greedy-mixed",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 145973
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/074-grouped-motion-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/074-grouped-motion-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "437673a3bd02a7cbef68665bdf07a38a2e37d9dece1b527ce32dfa4f12ba3989",
+        "complete_bytes": 129747,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.09676076285541058,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09501576377078891,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09492147387936711,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.09676076285541058,
+          "median": 0.09501576377078891,
+          "minimum": 0.09492147387936711,
+          "samples": [
+            0.09676076285541058,
+            0.09501576377078891,
+            0.09492147387936711
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "decoding": {
+          "archive_sha256": "437673a3bd02a7cbef68665bdf07a38a2e37d9dece1b527ce32dfa4f12ba3989",
+          "complete_bytes": 129747,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.09676076285541058,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09501576377078891,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09492147387936711,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.09676076285541058,
+            "median": 0.09501576377078891,
+            "minimum": 0.09492147387936711,
+            "samples": [
+              0.09676076285541058,
+              0.09501576377078891,
+              0.09492147387936711
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "warmup_seconds": 0.4071626807563007
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/074-grouped-motion-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "437673a3bd02a7cbef68665bdf07a38a2e37d9dece1b527ce32dfa4f12ba3989",
+          "complete_bytes": 129747,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0007125199772417545,
+            "median": 0.0007125199772417545,
+            "minimum": 0.0007125199772417545,
+            "samples": [
+              0.0007125199772417545
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "warmup_seconds": 0.4071626807563007,
+        "wrapper_seconds": {
+          "maximum": 0.0007125199772417545,
+          "median": 0.0007125199772417545,
+          "minimum": 0.0007125199772417545,
+          "samples": [
+            0.0007125199772417545
+          ]
+        }
+      },
+      "complete_bytes": 171071,
+      "decode_process": {
+        "cpu_seconds": 1.4058480000000002,
+        "elapsed_seconds": 1.3489744402468204,
+        "max_individual_process_rss_mib": 216.875,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.5203466969542205,
+        "setup_seconds": 0.047621751204133034,
+        "status": "pass",
+        "trial_id": "075-grouped-motion-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.09614465292543173
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.0952889728359878,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.09467590507119894,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.0947497352026403,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.0952889728359878,
+        "median": 0.0947497352026403,
+        "minimum": 0.09467590507119894,
+        "samples": [
+          0.0952889728359878,
+          0.09467590507119894,
+          0.0947497352026403
+        ]
+      },
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_process": {
+        "cpu_seconds": 1.7430709999999998,
+        "elapsed_seconds": 1.7369157229550183,
+        "max_individual_process_rss_mib": 218.73828125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.9224658887833357,
+        "setup_seconds": 0.04694618983194232,
+        "status": "pass",
+        "trial_id": "074-grouped-motion-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.433334,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5661540529690683
+        },
+        "warmup_seconds": 0.5661889687180519
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "22bc9d09ad35cad8499bf7406db61b7ad8aa0fe50a2f62b639e58de3b7f52def",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 171071,
+          "selected_label": null,
+          "verified_encode_seconds": 1.0635036719031632
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 1.0635036719031632,
+        "median": 1.0635036719031632,
+        "minimum": 1.0635036719031632,
+        "samples": [
+          1.0635036719031632
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4999882129245536,
+        "p99_error": 0.48234056086332205,
+        "passed": true,
+        "rms_error": 0.26675122005713614,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "grouped-motion",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 171071,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "grouped-sparse",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 164052
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+    },
+    {
+      "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/076-grouped-plas-growfields-local-bake-0.0049214-encode/archive.bin",
+      "archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+      "compact": {
+        "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/076-grouped-plas-growfields-local-bake-0.0049214-encode/compact.trc",
+        "archive_sha256": "f8bc8eceb3d273c8893fd62d9d25ad51a5ce18db27c5555e495ae23e3b1e62f5",
+        "complete_bytes": 131880,
+        "decode_repetitions": [
+          {
+            "decode_seconds": 0.09400628693401814,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09408003091812134,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          },
+          {
+            "decode_seconds": 0.09412750881165266,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+          }
+        ],
+        "decode_seconds": {
+          "maximum": 0.09412750881165266,
+          "median": 0.09408003091812134,
+          "minimum": 0.09400628693401814,
+          "samples": [
+            0.09400628693401814,
+            0.09408003091812134,
+            0.09412750881165266
+          ]
+        },
+        "decoded_bitwise_equal": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "decoding": {
+          "archive_sha256": "f8bc8eceb3d273c8893fd62d9d25ad51a5ce18db27c5555e495ae23e3b1e62f5",
+          "complete_bytes": 131880,
+          "decode_repetitions": [
+            {
+              "decode_seconds": 0.09400628693401814,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09408003091812134,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            },
+            {
+              "decode_seconds": 0.09412750881165266,
+              "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+            }
+          ],
+          "decode_seconds": {
+            "maximum": 0.09412750881165266,
+            "median": 0.09408003091812134,
+            "minimum": 0.09400628693401814,
+            "samples": [
+              0.09400628693401814,
+              0.09408003091812134,
+              0.09412750881165266
+            ]
+          },
+          "decoded_bitwise_equal": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_inner_bytes": true,
+          "independent_audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "matches_encoded_output": true,
+          "source_loaded_after_all_decode_timers": true,
+          "status": "pass",
+          "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "warmup_seconds": 0.0954939341172576
+        },
+        "encoding": {
+          "archive_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/studies/growfields/trials/076-grouped-plas-growfields-local-bake-0.0049214-encode/compact.trc",
+          "archive_sha256": "f8bc8eceb3d273c8893fd62d9d25ad51a5ce18db27c5555e495ae23e3b1e62f5",
+          "complete_bytes": 131880,
+          "exact_inner_bytes": true,
+          "original_archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+          "status": "pass",
+          "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+          "wrapper_seconds": {
+            "maximum": 0.0007628640159964561,
+            "median": 0.0007628640159964561,
+            "minimum": 0.0007628640159964561,
+            "samples": [
+              0.0007628640159964561
+            ]
+          }
+        },
+        "exact_inner_bytes": true,
+        "independent_audit": {
+          "audit_passed": true,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "matches_encoded_output": true,
+        "original_archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+        "source_loaded_after_all_decode_timers": true,
+        "status": "pass",
+        "timing_scope": "One wrapper-only pack; excluded from verified plain encoding",
+        "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "warmup_seconds": 0.0954939341172576,
+        "wrapper_seconds": {
+          "maximum": 0.0007628640159964561,
+          "median": 0.0007628640159964561,
+          "minimum": 0.0007628640159964561,
+          "samples": [
+            0.0007628640159964561
+          ]
+        }
+      },
+      "complete_bytes": 173405,
+      "decode_process": {
+        "cpu_seconds": 1.3874199999999999,
+        "elapsed_seconds": 1.3320591561496258,
+        "max_individual_process_rss_mib": 216.86328125,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.5202990877442062,
+        "setup_seconds": 0.04624695423990488,
+        "status": "pass",
+        "trial_id": "077-grouped-plas-growfields-local-bake-0.0049214-decode",
+        "warmup_seconds": 0.39853351889178157
+      },
+      "decode_repetitions": [
+        {
+          "decode_seconds": 0.09506812505424023,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.09363786270841956,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        },
+        {
+          "decode_seconds": 0.09393315901979804,
+          "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+        }
+      ],
+      "decode_seconds": {
+        "maximum": 0.09506812505424023,
+        "median": 0.09393315901979804,
+        "minimum": 0.09363786270841956,
+        "samples": [
+          0.09506812505424023,
+          0.09363786270841956,
+          0.09393315901979804
+        ]
+      },
+      "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+      "encode_process": {
+        "cpu_seconds": 1.822208,
+        "elapsed_seconds": 1.7714540618471801,
+        "max_individual_process_rss_mib": 218.6484375,
+        "process_returncode": 0,
+        "process_wall_seconds": 1.9203988858498633,
+        "setup_seconds": 0.04673715075477958,
+        "status": "pass",
+        "trial_id": "076-grouped-plas-growfields-local-bake-0.0049214-encode",
+        "warmup_report": {
+          "observed": {
+            "cpu_seconds": 0.43110599999999993,
+            "max_individual_process_rss_mib": 191.0703125,
+            "numba_threading_layer": "tbb",
+            "numba_threads": 1,
+            "status": "pass"
+          },
+          "process_returncode": 0,
+          "seconds": 0.5182235790416598
+        },
+        "warmup_seconds": 0.5182508607394993
+      },
+      "encode_repetitions": [
+        {
+          "archive_sha256": "c90f4ec3621de1fabfae4bbce8441c2c4791754db7d60b8d5d39c9f5fde15d7a",
+          "audit": {
+            "audit_passed": true,
+            "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+            "exact_original_identities": true,
+            "exact_original_organ_labels": true,
+            "exact_original_timestamps": true,
+            "exact_original_visibility": true,
+            "full_coverage": true,
+            "hidden_samples_are_nan": true,
+            "max_error": 0.4999882129245536,
+            "p99_error": 0.48234056086332205,
+            "passed": true,
+            "rms_error": 0.26675122005713614,
+            "source_dtype": "float32",
+            "visible_samples": 236045
+          },
+          "candidate_attempts": 0,
+          "complete_bytes": 173405,
+          "selected_label": null,
+          "verified_encode_seconds": 1.1553915496915579
+        }
+      ],
+      "encode_seconds": {
+        "maximum": 1.1553915496915579,
+        "median": 1.1553915496915579,
+        "minimum": 1.1553915496915579,
+        "samples": [
+          1.1553915496915579
+        ]
+      },
+      "epsilon": 0.5,
+      "epsilon_ratio": 0.0049214015077217715,
+      "independent_audit": {
+        "audit_passed": true,
+        "decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2",
+        "exact_original_identities": true,
+        "exact_original_organ_labels": true,
+        "exact_original_timestamps": true,
+        "exact_original_visibility": true,
+        "full_coverage": true,
+        "hidden_samples_are_nan": true,
+        "max_error": 0.4999882129245536,
+        "p99_error": 0.48234056086332205,
+        "passed": true,
+        "rms_error": 0.26675122005713614,
+        "source_dtype": "float32",
+        "visible_samples": 236045
+      },
+      "method": "grouped-plas",
+      "metrics": {
+        "audit": {
+          "audit_passed": true,
+          "exact_original_identities": true,
+          "exact_original_organ_labels": true,
+          "exact_original_timestamps": true,
+          "exact_original_visibility": true,
+          "full_coverage": true,
+          "hidden_samples_are_nan": true,
+          "max_error": 0.4999882129245536,
+          "p99_error": 0.48234056086332205,
+          "passed": true,
+          "rms_error": 0.26675122005713614,
+          "source_dtype": "float32",
+          "visible_samples": 236045
+        },
+        "audit_passed": true,
+        "complete_bytes": 173405,
+        "full_coverage": true,
+        "identity_sidepacket_bytes": 6678,
+        "method": "grouped-sparse",
+        "outer_framing_bytes": 341,
+        "packets": 24,
+        "trajectory_stream_bytes": 166386
+      },
+      "sample_id": "growfields-local-bake",
+      "source_loaded_after_all_decode_timers": true,
+      "stable_complete_bytes": true,
+      "stable_packet_hashes": true,
+      "status": "pass",
+      "warmup_decoded_sha256": "14cce0d85dd206cef6b4031818ef7befbb85956dec8898a598c8642aef1448c2"
+    }
+  ],
+  "protocol": {
+    "absolute_epsilons": [
+      0.125,
+      0.25,
+      0.5,
+      1.0,
+      2.0
+    ],
+    "authors": {
+      "hrtc": {
+        "author_commit": "2281eb34dca09f067ea77b1906cfac15d7b8955c",
+        "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io",
+        "decoder_files_sha256": {
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/author_manifest.json": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee"
+        }
+      },
+      "mdz": {
+        "author_commit": "db2eca3ea8ae526ee1328649a1caf1a691b45873",
+        "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport",
+        "decoder_files_sha256": {
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/author_manifest.json": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3"
+        }
+      },
+      "mixpiece": {
+        "author_commit": "f4e875c346d5986660a05d54a9d167a1cdfe023e",
+        "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1",
+        "decoder_files_sha256": {
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/author_manifest_arena1.json": "3f779c2f1260ce8ad4ea4be468bac59436959f1546ee3b0b0c7aad898fdf6e10",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/native/libzstd-jni-1.5.4-2.so": "cc3e9a79a21f79cf70d74b61d49887c70b09cc6313964491684e4ab5e0c56ce6",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/zstd-jni-1.5.4-2.jar": "d697a4c06cc06b507123a113a3eb4d2b83e69e531c3ee40f3e2658785992fd1f",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece-transport.jar": "0f278f4b7691cd44ad610724b903ed5d65f29a7a9c60dac71c32be34c0c42763",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1": "f143f9a32ed8a78e5504a6105fd6f7eab4308feade311e514c0a80024bc62ef9",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1.deps.json": "869a9c4c277870b9505f9265481195275fc9c5889bf59e3c1e24387073ed2067"
+        }
+      },
+      "pfpl": {
+        "author_commit": "36f5aaef42744ed78b4d1525b03a7fb2168b363c",
+        "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/build/pfpl_transport",
+        "decoder_files_sha256": {
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/author_manifest.json": "30b898c15e6fe27c6198f22f466b49f0d1d1f9131fdb2b9706a701749422ee17",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/build/pfpl_transport": "174d9f8aaf0fcc0f078621a97720d9942b9e3291fbf3bb910ba756104520bee7"
+        }
+      },
+      "sperr": {
+        "author_commit": "9a16ab0ea3af8f4d534634a51d51d65acb9fcb37",
+        "binary": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/build/bin/sperr2d",
+        "decoder_files_sha256": {
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/author_manifest.json": "5e5525e04751d9aef1d6ef427cc4c004355586e69a4746f57c3bc4dc41165796",
+          "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/build/bin/sperr2d": "088c66222bd839213cdf910784195d69e4a8fcab3dd0d1d6d601884cc8a49110"
+        }
+      }
+    },
+    "compact_scope": "Same envelope for every accepted Grow plain witness; exact unwrapping and bitwise decoded fields; not a compact-aware shipped selector",
+    "compact_transport": true,
+    "corpus": "growfields",
+    "decode_repeats": 3,
+    "evidence_sha256": {
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-components/models-study/calibration-selection.json": "166c5e39d2091e652b51b77ee87e5a397143610363cfd6b7637303300ed56c04",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-components/sperr-study/calibration-selection.json": "ee1c4fd2866b90b2a949461eb69f7b3517d85e0cbd27f57ce8be67023b6d563f",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/author_manifest_arena1.json": "3f779c2f1260ce8ad4ea4be468bac59436959f1546ee3b0b0c7aad898fdf6e10",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/native/libzstd-jni-1.5.4-2.so": "cc3e9a79a21f79cf70d74b61d49887c70b09cc6313964491684e4ab5e0c56ce6",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/deps/zstd-jni-1.5.4-2.jar": "d697a4c06cc06b507123a113a3eb4d2b83e69e531c3ee40f3e2658785992fd1f",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece-transport.jar": "0f278f4b7691cd44ad610724b903ed5d65f29a7a9c60dac71c32be34c0c42763",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1": "f143f9a32ed8a78e5504a6105fd6f7eab4308feade311e514c0a80024bc62ef9",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/mixpiece/mixpiece_codec_arena1.deps.json": "869a9c4c277870b9505f9265481195275fc9c5889bf59e3c1e24387073ed2067",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/author_manifest.json": "30b898c15e6fe27c6198f22f466b49f0d1d1f9131fdb2b9706a701749422ee17",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/pfpl/build/pfpl_transport": "174d9f8aaf0fcc0f078621a97720d9942b9e3291fbf3bb910ba756104520bee7",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/author_manifest.json": "5e5525e04751d9aef1d6ef427cc4c004355586e69a4746f57c3bc4dc41165796",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/authors/sperr/build/bin/sperr2d": "088c66222bd839213cdf910784195d69e4a8fcab3dd0d1d6d601884cc8a49110",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/codec-study/calibration-selection.json": "d7ddf6bd14ff8618efa48a437e83529f41565f54114eb12ac0ba55d917afd0d9",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/baseline-round2/mixpiece-runtime-study/calibration-selection.json": "3102821d010bd3c3e27b2ad967f989b0d2495a1ff018ad5cd5cfb375c3059130",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/X.npy": "792a8ea271474fca749ef17f029f79a8f3816ef4fb4073a8a20a9e4633ac8e99",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/organ_ids.npy": "593843c4e41c5a26c6d4c5ef7f1635cfdf3e0beed3d3ee53e1edb78c26728921",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/provenance.json": "5360cf25543df6ff06d98c2f4854710fd44101795291c24d168457877228dfee",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/times.npy": "b00533008864442c07ab2e2ad4fa3945eed9ef7c2f9bf886465abfffb002b2f5",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/valid.npy": "91638dfb732ade574a95971abbbb7531cae74bb430aa72676658c89003737219",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields/measured-source.zip": "1a772c18a280492151a0ba35ec8eefc3537bf1ff794c9957767ebce215a2b466",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields/protocol.json": "a657f7b52d30ab983697b8e90ee9ccf3bd56ed2e95c98bb843124a4f294efd35",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/matched-three-round/studies/growfields/report.json": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/parity.json": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/rd-three-round/validation/runtime-parity.json": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/combined-study/calibration-selection.json": "f4c6207ac00a813d68951ef3f872301929fe42b8f109dc6614454e646b9581e5",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/author_manifest.json": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hrtc-author/hrtc_binary_io": "53c9fda9902b196233a9c8f5ff38a6ead6e8f28238057e799ba88f5ec148cbee",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/hybrid-study-v2/calibration-selection.json": "569de4cb2193244c6c076b4ae6569ada097fc873875ac235d26b86f1e5579892",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/author_manifest.json": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/mdz-author/build/mdz_transport": "2921d87f40e95c4c9e7dea43b03e1173723eff5bf48a6fa695f680a17707cfb3",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/trajectory-next-baselines/study/calibration-selection.json": "b44cfcd26bdca9dd4010d3dae787f4d2b7b68e6097627a5668fd86bfa8c1a568",
+      "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/unified-benchmark/methods.json": "3f621e8f52847195768b61c81442357049d6f11f07228bbaeb651c3f235a454e"
+    },
+    "expected_cases": 65,
+    "hardware": {
+      "affinity": [
+        0
+      ],
+      "cpu_model": "Intel(R) Core(TM) i9-14900K",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "python": "3.11.5",
+      "runtime_versions": {
+        "numba": "0.64.0",
+        "numpy": "1.24.3",
+        "scipy": "1.11.1",
+        "threadpoolctl": "3.5.0",
+        "zstandard": "0.23.0"
+      },
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "NUMBA_THREADING_LAYER": null,
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    "historical_mesh_anchors": null,
+    "limits": {
+      "author_child_address_space_bytes": 805306368,
+      "concurrent_effective_address_space_bytes": 2013265920,
+      "max_work_bytes": 268435456,
+      "one_cpu": true,
+      "parent_soft_address_space_bytes": 402653184,
+      "study_disk_cap_bytes": 1073741824,
+      "study_wall_seconds": 900,
+      "trial_cpu_upper_bound_seconds": 90,
+      "trial_disk_reserve_bytes": 285212672,
+      "trial_wall_seconds": 90,
+      "worker_hard_address_space_bytes": 805306368,
+      "worker_soft_address_space_bytes": 805306368
+    },
+    "measured_source_zip_sha256": "f57297ac16b8662012248513aba098fa79add84600546248e7c61bb3a3e17f80",
+    "method_order": "Mesh paired reversal via balanced_plan; GrowFields rotations3*i with alternate reversal, one field cannot fully counterbalance positions",
+    "methods": {
+      "affine": {
+        "module": "native-observed",
+        "options": {},
+        "profile": "affine-field"
+      },
+      "delta": {
+        "module": "native-observed",
+        "options": {},
+        "profile": "delta"
+      },
+      "delta2": {
+        "module": "native-observed",
+        "options": {},
+        "profile": "delta2"
+      },
+      "grouped-motion": {
+        "module": "native-observed",
+        "options": {
+          "ordering_mode": "motion",
+          "storage_layout": "auto"
+        },
+        "profile": "grouped-sparse"
+      },
+      "grouped-plas": {
+        "module": "native-observed",
+        "options": {
+          "ordering_mode": "plas",
+          "storage_layout": "auto"
+        },
+        "profile": "grouped-sparse"
+      },
+      "hrtc": {
+        "author": "hrtc",
+        "module": "benchmarks.observed_reference",
+        "profile": "qp25"
+      },
+      "lossless": {
+        "module": "native-observed",
+        "options": {},
+        "profile": "raw-zstd"
+      },
+      "mdz": {
+        "author": "mdz",
+        "module": "benchmarks.observed_reference",
+        "profile": "adp-full"
+      },
+      "mixpiece": {
+        "author": "mixpiece",
+        "module": "benchmarks.observed_reference",
+        "profile": "flat-nt"
+      },
+      "pfpl": {
+        "author": "pfpl",
+        "module": "benchmarks.observed_reference",
+        "profile": "abs-serial"
+      },
+      "rigid": {
+        "module": "native-observed",
+        "options": {},
+        "profile": "rigid-groups"
+      },
+      "sperr": {
+        "author": "sperr",
+        "module": "benchmarks.observed_reference",
+        "profile": "planes-tn"
+      },
+      "temporal": {
+        "module": "native-observed",
+        "options": {
+          "storage_layout": "auto"
+        },
+        "profile": "greedy-mixed"
+      }
+    },
+    "planned_cases": [
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "lossless",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "delta",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "delta2",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "temporal",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "grouped-motion",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "grouped-plas",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "affine",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "rigid",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "mdz",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "hrtc",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "pfpl",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "sperr",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0012303503769304429,
+        "method": "mixpiece",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "delta2",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "delta",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "lossless",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "mixpiece",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "sperr",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "pfpl",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "hrtc",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "mdz",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "rigid",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "affine",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "grouped-plas",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "grouped-motion",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0024607007538608857,
+        "method": "temporal",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "affine",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "rigid",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "mdz",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "hrtc",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "pfpl",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "sperr",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "mixpiece",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "lossless",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "delta",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "delta2",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "temporal",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "grouped-motion",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.0049214015077217715,
+        "method": "grouped-plas",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "mdz",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "rigid",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "affine",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "grouped-plas",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "grouped-motion",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "temporal",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "delta2",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "delta",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "lossless",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "mixpiece",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "sperr",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "pfpl",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.009842803015443543,
+        "method": "hrtc",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "mixpiece",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "lossless",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "delta",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "delta2",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "temporal",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "grouped-motion",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "grouped-plas",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "affine",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "rigid",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "mdz",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "hrtc",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "pfpl",
+        "sample_id": "growfields-local-bake"
+      },
+      {
+        "epsilon_ratio": 0.019685606030887086,
+        "method": "sperr",
+        "sample_id": "growfields-local-bake"
+      }
+    ],
+    "ratios": [
+      0.0012303503769304429,
+      0.0024607007538608857,
+      0.0049214015077217715,
+      0.009842803015443543,
+      0.019685606030887086
+    ],
+    "reference_protocol_sha256": "9d5409a6acfc2ba381d34ba6d13618293fe112796a0da0ec02b81b93934ad523",
+    "reference_report_sha256": "5c03c685dd030f272a4d5d1c469412ce26ec2258df4273a23fbb2e88f132a060",
+    "repeats": 1,
+    "runtime_parity_receipt_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+    "samples": [
+      {
+        "absolute_epsilon": 0.5,
+        "id": "growfields-local-bake",
+        "initial_bbox_diagonal": 101.59707538909203,
+        "raw_geometry_bytes": 3771741,
+        "raw_visible_bytes": 3134397,
+        "shape": [
+          2981,
+          97,
+          3
+        ],
+        "source_files": {
+          "X.npy": {
+            "bytes": 3470012,
+            "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/X.npy",
+            "sha256": "792a8ea271474fca749ef17f029f79a8f3816ef4fb4073a8a20a9e4633ac8e99"
+          },
+          "organ_ids.npy": {
+            "bytes": 12052,
+            "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/organ_ids.npy",
+            "sha256": "593843c4e41c5a26c6d4c5ef7f1635cfdf3e0beed3d3ee53e1edb78c26728921"
+          },
+          "provenance.json": {
+            "bytes": 63267,
+            "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/provenance.json",
+            "sha256": "5360cf25543df6ff06d98c2f4854710fd44101795291c24d168457877228dfee"
+          },
+          "times.npy": {
+            "bytes": 904,
+            "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/times.npy",
+            "sha256": "b00533008864442c07ab2e2ad4fa3945eed9ef7c2f9bf886465abfffb002b2f5"
+          },
+          "valid.npy": {
+            "bytes": 289285,
+            "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/valid.npy",
+            "sha256": "91638dfb732ade574a95971abbbb7531cae74bb430aa72676658c89003737219"
+          }
+        },
+        "split": "evaluation",
+        "total_positions": 289157,
+        "visibility_context": {
+          "contiguous_runs": 2981,
+          "groups": [
+            {
+              "start": 0,
+              "stop": 97,
+              "tracks": 2048
+            },
+            {
+              "start": 24,
+              "stop": 97,
+              "tracks": 421
+            },
+            {
+              "start": 84,
+              "stop": 97,
+              "tracks": 512
+            }
+          ],
+          "interval_groups": 3
+        },
+        "visible_positions": 236045
+      }
+    ],
+    "schema": 1,
+    "scope": "Full original development-known fields; new RD points, no profile retuning or source subsampling",
+    "source_parity_receipt_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+    "source_sha256": {
+      "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+      "benchmarks/academic_hpez.py": "f235d8c0dea56f40bc11a1b0003d296cbc82fd745b73d98da7d83f2e27169729",
+      "benchmarks/bbsolver_reference.py": "529b6979834618b657c179779c8e05757c190d13d9ed9002df2da810c5ec1721",
+      "benchmarks/cloth_mesh.py": "d08faef1abe3bf149c3a91c517cb1bf5ecc535901a2f33cfd755e340777918a7",
+      "benchmarks/component_study.py": "216fb45c857dcc80860511cba5267248dfd0aac88cf48e9841b32e029eec4148",
+      "benchmarks/draco_reference.py": "b63d3bd9c270012fecec8d9e14f7103c404b7ba1b9f5899d1c2927c8df55b841",
+      "benchmarks/draco_study.py": "cb901eaeb0514cdb3853d2bf2f48bcb8f369ad6185e0e3972a32baa56ccb61ab",
+      "benchmarks/dt4d_data.py": "fc172aa5bca011c267c50966f76c5628edc090be7b0b4dff8ddd99307f6b9430",
+      "benchmarks/dt4d_sequence.py": "0a659c767134d938acf6f8fceb791f670f292a8209c5ce457d1c3b63c6bb779a",
+      "benchmarks/dt4d_study.py": "9df9f490ceeb5d7abf7475f13367a0ee4febb946ebfb213dc1d9be8a1f469365",
+      "benchmarks/framing_study.py": "c7fc7f9c1dfa93549e466d86665aa6dc595f61d96d556f2a94bba1df1552640d",
+      "benchmarks/growfields_bake.py": "06e0008d6f622cfb9668ac40c8cc42d641b643eafa2b09c077b2fd498acffc00",
+      "benchmarks/growfields_study.py": "2c7807e124e6abe469b764a72dab8c9d1edadea708e5ed52486c7d3ee9533c6b",
+      "benchmarks/hpez_reference.py": "139d2225b1f3657a16df5322a1a7f899b1e49c1ffbac439b7d125859bdf9484a",
+      "benchmarks/hrtc_reference.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "benchmarks/knot_allocation.py": "39a3742675725f4fc51a3a8c26a1b5414f3f73821e0cf8858c2f37f42839fa9f",
+      "benchmarks/knot_comparison.py": "0a17dde2f18ba8c171832fcfd8806cf92fa607060215be766e856c0412b01e76",
+      "benchmarks/knot_paths.py": "bd6daa998686340543b95283e89ab2b516cba21a70eb6267bf7282373623c869",
+      "benchmarks/matched_study.py": "d3d3025d5e88fcbc6711ac54c7ff5ec21ec6b3fde1523c1903bf4d486bd4af4f",
+      "benchmarks/mdz_combined_study.py": "cd485130fd9e119eb9409022852a44799013aa519b25928877c381964a39fde7",
+      "benchmarks/mdz_hybrid_study.py": "03b6e1b48c4794ec20705eb27e91139c7385ff6d92915923e4a0528d73a5ae5d",
+      "benchmarks/mdz_models.py": "ab5fe38097501632c036ed8981d672d3c5948b82591c0135b6df4d46b0847ffc",
+      "benchmarks/mdz_ordered.py": "4c36772be8a4c5ed5f8f549acc116caddd4ba2184386e2d17f5124d975e612f7",
+      "benchmarks/mdz_ordered_models.py": "87212d665ecb9a58b1cba45ae57e0fbb1a5953345985d3c037b3678cc11efd31",
+      "benchmarks/mdz_pipeline.py": "055631fb01ed60d6b313e540694f31d740a183c24206aa3191982e633d5aff01",
+      "benchmarks/mdz_reference.py": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "benchmarks/minimax_allocation.py": "28876bee1929efaf637762d07ea190db839e74b1c9fc3e24b9280c86ff87df08",
+      "benchmarks/mixpiece_reference.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "benchmarks/observed_reference.py": "d052123142f083842e91f0b25a0e3d1cf628698ffdb7b059d263e0bdb956b893",
+      "benchmarks/performance_study.py": "9f0feff1598b5fee08a053614c4e4ef65488cc2991798aaa3bb985c8dc05c959",
+      "benchmarks/pfpl_reference.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "benchmarks/rd_sweep.py": "9a0ac4f6e582b79d09610407682f2768280e3d08216e250f1e7410dd9bcf21da",
+      "benchmarks/round2_codecs.py": "1e92d7909b1ebb182180586c4bc49c4547ec77b40cb9a8eb34e2cd05e979de73",
+      "benchmarks/round2_knots.py": "ac7eb9e1ba8258c04e22f29dea813e6a59cd7481fab8cd2a46a26b23ab7e65f2",
+      "benchmarks/round2_knots_validation.py": "a497a7fec9bcf657e67ac97b4bfa4b8ab4e611bd6518a5b9676882c8f522d91c",
+      "benchmarks/selector_cost_study.py": "3b109378a1a258da967d788abb51483b77ce92020d0bc53d8e10fca90ff1ce7f",
+      "benchmarks/sperr_models.py": "98d3483d12da5da366d16c7dd2f0ba5c65e66719ce5e953b002cbf3a7f0350ef",
+      "benchmarks/sperr_reference.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "benchmarks/splineop_reference.py": "7b324896e58c550f0e157856b8bc1b834eeb30e8294ef22c49f999b46ae8b4db",
+      "benchmarks/temporal_factorial.py": "cedee0b5ce09f1138e3b0b1b294c41502d694dfeb96363e64bd519db1b3eaf53",
+      "benchmarks/trajectory_baselines.py": "269e68ea520b49c885ec589d7afa3f4fb6a0eb4527a6d837ee218e0d4ca7b69d",
+      "benchmarks/trajectory_grouped.py": "d5e663ec9880789ff70d6b2d54ffe11c62bce428c5161cc6e38a3ec22b615504",
+      "benchmarks/trajectory_storage.py": "2fe0604bd6d7ab7f3501b47505232c943e5a86e62e8d46371e974d0db2f1162d",
+      "benchmarks/unified.py": "d041aa142e77c29fb99904031dcdad90570cfe8815d38e5177da29b5186b70a4",
+      "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+      "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+      "trajectory_agent/archive.py": "3b52f4d06bd5268cc2183c2a0ec017788e0b78f87a5d427a677eb4c4802783ee",
+      "trajectory_agent/archive_cli.py": "8278435f7f688c4a4381d765c78c518a00f697087cca9416ae7256d25eacb009",
+      "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+      "trajectory_agent/cli.py": "673f9ad8f1636eebe053677a6c43385155154e4ea0445169a2ff13f66d1706b4",
+      "trajectory_agent/mesh.py": "3f058031192d5bb4ea6bbcf487b83ce31206a5b359201917045857e82ce972af",
+      "trajectory_agent/mesh_sequence.py": "9a929d96be341f8d4ba50a9c5b373271b3431098577fa943726007e63f200827",
+      "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+      "trajectory_agent/selection.py": "36dfd35dda8c980e2aed315be31293555e0dec798cfc5e76bb44e490688b4333",
+      "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+      "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+      "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+      "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+      "trajectory_codec/archive_envelope.py": "afe28f048a4d144d8c0155d9bc20c9e73569e0d59db48eb070bb7e460631af8c",
+      "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+      "trajectory_codec/cli.py": "cc6e780749e1c921306a113282f31aeb10d17a9775154c820ac7c104c6d68482",
+      "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+      "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+      "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+      "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+      "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+      "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+      "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+      "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+      "trajectory_codec/mesh_sequence.py": "df14c9fed5089ae25dc06e2908f23c2eaa1fa2bd29d8ab1c072850ddda051791",
+      "trajectory_codec/motion_model.py": "789f57269226c29e925b7da394356e460ae5d04e9fbe68845a683cdb7b7aa4e7",
+      "trajectory_codec/observed_archive.py": "bf0fa5f32ae45b7250a3d32eb4ad7d6f0ca99b386cef6ab219fc8f47b74934c8",
+      "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+      "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+      "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+      "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+      "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+      "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+      "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+      "trajectory_codec/temporal_layout.py": "f8bbf8cafaa957232c2c65db7c7e25ac76850bef5a20d4a929ea32df14181beb",
+      "trajectory_codec/temporal_lp.py": "68e4b5c098f6daf8a221625d4dd33a53dda24d4c545700e14e8cef8d875ffc8b",
+      "trajectory_codec/temporal_paths.py": "c6d38f034444bce2e804d20dff2e6147b573335f7d1e2e2853b38139743b81a2",
+      "trajectory_codec/temporal_refinement.py": "76563b0d61f24d2b63bc6f735462d3c85eb1565063fd9706dc589822168b89b0",
+      "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+      "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+      "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+      "trajectory_common/capabilities.py": "e4f4a91d70d67f7fe188f2db5bc2407afd7303da4cf1b70c7b61473ec0f1bf6b",
+      "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+      "trajectory_common/experiment_runtime.py": "971ca3ba6e0ceca60fc560e8d6fd470d4e140bb77f279a8ad23f52de79ec4a40",
+      "trajectory_common/npy_io.py": "c9b2ae14aaba643e8e9a5b9798d8f659812abcde3eb8584ba07f4f8fd8ceec57",
+      "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+      "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+      "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+      "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+    },
+    "timing_contract": "One verified public encode with fresh decode/source audit and output fingerprint; identical excluded dedicated native warmup charged to phase; separate1warm+3timed sourcefree decodes; Grow BOTH plain/compact modes finish all timers before source arrays load; wrapper-only pack excluded from whole encoder E"
+  },
+  "schema": 1,
+  "source_report_sha256": "5f80afabe5970f8b89c7382c10329eb6ca1b7e807b28d05e5f80833d8289c5e3",
+  "source_report_status": "running"
+}

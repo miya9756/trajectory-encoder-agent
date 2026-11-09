@@ -1,0 +1,14 @@
+test_both_transport_timers_finish_before_any_source_arrays_load (test_rd_sweep.RDSweepContracts.test_both_transport_timers_finish_before_any_source_arrays_load) ... ok
+test_changed_encoded_output_is_ineligible_even_with_a_passing_mock_audit (test_rd_sweep.RDSweepContracts.test_changed_encoded_output_is_ineligible_even_with_a_passing_mock_audit) ... ok
+test_compact_decode_failure_does_not_erase_valid_plain (test_rd_sweep.RDSweepContracts.test_compact_decode_failure_does_not_erase_valid_plain) ... ok
+test_compact_preserves_exact_plain_witness_and_wrapper_only_scope (test_rd_sweep.RDSweepContracts.test_compact_preserves_exact_plain_witness_and_wrapper_only_scope) ... ok
+test_corrupt_optional_compact_packet_does_not_erase_valid_plain (test_rd_sweep.RDSweepContracts.test_corrupt_optional_compact_packet_does_not_erase_valid_plain) ... ok
+test_finite_grids_cover_every_original_method_and_field (test_rd_sweep.RDSweepContracts.test_finite_grids_cover_every_original_method_and_field) ... ok
+test_independent_compact_witness_cannot_escape_an_abnormal_whole_worker (test_rd_sweep.RDSweepContracts.test_independent_compact_witness_cannot_escape_an_abnormal_whole_worker) ... ok
+test_new_grid_does_not_mutate_original_worker_constants (test_rd_sweep.RDSweepContracts.test_new_grid_does_not_mutate_original_worker_constants) ... ok
+test_plain_decode_failure_can_leave_independently_audited_compact (test_rd_sweep.RDSweepContracts.test_plain_decode_failure_can_leave_independently_audited_compact) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.079s
+
+OK

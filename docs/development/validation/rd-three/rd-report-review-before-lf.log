@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "plain_cases": 785,
+  "compact_cases": 65,
+  "aggregate_entries": 250,
+  "complete_aggregate_entries": 250,
+  "selector_decisions": 60,
+  "max_individual_process_rss_mib": 323.49609375,
+  "checked_manifest_outputs": 28,
+  "review_seconds": 0.2934611989185214
+}

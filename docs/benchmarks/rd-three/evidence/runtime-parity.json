@@ -1,0 +1,111 @@
+{
+  "current": {
+    "affinity": [
+      0
+    ],
+    "cpu_model": "Intel(R) Core(TM) i9-14900K",
+    "machine": "x86_64",
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.11.5",
+    "runtime_versions": {
+      "numba": "0.64.0",
+      "numpy": "1.24.3",
+      "scipy": "1.11.1",
+      "threadpoolctl": "3.5.0",
+      "zstandard": "0.23.0"
+    },
+    "thread_environment": {
+      "MKL_NUM_THREADS": "1",
+      "NUMBA_NUM_THREADS": "1",
+      "NUMBA_THREADING_LAYER": null,
+      "NUMEXPR_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "OMP_THREAD_LIMIT": "1",
+      "OPENBLAS_NUM_THREADS": "1"
+    }
+  },
+  "legacy": {
+    "cloth": {
+      "affinity": [
+        0
+      ],
+      "cpu_model": "Intel(R) Core(TM) i9-14900K",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "python": "3.11.5",
+      "runtime_versions": {
+        "numba": "0.64.0",
+        "numpy": "1.24.3",
+        "scipy": "1.11.1",
+        "threadpoolctl": "3.5.0",
+        "zstandard": "0.23.0"
+      },
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "NUMBA_THREADING_LAYER": null,
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    "dt4d": {
+      "affinity": [
+        0
+      ],
+      "cpu_model": "Intel(R) Core(TM) i9-14900K",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "python": "3.11.5",
+      "runtime_versions": {
+        "numba": "0.64.0",
+        "numpy": "1.24.3",
+        "scipy": "1.11.1",
+        "threadpoolctl": "3.5.0",
+        "zstandard": "0.23.0"
+      },
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "NUMBA_THREADING_LAYER": null,
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    },
+    "growfields": {
+      "affinity": [
+        0
+      ],
+      "cpu_model": "Intel(R) Core(TM) i9-14900K",
+      "machine": "x86_64",
+      "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+      "python": "3.11.5",
+      "runtime_versions": {
+        "numba": "0.64.0",
+        "numpy": "1.24.3",
+        "scipy": "1.11.1",
+        "threadpoolctl": "3.5.0",
+        "zstandard": "0.23.0"
+      },
+      "thread_environment": {
+        "MKL_NUM_THREADS": "1",
+        "NUMBA_NUM_THREADS": "1",
+        "NUMBA_THREADING_LAYER": null,
+        "NUMEXPR_NUM_THREADS": "1",
+        "OMP_NUM_THREADS": "1",
+        "OMP_THREAD_LIMIT": "1",
+        "OPENBLAS_NUM_THREADS": "1"
+      }
+    }
+  },
+  "legacy_bundle_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+  "numerical_fits": false,
+  "numerical_imports": false,
+  "recorded_runtime_fields_equal": true,
+  "schema": 1,
+  "scope": "Equality of recorded Python/platform/CPU/affinity/package versions and configured thread fields; historic unrecorded package binary hashes are not recovered",
+  "status": "pass"
+}
