@@ -33,7 +33,7 @@ class ComponentPolicyTests(unittest.TestCase):
             _,r=mdz_pipeline.encode_candidate(x,t,f,.01,binary='/fake',model_profile='lattice',ordering_profile='morton',combined_profile='morton-lattice',normal_diagnostics=False,prune_dominated=False)
         self.assertEqual(r['model_storage'],'auto-bitplanes')
         for name,kw in calls:
-            if name in ('benchmarks.mdz_models','benchmarks.mdz_ordered_models'):self.assertEqual(kw['model_storage'],'auto-bitplanes')
+            if name in ('trajectory_codec.reference_mdz_models','trajectory_codec.reference_mdz_ordered_models'):self.assertEqual(kw['model_storage'],'auto-bitplanes')
             else:self.assertNotIn('model_storage',kw)
 
 if __name__=='__main__':unittest.main()

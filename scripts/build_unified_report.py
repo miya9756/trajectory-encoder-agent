@@ -711,7 +711,7 @@ def markdown(summary, report):
         'The clips are the same already-seen development corpus. Historical calibration choices are frozen; '
         'these measurements establish neither unseen-data performance nor a general codec ranking.', '',
         '[Self-contained HTML](report.html) · [machine-readable summary](summary.json) · '
-        '[raw frozen evidence](evidence/manifest.json) · [reproduction and timing contract](reproduce.md)', '',
+        '[raw frozen evidence](evidence/manifest.json) · [reproduction and timing contract](../../../cookbook/report.md#evidence)', '',
         f"Measured host: **{hardware.get('cpu_model', 'recorded in the frozen protocol')}**; "
         f"Python {hardware.get('python', 'unknown')}. Numerical work uses one CPU and one library thread, "
         f"serial jobs, a {limits.get('max_work_bytes', 0)/(1<<20):.0f} MiB declared workspace, "
@@ -838,8 +838,8 @@ def markdown(summary, report):
         'than present the smallest packet as the fastest codec. The Pareto sets in summary.json are descriptive '
         'frontiers among these measured points, with no equal-distortion interpolation or uncertainty claim.', '',
         'The current whole-field native temporal branch uses greedy allocation. Its performance does not establish '
-        'a whole-field benefit from discrete DP. The separate [controlled allocation study](../round2/README.md) '
-        'and [bounded packet reranker](../components/README.md) retain their eight-track, 64-frame scope. '
+        'a whole-field benefit from discrete DP. The separate [controlled allocation study](../../../cookbook/report.md#evidence) '
+        'and [bounded packet reranker](../../../cookbook/report.md#evidence) retain their eight-track, 64-frame scope. '
         'Additive shortest-path optimality applies to the admitted finite quantized candidate graph; '
         'it does not imply minimum final entropy-coded bytes or a continuously optimal spline.', '',
         'The engineering contribution is a bounded implementation with explicit observation/storage semantics, '
@@ -903,7 +903,7 @@ def markdown(summary, report):
         'SPERR ([Li et al., IPDPS 2023](https://doi.org/10.1109/IPDPS54959.2023.00104)) and '
         'Mix-Piece ([Kitsios et al., VLDB Journal 2024](https://doi.org/10.1007/s00778-024-00862-z)). '
         'The [reference adapter documentation](../../../../benchmarks/reference_drivers/README.md) and '
-        '[round-two protocol](../round2/protocol.md) retain source pins, driver scope and notices. '
+        '[round-two protocol](../../../cookbook/report.md#evidence) retain source pins, driver scope and notices. '
         'First-party lattice prediction, permutations, packing and transport remain distinct from those numerical engines.', '',
     ]
     return '\n'.join(lines)

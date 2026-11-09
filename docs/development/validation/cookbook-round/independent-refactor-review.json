@@ -1,0 +1,170 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Independent source/dispatch review; no new fits or decodes.",
+  "baseline_commit": "ca6d3411c84ad2910a85fbfe9252df037f309684",
+  "baseline_sha256": "6f978232deec8ea9633c9025411746f55594c84e690b6d0f54f32458d9caa9fc",
+  "rows": [
+    {
+      "old": "benchmarks.mdz_reference",
+      "new": "trajectory_codec.reference_mdz",
+      "old_sha256": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "new_sha256": "a971c18ecc94e96cb5ca83a41eb1d38a2af8650393c5073081a7683f2baf8409",
+      "unchanged_function_or_class_bodies": 5,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.mdz_ordered",
+      "new": "trajectory_codec.reference_mdz_ordered",
+      "old_sha256": "4c36772be8a4c5ed5f8f549acc116caddd4ba2184386e2d17f5124d975e612f7",
+      "new_sha256": "e580f1f1a734d76f837c82b5db988045d72edfc211bf53a97fa6660e064ce5cf",
+      "unchanged_function_or_class_bodies": 6,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.mdz_models",
+      "new": "trajectory_codec.reference_mdz_models",
+      "old_sha256": "ab5fe38097501632c036ed8981d672d3c5948b82591c0135b6df4d46b0847ffc",
+      "new_sha256": "b6de2d726b2ea7baa3f0b844754683dc12e0b7c5bdd2727fcd395b36b178b868",
+      "unchanged_function_or_class_bodies": 8,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.mdz_ordered_models",
+      "new": "trajectory_codec.reference_mdz_ordered_models",
+      "old_sha256": "87212d665ecb9a58b1cba45ae57e0fbb1a5953345985d3c037b3678cc11efd31",
+      "new_sha256": "12a7ac2828f73b23b20661261a856e9acf46905abbf32b6ad6855964493765a0",
+      "unchanged_function_or_class_bodies": 7,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.mdz_pipeline",
+      "new": "trajectory_codec.reference_mdz_pipeline",
+      "old_sha256": "055631fb01ed60d6b313e540694f31d740a183c24206aa3191982e633d5aff01",
+      "new_sha256": "2f90d0aaed85322bdba187cf44802163f0f9cb996b73b190a4b0b5c4d92860bd",
+      "unchanged_function_or_class_bodies": 3,
+      "reviewed_dispatch_changes": [
+        "decode_archive"
+      ],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.hrtc_reference",
+      "new": "trajectory_codec.reference_hrtc",
+      "old_sha256": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "new_sha256": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+      "unchanged_function_or_class_bodies": 6,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.pfpl_reference",
+      "new": "trajectory_codec.reference_pfpl",
+      "old_sha256": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "new_sha256": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+      "unchanged_function_or_class_bodies": 7,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.sperr_reference",
+      "new": "trajectory_codec.reference_sperr",
+      "old_sha256": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "new_sha256": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+      "unchanged_function_or_class_bodies": 6,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.sperr_models",
+      "new": "trajectory_codec.reference_sperr_models",
+      "old_sha256": "98d3483d12da5da366d16c7dd2f0ba5c65e66719ce5e953b002cbf3a7f0350ef",
+      "new_sha256": "3fdd24c5954a16dbfb8683922a88dec3951d59cc9a3c13b2aa8b5cca884e3ee7",
+      "unchanged_function_or_class_bodies": 8,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.mixpiece_reference",
+      "new": "trajectory_codec.reference_mixpiece",
+      "old_sha256": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "new_sha256": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+      "unchanged_function_or_class_bodies": 9,
+      "reviewed_dispatch_changes": [],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "old": "benchmarks.observed_reference",
+      "new": "trajectory_codec.reference_observed",
+      "old_sha256": "d052123142f083842e91f0b25a0e3d1cf628698ffdb7b059d263e0bdb956b893",
+      "new_sha256": "de17720decc63cc99d016220e04f8c380c37390d526801b778e1ee6e6d79fb13",
+      "unchanged_function_or_class_bodies": 15,
+      "reviewed_dispatch_changes": [
+        "_method"
+      ],
+      "nonimport_module_ast_equal_after_dispatch_exclusions": true
+    },
+    {
+      "path": "trajectory_agent/archive.py",
+      "old_sha256": "b209e93347e06509c340fe33d8675c5500c1b9ece54fc94fdc5eb0d13d6dd800",
+      "new_sha256": "a7c556fbfbca25cfc592260fa4c7342e75e944aa3bbaa8d4f018e3794722ed02",
+      "unchanged_function_or_class_bodies": 1,
+      "reviewed_dispatch_changes": [
+        "decode_archive"
+      ]
+    },
+    {
+      "path": "trajectory_agent/archive_cli.py",
+      "old_sha256": "8278435f7f688c4a4381d765c78c518a00f697087cca9416ae7256d25eacb009",
+      "new_sha256": "37bb6a09fd511c7f91ac3284f4ac3c8a24409057d873d6d336d3d6daa9873baf",
+      "unchanged_function_or_class_bodies": 17,
+      "reviewed_dispatch_changes": []
+    },
+    {
+      "path": "trajectory_agent/mesh_sequence.py",
+      "old_sha256": "9a929d96be341f8d4ba50a9c5b373271b3431098577fa943726007e63f200827",
+      "new_sha256": "d3ca573e4f67ada39b821547cba31423bec12203ef5c1748ce4faae1bf2ff129",
+      "unchanged_function_or_class_bodies": 8,
+      "reviewed_dispatch_changes": [
+        "decode_mesh_block"
+      ]
+    }
+  ],
+  "unchanged_function_or_class_bodies": 106,
+  "unchanged_shared_runtime": {
+    "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+    "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+    "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+    "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+  },
+  "registry_sha256": "ea078f4dc248f9a28cf984ee779fae6bc3eaf38bcf8b015f3bb9d469ea52345d",
+  "author_routes_unchanged": true,
+  "portfolio_and_sequence_scope_unchanged": true,
+  "product_python_benchmark_imports": [],
+  "manual_routing_review": {
+    "common_archive": "Same header/CRC/schema/reserve/deadline validation; native receives remaining workspace and one thread; author receives remaining workspace and recomputed cumulative wall time plus explicit installed binary.",
+    "sequence": "Same admitted native/four-MDZ/PFPL kinds and previously reserved inner workspace; no common-archive double charging.",
+    "portfolio": "Same native/four-MDZ decoding targets and workspace/wall forwarding; unsupported kinds fail explicitly.",
+    "observed": "Same five-method and profile validation; dynamic target replaced by immutable module map.",
+    "encoding": "Same profiles, formulas, serialized fields and numerical bodies; only canonical module targets/imports change."
+  },
+  "root_source_free_compatibility_receipt_sha256": "3e0b66b879ed44dc405c1d0046a2d9b54b956a6782690f32d5ef65823b96d401",
+  "root_compatibility_kinds": [
+    "grouped-temporal-mesh",
+    "mdz-mesh-reference",
+    "mdz-ordered-mesh-reference"
+  ],
+  "compatibility_scope": "Three existing saved packet kinds; not exhaustive archive validation or a source-error measurement.",
+  "heavy_imports": [],
+  "elapsed_seconds": 2.0238857809454203,
+  "peak_rss_mib": 26.37109375,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 60
+  }
+}

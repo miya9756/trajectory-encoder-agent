@@ -17,8 +17,8 @@ from trajectory_codec.mesh_archive import MeshRecord
 from trajectory_common.reference_encoding import DominatedPayload
 
 
-MODULES = ('benchmarks.mdz_reference', 'benchmarks.mdz_models',
-           'benchmarks.mdz_ordered', 'benchmarks.mdz_ordered_models')
+MODULES = ('trajectory_codec.reference_mdz', 'trajectory_codec.reference_mdz_models',
+           'trajectory_codec.reference_mdz_ordered', 'trajectory_codec.reference_mdz_ordered_models')
 
 
 class ExactSelectorDominance(unittest.TestCase):

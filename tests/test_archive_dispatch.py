@@ -90,7 +90,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
 
     def test_whitelisted_author_routes_only_use_caller_decoder_paths(self):
         cases = list(archive._AUTHOR_KINDS.items())
-        cases += [('observed-author-reference', ('benchmarks.observed_reference', 'hrtc'))]
+        cases += [('observed-author-reference', ('trajectory_codec.reference_observed', 'hrtc'))]
         for kind, (target, family) in cases:
             with self.subTest(kind=kind):
                 meta = dict(schema=1, kind=kind, binary='/archive/cannot/choose/me')

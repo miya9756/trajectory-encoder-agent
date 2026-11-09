@@ -377,7 +377,7 @@ def build(args):
         "DOI: [10.1109/ICDE53745.2022.00007](https://doi.org/10.1109/ICDE53745.2022.00007). "
         "The MDZ numerical engine is unchanged; the self-contained transport and domain-predictor/permutation compositions are our adaptations, "
         "not the unmodified MDZ CLI, its official archive format, or new MDZ contributions. MT means Multilevel Time-Based compression. "
-        "See [attribution.md](attribution.md), [references.bib](references.bib), [pipeline usage](usage.md), and the "
+        "See [attribution.md](attribution.md), [references.bib](references.bib), [pipeline usage](../../../cookbook/report.md#recipes), and the "
         "[previous detailed attribution](../mdz-hybrids/attribution.md).")
     gain_rows = [[f"{100*q:g}%", *[_percent(gains[str(q)][key]) for key in
         ("combined_vs_direct_mdz", "combined_vs_morton", "combined_vs_lattice",
@@ -425,9 +425,6 @@ def build(args):
     references = Path(__file__).resolve().parents[1] / "docs/demos/cloth/mdz-hybrids/references.bib"
     if references.resolve() != (out / "references.bib").resolve():
         shutil.copyfile(references, out / "references.bib")
-    usage = Path(__file__).resolve().parents[1] / "docs/demos/cloth/morton-lattice/usage.md"
-    if usage.resolve() != (out / "usage.md").resolve():
-        shutil.copyfile(usage, out / "usage.md")
     (out / "summary.json").write_text(json.dumps(dict(schema=1, aggregates=aggregates, rd_points=rd,
         plotted_series=[r[0] for r in series], gains=gains, temporal_context=temporal_context, winners=winners,
         middle_winner_counts=counts, combined_fixed_profile="morton-lattice", failure_count=len(failures),

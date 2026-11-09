@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "source_sha256": {
+    "README.md": "2c0944eb9aa108889e3ddf91b0382a1ea4db2a08fc006d88e2c655be2f5f5c67",
+    "AGENTS.md": "355202463af02cacf238415b35a98c4795e0775a53a7e43f5b8f380c00021fc8",
+    ".agents/skills/choose-trajectory-encoder/SKILL.md": "7882e46d9aa720c3e51847da810fea7cc1cfaba18ef68decedf1a66f50581567",
+    "docs/README.md": "591b86a1b1f6efe9e390fbde18a122012793f6fe1f22f3f17bf59fed17f1a1bc",
+    "docs/evidence.md": "3d283d5a1143b4420146dbff81a4ba251cbffb4565381b976f54c79a00186de0",
+    "docs/cookbook/report.md": "7377e8c9f6ba0e4d3bf360d6361dbe0c8dd49eb838315478f4ba98dcba0f583c",
+    "docs/cookbook/report.html": "c643b998545e0a406e1fb71e341ad933f65292a2d3f899b1542b5b0643af9f09"
+  },
+  "current_document_links_checked": 167,
+  "capability_links_checked": 119,
+  "current_link_failures": [],
+  "historical_provenance_references_resolved_by_snapshot": [
+    {
+      "path": "docs/demos/cloth/morton-lattice/attribution.md",
+      "link": "usage.md",
+      "original_path": "docs/demos/cloth/morton-lattice/usage.md",
+      "archived_sha256": "b87899dbd4b93ef4cc3b8293746a934aaa8e9207a9975e608a3b4c139dade4c1"
+    },
+    {
+      "path": "docs/demos/cloth/mdz-hybrids/attribution.md",
+      "link": "README.md",
+      "original_path": "docs/demos/cloth/mdz-hybrids/README.md",
+      "archived_sha256": "799ba58577f72267717989272c01c70471a887487a91c9864ec3a02282088bf5"
+    },
+    {
+      "path": "docs/demos/cloth/mdz-hybrids/attribution.md",
+      "link": "../trajectory-baselines/README.md",
+      "original_path": "docs/demos/cloth/trajectory-baselines/README.md",
+      "archived_sha256": "2c28e5cc8686622dbcaef4cdcbb1afcad1b70af9ab1757971a3bec43467fcdfc"
+    },
+    {
+      "path": "benchmarks/reference_drivers/README.md",
+      "link": "../../docs/demos/cloth/trajectory-baselines/README.md",
+      "original_path": "docs/demos/cloth/trajectory-baselines/README.md",
+      "archived_sha256": "2c28e5cc8686622dbcaef4cdcbb1afcad1b70af9ab1757971a3bec43467fcdfc"
+    }
+  ],
+  "retirement_manifest_sha256": "5ddd4637d622ff045e25e54a2b6caee706b8f411327699c6adbbf8511bd2409f",
+  "policy": "Current README/cookbook/evidence/AGENTS/skill/capability links resolve live. Exact historical notices and validation witnesses may resolve original retired paths from the hash-indexed narrative snapshot.",
+  "heavy_imports": [],
+  "elapsed_seconds": 0.04011001856997609,
+  "peak_rss_mib": 18.73828125,
+  "limits": {
+    "one_cpu": true,
+    "address_space_bytes": 268435456
+  }
+}

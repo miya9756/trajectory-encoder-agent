@@ -148,7 +148,7 @@ def extract(root: Path) -> dict:
     return dict(
         schema=1,
         sources=[_source(root, relative) for relative in
-                 (REPORT, 'benchmarks/growfields_bake.py', 'docs/demos/growfields/README.md')],
+                 (REPORT, 'benchmarks/growfields_bake.py', 'docs/cookbook/report.md')],
         dataset=dict(
             dataset_id='growfields', label='GrowFields local baked-plant demo', cohort='G-demo',
             sequence_name=report['sequence_name'], fields=1, shape=shape,

@@ -75,7 +75,7 @@ When present, `mixpiece-runtime-study.json.gz` is a separate, predeclared repeat
 
 `validation-supplement.json.gz` preserves the later endpoint-envelope correction. One valid authored key range was initially rejected by our first-party I/O checks even though the author evaluator legally clamps the tails. The supplemental packet is freshly decoded/audited under the same numerical settings. Its original-study hash, narrow patch, new first-party replay identity and source snapshot are retained separately; initial outcomes and costs remain unchanged.
 
-See [protocol](../protocol.md), [reproduction](../reproduce.md) and the [measured report](../README.md).
+See [protocol](../../../../cookbook/report.md#evidence), [reproduction](../../../../cookbook/report.md#evidence) and the [measured report](../../../../cookbook/report.md#evidence).
 ''')
  return manifest
 

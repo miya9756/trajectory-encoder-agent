@@ -1,30 +1,32 @@
 # Working on Trajectory Encoder Agent
 
-This project compresses dense trajectory fields through finite measured encoder selection. `trajectory_codec` implements representations; `trajectory_agent` selects and applies them. Boundary and sketch fitting belong to the upstream Fit Outline project.
+This is a practical cookbook and bounded compression tool. `trajectory_codec` owns representations, author adapters and compositions; `trajectory_agent` owns selection, file workflows and publication. `trajectory_common` owns shared contracts, static discovery, decoder routes and runtime helpers. `benchmarks` owns experiments; legacy adapter imports delegate to the product implementation.
 
-## Read only the relevant contract and workflow
+## Load the relevant contract and recipe
 
-Read [encoder contracts](docs/contracts.md) for shared acceptance, coverage, byte and resource semantics. For compression/selection tasks, use the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md). Discover compatible capabilities before loading detailed implementations:
+Read the [cookbook data contract](docs/cookbook/report.md#data-contract). For compression/selection, use the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md). Discover compatible capabilities before importing numerical implementations:
 
 ```bash
 python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 ```
 
-Route fully visible fixed-topology meshes through the separate [mesh workflow](docs/demos/cloth/README.md). Optional author references and the [MDZ composition API](docs/demos/cloth/morton-lattice/usage.md) have narrower capability cards and external decoder requirements. They are not generic streaming defaults. Load their attribution and build instructions only when using them.
-
-For long fixed-topology sequences, discover `--scope mesh-sequence` and read the [indexed temporal-block workflow](docs/guides/mesh-sequences.md). Preserve all original frames/vertices; apply one source-unit epsilon across blocks. A source-free seek verifies archive integrity and identity, while source distortion requires the original positions.
+Use the cookbook's [recipes](docs/cookbook/report.md#recipes) for generic observed points and fully visible fixed-topology meshes. These scopes and their profiles are distinct. Long sequences use [indexed temporal blocks](docs/cookbook/report.md#mesh-sequences). Optional author engines require their pinned decoder dependencies. Follow the [extension recipe](docs/cookbook/report.md#extension) when changing a codec or route.
 
 ## Preserve acceptance and evidence
 
-Keep original identities, clocks, source dtype and visibility. Freshly decode and audit original observed positions. Coverage loss requires explicit permission and separate track/sample accounting. Count complete packets and all decoder side information; failed or partial results cannot win. Form residuals against the serialized-and-decoded predictor. A pilot pass does not certify the complete field or establish full-field byte savings.
+Keep original identities, clocks, dtype, visibility and fixed topology. Freshly decode and audit every original observed position before accepting output. Coverage loss requires explicit permission and separate track/sample accounting. Count complete storage, including models, indices, intervals, permutations and decoder side information. Failed or partial candidates cannot win. Form residuals against the serialized-and-decoded predictor. A pilot does not certify a complete field.
 
-Keep raw benchmark evidence and source snapshots intact. Decoder formats may evolve when useful: version incompatible changes and regenerate compressed assets with new identities. Do not present regenerated files as the original measured witnesses. `SOURCE_PROVENANCE.json` records extraction history. New measurements require new source/configuration fingerprints; previously tested clips cannot be called newly unseen.
+Keep raw benchmark evidence, measured source snapshots, manifests and original witnesses intact. Retired human documents are preserved by original path and hash in `docs/history/narrative-snapshot.zip`; current explanations live in the cookbook. New measurements receive new source/configuration fingerprints. Previously tested inputs cannot be called newly unseen. Do not weaken a historical source guard to accept a refactored checkout.
 
-## Keep work bounded
+Decoder formats may evolve: version incompatible changes and regenerate compressed assets with new identities. Do not present regenerated files as original measured witnesses. `SOURCE_PROVENANCE.json` records extraction history. The current evidence supports practical recipe selection, not a new general temporal-allocation or universal SOTA claim.
 
-Use one CPU and one numerical-library thread by default, explicit process memory/work/deadline limits, bounded track batches and small synthetic checks. Keep pairwise geometry inside small tiles. Shared search caches and ledgers must stay bounded; source changes, interruptions and partial evidence must remain visible. Never enlarge budgets silently to rescue a candidate.
+## Keep work bounded and modules small
 
-Keep numerical modules out of capability discovery. Use shared contracts/runtime helpers rather than importing private infrastructure from another codec. Preserve distinct input scopes and per-engine limits. Inspect normalized trial results and the search ledger; an outer profile count is not a count of all numerical subtrials.
+Use one CPU and one numerical-library thread by default, explicit process memory/work/deadline limits, bounded batches and small synthetic checks. Keep pairwise geometry inside small tiles. Charge caches and search ledgers to the same workspace cap. Preserve failures and interruptions; never silently enlarge budgets to rescue a candidate.
 
-The runtime is deterministic CPU software; no external LLM or API key is required. An external coding agent can drive it through saved plans and evidence.
+Keep numerical imports out of capability and decoder-route discovery. Archive bytes cannot select imports or executable paths; only the explicit product registry and trusted caller configuration can do so. Preserve different packet, field, mesh, stream, indexed-sequence and browser interfaces. Shared contracts do not erase their different limits or typed records.
+
+Use shared runtime helpers rather than importing private infrastructure from another codec. Inspect normalized trial results and the search ledger: an outer profile count is not the number of numerical subtrials. Run the bounded isolated test runner and the affected roundtrip/dispatch checks after a refactor; use the [reproduction recipe](docs/cookbook/report.md#reproduction) for recorded experiments.
+
+The runtime is deterministic CPU software. An external coding agent can drive saved plans and evidence; no external LLM or API key is required inside the compression loop.

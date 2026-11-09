@@ -12,8 +12,9 @@ from __future__ import annotations
 from copy import deepcopy
 
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
+from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 5
+CATALOGUE_VERSION = 6
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -165,7 +166,7 @@ def _native_card(method):
         objective='source-sample maximum-error constraint; backend search objectives may use payload proxies',
         options=dict(common=deepcopy(_GENERIC_OPTIONS), method=options,
                      authority=backend + ':encode', note='Descriptive metadata, not an option validator'),
-        docs=['docs/encoder-selection.md', 'docs/codec-guide/README.md'])
+        docs=['docs/cookbook/report.md#selection', 'docs/cookbook/report.md#codec-families'])
     if method in LIBRARY_ONLY_METHODS:
         card['execution_scope'] = 'library-only bounded packet; excluded from generic selector and CLI method choices'
         card['options']['common']['drop_fraction'] = {'default': 0.0, 'maximum': 0.0, 'note': 'Coverage wrapper accepts public METHODS only'}
@@ -259,7 +260,7 @@ for policy in _MESH_POLICIES:
                              'max_work_bytes': {'default': 256 << 20}},
                      method=deepcopy(_CARDS['trajectory/' + method]['options']['method'])
                          if method != 'mesh-graph' else {'temporal_orders': {'default': [1, 2]}}),
-        docs=['docs/demos/cloth/README.md', 'docs/demos/cloth/algorithm.md'])
+        docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#codec-families'])
     _CARDS[card['id']] = card
 
 _REFERENCE_DATA = {
@@ -272,7 +273,7 @@ _REFERENCE_DATA = {
     'draco': ('554628821c3448319d7d4ae48db170b8c63e1aaf', ['mesh-id-qbound']),
 }
 for name, (commit, variants) in _REFERENCE_DATA.items():
-    module = 'benchmarks.' + name + '_reference'
+    module = REFERENCE_MODULES.get(name, 'benchmarks.' + name + '_reference')
     card = dict(id='reference/' + name, name=name, kind='encoder-reference', family='author-' + name,
         scope='reference', maturity='reference-only', execution_scope='complete bounded float32 XYZ mesh',
         contract_id=MESH_CONTRACT,
@@ -288,8 +289,8 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         input_notes=['All original times and static faces are counted losslessly',
                      'Scalar native tolerance is at most epsilon/sqrt(3); the final vector audit is authoritative',
                      'Preflight compatibility is not a guarantee that an author runtime accepts every degenerate shape'],
-        docs=['docs/demos/cloth/round2/protocol.md' if name in ('pfpl', 'sperr', 'mixpiece') else
-              'docs/demos/cloth/trajectory-baselines/README.md'])
+        docs=['docs/cookbook/report.md#evidence' if name in ('pfpl', 'sperr', 'mixpiece') else
+              'docs/cookbook/report.md#references'])
     if name == 'mixpiece':
         card['dependencies']['external'] = ['pinned launcher, author/transport JARs, Java runtime and JNI shared library']
         card['dependencies']['measured_platform'] = 'Linux x86-64, Java 11; rebuilds require a new decoder identity'
@@ -303,7 +304,7 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
             'Lossless original uint32 vertex IDs, per-frame connectivity, global original faces and clock all count in storage',
             'Frozen per-frame range-based quantization formula and at most three upward bit-depth trials; fresh original-float32 Euclidean audit is authoritative',
             'No source positions or nearest-neighbor matching are used for decoding']
-        card['docs'] = ['benchmarks/author_drivers/draco/README.md', 'docs/demos/deformingthings4d/reproduce.md']
+        card['docs'] = ['benchmarks/author_drivers/draco/README.md', 'docs/cookbook/report.md#reproduction']
     if name == 'mdz':
         card['options']['common'].append('normal_diagnostics')
         card['options']['normal_diagnostics'] = dict(default=True, type='bool',
@@ -317,13 +318,13 @@ for suffix, variants, role in (
     ('mdz-portfolio', [], 'finite comparison of direct MDZ, optional hybrids and an audited native witness'),
 ):
     card = deepcopy(_CARDS['reference/mdz'])
-    module = 'benchmarks.' + suffix.replace('-', '_')
-    if suffix == 'mdz-portfolio': module = 'benchmarks.mdz_pipeline'
+    module = 'trajectory_codec.reference_' + suffix.replace('-', '_')
+    if suffix == 'mdz-portfolio': module = 'trajectory_codec.reference_mdz_pipeline'
     card.update(id='reference/' + suffix, name=suffix, kind='experimental-composition',
                 maturity='experimental', family='mdz-composition', entrypoint=module + ':encode_candidate',
                 profiles=variants, objective=role, decoder=dict(entrypoint=module + ':decode_archive', external=True,
                     source_required=False, identity='pinned MDZ decoder; stored native witness uses its native decoder'),
-                docs=['docs/demos/cloth/morton-lattice/usage.md', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
+                docs=['docs/cookbook/report.md#recipes', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
     card['limits']['max_configurable_work_bytes'] = 256 << 20
     card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness', 'model_storage',
                                                          'max_work_bytes', 'wall_seconds', 'normal_diagnostics', 'reuse_work', 'prune_dominated']) if suffix == 'mdz-portfolio' else
@@ -368,7 +369,7 @@ _CARDS['pilot/bbsolver'] = dict(
                  'Stored key times need not span the archived clock: the author evaluator legally clamps',
                  'The fixed profile uses non-spatial ThreeD properties and one solver job',
                  'Inferred fps=1/median(diff(times)) must be at least (frames-1)/2 for the full gap catalogue'],
-    docs=['docs/demos/cloth/round2/protocol.md', 'benchmarks/author_drivers/bbsolver/README.md'])
+    docs=['docs/cookbook/report.md#evidence', 'benchmarks/author_drivers/bbsolver/README.md'])
 
 _CARDS['pilot/native-allocation'] = dict(
     id='pilot/native-allocation', name='native allocation diagnostic', kind='encoder-pilot',
@@ -387,7 +388,7 @@ _CARDS['pilot/native-allocation'] = dict(
                  fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'}),
     objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
     input_notes=['Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'],
-    docs=['docs/demos/cloth/round2/protocol.md'])
+    docs=['docs/cookbook/report.md#evidence'])
 
 _CARDS['pilot/temporal-refinement'] = dict(
     id='pilot/temporal-refinement', name='bounded temporal packet refinement',
@@ -411,18 +412,18 @@ _CARDS['pilot/temporal-refinement'] = dict(
     input_notes=['All original observed samples, canonical float64 timestamps and visibility remain in scope',
                  'Row identity is original input array order; explicit global IDs require a separate identity transport',
                  'LP search cost is charged even when the complete LS packet wins; no entropy-global or coefficient-completeness claim'],
-    docs=['docs/guides/temporal-refinement.md','docs/research/minimax-proposals.md'])
+    docs=['docs/cookbook/report.md#temporal-allocation','docs/cookbook/report.md#temporal-allocation'])
 
 # Newly measured components stay explicit; existing generic/mesh profiles are unchanged.
 _card=deepcopy(_CARDS['reference/sperr'])
 _card.update(id='reference/sperr-models',name='sperr-models',kind='experimental-composition',
     maturity='experimental',family='shared-motion-correction',profiles=['lattice'],
-    entrypoint='benchmarks.sperr_models:encode_candidate',
-    decoder=dict(entrypoint='benchmarks.sperr_models:decode_archive',external=True,source_required=False,
+    entrypoint='trajectory_codec.reference_sperr_models:encode_candidate',
+    decoder=dict(entrypoint='trajectory_codec.reference_sperr_models:decode_archive',external=True,source_required=False,
                  identity='exact pinned SPERR decoder binary SHA256'),
     objective='first-party decoded lattice prediction plus authored SPERR correction; optional lossless Morton order',
     options=dict(required=['binary'],optional=['profile','ordering_profile','author_commit','max_work_bytes','wall_seconds'],
-                 ordering_profile=['none','morton']),docs=['docs/demos/cloth/components/README.md'])
+                 ordering_profile=['none','morton']),docs=['docs/cookbook/report.md#codec-families'])
 _card['limits']['max_configurable_work_bytes']=256<<20
 _CARDS[_card['id']]=_card
 _card=deepcopy(_CARDS['pilot/native-allocation'])
@@ -432,7 +433,7 @@ _card.update(id='pilot/entropy-paths',name='bounded entropy-aware native paths',
     options=dict(optional=['profile','k_paths','max_packet_trials','max_work_bytes','wall_seconds'],
                  k_paths=dict(default=8,values=[1,4,8],maximum=8),max_packet_trials=dict(default=128,maximum=128),
                  fixed={'quantization_ratio':.5,'storage_layout':'absolute','entropy':'Zstd level 3'}),
-    docs=['docs/demos/cloth/components/README.md'])
+    docs=['docs/cookbook/report.md#codec-families'])
 _CARDS[_card['id']]=_card
 
 _PROFILE_MAP = {}
@@ -446,14 +447,14 @@ for name in ('quick', 'balanced', 'thorough'):
         ordering=('Base order shown; field displacement coherence >=0.75 moves shared models immediately after delta; membership unchanged'
                   if name != 'quick' else 'Recorded base order; field coherence does not change this profile'),
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
-        docs=['docs/encoder-selection.md'])
+        docs=['docs/cookbook/report.md#selection'])
     labels = _MESH_PROFILE_LABELS[name]
     members = [dict(deepcopy(p), capability_id='mesh/' + p['label']) for label in labels for p in _MESH_POLICIES if p['label'] == label]
     _PROFILE_MAP['mesh/' + name] = dict(id='mesh/' + name, kind='profile', scope='mesh', legacy_alias=name,
         contract_id=MESH_CONTRACT, selector='trajectory_agent.mesh:select_mesh_encoder',
         members=members, candidate_count=len(members), ordering='Recorded policy order; stable ties',
         note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
-        docs=['docs/demos/cloth/README.md'])
+        docs=['docs/cookbook/report.md#recipes'])
 
 _CARDS['mesh-sequence/indexed'] = dict(
     id='mesh-sequence/indexed', name='indexed', kind='file-workflow',
@@ -479,7 +480,7 @@ _CARDS['mesh-sequence/indexed'] = dict(
         'Fresh decoded original-source audits before atomic publication',
         'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
         'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion'],
-    docs=['docs/guides/mesh-sequences.md'])
+    docs=['docs/cookbook/report.md#mesh-sequences'])
 
 _CARDS['pilot/shared-temporal-knots'] = dict(
     id='pilot/shared-temporal-knots', name='shared temporal knots',
@@ -510,7 +511,7 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
         'All original XYZ samples and canonical float64 clocks; fully observed finite inputs only',
         'Original row identity is implicit and preserved; mesh framing additionally preserves lossless faces',
         'No global entropy-byte optimum, joint coefficient optimum or default selector promotion'],
-    docs=['docs/guides/shared-temporal-knots.md'])
+    docs=['docs/cookbook/report.md#temporal-allocation'])
 
 PROFILE_IDS = tuple(_PROFILE_MAP)
 CAPABILITY_IDS = tuple(_CARDS)

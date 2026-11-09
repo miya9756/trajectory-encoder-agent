@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "suites": [
+    {
+      "name": "player",
+      "returncode": 0,
+      "elapsed_seconds": 0.17625504825264215,
+      "log": "js-player.log"
+    },
+    {
+      "name": "browser-codec",
+      "returncode": 0,
+      "elapsed_seconds": 0.18523315200582147,
+      "log": "js-browser-codec.log"
+    },
+    {
+      "name": "growfields-webgl",
+      "returncode": 0,
+      "elapsed_seconds": 0.11682062642648816,
+      "log": "js-growfields-webgl.log"
+    },
+    {
+      "name": "mesh-player",
+      "returncode": 0,
+      "elapsed_seconds": 0.20492080971598625,
+      "log": "js-mesh-player.log"
+    }
+  ],
+  "limits": {
+    "one_cpu": true,
+    "address_space_mib": 1024,
+    "node_heap_mib": 256,
+    "cpu_seconds": 60,
+    "wall_seconds": 90
+  },
+  "execution_mode": "--jitless for functional tests under the existing AS ceiling",
+  "initial_diagnostic": "Default V8 address reservation exhausted the 1GiB AS cap before the intentional 8MiB oversized-buffer parser check; initial log preserved; no codec/test assertions or memory ceilings changed."
+}

@@ -329,13 +329,13 @@ def markdown(summary):
     lines=['# Fresh animation meshes and indexed temporal blocks','',
         '![Fresh-field rate, distortion, encoding, decoding and indexed-frame access](figures/mesh-sequences.png)','',
         '**★ Shipped selector** identifies the four-way MDZ policy family. This page retains its frozen pre-pruning timings; '
-        'the [current shipped implementation and paired timings](../selector-cost/README.md) preserve the same winning packets.','',
+        'the [current shipped implementation and paired timings](../../cookbook/report.md#evidence) preserve the same winning packets.','',
         'The primary input/profile recipe was frozen before any source coordinates were decoded: three animal species and three humanoid subjects, '
         f"**{summary['vertex_frames']:,} original vertex–frame positions**, every original vertex and every source frame. "
         'All twelve prior profiles transfer unchanged from the cloth study. These fields were fresh to this compression evaluation at selection time; '
         'they become known development data after this frozen evaluation.','',
         '[Self-contained HTML](report.html) · [metadata](summary.json) · [evidence](evidence/manifest.json) · '
-        '[reproduction](reproduce.md) · [indexed file format and CLI](../../guides/mesh-sequences.md)','',
+        '[reproduction](../../cookbook/report.md#evidence) · [indexed file format and CLI](../../cookbook/report.md#mesh-sequences)','',
         '## Frozen twelve-method evaluation','',
         f"The primary contains {summary['primary_cases']} complete method/clip/bound cases. "
         f"Its uncompressed complete geometry is {summary['raw_geometry_bytes']/1e6:.3f} MB, including {summary['raw_coordinate_bytes']/1e6:.3f} MB of dense XYZ; "
@@ -513,7 +513,7 @@ def markdown(summary):
         'Whole-field native temporal profiles still use greedy fitting; this experiment adds no full-field discrete-DP effectiveness claim. '
         'No specialist time-varying-topology codec is presented as an identity-preserving matched baseline.','',
         'MDZ, HRTC, PFPL, SPERR and Mix-Piece retain their authored numerical cores and pinned dependencies. '
-        '[Author citations and adapter scope](../cloth/unified/README.md#attribution). '
+        '[Author citations and adapter scope](../../cookbook/report.md#evidence). '
         'The first-party selection, predictors, packing, indexed container, file workflow and validation remain separate integration components.','']
     return '\n'.join(lines)
 

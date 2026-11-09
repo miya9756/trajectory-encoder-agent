@@ -1,0 +1,50 @@
+{
+  "docs/cookbook/assets/contract.pdf": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/01-contract.pdf",
+    "original_sha256": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+    "sha256": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190"
+  },
+  "docs/cookbook/assets/contract.svg": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/01-contract.svg",
+    "original_sha256": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "sha256": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2"
+  },
+  "docs/cookbook/assets/selection.pdf": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/agent-selection-flow.pdf",
+    "original_sha256": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+    "sha256": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc"
+  },
+  "docs/cookbook/assets/selection.svg": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/agent-selection-flow.svg",
+    "original_sha256": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+    "sha256": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e"
+  },
+  "docs/cookbook/assets/shared-motion.pdf": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/05-shared-motion.pdf",
+    "original_sha256": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+    "sha256": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388"
+  },
+  "docs/cookbook/assets/shared-motion.svg": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/05-shared-motion.svg",
+    "original_sha256": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+    "sha256": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e"
+  },
+  "docs/cookbook/assets/temporal.pdf": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/03-temporal.pdf",
+    "original_sha256": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+    "sha256": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9"
+  },
+  "docs/cookbook/assets/temporal.svg": {
+    "derivation": "exact copy",
+    "original_path": "docs/codec-guide/figures/03-temporal.svg",
+    "original_sha256": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+    "sha256": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f"
+  }
+}

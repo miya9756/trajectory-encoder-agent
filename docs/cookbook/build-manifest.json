@@ -1,0 +1,602 @@
+{
+  "anchors": [
+    {
+      "anchor": "trajectory-encoder-agent-a-practical-cookbook",
+      "level": 1,
+      "title": "Trajectory Encoder Agent: a practical cookbook"
+    },
+    {
+      "anchor": "conclusions",
+      "level": 2,
+      "title": "Decisions and recommendations"
+    },
+    {
+      "anchor": "data-contract",
+      "level": 2,
+      "title": "Data, fidelity and complete storage"
+    },
+    {
+      "anchor": "what-is-a-trajectory-field",
+      "level": 3,
+      "title": "What is a trajectory field?"
+    },
+    {
+      "anchor": "what-the-guarantee-does-and-does-not-cover",
+      "level": 3,
+      "title": "What the guarantee does and does not cover"
+    },
+    {
+      "anchor": "count-what-the-decoder-needs",
+      "level": 3,
+      "title": "Count what the decoder needs"
+    },
+    {
+      "anchor": "architecture",
+      "level": 2,
+      "title": "The layered architecture"
+    },
+    {
+      "anchor": "a-short-format-glossary",
+      "level": 3,
+      "title": "A short format glossary"
+    },
+    {
+      "anchor": "codec-families",
+      "level": 2,
+      "title": "How the codec families work"
+    },
+    {
+      "anchor": "dense-and-predictive-coding",
+      "level": 3,
+      "title": "Dense and predictive coding"
+    },
+    {
+      "anchor": "temporal-polynomials",
+      "level": 3,
+      "title": "Temporal polynomials"
+    },
+    {
+      "anchor": "shared-motion-and-spatial-organization",
+      "level": 3,
+      "title": "Shared motion and spatial organization"
+    },
+    {
+      "anchor": "transforms-and-authored-references",
+      "level": 3,
+      "title": "Transforms and authored references"
+    },
+    {
+      "anchor": "temporal-allocation",
+      "level": 2,
+      "title": "Temporal allocation, step by step"
+    },
+    {
+      "anchor": "propose-quantize-decode-then-admit",
+      "level": 3,
+      "title": "Propose, quantize, decode, then admit"
+    },
+    {
+      "anchor": "the-byte-graph",
+      "level": 3,
+      "title": "The byte graph"
+    },
+    {
+      "anchor": "entropy-coding-changes-the-question",
+      "level": 3,
+      "title": "Entropy coding changes the question"
+    },
+    {
+      "anchor": "selection",
+      "level": 2,
+      "title": "What the selector actually does"
+    },
+    {
+      "anchor": "reuse-exact-work-bound-unverified-work",
+      "level": 3,
+      "title": "Reuse exact work, bound unverified work"
+    },
+    {
+      "anchor": "recipes",
+      "level": 2,
+      "title": "Recipes: inspect and compress a field"
+    },
+    {
+      "anchor": "install-and-discover-compatible-capabilities",
+      "level": 3,
+      "title": "Install and discover compatible capabilities"
+    },
+    {
+      "anchor": "a-complete-small-point-example",
+      "level": 3,
+      "title": "A complete small point example"
+    },
+    {
+      "anchor": "a-bounded-native-packet-in-python",
+      "level": 3,
+      "title": "A bounded native packet in Python"
+    },
+    {
+      "anchor": "explicit-allocation-experiments",
+      "level": 3,
+      "title": "Explicit allocation experiments"
+    },
+    {
+      "anchor": "archive-decoding",
+      "level": 2,
+      "title": "Recipes: decode, compact and preserve identity"
+    },
+    {
+      "anchor": "optional-lossless-compaction",
+      "level": 3,
+      "title": "Optional lossless compaction"
+    },
+    {
+      "anchor": "mesh-sequences",
+      "level": 2,
+      "title": "Recipes: meshes and long sequences"
+    },
+    {
+      "anchor": "a-complete-small-mesh",
+      "level": 3,
+      "title": "A complete small mesh"
+    },
+    {
+      "anchor": "optional-authored-mdz-selection",
+      "level": 3,
+      "title": "Optional authored MDZ selection"
+    },
+    {
+      "anchor": "longer-sequences-and-seeking",
+      "level": 3,
+      "title": "Longer sequences and seeking"
+    },
+    {
+      "anchor": "playback",
+      "level": 2,
+      "title": "Playback and smooth slow motion"
+    },
+    {
+      "anchor": "evidence",
+      "level": 2,
+      "title": "Read the measurements fairly"
+    },
+    {
+      "anchor": "three-matched-datasets",
+      "level": 3,
+      "title": "Three matched datasets"
+    },
+    {
+      "anchor": "rate-versus-actual-distortion",
+      "level": 3,
+      "title": "Rate versus actual distortion"
+    },
+    {
+      "anchor": "what-the-controlled-allocation-studies-show",
+      "level": 3,
+      "title": "What the controlled allocation studies show"
+    },
+    {
+      "anchor": "four-newly-held-out-subjects-shared-knots",
+      "level": 3,
+      "title": "Four newly held-out subjects: shared knots"
+    },
+    {
+      "anchor": "extension",
+      "level": 2,
+      "title": "Extend a codec without tangling the pipeline"
+    },
+    {
+      "anchor": "add-a-native-backend",
+      "level": 3,
+      "title": "Add a native backend"
+    },
+    {
+      "anchor": "add-an-archive-or-authored-adapter",
+      "level": 3,
+      "title": "Add an archive or authored adapter"
+    },
+    {
+      "anchor": "resources",
+      "level": 2,
+      "title": "Keep CPU, memory and failure behavior bounded"
+    },
+    {
+      "anchor": "reproduction",
+      "level": 2,
+      "title": "Reproduce and review a result"
+    },
+    {
+      "anchor": "references",
+      "level": 2,
+      "title": "References and evidence"
+    },
+    {
+      "anchor": "ref-mdz",
+      "level": 3,
+      "title": "MDZ: authored spatial and temporal compression"
+    },
+    {
+      "anchor": "ref-hrtc",
+      "level": 3,
+      "title": "HRTC: existing temporal sparsification"
+    },
+    {
+      "anchor": "ref-spop",
+      "level": 3,
+      "title": "SPOP and SplineOP: a close allocation comparator"
+    },
+    {
+      "anchor": "ref-classical",
+      "level": 3,
+      "title": "Classical free-knot and curve approximation"
+    },
+    {
+      "anchor": "ref-segments",
+      "level": 3,
+      "title": "Segment sharing and authored coding alternatives"
+    }
+  ],
+  "authoring_source": "docs/cookbook/report.md",
+  "dependencies": {
+    "markdown_it": "3.0.0",
+    "matplotlib": "3.7.2",
+    "python": "3.11.5"
+  },
+  "evidence_selection": {
+    "matched": [
+      {
+        "byte_repetition_max": 152992,
+        "byte_repetition_min": 152992,
+        "cases": 1,
+        "complete": true,
+        "complete_bytes": 152992,
+        "dataset": "growfields",
+        "decode_seconds": 0.09000814007595181,
+        "encode_seconds": 0.6531000300310552,
+        "epsilon_ratio": 0.0049214015077217715,
+        "label": "Native temporal (greedy)",
+        "max_over_epsilon": 0.9999764258491072,
+        "method": "temporal",
+        "passing": 1,
+        "rms_error": 0.26675122005713614,
+        "rms_percent_D0": 0.2625579713151624,
+        "visible_samples": 236045
+      },
+      {
+        "byte_repetition_max": 141180,
+        "byte_repetition_min": 141180,
+        "cases": 1,
+        "complete": true,
+        "complete_bytes": 141180,
+        "dataset": "growfields",
+        "decode_seconds": 0.11832197196781635,
+        "encode_seconds": 0.4899932127445936,
+        "epsilon_ratio": 0.0049214015077217715,
+        "label": "HRTC",
+        "max_over_epsilon": 0.8938094917699909,
+        "method": "hrtc",
+        "passing": 1,
+        "rms_error": 0.24940906633828072,
+        "rms_percent_D0": 0.2454884310233388,
+        "visible_samples": 236045
+      },
+      {
+        "byte_repetition_max": 3347677,
+        "byte_repetition_min": 3347677,
+        "cases": 6,
+        "complete": true,
+        "complete_bytes": 3347677,
+        "dataset": "cloth",
+        "decode_seconds": 0.8448871718719602,
+        "encode_seconds": 22.53837487474084,
+        "epsilon_ratio": 0.0005,
+        "label": "\u2605 Shipped MDZ selector",
+        "max_over_epsilon": 0.9959408784762179,
+        "method": "selector-four",
+        "passing": 6,
+        "raw_bytes": 63673848,
+        "raw_ratio": 19.020308112162553,
+        "rms_error": 0.0003329788904369714,
+        "rms_percent_D0": 0.028515818820591312,
+        "visible_samples": 5262480
+      },
+      {
+        "byte_repetition_max": 4399695,
+        "byte_repetition_min": 4399695,
+        "cases": 6,
+        "complete": true,
+        "complete_bytes": 4399695,
+        "dataset": "cloth",
+        "decode_seconds": 0.6985302278771996,
+        "encode_seconds": 8.585564706008881,
+        "epsilon_ratio": 0.0005,
+        "label": "MDZ",
+        "max_over_epsilon": 0.9965240630908019,
+        "method": "mdz",
+        "passing": 6,
+        "raw_bytes": 63673848,
+        "raw_ratio": 14.472332286669872,
+        "rms_error": 0.0003344958009818289,
+        "rms_percent_D0": 0.028598470252677317,
+        "visible_samples": 5262480
+      },
+      {
+        "byte_repetition_max": 2360344,
+        "byte_repetition_min": 2360344,
+        "cases": 6,
+        "complete": true,
+        "complete_bytes": 2360344,
+        "dataset": "dt4d",
+        "decode_seconds": 0.6401030165143311,
+        "encode_seconds": 17.73176928330213,
+        "epsilon_ratio": 0.0005,
+        "label": "\u2605 Shipped MDZ selector",
+        "max_over_epsilon": 0.9978208349253036,
+        "method": "selector-four",
+        "passing": 6,
+        "raw_bytes": 30988256,
+        "raw_ratio": 13.128703273760095,
+        "rms_error": 0.0010307523060243786,
+        "rms_percent_D0": 0.028148023898356453,
+        "visible_samples": 2532020
+      },
+      {
+        "byte_repetition_max": 2539104,
+        "byte_repetition_min": 2539104,
+        "cases": 6,
+        "complete": true,
+        "complete_bytes": 2539104,
+        "dataset": "dt4d",
+        "decode_seconds": 0.6290485383942723,
+        "encode_seconds": 6.92841785447672,
+        "epsilon_ratio": 0.0005,
+        "label": "MDZ",
+        "max_over_epsilon": 0.9978208349253036,
+        "method": "mdz",
+        "passing": 6,
+        "raw_bytes": 30988256,
+        "raw_ratio": 12.204405963678527,
+        "rms_error": 0.0010307107308250422,
+        "rms_percent_D0": 0.028148530566814167,
+        "visible_samples": 2532020
+      }
+    ],
+    "shared": [
+      {
+        "bits_per_observed_position": 35.44347721914884,
+        "comparison_complete": true,
+        "complete_bytes": 5177561,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": 355,
+        "isolated_decode_seconds": 0.351346168667078,
+        "label": "Independent greedy",
+        "max_over_epsilon": 0.9999999271673993,
+        "method": "independent-greedy",
+        "nonzero_rank_groups": null,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 2.7588233146842693,
+        "rms_error": 0.0005716467069534084,
+        "rms_percent_D0": 0.02319781282905549,
+        "shared_boundary_records": null,
+        "stored_control_vectors": 721342,
+        "stored_piece_records": 242940,
+        "verified_encode_seconds": 4.395376624073833,
+        "visible_samples": 1168635
+      },
+      {
+        "bits_per_observed_position": 33.94934432051068,
+        "comparison_complete": true,
+        "complete_bytes": 4959299,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": 355,
+        "isolated_decode_seconds": 0.34881528140977025,
+        "label": "Independent byte DP",
+        "max_over_epsilon": 0.9999929612653394,
+        "method": "independent-dp",
+        "nonzero_rank_groups": null,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 2.880240937277627,
+        "rms_error": 0.000621404756121389,
+        "rms_percent_D0": 0.025234001047403764,
+        "shared_boundary_records": null,
+        "stored_control_vectors": 669963,
+        "stored_piece_records": 251268,
+        "verified_encode_seconds": 14.421867304015905,
+        "visible_samples": 1168635
+      },
+      {
+        "bits_per_observed_position": 34.283491423755066,
+        "comparison_complete": true,
+        "complete_bytes": 5008111,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": 355,
+        "isolated_decode_seconds": 0.11199496081098914,
+        "label": "Shared additive DP",
+        "max_over_epsilon": 0.9999963902346528,
+        "method": "shared-additive",
+        "nonzero_rank_groups": 0,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 2.8521684124014026,
+        "rms_error": 0.0005072292498673539,
+        "rms_percent_D0": 0.020600959232869004,
+        "shared_boundary_records": 9177,
+        "stored_control_vectors": 733246,
+        "stored_piece_records": 292980,
+        "verified_encode_seconds": 4.3228684747591615,
+        "visible_samples": 1168635
+      },
+      {
+        "bits_per_observed_position": 34.233799261531615,
+        "comparison_complete": true,
+        "complete_bytes": 5000852,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": 355,
+        "isolated_decode_seconds": 0.11056396504864097,
+        "label": "Shared packet reranking",
+        "max_over_epsilon": 0.9999963902346528,
+        "method": "shared-entropy",
+        "nonzero_rank_groups": 260,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 2.85630848503415,
+        "rms_error": 0.000507914814127082,
+        "rms_percent_D0": 0.020621158916354368,
+        "shared_boundary_records": 9237,
+        "stored_control_vectors": 733336,
+        "stored_piece_records": 294899,
+        "verified_encode_seconds": 6.052003383636475,
+        "visible_samples": 1168635
+      },
+      {
+        "bits_per_observed_position": 9.444009464032824,
+        "comparison_complete": true,
+        "complete_bytes": 1379575,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": null,
+        "isolated_decode_seconds": 0.36968090618029237,
+        "label": "MDZ author core",
+        "max_over_epsilon": 0.9933802843719278,
+        "method": "mdz",
+        "nonzero_rank_groups": null,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 10.353895946215319,
+        "rms_error": 0.0007134637467261272,
+        "rms_percent_D0": 0.028866076098772567,
+        "shared_boundary_records": null,
+        "stored_control_vectors": null,
+        "stored_piece_records": null,
+        "verified_encode_seconds": 3.6034606620669365,
+        "visible_samples": 1168635
+      },
+      {
+        "bits_per_observed_position": 8.981726544216116,
+        "comparison_complete": true,
+        "complete_bytes": 1312045,
+        "epsilon_ratio": 0.0005,
+        "expected_fields": 4,
+        "groups": null,
+        "isolated_decode_seconds": 0.376132704783231,
+        "label": "\u2605 Shipped MDZ selector",
+        "max_over_epsilon": 0.9930533609313629,
+        "method": "selector-four",
+        "nonzero_rank_groups": null,
+        "passing": 4,
+        "raw_geometry_bytes": 14283976,
+        "raw_to_complete_ratio": 10.886803425187399,
+        "rms_error": 0.0007132556443613391,
+        "rms_percent_D0": 0.02885861636705158,
+        "shared_boundary_records": null,
+        "stored_control_vectors": null,
+        "stored_piece_records": null,
+        "verified_encode_seconds": 10.016071528661996,
+        "visible_samples": 1168635
+      }
+    ]
+  },
+  "inputs": {
+    "docs/benchmarks/matched-three-dataset/summary.json": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
+    "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
+    "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+    "docs/cookbook/assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+    "docs/cookbook/assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "docs/cookbook/assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+    "docs/cookbook/assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+    "docs/cookbook/assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+    "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+    "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+    "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+    "docs/cookbook/report.md": "7377e8c9f6ba0e4d3bf360d6361dbe0c8dd49eb838315478f4ba98dcba0f583c",
+    "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
+    "pyproject.toml": "10bd070bf2bca1ee2c18d99addf96894f3038286c76418e4407612186d9bea90",
+    "scripts/build_cookbook.py": "8328c240792b8cb208dfd1bf647ead591b20216374b0096f622097a9cd4d8191"
+  },
+  "latex": {
+    "overfull_boxes": [],
+    "pages": 19,
+    "passes": 2,
+    "requested": true
+  },
+  "local_and_external_links": [
+    "../evidence.md",
+    "#ref-mdz",
+    "#ref-hrtc",
+    "#ref-spop",
+    "#evidence",
+    "../../benchmarks/reference_drivers/README.md",
+    "../demos/cloth/mdz-hybrids/attribution.md",
+    "../benchmarks/rd-three/rd-points.csv",
+    "../evidence.md",
+    "../history/narrative-snapshot.zip",
+    "../evidence.md",
+    "https://scholarsmine.mst.edu/comsci_facwork/1253/",
+    "https://doi.org/10.1109/ICDE53745.2022.00007",
+    "https://arxiv.org/html/1601.02687",
+    "https://doi.org/10.1002/jcc.24405",
+    "https://eurasip.org/Proceedings/Eusipco/Eusipco2025/pdfs/0002687.pdf",
+    "https://github.com/nicolascecchi/SplineOP",
+    "https://doi.org/10.1093/imamat/8.1.36",
+    "https://doi.org/10.1016/S0734-189X(86)80027-5",
+    "https://doi.org/10.1007/s00778-024-00862-z",
+    "https://xkitsios.github.io/Mix-Piece_Sim-Piece/",
+    "https://github.com/NCAR/SPERR",
+    "https://vast.ucar.edu/pdfs/SPERR_IPDPS.pdf",
+    "https://doi.org/10.1109/IPDPS54959.2023.00104",
+    "https://github.com/burtscher/PFPL",
+    "https://userweb.cs.txstate.edu/~burtscher/papers/ipdps25a.pdf",
+    "../benchmarks/matched-three-dataset/summary.json",
+    "../benchmarks/rd-three/rd-points.csv",
+    "../benchmarks/shared-temporal-knots/summary.json",
+    "../evidence.md"
+  ],
+  "metadata_only": true,
+  "network_requests": 0,
+  "numerical_fits": 0,
+  "original_arrays_loaded": 0,
+  "outputs": {
+    "assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+    "assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "assets/math-6db079ab142d.svg": "b9a9815dc34b1a5a7c013334bd999be7716cadc65474e17d61d1b1367b6a6202",
+    "assets/math-a3ed3a3ae00e.svg": "6643984489ce927dfc31252fa0206b7766e689836bd20ae8f34d9bc014698e78",
+    "assets/math-a44934c889ee.svg": "7b1af07937b4a4e60c44be21acb6ba93dcbb18cc3bd42578d7ecb770b16fad61",
+    "assets/math-c016a525580c.svg": "fae432556da99ead692371de90a8cdd9c1f0bfea82b90d5afe64a22ff78d44b6",
+    "assets/math-cbed41d9422d.svg": "0ee21f38c08bef49ac881950fa6cb83da309f85696748aacb05390de746d36d6",
+    "assets/math-f72981dfde51.svg": "eec07d847d2e925976acff114d37da3003cc1b6f5e5c921dc3af9a5fb51e7bbd",
+    "assets/rd-overview.pdf": "585f87eebc89b8afebab952504c664c659cd6981dd3ad6d293eb9dce306d02d8",
+    "assets/rd-overview.png": "51207ebd8f34a556ffa3e4aa0898e68b1111da4e4a54b899d5b9e89d080bec21",
+    "assets/rd-overview.svg": "780dc639626be3a3b1bde0d82a30db673f6bede0a04358a83f0d40894e41916d",
+    "assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+    "assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+    "assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+    "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+    "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+    "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+    "report.html": "c643b998545e0a406e1fb71e341ad933f65292a2d3f899b1542b5b0643af9f09",
+    "report.pdf": "63aecffa3a7e17ae1a05c08d905db6248a08d507bf89c43d356b5cf05d7d622b",
+    "report.tex": "06313493ad20e3afbfa8f4ff5a64b1bdcfad7b454749e98ea0a6b1d78877f634"
+  },
+  "rd_curve_point_counts": {
+    "cloth/hrtc": 5,
+    "cloth/mdz": 5,
+    "cloth/native-bitplanes": 5,
+    "cloth/selector-four": 5,
+    "dt4d/hrtc": 5,
+    "dt4d/mdz": 5,
+    "dt4d/native-bitplanes": 5,
+    "dt4d/selector-four": 5,
+    "growfields/hrtc": 5,
+    "growfields/mdz": 5,
+    "growfields/temporal": 5
+  },
+  "rebuild_note": "Timestamps excluded. Same-source toolchain rebuilds should be byte identical; runtime/resource QA is recorded separately.",
+  "schema": 1,
+  "source_date_epoch": 1791504000
+}

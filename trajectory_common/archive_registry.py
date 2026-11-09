@@ -1,0 +1,96 @@
+"""Static decoder ownership and scope, without loading numerical modules.
+
+Archive metadata selects a known format, never a Python module or executable.
+Callers retain their own framing, workspace and deadline admission boundaries;
+the registry only resolves an explicit product-owned decoder. Native packet
+methods remain the responsibility of ``trajectory_codec.api``'s whitelist.
+"""
+from __future__ import annotations
+
+from dataclasses import dataclass, replace
+from types import MappingProxyType
+
+AUTHOR_FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+REFERENCE_MODULES = MappingProxyType({
+    family: 'trajectory_codec.reference_' + family for family in AUTHOR_FAMILIES
+})
+DECODER_SCOPES = ('archive', 'mdz-portfolio', 'mesh-sequence-block')
+
+
+@dataclass(frozen=True)
+class DecoderRoute:
+    kind: str | None
+    module: str
+    entrypoint: str
+    family: str | None
+    record_scope: str
+    sequence_block: bool = False
+    mdz_portfolio: bool = False
+
+
+_NATIVE_PACKET = DecoderRoute(None, 'trajectory_codec.api', 'decode', None, 'points')
+_ROUTES = (
+    DecoderRoute('fixed-topology-mesh', 'trajectory_codec.mesh_archive', 'unpack_mesh',
+                 None, 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('fixed-topology-mesh-graph', 'trajectory_codec.mesh_archive', 'unpack_mesh',
+                 None, 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('observed-native', 'trajectory_codec.observed_archive', 'decode_archive', None, 'observed'),
+    DecoderRoute('grouped-temporal-field', 'trajectory_codec.shared_temporal', 'decode', None, 'points'),
+    DecoderRoute('grouped-temporal-mesh', 'trajectory_codec.shared_temporal', 'decode_mesh', None, 'mesh'),
+    DecoderRoute('mdz-mesh-reference', REFERENCE_MODULES['mdz'], 'decode_archive',
+                 'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('mdz-ordered-mesh-reference', 'trajectory_codec.reference_mdz_ordered', 'decode_archive',
+                 'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('mdz-shared-model-reference', 'trajectory_codec.reference_mdz_models', 'decode_archive',
+                 'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('mdz-ordered-shared-model-reference', 'trajectory_codec.reference_mdz_ordered_models', 'decode_archive',
+                 'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('hrtc-mesh-reference', REFERENCE_MODULES['hrtc'], 'decode_archive', 'hrtc', 'mesh'),
+    DecoderRoute('pfpl-mesh-reference', REFERENCE_MODULES['pfpl'], 'decode_archive',
+                 'pfpl', 'mesh', sequence_block=True),
+    DecoderRoute('sperr-mesh-reference', REFERENCE_MODULES['sperr'], 'decode_archive', 'sperr', 'mesh'),
+    DecoderRoute('sperr-shared-model-reference', 'trajectory_codec.reference_sperr_models', 'decode_archive', 'sperr', 'mesh'),
+    DecoderRoute('mixpiece-mesh-reference', REFERENCE_MODULES['mixpiece'], 'decode_archive', 'mixpiece', 'mesh'),
+    DecoderRoute('observed-author-reference', 'trajectory_codec.reference_observed', 'decode_archive', None, 'observed'),
+)
+ARCHIVE_DECODERS = MappingProxyType({route.kind: route for route in _ROUTES})
+AUTHOR_DECODER_KINDS = MappingProxyType({
+    route.kind: (route.module, route.family)
+    for route in _ROUTES if route.family is not None
+})
+
+
+def decoder_routes():
+    """Return immutable descriptions, without probing dependencies or imports."""
+    return (_NATIVE_PACKET,) + _ROUTES
+
+
+def decoder_route(metadata, *, scope='archive'):
+    """Resolve one accepted format within the caller's explicit input scope.
+
+    This does not validate payloads or certify source distortion. The complete
+    decoder owns format validation; its caller supplies trusted dependencies
+    and already-budgeted workspace. Sequence/portfolio scopes intentionally
+    retain their existing narrower accepted kinds.
+    """
+    if scope not in DECODER_SCOPES:
+        raise ValueError('Unknown decoder scope')
+    if not isinstance(metadata, dict):
+        raise ValueError('Archive metadata must be an object')
+    kind = metadata.get('kind')
+    if kind is None:
+        if scope != 'archive' or not isinstance(metadata.get('method'), str):
+            raise ValueError('Native packet metadata must name its method and archive scope')
+        return _NATIVE_PACKET
+    if not isinstance(kind, str) or kind not in ARCHIVE_DECODERS:
+        raise ValueError('Unsupported archive decoder kind')
+    route = ARCHIVE_DECODERS[kind]
+    if kind == 'observed-author-reference':
+        family = metadata.get('method')
+        if family not in AUTHOR_FAMILIES:
+            raise ValueError('Unsupported observed author method')
+        route = replace(route, family=family)
+    if (scope == 'mdz-portfolio' and not route.mdz_portfolio
+            or scope == 'mesh-sequence-block' and not route.sequence_block):
+        raise ValueError('Unsupported ' + scope + ' decoder kind: ' + kind)
+    return route

@@ -1,0 +1,1202 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "scope": "Only original top-level output maps; raw source and input maps remain exact unchanged artifacts.",
+  "output_references_checked": 132,
+  "retired_output_references": 19,
+  "supplemental_version_references": 1,
+  "live_output_references": 113,
+  "preexisting_mismatches": [],
+  "rows": [
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/README.md",
+      "recorded_sha256": "d602f150026511690dff6a03449cbaeb1e30995b50c5a0266c18b21542ee6480",
+      "actual_sha256": "d602f150026511690dff6a03449cbaeb1e30995b50c5a0266c18b21542ee6480",
+      "location": "narrative-snapshot.zip:docs/benchmarks/rd-three/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/baseline-source-metadata.zip",
+      "recorded_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+      "actual_sha256": "d90ae5908ca3e08ba8690109562c9714b867be559c63b4f4caa694e6be196672",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/cloth-complete-review.json",
+      "recorded_sha256": "bad920f31d3983b95a3e485e7e11c8dd32c356a73e32bf831504470bcfc3bde9",
+      "actual_sha256": "bad920f31d3983b95a3e485e7e11c8dd32c356a73e32bf831504470bcfc3bde9",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/dt4d-complete-review.json",
+      "recorded_sha256": "f621834b4e1b684c387bd17fc68e9e23e5593f5554be4d411b731659722c1c83",
+      "actual_sha256": "f621834b4e1b684c387bd17fc68e9e23e5593f5554be4d411b731659722c1c83",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/growfields-anchor.json",
+      "recorded_sha256": "e277c49723ead0c2c6286aeb1bfb2696c981dc7be8254f1e45a50e9386619e6f",
+      "actual_sha256": "e277c49723ead0c2c6286aeb1bfb2696c981dc7be8254f1e45a50e9386619e6f",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/growfields-complete-review.json",
+      "recorded_sha256": "99e733511affd7658b3e74a80059c2937630ded7deb1203e7e69a85d8b1078d6",
+      "actual_sha256": "99e733511affd7658b3e74a80059c2937630ded7deb1203e7e69a85d8b1078d6",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/new-source-metadata.zip",
+      "recorded_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+      "actual_sha256": "550cf65b745d684d4477c05652eabbc5f84f769f849ebdb9c1668b74a04987cb",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/runtime-parity.json",
+      "recorded_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+      "actual_sha256": "92c79ae20bcc276f39d6387d82b3ae98ce402e131b12f3e1e1c4bec228711031",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/evidence/source-parity.json",
+      "recorded_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+      "actual_sha256": "ad6fd3514abf05ba7a8a47770406aa16c6223da93c4a3a6d2e889e25c121764a",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/cloth-plain.png",
+      "recorded_sha256": "10cfb8618ab1c5288ef7f4c63b57470bcf9f107adf1f275ccd019e41998dfe3c",
+      "actual_sha256": "10cfb8618ab1c5288ef7f4c63b57470bcf9f107adf1f275ccd019e41998dfe3c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/cloth-plain.svg",
+      "recorded_sha256": "d59e7d03e29eb01577a740fc40a291ad3e4ba73ab0e347a92eaec7aa47562b4c",
+      "actual_sha256": "d59e7d03e29eb01577a740fc40a291ad3e4ba73ab0e347a92eaec7aa47562b4c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/dt4d-plain.png",
+      "recorded_sha256": "28961e5b30c7c8bcfe6e26f6530940ea5944e60041f0a873fe815b86045d34fc",
+      "actual_sha256": "28961e5b30c7c8bcfe6e26f6530940ea5944e60041f0a873fe815b86045d34fc",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/dt4d-plain.svg",
+      "recorded_sha256": "033cf280f128dd0f461ec38538b1ef0d217df86b18662af40c9cfdc05077d5a2",
+      "actual_sha256": "033cf280f128dd0f461ec38538b1ef0d217df86b18662af40c9cfdc05077d5a2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/growfields-compact.png",
+      "recorded_sha256": "d455dc07af0a2519fb802ea372e9a5e1e76314206b8dae587468216210058c7f",
+      "actual_sha256": "d455dc07af0a2519fb802ea372e9a5e1e76314206b8dae587468216210058c7f",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/growfields-compact.svg",
+      "recorded_sha256": "33c74d678b8cfa3e565dbb21f188af9a40cee7c91aa38519df14064df1ce9bdb",
+      "actual_sha256": "33c74d678b8cfa3e565dbb21f188af9a40cee7c91aa38519df14064df1ce9bdb",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/growfields-plain.png",
+      "recorded_sha256": "b1c9a9bf4d319fa03c713b4509c11359155626fa1c0f71ca556a05fe26985e6d",
+      "actual_sha256": "b1c9a9bf4d319fa03c713b4509c11359155626fa1c0f71ca556a05fe26985e6d",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/growfields-plain.svg",
+      "recorded_sha256": "5a5ed9d1b94a4cffe7f13d5324e00c2d2ccd5accb8fe48c491fad47cc9fd2ede",
+      "actual_sha256": "5a5ed9d1b94a4cffe7f13d5324e00c2d2ccd5accb8fe48c491fad47cc9fd2ede",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/most-frequent-pipeline.png",
+      "recorded_sha256": "59e58ee7a4db5d1359d3c3800441c01b26979df565985bf6820427f4c909ed2a",
+      "actual_sha256": "59e58ee7a4db5d1359d3c3800441c01b26979df565985bf6820427f4c909ed2a",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/most-frequent-pipeline.svg",
+      "recorded_sha256": "5ff324fbf319363f2fda4430ca11c7b22ca5383b62143eb5414c54a3cd164180",
+      "actual_sha256": "5ff324fbf319363f2fda4430ca11c7b22ca5383b62143eb5414c54a3cd164180",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/rd-overview.png",
+      "recorded_sha256": "469501ba328419663e5b85f0470acb0fa322c89420e689de9137bf56ce950467",
+      "actual_sha256": "469501ba328419663e5b85f0470acb0fa322c89420e689de9137bf56ce950467",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/rd-overview.svg",
+      "recorded_sha256": "8177473eabab13d0db4d53b8ad2bfdb5f744d45c72d8cf55b4c75a6e6094a0b5",
+      "actual_sha256": "8177473eabab13d0db4d53b8ad2bfdb5f744d45c72d8cf55b4c75a6e6094a0b5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/selection-frequency.png",
+      "recorded_sha256": "5501f6f2ab89b6ca301a0a7c907d06ee30483210a741e634c9e1da11777117a2",
+      "actual_sha256": "5501f6f2ab89b6ca301a0a7c907d06ee30483210a741e634c9e1da11777117a2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/figures/selection-frequency.svg",
+      "recorded_sha256": "fa890b6ba895cfe1de523662f868f2924b2d851fbc5828d574465f39e3a166c9",
+      "actual_sha256": "fa890b6ba895cfe1de523662f868f2924b2d851fbc5828d574465f39e3a166c9",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/rd-points.csv",
+      "recorded_sha256": "e595a27a446e08c3febd9555bbd40dff827b1643235cf0cf7cf7bb6929ec7eef",
+      "actual_sha256": "e595a27a446e08c3febd9555bbd40dff827b1643235cf0cf7cf7bb6929ec7eef",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/rd-table.md",
+      "recorded_sha256": "5ebebda77a8685c0cfddbfa16f83d86c85c187a9274ba722cfec0fe7a6f8ecb0",
+      "actual_sha256": "5ebebda77a8685c0cfddbfa16f83d86c85c187a9274ba722cfec0fe7a6f8ecb0",
+      "location": "narrative-snapshot.zip:docs/benchmarks/rd-three/rd-table.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/report.html",
+      "recorded_sha256": "484138b72b04f61b95ea3563d1843b1ff8828b2bc559e7a2139662ebe45545e0",
+      "actual_sha256": "484138b72b04f61b95ea3563d1843b1ff8828b2bc559e7a2139662ebe45545e0",
+      "location": "narrative-snapshot.zip:docs/benchmarks/rd-three/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/selector-choices.csv",
+      "recorded_sha256": "c5280adb74e96a7868c0a6eec0c6fa3cf0a5d5a6c3d5cdcbeac8d5d003f04162",
+      "actual_sha256": "c5280adb74e96a7868c0a6eec0c6fa3cf0a5d5a6c3d5cdcbeac8d5d003f04162",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/rd-three/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/rd-three/summary.json",
+      "recorded_sha256": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
+      "actual_sha256": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/README.md",
+      "recorded_sha256": "ca8ace45cedebc1dd24b6949ba9362d3715f369fdcaa504a0c34e8eb00eff4db",
+      "actual_sha256": "ca8ace45cedebc1dd24b6949ba9362d3715f369fdcaa504a0c34e8eb00eff4db",
+      "location": "narrative-snapshot.zip:docs/benchmarks/shared-temporal-knots/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/aggregate.csv",
+      "recorded_sha256": "9da5b7c017d2ae93905b3f03f1081f23733330fbcbd3cc4898f80b399bd118d1",
+      "actual_sha256": "9da5b7c017d2ae93905b3f03f1081f23733330fbcbd3cc4898f80b399bd118d1",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/cases.csv",
+      "recorded_sha256": "64935d8af68c4820554651bce252dfe214d4843416a5dd760063cf1fca7b9836",
+      "actual_sha256": "64935d8af68c4820554651bce252dfe214d4843416a5dd760063cf1fca7b9836",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/comparisons.csv",
+      "recorded_sha256": "ababbc8ac6f3c3e8b8af6a67c9e6ca5e70287ddc4dc26edc1817b4f9990ed4cb",
+      "actual_sha256": "ababbc8ac6f3c3e8b8af6a67c9e6ca5e70287ddc4dc26edc1817b4f9990ed4cb",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/evidence/study-metadata.zip",
+      "recorded_sha256": "f41a40e0c6d9716f39b94edc5d6fae8a45b9e687f91a1b0444f748467e6029a8",
+      "actual_sha256": "f41a40e0c6d9716f39b94edc5d6fae8a45b9e687f91a1b0444f748467e6029a8",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/figures/allocation-ablation.png",
+      "recorded_sha256": "e1f19232cb61467b59d36c1ccac5b8c5ffe7a31e204a7ff2101f9ff1c5319703",
+      "actual_sha256": "e1f19232cb61467b59d36c1ccac5b8c5ffe7a31e204a7ff2101f9ff1c5319703",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/figures/allocation-ablation.svg",
+      "recorded_sha256": "6e0ff214121118ee4ad92d8fd8a9a83c0543ff5d8860527fb485f288504cecea",
+      "actual_sha256": "6e0ff214121118ee4ad92d8fd8a9a83c0543ff5d8860527fb485f288504cecea",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/figures/rd-performance.png",
+      "recorded_sha256": "b89d15980221fc2ef2591dfdabf9e1d12590f135dca20bfbcf479abc21af54e6",
+      "actual_sha256": "b89d15980221fc2ef2591dfdabf9e1d12590f135dca20bfbcf479abc21af54e6",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/figures/rd-performance.svg",
+      "recorded_sha256": "cc81e29082bc8bd4e63ac4313a103abf8f5561839a7c652fb3d0e8179e6cc323",
+      "actual_sha256": "cc81e29082bc8bd4e63ac4313a103abf8f5561839a7c652fb3d0e8179e6cc323",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/report.html",
+      "recorded_sha256": "7948af8e7cf2c3003dad9aa8368a6bb2311299f1682ebd365461a451d03e55cc",
+      "actual_sha256": "7948af8e7cf2c3003dad9aa8368a6bb2311299f1682ebd365461a451d03e55cc",
+      "location": "narrative-snapshot.zip:docs/benchmarks/shared-temporal-knots/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/benchmarks/shared-temporal-knots/source-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/benchmarks/shared-temporal-knots/summary.json",
+      "recorded_sha256": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+      "actual_sha256": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/codec-guide.pdf",
+      "recorded_sha256": "84058bb95b8a7fb959fdd9ea1adc30f4b5ff8207d0de7225a7904ab1b3efd621",
+      "actual_sha256": "84058bb95b8a7fb959fdd9ea1adc30f4b5ff8207d0de7225a7904ab1b3efd621",
+      "location": "narrative-snapshot.zip:docs/codec-guide/codec-guide.pdf",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/01-contract.svg",
+      "recorded_sha256": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+      "actual_sha256": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/02-predictive.svg",
+      "recorded_sha256": "93d4c29f5ba0fe25f72a6dc309fb673776e349bc6a035a58677f19980077f9d0",
+      "actual_sha256": "93d4c29f5ba0fe25f72a6dc309fb673776e349bc6a035a58677f19980077f9d0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/03-temporal.svg",
+      "recorded_sha256": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+      "actual_sha256": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/04-layouts.svg",
+      "recorded_sha256": "df13f30422377ba57fcd1a81895b9263855f0635817e56445e8378a71b1cb437",
+      "actual_sha256": "df13f30422377ba57fcd1a81895b9263855f0635817e56445e8378a71b1cb437",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/05-shared-motion.svg",
+      "recorded_sha256": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+      "actual_sha256": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/06-transforms.svg",
+      "recorded_sha256": "798df9479d7f6d1268313dabe4e0b048ffdce0bf7d99b436e673109ac3d056c9",
+      "actual_sha256": "798df9479d7f6d1268313dabe4e0b048ffdce0bf7d99b436e673109ac3d056c9",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/08-decoder-audit.svg",
+      "recorded_sha256": "7c16911c66fe287f16c7bb564b49903472267fe3ffedf11001629168c53fca99",
+      "actual_sha256": "7c16911c66fe287f16c7bb564b49903472267fe3ffedf11001629168c53fca99",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/agent-selection-flow.svg",
+      "recorded_sha256": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+      "actual_sha256": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/01-contract.pdf",
+      "recorded_sha256": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+      "actual_sha256": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/02-predictive.pdf",
+      "recorded_sha256": "d5417520be2d1474e0bae62cb2e1a4ad44ca8bf7982fb6159d882934244fb5f4",
+      "actual_sha256": "d5417520be2d1474e0bae62cb2e1a4ad44ca8bf7982fb6159d882934244fb5f4",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/03-temporal.pdf",
+      "recorded_sha256": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+      "actual_sha256": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/04-layouts.pdf",
+      "recorded_sha256": "2da6e6d72fcdfb76b422336159470dd619c4d0a3cd0c1a8f82eb093023cbd6b4",
+      "actual_sha256": "2da6e6d72fcdfb76b422336159470dd619c4d0a3cd0c1a8f82eb093023cbd6b4",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/05-shared-motion.pdf",
+      "recorded_sha256": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+      "actual_sha256": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/06-transforms.pdf",
+      "recorded_sha256": "ad58bb5a087483d7352c9737537500bfcf3c5a787a35872af01fca6a354ff755",
+      "actual_sha256": "ad58bb5a087483d7352c9737537500bfcf3c5a787a35872af01fca6a354ff755",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/08-decoder-audit.pdf",
+      "recorded_sha256": "1f2038066d5a0ed1aa80aa262429b23c66282f91be80cea98f0276ade82a7068",
+      "actual_sha256": "1f2038066d5a0ed1aa80aa262429b23c66282f91be80cea98f0276ade82a7068",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/codec-guide/build-manifest.json",
+      "field": "output_sha256",
+      "original_path": "docs/codec-guide/figures/agent-selection-flow.pdf",
+      "recorded_sha256": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+      "actual_sha256": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/README.md",
+      "recorded_sha256": "a03d43fcf38fc5ea661ee6fe899198fe86d3ac12c2c05a28b6d6a73c68c4af68",
+      "actual_sha256": "a03d43fcf38fc5ea661ee6fe899198fe86d3ac12c2c05a28b6d6a73c68c4af68",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/academic-baselines/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/comparison.png",
+      "recorded_sha256": "09aa31a2647fbe0e1b2e9446409e6fe4cfe7dc683854d3b43ff0a3b8ef5c989b",
+      "actual_sha256": "09aa31a2647fbe0e1b2e9446409e6fe4cfe7dc683854d3b43ff0a3b8ef5c989b",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/comparison.svg",
+      "recorded_sha256": "c4471a2a2eb0b6bb00a19651987b3a088f351cb299816305c7c11643620b3873",
+      "actual_sha256": "c4471a2a2eb0b6bb00a19651987b3a088f351cb299816305c7c11643620b3873",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/evidence/author.json",
+      "recorded_sha256": "5b9b61ff1805862c29987a3db1ffe7f2de4fd42d6e99ed2bfb4ad65facd8b241",
+      "actual_sha256": "5b9b61ff1805862c29987a3db1ffe7f2de4fd42d6e99ed2bfb4ad65facd8b241",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/evidence/hpez.json",
+      "recorded_sha256": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496",
+      "actual_sha256": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/evidence/native.json",
+      "recorded_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "actual_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/evidence/tvmc.json",
+      "recorded_sha256": "a4bf61c18b01785fecbb707d6fae1cfe6852cdd28d82bb51c61cff674aa20f90",
+      "actual_sha256": "a4bf61c18b01785fecbb707d6fae1cfe6852cdd28d82bb51c61cff674aa20f90",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/report.html",
+      "recorded_sha256": "7640b1d9fe6a503535e9f7a62648d31e725d40d19c374f7149591d619350a357",
+      "actual_sha256": "7640b1d9fe6a503535e9f7a62648d31e725d40d19c374f7149591d619350a357",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/academic-baselines/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/academic-baselines/build-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/academic-baselines/summary.json",
+      "recorded_sha256": "bcb0c3c59866341904504c24dacb420533982296d378b80d53fd75ab4c1a57f7",
+      "actual_sha256": "bcb0c3c59866341904504c24dacb420533982296d378b80d53fd75ab4c1a57f7",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/README.md",
+      "recorded_sha256": "799ba58577f72267717989272c01c70471a887487a91c9864ec3a02282088bf5",
+      "actual_sha256": "799ba58577f72267717989272c01c70471a887487a91c9864ec3a02282088bf5",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/mdz-hybrids/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/attribution.md",
+      "recorded_sha256": "5821da45b8dc8be6952e4776a2be83aeeb50acf5744f3d35523a379f7b102479",
+      "actual_sha256": "5821da45b8dc8be6952e4776a2be83aeeb50acf5744f3d35523a379f7b102479",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/archive-validation.json",
+      "recorded_sha256": "94353ad383e7e0ba3207a4f3d5b1b189f3cf3d558ba243491aac353f519e3498",
+      "actual_sha256": "94353ad383e7e0ba3207a4f3d5b1b189f3cf3d558ba243491aac353f519e3498",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/hybrid-study.json",
+      "recorded_sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5",
+      "actual_sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/mdz-hrtc-reference.json",
+      "recorded_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "actual_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/measured-source.zip",
+      "recorded_sha256": "b06344873fcc9e31b243cef721e5ea6fa102476abd234be99e1389b2009c2993",
+      "actual_sha256": "b06344873fcc9e31b243cef721e5ea6fa102476abd234be99e1389b2009c2993",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/native-evaluation.json",
+      "recorded_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "actual_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/pipeline-smoke.json",
+      "recorded_sha256": "abe0855693f0786ddbeadb23d0eff3f664851dd17244fee86884e306994694b8",
+      "actual_sha256": "abe0855693f0786ddbeadb23d0eff3f664851dd17244fee86884e306994694b8",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/prior-measured-source.zip",
+      "recorded_sha256": "6b86ed3f9f81eb9ce45d6124a81db5ab78034af6a221cc872533f1de96978e13",
+      "actual_sha256": "6b86ed3f9f81eb9ce45d6124a81db5ab78034af6a221cc872533f1de96978e13",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/evidence/prior-study-v1.json",
+      "recorded_sha256": "310aa5e5fc085b4b6b7c4bb0f8f87203b28cb8d97de4bf7c7183ab47b9fe841d",
+      "actual_sha256": "310aa5e5fc085b4b6b7c4bb0f8f87203b28cb8d97de4bf7c7183ab47b9fe841d",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/rd-curve.png",
+      "recorded_sha256": "bba8017333951f5dcd087c008bc31239791148506b54b26f2936f437a06b4012",
+      "actual_sha256": "bba8017333951f5dcd087c008bc31239791148506b54b26f2936f437a06b4012",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/rd-curve.svg",
+      "recorded_sha256": "2c080d8ae364e88f812a9c0b2e7e2be1b9cde404dd404344fdc325f0a61a600a",
+      "actual_sha256": "2c080d8ae364e88f812a9c0b2e7e2be1b9cde404dd404344fdc325f0a61a600a",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/references.bib",
+      "recorded_sha256": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+      "actual_sha256": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/report.html",
+      "recorded_sha256": "9fd5d537ca2ff2cd383d8cc4fa99e601da3a9b1f7bf95e7b48eec13b6ac18d4f",
+      "actual_sha256": "9fd5d537ca2ff2cd383d8cc4fa99e601da3a9b1f7bf95e7b48eec13b6ac18d4f",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/mdz-hybrids/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/summary.json",
+      "recorded_sha256": "c4b55fcb5947589245de1cb2a3c0a68d4ac1db0de6f605d4d1e21cb51ae4afe7",
+      "actual_sha256": "c4b55fcb5947589245de1cb2a3c0a68d4ac1db0de6f605d4d1e21cb51ae4afe7",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/mdz-hybrids/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/mdz-hybrids/usage.md",
+      "recorded_sha256": "3d308aca332707bd22819a9b503a8332d48570240cc431296c318aa1b98131b0",
+      "actual_sha256": "3d308aca332707bd22819a9b503a8332d48570240cc431296c318aa1b98131b0",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/mdz-hybrids/usage.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/README.md",
+      "recorded_sha256": "89d36c537a6d64c20bd529b04d35b386286284de96b86ae2efccad6f5b3932fa",
+      "actual_sha256": "89d36c537a6d64c20bd529b04d35b386286284de96b86ae2efccad6f5b3932fa",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/morton-lattice/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/attribution.md",
+      "recorded_sha256": "b8f4fd9b26bf057b3c8a751275ecb543bfaa58ae9fbcbde723a9d5021c06acd5",
+      "actual_sha256": "b8f4fd9b26bf057b3c8a751275ecb543bfaa58ae9fbcbde723a9d5021c06acd5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/archive-validation.json",
+      "recorded_sha256": "50da2ae18b427adbcf791b15ddc5a7d816c59f9cc16a335c6b847d5312fff1e5",
+      "actual_sha256": "50da2ae18b427adbcf791b15ddc5a7d816c59f9cc16a335c6b847d5312fff1e5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/combined-study.json",
+      "recorded_sha256": "5eb1bbf3c619febca394da5407a6594a5c5ff6fdabfed5156c5be632fc8d8a76",
+      "actual_sha256": "5eb1bbf3c619febca394da5407a6594a5c5ff6fdabfed5156c5be632fc8d8a76",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/hybrid-study-v2.json",
+      "recorded_sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5",
+      "actual_sha256": "9502b9d80c97690f673efa62add211352c352bf277c3164961bc2309f40f86c5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/mdz-hrtc-reference.json",
+      "recorded_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "actual_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/measured-source.zip",
+      "recorded_sha256": "87d456b91d617f3e2debf8df0dcae7aa01b13b10c9e7212b854bc74aceee8f8a",
+      "actual_sha256": "87d456b91d617f3e2debf8df0dcae7aa01b13b10c9e7212b854bc74aceee8f8a",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/native-evaluation.json",
+      "recorded_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "actual_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/pipeline-smoke.json",
+      "recorded_sha256": "9989d57d61f9b30f125f4b010a1727c49f443ff1d5ed54c8a50f8a4cbe39add8",
+      "actual_sha256": "9989d57d61f9b30f125f4b010a1727c49f443ff1d5ed54c8a50f8a4cbe39add8",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/evidence/temporal-header-stats.json",
+      "recorded_sha256": "672a62b4001803a6b8c6ec29695699b8089b67bec21b1a17958d09206996194c",
+      "actual_sha256": "672a62b4001803a6b8c6ec29695699b8089b67bec21b1a17958d09206996194c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/rd-curve.png",
+      "recorded_sha256": "98ab940eb9699bb48f2e0651d7b2d836523589d73fdd92bdb43acaa325681f8f",
+      "actual_sha256": "98ab940eb9699bb48f2e0651d7b2d836523589d73fdd92bdb43acaa325681f8f",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/rd-curve.svg",
+      "recorded_sha256": "2ce22d9aaac88ee709b5fef2d937a2f5109bcb38536b0df13ea565d7767c1ada",
+      "actual_sha256": "2ce22d9aaac88ee709b5fef2d937a2f5109bcb38536b0df13ea565d7767c1ada",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/references.bib",
+      "recorded_sha256": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+      "actual_sha256": "d3616edb2e4541a2a871ae6be88ceead1b1e91aad1422d3eb533823d57efa0d2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/report.html",
+      "recorded_sha256": "e1a79668ca3ac67da223ab690cb5756f3f5f750b6e65e81eadff2a57afd126da",
+      "actual_sha256": "e1a79668ca3ac67da223ab690cb5756f3f5f750b6e65e81eadff2a57afd126da",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/morton-lattice/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/summary.json",
+      "recorded_sha256": "70e534c6c42554b9b41034a29f7e7388bcd9fcf469c274f43166a494118ee213",
+      "actual_sha256": "70e534c6c42554b9b41034a29f7e7388bcd9fcf469c274f43166a494118ee213",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/morton-lattice/usage.md",
+      "recorded_sha256": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c",
+      "actual_sha256": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c",
+      "location": "prose-variants.zip:38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c/docs/demos/cloth/morton-lattice/usage.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/cloth-mesh-report.tex",
+      "recorded_sha256": "b898a23cd778a7c6ba6268166f067707d3027f48429e0eb088cd723068f54198",
+      "actual_sha256": "b898a23cd778a7c6ba6268166f067707d3027f48429e0eb088cd723068f54198",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/results/cloth-mesh-report.tex",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/evidence/calibration.json",
+      "recorded_sha256": "31aea229eb019a9ba4076e6d932fb406e4b35c1153ad4b749379ac1a9580c44a",
+      "actual_sha256": "31aea229eb019a9ba4076e6d932fb406e4b35c1153ad4b749379ac1a9580c44a",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/evidence/evaluation.json",
+      "recorded_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "actual_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/01-rate-distortion.png",
+      "recorded_sha256": "6b57d74f3ab54b8345dc26d343aa14e02dfaa2b01f17b504dd374cf9d0c291d2",
+      "actual_sha256": "6b57d74f3ab54b8345dc26d343aa14e02dfaa2b01f17b504dd374cf9d0c291d2",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/01-rate-distortion.svg",
+      "recorded_sha256": "c1b5ff5d4f404194f800ccae2ec07520c524f836c79caa8210a49aef4ac5e7f9",
+      "actual_sha256": "c1b5ff5d4f404194f800ccae2ec07520c524f836c79caa8210a49aef4ac5e7f9",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/02-per-clip-bytes.png",
+      "recorded_sha256": "c92f085e276f31bf84faa1d7cc481e174a098849e4091ba1588877568456ef18",
+      "actual_sha256": "c92f085e276f31bf84faa1d7cc481e174a098849e4091ba1588877568456ef18",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/02-per-clip-bytes.svg",
+      "recorded_sha256": "6112ef4f016ea2f0e10825adeb0d92d908ba8d6fc3c23f6316ef33dc6ecf013d",
+      "actual_sha256": "6112ef4f016ea2f0e10825adeb0d92d908ba8d6fc3c23f6316ef33dc6ecf013d",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/03-runtime-memory.png",
+      "recorded_sha256": "569764f5f17bfa9d6bb98b44579ad5fdce9fc64ca4aba73c1eae9abb64d44150",
+      "actual_sha256": "569764f5f17bfa9d6bb98b44579ad5fdce9fc64ca4aba73c1eae9abb64d44150",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/03-runtime-memory.svg",
+      "recorded_sha256": "a4385f42f51437f520e3546eb8a53fd354e619eb888a170188f54493165cacc6",
+      "actual_sha256": "a4385f42f51437f520e3546eb8a53fd354e619eb888a170188f54493165cacc6",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/04-selection-matrix.png",
+      "recorded_sha256": "b66a2a685e105d92ddcaa6f95fe350d134ab04dd2ea6a993c688f42d7d5e062e",
+      "actual_sha256": "b66a2a685e105d92ddcaa6f95fe350d134ab04dd2ea6a993c688f42d7d5e062e",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/04-selection-matrix.svg",
+      "recorded_sha256": "09ab7291dd50006a9533e44090fa57fb4053682a81ff92bfa1058032589a91aa",
+      "actual_sha256": "09ab7291dd50006a9533e44090fa57fb4053682a81ff92bfa1058032589a91aa",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/05-normal-quality.png",
+      "recorded_sha256": "c09456e45d6739e3101f34b8ab79f445418f96cf61c73933ec63eccb159b54b6",
+      "actual_sha256": "c09456e45d6739e3101f34b8ab79f445418f96cf61c73933ec63eccb159b54b6",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/05-normal-quality.svg",
+      "recorded_sha256": "b82e65b879dd247aeae51c4fea0e301ca860cc68665517902683fd9fc61657c5",
+      "actual_sha256": "b82e65b879dd247aeae51c4fea0e301ca860cc68665517902683fd9fc61657c5",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/mesh-methods.png",
+      "recorded_sha256": "75103b9aaeadfee3c2ce3d49a33a29d1c059dba5b9e5f40d7dd004da0b2965a7",
+      "actual_sha256": "75103b9aaeadfee3c2ce3d49a33a29d1c059dba5b9e5f40d7dd004da0b2965a7",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/figures/mesh-methods.svg",
+      "recorded_sha256": "fa383ea1a5f5fbc1d440ceb5580c773030fd88f47eeede0f4719837116ebefac",
+      "actual_sha256": "fa383ea1a5f5fbc1d440ceb5580c773030fd88f47eeede0f4719837116ebefac",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/measured-source.zip",
+      "recorded_sha256": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836",
+      "actual_sha256": "a6db22b59d08ffd7b0f4d35fa99ac4c2e7c36853a212d57aa590b1a2dcf56836",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/report-summary.json",
+      "recorded_sha256": "cbabaa8bf1eab02b973b8e87f48809c345bf884d9ff2edad5ec75ec2851b9e3c",
+      "actual_sha256": "cbabaa8bf1eab02b973b8e87f48809c345bf884d9ff2edad5ec75ec2851b9e3c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/results/report-provenance.json",
+      "field": "output_sha256",
+      "original_path": "docs/demos/cloth/results/report.html",
+      "recorded_sha256": "e3be1259727ba5c53cfe1dd91db15f253b2eaf07ba56ea8b67f899711dbd1224",
+      "actual_sha256": "e3be1259727ba5c53cfe1dd91db15f253b2eaf07ba56ea8b67f899711dbd1224",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/results/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/round2/summary.json",
+      "field": "artifact_sha256",
+      "original_path": "docs/demos/cloth/round2/README.md",
+      "recorded_sha256": "9913c7445fd7d2f941578109c9a94f76ead4694a06da051aa596998c45b251d0",
+      "actual_sha256": "9913c7445fd7d2f941578109c9a94f76ead4694a06da051aa596998c45b251d0",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/round2/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/round2/summary.json",
+      "field": "artifact_sha256",
+      "original_path": "docs/demos/cloth/round2/figures/round2.png",
+      "recorded_sha256": "8fd6cf47e291d6bceb1f48ef1ab955146b1e24ad2256a1fdbf95ad3550d1cbc1",
+      "actual_sha256": "8fd6cf47e291d6bceb1f48ef1ab955146b1e24ad2256a1fdbf95ad3550d1cbc1",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/round2/summary.json",
+      "field": "artifact_sha256",
+      "original_path": "docs/demos/cloth/round2/figures/round2.svg",
+      "recorded_sha256": "26b3610ef6fe7a463313730c6ef77621aa0af1e284af32fd06e30d5ff5f6b66c",
+      "actual_sha256": "26b3610ef6fe7a463313730c6ef77621aa0af1e284af32fd06e30d5ff5f6b66c",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/README.md",
+      "recorded_sha256": "2c28e5cc8686622dbcaef4cdcbb1afcad1b70af9ab1757971a3bec43467fcdfc",
+      "actual_sha256": "2c28e5cc8686622dbcaef4cdcbb1afcad1b70af9ab1757971a3bec43467fcdfc",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/trajectory-baselines/README.md",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/comparison.png",
+      "recorded_sha256": "3674bce3b8b89b7072b0d498c6fb09e486ba6ee23006bbc1333a5561800400df",
+      "actual_sha256": "3674bce3b8b89b7072b0d498c6fb09e486ba6ee23006bbc1333a5561800400df",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/comparison.svg",
+      "recorded_sha256": "4b6bcdf1f970327e68a1ef8cfb0ad8d66e0a0e6435e9c648f7f0db9f775e904b",
+      "actual_sha256": "4b6bcdf1f970327e68a1ef8cfb0ad8d66e0a0e6435e9c648f7f0db9f775e904b",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/archive-validation.json",
+      "recorded_sha256": "c445c79a463838a33eca3b684da1e303887a15d9ac15447c8a6a1047e7cb0a79",
+      "actual_sha256": "c445c79a463838a33eca3b684da1e303887a15d9ac15447c8a6a1047e7cb0a79",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/hpez-study.json",
+      "recorded_sha256": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496",
+      "actual_sha256": "ab5ff40a43783a4f0a038839c588bc5798cbea3ab5ba4637aae4f22f8c9db496",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/hrtc-author.json",
+      "recorded_sha256": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+      "actual_sha256": "8f5f5d23920d673dc0db649aa84f7811e4eda2d77bce793d07d403f898ee5621",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/mdz-author.json",
+      "recorded_sha256": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+      "actual_sha256": "514b4332dd9f2bd0ea05c19eb227b5ea5729d13fe32df2420c6b6940e0a280cd",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/measured-source.zip",
+      "recorded_sha256": "e92c10ea60e8b7ca385d6189866585f876749353bb6e6564c3ba3a015e58f2eb",
+      "actual_sha256": "e92c10ea60e8b7ca385d6189866585f876749353bb6e6564c3ba3a015e58f2eb",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/native-evaluation.json",
+      "recorded_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "actual_sha256": "9fc98740f7f2a9b270bd9e1e2d4eab85595f75729f0bf2756bf73af7e3a2a9e0",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/evidence/trajectory-baselines-study.json",
+      "recorded_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "actual_sha256": "3644707610846a01542168204eb2e599d2bc799ea74dc0409dd5bafd7c479dd4",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/rd-curve.png",
+      "recorded_sha256": "f77583f1003d5dad54c1c574520062bf7ffc9801a0329d019ec0a9f671093c5d",
+      "actual_sha256": "f77583f1003d5dad54c1c574520062bf7ffc9801a0329d019ec0a9f671093c5d",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/rd-curve.svg",
+      "recorded_sha256": "e40b28a8bd71f5e404abea14d387a5bb557629fd412373faa4eb4bc89eb6ca20",
+      "actual_sha256": "e40b28a8bd71f5e404abea14d387a5bb557629fd412373faa4eb4bc89eb6ca20",
+      "location": "live",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/report.html",
+      "recorded_sha256": "af2cf0ea034b736f3c3188301999727f8296615ae05c1f255e562dfa7e6bf33b",
+      "actual_sha256": "af2cf0ea034b736f3c3188301999727f8296615ae05c1f255e562dfa7e6bf33b",
+      "location": "narrative-snapshot.zip:docs/demos/cloth/trajectory-baselines/report.html",
+      "match": true
+    },
+    {
+      "manifest": "docs/demos/cloth/trajectory-baselines/build-manifest.json",
+      "field": "outputs",
+      "original_path": "docs/demos/cloth/trajectory-baselines/summary.json",
+      "recorded_sha256": "4bc07219e6e0d673885f9f05ba736a328d6f331076940e9d2dd317cc8d8a1585",
+      "actual_sha256": "4bc07219e6e0d673885f9f05ba736a328d6f331076940e9d2dd317cc8d8a1585",
+      "location": "live",
+      "match": true
+    }
+  ],
+  "elapsed_seconds": 0.1928734011016786,
+  "peak_rss_mib": 22.015625
+}

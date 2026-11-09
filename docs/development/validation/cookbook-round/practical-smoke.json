@@ -1,0 +1,135 @@
+{
+  "status": "pass",
+  "scope": "synthetic public-command smoke, no benchmark measurement",
+  "steps": [
+    {
+      "name": "example",
+      "returncode": 0,
+      "wall_seconds": 0.09234147099778056,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "scripts/make_example.py",
+        "--output-dir",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/example-data"
+      ]
+    },
+    {
+      "name": "compress",
+      "returncode": 0,
+      "wall_seconds": 22.600138751789927,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "-m",
+        "trajectory_agent",
+        "compress",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/example-data/tracks.npy",
+        "-o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/field.trc",
+        "--times",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/example-data/times.npy",
+        "--valid",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/example-data/valid.npy",
+        "--epsilon",
+        ".005",
+        "--profile",
+        "balanced",
+        "--threads",
+        "1",
+        "--memory-mib",
+        "768",
+        "--work-mib",
+        "256",
+        "--cpu-seconds",
+        "90",
+        "--wall-seconds",
+        "90",
+        "--output-dir",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/field.run"
+      ]
+    },
+    {
+      "name": "stream-decode",
+      "returncode": 0,
+      "wall_seconds": 0.4619498820975423,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "fit_trajectories.py",
+        "decode",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/field.trc",
+        "-o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/restored.npy",
+        "--memory-mib",
+        "768",
+        "--work-mib",
+        "256",
+        "--cpu-seconds",
+        "60",
+        "--wall-seconds",
+        "60"
+      ]
+    },
+    {
+      "name": "packet-decode",
+      "returncode": 0,
+      "wall_seconds": 0.53214106336236,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "-m",
+        "trajectory_agent.archive_cli",
+        "decode",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/packet.bin",
+        "--output-dir",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/packet-decoded"
+      ]
+    },
+    {
+      "name": "compact",
+      "returncode": 0,
+      "wall_seconds": 0.1139331697486341,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "-m",
+        "trajectory_agent.archive_cli",
+        "compact",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/packet.bin",
+        "-o",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/packet.compact"
+      ]
+    },
+    {
+      "name": "compact-decode",
+      "returncode": 0,
+      "wall_seconds": 0.5742246080189943,
+      "command": [
+        "/media/disk1/anaconda3/bin/python",
+        "-m",
+        "trajectory_agent.archive_cli",
+        "decode",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/packet.compact",
+        "--output-dir",
+        "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cookbook-round/validation/cli-smoke/compact-decoded"
+      ]
+    }
+  ],
+  "shape": [
+    128,
+    80,
+    3
+  ],
+  "dtype": "float32",
+  "observed_samples": 9980,
+  "max_error": 0.0023355265388442996,
+  "epsilon": 0.005,
+  "full_coverage": true,
+  "exact_clock_and_visibility": true,
+  "plain_compact_decoded_arrays_equal": true,
+  "elapsed_seconds": 24.435149860102683,
+  "limits": {
+    "one_cpu": true,
+    "address_space_mib": 768,
+    "action_wall_seconds": 180,
+    "child_wall_seconds": 90
+  },
+  "max_self_rss_mib": 53.671875,
+  "max_descendant_rss_mib": 365.8671875
+}

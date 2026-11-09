@@ -249,7 +249,7 @@ def markdown(result):
         'Both retain all original float32 vertices, all 240 frames, exact clocks and lossless static topology. '
         'The six clips and three error ceilings are unchanged; these are already-seen development workloads.', '',
         '[Self-contained HTML](report.html) · [full metadata](summary.json) · [evidence](evidence/manifest.json) · '
-        '[implementation and proof](implementation.md) · [reproduction](reproduce.md)', '',
+        '[implementation and proof](../../../cookbook/report.md#evidence) · [reproduction](../../../cookbook/report.md#evidence)', '',
         '## Middle maximum-error ceiling', '',
         '`epsilon = 0.0005 × D0`, using each complete initial-frame box diagonal in original coordinate units.', '',
         table(middle_groups), '',
@@ -318,8 +318,8 @@ def markdown(result):
         'Address-space ceilings are not observed simultaneous RSS. '+rss_note+'Setup/warmup costs remain in phase records; '
         'warmed decoding is not browser, cold-start or random-access playback latency.', '',
         'These results do not establish full-field discrete-DP gains: the whole-field native representation still uses greedy allocation. '
-        'The earlier [allocation pilots](../round2/README.md) retain their finite-catalogue and short-window scope.', '',
-        'Author numerical engines remain attributed in the [unified study](../unified/README.md#attribution). '
+        'The earlier [allocation pilots](../../../cookbook/report.md#evidence) retain their finite-catalogue and short-window scope.', '',
+        'Author numerical engines remain attributed in the [unified study](../../../cookbook/report.md#evidence). '
         'MDZ prediction, quantization and entropy coding remain the authored engine; first-party predictors, ordering, '
         'packing, validation and bounded orchestration are separate components.', '']
     return '\n'.join(line.rstrip() for line in lines)

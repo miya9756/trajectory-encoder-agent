@@ -29,8 +29,8 @@ class PortfolioContracts(unittest.TestCase):
             return pipeline.encode_candidate(self.X, self.times, self.faces, .01, binary="/fake", **kwargs)
 
     def test_complete_archive_bytes_choose_model_and_keep_all_evidence(self):
-        modules = {"benchmarks.mdz_reference": self.module(30), "benchmarks.mdz_models": self.module(12),
-                   "benchmarks.mdz_ordered": self.module(15)}
+        modules = {"trajectory_codec.reference_mdz": self.module(30), "trajectory_codec.reference_mdz_models": self.module(12),
+                   "trajectory_codec.reference_mdz_ordered": self.module(15)}
         blob, result = self.run_portfolio(modules, model_profile="affine", ordering_profile="motion")
         self.assertEqual(len(blob), 12)
         self.assertEqual(result["selected_label"], "model")
@@ -38,12 +38,12 @@ class PortfolioContracts(unittest.TestCase):
         self.assertEqual(result["portfolio_wrapper_bytes"], 0)
 
     def test_byte_tie_keeps_direct_mdz(self):
-        _, result = self.run_portfolio({"benchmarks.mdz_reference": self.module(20), "benchmarks.mdz_models": self.module(20)}, model_profile="affine")
+        _, result = self.run_portfolio({"trajectory_codec.reference_mdz": self.module(20), "trajectory_codec.reference_mdz_models": self.module(20)}, model_profile="affine")
         self.assertEqual(result["selected_label"], "MDZ")
 
     def test_combined_mode_competes_with_all_existing_members(self):
-        modules = {"benchmarks.mdz_reference": self.module(30), "benchmarks.mdz_models": self.module(20),
-                   "benchmarks.mdz_ordered": self.module(18), "benchmarks.mdz_ordered_models": self.module(12)}
+        modules = {"trajectory_codec.reference_mdz": self.module(30), "trajectory_codec.reference_mdz_models": self.module(20),
+                   "trajectory_codec.reference_mdz_ordered": self.module(18), "trajectory_codec.reference_mdz_ordered_models": self.module(12)}
         blob, result = self.run_portfolio(modules, model_profile="affine", ordering_profile="motion", combined_profile="morton-lattice")
         self.assertEqual(len(blob), 12)
         self.assertEqual(result["selected_label"], "combined")
@@ -56,23 +56,23 @@ class PortfolioContracts(unittest.TestCase):
         codec = types.SimpleNamespace(decode_archive=Mock(return_value="decoded"))
         with patch.object(pipeline.importlib, "import_module", return_value=codec) as imported:
             self.assertEqual(pipeline.decode_archive(blob, binary="/fake"), "decoded")
-        imported.assert_called_once_with("benchmarks.mdz_ordered_models")
+        imported.assert_called_once_with("trajectory_codec.reference_mdz_ordered_models")
         codec.decode_archive.assert_called_once()
 
     def test_model_failure_remains_visible_and_direct_witness_survives(self):
-        _, result = self.run_portfolio({"benchmarks.mdz_reference": self.module(20), "benchmarks.mdz_models": self.module(error=MemoryError("budget"))}, model_profile="affine")
+        _, result = self.run_portfolio({"trajectory_codec.reference_mdz": self.module(20), "trajectory_codec.reference_mdz_models": self.module(error=MemoryError("budget"))}, model_profile="affine")
         self.assertEqual(result["selected_label"], "MDZ")
         self.assertEqual(result["candidates"][1]["status"], "failed")
         self.assertIsNone(result["candidates"][1]["complete_bytes"])
 
     def test_timeout_does_not_publish_a_partial_tournament(self):
         with self.assertRaises(TimeoutError):
-            self.run_portfolio({"benchmarks.mdz_reference": self.module(20), "benchmarks.mdz_models": self.module(error=TimeoutError("deadline"))}, model_profile="affine")
+            self.run_portfolio({"trajectory_codec.reference_mdz": self.module(20), "trajectory_codec.reference_mdz_models": self.module(error=TimeoutError("deadline"))}, model_profile="affine")
 
     def test_native_witness_is_audited_and_can_win(self):
         with patch.object(pipeline, "_audit", return_value=dict(complete_bytes=8, audit_passed=True, full_coverage=True, max_error=0.)) as audit, \
              patch("trajectory_codec.container.packet_info", return_value={"metadata":{"kind":"fixed-topology-mesh"}}):
-            blob, result = self.run_portfolio({"benchmarks.mdz_reference": self.module(20)}, native_witness=bytes(8))
+            blob, result = self.run_portfolio({"trajectory_codec.reference_mdz": self.module(20)}, native_witness=bytes(8))
         audit.assert_called_once()
         self.assertEqual(blob, bytes(8))
         self.assertEqual(result["selected_label"], "native-witness")
@@ -81,7 +81,7 @@ class PortfolioContracts(unittest.TestCase):
     def test_external_archive_cannot_be_mislabeled_native(self):
         with patch("trajectory_codec.container.packet_info", return_value={"metadata":{"kind":"mdz-mesh-reference"}}), \
              patch.object(pipeline, "_audit") as audit:
-            _, result = self.run_portfolio({"benchmarks.mdz_reference": self.module(20)}, native_witness=bytes(8))
+            _, result = self.run_portfolio({"trajectory_codec.reference_mdz": self.module(20)}, native_witness=bytes(8))
         audit.assert_not_called()
         self.assertEqual(result["selected_label"], "MDZ")
         self.assertEqual(result["candidates"][0]["status"], "failed")
@@ -91,7 +91,7 @@ class PortfolioContracts(unittest.TestCase):
         for metadata in (None, [], 0, "bad", {}, {"kind":None}, {"kind":[]}, {"kind":{}}):
             with self.subTest(metadata=metadata), patch.object(pipeline, "_audit") as audit:
                 blob = container.pack({"dummy":np.zeros(1,np.uint8)}, metadata, compression="none")
-                _, result = self.run_portfolio({"benchmarks.mdz_reference":self.module(20)}, native_witness=blob)
+                _, result = self.run_portfolio({"trajectory_codec.reference_mdz":self.module(20)}, native_witness=blob)
                 audit.assert_not_called()
                 self.assertEqual(result["selected_label"], "MDZ")
                 self.assertEqual(result["candidates"][0]["status"], "failed")
@@ -108,11 +108,11 @@ class PortfolioContracts(unittest.TestCase):
 
     def test_invalid_profiles_are_rejected(self):
         with self.assertRaises(ValueError):
-            self.run_portfolio({"benchmarks.mdz_models": self.module(20)}, model_profile="unknown")
+            self.run_portfolio({"trajectory_codec.reference_mdz_models": self.module(20)}, model_profile="unknown")
 
     def test_all_failures_have_no_winner(self):
         with self.assertRaisesRegex(ValueError, "No portfolio member"):
-            self.run_portfolio({"benchmarks.mdz_reference": self.module(error=ValueError("bad"))})
+            self.run_portfolio({"trajectory_codec.reference_mdz": self.module(error=ValueError("bad"))})
 
     def test_native_decoder_dispatch_needs_no_external_binary(self):
         from trajectory_agent.mesh import encode_candidate

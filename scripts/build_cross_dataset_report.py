@@ -31,7 +31,7 @@ def table(headers,rows):
 def readme_results(mesh,grow):
     shipped=next(r for r in grow['rows'] if r['role']=='shipped_browser_demo')
     other=browser_alternative(grow)
-    rows=[['[GrowFields browser demo](docs/demos/growfields/README.md)',
+    rows=[['[GrowFields browser demo](docs/cookbook/report.md#playback)',
         f"**{integer(shipped['browser_bytes'])} B ({grow['dataset']['raw_dense_bytes']/shipped['browser_bytes']:.2f}×)**",
         f"**{100*(1-shipped['browser_bytes']/other['browser_bytes']):.2f}% fewer bytes** than the best other browser candidate ({other['label']}); academic baselines unmeasured",
         'Unified timing not yet measured']]
@@ -39,12 +39,12 @@ def readme_results(mesh,grow):
         items=[r for r in mesh['rows'] if r['dataset']==corpus and r['epsilon_ratio']==MIDDLE]
         current=next(r for r in items if r['role']=='shipped_current')
         best=min((r for r in items if r['role']=='authored_reference'),key=lambda r:r['complete_bytes'])
-        rows.append([f'[{title}](docs/demos/{url}/README.md)',
+        rows.append([f'[{title}](docs/cookbook/report.md#evidence)',
             f"**{current['complete_bytes']/1e6:.3f} MB ({current['raw_ratio']:.2f}×)**",
             f"**{100*(1-current['complete_bytes']/best['complete_bytes']):.2f}% fewer bytes** than {best['label']}",
             f"**{current['encode_seconds']:.2f} / {current['decode_seconds']:.2f} s**"])
-    return '\n'.join(['[Full three-dataset scorecard and reference coverage](docs/benchmarks/cross-dataset/README.md) · '
-        '[Search-cost comparison](docs/demos/selector-cost/README.md)','',
+    return '\n'.join(['[Full three-dataset scorecard and reference coverage](docs/cookbook/report.md#evidence) · '
+        '[Search-cost comparison](docs/cookbook/report.md#evidence)','',
         table(['Dataset / shipped path','★ Complete shipped output','Measured size comparison','Current encode / decode'],rows),'',
         'Mesh rows use `epsilon = 0.0005 × D0`. Each dataset has six complete fields; times sum six per-field medians from three repetitions. '
         'The latest encoding/decoding times are from the paired shipped-code run; reference bytes come from the full-catalogue studies and remain comparable through exact packet equality. '
@@ -55,9 +55,9 @@ def readme_results(mesh,grow):
         '**The evidence supports useful storage gains on both mesh corpora, with paid selection cost; it does not yet establish SOTA across all three datasets.**','',
         'The latest exact search optimization preserves winning packets while reducing verified encoding time by **5.97% on cloth** and **14.30% on DT4D** against contemporaneous frozen controls. '
         'Priority gaps are GrowFields author-codec coverage, current all-method timings, and a fresh multi-sequence holdout.','',
-        '[Component and knot-allocation studies](docs/demos/cloth/components/README.md) · '
-        '[Historical mixed-trajectory comparison](docs/benchmarks/README.md#grouped-codec-comparison-historical-12-clip-holdout) · '
-        '[Mesh pipeline and attribution](docs/demos/cloth/morton-lattice/usage.md)'])
+        '[Component and knot-allocation studies](docs/cookbook/report.md#evidence) · '
+        '[Historical mixed-trajectory comparison](docs/cookbook/report.md#evidence) · '
+        '[Mesh pipeline and attribution](docs/cookbook/report.md#recipes)'])
 
 def headline(mesh,grow):
     shipped=next(r for r in grow['rows'] if r['role']=='shipped_browser_demo')
@@ -118,7 +118,7 @@ def markdown(mesh,grow,hpez):
         '“Measured” means the pinned author core with the project\'s complete transport and original-source audit. '
         'It is not an assertion that every current SOTA method or configuration is covered. HRTC is a classic 2016 reference; '
         'MDZ, SPERR, Mix-Piece and PFPL span 2022–2025. Draco does not exploit temporal coherence. '
-        '[Primary references, TVMC naming correction and scope audit](reference-coverage.md).','',
+        '[Primary references, TVMC naming correction and scope audit](../../cookbook/report.md#evidence).','',
         '## Mesh comparison at the middle ceiling','',
         '**Timing cohort key:** `C-cloth` and `C-dt4d` are the earlier full-catalogue runs; '
         '`P-current` is the latest paired run, with both the frozen control and shipped selector shown; `D-static` is the DT4D per-frame Draco supplement. '
@@ -206,14 +206,14 @@ def markdown(mesh,grow,hpez):
         'Its costs do not follow the later repeated verified-encoding/isolated-decoding contract, so comparable timing is unavailable here.','',
         table(['epsilon / D0','HPEZ complete MB','Raw/archive','Passing evaluation cases','Timing cohort'],
             [[f"{100*r['epsilon_ratio']:.2f}%",number(r['hpez_bytes']/1e6),number(r['hpez_ratio'],2)+'×','6/6','H-hpez (historical)'] for r in hpez['aggregates']]),'',
-        '[Original HPEZ protocol, quality and author implementation](../../demos/cloth/academic-baselines/README.md).','',
+        '[Original HPEZ protocol, quality and author implementation](../../cookbook/report.md#evidence).','',
         '## Rebuild and provenance','',
         'The source manifest records every original JSON input, SHA-256 and exporter/builder source. The evidence ZIP contains only those metadata files. '
         'Extract it into a new input root to reproduce the same table without original arrays or author binaries.','',
         '```bash\npython scripts/build_cross_dataset_report.py --root /path/to/metadata-root \\\n  --output-dir /new/cross-dataset-report\n```','',
         'Within the repository, add `--update-readme` to refresh the marked results region from the same validated rows; omit it for portable replay.','',
         '[Machine-readable rows](summary.json) · [Source fingerprints](source-manifest.json) · [Input metadata](evidence/source-metadata.zip) · '
-        '[Latest paired study](../../demos/selector-cost/README.md) · [GrowFields study](../../demos/growfields/README.md)','']
+        '[Latest paired study](../../cookbook/report.md#evidence) · [GrowFields study](../../cookbook/report.md#playback)','']
     return '\n'.join(parts)
 
 def html_report(text):

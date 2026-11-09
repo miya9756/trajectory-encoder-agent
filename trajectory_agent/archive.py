@@ -20,21 +20,17 @@ import struct
 import time
 import zlib
 
+from trajectory_common.archive_registry import (
+    AUTHOR_DECODER_KINDS, AUTHOR_FAMILIES, decoder_route,
+)
+
 DEFAULT_WORK_BYTES = 256 << 20
 MAX_ARCHIVE_BYTES = 64 << 20
 _PREFIX = struct.Struct('<8sII')
-_FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
-_AUTHOR_KINDS = {
-    'mdz-mesh-reference': ('benchmarks.mdz_reference', 'mdz'),
-    'mdz-ordered-mesh-reference': ('benchmarks.mdz_ordered', 'mdz'),
-    'mdz-shared-model-reference': ('benchmarks.mdz_models', 'mdz'),
-    'mdz-ordered-shared-model-reference': ('benchmarks.mdz_ordered_models', 'mdz'),
-    'hrtc-mesh-reference': ('benchmarks.hrtc_reference', 'hrtc'),
-    'pfpl-mesh-reference': ('benchmarks.pfpl_reference', 'pfpl'),
-    'sperr-mesh-reference': ('benchmarks.sperr_reference', 'sperr'),
-    'sperr-shared-model-reference': ('benchmarks.sperr_models', 'sperr'),
-    'mixpiece-mesh-reference': ('benchmarks.mixpiece_reference', 'mixpiece'),
-}
+_FAMILIES = AUTHOR_FAMILIES
+# Retain these private aliases for existing callers/tests while one registry
+# owns the actual decoder targets and scopes.
+_AUTHOR_KINDS = AUTHOR_DECODER_KINDS
 
 
 def _header(blob, available_work):
@@ -104,40 +100,18 @@ def decode_archive(blob, *, decoder_binaries=None, max_work_bytes=DEFAULT_WORK_B
     wall = deadline-time.monotonic()
     if wall <= 0:
         raise TimeoutError('Whole archive decode wall budget exhausted')
-    kind = meta.get('kind')
-    if kind is None:
-        if not isinstance(meta.get('method'), str):
-            raise ValueError('Native packet metadata must name its method')
-        # api.decode owns its existing fixed backend whitelist and validators.
-        module = importlib.import_module('trajectory_codec.api')
-        record = module.decode(blob, max_work_bytes=remaining, threads=1)
-    elif kind in ('fixed-topology-mesh', 'fixed-topology-mesh-graph'):
-        module = importlib.import_module('trajectory_codec.mesh_archive')
-        record = module.unpack_mesh(blob, max_work_bytes=remaining, threads=1)
-    elif kind == 'observed-native':
-        module = importlib.import_module('trajectory_codec.observed_archive')
-        record = module.decode_archive(blob, max_work_bytes=remaining, threads=1)
-    elif kind in ('grouped-temporal-field', 'grouped-temporal-mesh'):
-        module = importlib.import_module('trajectory_codec.shared_temporal')
-        decoder = module.decode_mesh if kind == 'grouped-temporal-mesh' else module.decode
+    route = decoder_route(meta)
+    if route.family is not None and route.family not in decoder_binaries:
+        raise ValueError('This optional archive requires decoder_binaries['+repr(route.family)+']')
+    module = importlib.import_module(route.module)
+    decoder = getattr(module, route.entrypoint)
+    if route.family is None:
         record = decoder(blob, max_work_bytes=remaining, threads=1)
     else:
-        if kind == 'observed-author-reference':
-            family = meta.get('method')
-            if family not in _FAMILIES:
-                raise ValueError('Unsupported observed author method')
-            target = 'benchmarks.observed_reference'
-        elif isinstance(kind, str) and kind in _AUTHOR_KINDS:
-            target, family = _AUTHOR_KINDS[kind]
-        else:
-            raise ValueError('Unsupported archive decoder kind')
-        if family not in decoder_binaries:
-            raise ValueError('This optional archive requires decoder_binaries['+repr(family)+']')
-        module = importlib.import_module(target)
         wall = deadline-time.monotonic()
         if wall <= 0:
             raise TimeoutError('Whole archive decode wall budget exhausted')
-        record = module.decode_archive(blob, binary=decoder_binaries[family],
+        record = decoder(blob, binary=decoder_binaries[route.family],
             max_work_bytes=remaining, wall_seconds=wall)
     if time.monotonic() > deadline:
         raise TimeoutError('Whole archive decode wall budget exhausted')

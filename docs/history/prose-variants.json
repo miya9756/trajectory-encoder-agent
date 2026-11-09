@@ -1,0 +1,23 @@
+{
+  "archive": {
+    "bytes": 1628,
+    "path": "docs/history/prose-variants.zip",
+    "sha256": "db5002294d76ca401dc71a27647fb4d2286cdabc3fae4cfda95b31fa2f7a99f7"
+  },
+  "baseline_retirement_manifest_sha256": "5ddd4637d622ff045e25e54a2b6caee706b8f411327699c6adbbf8511bd2409f",
+  "baseline_snapshot_sha256": "f56742e1146ab3773adbeeaa39bdcc272534de341fcce0c50b46d76df2d68eff",
+  "purpose": "An exact older prose revision named by an unchanged historical output manifest; never a numerical artifact or replacement for current guidance.",
+  "schema": 1,
+  "variants": [
+    {
+      "baseline_version_sha256": "b87899dbd4b93ef4cc3b8293746a934aaa8e9207a9975e608a3b4c139dade4c1",
+      "bytes": 2570,
+      "git_commit": "f5c1f69641172c2b52def9ce66c9036309dacbcb",
+      "member": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c/docs/demos/cloth/morton-lattice/usage.md",
+      "original_path": "docs/demos/cloth/morton-lattice/usage.md",
+      "recorded_by": "docs/demos/cloth/morton-lattice/build-manifest.json",
+      "recorded_by_sha256": "8e0c9ed8bf2557487a0bc42218d4c1d82665d67ff628c8dbe1164d00dcf70f1b",
+      "sha256": "38b525cc14acf97a7761caffc4441d6d5782b088e8f472b43ac7cebfb96c476c"
+    }
+  ]
+}

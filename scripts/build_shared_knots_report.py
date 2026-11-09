@@ -642,8 +642,8 @@ def readme(summary):
         'python -m zipfile -e docs/benchmarks/shared-temporal-knots/evidence/study-metadata.zip /path/to/shared-metadata',
         'python scripts/build_shared_knots_report.py --study-dir /path/to/shared-metadata --output-dir /path/to/new-report',
         '```', '',
-        '[Mathematical method and primary references](../../research/shared-temporal-knots.md) · '
-        '[Experimental library/decoder guide](../../guides/shared-temporal-knots.md) · '
+        '[Mathematical method and primary references](../../cookbook/report.md#temporal-allocation) · '
+        '[Experimental library/decoder guide](../../cookbook/report.md#temporal-allocation) · '
         '[Independent validation](../../development/validation/shared-knots/README.md)', '',
         'MDZ prediction/quantization/coding remains the pinned authored algorithm; Morton/lattice wrappers and the finite selector '
         'retain their existing attribution. DP segmentation, temporal sparsification and joint segment-storage ideas have prior work. '

@@ -244,7 +244,7 @@ def markdown(s,author,tvmc):
     m=s['headline'];portfolio=m['posthoc_envelope_bytes']
     return f'''# Academic baseline addendum: HPEZ with author code
 
-[HTML report](report.html) · [Saved comparison data](summary.json) · [Full figure](comparison.svg) · [Original cloth study](../results/README.md)
+[HTML report](report.html) · [Saved comparison data](summary.json) · [Full figure](comparison.svg) · [Original cloth study](../../../cookbook/report.md#evidence)
 
 The native workflow stores the six previously evaluated cloth clips in **{m['native_bytes']/1e6:.3f} MB**, versus **{m['hpez_bytes']/1e6:.3f} MB for HPEZ**, at maximum position error equal to 0.05% of each initial-frame bounding-box diagonal: **{m['native_ratio']:.2f}× versus {m['hpez_ratio']:.2f}× compression**, or **{m['native_fewer_bytes_percent']:.1f}% fewer native bytes**. This is an additional baseline on already-seen cases, not a new unseen test set or a dynamic-mesh state-of-the-art claim.
 

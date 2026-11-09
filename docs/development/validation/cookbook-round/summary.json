@@ -1,0 +1,61 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "purpose": "Product ownership/dispatch convergence and one practical compression cookbook; no new compression experiment",
+  "baseline_head": "ca6d3411c84ad2910a85fbfe9252df037f309684",
+  "refactor": {
+    "product_owned_reference_modules": 11,
+    "shared_explicit_decoder_registry": true,
+    "legacy_imports": "module-identity aliases",
+    "normalized_function_class_bodies_unchanged": 106,
+    "native_and_evidence_files_byte_unchanged": 818,
+    "formats_and_numerical_algorithms_changed": false
+  },
+  "tests": {
+    "distinct_python_tests": 930,
+    "python_passed": 922,
+    "optional_skips": 8,
+    "skip_reasons": [
+      "optional zfpy unavailable",
+      "optional pinned native Draco build"
+    ],
+    "python_modules": 113,
+    "javascript_tests_passed": 38,
+    "focused_reference_tests": 127,
+    "focused_reference_tests_already_in_full_suite": true,
+    "synthetic_cli_actions": 6,
+    "saved_archive_kinds_reproduce_recorded_array_hashes": 3,
+    "offline_wheel_runtime_modules": 136
+  },
+  "documentation": {
+    "retired_files": 80,
+    "retired_baseline_archive_sha256": "f56742e1146ab3773adbeeaa39bdcc272534de341fcce0c50b46d76df2d68eff",
+    "historical_output_hash_references_verified": 132,
+    "pages": 19,
+    "report_outputs_portable_byte_identical": 20,
+    "canonical_authoring_source": "docs/cookbook/report.md",
+    "pdf_sha256": "63aecffa3a7e17ae1a05c08d905db6248a08d507bf89c43d356b5cf05d7d622b",
+    "html_sha256": "c643b998545e0a406e1fb71e341ad933f65292a2d3f899b1542b5b0643af9f09",
+    "all_report_input_output_hashes_match": true,
+    "root_visual_spotcheck": "Cover and evidence/allocation pages reviewed; final page16 re-render inspected after final syntax fix",
+    "complete_visual_qa": "Report-agent page rendering review; raw QA receipt retained with evidence",
+    "visual_qa_receipt_sha256": "1e25b6ac4f8769025ac241d3503dfd5bfd6ae5de10c58b8f56594ed1658885af"
+  },
+  "resources": {
+    "default_cpu_affinity_count": 1,
+    "numerical_threads": 1,
+    "full_suite_per_process_address_space_mib": 2048,
+    "full_suite_cpu_seconds": 240,
+    "full_suite_wall_seconds": 300,
+    "report_address_space_mib": 2048,
+    "report_default_wall_seconds": 150,
+    "recorded_synthetic_cli_peak_descendant_rss_mib": 365.8671875,
+    "peak_scope": "Maximum individual descendant in synthetic CLI checks, not summed RSS or whole-suite peak"
+  },
+  "diagnostics": {
+    "initial_loopback_fixture_refusal": "Unchanged 10-test module passed with localhost allowed; initial log retained",
+    "initial_v8_virtual_address_reservation": "Functional JS checks passed --jitless under the same 1GiB AS and256MiB heap caps; initial log retained",
+    "inherited_historical_usage_hash_drift": "Exact older prose recovered from recorded Git history; original manifests retained"
+  },
+  "limits": "Optional author runtime dependencies and distinct packet/stream/sequence/browser interfaces remain explicit; recorded benchmark timings are not new refactor measurements"
+}

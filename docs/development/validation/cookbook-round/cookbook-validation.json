@@ -1,0 +1,223 @@
+{
+  "build_limits": {
+    "address_space_mib": 2048,
+    "cpu_seconds": 180,
+    "cpus": 1,
+    "threads": 1,
+    "wall_seconds": 150
+  },
+  "builder_sha256": "8328c240792b8cb208dfd1bf647ead591b20216374b0096f622097a9cd4d8191",
+  "html": {
+    "all_images_embedded": true,
+    "all_internal_links_resolve": true,
+    "browser_visual_review": "Unavailable: CUA browser inventory empty. Static structure/asset/internal-link checks passed; PDF visual review complete.",
+    "external_embedded_image_resources": 0,
+    "image_xml_valid": true,
+    "images": 11,
+    "scripts": 0,
+    "unique_ids": 47
+  },
+  "inputs": {
+    "docs/benchmarks/matched-three-dataset/summary.json": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
+    "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
+    "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+    "docs/cookbook/assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+    "docs/cookbook/assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "docs/cookbook/assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+    "docs/cookbook/assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+    "docs/cookbook/assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+    "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+    "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+    "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+    "docs/cookbook/report.md": "7377e8c9f6ba0e4d3bf360d6361dbe0c8dd49eb838315478f4ba98dcba0f583c",
+    "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
+    "pyproject.toml": "10bd070bf2bca1ee2c18d99addf96894f3038286c76418e4407612186d9bea90",
+    "scripts/build_cookbook.py": "8328c240792b8cb208dfd1bf647ead591b20216374b0096f622097a9cd4d8191"
+  },
+  "manifest_sha256": "98f295eb0a37628272d6884fbb521b57cbd1d1b3ca3d62165db28e602ad21793",
+  "metadata_only": true,
+  "numerical_fits": 0,
+  "outputs": {
+    "assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
+    "assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "assets/math-6db079ab142d.svg": "b9a9815dc34b1a5a7c013334bd999be7716cadc65474e17d61d1b1367b6a6202",
+    "assets/math-a3ed3a3ae00e.svg": "6643984489ce927dfc31252fa0206b7766e689836bd20ae8f34d9bc014698e78",
+    "assets/math-a44934c889ee.svg": "7b1af07937b4a4e60c44be21acb6ba93dcbb18cc3bd42578d7ecb770b16fad61",
+    "assets/math-c016a525580c.svg": "fae432556da99ead692371de90a8cdd9c1f0bfea82b90d5afe64a22ff78d44b6",
+    "assets/math-cbed41d9422d.svg": "0ee21f38c08bef49ac881950fa6cb83da309f85696748aacb05390de746d36d6",
+    "assets/math-f72981dfde51.svg": "eec07d847d2e925976acff114d37da3003cc1b6f5e5c921dc3af9a5fb51e7bbd",
+    "assets/rd-overview.pdf": "585f87eebc89b8afebab952504c664c659cd6981dd3ad6d293eb9dce306d02d8",
+    "assets/rd-overview.png": "51207ebd8f34a556ffa3e4aa0898e68b1111da4e4a54b899d5b9e89d080bec21",
+    "assets/rd-overview.svg": "780dc639626be3a3b1bde0d82a30db673f6bede0a04358a83f0d40894e41916d",
+    "assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
+    "assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
+    "assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
+    "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
+    "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
+    "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
+    "report.html": "c643b998545e0a406e1fb71e341ad933f65292a2d3f899b1542b5b0643af9f09",
+    "report.pdf": "63aecffa3a7e17ae1a05c08d905db6248a08d507bf89c43d356b5cf05d7d622b",
+    "report.tex": "06313493ad20e3afbfa8f4ff5a64b1bdcfad7b454749e98ea0a6b1d78877f634"
+  },
+  "pdf": {
+    "all_pages_rendered": true,
+    "all_pages_visually_reviewed": true,
+    "bundled_poppler_fallback": "Bundled binary requires unavailable GLIBC_2.38; installed system Poppler used.",
+    "manual_review": "All19 pages reviewed in four contact sheets; details at physical9/15/16 viewed individually. Final sketch-only change alters page16 only, re-rendered and individually reviewed; other18 page PNGs identical.",
+    "overfull_boxes": [],
+    "pages": [
+      {
+        "height": 841.89,
+        "physical_page": 1,
+        "width": 595.276,
+        "word_count": 49
+      },
+      {
+        "height": 841.89,
+        "physical_page": 2,
+        "width": 595.276,
+        "word_count": 111
+      },
+      {
+        "height": 841.89,
+        "physical_page": 3,
+        "width": 595.276,
+        "word_count": 554
+      },
+      {
+        "height": 841.89,
+        "physical_page": 4,
+        "width": 595.276,
+        "word_count": 428
+      },
+      {
+        "height": 841.89,
+        "physical_page": 5,
+        "width": 595.276,
+        "word_count": 423
+      },
+      {
+        "height": 841.89,
+        "physical_page": 6,
+        "width": 595.276,
+        "word_count": 421
+      },
+      {
+        "height": 841.89,
+        "physical_page": 7,
+        "width": 595.276,
+        "word_count": 521
+      },
+      {
+        "height": 841.89,
+        "physical_page": 8,
+        "width": 595.276,
+        "word_count": 521
+      },
+      {
+        "height": 841.89,
+        "physical_page": 9,
+        "width": 595.276,
+        "word_count": 454
+      },
+      {
+        "height": 841.89,
+        "physical_page": 10,
+        "width": 595.276,
+        "word_count": 330
+      },
+      {
+        "height": 841.89,
+        "physical_page": 11,
+        "width": 595.276,
+        "word_count": 393
+      },
+      {
+        "height": 841.89,
+        "physical_page": 12,
+        "width": 595.276,
+        "word_count": 354
+      },
+      {
+        "height": 841.89,
+        "physical_page": 13,
+        "width": 595.276,
+        "word_count": 306
+      },
+      {
+        "height": 841.89,
+        "physical_page": 14,
+        "width": 595.276,
+        "word_count": 438
+      },
+      {
+        "height": 841.89,
+        "physical_page": 15,
+        "width": 595.276,
+        "word_count": 426
+      },
+      {
+        "height": 841.89,
+        "physical_page": 16,
+        "width": 595.276,
+        "word_count": 470
+      },
+      {
+        "height": 841.89,
+        "physical_page": 17,
+        "width": 595.276,
+        "word_count": 554
+      },
+      {
+        "height": 841.89,
+        "physical_page": 18,
+        "width": 595.276,
+        "word_count": 287
+      },
+      {
+        "height": 841.89,
+        "physical_page": 19,
+        "width": 595.276,
+        "word_count": 315
+      }
+    ],
+    "rasterizer": "/usr/bin/pdftoppm -r 100 -png",
+    "rendered_page_sha256": {
+      "page-01.png": "124134d782aec3b662ed69b80f7d952eca9d7eb97e2cafdf2b7b4835aa35147d",
+      "page-02.png": "c228840efa0933ef5b1d31dcf4062d04c30fb38177b6fb6e38fb2265772ab5f3",
+      "page-03.png": "c1b46c58275bc7e81cc69cf1060194606db775811b75ab0c8134ac60d56134f6",
+      "page-04.png": "d0b822a494f5028c7f7ae4f9c5acbcaded26836975ec38a575381431934ac3c9",
+      "page-05.png": "a640e02cd5f617d2e236993e4071a970b2354bfd474350937eb6301964808d5e",
+      "page-06.png": "8a272aa572e0d9affedeaebe7638b5b74842ad88fc021d7161bc1c44f2bf7bd0",
+      "page-07.png": "5bbcf7c77985eac5c6a737267eea76743ed1266066c509ac9f36d2d3881a39e9",
+      "page-08.png": "7d3970078d1d5c20d4d8d614b1663220f9da123c50aa7db51b24e2ab006b2228",
+      "page-09.png": "975fe63221514940f7e10544f1bf083be5fcd46ad904946965e70d5999dc5464",
+      "page-10.png": "f08f970b8e97313a19d73f2c5ee50f75921c134ad9333862069a73e1cb478581",
+      "page-11.png": "be1e4ab7dba44b9d24fe7426ab117b1cb504e06ae631d172d4bc260ef2b4300a",
+      "page-12.png": "ce4d8fe7bbc26e113e50ae3c3a18d1635678392752390ec943f4e01fb4917cc1",
+      "page-13.png": "497dcd56a4cfae90dcf60e3dd9ed62b99c2c060f1233ae4fbd281002d949307b",
+      "page-14.png": "4970c0b16e5a0a8b70af771484ee074705686d705dbfefee73a08459984427e4",
+      "page-15.png": "e99bd6f2d12e87d0a51d8adaaaf7fbda5f76453332f94bf5484e00f4c80b3796",
+      "page-16.png": "6b97b72a0adb3d94d76267f40de0a22b7b256c5e437fd5ddcd271e23ee40997d",
+      "page-17.png": "16fb61c14d95bdd127f6a183db1ce841dd0d470e5aee184c90abbb5e8bdee801",
+      "page-18.png": "61b397f58c587c0afcb01853f138bed86d2a383fbeca45bac40ecb08e965e8a2",
+      "page-19.png": "bc6b2b87a2b6c78b521f4ccef116a36a94e9412878c53ed0fbdd57ab27809b0c"
+    }
+  },
+  "pdf_sha256": "63aecffa3a7e17ae1a05c08d905db6248a08d507bf89c43d356b5cf05d7d622b",
+  "portable_exact_rebuild": {
+    "all_outputs_byte_identical": true,
+    "manifest_byte_identical": true,
+    "outputs": 20
+  },
+  "schema": 1,
+  "source_arrays_loaded": 0,
+  "source_sha256": "7377e8c9f6ba0e4d3bf360d6361dbe0c8dd49eb838315478f4ba98dcba0f583c",
+  "status": "PASS",
+  "test_log_sha256": "3c0f3097637255ca34ee882b913377c6044c64f596722f406039be6a7b1e2e2a",
+  "tests_address_space_mib": 256,
+  "tests_cpu_seconds_cap": 45,
+  "tests_passed": 12,
+  "tests_sha256": "d1dff9fa4a6cf16d1329ebb4ee72a766f5b7a1aa31a286aae2228039e897b2de",
+  "tests_wall_seconds_cap": 50
+}

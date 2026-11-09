@@ -617,7 +617,7 @@ The pooled most frequent branch is **{CHOICE_LABELS.get(best,'unavailable')}**, 
 
 The shipped selector performs bounded searches of direct MDZ, lattice + MDZ, Morton + MDZ and Morton + lattice + MDZ. It freshly decodes and source-audits every potential winner before selecting the smallest accepted complete packet; exact byte bounds can stop already dominated private work. The diagram shows the branch returned after that search, not a classifier preselecting a codec before encoding. Its archive is the selected existing member packet; no selector wrapper is added. Morton ordering uses initial/first-visible XYZ and preserves every row through an exact permutation. The lattice branch serializes and decodes the fitted model before forming float32 corrections. MDZ's predictor, quantization and entropy coding belong to the unchanged pinned author core. The recorded branch is read from `selected_label` and checked against the accepted candidate ledger and stable tie rule, not guessed from separately timed component sizes.
 
-These branches do not imply temporal sparsification or our discrete knot allocator. The [separate temporal-allocation evidence](../knot-allocation/README.md) and [negative LP follow-up](../minimax-proposals/README.md) retain their own scopes.
+These branches do not imply temporal sparsification or our discrete knot allocator. The [separate temporal-allocation evidence](../../cookbook/report.md#evidence) and [negative LP follow-up](../../cookbook/report.md#evidence) retain their own scopes.
 
 ## The complete finite RD grid
 
@@ -678,7 +678,7 @@ The harness fixes the five-bound GrowFields grid and two added mesh bounds, one 
 
 ## References and interpretation
 
-The five reference codecs retain their original attribution: MDZ, HRTC, SPERR, Mix-Piece and PFPL. The [MDZ composition attribution](../../demos/cloth/mdz-hybrids/attribution.md) distinguishes the unchanged authored numerical core from our Morton/lattice wrappers; the [matched benchmark contract](../matched-three-dataset/README.md) explains complete storage and original-observation guarantees. This report measures practical encoder choices on the declared finite grid; it does not claim universal SOTA or attribute temporal-knot savings to an MDZ-selected mesh branch.
+The five reference codecs retain their original attribution: MDZ, HRTC, SPERR, Mix-Piece and PFPL. The [MDZ composition attribution](../../demos/cloth/mdz-hybrids/attribution.md) distinguishes the unchanged authored numerical core from our Morton/lattice wrappers; the [matched benchmark contract](../../cookbook/report.md#evidence) explains complete storage and original-observation guarantees. This report measures practical encoder choices on the declared finite grid; it does not claim universal SOTA or attribute temporal-knot savings to an MDZ-selected mesh branch.
 '''
 
 

@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "offline": true,
+  "scope": "packaging-only follow-up after declaring optional cookbook dependency",
+  "wheel": "trajectory_encoder_agent-0.3.0-py3-none-any.whl",
+  "bytes": 3544930,
+  "sha256": "8e3a41e8eab1f9f8efbda44835eea47287e8b45ad73d685a7970c36628229640",
+  "changed_wheel_members": [
+    "trajectory_encoder_agent-0.3.0.dist-info/METADATA",
+    "trajectory_encoder_agent-0.3.0.dist-info/RECORD"
+  ],
+  "all_runtime_modules_unchanged_from_import_checked_wheel": true,
+  "report_extra_declares_markdown_it": true,
+  "limits": {
+    "one_cpu": true,
+    "address_space_mib": 768,
+    "cpu_seconds": 60,
+    "wall_seconds": 90
+  }
+}

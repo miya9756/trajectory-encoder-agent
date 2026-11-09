@@ -1,0 +1,39 @@
+{
+  "status": "pass",
+  "scope": "source-free compatibility check, no new compression or source-error measurement",
+  "source_arrays_loaded": false,
+  "rows": [
+    {
+      "kind": "grouped-temporal-mesh",
+      "archive_sha256": "8ed4af979118be34ca74130e5368d358b7a8fc5d983f9abb135d89c18036d0e8",
+      "decoded_sha256": "936359b6d80c712c92a702cedace2f1bdaa16175cc6f2b39d746142c9976594c",
+      "complete_bytes": 381485,
+      "status": "pass"
+    },
+    {
+      "kind": "mdz-mesh-reference",
+      "archive_sha256": "28aad63f7bf25b4957cbd58213a58a924d722ba7e253869bd3dd2e6588804fed",
+      "decoded_sha256": "2eea769a30e07a9c2735c882d124caf620d94a5bfbe1b797b3ce6cab47154438",
+      "complete_bytes": 138390,
+      "status": "pass"
+    },
+    {
+      "kind": "mdz-ordered-mesh-reference",
+      "archive_sha256": "2a9b21cb314caffd9cce8ae87c75c930f662fb3265aa2d4034628c33cc9b0c56",
+      "decoded_sha256": "ab3d46223c70bf97ae5d73063e12c8922a00c5718c5d7bb645f23c3397fbc45e",
+      "complete_bytes": 256766,
+      "status": "pass"
+    }
+  ],
+  "elapsed_seconds": 2.750303793232888,
+  "max_self_rss_mib": 243.046875,
+  "limits": {
+    "cpu_affinity": [
+      0
+    ],
+    "address_space_mib": 768,
+    "cpu_seconds": 60,
+    "wall_seconds": 60,
+    "workspace_mib": 256
+  }
+}

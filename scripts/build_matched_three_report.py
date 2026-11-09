@@ -335,8 +335,8 @@ def markdown(summary):
         'transport; it is not compared to these native sizes as though the formats were interchangeable. '
         'A minimum across the measured candidates is an experimental catalogue result, not a newly deployed 13-way selector.', '']
     text += ['## Lossless framing follow-up', '',
-        'The [byte breakdown](../growfields-framing.md) identified repeated packet headers as a concrete transport cost. '
-        'The product now offers one optional versioned compact envelope and a [common decoder/CLI](../../guides/archive-decoding.md). '
+        'The [byte breakdown](../../cookbook/report.md#evidence) identified repeated packet headers as a concrete transport cost. '
+        'The product now offers one optional versioned compact envelope and a [common decoder/CLI](../../cookbook/report.md#archive-decoding). '
         'The following post-hoc comparison applies the **same envelope to all thirteen first accepted GrowFields archives**. '
         'Unwrapping must recover every inner byte; plain/compact decoded fields must be bitwise equal and pass fresh original-source audits.', '',
         framing_table(summary['framing_transport']), '',
@@ -355,9 +355,9 @@ def markdown(summary):
     text += ['## Temporal sparsification: contribution evidence', '',
         'The mesh selector chooses among MDZ compositions; its wins do not measure temporal knot allocation. '
         'GrowFields exposes the native temporal candidates under the matched full-field contract. '
-        'The separate controlled [temporal contribution audit](../../research/temporal-contribution-audit.md) distinguishes '
+        'The separate controlled [temporal contribution audit](../../cookbook/report.md#temporal-allocation) distinguishes '
         'whole-field temporal sparsification, spatial control packing and finite-grammar discrete allocation. '
-        'The previous [same-grammar knot-allocation study](../../demos/cloth/round2/README.md) remains a small-window diagnostic. '
+        'The previous [same-grammar knot-allocation study](../../cookbook/report.md#evidence) remains a small-window diagnostic. '
         'Dynamic programming is optimal for admitted additive records, not for arbitrary splines or final entropy-coded bytes.', '',
         factorial_table(summary['factorial']), '',
         'This twelve-cell screen uses the complete lexicographically first existing evaluation field per mesh dataset plus the complete GrowFields bake. '
@@ -369,8 +369,8 @@ def markdown(summary):
         '## Related methods and decoder scope', '',
         'The measured author cores are MDZ (2022), HRTC (2016), SPERR (2023), Mix-Piece (2024) and PFPL (2025). '
         'They remain attributed to their authors; our contribution is the bounded transport, compositions and measured orchestration. '
-        'See the [reference coverage audit](../cross-dataset/reference-coverage.md) and '
-        '[temporal prior art and integration plan](../../research/temporal-contribution-audit.md). '
+        'See the [reference coverage audit](../../cookbook/report.md#evidence) and '
+        '[temporal prior art and integration plan](../../cookbook/report.md#temporal-allocation). '
         'TVMC and N4MC use a different surface-RD contract and are not assigned fabricated results in the original-ID trajectory table.', '',
         '“All methods” here means the predeclared twelve-policy common mesh catalogue and thirteen GrowFields candidates. '
         'The historical HPEZ/QoZ2 cloth addendum and per-frame Draco DT4D supplement remain in the previous scorecard; '
@@ -390,8 +390,8 @@ def markdown(summary):
         '[Machine-readable aggregate](summary.json) · [Frozen source and metadata identities](source-manifest.json) · '
         '[Portable measured metadata](evidence/source-metadata.zip). '
         'Local original data, executables and compressed packet witnesses remain outside Git; their identities are recorded. '
-        '[Reproduction and metadata-only table rebuilding](reproduce.md).', '',
-        '[Previous scorecard and historical timing cohorts](../cross-dataset/README.md) · [Benchmark index](../README.md)', '']
+        '[Reproduction and metadata-only table rebuilding](../../cookbook/report.md#evidence).', '',
+        '[Previous scorecard and historical timing cohorts](../../cookbook/report.md#evidence) · [Benchmark index](../../cookbook/report.md#evidence)', '']
     return '\n'.join(text)
 
 
@@ -430,17 +430,17 @@ def readme_block(summary):
             f"At the same 0.5-unit maximum-error ceiling, RMS is {n['paired_audits']['compact']['rms_error']:.5f} versus {a['paired_audits']['compact']['rms_error']:.5f}. "
             'This changes framing, not fitting; paired source-free decoding and full source audits are reported separately. '
             'Wrapper packing time is not whole encoder time.')
-    return '\n'.join(['[Fresh matched three-dataset table, all methods and error ceilings](docs/benchmarks/matched-three-dataset/README.md)', '',
+    return '\n'.join(['[Fresh matched three-dataset table, all methods and error ceilings](docs/cookbook/report.md#evidence)', '',
         table(['Dataset / tested path','Complete archive','Matched authored reference','Verified encode / decode'],data),'',
         'One recorded baseline source cohort; three repetitions per encoder and isolated decoder. Mesh rows sum six complete fields at `ε = 0.0005 × D0`; '
         'GrowFields is one complete bake at 0.5 source units. All observations, identities, clocks, visibility and mesh topology are retained. '
         'Context widths and complete transports are documented in the full table. These development-known inputs do not establish universal SOTA.','',
         '★ marks the shipped mesh selector. The GrowFields row is the smallest measured native candidate, not the browser transport or a new 13-way selector. '
-        'The shipped [GrowFields browser demo](docs/demos/growfields/README.md) remains **177,001 B (21.31× dense playback compression)**.','',
+        'The shipped [GrowFields browser demo](docs/cookbook/report.md#playback) remains **177,001 B (21.31× dense playback compression)**.','',
         extra,'',
-        '[Temporal contribution and related-work audit](docs/research/temporal-contribution-audit.md) · '
-        '[Exact selector search-cost comparison](docs/demos/selector-cost/README.md) · '
-        '[Common bounded archive decoder and compact CLI](docs/guides/archive-decoding.md)'])
+        '[Temporal contribution and related-work audit](docs/cookbook/report.md#temporal-allocation) · '
+        '[Exact selector search-cost comparison](docs/cookbook/report.md#evidence) · '
+        '[Common bounded archive decoder and compact CLI](docs/cookbook/report.md#archive-decoding)'])
 
 
 def main():

@@ -25,11 +25,13 @@ import sys
 import tempfile
 import time
 
+from trajectory_common.archive_registry import AUTHOR_FAMILIES
+
 MAX_INPUT_BYTES = 64 << 20
 MAX_METADATA_BYTES = 1 << 20
 IO_RESERVE = 4 << 20
 CHUNK_BYTES = 64 << 10
-FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+FAMILIES = AUTHOR_FAMILIES
 FIELDS = (('positions', 'X.npy'), ('times', 'times.npy'), ('valid', 'valid.npy'),
           ('track_ids', 'track_ids.npy'), ('original_track_ids', 'original_track_ids.npy'),
           ('organ_labels', 'organ_labels.npy'), ('triangles', 'triangles.npy'),

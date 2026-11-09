@@ -1,0 +1,35 @@
+{
+  "status": "pass-after-environment-recheck",
+  "distinct_modules": 112,
+  "distinct_tests": 918,
+  "passed": 910,
+  "skipped": 8,
+  "failures": 0,
+  "limits": {
+    "one_cpu": true,
+    "threads": 1,
+    "worker_address_space_mib": 2048,
+    "suite_cpu_seconds": 240,
+    "suite_wall_seconds": 300
+  },
+  "initial_result": {
+    "failed_module": "test_trajectory_player.py",
+    "errors": 2,
+    "cause": "Sandbox refused creation of loopback socket in fixture setup",
+    "log": "python-suite.log"
+  },
+  "environment_recheck": {
+    "module": "test_trajectory_player.py",
+    "tests": 10,
+    "passed": 10,
+    "log": "python-player-loopback.log",
+    "source_or_assertions_changed": false,
+    "limits": {
+      "address_space_mib": 768,
+      "one_cpu": true,
+      "cpu_wall_seconds": 60
+    }
+  },
+  "sum_reported_module_test_seconds": 103.68999999999998,
+  "new_report_module_counted": false
+}

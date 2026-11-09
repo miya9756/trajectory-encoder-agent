@@ -199,7 +199,7 @@ def markdown(summaries,source_provenance=None):
         'This round measures exact implementation changes on the same complete cloth and DT4D fields, three fixed error ceilings, and unchanged four-branch MDZ profiles. '
         'Both corpora are now development data. Every comparison runs the frozen old source and current source in separate workers, '
         'alternating which arm runs first. The earlier reports are independent packet/decoded-geometry witnesses, not headline timing controls.','',
-        '[Method and proof](method.md) · [metadata](summary.json) · [evidence](evidence/manifest.json) · [reproduction](reproduce.md)','']
+        '[Method and proof](../../cookbook/report.md#evidence) · [metadata](summary.json) · [evidence](evidence/manifest.json) · [reproduction](../../cookbook/report.md#evidence)','']
     lines += ['**★ Shipped** identifies the current four-way MDZ selector with exact byte pruning. '
         'The marker follows implementation status, independently of the best value in a column. '
         'Frozen controls retain the earlier implementation.','']
@@ -285,8 +285,8 @@ def markdown(summaries,source_provenance=None):
         'The catalogue, candidate order, byte tie rule, author binary, source dtype/coverage, clocks/topology and global initial-frame D0 error ceilings are fixed. '
         'Passing byte identity establishes unchanged storage and reconstructed arrays on this finite grid; it does not prove arbitrary-input equivalence or broader generalization. '
         'A speedup is an implementation result, not a new rate–distortion claim or evidence that temporal knot allocation improves these fields.','',
-        'MDZ remains the authored numerical compressor. [Authored references and adapter scope](../cloth/unified/README.md#attribution). '
-        'Earlier results remain intact: [cloth](../cloth/performance/README.md) and [DT4D](../deformingthings4d/README.md).','']
+        'MDZ remains the authored numerical compressor. [Authored references and adapter scope](../../cookbook/report.md#evidence). '
+        'Earlier results remain intact: [cloth](../../cookbook/report.md#evidence) and [DT4D](../../cookbook/report.md#evidence).','']
     return '\n'.join(lines)
 
 

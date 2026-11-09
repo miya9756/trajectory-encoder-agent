@@ -10,6 +10,7 @@ from __future__ import annotations
 import argparse
 from contextlib import ExitStack
 import hashlib
+import importlib
 import json
 import math
 import os
@@ -19,10 +20,10 @@ import stat
 import tempfile
 import time
 
+from trajectory_common.archive_registry import decoder_route
+
 CODECS = ('temporal', 'delta', 'mesh-graph', 'mesh-balanced',
           'mdz', 'mdz-joint', 'mdz-selector', 'pfpl')
-_MDZ_KINDS = ('mdz-mesh-reference', 'mdz-ordered-mesh-reference',
-              'mdz-shared-model-reference', 'mdz-ordered-shared-model-reference')
 
 
 class _Publications:
@@ -75,26 +76,20 @@ def decode_mesh_block(blob, *, binary=None, max_work_bytes=256 << 20, wall_secon
     A fixed whitelist prevents archive metadata from naming importable code.
     Author adapters independently verify the decoder identity in the payload.
     """
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
     metadata = container.packet_info(blob)['metadata']
     if not isinstance(metadata, dict) or not isinstance(metadata.get('kind'), str):
         raise ValueError('Mesh block must identify its decoder kind')
-    kind = metadata['kind']
-    if kind in ('fixed-topology-mesh', 'fixed-topology-mesh-graph'):
-        return mesh_archive.unpack_mesh(blob, max_work_bytes=max_work_bytes, threads=1)
-    if kind in _MDZ_KINDS:
-        if binary is None:
-            raise ValueError('This mesh block requires the pinned MDZ decoder binary')
-        from benchmarks import mdz_pipeline
-        return mdz_pipeline.decode_archive(blob, binary=binary,
-            max_work_bytes=max_work_bytes, wall_seconds=wall_seconds)
-    if kind == 'pfpl-mesh-reference':
-        if binary is None:
-            raise ValueError('This mesh block requires the pinned PFPL decoder binary')
-        from benchmarks import pfpl_reference
-        return pfpl_reference.decode_archive(blob, binary=binary,
-            max_work_bytes=max_work_bytes, wall_seconds=wall_seconds)
-    raise ValueError('Unsupported sequence block decoder kind: ' + kind)
+    route = decoder_route(metadata, scope='mesh-sequence-block')
+    if route.family is not None and binary is None:
+        raise ValueError('This mesh block requires the pinned '+route.family.upper()+' decoder binary')
+    module = importlib.import_module(route.module)
+    decoder = getattr(module, route.entrypoint)
+    # The indexed reader already reserves the live packet/global arrays. Keep
+    # its admitted inner workspace rather than charging archive framing again.
+    if route.family is None:
+        return decoder(blob, max_work_bytes=max_work_bytes, threads=1)
+    return decoder(blob, binary=binary, max_work_bytes=max_work_bytes, wall_seconds=wall_seconds)
 
 
 def block_codec(codec, *, binary=None):
@@ -119,22 +114,22 @@ def block_codec(codec, *, binary=None):
             return mesh.encode_candidate(X, times, faces, epsilon, method,
                 options, max_work_bytes=max_work_bytes)
         if codec == 'mdz-selector':
-            from benchmarks import mdz_pipeline
+            from trajectory_codec import reference_mdz_pipeline as mdz_pipeline
             return mdz_pipeline.encode_candidate(X, times, faces, epsilon,
                 binary=binary, model_profile='lattice', ordering_profile='morton',
                 combined_profile='morton-lattice', model_storage='auto-bitplanes',
                 max_work_bytes=max_work_bytes, wall_seconds=wall_seconds)
         if codec == 'mdz-joint':
-            from benchmarks import mdz_ordered_models
+            from trajectory_codec import reference_mdz_ordered_models as mdz_ordered_models
             return mdz_ordered_models.encode_candidate(X, times, faces, epsilon,
                 binary=binary, profile='morton-lattice', model_storage='auto-bitplanes',
                 max_work_bytes=max_work_bytes, wall_seconds=wall_seconds)
         if codec == 'mdz':
-            from benchmarks import mdz_reference
+            from trajectory_codec import reference_mdz as mdz_reference
             return mdz_reference.encode_candidate(X, times, faces, epsilon,
                 binary=binary, profile='adp-full', max_work_bytes=max_work_bytes,
                 wall_seconds=wall_seconds)
-        from benchmarks import pfpl_reference
+        from trajectory_codec import reference_pfpl as pfpl_reference
         return pfpl_reference.encode_candidate(X, times, faces, epsilon,
             binary=binary, profile='abs-serial', max_work_bytes=max_work_bytes,
             wall_seconds=wall_seconds)

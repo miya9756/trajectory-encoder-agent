@@ -44,7 +44,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 5)
+        self.assertEqual(result['catalogue_version'], 6)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -162,7 +162,11 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertTrue(detail['limits']['workspace_preflight_required'] if 'workspace_preflight_required' in detail['limits'] else detail['limits']['process_limits_required'])
             self.assertFalse(detail['decoder']['source_required'])
             self.assertEqual(detail['dependencies']['availability'], 'not-probed')
-            self.assertTrue(all((ROOT/p).is_file() for p in detail['docs']))
+            for documentation in detail['docs']:
+                path, _, anchor = documentation.partition('#')
+                self.assertTrue((ROOT/path).is_file(), documentation)
+                if anchor:
+                    self.assertIn('id="'+anchor+'"', (ROOT/path).read_text(), documentation)
             self.assertEqual(json.loads(json.dumps(detail)), detail)
         self.assertEqual(c.describe_capability('trajectory/delta')['contract_id'], POINTS_CONTRACT)
         self.assertEqual(c.describe_capability('mesh/mesh-graph')['contract_id'], MESH_CONTRACT)
