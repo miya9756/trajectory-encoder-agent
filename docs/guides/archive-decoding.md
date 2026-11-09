@@ -131,7 +131,7 @@ The examples use `.trc` as a filename convention. Dispatch uses the actual
 magic, schema and whitelisted archive kind. The bounded decoder supports native
 packets, native observed fields, fixed-topology mesh/graph archives and the
 registered author references/compositions, optionally inside one compact
-envelope. See the [supported-format table](extending-codecs.md#one-entry-point-for-supported-bounded-archives).
+envelope. The explicit experimental shared-knot field/mesh kinds also use the fixed product-owned decoder whitelist. See the [supported-format table](extending-codecs.md#one-entry-point-for-supported-bounded-archives).
 
 Other formats keep their established routes:
 

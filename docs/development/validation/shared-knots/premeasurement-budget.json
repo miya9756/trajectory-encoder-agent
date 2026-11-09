@@ -1,0 +1,64 @@
+{
+  "bounds": [
+    {
+      "all_track_admission_probe_upper_bound": 4074678,
+      "all_track_admission_sample_visit_upper_bound": 392089416,
+      "eight_rank_selected_path_regeneration_sample_visit_upper_bound": 33250560,
+      "id": "bigvegas_JazzDancing",
+      "shape": [
+        3711,
+        71,
+        3
+      ]
+    },
+    {
+      "all_track_admission_probe_upper_bound": 5108544,
+      "all_track_admission_sample_visit_upper_bound": 926349312,
+      "eight_rank_selected_path_regeneration_sample_visit_upper_bound": 20434176,
+      "id": "mremireh_BreakdanceReady",
+      "shape": [
+        2534,
+        64,
+        3
+      ]
+    },
+    {
+      "all_track_admission_probe_upper_bound": 10085200,
+      "all_track_admission_sample_visit_upper_bound": 1643696512,
+      "eight_rank_selected_path_regeneration_sample_visit_upper_bound": 70660096,
+      "id": "peasantgirl_ZombieBiting",
+      "shape": [
+        2654,
+        209,
+        3
+      ]
+    },
+    {
+      "all_track_admission_probe_upper_bound": 2971634,
+      "all_track_admission_sample_visit_upper_bound": 298988384,
+      "eight_rank_selected_path_regeneration_sample_visit_upper_bound": 23792384,
+      "id": "peasantman_CrouchToStand",
+      "shape": [
+        2414,
+        78,
+        3
+      ]
+    }
+  ],
+  "holdout_plan_sha256": "ec54b2e3aec6b1cb34a8a905b132d36c8289cd4f8d762fc54927ef0a906cd6c2",
+  "input": "Original shape/header metadata only; no compression results",
+  "library_wall_seconds": 88,
+  "max_candidate_evaluations": 20000000,
+  "max_sample_evaluations": 2000000000,
+  "numerical_threads": 1,
+  "one_cpu": true,
+  "phase_cpu_seconds": 120,
+  "phase_wall_seconds": 120,
+  "rationale": "Set initial admission cap from complete frozen candidate-family size. The longest whole field has a conservative1.644B admission-visit bound, above the newlibrary1Bdefault. This2Bprofile is fixed before any real compression and does not enlarge CPU, RAM or deadlines. Counter meaning must distinguish admission work and bounded selected-path control regeneration.",
+  "round_plan_sha256": "940ef5bc2327b943411b7d984c5f7eb58784a5cfe3c60aa2ae80b09ee1bf872e",
+  "schema": 1,
+  "status": "frozen-before-holdout-compression",
+  "warmup_helper_wall_seconds": 60,
+  "work_bytes": 268435456,
+  "worker_address_space_bytes": 805306368
+}

@@ -117,6 +117,10 @@ def decode_archive(blob, *, decoder_binaries=None, max_work_bytes=DEFAULT_WORK_B
     elif kind == 'observed-native':
         module = importlib.import_module('trajectory_codec.observed_archive')
         record = module.decode_archive(blob, max_work_bytes=remaining, threads=1)
+    elif kind in ('grouped-temporal-field', 'grouped-temporal-mesh'):
+        module = importlib.import_module('trajectory_codec.shared_temporal')
+        decoder = module.decode_mesh if kind == 'grouped-temporal-mesh' else module.decode
+        record = decoder(blob, max_work_bytes=remaining, threads=1)
     else:
         if kind == 'observed-author-reference':
             family = meta.get('method')

@@ -11,6 +11,8 @@ Compress dense 2D/3D trajectory fields by measuring encoder candidates, selectin
 
 [Five-point RD curves and the most frequently selected pipelines](docs/benchmarks/rd-three/README.md)
 
+[Shared temporal knots on four held-out subjects](docs/benchmarks/shared-temporal-knots/README.md)
+
 | Dataset / tested path | Complete archive | Matched authored reference | Verified encode / decode |
 | --- | --- | --- | --- |
 | GrowFields native candidate | **0.153 MB** (Native temporal (greedy)) | 8.37% more bytes than HRTC | 0.65 / 0.09 s |

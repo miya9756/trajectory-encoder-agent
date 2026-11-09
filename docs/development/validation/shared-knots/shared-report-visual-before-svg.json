@@ -1,0 +1,20 @@
+{
+  "checked_figures": {
+    "allocation-ablation.png": "e1f19232cb61467b59d36c1ccac5b8c5ffe7a31e204a7ff2101f9ff1c5319703",
+    "allocation-ablation.svg": "56fae4fd1b46417c5207160784d2c991eaec9fb1a0ba1763ca2445f2bf801418",
+    "rd-performance.png": "b89d15980221fc2ef2591dfdabf9e1d12590f135dca20bfbcf479abc21af54e6",
+    "rd-performance.svg": "5630c8c996e2a93280a426316b5fa4ad3b72abb3f92e9e200d0a0398f2df1925"
+  },
+  "checks": [
+    "No clipped titles, axes, legends or footnotes",
+    "All six methods consistent across RD/E/D panels; shipped selector has star marker",
+    "Actual-RMS x-axis and complete-bit rate; three measured ceiling points only",
+    "Cost axes and captions state one verified encode / median of three source-free decodes per field",
+    "Adapter/process-launch/temp-I/O/native-layout timing qualification visible",
+    "Controlled ablation displays tiny entropy savings as explicitly labelled percentages",
+    "Stored controls include row seeds and all polynomial handles, without equating them to retained samples"
+  ],
+  "method": "Agent visual inspection of actual final PNGs and corresponding deterministic embedded SVG artwork",
+  "numerical_fits_or_decodes": false,
+  "status": "pass"
+}

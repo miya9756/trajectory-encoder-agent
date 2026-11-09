@@ -1,0 +1,7 @@
+{"method": "independent-greedy", "status": "pass", "complete_bytes": 2364}
+{"method": "independent-dp", "status": "pass", "complete_bytes": 2364}
+{"method": "shared-additive", "status": "pass", "complete_bytes": 2163}
+{"method": "shared-entropy", "status": "pass", "complete_bytes": 2147}
+{"method": "mdz", "status": "pass", "complete_bytes": 2216}
+{"method": "selector-four", "status": "pass", "complete_bytes": 2216}
+{"status": "pass", "purpose": "Generated32x12 synthetic worker integration only; not part of72 real cases", "expected_cases": 6, "passed_cases": 6, "elapsed_seconds": 29.94743627216667, "original_holdout_arrays_loaded": false, "numerical_source_unchanged": true, "limits": {"one_cpu": true, "parent_soft_address_space_bytes": 402653184, "worker_soft_address_space_bytes": 805306368, "worker_hard_address_space_bytes": 805306368, "author_child_address_space_bytes": 805306368, "concurrent_effective_address_space_bytes": 2013265920, "trial_wall_seconds": 120, "trial_cpu_upper_bound_seconds": 120, "study_wall_seconds": 3600, "study_disk_cap_bytes": 2147483648, "trial_disk_reserve_bytes": 285212672, "max_work_bytes": 268435456}, "max_individual_process_rss_mib": 373.74609375, "study_protocol_sha256": "537d3e5658b4bf8f186a488acf14eeb82775e281782ba85d39ba0f517ce5e86e"}

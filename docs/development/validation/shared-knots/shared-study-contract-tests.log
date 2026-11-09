@@ -1,0 +1,17 @@
+test_all_four_decodes_finish_before_original_array_load (test_shared_knots_study.SharedKnotStudyContracts.test_all_four_decodes_finish_before_original_array_load) ... ok
+test_budget_supplement_rejects_a_larger_cap_or_changed_field_inventory (test_shared_knots_study.SharedKnotStudyContracts.test_budget_supplement_rejects_a_larger_cap_or_changed_field_inventory) ... ok
+test_changed_decoder_output_never_gets_repaired_from_originals (test_shared_knots_study.SharedKnotStudyContracts.test_changed_decoder_output_never_gets_repaired_from_originals) ... ok
+test_failed_or_mismatched_phase_cannot_contribute_winning_bytes (test_shared_knots_study.SharedKnotStudyContracts.test_failed_or_mismatched_phase_cannot_contribute_winning_bytes) ... ok
+test_finite_plan_covers_all_six_arms_and_three_original_bounds (test_shared_knots_study.SharedKnotStudyContracts.test_finite_plan_covers_all_six_arms_and_three_original_bounds) ... ok
+test_loader_uses_the_prepared_hypot_normalization_bit_for_bit (test_shared_knots_study.SharedKnotStudyContracts.test_loader_uses_the_prepared_hypot_normalization_bit_for_bit) ... ok
+test_modified_archive_fails_before_any_decode_or_source_array_load (test_shared_knots_study.SharedKnotStudyContracts.test_modified_archive_fails_before_any_decode_or_source_array_load) ... ok
+test_partial_field_or_missing_method_cannot_shrink_declared_comparison (test_shared_knots_study.SharedKnotStudyContracts.test_partial_field_or_missing_method_cannot_shrink_declared_comparison) ... ok
+test_pinned_reference_and_temporal_control_definitions_are_independent (test_shared_knots_study.SharedKnotStudyContracts.test_pinned_reference_and_temporal_control_definitions_are_independent) ... ok
+test_prepared_witness_change_and_audit_hash_mismatch_are_rejected (test_shared_knots_study.SharedKnotStudyContracts.test_prepared_witness_change_and_audit_hash_mismatch_are_rejected) ... ok
+test_producer_flags_never_substitute_for_fresh_complete_source_audit (test_shared_knots_study.SharedKnotStudyContracts.test_producer_flags_never_substitute_for_fresh_complete_source_audit) ... ok
+test_symlink_alias_cannot_replace_prepared_regular_witness (test_shared_knots_study.SharedKnotStudyContracts.test_symlink_alias_cannot_replace_prepared_regular_witness) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.031s
+
+OK

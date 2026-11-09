@@ -16,6 +16,10 @@ The [matched minimax-proposal follow-up](minimax-proposals/README.md) measures o
 
 The [three-dataset RD report](rd-three/README.md) covers a complete five-tolerance grid for every common method: twelve mesh policies on six complete fields per corpus and thirteen GrowFields candidates on the complete bake. Curves use actual observation-weighted RMS and complete bits per observed XYZ position. Recorded shipped mesh choices are counted once per field/bound; GrowFields catalogue minima and its optional same-envelope comparison remain separate. The report preserves the historical three mesh anchors and their timing cohort, adding two matched mesh tolerances and five fresh GrowFields points.
 
+## Shared knots on subject-disjoint fields
+
+The [shared temporal-knot experiment](shared-temporal-knots/README.md) compares independent greedy/DP, shared additive DP, bounded packet-byte reranking, direct MDZ and the live shipped MDZ selector on four previously unused DT4D subjects. Each field retains every original frame, vertex and face at three matched hard-error ceilings. The four temporal controls share quantization, original-row groups and outer framing; actual errors and complete encoding/decoding costs accompany archive sizes. The [method note](../research/shared-temporal-knots.md) scopes the finite additive guarantee and entropy heuristic. These experimental policies remain outside existing default portfolios.
+
 ## GrowFields: measured complete bake
 
 The [GrowFields study](../demos/growfields/README.md) measures eight native candidates and six browser-exportable candidates on the same 2,981-track, 97-time bake. The selected browser trajectory bundle is **177,001 bytes**, **21.31× smaller** than 3,771,741 bytes of dense playback records, under a 0.5 source-unit error budget and full coverage. Native-only storage has a different winning candidate. The study page explains accounting, provenance and the original-sample error bound.

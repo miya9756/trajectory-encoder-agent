@@ -31,6 +31,17 @@ format semantics, original clocks/masks, source dtype, gap NaNs and strict
 coverage. The GrowFields benchmark delegates to this product implementation;
 its older frozen source snapshots remain measurement evidence.
 
+The experimental `trajectory_codec.shared_temporal` helpers add explicit
+version-1 `grouped-temporal-field` and `grouped-temporal-mesh` kinds. The common
+decoder dispatches these only to the fixed product-owned field/mesh decoders.
+Each inner group is either a validated shared-temporal group or one of the two
+allowed native independent polynomial packets. Groups retain original row
+order and exact clocks; mesh framing adds lossless topology. Candidate helpers
+require a fresh complete decode/source audit at the acceptance boundary. The
+[shared-knot guide](guides/shared-temporal-knots.md) defines this optional
+fully observed XYZ scope; existing native methods and selector defaults are
+unchanged.
+
 Optional `trajectory_codec.archive_envelope.compact` creates a version-1
 `TRCENV01` envelope around one complete checksummed `TRCODEC1` record. It
 preserves the inner bytes and adds no geometry loss. Exact lengths, CRCs and
@@ -131,6 +142,7 @@ Compact cards provide IDs, scope, maturity and compatibility. Detailed descripti
 | `trajectory_codec.search` | Bounded request-local search graph and reuse of exact successful witnesses |
 | `trajectory_codec.motion_model` | Shared first-party predictor fitting, model decoding and reversible float-word packing |
 | `trajectory_codec.temporal_paths` | Bounded K-best additive path catalogue; complete-packet reranking has its own finite trial budget |
+| `trajectory_codec.shared_temporal` | Experimental shared-boundary K-best candidates, matched independent framing and source-free field/mesh decoding; no default selector membership |
 | `trajectory_codec.observed_archive` | Shared native observed-field framing, exact explicit IDs/labels, strict complete-source acceptance |
 | `trajectory_codec.archive_envelope` | Optional lossless opaque envelope and bounded exact unwrapping; no codec registry or source audit |
 | `trajectory_agent.archive` | Bounded source-free facade over existing typed decoders; explicit author-kind/dependency whitelist |

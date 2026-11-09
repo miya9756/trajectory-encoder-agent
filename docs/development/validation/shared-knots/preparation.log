@@ -1,0 +1,5 @@
+{"id": "bigvegas_JazzDancing", "shape": [3711, 71, 3], "D0": 2.9226263310779372, "status": "prepared"}
+{"id": "mremireh_BreakdanceReady", "shape": [2534, 64, 3], "D0": 2.5153551898460265, "status": "prepared"}
+{"id": "peasantgirl_ZombieBiting", "shape": [2654, 209, 3], "D0": 2.3600651775819568, "status": "prepared"}
+{"id": "peasantman_CrouchToStand", "shape": [2414, 78, 3], "D0": 2.026801072509134, "status": "prepared"}
+{"status": "pass", "manifest_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/shared-knots-round/prepared/manifest.json", "manifest_sha256": "5eacaf98087be6aabc6508d6898b6768aa516670f87fd7729d818da68cf82a74", "holdout_plan_sha256": "ec54b2e3aec6b1cb34a8a905b132d36c8289cd4f8d762fc54927ef0a906cd6c2", "holdout_audit_sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d", "elapsed_seconds": 0.21139167109504342, "cpu_seconds": 0.21764499999999998, "peak_individual_rss_mib": 74.16015625, "address_space_bytes": 402653184, "cpu_limit_seconds": 90, "wall_limit_seconds": 120, "one_cpu": true, "disk_bytes": 14295288, "original_fields": 4, "fit_calls": 0, "all_vertices_and_frames_retained": true}

@@ -1,0 +1,17 @@
+{
+  "browser": "ChatGPT in-app browser",
+  "checks": {
+    "all_72_case_rows_visible": true,
+    "all_bounds_restore_72_rows": true,
+    "complete_report_loaded": true,
+    "middle_bound_filter_24_rows": true,
+    "page_console_errors": 0,
+    "rd_and_cost_figure_visually_readable": true
+  },
+  "numerical_fits": 0,
+  "reloaded_after_svg_normalization": true,
+  "report_html_sha256": "7948af8e7cf2c3003dad9aa8368a6bb2311299f1682ebd365461a451d03e55cc",
+  "source_arrays_or_decoder_calls": false,
+  "status": "pass",
+  "url": "http://127.0.0.1:8775/report.html"
+}

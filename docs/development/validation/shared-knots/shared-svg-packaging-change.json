@@ -1,0 +1,25 @@
+{
+  "all_png_scientific_summary_csv_readme_and_evidence_byte_identical": true,
+  "builder_after_sha256": "ec71aa20b3435e9ebcbf14a485d77cf26bd261516089f97ba9f0cb94a153e575",
+  "builder_before_sha256": "83f68e388400bdda2411c3b2a0400c640779b245e1cee81b4e26b57ed8c47921",
+  "changed_manifested_outputs": [
+    "figures/allocation-ablation.svg",
+    "figures/rd-performance.svg",
+    "report.html"
+  ],
+  "html_only_embedded_svg_bytes_changed": true,
+  "measured_input_bindings_unchanged": true,
+  "status": "pass",
+  "svg_proofs": {
+    "allocation-ablation.svg": {
+      "after_sha256": "6e0ff214121118ee4ad92d8fd8a9a83c0543ff5d8860527fb485f288504cecea",
+      "before_sha256": "56fae4fd1b46417c5207160784d2c991eaec9fb1a0ba1763ca2445f2bf801418",
+      "exact_line_whitespace_only": true
+    },
+    "rd-performance.svg": {
+      "after_sha256": "cc81e29082bc8bd4e63ac4313a103abf8f5561839a7c652fb3d0e8179e6cc323",
+      "before_sha256": "5630c8c996e2a93280a426316b5fa4ad3b72abb3f92e9e200d0a0398f2df1925",
+      "exact_line_whitespace_only": true
+    }
+  }
+}

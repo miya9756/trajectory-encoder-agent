@@ -44,7 +44,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 4)
+        self.assertEqual(result['catalogue_version'], 5)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -108,6 +108,17 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertEqual(profile['candidate_count'], len(mesh.PROFILES[name]))
         self.assertEqual(registry['trajectory/balanced']['candidate_count'], 5)
         self.assertEqual(registry['mesh/balanced']['candidate_count'], 7)
+
+    def test_shared_temporal_experiment_is_discoverable_without_profile_promotion(self):
+        detail = self.discovery('--describe','pilot/shared-temporal-knots')['capability']
+        self.assertEqual(detail['scope'], 'pilot')
+        self.assertEqual(detail['maturity'], 'experimental')
+        self.assertEqual(detail['selectable_in'], [])
+        self.assertEqual(detail['default_profiles'], [])
+        self.assertEqual(detail['limits']['max_group_size'], 32)
+        self.assertEqual(detail['limits']['threads'], 1)
+        self.assertFalse(detail['decoder']['external'])
+        self.assertEqual(detail['supports']['visibility'], ['complete'])
 
     def test_no_reference_or_pilot_is_promoted_into_existing_profiles(self):
         for profile in c.profiles().values():

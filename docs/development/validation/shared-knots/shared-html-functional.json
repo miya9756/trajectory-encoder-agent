@@ -1,0 +1,28 @@
+{
+  "status": "pass",
+  "report_html_sha256": "7948af8e7cf2c3003dad9aa8368a6bb2311299f1682ebd365461a451d03e55cc",
+  "cases": 72,
+  "aggregate_points": 18,
+  "embedded_summary_exact": true,
+  "filter_states": [
+    {
+      "value": "all",
+      "visible": 72
+    },
+    {
+      "value": "0.0001",
+      "visible": 24
+    },
+    {
+      "value": "0.0005",
+      "visible": 24
+    },
+    {
+      "value": "0.001",
+      "visible": 24
+    }
+  ],
+  "embedded_svg_figures": 2,
+  "external_script_or_image_dependencies": 0,
+  "peak_individual_rss_mib": 45.54296875
+}

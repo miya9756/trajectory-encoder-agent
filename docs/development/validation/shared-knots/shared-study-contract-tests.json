@@ -1,0 +1,11 @@
+{
+  "address_space_bytes": 805306368,
+  "elapsed_seconds": 0.11958649475127459,
+  "errors": 0,
+  "failures": 0,
+  "max_rss_mib": 61.546875,
+  "numerical_fits_run": false,
+  "one_cpu": true,
+  "status": "pass",
+  "tests": 12
+}

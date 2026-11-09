@@ -1,0 +1,11 @@
+{
+  "audit_receipt_bytes": 6236052,
+  "audit_receipt_sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d",
+  "auditor_source_sha256": "b85a378e0b50dd28f6be01cd6b398d744a9a58c5c19e32873a133320b044d676",
+  "compressed_receipt_bytes": 773528,
+  "compressed_receipt_sha256": "6fae5329e95e9f74f86d1756e3d3a896c57c8be66b93161e517ed40b15af8f6e",
+  "decoded_gzip_equals_original": true,
+  "plan_sha256": "ec54b2e3aec6b1cb34a8a905b132d36c8289cd4f8d762fc54927ef0a906cd6c2",
+  "scope": "Detached source and exact lossless packaging binding; original frozen plan and audit unchanged",
+  "status": "pass"
+}

@@ -1,0 +1,51 @@
+{
+  "address_space_bytes": 268435456,
+  "blocking_findings": [],
+  "checks": {
+    "additive_cost": "4 bytes for one group end index + G one-byte per-track degrees + 3*w*sum(degrees) control-coordinate bytes. Seeds, clocks and fixed records do not depend on path. This is an additive pre-entropy objective over the admitted finite DAG.",
+    "arc_admission": "Every trajectory must admit one quantized LS polynomial on a shared interval; the native lowest-degree 0..3 proposal and source-dtype Euclidean sample test are unchanged. Native degree-zero endpoint equality preserves shared endpoint consistency.",
+    "decoder": "Fixed kind/method whitelist; exact shape/dtype, segment coverage, degree/control ranges, visibility, nested offsets, CRC/raw extent, finite q/origin/results and bitwise group-clock identity are checked. Mesh topology is lossless in original vertex order. No archive-directed imports or program paths are executed.",
+    "fair_controls": "Independent greedy and DP call unchanged temporal.encode with the same original consecutive row groups, group size<=32, q ratio, max span, canonical origin and integer-width rule. They retain native numerical reconstruction but share a neutral dp-mixed decoder header and identical outer group/mesh framing. Shared knots necessarily change inner breakpoint/index storage.",
+    "hard_error_and_scope": "Original positions, source dtype and exact clock remain the acceptance target. This representation is C0; no tangent, between-sample error or C1 continuity guarantee is introduced. Full fresh decode/source acceptance remains the external study requirement.",
+    "interpretation": "This experiment tests grouped sharing plus finite packet reranking. DP versus shared-additive and shared-additive versus shared-entropy are distinct comparisons. Complete-byte benefits must be measured; additive path optimality does not imply global entropy or general algorithmic novelty.",
+    "k_best": "The frame/rank DP keeps K best additive paths with stable count/predecessor/rank ties. Short signals enumerate all intervals; longer signals reuse the native bounded interval family. The unchanged quantized endpoints and one LS proposal per degree do not form a coefficient-feasibility oracle.",
+    "memory": "Group T^2 arc/degree tables and K states are bounded; field estimates cover retained selected/seed packet buffers and framing copies. Decoders preflight dense output plus live decompression/nested framing before allocation. Estimates exclude caller-owned input and JIT/interpreter runtime, which are covered by separate process caps.",
+    "packet_reranking": "Each admitted K-best path is materialized and compressed as a complete Zstd3 group packet. Strictly smaller complete bytes win; rank-zero witness is retained. Complete field packets are formed for both selected groups and exact additive seeds, with explicit field fallback. No entropy-global optimum is claimed.",
+    "resource_accounting": "Shape/workspace preflight precedes whole-group numerical allocations. Both admitted graph calls and every K-path control regeneration charge probes and conservative eight sample visits per span sample under cumulative field caps. K<=8,G<=32,T<=512, archive<=64MiB, workspace<=256MiB; hard process CPU/address-space/wall supervision remains authoritative for compiled loops."
+  },
+  "cpu_limit_seconds": 30,
+  "cpu_seconds": 0.037334,
+  "elapsed_seconds": 0.008258812129497528,
+  "findings_resolved": [
+    {
+      "issue": "K-path control regeneration initially omitted from fit counters/caps",
+      "resolution": "Final source charges admission and regeneration separately and reports their sum before each reranking refit"
+    },
+    {
+      "issue": "Numeric equality of group clocks ignored signed-zero bit differences",
+      "resolution": "Final source checks dtype/shape and exact clock bytes; malformed signed-zero test retained"
+    },
+    {
+      "issue": "Float64 range comparison could admit int64 2^62+1 after rounding",
+      "resolution": "Final source uses exact integer range comparisons; malformed integer-control test retained"
+    }
+  ],
+  "numerical_fits_run_by_reviewer": 0,
+  "one_cpu": true,
+  "original_data_arrays_loaded": false,
+  "peak_individual_rss_mib": 17.875,
+  "review_type": "Independent static source/contract review with exact existing synthetic-test binding",
+  "reviewed_module_sha256": "9d2677b81cb4b56ae723150384ef158d84bce019d74797f7e9a1941de97afae6",
+  "reviewed_test_sha256": "11526d41c9b20c11e54b89d65d32423793e59492c686a7c24b637d41a33f10a4",
+  "reviewer_source_sha256": "6bfefe46a0775cf1e8352951d762d9a6f5573d14505f55851d34c242407511f5",
+  "schema": 1,
+  "status": "pass",
+  "unchanged_native_helpers": {
+    "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+    "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee"
+  },
+  "unit_test_receipt_sha256": "67372b6929059f34db9584d5b2bf7bdeecaa52dc74445c9ed46607c1e20b90f0"
+}

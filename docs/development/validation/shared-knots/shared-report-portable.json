@@ -1,0 +1,28 @@
+{
+  "address_space_bytes": 536870912,
+  "aggregate_points": 18,
+  "all_public_files_byte_identical": true,
+  "byte_identical_files": {
+    "README.md": true,
+    "aggregate.csv": true,
+    "cases.csv": true,
+    "comparisons.csv": true,
+    "evidence/study-metadata.zip": true,
+    "figures/allocation-ablation.png": true,
+    "figures/allocation-ablation.svg": true,
+    "figures/rd-performance.png": true,
+    "figures/rd-performance.svg": true,
+    "report.html": true,
+    "source-manifest.json": true,
+    "summary.json": true
+  },
+  "cases": 72,
+  "elapsed_seconds": 4.077285243198276,
+  "gate_met_ceilings": 0,
+  "max_individual_process_rss_mib": 137.34375,
+  "metadata_only": true,
+  "one_cpu": true,
+  "original_arrays_or_trajectory_binaries_used": false,
+  "passing": 72,
+  "status": "pass"
+}

@@ -38,6 +38,8 @@ Temporal curves store polynomial control vectors, including interior curve param
 
 For an explicit short-window fitting experiment, the [bounded temporal refinement recipe](temporal-refinement.md) compares LS and LP-enhanced complete native packets while retaining the LS incumbent. Its eight-track, 64-frame limits are separate from this streaming CLI. The matched cloth study found negligible gains at much higher encoding cost, so this recipe remains outside default profiles.
 
+The [shared temporal-knot experiment](shared-temporal-knots.md) instead tests common partitions within fixed groups of fully observed XYZ trajectories, with bounded complete-packet reranking. Its explicit library formats and full-field benchmark are separate from these streaming defaults.
+
 ## Inspect, select, compress and decode
 
 Use a fresh run directory for each action:

@@ -1,0 +1,13 @@
+{
+  "address_space_bytes": 536870912,
+  "aggregate_points": 18,
+  "cases": 72,
+  "elapsed_seconds": 4.07334451097995,
+  "gate_met_ceilings": 0,
+  "max_individual_process_rss_mib": 137.1328125,
+  "metadata_only": true,
+  "one_cpu": true,
+  "passing": 72,
+  "status": "pass",
+  "builder_sha256": "ec71aa20b3435e9ebcbf14a485d77cf26bd261516089f97ba9f0cb94a153e575"
+}

@@ -1,0 +1,54 @@
+{
+  "address_space_bytes": 402653184,
+  "aggregate_points_checked": 18,
+  "bundled_metadata_inputs_checked": 658,
+  "case_rows_checked": 72,
+  "cpu_limit_seconds": 90,
+  "csv_cells_and_markdown_and_visible_html_checked": true,
+  "elapsed_seconds": 0.1909392410889268,
+  "embedded_summary_exact": true,
+  "engineering_gate": [
+    {
+      "comparison_complete": true,
+      "complete_byte_saving_fraction": -2.649793667402692,
+      "epsilon_ratio": 0.0001,
+      "gate_met": false,
+      "maximum_verified_encode_time_ratio": 2,
+      "required_byte_saving_fraction": 0.05,
+      "verified_encode_time_ratio": 0.5845456880498089
+    },
+    {
+      "comparison_complete": true,
+      "complete_byte_saving_fraction": -2.811494270394689,
+      "epsilon_ratio": 0.0005,
+      "gate_met": false,
+      "maximum_verified_encode_time_ratio": 2,
+      "required_byte_saving_fraction": 0.05,
+      "verified_encode_time_ratio": 0.6042292495933219
+    },
+    {
+      "comparison_complete": true,
+      "complete_byte_saving_fraction": -2.707027636795545,
+      "epsilon_ratio": 0.001,
+      "gate_met": false,
+      "maximum_verified_encode_time_ratio": 2,
+      "required_byte_saving_fraction": 0.05,
+      "verified_encode_time_ratio": 0.6328413002964203
+    }
+  ],
+  "no_fits_or_decodes": true,
+  "no_numerical_imports": true,
+  "no_source_array_loads": true,
+  "one_cpu": true,
+  "output_hashes_checked": 11,
+  "paired_comparisons_checked": 15,
+  "peak_individual_rss_mib": 46.3359375,
+  "public_source_manifest_sha256": "7d3fa0d17a053ddc3a417f02cf344698409c034b19487fc8447281acd7b43f50",
+  "public_summary_sha256": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+  "reviewer_source_sha256": "a55bc1621c6b2ae6187e825458072b8ac012cea0749764e1259c86524cab1524",
+  "schema": 1,
+  "scientific_review_sha256": "bc8da7cebd640b05cbffa2a503561afbfdc02981fbfdd3a8bc72fbaf20234f23",
+  "standalone_svg_images_exact": true,
+  "status": "pass",
+  "wall_limit_seconds": 120
+}

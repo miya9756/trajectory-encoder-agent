@@ -13,7 +13,7 @@ from copy import deepcopy
 
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 
-CATALOGUE_VERSION = 4
+CATALOGUE_VERSION = 5
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -480,6 +480,37 @@ _CARDS['mesh-sequence/indexed'] = dict(
         'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
         'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion'],
     docs=['docs/guides/mesh-sequences.md'])
+
+_CARDS['pilot/shared-temporal-knots'] = dict(
+    id='pilot/shared-temporal-knots', name='shared temporal knots',
+    kind='encoder-experiment', family='shared-temporal-polynomial',
+    scope='pilot', maturity='experimental', contract_id=POINTS_CONTRACT,
+    execution_scope='Complete bounded fully observed XYZ fields; fixed original-row groups',
+    supports=dict(dimensions=[3], dtypes=['float32','float64'], visibility=['complete'],
+                  topology=['none','fixed-triangles']),
+    selectable_in=[], entrypoint='trajectory_codec.shared_temporal:encode',
+    decoder=dict(entrypoint='trajectory_codec.shared_temporal:decode', external=False, source_required=False),
+    mesh_framing=dict(encoder='trajectory_codec.shared_temporal:pack_mesh',
+                      decoder='trajectory_codec.shared_temporal:decode_mesh'),
+    dependencies=dict(python=['numpy','numba','zstandard'], external=[], availability='not-probed'),
+    limits=dict(max_tracks=8192, max_frames=512, max_group_size=32, max_k_paths=8,
+                default_max_work_bytes=256<<20, max_configurable_work_bytes=256<<20,
+                max_wall_seconds=90, threads=1, workspace_preflight_required=True,
+                process_limits_required=True),
+    options=dict(policy=dict(default='entropy', values=['additive','entropy']),
+        group_size=dict(default=32, minimum=1, maximum=32),
+        max_span=dict(default=16, minimum=1, maximum=64),
+        quantization_ratio=dict(default=.5, exclusive_minimum=0., maximum=1.),
+        k_paths=dict(default=8, minimum=1, maximum=8),
+        max_candidate_evaluations=dict(default=20000000, maximum=20000000),
+        max_sample_evaluations=dict(default=1000000000, maximum=4000000000),
+        wall_seconds=dict(default=88., maximum=90.)),
+    objective='Shared-boundary additive-byte K-best paths followed by bounded complete-group-packet reranking; retain the complete additive witness',
+    input_notes=['Experimental candidate helpers; freshly decode and source-audit before accepting an archive',
+        'All original XYZ samples and canonical float64 clocks; fully observed finite inputs only',
+        'Original row identity is implicit and preserved; mesh framing additionally preserves lossless faces',
+        'No global entropy-byte optimum, joint coefficient optimum or default selector promotion'],
+    docs=['docs/guides/shared-temporal-knots.md'])
 
 PROFILE_IDS = tuple(_PROFILE_MAP)
 CAPABILITY_IDS = tuple(_CARDS)

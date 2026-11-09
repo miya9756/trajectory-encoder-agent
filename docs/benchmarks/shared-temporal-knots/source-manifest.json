@@ -1,0 +1,2687 @@
+{
+  "builder_sha256": "ec71aa20b3435e9ebcbf14a485d77cf26bd261516089f97ba9f0cb94a153e575",
+  "inputs": {
+    "input-metadata/3f621e8f52847195768b61c81442357049d6f11f07228bbaeb651c3f235a454e.json": {
+      "bytes": 5241,
+      "sha256": "3f621e8f52847195768b61c81442357049d6f11f07228bbaeb651c3f235a454e"
+    },
+    "input-metadata/5eacaf98087be6aabc6508d6898b6768aa516670f87fd7729d818da68cf82a74.json": {
+      "bytes": 9776,
+      "sha256": "5eacaf98087be6aabc6508d6898b6768aa516670f87fd7729d818da68cf82a74"
+    },
+    "input-metadata/940ef5bc2327b943411b7d984c5f7eb58784a5cfe3c60aa2ae80b09ee1bf872e.json": {
+      "bytes": 3695,
+      "sha256": "940ef5bc2327b943411b7d984c5f7eb58784a5cfe3c60aa2ae80b09ee1bf872e"
+    },
+    "input-metadata/a07269fb90bde26ec6417bfc59d142f7e74eecc9ead3eb67c1bbc61b97ece654.json": {
+      "bytes": 38482,
+      "sha256": "a07269fb90bde26ec6417bfc59d142f7e74eecc9ead3eb67c1bbc61b97ece654"
+    },
+    "input-metadata/b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d.json": {
+      "bytes": 6236052,
+      "sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d"
+    },
+    "input-metadata/e5813d50e5250b3cf394036fc00f19bfc68a8a500935b0ce72a007dc28c63fb5.json": {
+      "bytes": 2311,
+      "sha256": "e5813d50e5250b3cf394036fc00f19bfc68a8a500935b0ce72a007dc28c63fb5"
+    },
+    "input-metadata/scientific-review.json": {
+      "bytes": 68743,
+      "sha256": "bc8da7cebd640b05cbffa2a503561afbfdc02981fbfdd3a8bc72fbaf20234f23"
+    },
+    "measured-source.zip": {
+      "bytes": 462915,
+      "sha256": "c83ae5efcabaa38f268e7245810bbe53d82b0cddfe130b5a5c2b94abea8ab4eb"
+    },
+    "protocol.json": {
+      "bytes": 38711,
+      "sha256": "a8ea033800728d06c182e2eaef9b2d8c42d12c126201dd89263f2393e609c97b"
+    },
+    "report.json": {
+      "bytes": 6318750,
+      "sha256": "fc36058d22393730308830037568d258d30841b08fee694826b9c02783bcc8bc"
+    },
+    "trials/000-independent-greedy-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/000-independent-greedy-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19561,
+      "sha256": "7a664e28370f56e22a915d7ad203adf14c72a88bbe03f230b9ae446cf7c68eb8"
+    },
+    "trials/000-independent-greedy-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 21998,
+      "sha256": "13e2b91956f28e7626035f95771f5f5bd79acb832b7e655bda25bc55034676a4"
+    },
+    "trials/000-independent-greedy-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 22323,
+      "sha256": "dc669ca7ca74bc95f3100ebc94f5fd599a2c238272e2aac341e52b0be42ced5b"
+    },
+    "trials/000-independent-greedy-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "f8d9ecce5963331b6f3e8d53199301ae87d13923082571ec5712a5aff77734b1"
+    },
+    "trials/001-independent-greedy-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/001-independent-greedy-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 19957,
+      "sha256": "78a8e00934e78104c720d8c4fd787eeadf5879f99ecae66c6aa50fe5f5fe2593"
+    },
+    "trials/001-independent-greedy-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3404,
+      "sha256": "6573cf375ec64b15c28ae0de6dbfdb5e15719de44cd74c4a414ecf29ea52b7cd"
+    },
+    "trials/001-independent-greedy-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3727,
+      "sha256": "4c1058858fb47c063051a6770e081dbd7b3bf09352689ea4a7acba5279b29a71"
+    },
+    "trials/002-independent-dp-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/002-independent-dp-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19549,
+      "sha256": "af0cfb4cb6149de08acbd57cc0807b7c35b4c56f52ee57483b7249865259d803"
+    },
+    "trials/002-independent-dp-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 21994,
+      "sha256": "5f6fa529ef24cffe22bcaff0eece3bb2345eaa0e65165f41bec107d727cc5d44"
+    },
+    "trials/002-independent-dp-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 22309,
+      "sha256": "f9fb5e7a0120f523c801c90013e4dfd738a20a9dc4457a678ea6b0a08ce6d037"
+    },
+    "trials/002-independent-dp-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "116d5b7b33aaab49d9f429486d697035f8646f44281f2ce6bd1294c590673547"
+    },
+    "trials/003-independent-dp-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/003-independent-dp-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 19941,
+      "sha256": "c79efd3174b04e4211aef8db6a3c7c0c1f44d11a75206d7da83558e3165a78d2"
+    },
+    "trials/003-independent-dp-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3408,
+      "sha256": "b48ac668f2c672efc064a4ecb0bda19a712ef30bdc864fcae8d696aa30d25173"
+    },
+    "trials/003-independent-dp-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3725,
+      "sha256": "76bfaf0fc7671f7bf6e04ec75c6a4b8835fe246a713bae9ce048b36a209996db"
+    },
+    "trials/004-shared-additive-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/004-shared-additive-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19610,
+      "sha256": "b4ebb50575fcc424285baf65dd6c22168dfe5016ab678d74649c9985876965b1"
+    },
+    "trials/004-shared-additive-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 156010,
+      "sha256": "c4caf2ecc178e01577c8085c0528d310c6a1d267b347e827865cd9cd5872aa1e"
+    },
+    "trials/004-shared-additive-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 156329,
+      "sha256": "688d426166fec995bbb9fbf6a0f9cb84f2449d61030747ccb42f92bb8589345d"
+    },
+    "trials/004-shared-additive-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "5ae1d35618eed7f3d99bc8626c22fdb89450bb0f8a2e0870229618b999cf174c"
+    },
+    "trials/005-shared-additive-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/005-shared-additive-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 20003,
+      "sha256": "d2d991079db4c821b53811a37524ed7a418302fc9b73e94a8c8933e74f3c4215"
+    },
+    "trials/005-shared-additive-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3408,
+      "sha256": "212bfc80a075741dba69b33e4ee34f2e8f839ba79c52d35a60a5133342670126"
+    },
+    "trials/005-shared-additive-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3725,
+      "sha256": "7f1692f390543213d05b84d3b913ad48997611accb4b91be01dbc81f926bbf3c"
+    },
+    "trials/006-shared-entropy-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/006-shared-entropy-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19607,
+      "sha256": "11a9b31655ce039773fc708a0136d2a6d69cd6dc3175a66d58da2debecb4674d"
+    },
+    "trials/006-shared-entropy-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 360040,
+      "sha256": "009b3878b47fc9c2a6f09f272e24c29b63135199b367dc9d34db199f962afd15"
+    },
+    "trials/006-shared-entropy-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 360357,
+      "sha256": "59b589e8f728ad74a28c77f6b19d7ddd72d8319fcc985e2c7880d769d4b2d843"
+    },
+    "trials/006-shared-entropy-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "a692e36b537a9ffdff50ff7be80d369f78b12e1065648f8d2c60e68685a82f64"
+    },
+    "trials/007-shared-entropy-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/007-shared-entropy-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 19999,
+      "sha256": "507216e5042b68c80007e9487a0074c0b51d22a86143da507cd6a18947ff6eb0"
+    },
+    "trials/007-shared-entropy-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3390,
+      "sha256": "10d1110ece0d8e0d10ca81658a2b93c069aed067a9657cd86f8b6f9d702e49c3"
+    },
+    "trials/007-shared-entropy-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3707,
+      "sha256": "e800c831977c0420cc0150179a94423eb69cbadc04c78997c2c2d3a78b52ef68"
+    },
+    "trials/008-mdz-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/008-mdz-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19326,
+      "sha256": "3a21a004f916bfeaa39a02be907e10220cdfb2fd70304584ebe5a391354faa7f"
+    },
+    "trials/008-mdz-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 7893,
+      "sha256": "7590d3ef8c18ec3e2fe3967755c4d294e914388b555852a816ad73aa5244d566"
+    },
+    "trials/008-mdz-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 8188,
+      "sha256": "37c197e3d1b235731ba8e497514b190eb234065ab4b15063832b58ef5c792f0b"
+    },
+    "trials/008-mdz-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "36f2e29009667ac51aa8c74308db889a53ba164d6c895a5d15d5fea12b2882d6"
+    },
+    "trials/009-mdz-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/009-mdz-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 19706,
+      "sha256": "1d8d2f21db4ca6fd06deac84139172278abbd9b82189b08a3b1c7c7752de0987"
+    },
+    "trials/009-mdz-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "a16d009c216f0a98baafc8b1181883b21b85ffea7707954b838ba0154f00b89e"
+    },
+    "trials/009-mdz-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3678,
+      "sha256": "ec9e827cdbedab83a1087f208937d22af8abb6628d8a8e2feaddd8a269e45a0d"
+    },
+    "trials/010-selector-four-bigvegas_JazzDancing-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/010-selector-four-bigvegas_JazzDancing-0.0001-encode/request.json": {
+      "bytes": 19527,
+      "sha256": "12de3788924fadd4abc90663b002769862685a1c0201a80f468be4c92cb0fe59"
+    },
+    "trials/010-selector-four-bigvegas_JazzDancing-0.0001-encode/result.json": {
+      "bytes": 22624,
+      "sha256": "09b1c2af5c636140b3b98deb863d4fa5778a0665e4566858dbcc23aaa6397672"
+    },
+    "trials/010-selector-four-bigvegas_JazzDancing-0.0001-encode/row.json": {
+      "bytes": 22937,
+      "sha256": "0bbae26a492deb0d38d7b76b4872f41710f5e05e1597d906fa01a1c1ec99db31"
+    },
+    "trials/010-selector-four-bigvegas_JazzDancing-0.0001-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "dcf6ef099feb0371ba0f5e0bcbf17f34e485f9452883619fb2903a0eef6f0076"
+    },
+    "trials/011-selector-four-bigvegas_JazzDancing-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/011-selector-four-bigvegas_JazzDancing-0.0001-decode/request.json": {
+      "bytes": 19917,
+      "sha256": "842711b453f376714074dcab09893c8b91a45f186f8e1f542be025ddfe8afa47"
+    },
+    "trials/011-selector-four-bigvegas_JazzDancing-0.0001-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "0dc358e966f26ed0532239fb699ac30ed4623b9104322e338b51aa319e5b400e"
+    },
+    "trials/011-selector-four-bigvegas_JazzDancing-0.0001-decode/row.json": {
+      "bytes": 3700,
+      "sha256": "99b696e0a11dc7f77c4658b8b1dccd107b2a7583bc5f27cfd0a739427ac55448"
+    },
+    "trials/012-independent-dp-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/012-independent-dp-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19548,
+      "sha256": "f291e0ce971d2e19340dbf93765f8d7fafce8f69f632cb0e8ef85c841c4031d1"
+    },
+    "trials/012-independent-dp-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 21902,
+      "sha256": "c0b1e26c1342e5ae25041f58a87ef4ec580262961dce212ba11e6edbd9e0198b"
+    },
+    "trials/012-independent-dp-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 22216,
+      "sha256": "1f5df301a80053b1aacf171e738fe27407df3569081c1c7c6b8da7e7da63d695"
+    },
+    "trials/012-independent-dp-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "2c022b6dd1be417e630f26f03155d6985366b5c64d2fd05d8e3cf84175fc4a90"
+    },
+    "trials/013-independent-dp-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/013-independent-dp-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 19940,
+      "sha256": "39e39208b47e1990062f5384547caabef08aa855ba3eb886b3547880cdc0205b"
+    },
+    "trials/013-independent-dp-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3381,
+      "sha256": "d729b29eb1a634f4f5fe9b8e928d10c42c9a57f8a3331fdf83e67e3d6f368b92"
+    },
+    "trials/013-independent-dp-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3697,
+      "sha256": "a45d4a638503fbc14c47b3878644864c8e638302e25fe344ee6a86933419a0f4"
+    },
+    "trials/014-shared-additive-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/014-shared-additive-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19609,
+      "sha256": "6080fcf639698c7982c895597851e4fdcdfddd80d68787c3de1ef25ef84ca8db"
+    },
+    "trials/014-shared-additive-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 155955,
+      "sha256": "b0c51cea822598302b23a66fd3f1d0b8a4317ae5aefa6eb34473a0ffcd310b80"
+    },
+    "trials/014-shared-additive-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 156273,
+      "sha256": "138e7677af97bbbbbf7cab8d58764df7ceec660ff3a8267b4185d1bdf775eaae"
+    },
+    "trials/014-shared-additive-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "6eb79b6ba1616b73e5f7b61da7ec0ba633d4baf350f225fb6fc1267a636046c2"
+    },
+    "trials/015-shared-additive-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/015-shared-additive-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 20002,
+      "sha256": "c91d5d420da7fc1df43951f97200e49fcdfd0e3189f85e7e9a30f1b8456b9fdc"
+    },
+    "trials/015-shared-additive-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "cbdee14651a919e1c931db30ea9dc4791ce50f63008644173679ed21c507d2f2"
+    },
+    "trials/015-shared-additive-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3702,
+      "sha256": "8f762466553fe77a57082ec7c22467af6644c8c72ecc3b8cf63731669fd1abfa"
+    },
+    "trials/016-shared-entropy-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/016-shared-entropy-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19606,
+      "sha256": "c3269f5762be08a6419aeb34b7eff48d31ceead75ce4c60d0d73949b15510cfe"
+    },
+    "trials/016-shared-entropy-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 359406,
+      "sha256": "9face2e47925ee34e674a862b906ce595c35b3bfb284589b2a8fb171aeb48f71"
+    },
+    "trials/016-shared-entropy-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 359722,
+      "sha256": "da35b8ccad458b02b3f963b9e7ae91f5b5673a6ca6da9632eb31aa00da392b4f"
+    },
+    "trials/016-shared-entropy-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "dd21757258f0b63e6ab30a5db85179177284b146e31a3fa5d354c281d76a2fef"
+    },
+    "trials/017-shared-entropy-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/017-shared-entropy-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 19998,
+      "sha256": "c089e624c2418e635b303fe66d196acf5bd02137fcf8603ac05aba3e646c6c47"
+    },
+    "trials/017-shared-entropy-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3408,
+      "sha256": "5bd639b2dc9fe29b0a330f9c5224b2d5edf087ccd38e5761d727f99d1ceb1387"
+    },
+    "trials/017-shared-entropy-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3724,
+      "sha256": "68638026f5c7ce7185f7b9eada5b6a70b8fc7039fc0c8bed6eb4332c8449cdfd"
+    },
+    "trials/018-mdz-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/018-mdz-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19325,
+      "sha256": "4aaca1732d546dc6b889dd88e9c88e54b6471d3dc838ba2cad231e8a4b28f260"
+    },
+    "trials/018-mdz-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 7924,
+      "sha256": "28dcdcb2e8a6c18c6675bed9bed2678681623e26c3d904cad60a8bf0eddd0463"
+    },
+    "trials/018-mdz-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 8218,
+      "sha256": "ab2df506a7965c22924fb689a6b6002cfe0f044bae908602c0e1571504e2e756"
+    },
+    "trials/018-mdz-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "6ad1661d56de3c24a1934e3887b76266e8a1e9435f888e19e54e62b6ad95a35c"
+    },
+    "trials/019-mdz-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/019-mdz-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 19705,
+      "sha256": "7b46d2cf576b66a2d069898b0eff1fca52b5ef8fc5d7573c645c8fec9c9a36f0"
+    },
+    "trials/019-mdz-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3404,
+      "sha256": "3b68bad7c3a06bbc64f96cbcfa29f2c8218bbd75449f2564b4de728c82b942cf"
+    },
+    "trials/019-mdz-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3698,
+      "sha256": "52d05d42a870f41989e5355f10c0fac81ca45ba72bb74a47c158123d844031c6"
+    },
+    "trials/020-selector-four-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/020-selector-four-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19526,
+      "sha256": "42078dd913903470da189d78562d33e1d7c808b051fe4fb1ae415f5c95906ce5"
+    },
+    "trials/020-selector-four-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 22661,
+      "sha256": "a637ce8779d08dc698d74544121582610f27205a770dcd1272ca7ba363b94c90"
+    },
+    "trials/020-selector-four-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 22975,
+      "sha256": "67a8ee4ab26d4888a2260f6b42b0aa7ab35d896fdd762c3e1a44e4e63e4f5a6d"
+    },
+    "trials/020-selector-four-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "9bebdb27613655208a30e835bfd3eb02a521c4631a6a3bb04ecadae40a8e021d"
+    },
+    "trials/021-selector-four-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/021-selector-four-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 19916,
+      "sha256": "ce470e9e1eed274700c975b94459a164a669161ce9fe71757c7cc81f7ed92f9e"
+    },
+    "trials/021-selector-four-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "e1e66379c0a09b9ed5eda6d98513d9fd986f0381577b857e7a2717e6fa08b37e"
+    },
+    "trials/021-selector-four-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3698,
+      "sha256": "db6f8e0a4eac7414018c35360da1a1f4925fb7c03a7569a55191ee47318814ac"
+    },
+    "trials/022-independent-greedy-bigvegas_JazzDancing-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/022-independent-greedy-bigvegas_JazzDancing-0.0005-encode/request.json": {
+      "bytes": 19560,
+      "sha256": "a33e3ead1cd5b5b93ee6ec8b1151f55ccda3d6049e46edb20283d87ba155240e"
+    },
+    "trials/022-independent-greedy-bigvegas_JazzDancing-0.0005-encode/result.json": {
+      "bytes": 21940,
+      "sha256": "b3a8ae6053d0206aea4aa7ad50246f87f17529d9f34d432a9c4a55b1b868deda"
+    },
+    "trials/022-independent-greedy-bigvegas_JazzDancing-0.0005-encode/row.json": {
+      "bytes": 22262,
+      "sha256": "7968b59199e35c5510fe2d7010aeb08430a14bccd161e852af5bd54d9a551e8b"
+    },
+    "trials/022-independent-greedy-bigvegas_JazzDancing-0.0005-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "d349755ad89fa9ee972d6de836b7fac46de4c4246e0c7f5a56409a0f10158ecb"
+    },
+    "trials/023-independent-greedy-bigvegas_JazzDancing-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/023-independent-greedy-bigvegas_JazzDancing-0.0005-decode/request.json": {
+      "bytes": 19956,
+      "sha256": "0e7ba24ce05fd7e7fd15bdf65394cc69334bde733a355d0a130b7d5e936cfd72"
+    },
+    "trials/023-independent-greedy-bigvegas_JazzDancing-0.0005-decode/result.json": {
+      "bytes": 3377,
+      "sha256": "8d7a286b4d46b8df84cc8f9522535931bae835cd56c411ad660ed792e7c812dd"
+    },
+    "trials/023-independent-greedy-bigvegas_JazzDancing-0.0005-decode/row.json": {
+      "bytes": 3701,
+      "sha256": "91c62b599aa19c428300d1043389dabb30b02739163ee8c718ae8403ff555dc4"
+    },
+    "trials/024-shared-additive-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/024-shared-additive-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19607,
+      "sha256": "1cdc73bf05e1746f355fc5bf095966ca5fdedd87188480a99014183304a5f900"
+    },
+    "trials/024-shared-additive-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 155932,
+      "sha256": "e4950d01e81fbec60ae325bd032142cd3deb18f926845b79303e588338fbaa63"
+    },
+    "trials/024-shared-additive-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 156246,
+      "sha256": "00e43fc39e3b01f668fdcc5865571113299267401ff348d8741d6c6421264fc5"
+    },
+    "trials/024-shared-additive-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "3dbef7eefa6cc6f5c6c843e85f61d280dc421caa2023b3c1a44f63cdcd0a4dc0"
+    },
+    "trials/025-shared-additive-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/025-shared-additive-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19998,
+      "sha256": "1fc236b2c364dcbe65764768f9cfcbae60a2b5b83c3f1f008085ca4d429bd0ff"
+    },
+    "trials/025-shared-additive-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "e915c502b6d654b97d852bbdbf88ab55d3658b53ab48137262dd36a92f950b9d"
+    },
+    "trials/025-shared-additive-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3699,
+      "sha256": "fbd69c28ea81ada67b0fe525ea731f1a82da4aef91c837705a960f1bfd1e625e"
+    },
+    "trials/026-shared-entropy-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/026-shared-entropy-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19604,
+      "sha256": "ad3e513a9a9d35154d139ee8a8a1646940273f5a6f3606f4df829a5849d977d3"
+    },
+    "trials/026-shared-entropy-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 359185,
+      "sha256": "005027419011366829b44debd4ee005092d1be3ee73d96627fa87e67e3ca2440"
+    },
+    "trials/026-shared-entropy-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 359495,
+      "sha256": "2e32f0b4014432ebcee5b5361d06ab08942476656a4ccbfdf54e8f3af5c39625"
+    },
+    "trials/026-shared-entropy-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "08360baae29e385a8e8a918db08898fa24b7cbb710adbef6c4fff7ab8e24fb6b"
+    },
+    "trials/027-shared-entropy-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/027-shared-entropy-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19994,
+      "sha256": "a641432595994a213562756c4f1cab04734676855214a0728e7f8095a618f920"
+    },
+    "trials/027-shared-entropy-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3379,
+      "sha256": "05e6ec7469777c5b6e54878a4b938d5fd5761843d2e2d6faad3b25ea5cea9224"
+    },
+    "trials/027-shared-entropy-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3693,
+      "sha256": "5d3d76645d5ee77a340b8608c3c6af8bbc873508aafdc7458ad4fd66f61bfd46"
+    },
+    "trials/028-mdz-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/028-mdz-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19323,
+      "sha256": "f8d60a0b21c51d5eafae77189e6e40363b1ee89e6de1053620755707ae1302e5"
+    },
+    "trials/028-mdz-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 7925,
+      "sha256": "a6cd91d13ba5968f28a5ea0aecda4f65f0cda318551db8d6f2450ea2f31532ed"
+    },
+    "trials/028-mdz-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 8215,
+      "sha256": "098a992c23da12d75d80cb670ab09b2aad2e6cb7483d23db90f367080975ba64"
+    },
+    "trials/028-mdz-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 168,
+      "sha256": "9fd76a1342504de60ac8b5748aa521dfe7ff43593a7e144b3a742ed9959aadb8"
+    },
+    "trials/029-mdz-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/029-mdz-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19702,
+      "sha256": "d2560689ed1c4a158641ae717665de9becc683bfb8a65e4e86231a03964cf633"
+    },
+    "trials/029-mdz-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "cbd736397b0d0222fa7ca7ec61366d3aed928dea33a9813c953c483202bf437e"
+    },
+    "trials/029-mdz-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3676,
+      "sha256": "51acb145ae05238c289733d67bbae652d679c0690e003449eb23d9e1c389d764"
+    },
+    "trials/030-selector-four-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/030-selector-four-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19524,
+      "sha256": "aa182cb3bd5b0e6827e0dcdd847493ed4f9861f1bfa1fdd9820486442c63f4a0"
+    },
+    "trials/030-selector-four-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 22641,
+      "sha256": "78f1100e5cf76eba253511847d56037b54edbfb83c17e586493996fa4251c37e"
+    },
+    "trials/030-selector-four-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 22953,
+      "sha256": "db996f2fed6a5bfea58b42d8b08ecbaf7ba165bef2b99918c34604dd465469c9"
+    },
+    "trials/030-selector-four-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "c2fe77cd44d811a877a189b50bc408c787714b3a317c9262ab7254afd2e29380"
+    },
+    "trials/031-selector-four-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/031-selector-four-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19913,
+      "sha256": "d5d3edc7de09636d3c0edf614e611075b3b8493f95d7b4d3b6769e3787fa9f93"
+    },
+    "trials/031-selector-four-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3378,
+      "sha256": "50f15636dd75f1b036d3e2ba638447b1905a23bb140a729e766505c093f4ed6f"
+    },
+    "trials/031-selector-four-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3690,
+      "sha256": "796a9c2709d2bbf5dcf9d37620f0ed9b5e8d25706063406d13e2acb1a2bb0e77"
+    },
+    "trials/032-independent-greedy-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/032-independent-greedy-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19558,
+      "sha256": "872a35a802b8641944def5ad4b16ec7bb51d1f92f00d330a0c040d0f23369d4c"
+    },
+    "trials/032-independent-greedy-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 21830,
+      "sha256": "2c3d0e73c4417b6e38200cf8e30fe5f7edf378fc007e507f9d2cceffc2cec254"
+    },
+    "trials/032-independent-greedy-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 22150,
+      "sha256": "abf992e1379a1d7303d4c9f3f42ec245423209428d1d234c8e01ed4fd3e204fa"
+    },
+    "trials/032-independent-greedy-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "3a827d2dc4ee8fd24cda1ed4110fe14437d050fc1b24680d75d36eb42dc1ae22"
+    },
+    "trials/033-independent-greedy-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/033-independent-greedy-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19952,
+      "sha256": "44a3e37db0f3da6c67080ecb6b41b29adee0c65f00348f93626dddfcf537415f"
+    },
+    "trials/033-independent-greedy-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3377,
+      "sha256": "d834cc671d8467cc1d1cebc4b9146d6c9b5480ebe941aefe052534ccc038d8ae"
+    },
+    "trials/033-independent-greedy-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3699,
+      "sha256": "6ec5167010d540b281eb96366097f5556af8b73b6ac91dcf6152110ca606f4c2"
+    },
+    "trials/034-independent-dp-bigvegas_JazzDancing-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/034-independent-dp-bigvegas_JazzDancing-0.001-encode/request.json": {
+      "bytes": 19546,
+      "sha256": "9af984500c6a444a2efa147a98fec62ad807904dafaded9657c100ae9bac1b25"
+    },
+    "trials/034-independent-dp-bigvegas_JazzDancing-0.001-encode/result.json": {
+      "bytes": 21826,
+      "sha256": "406dcc3285af2e32b146d8f63d1635c4ac5882d4b26c7b31451c1019d4203c32"
+    },
+    "trials/034-independent-dp-bigvegas_JazzDancing-0.001-encode/row.json": {
+      "bytes": 22138,
+      "sha256": "c50e4d343a711f03839c55fdde0964d476ab431882011a4a01fa1cbcd96760ac"
+    },
+    "trials/034-independent-dp-bigvegas_JazzDancing-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "3adfbf80952e40b6ed257a7bfb85ec76043dbb7af397801fb1aba9376c5d7cbe"
+    },
+    "trials/035-independent-dp-bigvegas_JazzDancing-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/035-independent-dp-bigvegas_JazzDancing-0.001-decode/request.json": {
+      "bytes": 19936,
+      "sha256": "96f492a5418bb977694a9e2c8793cc0f0d2d58f9a08961712e12f21b2f1b3062"
+    },
+    "trials/035-independent-dp-bigvegas_JazzDancing-0.001-decode/result.json": {
+      "bytes": 3379,
+      "sha256": "192f77638b4d015dfce1bcda6240957d8308a3b3017376265b4a4534327d33b8"
+    },
+    "trials/035-independent-dp-bigvegas_JazzDancing-0.001-decode/row.json": {
+      "bytes": 3693,
+      "sha256": "25ee6987a5a41d2020a6f1129630e99b5122341103adf6ac047e35dc7dd107bc"
+    },
+    "trials/036-selector-four-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/036-selector-four-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19567,
+      "sha256": "21445ce72e8996ab0a5ea49c186ffb121a50f95e32b3a0416e0a0a655dbfd8bc"
+    },
+    "trials/036-selector-four-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 22620,
+      "sha256": "8a5529125792ca49ff22d6d6034333a9a45facdbeb7f369663660e00c0633af6"
+    },
+    "trials/036-selector-four-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 22943,
+      "sha256": "83369d5005e29d11d997c7cf6366c1d59951ec7712f8fec30db10c35ae642abb"
+    },
+    "trials/036-selector-four-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "01a2e0d5ae889a0626977f0c79da2923bc43fd04ea1fecfef4e66bf98d861257"
+    },
+    "trials/037-selector-four-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/037-selector-four-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 19961,
+      "sha256": "e892582307144c2e15edf6f00102460d894342b802c2d0890fabb544e6af3ee1"
+    },
+    "trials/037-selector-four-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3376,
+      "sha256": "b0fb03d99dcc60624493e644d77a7047e18ba9a48dc33c61323ac414839cea5d"
+    },
+    "trials/037-selector-four-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3699,
+      "sha256": "14eb791fd5bfd9b2a8e444500122715c81f3f26b4aab2e0c962878643fb8da8c"
+    },
+    "trials/038-mdz-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/038-mdz-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19366,
+      "sha256": "581c4acc9ab09201418ce0ed0e6a9de8461b7ecf37b56b82319b353b6e5e88fa"
+    },
+    "trials/038-mdz-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 7906,
+      "sha256": "eb9955da8a078c57c68f72995506b5fa3c4fe50be153000d2e217550a9d2b3db"
+    },
+    "trials/038-mdz-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 8207,
+      "sha256": "cea698d3529c1a1641de32a573d2d97321f7b514c7b90c230724ed041f10685e"
+    },
+    "trials/038-mdz-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "7fedc85a024224e4c0b6412527214223a7b59c16655e9ecb0f1c3d8057a31147"
+    },
+    "trials/039-mdz-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/039-mdz-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 19750,
+      "sha256": "f2568539214f308b57e0794c04893a9cb98e6d2581d4684deb3a6be061e52845"
+    },
+    "trials/039-mdz-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "3201f2e60e8d18f58d5788bcb4ef4438fc5e3374643e1070137fcd34d7c317d3"
+    },
+    "trials/039-mdz-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3686,
+      "sha256": "32240304b99eedd20de4375bf19b7e3a4772b2a30800bbe21f306fbdf584fe19"
+    },
+    "trials/040-shared-entropy-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/040-shared-entropy-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19647,
+      "sha256": "33800fe267e42694e80b21c6b1a9ffdd6c6a65e3b97e98345686fba721ace365"
+    },
+    "trials/040-shared-entropy-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 249913,
+      "sha256": "044e40a6c6dca7b00eb9433f4a93690de7152664098138e6e0646fa994ff7b87"
+    },
+    "trials/040-shared-entropy-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 250238,
+      "sha256": "e0aff6fb219610fed862d0b2adfb1f3b3c44959d6fc02cd6d38cc0a0071efa28"
+    },
+    "trials/040-shared-entropy-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "ba349c6e1a05cdc42a2ca213452a71d8d7385a3dc07bfc720d4628c486dd86f9"
+    },
+    "trials/041-shared-entropy-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/041-shared-entropy-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 20043,
+      "sha256": "7c8dcc959b15ec0a829f22952e62d86e81c9692cac43647048007e677cd0a0d2"
+    },
+    "trials/041-shared-entropy-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3397,
+      "sha256": "7de8b49e7e40c366b2172f853be1c44d5bb218633fd607513f4be24563428207"
+    },
+    "trials/041-shared-entropy-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3722,
+      "sha256": "2064fd0b67ed5f366604fb7d740d6945bfadf6e38c1a89c8b9c152a95e68faa3"
+    },
+    "trials/042-shared-additive-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/042-shared-additive-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19650,
+      "sha256": "3fb5350a02eb4461093f61a589248fb95d3006de0fe049dbaf5875ba7fe4f987"
+    },
+    "trials/042-shared-additive-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 109246,
+      "sha256": "6510c30157c37d5a0b2e8e8f9cafe79a69c785a2dc926a5ef53a425ac9657e13"
+    },
+    "trials/042-shared-additive-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 109573,
+      "sha256": "115e5acd73795d58c818660bd83f40d4b3bc3ff81ef5cd9824e8c23ed12b5f2f"
+    },
+    "trials/042-shared-additive-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 168,
+      "sha256": "f335bb59b313e874f982f0ca8d06e42d622395b62b6aa59c5e49ebe430def523"
+    },
+    "trials/043-shared-additive-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/043-shared-additive-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 20047,
+      "sha256": "af654c5c70bab66a63712c7f162c863e65182aaf436a7c2aac414ba69b511580"
+    },
+    "trials/043-shared-additive-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3395,
+      "sha256": "57d660cc9ab3fb77af4381fdccf2b2afa8c50d9f21ae02243a5d03d942fae6a1"
+    },
+    "trials/043-shared-additive-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3722,
+      "sha256": "c03c1fb4d7bde9364350bc2f716eb0ea02725044d3a41386bd442befb259ef0c"
+    },
+    "trials/044-independent-dp-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/044-independent-dp-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19589,
+      "sha256": "10ba0b685adcbd754e9dd2f92090eb874a1b32c9c1e55835b3b96dab8da26bf0"
+    },
+    "trials/044-independent-dp-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 16621,
+      "sha256": "1b38479ac2e71b8a984f8279cbf10364279a37a36b68aac60c6740c3c07dd1ac"
+    },
+    "trials/044-independent-dp-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 16944,
+      "sha256": "98341e9197ca995cf149eae3df259127e7a7248cb384a6735f46addc98e30469"
+    },
+    "trials/044-independent-dp-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "267b63dcbc58369b48d0d96398de7a90f57c6efd6d62ecaf5dcc05b2d4fe1154"
+    },
+    "trials/045-independent-dp-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/045-independent-dp-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 19985,
+      "sha256": "5508e40676f6d72bdc1290569f0567bd098f91720431a2b83ec5304aef304313"
+    },
+    "trials/045-independent-dp-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "ca83cd643f3f0529015325e3af1909ef847130e7049454fcbabd02a25285c2a7"
+    },
+    "trials/045-independent-dp-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3709,
+      "sha256": "98b89f0c33393db825734f85249fd67bf870de79e9357ef34e3a51b87b2d7972"
+    },
+    "trials/046-independent-greedy-mremireh_BreakdanceReady-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/046-independent-greedy-mremireh_BreakdanceReady-0.0001-encode/request.json": {
+      "bytes": 19601,
+      "sha256": "83f73db23dccd7cd083d638cf7cc47ae16e7dedace34bda6d168fa000dba9b2e"
+    },
+    "trials/046-independent-greedy-mremireh_BreakdanceReady-0.0001-encode/result.json": {
+      "bytes": 16646,
+      "sha256": "1f22eb70c16573d3fa7487917c3fb5c793fc2b83cc08ea8c1c8571b28f050c7f"
+    },
+    "trials/046-independent-greedy-mremireh_BreakdanceReady-0.0001-encode/row.json": {
+      "bytes": 16979,
+      "sha256": "516e827e1858624e273dec3669f251bc341ec6c4fbbdc3f066ed2c90575d8e72"
+    },
+    "trials/046-independent-greedy-mremireh_BreakdanceReady-0.0001-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "1a8b19efe50b9a34c22f2507802ac2c8e61e6404932f399529bd0c09748aab20"
+    },
+    "trials/047-independent-greedy-mremireh_BreakdanceReady-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/047-independent-greedy-mremireh_BreakdanceReady-0.0001-decode/request.json": {
+      "bytes": 20001,
+      "sha256": "4aeba3b0240713b09885c3dba0514e53791133a8350fdfcb88eb68cd5a10e202"
+    },
+    "trials/047-independent-greedy-mremireh_BreakdanceReady-0.0001-decode/result.json": {
+      "bytes": 3382,
+      "sha256": "3b3a8b66365c0d58c56f4d07fab643ae884bc376301f6ce8a4cac56754be446a"
+    },
+    "trials/047-independent-greedy-mremireh_BreakdanceReady-0.0001-decode/row.json": {
+      "bytes": 3715,
+      "sha256": "2d726626db67753dca5555310f5c0e9bcca1103b1779f99218acfbe57022711b"
+    },
+    "trials/048-independent-greedy-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/048-independent-greedy-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19600,
+      "sha256": "22a3b048baa971ef9338d3e2455dfc922a0890c60faa52a2112c767640aae2a8"
+    },
+    "trials/048-independent-greedy-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 16543,
+      "sha256": "82fdd6d4ef2f411079d6210f2db6b617393cb4d5a726ad7cc5f39302cc1373c9"
+    },
+    "trials/048-independent-greedy-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 16875,
+      "sha256": "e3d9ccfd862f8a40f67ddaf7c6410774fd1323d59e2dc4b797866171aba64037"
+    },
+    "trials/048-independent-greedy-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "a24f797af22fb73d0a63dd1ab1e9244aa2f1c1fc0cb50533363f763c1865c696"
+    },
+    "trials/049-independent-greedy-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/049-independent-greedy-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 19999,
+      "sha256": "1de466ede57d2187fe0660d2d140062acbc8fb203c5a8eaa3f42424ba6b72573"
+    },
+    "trials/049-independent-greedy-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3401,
+      "sha256": "58499b6e1dff33c9fce71e9d872f67e5ca7aa2162e96766fd69ff3bb080b1209"
+    },
+    "trials/049-independent-greedy-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3733,
+      "sha256": "ebb79482d7dd608807391cb89156c1c00e4cf2e8b85402ec408fa2c013849d09"
+    },
+    "trials/050-selector-four-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/050-selector-four-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19566,
+      "sha256": "756fc83c0eb632135253767913a82764f1d673108bb2c8e67dfb87c39d35f848"
+    },
+    "trials/050-selector-four-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 15933,
+      "sha256": "f46ce079f0f0dc3db43af7e5f2c6999e729c7334561e8d19b27fb70b9bd0478e"
+    },
+    "trials/050-selector-four-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 16255,
+      "sha256": "c54f32e430bdbca3cabd66d7958a69a11449fd5694976ae42e2ee704ae848d0d"
+    },
+    "trials/050-selector-four-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "86b54547973ab11192faa71b81661a1149adc1e01ea13a64459526f2636514f3"
+    },
+    "trials/051-selector-four-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/051-selector-four-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 19960,
+      "sha256": "004b454e462eb674193e3fa66efba4b393ce6d4b4580c4c7358ed257e4578063"
+    },
+    "trials/051-selector-four-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "09d164ce3d56dd0f552b86ee2dfff56f52cea8def5f172eb54caf0be176b4000"
+    },
+    "trials/051-selector-four-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3707,
+      "sha256": "0da2610a959b8ca37be0b92b658ef509430e1fb378ba803edc52203ae455b15e"
+    },
+    "trials/052-mdz-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/052-mdz-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19365,
+      "sha256": "23762e665c2ebd03e745e10e6d986d4fef92ff88ae770c23073ba28a88845cd7"
+    },
+    "trials/052-mdz-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 7913,
+      "sha256": "f71986606f5a5a448fe577d4237bca6dfc205461886a18ed766ab101af5f7d29"
+    },
+    "trials/052-mdz-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 8213,
+      "sha256": "ce9c52866e1f32f8e1d0baaf4d698dd588c587e1d2539c24a2bb37acd1cc195b"
+    },
+    "trials/052-mdz-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "aba130162c0e0387f646272fae5ce430490c2f3bd7e5052cf17c490c89f84a81"
+    },
+    "trials/053-mdz-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/053-mdz-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 19749,
+      "sha256": "24443d1eff6523af297be5d136facede8702be05cb65ed5fe71c6d4fb0034289"
+    },
+    "trials/053-mdz-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3382,
+      "sha256": "f5fc4967b3fdbe070cf9a1813b169c7b5f445c10ae00b6831549a31a050f9228"
+    },
+    "trials/053-mdz-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3684,
+      "sha256": "bd9f3959766a7a95ed724b7e7379407af21ad5630cb07933e6f0b9868e21a80f"
+    },
+    "trials/054-shared-entropy-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/054-shared-entropy-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19646,
+      "sha256": "a2a22343f4fcf91f856ff0d318616779d814b61e2a2049e58e5b5ce97412f8da"
+    },
+    "trials/054-shared-entropy-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 249331,
+      "sha256": "090027a45feb69ed1c7c71996a816c59fc9184975b0169a60c332652e616fd54"
+    },
+    "trials/054-shared-entropy-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 249655,
+      "sha256": "6e9f61c29b9703548af50a6152a104d4b165f1491d47ec765859d02f2c88bf31"
+    },
+    "trials/054-shared-entropy-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "b3d35d2439c1090fd813ac33b3928e9c2b916b416ada19ff6466def7e5036941"
+    },
+    "trials/055-shared-entropy-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/055-shared-entropy-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 20041,
+      "sha256": "d8c649b5c49762cd47d25cbd314c0762afc8ed1ea8131e2c310847601f976a43"
+    },
+    "trials/055-shared-entropy-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "663a6a592e4b4fd8d53dc5cf00c13f1c4dae7693d27c5990a0e0563b3b5a0341"
+    },
+    "trials/055-shared-entropy-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3708,
+      "sha256": "d98c3e19a860dcae46a8d09aa0987ec4b56c145ed6123ae14928bed060254578"
+    },
+    "trials/056-shared-additive-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/056-shared-additive-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19649,
+      "sha256": "880460319e3648c5cac56805a46c3aa41f065528b23c8ba586d23e03fd30ec1e"
+    },
+    "trials/056-shared-additive-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 109224,
+      "sha256": "3ca6011bf6e3af195beebb8255dc19092a7f497416543d7d54cfae51139b3b2d"
+    },
+    "trials/056-shared-additive-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 109550,
+      "sha256": "12fcaf7cb9a5f4f86fa01c58a2a7477cdb8bbd3912a5a39fe61b91f91f7ca793"
+    },
+    "trials/056-shared-additive-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "814e801d779ff8d52f4afff0c42c003270c2ff1916e06aea5b4e23ad148cd42c"
+    },
+    "trials/057-shared-additive-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/057-shared-additive-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 20045,
+      "sha256": "f4f6a213e3598160d922f56365d228f29848ab52f3164721f37035431882f7a6"
+    },
+    "trials/057-shared-additive-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "d14a1670ce4a6173e21e67ab130fd1a6b50d240ee24f1ad2940d7664ef20c155"
+    },
+    "trials/057-shared-additive-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3711,
+      "sha256": "dc2f9a4b914bfcb28812450ef2fa9a4189c8f42421ae38973460524e8fc9a71c"
+    },
+    "trials/058-independent-dp-mremireh_BreakdanceReady-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/058-independent-dp-mremireh_BreakdanceReady-0.0005-encode/request.json": {
+      "bytes": 19588,
+      "sha256": "35f7b275af9f98a81a537c68993facf1cc3aaa2bc6f2c83805a6c373a8289ece"
+    },
+    "trials/058-independent-dp-mremireh_BreakdanceReady-0.0005-encode/result.json": {
+      "bytes": 16528,
+      "sha256": "21b670584d94ac304124e8934e1485ec289c3883ee8e59d3135c7ee46c3e2e17"
+    },
+    "trials/058-independent-dp-mremireh_BreakdanceReady-0.0005-encode/row.json": {
+      "bytes": 16850,
+      "sha256": "5b5b85e9e140b19a3089802db5d7dcb4b5a03c6a95c165c73fa0c91b1c773406"
+    },
+    "trials/058-independent-dp-mremireh_BreakdanceReady-0.0005-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "46bfcad9adf845967ac8f7d8572d45b2993b158c1109f655c9cec26c77b72535"
+    },
+    "trials/059-independent-dp-mremireh_BreakdanceReady-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/059-independent-dp-mremireh_BreakdanceReady-0.0005-decode/request.json": {
+      "bytes": 19983,
+      "sha256": "81bf4904ba52ed67491f9a70d694a521c71184437418989dc996a97bc135443b"
+    },
+    "trials/059-independent-dp-mremireh_BreakdanceReady-0.0005-decode/result.json": {
+      "bytes": 3381,
+      "sha256": "8407abd08a74fda4eb253a34973d14aa2af0f6a5723521af40190b5a8b5248f5"
+    },
+    "trials/059-independent-dp-mremireh_BreakdanceReady-0.0005-decode/row.json": {
+      "bytes": 3705,
+      "sha256": "767c28ced3dd9f7b0d6e2743fca805f08797f2f50e7ba3a922f854b158caded9"
+    },
+    "trials/060-independent-dp-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/060-independent-dp-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19586,
+      "sha256": "acaebebbd1f12db14b1e9f9e53a60d6e590101bb70d89e0e5a572176624d24c9"
+    },
+    "trials/060-independent-dp-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 16466,
+      "sha256": "94bbc9aa982c4cf08c218cf4ff21b7e5013ce5c3e69a253e622a1d24de23232c"
+    },
+    "trials/060-independent-dp-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 16786,
+      "sha256": "6869c5ac7610e3ac00ea486dc2c4aba3568970b4f1b6b80e5ede667fc87099b4"
+    },
+    "trials/060-independent-dp-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "410ae5e16382eda6503ee7658a97656134b82a361b73f72fba86a63045aa4ab2"
+    },
+    "trials/061-independent-dp-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/061-independent-dp-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 19980,
+      "sha256": "bb13a9bd4e557212cf3b5119b2744e6b166a5c17109b05c9fa5e60100091fa11"
+    },
+    "trials/061-independent-dp-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3378,
+      "sha256": "576e77c3884c3ca52ea0b8765165c74fe7384304e824fe4b2bbe271a167cc20b"
+    },
+    "trials/061-independent-dp-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3700,
+      "sha256": "b8f725b3ba2095e4d1a3d92c7c59e88f99b0ed5374d77b2906cd0cffdff59792"
+    },
+    "trials/062-independent-greedy-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/062-independent-greedy-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19598,
+      "sha256": "98bfee4955dcb5a715aaf60501b85322f6074b67a4722a64adef475dfe289ff3"
+    },
+    "trials/062-independent-greedy-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 16502,
+      "sha256": "d4635f9ab7bb33eecc3682697c3f26ab6ecbde605b362f23c256ed1263af6fe2"
+    },
+    "trials/062-independent-greedy-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 16830,
+      "sha256": "2b8bc0bc651d422c29f9c65be00bc5bf1d6353cb6506d53fbae9e10ce14937fd"
+    },
+    "trials/062-independent-greedy-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "f06e036cd2217adbe8963f292ad900a3a62901550496bca99fbebb187744227e"
+    },
+    "trials/063-independent-greedy-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/063-independent-greedy-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 19996,
+      "sha256": "6687f29f43202b7118cecf52d250df466e7c86b54c147cf6a649e864795b7780"
+    },
+    "trials/063-independent-greedy-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3378,
+      "sha256": "2ad78a6371c50e86e1e22b76ed7d6eb22baa60e96179d20ac6e7e9b7f35f076d"
+    },
+    "trials/063-independent-greedy-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3708,
+      "sha256": "0da04fc1e0d64c0c6d14ce6409a45fe0cc299309ce743c3c6df24e4570df7977"
+    },
+    "trials/064-selector-four-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/064-selector-four-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19564,
+      "sha256": "1ce1c10d5374d23214bb9f8b8db619b412bd1d5c419c8c4278b90d204a76c59c"
+    },
+    "trials/064-selector-four-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 15953,
+      "sha256": "7a5e321a0496192e5b53bb672fe8cb45ceb4efa5783f1e08778ab51d323fd3eb"
+    },
+    "trials/064-selector-four-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 16271,
+      "sha256": "e244962645d00a1ae403ec29ca025cbeaeea81cae333e6dcc9d3b3378786036a"
+    },
+    "trials/064-selector-four-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "0b03c8b5a1a8fefc8be0bbbccdda7e4a28e7e8b8ccef1a86d6a3e0538120e8dd"
+    },
+    "trials/065-selector-four-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/065-selector-four-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 19957,
+      "sha256": "03ac9b3811f714aed5a22bb62fa92369edf315fc025854dab9c7a569f5661f4f"
+    },
+    "trials/065-selector-four-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3396,
+      "sha256": "aef0e5386cc2b86426a16a5ac3f43eb2480092d5c3bc74da557450403f5d0e6a"
+    },
+    "trials/065-selector-four-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3716,
+      "sha256": "9fb5e3518ef8dc758de44fb1f7633de9d843ff28d276d2ae5f79a92fa085ff25"
+    },
+    "trials/066-mdz-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/066-mdz-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19363,
+      "sha256": "f01c1e676703a6ed6e8fecf3f1224f17366b109d38a22063483433d095f36c74"
+    },
+    "trials/066-mdz-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 7954,
+      "sha256": "1c48f5e86edb168551236667652c80cf897c5bfe7badb3b4be4fbb31678e2786"
+    },
+    "trials/066-mdz-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 8254,
+      "sha256": "01daa08014df118fa9db843014068c9f90b7ed94a458158e836fa9c8a3a32c8e"
+    },
+    "trials/066-mdz-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "2890f73cfe46f58347fb609d628aaa376385f5149f1a1b5896cefd85d64dba27"
+    },
+    "trials/067-mdz-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/067-mdz-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 19746,
+      "sha256": "2443eca5c1ad72844c8599423c9627534c6c01650a7bd8044913369a02648fce"
+    },
+    "trials/067-mdz-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3378,
+      "sha256": "fa6a002010b5f38591fbeed0d358c8ae8b8094d73be8fdcfba8a68bee9630d06"
+    },
+    "trials/067-mdz-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3678,
+      "sha256": "1bf3221f399f06218c7435a60919a7f942a062ddd89519298d2e3b279ad94e12"
+    },
+    "trials/068-shared-entropy-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/068-shared-entropy-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19644,
+      "sha256": "b0ca354f0fc180a400d5be6718f4f03157be2bfe251651381522750c8782babe"
+    },
+    "trials/068-shared-entropy-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 249224,
+      "sha256": "6248acee1e66ce0459f334148f50d0df86f81f3e0687c24ef50daba5c149b724"
+    },
+    "trials/068-shared-entropy-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 249544,
+      "sha256": "5f2067ea17d568de9aa33b2a0521a52499ff01bd8883d029eaf168010c2fd8b7"
+    },
+    "trials/068-shared-entropy-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "ca0255b0a028fa7a034090cb15502d077b448bb5e218c5c366bfa919b19a6aef"
+    },
+    "trials/069-shared-entropy-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/069-shared-entropy-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 20038,
+      "sha256": "17613b3da3b27de01400652e484650cf26d28b21c5e55622d1312d5163038fbe"
+    },
+    "trials/069-shared-entropy-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "dccab19843da2d85c2a16ae7b506a6d4ba1539036234b9798e9448c09d9a552f"
+    },
+    "trials/069-shared-entropy-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3707,
+      "sha256": "e64bdb1ec7b59b157b71a20f940ce97077a9f1ea587a7a441d85341b4cf918c7"
+    },
+    "trials/070-shared-additive-mremireh_BreakdanceReady-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/070-shared-additive-mremireh_BreakdanceReady-0.001-encode/request.json": {
+      "bytes": 19647,
+      "sha256": "609b656c9f73e62fa158674be3f7e6b20a34949b5c7a4c858e69d36ef84256a7"
+    },
+    "trials/070-shared-additive-mremireh_BreakdanceReady-0.001-encode/result.json": {
+      "bytes": 109150,
+      "sha256": "8e57ebe424faa25bf89b23b92a4458334dddae3f7c263aa2f751276276259274"
+    },
+    "trials/070-shared-additive-mremireh_BreakdanceReady-0.001-encode/row.json": {
+      "bytes": 109472,
+      "sha256": "d04178df268f9a4ee459f7eb3dd5ea4a4612c776535c36129b340c36502415d5"
+    },
+    "trials/070-shared-additive-mremireh_BreakdanceReady-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "9c7837608c7b7bbb72fbd81effebd5131f6cc4728200ff0c9b488b51a5ec4488"
+    },
+    "trials/071-shared-additive-mremireh_BreakdanceReady-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/071-shared-additive-mremireh_BreakdanceReady-0.001-decode/request.json": {
+      "bytes": 20042,
+      "sha256": "d87c06777f5f892eb110c10776cadf8d954f210b1a0561e6bb1fd79ca387b4a5"
+    },
+    "trials/071-shared-additive-mremireh_BreakdanceReady-0.001-decode/result.json": {
+      "bytes": 3389,
+      "sha256": "cfac40243bb9b47522e107f25be85d620cbbf3421ab7c3e50c58b2b2b91f8d64"
+    },
+    "trials/071-shared-additive-mremireh_BreakdanceReady-0.001-decode/row.json": {
+      "bytes": 3713,
+      "sha256": "64aca2004564e0ecccd4279896de4e28c92f1a775fb50b3902ef080d63ea441d"
+    },
+    "trials/072-shared-entropy-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/072-shared-entropy-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19655,
+      "sha256": "76532406cef9cabefafa3c54e7faab5c1341e5e0bafcc4fe7289010a6c0d74aa"
+    },
+    "trials/072-shared-entropy-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 259527,
+      "sha256": "c90fe51a7696c32cfd2dcb68e95e515224fcf2a36f6dc917c7178daa3891c828"
+    },
+    "trials/072-shared-entropy-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 259851,
+      "sha256": "05b8727303ae9d2c58a6a05772dd6c5c7a60199fde3fbe656d659764fe6f35c2"
+    },
+    "trials/072-shared-entropy-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "b7f32cd50ad87120ee6fac727a72b9682c2c70977b81ce004e1ead434e3d5a66"
+    },
+    "trials/073-shared-entropy-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/073-shared-entropy-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 20051,
+      "sha256": "e2c39833aef3ad96369df55b40b419bfd8626bd1444d1e69386e9b0054e05d40"
+    },
+    "trials/073-shared-entropy-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3403,
+      "sha256": "6f3be08945c17decfcdf87f241ea285265f5187a523f1a565bbd9215e8a62ec7"
+    },
+    "trials/073-shared-entropy-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3727,
+      "sha256": "96ba2a580a571ef124d259890399c32654d604b60fdbb5294931795003299db2"
+    },
+    "trials/074-mdz-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/074-mdz-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19374,
+      "sha256": "324f9146b9cbcab10470830a303b0125f21bd42e9a1da73702e7c8e6fa460993"
+    },
+    "trials/074-mdz-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 7975,
+      "sha256": "3c531856c0cf9a9d38074af583c9aa93bbdeb7826da861ae8e3ff002fa18ae13"
+    },
+    "trials/074-mdz-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 8275,
+      "sha256": "0d95b1536ec3672f642e0dc3d2f1708ffee4df5efcb65bc19acdd6de9922ba03"
+    },
+    "trials/074-mdz-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "7b1b41d3349dee3fa2b58518329a0178a5f27da8ac8a804561c34f72344247ab"
+    },
+    "trials/075-mdz-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/075-mdz-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 19759,
+      "sha256": "e5ac4ab4f0d1b8d04461db6599140b78c7c9e56250c5631fa9210c295dd59f12"
+    },
+    "trials/075-mdz-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3400,
+      "sha256": "8621157ca6660f321c0f742efb0c47d87d94a10a8f789fb619df61da22cfd1e3"
+    },
+    "trials/075-mdz-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3702,
+      "sha256": "7783f1d67273615a9f14ad8ee0e3d8a8bcac7b28cc61c2001c8c17499ce67a55"
+    },
+    "trials/076-selector-four-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/076-selector-four-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19575,
+      "sha256": "610fb05ec224371e86f7f0501b4a33e44d971a5f2f86efc136bda8157182a0a5"
+    },
+    "trials/076-selector-four-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 22680,
+      "sha256": "85b5f639fc76a0442e7452611867c6f1aff1bad2d9a5f1150e3935fad60e1589"
+    },
+    "trials/076-selector-four-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 23000,
+      "sha256": "a5641ce5c48d8868774090726fbef1b482a8bcf54324ee2b0a684a579108d684"
+    },
+    "trials/076-selector-four-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "fcb867fb90f2b4de1b9233ddacc28ff37eeb61bcac9877027166a5e747f9a1bc"
+    },
+    "trials/077-selector-four-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/077-selector-four-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 19970,
+      "sha256": "6933803002cd380f3b647b8add48bfe16da08b7e7ed83bf6cb4dfc3453174115"
+    },
+    "trials/077-selector-four-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3405,
+      "sha256": "d18f5ccf68d30d43dd5097726231ff90fbda12194ce83ee6c9093361437adeb3"
+    },
+    "trials/077-selector-four-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3725,
+      "sha256": "45d3770ded199e1d9fdebbf6ac338efc3937172fe0db6cf55f635c5f75098e3e"
+    },
+    "trials/078-independent-greedy-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/078-independent-greedy-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19609,
+      "sha256": "a624477d6ae5691f84fff76aa69a0f9ac29d300025e0e800727563636ef12da8"
+    },
+    "trials/078-independent-greedy-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 17150,
+      "sha256": "495076c0f26cc9d6dc36cfc0a3a2acb8ce43b228a9108d3f2dec248a7a6ad188"
+    },
+    "trials/078-independent-greedy-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 17480,
+      "sha256": "d2d747bf1f77f720c5e10ceacbd622451c57c9282e8e9242684bf0b09dd3a7ca"
+    },
+    "trials/078-independent-greedy-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "f22e6990fa30cdc82e91c258f6844729c46a6c406c1184cf96b008e71017945a"
+    },
+    "trials/079-independent-greedy-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/079-independent-greedy-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 20009,
+      "sha256": "bcfbe33b1d2b29554916d278cefe59df80e20af6f0f9a04cde252ab2724bce54"
+    },
+    "trials/079-independent-greedy-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3375,
+      "sha256": "7c708ac91eb41c265c9245b81888a02f0083fef413bd5d552b7e9553014690b2"
+    },
+    "trials/079-independent-greedy-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3707,
+      "sha256": "24bc2e4fcf3e0325c75667fb1b5f2f87483fdc00842663243d89e737ca10e647"
+    },
+    "trials/080-independent-dp-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/080-independent-dp-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19597,
+      "sha256": "5ed84aaf47ebcf3450362bdc64b42e2e49bde6a9e35e5171e5114db2e18b5b2f"
+    },
+    "trials/080-independent-dp-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 17155,
+      "sha256": "18d2780578b440fc52bd7b12adede5501c0a880a89a3ba3cc4f032c7679a696a"
+    },
+    "trials/080-independent-dp-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 17477,
+      "sha256": "5750c3148130d040cb6cf441fa52071f51838f3b4ddcf77f608c532a5139ea58"
+    },
+    "trials/080-independent-dp-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "ba9a3d01b3364153f94d577f087c93038a43337c2370c915c8a420f1f3d7c979"
+    },
+    "trials/081-independent-dp-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/081-independent-dp-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 19993,
+      "sha256": "6d401370300a35a0d17bc1aa4aac65c2b9989f5b9c6721b481101b267176d03a"
+    },
+    "trials/081-independent-dp-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3405,
+      "sha256": "1263f351f3f737ac74effda6b71a872e4d3c967afcf0098947c2b9bd7b60db8a"
+    },
+    "trials/081-independent-dp-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3727,
+      "sha256": "c1a9da489b0b13839384eb5b3c4eb83fb6b4509107e321fa36674a5edac4f8f1"
+    },
+    "trials/082-shared-additive-peasantgirl_ZombieBiting-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/082-shared-additive-peasantgirl_ZombieBiting-0.0001-encode/request.json": {
+      "bytes": 19658,
+      "sha256": "34ec6fa481fd50e68395900764f093604a94ebe80ff78d6ef608012883ff8e42"
+    },
+    "trials/082-shared-additive-peasantgirl_ZombieBiting-0.0001-encode/result.json": {
+      "bytes": 113640,
+      "sha256": "f1d3b1db87ca0a828e1adfcfa0638cb0b4f640cb78e79944e7331d82556a3ace"
+    },
+    "trials/082-shared-additive-peasantgirl_ZombieBiting-0.0001-encode/row.json": {
+      "bytes": 113966,
+      "sha256": "d676b8491da492d9e81c8b50732a08e89a5f6dc71d59e6fef45e39933ace7bad"
+    },
+    "trials/082-shared-additive-peasantgirl_ZombieBiting-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "662fc0e14ead4e4d027962cffb68368fd612ebfe48af2c711694f768ac90aea1"
+    },
+    "trials/083-shared-additive-peasantgirl_ZombieBiting-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/083-shared-additive-peasantgirl_ZombieBiting-0.0001-decode/request.json": {
+      "bytes": 20055,
+      "sha256": "473f5fe9cb081c6045fc8dbd43a4f638c7b4c58aa4b8db4ae7064b5cbb9f6939"
+    },
+    "trials/083-shared-additive-peasantgirl_ZombieBiting-0.0001-decode/result.json": {
+      "bytes": 3392,
+      "sha256": "d0e7652803d0fb4789a10677c4762cdeb6bd9a128bccdbbafbbafdefb0a85ac6"
+    },
+    "trials/083-shared-additive-peasantgirl_ZombieBiting-0.0001-decode/row.json": {
+      "bytes": 3718,
+      "sha256": "b76696c6f3e5f0c3af9edf6d0c86639b708285b490ca852b301d4e136c982b50"
+    },
+    "trials/084-mdz-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/084-mdz-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19374,
+      "sha256": "371cfc4c714d975865d10420ec03ca5e9bb888cc8bbdffe0cdf109ebf0952eb9"
+    },
+    "trials/084-mdz-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 7917,
+      "sha256": "cc844eac6a7a9417880dc9db4789be4132e7cd9dcb7d39a29cc709bda51b51f9"
+    },
+    "trials/084-mdz-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 8219,
+      "sha256": "1646c458ec408bd9d488ffbe71d924d27253921003ebd7a5ccd6f7418e7c2769"
+    },
+    "trials/084-mdz-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "9114fa22cafbd2b40b5b6be6a142fde9dfdc22d901a111daab97183f95f9287a"
+    },
+    "trials/085-mdz-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/085-mdz-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 19758,
+      "sha256": "f58d718df348dcd955cbe72f9568c586191b0cd0b7024053f25e9346e6889449"
+    },
+    "trials/085-mdz-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3380,
+      "sha256": "267a284da7580bd53b77813ec74c32e9dbc3005520e0cb986ef159b6608c63dc"
+    },
+    "trials/085-mdz-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3682,
+      "sha256": "0eb950ff1ab2dd3d65f2818baa0ed01267d002d5648314b3ed37a7d06e5e7286"
+    },
+    "trials/086-selector-four-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/086-selector-four-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19575,
+      "sha256": "1f06a0fb1bfdd5af15787d78c8f48d174ba077ab880666d4fdc9bec725a7d423"
+    },
+    "trials/086-selector-four-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 22647,
+      "sha256": "e0a019ca26931a60736201896cdd6f8c0ddb0b910c473296b41eb33aa3abc491"
+    },
+    "trials/086-selector-four-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 22967,
+      "sha256": "babc544f4ef0c8ef1d24ae8d67b17693b5f2564d23402b155fec5aadf70853d8"
+    },
+    "trials/086-selector-four-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "9d62edf23aa1efcea472cf11ea4cc676d73f6c645f097d5c352597c8c5149d33"
+    },
+    "trials/087-selector-four-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/087-selector-four-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 19969,
+      "sha256": "1aed401853843e70727b63b7c60e2463e88613a6b5e486a4e53a4502458fccb7"
+    },
+    "trials/087-selector-four-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3379,
+      "sha256": "acfbe0cca51472f760bd1afd253681cba5f6b6820a4453322319e9b68a01af37"
+    },
+    "trials/087-selector-four-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3701,
+      "sha256": "58e21219e894400dfbcb7db7ae7f569b6cfbf6ece1c24d13a47f79c62221f958"
+    },
+    "trials/088-independent-greedy-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/088-independent-greedy-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19609,
+      "sha256": "6d2b1b5e99bd4b5c6d658a7e5d30277074d18bafa2f54f3708c7db4ff288a02f"
+    },
+    "trials/088-independent-greedy-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 17146,
+      "sha256": "362288c262df0e9e89a537887129dec4d2d0c371a24117953bb96ebe0c8014ea"
+    },
+    "trials/088-independent-greedy-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 17476,
+      "sha256": "bc882081a898184be39b3a77dd5f5e707e9a318aaaf09b0cbef8b5e1702c26f0"
+    },
+    "trials/088-independent-greedy-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "460e48a472efc115e04da4b3fcc538aabe042bac31a87d0b5f8b46b2ebd6adf2"
+    },
+    "trials/089-independent-greedy-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/089-independent-greedy-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 20009,
+      "sha256": "6b96fae686a03ead3b362e518438d691622119295e2ff64849c11259f883b0b4"
+    },
+    "trials/089-independent-greedy-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "2c2cddfbec7be853754f3d537258a08be6c5d6db61f02b25245a1cb899ab926e"
+    },
+    "trials/089-independent-greedy-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3713,
+      "sha256": "c6823f9c78778baad3e4eef7b0f07c3631f9f1a2174836fd6495d6e47ce24a91"
+    },
+    "trials/090-independent-dp-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/090-independent-dp-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19597,
+      "sha256": "f0c8d96b63ad4604720de84b7203e393fa9683b0270ecefaa04e9c48efe9f890"
+    },
+    "trials/090-independent-dp-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 17152,
+      "sha256": "d1b388fc96446c34cbea1457c77edf7f59847cbdcf21b2e2b5df1df05e9a4ac5"
+    },
+    "trials/090-independent-dp-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 17474,
+      "sha256": "02e8acb2417727026cccf499f6c6aa91b35c9b6580816f2af4d69ee5be07e0f9"
+    },
+    "trials/090-independent-dp-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "2884f0ffdc1ac63aaaf74a4bdc40c1979c2c7e80768390e37f90a6ce502ae76f"
+    },
+    "trials/091-independent-dp-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/091-independent-dp-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 19993,
+      "sha256": "1da2e4de5634eb00301d1a2e211be93cad09fba5f4f0f5d5997248313f01a141"
+    },
+    "trials/091-independent-dp-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "93bd10def01d80081b43150791707a856f169d28dca84388f25d9d0013882756"
+    },
+    "trials/091-independent-dp-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3708,
+      "sha256": "1e80fe5080e537e367cf76597e6b73f29e61e45eac33331ead4ea8674f966021"
+    },
+    "trials/092-shared-additive-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/092-shared-additive-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19658,
+      "sha256": "629d205c3388e6e1d605e889fdecb0e1734114b1ad39b42c60ef77baa62284a5"
+    },
+    "trials/092-shared-additive-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 113606,
+      "sha256": "e9db0bacfa426b89984047adf8452fb216e8aa285d10a28d81d6c4360ce139a5"
+    },
+    "trials/092-shared-additive-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 113930,
+      "sha256": "1ce61cd1f8d6894b4ec305d3a6a2a7a16e4ed3289171a7eec21164c3f7e769be"
+    },
+    "trials/092-shared-additive-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "dd568a0fed47bc754ba4f0f07aa743b23eed0a45e032d3922b29310528ceb8b4"
+    },
+    "trials/093-shared-additive-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/093-shared-additive-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 20055,
+      "sha256": "2c7941ad41dffc646d783913652fcebc547768679a4cbc710ed226d16004cdce"
+    },
+    "trials/093-shared-additive-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "e2e32b2bc4bbb3b3ceb6bda8273c2a99cf0215b8014c21fbe445a82dab1ee842"
+    },
+    "trials/093-shared-additive-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3709,
+      "sha256": "59f96371d8d98b2c262b83dfb13baa0fd5f74a0b4b1999036e1218e6f22f697e"
+    },
+    "trials/094-shared-entropy-peasantgirl_ZombieBiting-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/094-shared-entropy-peasantgirl_ZombieBiting-0.0005-encode/request.json": {
+      "bytes": 19655,
+      "sha256": "5949536d527c775629dce938b9adb25946732e5617619516ec2313e440107562"
+    },
+    "trials/094-shared-entropy-peasantgirl_ZombieBiting-0.0005-encode/result.json": {
+      "bytes": 259512,
+      "sha256": "e886529c7edbec417139c045a7fdd5ffcad6aca1def31d820f1490fde04ecf1d"
+    },
+    "trials/094-shared-entropy-peasantgirl_ZombieBiting-0.0005-encode/row.json": {
+      "bytes": 259834,
+      "sha256": "0c1889feef2342cae4e8aa7d8f9655ff928f375ea49eff74ef80dd3435d3a5b6"
+    },
+    "trials/094-shared-entropy-peasantgirl_ZombieBiting-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "d7011fa92e062f67ab85b2ab1cfd84660c0fc88b0fc9099c40dce1cb09f81ef8"
+    },
+    "trials/095-shared-entropy-peasantgirl_ZombieBiting-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/095-shared-entropy-peasantgirl_ZombieBiting-0.0005-decode/request.json": {
+      "bytes": 20051,
+      "sha256": "7b808d11c91472fcb923233ec03251b64a698dac2f92959ab048100dc83cfbbb"
+    },
+    "trials/095-shared-entropy-peasantgirl_ZombieBiting-0.0005-decode/result.json": {
+      "bytes": 3399,
+      "sha256": "351cd422fc082850cbc749e29c7ac7de65c04b2a0d68f84db5784082edfff430"
+    },
+    "trials/095-shared-entropy-peasantgirl_ZombieBiting-0.0005-decode/row.json": {
+      "bytes": 3723,
+      "sha256": "e71cac79ce3206f8393f79174c1e0e6cd5b1cfed280856ce9d45ed42f34b8c4d"
+    },
+    "trials/096-selector-four-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/096-selector-four-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19573,
+      "sha256": "872da16af268e5f2b9c924f87c20ff5a5e02d92c3752d39301b0411eca8b5005"
+    },
+    "trials/096-selector-four-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 22668,
+      "sha256": "cf1a370605ed5903e7de5a3d51f8d3cf02b6e1b972a44f4e813d0ff49effbe6a"
+    },
+    "trials/096-selector-four-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 22986,
+      "sha256": "a2b0654221650c060cedd03769acd1d7dc387660a5bbf108ba5712611805b777"
+    },
+    "trials/096-selector-four-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "c186bd5704174f56032ed16927e3bc94195d884a772105c9c357e8991b7b2a59"
+    },
+    "trials/097-selector-four-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/097-selector-four-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 19966,
+      "sha256": "2c6c9593150b2d322380473cb141d4b5e03bce9357c0a5590f202f57c80647f9"
+    },
+    "trials/097-selector-four-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3399,
+      "sha256": "95aa59b01dab909d33dc78e80264d5b895ef302ac42cc6158a994951731cf495"
+    },
+    "trials/097-selector-four-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3719,
+      "sha256": "ebc7de5522559901ddcbdc3d239215ebfc8a4db8af600c72c31d1375ed955945"
+    },
+    "trials/098-independent-greedy-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/098-independent-greedy-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19607,
+      "sha256": "003914afa818ce50d9acdc13ac725ff9e5cb5e59cfd3c560a93b836fa487a21f"
+    },
+    "trials/098-independent-greedy-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 17159,
+      "sha256": "e306d8517305d19dc934e40043fa0c440e5f67f0b99c8552e5bc13a3a7298c65"
+    },
+    "trials/098-independent-greedy-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 17489,
+      "sha256": "a2585fd974aaf3e6da4d5e91a264f37c9b163c7e0e64c067486e9c9b3e5e0456"
+    },
+    "trials/098-independent-greedy-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "0cbf6009324daa2dd2dd334a98d663f448018b223586679c3565e9795584e2c5"
+    },
+    "trials/099-independent-greedy-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/099-independent-greedy-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 20006,
+      "sha256": "fe4967e78060eb814cac344058dec4518b3a81aa03ed5a0137554422d86ff323"
+    },
+    "trials/099-independent-greedy-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "ce5bc29eafcec5b719882101b2c0c09803f52d52ac09c3cd328df07dfd7907ea"
+    },
+    "trials/099-independent-greedy-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3715,
+      "sha256": "5a59f72d13a440de6a4b8707aea68369ee3d4077d359334de22611c6d376f4bc"
+    },
+    "trials/100-independent-dp-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/100-independent-dp-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19595,
+      "sha256": "8124c15a120438a53b149fba91f04b1773f9d8343da94335d42a89cd6ec79a9f"
+    },
+    "trials/100-independent-dp-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 17140,
+      "sha256": "07f3b1f8e33ebbbeab017ecea77d12427c1a8727d874ae9d209b486021103f72"
+    },
+    "trials/100-independent-dp-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 17460,
+      "sha256": "df34e872ad4c0f7d7a09740ad7a868a26017a9557779cbc1f5dc1b8c2500ce39"
+    },
+    "trials/100-independent-dp-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "764729e1be61c3e82a2a069fbb3103896240fa74d09d8bc2dd01fd40fb153310"
+    },
+    "trials/101-independent-dp-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/101-independent-dp-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 19990,
+      "sha256": "5f16a0d99b413607eb75440d4fc3bacb542c0e696c236ca98d89ab87dca15d9b"
+    },
+    "trials/101-independent-dp-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3398,
+      "sha256": "88c2ddd402c8444283258f1b601459f97560cf6c1e4e825dbd39f11fd80ec4f0"
+    },
+    "trials/101-independent-dp-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3720,
+      "sha256": "976508527660b34c6922214e2e77e5105d8017912382d5005ed7586d8fe1ea91"
+    },
+    "trials/102-shared-additive-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/102-shared-additive-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19656,
+      "sha256": "c11f8d05a3cfc662269e5eb0d57a495d880fcc61f557af5883871aab736e7df6"
+    },
+    "trials/102-shared-additive-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 113627,
+      "sha256": "dd3cddb840bd502bcdf0b294aa5b2c4cee3edda916de01ca71739a3959ebc809"
+    },
+    "trials/102-shared-additive-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 113951,
+      "sha256": "3b80d65a551f55656f667c1389eb43a88d49c3b4dc7c4765d62a4c3c990c59cd"
+    },
+    "trials/102-shared-additive-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "639a76e33c41fbeb455b1bafb19180db7b8ba019ff99b4dfd38c94c35b2710e9"
+    },
+    "trials/103-shared-additive-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/103-shared-additive-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 20052,
+      "sha256": "db98fba8c22b1660235d65ef7832b39eb55d3222087087a8eaec2908d769573c"
+    },
+    "trials/103-shared-additive-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3405,
+      "sha256": "ca38ac8070086b6503868393fc757466bb62d132e8d62c3d4512e73d2310efd9"
+    },
+    "trials/103-shared-additive-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3729,
+      "sha256": "c30ce71e96f56faf5c74efd96470261d699b84e865b89cafefc174edfe56e5a3"
+    },
+    "trials/104-shared-entropy-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/104-shared-entropy-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19653,
+      "sha256": "446adb8811259e4c163e9aa8b7a29083371b57e156f1e01e34a41e776e1e579a"
+    },
+    "trials/104-shared-entropy-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 259534,
+      "sha256": "581dd59a5e9413b7f637e4e0938b0c7796a8184b2b50d9b8c7dc1cde047086d5"
+    },
+    "trials/104-shared-entropy-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 259856,
+      "sha256": "ca44881f06b7fa39d39dfafd3f9727df0c13ceeec64984f2773371f1553c5755"
+    },
+    "trials/104-shared-entropy-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "0c1137c9ad93da6c1387199238d526a9cd742f6879eda667b28e4878f7e2d764"
+    },
+    "trials/105-shared-entropy-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/105-shared-entropy-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 20048,
+      "sha256": "d93c788478d511ce1c65370c31437ed5fb2f06a4a6e90df8daf74600453d1c06"
+    },
+    "trials/105-shared-entropy-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "fce3ad29b97de2131caf7823398f89846568b85414ecbd2ad5e81c53f45108b5"
+    },
+    "trials/105-shared-entropy-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3706,
+      "sha256": "6e24152ab3dba6cde01300695766c51d7dff99c2c3afb3b6e830153115a135eb"
+    },
+    "trials/106-mdz-peasantgirl_ZombieBiting-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/106-mdz-peasantgirl_ZombieBiting-0.001-encode/request.json": {
+      "bytes": 19372,
+      "sha256": "b35fb6d5ed446f63dc30153e6cd74b9c01f1224111261937c6c11cd71677d885"
+    },
+    "trials/106-mdz-peasantgirl_ZombieBiting-0.001-encode/result.json": {
+      "bytes": 7922,
+      "sha256": "4b42d0b69978a4882aaf68e9fbc3910ae628d9ed0dc929d625d601b8959035fe"
+    },
+    "trials/106-mdz-peasantgirl_ZombieBiting-0.001-encode/row.json": {
+      "bytes": 8220,
+      "sha256": "faa936323104ea3965102789fb21aede69d504f721de5ef6c59f31c236fd88ae"
+    },
+    "trials/106-mdz-peasantgirl_ZombieBiting-0.001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "7d8537fd88739ada67744742f859630871f5ce0f53e0f5652103325af89f62e7"
+    },
+    "trials/107-mdz-peasantgirl_ZombieBiting-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/107-mdz-peasantgirl_ZombieBiting-0.001-decode/request.json": {
+      "bytes": 19755,
+      "sha256": "5c97d7a4a60726e1da8d1fb6b16f51cb4e9df864d6ff40be0b4c5288b32f5a40"
+    },
+    "trials/107-mdz-peasantgirl_ZombieBiting-0.001-decode/result.json": {
+      "bytes": 3380,
+      "sha256": "d79978b7a391019e59141ae4f02502bffa4a074e552fd25d7e8d2da66cb392e1"
+    },
+    "trials/107-mdz-peasantgirl_ZombieBiting-0.001-decode/row.json": {
+      "bytes": 3680,
+      "sha256": "bd421602e358c0e375bb147e0693464c8d462861f36c6de22d4d840c335243c3"
+    },
+    "trials/108-shared-additive-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/108-shared-additive-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19653,
+      "sha256": "f2d210118294c959d51cd1362c7696e51626a4268c61ae09cc4b0ac78f7fb986"
+    },
+    "trials/108-shared-additive-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 104203,
+      "sha256": "1423099ac2dd408c0124124077fafc699b86c91a9bfa5d83f3e85537d968f632"
+    },
+    "trials/108-shared-additive-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 104530,
+      "sha256": "e0037936da737a90909535375c7d0f8aae66bbf85bf5dc1ee3623f1997611749"
+    },
+    "trials/108-shared-additive-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "0e95a61e1ce1ace0942e8f0ebb900835739ed91640c9848f71dbb5c070c7f95f"
+    },
+    "trials/109-shared-additive-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/109-shared-additive-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 20049,
+      "sha256": "befe5d5d525358f6c6f378047bc4e88ced3ed5d0687d8928abfff8b024c3cd39"
+    },
+    "trials/109-shared-additive-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3407,
+      "sha256": "8f27fe0fb5ceedb068d6b84d3d247bb2557e9ea88e6d143772e71607d5af7a99"
+    },
+    "trials/109-shared-additive-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3732,
+      "sha256": "26735f75d4ee738940c523ed575a0672054597fce1f0a0e48ca6391d34e95482"
+    },
+    "trials/110-independent-dp-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/110-independent-dp-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19592,
+      "sha256": "d4a7fd71fd786d1cf129c00331daea6d3c54a5bc29e73a0bd2f7545b2cd6482a"
+    },
+    "trials/110-independent-dp-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 15996,
+      "sha256": "7db6cc173dc58be20dfa4afd7c08d169ef10947e35e26ff1a941fe55413a6a91"
+    },
+    "trials/110-independent-dp-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 16321,
+      "sha256": "30a64f7417246d9fda2840c2690a593e1a69a662e7c3bfdd01009ef4157959d2"
+    },
+    "trials/110-independent-dp-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "43efe9571ee754a04e7669b9d0d7d1f15ecc37aedb562eda4f65b49cb0d5aeda"
+    },
+    "trials/111-independent-dp-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/111-independent-dp-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 19987,
+      "sha256": "1ecb5f68f44d389a069df81449bee01d300a4c54cb831bdfb5e5f89e1e2fd0d7"
+    },
+    "trials/111-independent-dp-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3378,
+      "sha256": "3fab8bfb6da4da66b0a6af1bd61c82a48693688d0bbd90295e821c3d03005f28"
+    },
+    "trials/111-independent-dp-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3703,
+      "sha256": "b28338a6b76327caf8171ae0479dea4bf07bc14d1253d395da4625fe0ecaf4e9"
+    },
+    "trials/112-independent-greedy-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/112-independent-greedy-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19604,
+      "sha256": "60172b4a92c7676c54ad8916af1453da3d2877529cbb2ccb3ba47042d1c88c91"
+    },
+    "trials/112-independent-greedy-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 16028,
+      "sha256": "fb71aab7f33032b410a74e52eb8de6ac65fd86444491f46abd37382c60aeb2da"
+    },
+    "trials/112-independent-greedy-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 16361,
+      "sha256": "25def474ab9b239fb2aa7bb9cdf4f649c8f004a968640b59659e7e902710c5e6"
+    },
+    "trials/112-independent-greedy-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 168,
+      "sha256": "e740f3d0bba5d9196da39197013ff4c4e1c0747996b1d4edffdbc01f8c215306"
+    },
+    "trials/113-independent-greedy-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/113-independent-greedy-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 20003,
+      "sha256": "a298c7422eb05a78a386d35d2ca9ea47ff29bd553be25bb2ef91245cec6db5b5"
+    },
+    "trials/113-independent-greedy-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3403,
+      "sha256": "7d411f976654856b66162a19a37e0f6b017cd9417fcb12983f5a869b10cf9efc"
+    },
+    "trials/113-independent-greedy-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3734,
+      "sha256": "e9ceaa5c2d4631c0e9a8aeb17e7a6820fa3b03418db2f676cec0fae2a247876a"
+    },
+    "trials/114-selector-four-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/114-selector-four-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19570,
+      "sha256": "49621ebbe021afe26923b560d970c2f5e5d22efa9e479e6491708b4180b25f52"
+    },
+    "trials/114-selector-four-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 22623,
+      "sha256": "ce517d6d7b72a83cf5d1075e40e47a0c8c1b5c7cf3f871ab80bff36f01891631"
+    },
+    "trials/114-selector-four-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 22946,
+      "sha256": "d5f2381d0b10385346d81bdf01801256c4f7df1e5d7e7351936551f88f415727"
+    },
+    "trials/114-selector-four-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "57e71c1a467557957615efd3bb7af47c9a69af8209a6e44e4873c90e87a2eb65"
+    },
+    "trials/115-selector-four-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/115-selector-four-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 19964,
+      "sha256": "8594a4702837edd29a850748eb452c82a920879b81a72ba1af1ee832bf79bedf"
+    },
+    "trials/115-selector-four-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3402,
+      "sha256": "3afb3a7019af1b9db389105ece274eee42b4b2564344c179be62f590634c8633"
+    },
+    "trials/115-selector-four-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3723,
+      "sha256": "acb4f58d2f378fb528620f7379bb07e24f5685a8d1a936fd655bbf1a5dd04bd1"
+    },
+    "trials/116-mdz-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/116-mdz-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19369,
+      "sha256": "498ece6562da2856a333f40f873ebfb2e0e80ba05860acd0e6d51166b44776f0"
+    },
+    "trials/116-mdz-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 7913,
+      "sha256": "153e05d03726b718dc207750832f36238af8d43d314dedf2d45e2b8c91ccd44c"
+    },
+    "trials/116-mdz-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 8216,
+      "sha256": "c65ff595942c1890a167091800b93ef352aea1179254d3f0b85782827725e0c1"
+    },
+    "trials/116-mdz-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "79dbc3ff6b675f534f83d2552178d8d5e1aaec3b88b2aad5e80642912d053eab"
+    },
+    "trials/117-mdz-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/117-mdz-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 19753,
+      "sha256": "e8429953b6cc3418ed8c5e0125d150836ce28d186666553d1d3b40e2a93c419a"
+    },
+    "trials/117-mdz-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3381,
+      "sha256": "c93007c49dc391d0dcc48f9aefd6173f0ef3d6e5686de852fac2167774fdfe86"
+    },
+    "trials/117-mdz-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3682,
+      "sha256": "d2156cdff6df44b5c6dedf96d342f35fecab31b55d66049ae8469d8158235926"
+    },
+    "trials/118-shared-entropy-peasantman_CrouchToStand-0.0001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/118-shared-entropy-peasantman_CrouchToStand-0.0001-encode/request.json": {
+      "bytes": 19650,
+      "sha256": "33599bc5744bf5612b9e699859485f9911d458852220d8cd394a0e9612d90eea"
+    },
+    "trials/118-shared-entropy-peasantman_CrouchToStand-0.0001-encode/result.json": {
+      "bytes": 237740,
+      "sha256": "e63d0285a93144196f79543d63edd9a0a67bf3a285c4dee2b6be307bb5c89079"
+    },
+    "trials/118-shared-entropy-peasantman_CrouchToStand-0.0001-encode/row.json": {
+      "bytes": 238063,
+      "sha256": "dd808d5d9e4f2f81413f62a15cd71cd3157bd6ebed532230c4a21a3b7700fc91"
+    },
+    "trials/118-shared-entropy-peasantman_CrouchToStand-0.0001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "6bf99c6cb698f2789f31592b98326aeed72c024796cefd5d0c5c3a1c95a1adff"
+    },
+    "trials/119-shared-entropy-peasantman_CrouchToStand-0.0001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/119-shared-entropy-peasantman_CrouchToStand-0.0001-decode/request.json": {
+      "bytes": 20045,
+      "sha256": "daeaf09b5822dbb5b7d48ad376e27337341b0af2ebd2a600d64ee0cd043110f7"
+    },
+    "trials/119-shared-entropy-peasantman_CrouchToStand-0.0001-decode/result.json": {
+      "bytes": 3385,
+      "sha256": "e1f873633620090fe254f96c06a82e7161cae235107b4bc921a0ec9742810e23"
+    },
+    "trials/119-shared-entropy-peasantman_CrouchToStand-0.0001-decode/row.json": {
+      "bytes": 3710,
+      "sha256": "5a31940992caa85199509c59cefba0256309b9969e1b929699bd62b80093226f"
+    },
+    "trials/120-shared-entropy-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/120-shared-entropy-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19648,
+      "sha256": "e775f44ca06bb0603f6edb752cd219b177c2a58f79ff2b0b3c935fb84b002a91"
+    },
+    "trials/120-shared-entropy-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 236515,
+      "sha256": "5c8b92f736ccebc83e89b1000c13687eff1ed2737cb48fd7e7c38fd00f4cf79a"
+    },
+    "trials/120-shared-entropy-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 236838,
+      "sha256": "1cca748172f2c29ea12e9037755a9b0bbbbbae748eb943392ab8049afc5a0c47"
+    },
+    "trials/120-shared-entropy-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "523af40b6833ca1bf66625219b53952abdf518517d5dc4fde6216704eb6726f9"
+    },
+    "trials/121-shared-entropy-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/121-shared-entropy-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 20043,
+      "sha256": "687fcb8a72a1e40ab70f19778b4d644e8e721b7c1f56060e01cc78d5e55b8b59"
+    },
+    "trials/121-shared-entropy-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3394,
+      "sha256": "f8f1c2a3ec974a3e49d38cf44102cae6479b92432e8ddc632ded9cc6c17f9e59"
+    },
+    "trials/121-shared-entropy-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3717,
+      "sha256": "f125b7bb0949a75bb6e0fc05abfafbce7220c31c02a5a1568fe3c2d75d2304bf"
+    },
+    "trials/122-shared-additive-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/122-shared-additive-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19651,
+      "sha256": "4c26c7b121dae4fc1e5e042af0f3bf6f7167c85f7fd095c7872a511b42e13028"
+    },
+    "trials/122-shared-additive-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 103945,
+      "sha256": "7af0ee794788b4d2b2f5d517196166eb6531a90bc45c9c2b622d0ee925fdf454"
+    },
+    "trials/122-shared-additive-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 104270,
+      "sha256": "7a3b2ff73b114414e997c87d3c5ae5703e6eec23495342a67ee6e5eaa58cedc4"
+    },
+    "trials/122-shared-additive-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "f3c1658a3a20067baae601198458b17b8bba80ade6babd11d3228d038f776534"
+    },
+    "trials/123-shared-additive-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/123-shared-additive-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 20047,
+      "sha256": "38772ee3f995d9b1ce64fc9bc0cffdf9f1a5875fb8e6f9448ff40265f55b1b05"
+    },
+    "trials/123-shared-additive-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3388,
+      "sha256": "7c2cbbacd1a68616101a8c3ec8a447152acdeeb03db088840eb8047687317cca"
+    },
+    "trials/123-shared-additive-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3713,
+      "sha256": "8def44a45b52e9b7371e7332b809357e259b2e1f339922c57e451555a2232e31"
+    },
+    "trials/124-independent-dp-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/124-independent-dp-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19590,
+      "sha256": "778cc92262e9738baf243d22876ffba1e22f56c07caf220282b48f8bce1538cd"
+    },
+    "trials/124-independent-dp-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 15868,
+      "sha256": "b6aed560da9e7b343f8ad3fe4d101a0e0022d6b827c84a05987c16bf8deaf391"
+    },
+    "trials/124-independent-dp-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 16191,
+      "sha256": "a7fb5f7a3ab0ae5c45d0034fa961149eaa2f2f2e8ffaa27a8977277740ab1461"
+    },
+    "trials/124-independent-dp-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "22fc9cc9ef5d181e538d10a23ae0647a6e1261493b56715032bb112e962cf3bb"
+    },
+    "trials/125-independent-dp-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/125-independent-dp-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 19985,
+      "sha256": "ad64b46e68e2a9c5c894e28102ee6f3c79262c1f2529d32f23c5e96c4df78689"
+    },
+    "trials/125-independent-dp-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "a6360e6f2a4fe39c5d0ed38d24a3dbeba36ea1a9330e8651f208054767f75e3a"
+    },
+    "trials/125-independent-dp-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3707,
+      "sha256": "e4fa2b2241b22bfab82c6ba54c0b2f08fbcd07556fe6a281d645279280755c6d"
+    },
+    "trials/126-independent-greedy-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/126-independent-greedy-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19602,
+      "sha256": "2d40ab6ea5e8188415b6857fc86e58cdc98a7d21c13615fa1e0c28ea1684a7bc"
+    },
+    "trials/126-independent-greedy-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 15886,
+      "sha256": "3fdd8fe82e838826db6e928ee916f79fd4462f34d95d1c095ae633cf0316abd8"
+    },
+    "trials/126-independent-greedy-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 16217,
+      "sha256": "da1f57126822e26a982b11737f0433d03105d4faf260c1854df045d7b35fbc49"
+    },
+    "trials/126-independent-greedy-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 180,
+      "sha256": "d007a0af13023e670f32b25c2f25076bed0478917c6a575a5c902a1f4a96b17a"
+    },
+    "trials/127-independent-greedy-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/127-independent-greedy-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 20001,
+      "sha256": "e9e4dccd32801505bfca1e26b4c510b89aeb702d43af9c441f1a4c74f83feac8"
+    },
+    "trials/127-independent-greedy-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3380,
+      "sha256": "a4bdf3528bcc4ef4bfafc5cc363aae8e29ae52ba6c80770b261494ac2236c589"
+    },
+    "trials/127-independent-greedy-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3711,
+      "sha256": "105bc3036efcce2eb65c824a5919284d5454d739c3c5ba5137a19f55ad860b58"
+    },
+    "trials/128-selector-four-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/128-selector-four-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19568,
+      "sha256": "cba35601976772b9db9898c21814162d38757b93cce1800c288af1bd91bde36a"
+    },
+    "trials/128-selector-four-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 15932,
+      "sha256": "3c736040b257a6dce1baf9727b31b41632fabf408936c8bb5b352026818e2a30"
+    },
+    "trials/128-selector-four-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 16251,
+      "sha256": "67e55b5abd55aee172853e9811be7e3e85382bb7dc7b2ffd0dcb9b9eeac8ea7a"
+    },
+    "trials/128-selector-four-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "1500c5c29f2eec5a17e3c9ac7233021c5b20d92c4ea93f6733fedf44894963ac"
+    },
+    "trials/129-selector-four-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/129-selector-four-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 19962,
+      "sha256": "96d74a9daab9c7237e866bd41759968322e038169dd0cab037cd28600cfe50b5"
+    },
+    "trials/129-selector-four-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3383,
+      "sha256": "2bb73e3e3328e56f119d660baeb0cc3783d5740564f1bde8e22298e5ef5c90d0"
+    },
+    "trials/129-selector-four-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3704,
+      "sha256": "b772c406b78e0ac93ef46c00254d92b1d95ec1294a603f55ca94ffaa64a08f97"
+    },
+    "trials/130-mdz-peasantman_CrouchToStand-0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/130-mdz-peasantman_CrouchToStand-0.0005-encode/request.json": {
+      "bytes": 19367,
+      "sha256": "1dc887b9e76d6b3c6487f8455a0b64a244cf7af98dd2605f8a72bfe4b7756548"
+    },
+    "trials/130-mdz-peasantman_CrouchToStand-0.0005-encode/result.json": {
+      "bytes": 7922,
+      "sha256": "b47aead02957ce05781d1eeab2a304b2dc8a489d99ca6d466385f155513ac2c3"
+    },
+    "trials/130-mdz-peasantman_CrouchToStand-0.0005-encode/row.json": {
+      "bytes": 8223,
+      "sha256": "09fb85c6e6d1ea930731809856b8a1ca1ef870ffa7bc41018f9d1bfdffb162a9"
+    },
+    "trials/130-mdz-peasantman_CrouchToStand-0.0005-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "8d392b0561195e9621ac2c9ed3dfdca31b242b2967b232aeae4caa4842a25763"
+    },
+    "trials/131-mdz-peasantman_CrouchToStand-0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/131-mdz-peasantman_CrouchToStand-0.0005-decode/request.json": {
+      "bytes": 19751,
+      "sha256": "c84cdc454108dcea46ef9a51c866638fbccc5ee40c349dd86623b87f3d02142e"
+    },
+    "trials/131-mdz-peasantman_CrouchToStand-0.0005-decode/result.json": {
+      "bytes": 3384,
+      "sha256": "e7f451b9c569da761273b8c6e79c46f9eb9cc7c991a3db855c8ed0981c01610c"
+    },
+    "trials/131-mdz-peasantman_CrouchToStand-0.0005-decode/row.json": {
+      "bytes": 3685,
+      "sha256": "292ab547a405d3bbef14eaaf9ba12aa2b9054b211993873dc4b30f17709f6018"
+    },
+    "trials/132-mdz-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/132-mdz-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19365,
+      "sha256": "e14d558ae229404cf484c509c889a172d77bf16a408476783ac27b5d6aa9df44"
+    },
+    "trials/132-mdz-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 7927,
+      "sha256": "b09c609e719073511a864b0f0953d153a0ffbf106c2f083d8155be87413b7e78"
+    },
+    "trials/132-mdz-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 8226,
+      "sha256": "6b349008208b816947243388a95ee35c36af3b15dd6ada9de9d997ab6b7e7d97"
+    },
+    "trials/132-mdz-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "4abb1e5657cd9b9f59745e5eb4eb8f89a8bdb2218bf8c45cb87e26da247d0190"
+    },
+    "trials/133-mdz-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/133-mdz-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 19748,
+      "sha256": "737a325a684f532ae35fd16064a0ffd34c8692418c1d89bde44c58d823b11e29"
+    },
+    "trials/133-mdz-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3406,
+      "sha256": "d0ab347a33ac09d1dbfb3e776363f50a447bb681a45035de7adea7a9b0389117"
+    },
+    "trials/133-mdz-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3705,
+      "sha256": "126dfa2ef756144380a31bd1aea37bfc3e9f8f4f931a403a1bfa3eb72431189c"
+    },
+    "trials/134-shared-entropy-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/134-shared-entropy-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19646,
+      "sha256": "29e46131d5a366c189888047bbbefa5a60b0445d32bf93ea3579f94d0dfb6a3f"
+    },
+    "trials/134-shared-entropy-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 235833,
+      "sha256": "eb49f501ca0e25c162a288042ce3ee95c5e04c952d300ddb0b2a2f08577e5763"
+    },
+    "trials/134-shared-entropy-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 236152,
+      "sha256": "be825adfcd25c05dd7813fd6292f83ef81034718c5e20d3b506ab92898f858ea"
+    },
+    "trials/134-shared-entropy-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "d6ba51a7c44c8905318a83c36224f14e93e7630aaa8e755aee139ac0b947edad"
+    },
+    "trials/135-shared-entropy-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/135-shared-entropy-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 20040,
+      "sha256": "6c372879fe1c84ce1b0691fc4ab9928e711026f48abe403bba481dfb863d8812"
+    },
+    "trials/135-shared-entropy-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3409,
+      "sha256": "f7bdd9c5a7ac5ea40c6a91865efbaa9ba4aa4234a828d65c9eff5f90bbe2b7c7"
+    },
+    "trials/135-shared-entropy-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3730,
+      "sha256": "93e3717611a25d280aae5d8d2f4bb038a8d648b1f3a8d4835c000eb82e097ff4"
+    },
+    "trials/136-shared-additive-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/136-shared-additive-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19649,
+      "sha256": "e8ed58e58450917c054b0a3d482cb120a1e1712ba3291dc036983f868d8201f4"
+    },
+    "trials/136-shared-additive-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 103811,
+      "sha256": "6c412e88cf86b5c463b20357a83d423b2d5f87b9814c3b4e93e310b6930532e0"
+    },
+    "trials/136-shared-additive-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 104134,
+      "sha256": "9218a069d5ec1d496bae94fd16349c872936e78dfb0eaf46449ccf548d6693f7"
+    },
+    "trials/136-shared-additive-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 170,
+      "sha256": "ab4d4a1ab27195d2fd208a0af6dd0fb5dbb155b9cd42cc5b4a497c17696eed95"
+    },
+    "trials/137-shared-additive-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/137-shared-additive-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 20044,
+      "sha256": "2a31397b7d658e05c55ff6fd9eaf7e7333df1ca2d1a171035107b02260411355"
+    },
+    "trials/137-shared-additive-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3380,
+      "sha256": "657ed98615c429ad1d90e721a0c962d429e766dfeb6e893c2506afaf7cefdcfe"
+    },
+    "trials/137-shared-additive-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3703,
+      "sha256": "4ba9707665575e1805b4ca3b09fa3df3d2f4368505dc6b8e8520b070b296ae30"
+    },
+    "trials/138-independent-dp-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/138-independent-dp-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19588,
+      "sha256": "b30bf49f27529f72e0ad6842adabcd17f57cb80152cd47b86b786b3125454584"
+    },
+    "trials/138-independent-dp-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 15870,
+      "sha256": "52786cca35f7f439b8d3b3b78fa3f71617f68ffa7e37028193e8732d53550249"
+    },
+    "trials/138-independent-dp-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 16189,
+      "sha256": "59b01c3d284b1705ed7b01edc160419f0c4bd2a4115ff2d314eb861435df2712"
+    },
+    "trials/138-independent-dp-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 181,
+      "sha256": "993279895eece57ea2513ca949124811fc2821c55101486e3acbeb3bf8354b2a"
+    },
+    "trials/139-independent-dp-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/139-independent-dp-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 19982,
+      "sha256": "678fb9237211d0fbf7f29eb99f7148e11172fb23d4bf8b81cf07b696b4e91d74"
+    },
+    "trials/139-independent-dp-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3399,
+      "sha256": "ad32768718bfa3ea672e1acbf3f965108b264c3002d1c19a0963327de9e36add"
+    },
+    "trials/139-independent-dp-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3720,
+      "sha256": "1ef276d2182933601e688c52cfc97709d5f8cd81b0d5929f1d35f38c4d7800eb"
+    },
+    "trials/140-independent-greedy-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/140-independent-greedy-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19600,
+      "sha256": "5c26f196790f3a8da9d603245e23a504aac52bad913c016b2a7a203334a5e840"
+    },
+    "trials/140-independent-greedy-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 15875,
+      "sha256": "64843193eeb37c9204a1ee8687846ba331d497ececd06a97cc68e4f352cc5090"
+    },
+    "trials/140-independent-greedy-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 16204,
+      "sha256": "93edd72ee13d1508c11572a0046563fecae34b13f5c45582333e4e0c58a3cf88"
+    },
+    "trials/140-independent-greedy-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 179,
+      "sha256": "6c86ec532f1a11fd4ce93cf4ab55293304a72f6e66928e21feea6a00a81b9ccb"
+    },
+    "trials/141-independent-greedy-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/141-independent-greedy-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 19998,
+      "sha256": "fc2a07c22cf7b8c3fbdd588db0e97f44a90da12452d7dadf26cb51b1fff47053"
+    },
+    "trials/141-independent-greedy-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3381,
+      "sha256": "e3e17e3313ef5b70a76c89b8612f85a54fc39fad28dc520859ab4d2d5c6c5212"
+    },
+    "trials/141-independent-greedy-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3710,
+      "sha256": "e9c2c902429acdb2871d4337fb8b62a6d558062b751fe419d4e6f693cfe018b4"
+    },
+    "trials/142-selector-four-peasantman_CrouchToStand-0.001-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/142-selector-four-peasantman_CrouchToStand-0.001-encode/request.json": {
+      "bytes": 19566,
+      "sha256": "0a448ed656639af7e49c95d568645dd89150b308d51a32e81b7965c121bb4899"
+    },
+    "trials/142-selector-four-peasantman_CrouchToStand-0.001-encode/result.json": {
+      "bytes": 15932,
+      "sha256": "f6d329ce1d54067963a903d07d6897b04f3921a78b9db96bd7ee8a82bdae67a0"
+    },
+    "trials/142-selector-four-peasantman_CrouchToStand-0.001-encode/row.json": {
+      "bytes": 16249,
+      "sha256": "18bae7aafc0a01cf037c98832a268edd7865447e9ca4cbf37e2888c353875bde"
+    },
+    "trials/142-selector-four-peasantman_CrouchToStand-0.001-encode/warmup-process.log": {
+      "bytes": 169,
+      "sha256": "909c7d1568df3c851380df56b5aa93eed66852cb7a29fc57fd489e7e5ba7ecb1"
+    },
+    "trials/143-selector-four-peasantman_CrouchToStand-0.001-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/143-selector-four-peasantman_CrouchToStand-0.001-decode/request.json": {
+      "bytes": 19959,
+      "sha256": "3a59d8fa97b745b846874b45fa6eeb25437b9ecf5a39556aa1124b1e363609bd"
+    },
+    "trials/143-selector-four-peasantman_CrouchToStand-0.001-decode/result.json": {
+      "bytes": 3407,
+      "sha256": "886845a8125180b1265486b6d048a58c1c6d28475abb2b8f675bf8983f14e54c"
+    },
+    "trials/143-selector-four-peasantman_CrouchToStand-0.001-decode/row.json": {
+      "bytes": 3726,
+      "sha256": "fd981cc4e10b6cd0d21978fd6910c815c47713818d53a9dcf2bbfd2ea6457957"
+    }
+  },
+  "measured_source_zip_sha256": "c83ae5efcabaa38f268e7245810bbe53d82b0cddfe130b5a5c2b94abea8ab4eb",
+  "outputs": {
+    "README.md": {
+      "bytes": 8903,
+      "sha256": "ca8ace45cedebc1dd24b6949ba9362d3715f369fdcaa504a0c34e8eb00eff4db"
+    },
+    "aggregate.csv": {
+      "bytes": 4481,
+      "sha256": "9da5b7c017d2ae93905b3f03f1081f23733330fbcbd3cc4898f80b399bd118d1"
+    },
+    "cases.csv": {
+      "bytes": 27343,
+      "sha256": "64935d8af68c4820554651bce252dfe214d4843416a5dd760063cf1fca7b9836"
+    },
+    "comparisons.csv": {
+      "bytes": 1622,
+      "sha256": "ababbc8ac6f3c3e8b8af6a67c9e6ca5e70287ddc4dc26edc1817b4f9990ed4cb"
+    },
+    "evidence/study-metadata.zip": {
+      "bytes": 5385177,
+      "sha256": "f41a40e0c6d9716f39b94edc5d6fae8a45b9e687f91a1b0444f748467e6029a8"
+    },
+    "figures/allocation-ablation.png": {
+      "bytes": 249387,
+      "sha256": "e1f19232cb61467b59d36c1ccac5b8c5ffe7a31e204a7ff2101f9ff1c5319703"
+    },
+    "figures/allocation-ablation.svg": {
+      "bytes": 105383,
+      "sha256": "6e0ff214121118ee4ad92d8fd8a9a83c0543ff5d8860527fb485f288504cecea"
+    },
+    "figures/rd-performance.png": {
+      "bytes": 280608,
+      "sha256": "b89d15980221fc2ef2591dfdabf9e1d12590f135dca20bfbcf479abc21af54e6"
+    },
+    "figures/rd-performance.svg": {
+      "bytes": 133374,
+      "sha256": "cc81e29082bc8bd4e63ac4313a103abf8f5561839a7c652fb3d0e8179e6cc323"
+    },
+    "report.html": {
+      "bytes": 435065,
+      "sha256": "7948af8e7cf2c3003dad9aa8368a6bb2311299f1682ebd365461a451d03e55cc"
+    },
+    "summary.json": {
+      "bytes": 113680,
+      "sha256": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c"
+    }
+  },
+  "protocol_sha256": "3023eaac0105a853f8f63165ea0d7bb478ee214b64e6ff49a53a749378952256",
+  "schema": 1,
+  "scope": "Metadata-only regeneration; no original arrays, trajectory archive binaries, fits or decodes loaded"
+}

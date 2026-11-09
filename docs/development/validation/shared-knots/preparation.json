@@ -1,0 +1,18 @@
+{
+  "address_space_bytes": 402653184,
+  "all_vertices_and_frames_retained": true,
+  "cpu_limit_seconds": 90,
+  "cpu_seconds": 0.21764499999999998,
+  "disk_bytes": 14295288,
+  "elapsed_seconds": 0.21139167109504342,
+  "fit_calls": 0,
+  "holdout_audit_sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d",
+  "holdout_plan_sha256": "ec54b2e3aec6b1cb34a8a905b132d36c8289cd4f8d762fc54927ef0a906cd6c2",
+  "manifest_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/shared-knots-round/prepared/manifest.json",
+  "manifest_sha256": "5eacaf98087be6aabc6508d6898b6768aa516670f87fd7729d818da68cf82a74",
+  "one_cpu": true,
+  "original_fields": 4,
+  "peak_individual_rss_mib": 74.16015625,
+  "status": "pass",
+  "wall_limit_seconds": 120
+}

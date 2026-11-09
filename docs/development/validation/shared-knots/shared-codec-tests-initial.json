@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 21.69027170818299,
+  "cpu_seconds": 21.645458,
+  "peak_individual_rss_mib": 379.75390625,
+  "one_cpu": true,
+  "address_space_bytes": 805306368
+}

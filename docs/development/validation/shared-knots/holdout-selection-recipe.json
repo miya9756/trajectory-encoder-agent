@@ -1,0 +1,19 @@
+{
+  "clock": "Exact float64 original frame indices 0..T-1; .anime format has no physical fps/timestamps",
+  "exact_source_length_required": true,
+  "exclude": "Every prior prepared/measured source ID, source SHA, and humanoid subject prefix found in retained structured trajectory experiment metadata",
+  "limitation": "Unseen means absent from retained structured experiments in this project/workspace, with conservative subject exclusion; not proof of never being inspected in an unrecorded external activity.",
+  "max_frames": 256,
+  "max_triangles": 16384,
+  "max_vertex_frames": 1048576,
+  "max_vertices": 4096,
+  "min_frames": 60,
+  "preserve": "All original vertices, frames, triangle indices/winding and float32 base-plus-offset semantics; no cropping, subsampling, simplification or track removal",
+  "roots": [
+    "animals",
+    "humanoids"
+  ],
+  "scope": "Four subject-disjoint full DT4D fields selected from metadata only",
+  "selection": "Sort eligible unseen humanoid subject prefixes by Unicode codepoint order; take first four; choose shortest complete animation per subject, breaking frame-count ties by animation ID. No coordinate values or compression outcomes participate.",
+  "status": "frozen-before-coordinate-decoding-and-compression"
+}

@@ -1,0 +1,15 @@
+test_all_original_positions_clock_dtype_and_partial_group (test_shared_temporal.SharedTemporalContracts.test_all_original_positions_clock_dtype_and_partial_group) ... ok
+test_checksums_nested_clock_identity_and_codec_whitelist (test_shared_temporal.SharedTemporalContracts.test_checksums_nested_clock_identity_and_codec_whitelist) ... ok
+test_complete_entropy_objective_retains_exact_additive_witness (test_shared_temporal.SharedTemporalContracts.test_complete_entropy_objective_retains_exact_additive_witness) ... ok
+test_k_best_matches_exhaustive_additive_dag_costs (test_shared_temporal.SharedTemporalContracts.test_k_best_matches_exhaustive_additive_dag_costs) ... ok
+test_malformed_span_and_visibility_are_rejected (test_shared_temporal.SharedTemporalContracts.test_malformed_span_and_visibility_are_rejected) ... ok
+test_native_control_uses_unchanged_fitting_and_neutral_allocator_header (test_shared_temporal.SharedTemporalContracts.test_native_control_uses_unchanged_fitting_and_neutral_allocator_header) ... ok
+test_single_sample_and_float64_are_preserved (test_shared_temporal.SharedTemporalContracts.test_single_sample_and_float64_are_preserved) ... ok
+test_topology_wrapper_has_no_allocator_specific_metadata (test_shared_temporal.SharedTemporalContracts.test_topology_wrapper_has_no_allocator_specific_metadata) ... ok
+test_untrusted_raw_extent_rejected_before_decompression (test_shared_temporal.SharedTemporalContracts.test_untrusted_raw_extent_rejected_before_decompression) ... ok
+test_workspace_and_probe_caps_fail_before_fitting (test_shared_temporal.SharedTemporalContracts.test_workspace_and_probe_caps_fail_before_fitting) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.249s
+
+OK

@@ -1,0 +1,49 @@
+{
+  "status": "pass",
+  "metadata_paths": 15574,
+  "old_ids": [
+    "AJ_Snatch",
+    "TY_OneHandClubCombo",
+    "arissa_Standing1HMagicAttack03",
+    "elephantLN0_act1",
+    "foxXAT_Lie",
+    "zebraBM_eat"
+  ],
+  "old_subjects": [
+    "AJ",
+    "TY",
+    "arissa"
+  ],
+  "selected": [
+    {
+      "id": "bigvegas_JazzDancing",
+      "frames": 71,
+      "vertices": 3711,
+      "triangles": 7200,
+      "source_sha256": "6c4db75ef1b890a49ebe86a333777e8f45ca17d15abd7a7bb914179ad742aa0a"
+    },
+    {
+      "id": "mremireh_BreakdanceReady",
+      "frames": 64,
+      "vertices": 2534,
+      "triangles": 4548,
+      "source_sha256": "6680376af1329fe0ff5364147e2f56704d3329178ac5741093707fd519581cce"
+    },
+    {
+      "id": "peasantgirl_ZombieBiting",
+      "frames": 209,
+      "vertices": 2654,
+      "triangles": 5036,
+      "source_sha256": "5d75d02b13a7e00a8171cd4eacb43d95bf187ccbc68214a0895c1b50b507c7c8"
+    },
+    {
+      "id": "peasantman_CrouchToStand",
+      "frames": 78,
+      "vertices": 2414,
+      "triangles": 4631,
+      "source_sha256": "2a93f8c7341de315036c743339d2c1e0e1b5f5105a8bfa09ef5ab7dc1732ac66"
+    }
+  ],
+  "elapsed_seconds": 3.820967318955809,
+  "max_rss_mib": 77.375
+}

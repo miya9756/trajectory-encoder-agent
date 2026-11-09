@@ -1,0 +1,20 @@
+{
+  "status": "pass",
+  "changed_public_outputs": [
+    "figures/allocation-ablation.svg",
+    "figures/rd-performance.svg",
+    "report.html"
+  ],
+  "unchanged_public_outputs": [
+    "README.md",
+    "aggregate.csv",
+    "cases.csv",
+    "comparisons.csv",
+    "evidence/study-metadata.zip",
+    "figures/allocation-ablation.png",
+    "figures/rd-performance.png",
+    "summary.json"
+  ],
+  "elapsed_seconds": 0.01538399001583457,
+  "peak_individual_rss_mib": 22.75
+}

@@ -1,0 +1,15 @@
+test_complete_case_counts_and_true_observation_weighting (test_shared_knots_report.SharedKnotReportContracts.test_complete_case_counts_and_true_observation_weighting) ... ok
+test_csv_is_lf_and_html_preserves_exact_embedded_data (test_shared_knots_report.SharedKnotReportContracts.test_csv_is_lf_and_html_preserves_exact_embedded_data) ... ok
+test_duplicate_unplanned_and_wrong_ceiling_rows_are_rejected (test_shared_knots_report.SharedKnotReportContracts.test_duplicate_unplanned_and_wrong_ceiling_rows_are_rejected) ... ok
+test_entropy_seed_identity_needs_hash_not_only_equal_bytes (test_shared_knots_report.SharedKnotReportContracts.test_entropy_seed_identity_needs_hash_not_only_equal_bytes) ... ok
+test_failed_or_missing_field_never_gets_partial_rate_or_cost (test_shared_knots_report.SharedKnotReportContracts.test_failed_or_missing_field_never_gets_partial_rate_or_cost) ... ok
+test_fresh_acceptance_timing_and_replay_hashes_are_required (test_shared_knots_report.SharedKnotReportContracts.test_fresh_acceptance_timing_and_replay_hashes_are_required) ... ok
+test_no_numerical_or_codec_imports_for_metadata (test_shared_knots_report.SharedKnotReportContracts.test_no_numerical_or_codec_imports_for_metadata) ... ok
+test_predeclared_engineering_gate_handles_exact_boundary_and_unknown (test_shared_knots_report.SharedKnotReportContracts.test_predeclared_engineering_gate_handles_exact_boundary_and_unknown) ... ok
+test_shared_control_count_includes_seed_and_selected_rank (test_shared_knots_report.SharedKnotReportContracts.test_shared_control_count_includes_seed_and_selected_rank) ... ok
+test_source_snapshot_checks_exact_inventory_and_hashes (test_shared_knots_report.SharedKnotReportContracts.test_source_snapshot_checks_exact_inventory_and_hashes) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.036s
+
+OK

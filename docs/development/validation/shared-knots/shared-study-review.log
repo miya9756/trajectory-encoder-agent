@@ -1,0 +1,14 @@
+{
+  "status": "pass",
+  "cases_checked": 72,
+  "passing_cases": 72,
+  "worker_phases_checked": 144,
+  "complete_archive_hashes_checked": 72,
+  "source_free_calls_checked": 288,
+  "selector_decisions": {
+    "ordering": 8,
+    "MDZ": 4
+  },
+  "elapsed_seconds": 0.5985222710296512,
+  "review_peak_rss_mib": 41.91015625
+}

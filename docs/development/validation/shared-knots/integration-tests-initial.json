@@ -1,0 +1,24 @@
+{
+  "address_space_bytes": 805306368,
+  "cpu_limit_seconds": 90,
+  "cpu_seconds": 0.712807,
+  "elapsed_seconds": 1.2437653001397848,
+  "errors": 1,
+  "failures": 0,
+  "modules": [
+    "test_shared_temporal",
+    "test_shared_knots_study",
+    "test_shared_temporal_integration",
+    "test_archive_dispatch",
+    "test_capabilities",
+    "test_mesh_archive",
+    "test_temporal"
+  ],
+  "numerical_scope": "Synthetic fixtures only; no holdout source paths supplied",
+  "one_cpu": true,
+  "peak_individual_rss_mib": 201.9375,
+  "skips": 0,
+  "status": "fail",
+  "tests": 56,
+  "wall_limit_seconds": 120
+}

@@ -1,0 +1,10 @@
+{
+  "status": "pass",
+  "aggregate_points_checked": 18,
+  "case_rows_checked": 72,
+  "paired_comparisons_checked": 15,
+  "output_hashes_checked": 11,
+  "bundled_metadata_inputs_checked": 658,
+  "elapsed_seconds": 0.19112165831029415,
+  "peak_individual_rss_mib": 45.94921875
+}

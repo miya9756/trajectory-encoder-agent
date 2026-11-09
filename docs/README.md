@@ -22,6 +22,7 @@ Start with the [usage guide](guides/README.md) to compress a field, or the [illu
 | Assess the research contribution | [Temporal ablations, finite-allocation guarantees and related work](research/temporal-contribution-audit.md) |
 | Compare knot allocation | [Matched SplineOP comparison and mathematical report](benchmarks/knot-allocation/README.md) · [Minimax-proposal follow-up and practical recommendation](benchmarks/minimax-proposals/README.md) |
 | Compare rate-distortion and selected pipelines | [Five measured tolerances across GrowFields, cloth and DeformingThings4D](benchmarks/rd-three/README.md) |
+| Test shared temporal knots | [Subject-disjoint full-field comparison with independent greedy/DP and the shipped selector](benchmarks/shared-temporal-knots/README.md) · [Method and limits](research/shared-temporal-knots.md) |
 | Refine a small temporal window | [Explicit bounded LP recipe, native decoder and effort limits](guides/temporal-refinement.md) |
 | Extend the pipeline or decoder | [Codec boundaries, versioned formats, dependency handling and acceptance tests](guides/extending-codecs.md) |
 | Decode or compact a supported archive | [Bounded file commands, dependency paths, saved fields and source-free limits](guides/archive-decoding.md) |

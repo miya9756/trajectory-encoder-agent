@@ -52,6 +52,7 @@ native packets preserve local row order but do not acquire global IDs.
 | Native `TRCODEC1` point packets, including supported coverage packets | Existing `trajectory_codec.api.decode` method whitelist; ordinary native dependencies |
 | Fixed-topology mesh and mesh-graph archives | Existing `trajectory_codec.mesh_archive.unpack_mesh` |
 | `observed-native` field archives | `trajectory_codec.observed_archive.decode_archive` |
+| Experimental `grouped-temporal-field` / `grouped-temporal-mesh` | Fixed `trajectory_codec.shared_temporal` field/mesh decoders; fully observed XYZ and optional lossless faces |
 | Authored MDZ, HRTC, PFPL, SPERR and Mix-Piece reference archives | Existing pinned author adapters and caller-supplied decoder paths |
 | Existing MDZ ordering/model/ordering+model compositions, SPERR model composition, and observed author transport | Existing composition/transport validators and the corresponding trusted author decoder |
 | A compact `TRCENV01` envelope around one supported archive | Strict envelope validation followed by the same inner whitelist |

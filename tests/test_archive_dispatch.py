@@ -108,6 +108,25 @@ class ArchiveDispatchContracts(unittest.TestCase):
                 self.assertLess(args.kwargs['max_work_bytes'], archive.DEFAULT_WORK_BYTES)
                 self.assertLessEqual(args.kwargs['wall_seconds'], 88)
 
+    def test_grouped_temporal_routes_have_fixed_product_decoders_and_reserved_workspace(self):
+        for kind, decoder_name in (('grouped-temporal-field', 'decode'),
+                                   ('grouped-temporal-mesh', 'decode_mesh')):
+            with self.subTest(kind=kind):
+                blob = container.pack({}, dict(schema=1, kind=kind,
+                    module='archive.cannot.choose.imports'), compression='none')
+                record = object()
+                module = SimpleNamespace(decode=mock.Mock(return_value=record),
+                                         decode_mesh=mock.Mock(return_value=record))
+                with mock.patch.object(archive.importlib, 'import_module', return_value=module) as imported:
+                    self.assertIs(archive.decode_archive(blob), record)
+                imported.assert_called_once_with('trajectory_codec.shared_temporal')
+                called = getattr(module, decoder_name)
+                called.assert_called_once()
+                self.assertEqual(called.call_args.args, (blob,))
+                self.assertEqual(called.call_args.kwargs['threads'], 1)
+                self.assertLess(called.call_args.kwargs['max_work_bytes'], archive.DEFAULT_WORK_BYTES)
+                getattr(module, 'decode' if decoder_name == 'decode_mesh' else 'decode_mesh').assert_not_called()
+
     def test_unknown_kinds_missing_dependencies_invalid_options_and_checksum_fail_closed(self):
         unknown = container.pack({}, dict(schema=1, kind='arbitrary.module', module='os', executable='/bin/sh'), compression='none')
         author = container.pack({}, dict(schema=1, kind='mdz-mesh-reference'), compression='none')

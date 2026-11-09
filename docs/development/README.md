@@ -37,6 +37,8 @@ The [component validation](validation/components-review.json) records the new co
 
 ## Build documentation and figures
 
+The [shared temporal-knot holdout experiment](../benchmarks/shared-temporal-knots/README.md) retains a new immutable measured source, four subject-disjoint complete DT4D fields and all 72 accepted cases. Its [validation record](validation/shared-knots/README.md) binds source exclusion, bit-exact preparation, bounded synthetic/integration checks, packet/seed identities and independent aggregate/public-report audits. Portable metadata regeneration reproduces every public report artifact byte-for-byte without fitting or decoding source geometry. The new library codec and its two archive kinds remain explicit experiments, outside existing selector defaults.
+
 The [five-point three-dataset RD report](../benchmarks/rd-three/README.md) adds bounded measurements without changing the production codecs. Its report builder reads saved metadata only; the [measurement contract](../research/rd-measurement-contract.md) defines source/runtime parity, complete-byte accounting and the historical/new timing cohorts. The [validation record](validation/rd-three/README.md) preserves independent case and aggregate reviews, targeted tests and presentation checks.
 
 ```bash

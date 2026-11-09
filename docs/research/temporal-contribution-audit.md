@@ -9,6 +9,8 @@ measured screen and remaining ablations below ask why a particular component hel
 
 ## A defensible research question
 
+The subsequent [shared temporal-knot experiment](../benchmarks/shared-temporal-knots/README.md) tests common partitions and bounded packet-byte reranking on four subject-disjoint full DT4D fields. It uses a new frozen source/input cohort and matched independent controls; the historical measurements below retain their original scopes. [Algorithm, attribution and limits](shared-temporal-knots.md).
+
 Can quantization-aware, bounded temporal allocation improve **complete stored
 bytes**, at useful encoding and decoding cost, when composed with spatial
 prediction and storage layouts for dense trajectory fields?

@@ -1,0 +1,15 @@
+{
+  "status": "pass",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 0.05515357805415988,
+  "peak_individual_rss_mib": 22.69140625,
+  "one_cpu": true,
+  "address_space_bytes": 268435456,
+  "forbidden_imports": [],
+  "tested_source_sha256": {
+    "scripts/build_shared_knots_report.py": "83f68e388400bdda2411c3b2a0400c640779b245e1cee81b4e26b57ed8c47921",
+    "tests/test_shared_knots_report.py": "33598b4ca0844799571b721bf3f1c1598bff560252c397949a6a00577ce01044"
+  }
+}

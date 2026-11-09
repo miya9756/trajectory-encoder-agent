@@ -1,0 +1,24 @@
+{
+  "status": "pass",
+  "tests": 10,
+  "failures": 0,
+  "errors": 0,
+  "elapsed_seconds": 4.333268252201378,
+  "cpu_seconds": 4.351807,
+  "peak_individual_rss_mib": 252.703125,
+  "one_cpu": true,
+  "address_space_bytes": 805306368,
+  "pre_test_source_sha256": {
+    "trajectory_codec/shared_temporal.py": "662941fd8836c24d36d3ff345772d8a44cb5fe8e00078867b8720c93314bf3c7",
+    "tests/test_shared_temporal.py": "dffbd33cfcd676efb0f03e5d4e5a930b1c32c40bb4438e7cad8bbd52815168d6"
+  },
+  "post_test_source_sha256": {
+    "trajectory_codec/shared_temporal.py": "662941fd8836c24d36d3ff345772d8a44cb5fe8e00078867b8720c93314bf3c7",
+    "tests/test_shared_temporal.py": "dffbd33cfcd676efb0f03e5d4e5a930b1c32c40bb4438e7cad8bbd52815168d6"
+  },
+  "tested_sources_sha256": {
+    "trajectory_codec/shared_temporal.py": "662941fd8836c24d36d3ff345772d8a44cb5fe8e00078867b8720c93314bf3c7",
+    "tests/test_shared_temporal.py": "dffbd33cfcd676efb0f03e5d4e5a930b1c32c40bb4438e7cad8bbd52815168d6"
+  },
+  "source_unchanged": true
+}

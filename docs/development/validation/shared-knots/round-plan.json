@@ -1,0 +1,72 @@
+{
+  "accounting": "All decoder side information, group framing, exact clock and lossless topology included; independent controls share grouping/framing/proposal family; MDZ and shipped selector retain current full-field coding context and complete format",
+  "baseline_head": "ddad73532330f6f0ec95d6c91e15b0588bc8f3c6",
+  "decode_warmups": 1,
+  "encode_repeats": 1,
+  "engineering_gate": {
+    "meaning": "Predeclared practical target, not a statistical significance threshold",
+    "required": "All cases pass same hard error, full coverage and resource limits; show every per-field result and controlled shared-entropy versus shared-additive/independent arms",
+    "shared_entropy_vs_shipped_selector_maximum_verified_encode_time_ratio": 2,
+    "shared_entropy_vs_shipped_selector_minimum_complete_byte_saving": 0.05
+  },
+  "epsilon_ratios": [
+    0.0001,
+    0.0005,
+    0.001
+  ],
+  "expected_cases": 72,
+  "holdout_audit_sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d",
+  "holdout_plan_sha256": "ec54b2e3aec6b1cb34a8a905b132d36c8289cd4f8d762fc54927ef0a906cd6c2",
+  "input_scope": "Four subject-disjoint complete DT4D humanoid fields; all original float32 positions, frames, row identities and faces; exact canonical float64 frame-index clocks, not physical seconds",
+  "interpretation": "Finite K-best additive proposal reranking is a heuristic, not entropy-global optimality; shared breaks may force unnecessary pieces on heterogeneous tracks. A negative outcome remains a valid result.",
+  "methods": [
+    "independent-greedy",
+    "independent-dp",
+    "shared-additive",
+    "shared-entropy",
+    "mdz",
+    "selector-four"
+  ],
+  "preserve": "Freeze numerical source separately before real cases; retain snapshots/requests/packets/failures; no completed scientific retries or outcome tuning; preserve previous archives and benchmarks",
+  "primary_comparison": "At each common maximum-L2 ceiling, sum complete bytes over all four complete fields; actual observation-weighted RMS/D0 also reported. Incomplete methods get no passing aggregate bytes. Encoding charges all search; decoder timed in clean workers before originals load.",
+  "question": "Does shared temporal-knot allocation with bounded complete-packet entropy reranking improve held-out full-field storage and cost?",
+  "resources": {
+    "author_child_address_space_bytes": 805306368,
+    "controller_soft_address_space_bytes": 402653184,
+    "numerical_threads": 1,
+    "one_cpu": true,
+    "phase_cpu_seconds": 120,
+    "phase_wall_seconds": 120,
+    "preparation_disk_bytes": 268435456,
+    "study_disk_bytes": 2147483648,
+    "study_reserved_workspace_bytes": 285212672,
+    "study_wall_seconds": 3600,
+    "work_bytes": 268435456,
+    "worker_address_space_bytes": 805306368
+  },
+  "schema": 1,
+  "selected_ids": [
+    "bigvegas_JazzDancing",
+    "mremireh_BreakdanceReady",
+    "peasantgirl_ZombieBiting",
+    "peasantman_CrouchToStand"
+  ],
+  "source_free_decode_repeats": 3,
+  "status": "frozen-before-holdout-coordinate-decoding-and-compression",
+  "temporal_profile": {
+    "degrees": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "entropy": "Zstd3; actual complete group packet bytes; same minimal decoder metadata; retain additive seed including final field-byte check",
+    "entropy_paths": 8,
+    "group_size": 32,
+    "grouping": "contiguous original rows; no learned or outcome-selected grouping",
+    "max_span": 16,
+    "packing": "fixed absolute integer controls across all four temporal arms; no packing portfolio",
+    "proposal": "Existing endpoint-constrained LS, quantized canonical endpoints and independent decoded-L2 admission",
+    "quantization_ratio": 0.5
+  }
+}

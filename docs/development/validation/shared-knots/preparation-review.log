@@ -1,0 +1,9 @@
+{
+  "status": "pass",
+  "manifest_sha256": "5eacaf98087be6aabc6508d6898b6768aa516670f87fd7729d818da68cf82a74",
+  "original_fields": 4,
+  "frames_checked": 422,
+  "observed_positions_checked": 1168635,
+  "elapsed_seconds": 0.20714922156184912,
+  "peak_individual_rss_mib": 74.734375
+}

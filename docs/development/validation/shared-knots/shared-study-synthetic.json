@@ -1,0 +1,25 @@
+{
+  "elapsed_seconds": 29.94743627216667,
+  "expected_cases": 6,
+  "limits": {
+    "author_child_address_space_bytes": 805306368,
+    "concurrent_effective_address_space_bytes": 2013265920,
+    "max_work_bytes": 268435456,
+    "one_cpu": true,
+    "parent_soft_address_space_bytes": 402653184,
+    "study_disk_cap_bytes": 2147483648,
+    "study_wall_seconds": 3600,
+    "trial_cpu_upper_bound_seconds": 120,
+    "trial_disk_reserve_bytes": 285212672,
+    "trial_wall_seconds": 120,
+    "worker_hard_address_space_bytes": 805306368,
+    "worker_soft_address_space_bytes": 805306368
+  },
+  "max_individual_process_rss_mib": 373.74609375,
+  "numerical_source_unchanged": true,
+  "original_holdout_arrays_loaded": false,
+  "passed_cases": 6,
+  "purpose": "Generated32x12 synthetic worker integration only; not part of72 real cases",
+  "status": "pass",
+  "study_protocol_sha256": "537d3e5658b4bf8f186a488acf14eeb82775e281782ba85d39ba0f517ce5e86e"
+}

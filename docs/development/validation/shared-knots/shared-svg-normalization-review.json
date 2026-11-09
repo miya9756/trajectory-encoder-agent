@@ -1,0 +1,53 @@
+{
+  "address_space_bytes": 134217728,
+  "all_scientific_json_csv_evidence_and_png_byte_identical": true,
+  "changed_public_outputs": [
+    "figures/allocation-ablation.svg",
+    "figures/rd-performance.svg",
+    "report.html"
+  ],
+  "cpu_limit_seconds": 30,
+  "elapsed_seconds": 0.01538399001583457,
+  "html_exactly_old_document_with_two_reembedded_normalized_svgs": true,
+  "input_inventory_unchanged": true,
+  "new_source_manifest_sha256": "7d3fa0d17a053ddc3a417f02cf344698409c034b19487fc8447281acd7b43f50",
+  "no_fits_or_decodes": true,
+  "no_numerical_imports": true,
+  "no_source_array_loads": true,
+  "one_cpu": true,
+  "peak_individual_rss_mib": 22.75,
+  "prior_source_manifest_sha256": "dcb171bf66718b9d9ea5b7138475d85c6b706142f8bc3941db2dd731a91dea22",
+  "reviewer_source_sha256": "462c0683aac3ebaeccb907e71b9200a77c51f56fdcb59ec74cbada3a42a0633c",
+  "schema": 1,
+  "scientific_review_sha256": "bc8da7cebd640b05cbffa2a503561afbfdc02981fbfdd3a8bc72fbaf20234f23",
+  "status": "pass",
+  "svg_changes": [
+    {
+      "after_bytes": 133374,
+      "after_sha256": "cc81e29082bc8bd4e63ac4313a103abf8f5561839a7c652fb3d0e8179e6cc323",
+      "before_bytes": 134997,
+      "before_sha256": "5630c8c996e2a93280a426316b5fa4ad3b72abb3f92e9e200d0a0398f2df1925",
+      "exact_line_rstrip_only": true,
+      "path": "figures/rd-performance.svg"
+    },
+    {
+      "after_bytes": 105383,
+      "after_sha256": "6e0ff214121118ee4ad92d8fd8a9a83c0543ff5d8860527fb485f288504cecea",
+      "before_bytes": 106990,
+      "before_sha256": "56fae4fd1b46417c5207160784d2c991eaec9fb1a0ba1763ca2445f2bf801418",
+      "exact_line_rstrip_only": true,
+      "path": "figures/allocation-ablation.svg"
+    }
+  ],
+  "unchanged_public_outputs": [
+    "README.md",
+    "aggregate.csv",
+    "cases.csv",
+    "comparisons.csv",
+    "evidence/study-metadata.zip",
+    "figures/allocation-ablation.png",
+    "figures/rd-performance.png",
+    "summary.json"
+  ],
+  "wall_limit_seconds": 60
+}

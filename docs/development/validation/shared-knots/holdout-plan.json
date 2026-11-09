@@ -1,0 +1,126 @@
+{
+  "audit_sha256": "b10da0281636ab50992a8dcdb473e5ce10384455794342b81ecf721663e2561d",
+  "dataset": {
+    "citation": "Li et al., 4DComplete: Non-Rigid Motion Estimation Beyond the Observable Surface, ICCV2021",
+    "name": "DeformingThings4D",
+    "preparation": "Float32 initial coordinates plus each independent float32 displacement; retain source vertex/face order and all frames",
+    "source_identity": "Existing local release; exact .anime SHA256 identities define the held-out inputs",
+    "source_root": "/media/disk1/datasets/DeformingThings4D"
+  },
+  "recipe": {
+    "clock": "Exact float64 original frame indices 0..T-1; .anime format has no physical fps/timestamps",
+    "exact_source_length_required": true,
+    "exclude": "Every prior prepared/measured source ID, source SHA, and humanoid subject prefix found in retained structured trajectory experiment metadata",
+    "limitation": "Unseen means absent from retained structured experiments in this project/workspace, with conservative subject exclusion; not proof of never being inspected in an unrecorded external activity.",
+    "max_frames": 256,
+    "max_triangles": 16384,
+    "max_vertex_frames": 1048576,
+    "max_vertices": 4096,
+    "min_frames": 60,
+    "preserve": "All original vertices, frames, triangle indices/winding and float32 base-plus-offset semantics; no cropping, subsampling, simplification or track removal",
+    "roots": [
+      "animals",
+      "humanoids"
+    ],
+    "scope": "Four subject-disjoint full DT4D fields selected from metadata only",
+    "selection": "Sort eligible unseen humanoid subject prefixes by Unicode codepoint order; take first four; choose shortest complete animation per subject, breaking frame-count ties by animation ID. No coordinate values or compression outcomes participate.",
+    "status": "frozen-before-coordinate-decoding-and-compression"
+  },
+  "recipe_sha256": "b7a3dd5bffea8d666326a40fb87b137e84a0b57fb797fa4dd3850ad81a8cccd5",
+  "schema": 1,
+  "selected": [
+    {
+      "all_vertices_and_frames_retained": true,
+      "corpus": "dt4d",
+      "dtype": "<f4",
+      "exact_size": true,
+      "frames": 71,
+      "group": "humanoids",
+      "header_eligible": true,
+      "id": "bigvegas_JazzDancing",
+      "path": "/media/disk1/datasets/DeformingThings4D/humanoids/bigvegas_JazzDancing/bigvegas_JazzDancing.anime",
+      "shape": [
+        3711,
+        71,
+        3
+      ],
+      "source_bytes": 3248184,
+      "source_sha256": "6c4db75ef1b890a49ebe86a333777e8f45ca17d15abd7a7bb914179ad742aa0a",
+      "split": "evaluation",
+      "subject": "bigvegas",
+      "triangles": 7200,
+      "unseen_basis": "Absent prior ID/SHA; no prior recorded preparation or case for subject prefix",
+      "vertices": 3711
+    },
+    {
+      "all_vertices_and_frames_retained": true,
+      "corpus": "dt4d",
+      "dtype": "<f4",
+      "exact_size": true,
+      "frames": 64,
+      "group": "humanoids",
+      "header_eligible": true,
+      "id": "mremireh_BreakdanceReady",
+      "path": "/media/disk1/datasets/DeformingThings4D/humanoids/mremireh_BreakdanceReady/mremireh_BreakdanceReady.anime",
+      "shape": [
+        2534,
+        64,
+        3
+      ],
+      "source_bytes": 2000700,
+      "source_sha256": "6680376af1329fe0ff5364147e2f56704d3329178ac5741093707fd519581cce",
+      "split": "evaluation",
+      "subject": "mremireh",
+      "triangles": 4548,
+      "unseen_basis": "Absent prior ID/SHA; no prior recorded preparation or case for subject prefix",
+      "vertices": 2534
+    },
+    {
+      "all_vertices_and_frames_retained": true,
+      "corpus": "dt4d",
+      "dtype": "<f4",
+      "exact_size": true,
+      "frames": 209,
+      "group": "humanoids",
+      "header_eligible": true,
+      "id": "peasantgirl_ZombieBiting",
+      "path": "/media/disk1/datasets/DeformingThings4D/humanoids/peasantgirl_ZombieBiting/peasantgirl_ZombieBiting.anime",
+      "shape": [
+        2654,
+        209,
+        3
+      ],
+      "source_bytes": 6716676,
+      "source_sha256": "5d75d02b13a7e00a8171cd4eacb43d95bf187ccbc68214a0895c1b50b507c7c8",
+      "split": "evaluation",
+      "subject": "peasantgirl",
+      "triangles": 5036,
+      "unseen_basis": "Absent prior ID/SHA; no prior recorded preparation or case for subject prefix",
+      "vertices": 2654
+    },
+    {
+      "all_vertices_and_frames_retained": true,
+      "corpus": "dt4d",
+      "dtype": "<f4",
+      "exact_size": true,
+      "frames": 78,
+      "group": "humanoids",
+      "header_eligible": true,
+      "id": "peasantman_CrouchToStand",
+      "path": "/media/disk1/datasets/DeformingThings4D/humanoids/peasantman_CrouchToStand/peasantman_CrouchToStand.anime",
+      "shape": [
+        2414,
+        78,
+        3
+      ],
+      "source_bytes": 2315088,
+      "source_sha256": "2a93f8c7341de315036c743339d2c1e0e1b5f5105a8bfa09ef5ab7dc1732ac66",
+      "split": "evaluation",
+      "subject": "peasantman",
+      "triangles": 4631,
+      "unseen_basis": "Absent prior ID/SHA; no prior recorded preparation or case for subject prefix",
+      "vertices": 2414
+    }
+  ],
+  "status": "frozen-before-coordinate-decoding-and-compression"
+}
