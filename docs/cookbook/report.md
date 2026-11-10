@@ -450,7 +450,7 @@ The native packet contexts and author whole-field contexts differ. Original cloc
 
 ### Rate versus actual distortion
 
-The historical RD extension covers a finite five-ceiling grid for every declared method: 12 mesh policies and 13 GrowFields candidates. The current GrowFields panels instead use the shipped ten-candidate observed-field selector, with native temporal and HRTC comparators taken from each same-objective live search. Plain and compact envelopes have separate panels. The x-axis uses observation-weighted actual RMS normalized by each field's initial diagonal; the rate uses complete bits per observed XYZ vector:
+The historical RD extension covers a finite five-ceiling grid for every declared method: 12 mesh policies and 13 GrowFields candidates. The three main comparison figures use plain complete archives throughout. GrowFields compares the shipped ten-candidate observed-field selector with current native temporal and HRTC encoders; cloth and DT4D retain their original measured curves. The RD x-axis uses observation-weighted actual RMS normalized by each field's initial diagonal; the rate uses complete bits per observed XYZ vector:
 
 ```math
 D_{\mathrm{RMS}}=100\sqrt{\frac{\sum_i n_i(\mathrm{RMS}_i/D_{0,i})^2}{\sum_i n_i}}.
@@ -458,21 +458,41 @@ D_{\mathrm{RMS}}=100\sqrt{\frac{\sum_i n_i(\mathrm{RMS}_i/D_{0,i})^2}{\sum_i n_i
 
 <!-- generated:figure:rd:start -->
 
-![Measured RD curves with the shipped selectors marked by hollow stars. GrowFields plain and compact panels use matched candidates from the same live searches; stars remain visible when selector and baseline points coincide. Cloth and DT4D retain their original measured curves.](assets/rd-overview.svg)
+![Measured rate versus actual distortion for plain archives. Hollow stars mark shipped selectors, including coincident baseline points. Each curve joins five measured error ceilings; cloth and DT4D retain their original measurements.](assets/rd-overview.svg)
 
 <!-- generated:figure:rd:end -->
 
-The GrowFields panels show five maximum-error ceilings: 0.125, 0.25, 0.5, 1 and 2 source units. Hollow stars mark the actual shipped selector. A star can overlap a comparator when the selector chooses that candidate; coincident points remain visibly marked. Selection minimizes complete bytes among accepted candidates at the requested ceiling. It does not minimize rate at a fixed attained RMS, so the selected curve need not form the lower envelope on this actual-RMS axis.
+The GrowFields panel shows five maximum-error ceilings: 0.125, 0.25, 0.5, 1 and 2 source units. Hollow stars mark the actual shipped selector. A star can overlap a comparator when the selector chooses that candidate; coincident points remain visibly marked. Selection minimizes complete bytes among accepted candidates at the requested ceiling. It does not minimize rate at a fixed attained RMS, so the selected curve need not form the lower envelope on this actual-RMS axis.
 
-The half-unit plain/compact selector results are reused from the preceding guarded validation after exact implementation, input, binary and framing identity checks. The other four ceilings receive new live searches and source-free winner replays. Same-request comparators use the current native representation and original signed labels, avoiding an artificial selection gain against older representations. See [all matched RD points](../benchmarks/observed-field-rd/points.csv), [every candidate and decision](../benchmarks/observed-field-rd/summary.json) and [portable receipts and measured source](../benchmarks/observed-field-rd/metadata-evidence.zip). The two measured cohorts retain their own timing identities.
+The GrowFields points use the current native representation and original signed labels. Missing standalone native/HRTC timing measurements are supplied by a bounded extension at the four non-anchor ceilings. The two half-unit standalone witnesses and five already measured plain-selector results are reused only after exact source, input, binary and archive checks. Each plotted rate, distortion and time is bound to its accepted archive; no older representation's timings are attached to a newer packet. See [the matched rate/time points](../benchmarks/rate-time/points.csv), [timing provenance and decisions](../benchmarks/rate-time/summary.json) and [portable receipts and measured source](../benchmarks/rate-time/metadata-evidence.zip). The earlier [complete plain/compact RD evidence](../benchmarks/observed-field-rd/summary.json) remains preserved separately; compact panels are omitted from the main figures.
 
-On this bake, plain selection chooses native temporal at 0.125, 0.25 and 0.5 units, then HRTC at 1 and 2 units. Compact selection chooses grouped motion at the three tighter ceilings, then native temporal at the two looser ceilings. These are actual finite-portfolio decisions, including all ten complete candidates per request. The eight new searches take 112.16 seconds for the whole bounded study; the two reused anchors retain their earlier timings. Peak measured individual-process RSS is 406.24 MiB, within the unchanged process/work budgets.
+On this bake, plain selection chooses native temporal at 0.125, 0.25 and 0.5 units, then HRTC at 1 and 2 units. These are actual finite-portfolio decisions, including all ten complete candidates per request. The preceding selector study and the new standalone timing extension retain their own timing identities and unchanged process/work limits.
 
 The current figure omits the historical GrowFields MDZ curve. That observed transport used full-mode adaptive selection on a 13-frame visibility group, which exposes the pinned author's short-run probe issue. Its reconstruction audits passed, but those encoder results are retained as diagnostics rather than current performance evidence. Original CSV, source snapshots and archives are preserved. The new selector uses the guarded MDZ policy. The whole-field cloth and DT4D curves use longer complete fields and retain their original measured points.
 
-The overview selects a few named families for readability; the [historical full RD CSV](../benchmarks/rd-three/rd-points.csv) preserves all 250 aggregate points, including the older GrowFields envelope comparison. The new GrowFields CSV is separate. Straight segments join measured points in ceiling order. They do not invent intermediate outputs or a continuous optimal frontier. Zero-error lossless points stay at zero. Missing complete-field cases cannot contribute partial winning rates.
+The overview selects a few named families for readability; the [historical full RD CSV](../benchmarks/rd-three/rd-points.csv) preserves all 250 aggregate points, including the older GrowFields envelope comparison. The new GrowFields timing CSV is separate. Straight segments join measured points in ceiling order. They do not invent intermediate outputs or a continuous optimal frontier. Zero-error lossless points stay at zero. Missing complete-field cases cannot contribute partial winning rates.
 
 The three mesh anchors retain their original timing cohort; two added mesh ceilings and historical GrowFields extensions have one encode per case. Do not pool those timings into a new speed claim. Historical thirteen-member GrowFields catalogue minima remain post-hoc comparisons; the new starred curves measure the shipped ten-member selector. The mesh selector's most frequent branch is Morton+MDZ in 28/60 field/bound choices, a plurality; these branches contain no temporal-knot DP.
+
+### Rate versus encoding and decoding cost
+
+These two figures use the same plain-archive points and rate axis as the RD figure, replacing distortion on the horizontal axis with measured seconds. Lower left means a smaller archive and less execution time. Each panel measures its own workload: one GrowFields bake or the sum of six complete cloth/DT4D fields. Compare methods within a panel. Numbers 1-5 beside shipped-selector stars identify the strictest through loosest ceilings: 0.125, 0.25, 0.5, 1 and 2 source units for GrowFields; `epsilon/D0 = 0.0001, 0.0002, 0.0005, 0.00075, 0.001` for the meshes.
+
+<!-- generated:figure:rate-encoding:start -->
+
+![Rate versus verified encoding time for plain archives. Lower left means less storage and faster encoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; each panel has its own workload.](assets/rate-encoding-overview.svg)
+
+<!-- generated:figure:rate-encoding:end -->
+
+Verified encoding includes the public encoder or full selector search, complete packet formation, fresh common decoding and original-source acceptance. A baseline's standalone encoding time is distinct from the selector's full search cost. The five points change the error ceiling; they are not a fixed-quality speed frontier. Lines join points in ceiling order, even if time is nonmonotonic. Open circles distinguish the reused GrowFields half-unit standalone timing anchors. Setup, imports, input loading, common warmup and external identity hashing remain outside the recorded timers and inside resource budgets. These are recorded verified calls with the declared tiny warmup and reused timing anchors, not a controlled steady-state scaling experiment. Nonmonotonic points retain their original cohort context; identical compilation or cache state is not established for every full input.
+
+<!-- generated:figure:rate-decoding:start -->
+
+![Rate versus source-free decoding time for plain archives. Lower left means less storage and faster decoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; identical archives share one decode witness.](assets/rate-decoding-overview.svg)
+
+<!-- generated:figure:rate-decoding:end -->
+
+Decoding is source-free, after one warm decode, using the median of three timed replays. When a GrowFields baseline and selector have exactly the same archive SHA-256, both curves use the same accepted decode timing witness; the original independent replay records remain preserved. Choosing an encoder does not create a different decoder for identical bytes. The MDZ-based timings include authored subprocess launch and temporary I/O. Small timing differences and nonmonotonic curves can reflect measurement noise. Mesh timing cohorts remain the recorded three-repeat anchors and single-encode extensions, rather than a newly rerun timing campaign.
 
 ### What the controlled allocation studies show
 

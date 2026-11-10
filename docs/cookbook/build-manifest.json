@@ -181,6 +181,11 @@
       "title": "Rate versus actual distortion"
     },
     {
+      "anchor": "rate-versus-encoding-and-decoding-cost",
+      "level": 3,
+      "title": "Rate versus encoding and decoding cost"
+    },
+    {
       "anchor": "what-the-controlled-allocation-studies-show",
       "level": 3,
       "title": "What the controlled allocation studies show"
@@ -247,6 +252,950 @@
     }
   ],
   "authoring_source": "docs/cookbook/report.md",
+  "comparison_figures": {
+    "rate_decoding": {
+      "point_counts": {
+        "cloth/hrtc": 5,
+        "cloth/mdz": 5,
+        "cloth/native-bitplanes": 5,
+        "cloth/selector-four": 5,
+        "dt4d/hrtc": 5,
+        "dt4d/mdz": 5,
+        "dt4d/native-bitplanes": 5,
+        "dt4d/selector-four": 5,
+        "growfields/plain/hrtc": 5,
+        "growfields/plain/native-temporal": 5,
+        "growfields/plain/selector-balanced": 5
+      },
+      "series": [
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "native-temporal",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.974869198669745,
+            3.2777817788980914
+          ],
+          "transport": "plain",
+          "x": [
+            0.1049499730579555,
+            0.10256402287632227,
+            0.10050642117857933,
+            0.09604259394109249,
+            0.09067015210166574
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "hrtc",
+          "rate": [
+            8.727318943421805,
+            6.377563600160986,
+            4.784850346332267,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            0.1175598343834281,
+            0.12057139398530126,
+            0.12081810273230076,
+            0.12011571601033211,
+            0.13376387022435665
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "selector-balanced",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            0.1049499730579555,
+            0.10256402287632227,
+            0.10050642117857933,
+            0.12011571601033211,
+            0.13376387022435665
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "native-bitplanes",
+          "rate": [
+            10.832501786230067,
+            8.88741885954911,
+            6.689977349082562,
+            5.8810568401210075,
+            5.2977105851233635
+          ],
+          "transport": "plain",
+          "x": [
+            1.4465973139740527,
+            1.334329558070749,
+            1.227077245246619,
+            1.1603144174441695,
+            1.2263404000550508
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "hrtc",
+          "rate": [
+            14.215426946990773,
+            11.674664416776881,
+            8.56996245116371,
+            7.379249327313358,
+            6.61351606086864
+          ],
+          "transport": "plain",
+          "x": [
+            0.9894579858519137,
+            0.8743062443099916,
+            0.8376523540355265,
+            0.8444428094662726,
+            0.7934057838283479
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "mdz",
+          "rate": [
+            11.549672397804837,
+            9.29884009060367,
+            6.688397865645095,
+            5.679965339535732,
+            5.102774357337225
+          ],
+          "transport": "plain",
+          "x": [
+            0.7004428431391716,
+            0.7012235294096172,
+            0.6985302278771996,
+            0.6969972071237862,
+            0.6992572285234928
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "selector-four",
+          "rate": [
+            8.635315668658123,
+            6.9720359982365725,
+            5.089124519238078,
+            4.396229914412976,
+            3.970447393624299
+          ],
+          "transport": "plain",
+          "x": [
+            0.8824657942168415,
+            0.8752084020525217,
+            0.8448871718719602,
+            0.8391533484682441,
+            0.8417533659376204
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "native-bitplanes",
+          "rate": [
+            19.197298599537127,
+            16.231451568313048,
+            12.778372998633502,
+            11.287809732940499,
+            10.337627664868366
+          ],
+          "transport": "plain",
+          "x": [
+            1.2962605180218816,
+            1.2380788591690361,
+            1.155032395850867,
+            1.1045641270466149,
+            1.0739841191098094
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "hrtc",
+          "rate": [
+            26.164099809638156,
+            22.332344926185417,
+            17.000646124438195,
+            14.805364886533281,
+            13.298245669465485
+          ],
+          "transport": "plain",
+          "x": [
+            0.7982518952339888,
+            0.7480401620268822,
+            0.7012469610199332,
+            0.7094780295155942,
+            0.6489230478182435
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "mdz",
+          "rate": [
+            12.702525256514562,
+            10.519092266253821,
+            8.02238212968302,
+            7.2331403385439295,
+            6.677226878144722
+          ],
+          "transport": "plain",
+          "x": [
+            0.6477909684181213,
+            0.6343812756240368,
+            0.6290485383942723,
+            0.6447036280296743,
+            0.6420349860563874
+          ],
+          "x_key": "isolated_decode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "selector-four",
+          "rate": [
+            11.568041326687784,
+            9.564938665571361,
+            7.457584063317036,
+            6.616380597309658,
+            6.090138308544167
+          ],
+          "transport": "plain",
+          "x": [
+            0.6606262824498117,
+            0.6458075200207531,
+            0.6401030165143311,
+            0.6569653493352234,
+            0.6635913080535829
+          ],
+          "x_key": "isolated_decode_seconds"
+        }
+      ]
+    },
+    "rate_encoding": {
+      "point_counts": {
+        "cloth/hrtc": 5,
+        "cloth/mdz": 5,
+        "cloth/native-bitplanes": 5,
+        "cloth/selector-four": 5,
+        "dt4d/hrtc": 5,
+        "dt4d/mdz": 5,
+        "dt4d/native-bitplanes": 5,
+        "dt4d/selector-four": 5,
+        "growfields/plain/hrtc": 5,
+        "growfields/plain/native-temporal": 5,
+        "growfields/plain/selector-balanced": 5
+      },
+      "series": [
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "native-temporal",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.974869198669745,
+            3.2777817788980914
+          ],
+          "transport": "plain",
+          "x": [
+            2.861428569070995,
+            0.9639851809479296,
+            3.091717189643532,
+            0.7942166640423238,
+            0.700132206082344
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "hrtc",
+          "rate": [
+            8.727318943421805,
+            6.377563600160986,
+            4.784850346332267,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            0.7310525509528816,
+            0.654281001072377,
+            0.6709362156689167,
+            0.6478508301079273,
+            0.6321354112587869
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "selector-balanced",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            12.71120405010879,
+            10.074936143122613,
+            9.697594305034727,
+            9.200661621056497,
+            8.660292436834425
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "native-bitplanes",
+          "rate": [
+            10.832501786230067,
+            8.88741885954911,
+            6.689977349082562,
+            5.8810568401210075,
+            5.2977105851233635
+          ],
+          "transport": "plain",
+          "x": [
+            41.15407787403092,
+            37.59449997078627,
+            28.619564657565206,
+            27.708355414681137,
+            23.807195067871362
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "hrtc",
+          "rate": [
+            14.215426946990773,
+            11.674664416776881,
+            8.56996245116371,
+            7.379249327313358,
+            6.61351606086864
+          ],
+          "transport": "plain",
+          "x": [
+            9.22797321435064,
+            8.892941628117114,
+            8.206259790807962,
+            7.9106366583146155,
+            7.495521413628012
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "mdz",
+          "rate": [
+            11.549672397804837,
+            9.29884009060367,
+            6.688397865645095,
+            5.679965339535732,
+            5.102774357337225
+          ],
+          "transport": "plain",
+          "x": [
+            8.690513228531927,
+            8.95105898519978,
+            8.585564706008881,
+            8.659919237252325,
+            8.538110167719424
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "selector-four",
+          "rate": [
+            8.635315668658123,
+            6.9720359982365725,
+            5.089124519238078,
+            4.396229914412976,
+            3.970447393624299
+          ],
+          "transport": "plain",
+          "x": [
+            23.172930601984262,
+            24.402828419581056,
+            22.53837487474084,
+            23.57297071767971,
+            22.817328572273254
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "native-bitplanes",
+          "rate": [
+            19.197298599537127,
+            16.231451568313048,
+            12.778372998633502,
+            11.287809732940499,
+            10.337627664868366
+          ],
+          "transport": "plain",
+          "x": [
+            24.102146185468882,
+            23.96625033346936,
+            18.652590841520578,
+            18.976120984647423,
+            15.958284014370292
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "hrtc",
+          "rate": [
+            26.164099809638156,
+            22.332344926185417,
+            17.000646124438195,
+            14.805364886533281,
+            13.298245669465485
+          ],
+          "transport": "plain",
+          "x": [
+            6.216286413371563,
+            6.053956792224199,
+            5.501732971984893,
+            5.360893587581813,
+            5.066831965465099
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "mdz",
+          "rate": [
+            12.702525256514562,
+            10.519092266253821,
+            8.02238212968302,
+            7.2331403385439295,
+            6.677226878144722
+          ],
+          "transport": "plain",
+          "x": [
+            6.973397124558687,
+            6.990096004679799,
+            6.92841785447672,
+            7.085922529920936,
+            6.858004131820053
+          ],
+          "x_key": "verified_encode_seconds"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "selector-four",
+          "rate": [
+            11.568041326687784,
+            9.564938665571361,
+            7.457584063317036,
+            6.616380597309658,
+            6.090138308544167
+          ],
+          "transport": "plain",
+          "x": [
+            18.13046532869339,
+            18.959814485628158,
+            17.73176928330213,
+            18.85187685256824,
+            18.066427366808057
+          ],
+          "x_key": "verified_encode_seconds"
+        }
+      ]
+    },
+    "rd": {
+      "point_counts": {
+        "cloth/hrtc": 5,
+        "cloth/mdz": 5,
+        "cloth/native-bitplanes": 5,
+        "cloth/selector-four": 5,
+        "dt4d/hrtc": 5,
+        "dt4d/mdz": 5,
+        "dt4d/native-bitplanes": 5,
+        "dt4d/selector-four": 5,
+        "growfields/plain/hrtc": 5,
+        "growfields/plain/native-temporal": 5,
+        "growfields/plain/selector-balanced": 5
+      },
+      "series": [
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "native-temporal",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.974869198669745,
+            3.2777817788980914
+          ],
+          "transport": "plain",
+          "x": [
+            0.06512492163466192,
+            0.13317658567088123,
+            0.26255797131516234,
+            0.5208812193121745,
+            1.007276799056148
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "hrtc",
+          "rate": [
+            8.727318943421805,
+            6.377563600160986,
+            4.784850346332267,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            0.06251629033686294,
+            0.12413391246884856,
+            0.24548843102333878,
+            0.4823665878517373,
+            0.938415921620552
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.125,
+            0.25,
+            0.5,
+            1.0,
+            2.0
+          ],
+          "dataset": "growfields",
+          "method": "selector-balanced",
+          "rate": [
+            6.679641593763901,
+            5.619843673875744,
+            4.708085322713889,
+            3.622258467665064,
+            2.755745726450465
+          ],
+          "transport": "plain",
+          "x": [
+            0.06512492163466192,
+            0.13317658567088123,
+            0.26255797131516234,
+            0.4823665878517373,
+            0.938415921620552
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "native-bitplanes",
+          "rate": [
+            10.832501786230067,
+            8.88741885954911,
+            6.689977349082562,
+            5.8810568401210075,
+            5.2977105851233635
+          ],
+          "transport": "plain",
+          "x": [
+            0.004448941818687427,
+            0.009050010148402444,
+            0.022648034863931264,
+            0.033754328596635,
+            0.044720654821930425
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "hrtc",
+          "rate": [
+            14.215426946990773,
+            11.674664416776881,
+            8.56996245116371,
+            7.379249327313358,
+            6.61351606086864
+          ],
+          "transport": "plain",
+          "x": [
+            0.003956252701347059,
+            0.008122474151728922,
+            0.020657261801990463,
+            0.031138619183626964,
+            0.0416257906009062
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "mdz",
+          "rate": [
+            11.549672397804837,
+            9.29884009060367,
+            6.688397865645095,
+            5.679965339535732,
+            5.102774357337225
+          ],
+          "transport": "plain",
+          "x": [
+            0.005711006286319921,
+            0.011464756295677041,
+            0.02859847025267732,
+            0.042936744045530356,
+            0.057124909913443045
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "cloth",
+          "method": "selector-four",
+          "rate": [
+            8.635315668658123,
+            6.9720359982365725,
+            5.089124519238078,
+            4.396229914412976,
+            3.970447393624299
+          ],
+          "transport": "plain",
+          "x": [
+            0.005700679204540821,
+            0.011401526253127308,
+            0.028515818820591315,
+            0.04276765311699376,
+            0.0570114664048918
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "native-bitplanes",
+          "rate": [
+            19.197298599537127,
+            16.231451568313048,
+            12.778372998633502,
+            11.287809732940499,
+            10.337627664868366
+          ],
+          "transport": "plain",
+          "x": [
+            0.003931310735786357,
+            0.008204214333815213,
+            0.021899090705756588,
+            0.03389487249228154,
+            0.04639107220392128
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "hrtc",
+          "rate": [
+            26.164099809638156,
+            22.332344926185417,
+            17.000646124438195,
+            14.805364886533281,
+            13.298245669465485
+          ],
+          "transport": "plain",
+          "x": [
+            0.0028328355571130325,
+            0.006398817791361528,
+            0.018704138373392427,
+            0.02959744362833508,
+            0.04098956327902252
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "mdz",
+          "rate": [
+            12.702525256514562,
+            10.519092266253821,
+            8.02238212968302,
+            7.2331403385439295,
+            6.677226878144722
+          ],
+          "transport": "plain",
+          "x": [
+            0.0056448355674036405,
+            0.011284702479915155,
+            0.028148530566814163,
+            0.04216488592214827,
+            0.05598614963415369
+          ],
+          "x_key": "rms_percent_D0"
+        },
+        {
+          "ceilings": [
+            0.0001,
+            0.0002,
+            0.0005,
+            0.00075,
+            0.001
+          ],
+          "dataset": "dt4d",
+          "method": "selector-four",
+          "rate": [
+            11.568041326687784,
+            9.564938665571361,
+            7.457584063317036,
+            6.616380597309658,
+            6.090138308544167
+          ],
+          "transport": "plain",
+          "x": [
+            0.005645215046282293,
+            0.01128290027188811,
+            0.02814802389835645,
+            0.042165876487082504,
+            0.056134369010383885
+          ],
+          "x_key": "rms_percent_D0"
+        }
+      ]
+    }
+  },
   "dependencies": {
     "markdown_it": "3.0.0",
     "matplotlib": "3.7.2",
@@ -546,6 +1495,7 @@
     "docs/benchmarks/matched-three-dataset/summary.json": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
     "docs/benchmarks/observed-field-rd/summary.json": "ef6b244a50b1b04eaeba38da798899626121e582978ab260cb48fc2b3c4fdf23",
     "docs/benchmarks/observed-field/summary.json": "8ef4b37623fe3c4d389562e5473ae64fd2515d5328cf6cb300adf200ee2c6558",
+    "docs/benchmarks/rate-time/summary.json": "6a8170982ea23bc2a903f013afe29962b8661b960a0955fe2bcf31186c96801b",
     "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
     "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
     "docs/cookbook/assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
@@ -556,14 +1506,14 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "af3577af95e67a4f2f288d5ad522edeb1c3bad133119aff2b00c2780fadc40a4",
+    "docs/cookbook/report.md": "7e0d811d45da5bdd2d699c8deb8a7ce76bc07daf6ebd9463a95c72ca89e7055e",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "4bdf022537773aab55c13f0ee997c5aa30ba1d16ec1be5d6d68f4a5db92a284c",
-    "scripts/build_cookbook.py": "46acfbd0d06af9ebc07593508955944d3b79bce5d830473ac870821d382cbc10"
+    "scripts/build_cookbook.py": "0ba08a369225fa6746dba2a536eebea78db83abaa00c3a260cd9f2e25f1d3243"
   },
   "latex": {
     "overfull_boxes": [],
-    "pages": 23,
+    "pages": 24,
     "passes": 2,
     "requested": true
   },
@@ -578,9 +1528,10 @@
     "../benchmarks/observed-field/metadata-evidence.zip",
     "../../benchmarks/reference_drivers/README.md",
     "../demos/cloth/mdz-hybrids/attribution.md",
-    "../benchmarks/observed-field-rd/points.csv",
+    "../benchmarks/rate-time/points.csv",
+    "../benchmarks/rate-time/summary.json",
+    "../benchmarks/rate-time/metadata-evidence.zip",
     "../benchmarks/observed-field-rd/summary.json",
-    "../benchmarks/observed-field-rd/metadata-evidence.zip",
     "../benchmarks/rd-three/rd-points.csv",
     "../evidence.md",
     "../history/narrative-snapshot.zip",
@@ -618,18 +1569,50 @@
     "assets/math-c016a525580c.svg": "fae432556da99ead692371de90a8cdd9c1f0bfea82b90d5afe64a22ff78d44b6",
     "assets/math-cbed41d9422d.svg": "0ee21f38c08bef49ac881950fa6cb83da309f85696748aacb05390de746d36d6",
     "assets/math-f72981dfde51.svg": "eec07d847d2e925976acff114d37da3003cc1b6f5e5c921dc3af9a5fb51e7bbd",
-    "assets/rd-overview.pdf": "c3f56ab35b6fdf3769154529ef8f582d5da4e4312a4d7d470c8090b7680a6d15",
-    "assets/rd-overview.png": "701970795b330587aaefb840565d117accb945e01b6a1e63d565e099636c7cbe",
-    "assets/rd-overview.svg": "13c0d9536abb8917f254f2a3c9480377e8bd9a3f529b2b0536eba8679d67c73e",
+    "assets/rate-decoding-overview.pdf": "01e89f2dcc0f35b4c24a6a28cec1ad07131f4ff69c2389f21b1a557ab63de839",
+    "assets/rate-decoding-overview.png": "ad5f0c439551053cbbee837564be6b7798b00acdc8ce93adac7fb91544285eca",
+    "assets/rate-decoding-overview.svg": "224032999845ebf4b3b7964a3f88bc1061e17ba930d1d78ebf75a5d71de4ef3e",
+    "assets/rate-encoding-overview.pdf": "bb644c492b740e044261ecb750b81a392495cc4ff6658f8de0c36659648170c3",
+    "assets/rate-encoding-overview.png": "fcdc64356100542d94ef9082a4c46b0adea28f2e5cc0255fed2d2dbfa06f87a6",
+    "assets/rate-encoding-overview.svg": "645cc738f0c1710106fc6fdfbd20f737d8b8e60ce1bfeb8139024586efe03088",
+    "assets/rd-overview.pdf": "d396669333de3096bec68e5f04915343d7c39b40091a278f7546fd2cd1682a40",
+    "assets/rd-overview.png": "fd3e17b2104946b294ccf06fe5c25671e7130ffda578957668c48a14612cec15",
+    "assets/rd-overview.svg": "c37d4501679cf0a34505206b19e7ade64ae22588ea077ba80c37fee083c40e80",
     "assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
     "assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
     "assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "fd316ba78bb94aaf08dc59ec96bcde1bdb3205b493bbf523b709afd4ec4c2a4e",
-    "report.pdf": "1ee552e582cfbac3d358407c245ccd8a10c3cc5c001f5f81a43d9e1791a71618",
-    "report.tex": "800afa6d43fccc7d46358b12a3539563e36209c2cd9872bf617bce0d8466bb26"
+    "report.html": "a1f44eae04bd75bdde6f80eda0ee34725f09820509317e7571e3054e32f87526",
+    "report.pdf": "d60ac9ad6386192a2bbdf8dfad70b349a764307b8887cb02425ba3e9065c4164",
+    "report.tex": "8d10b7bf2ea122ff9425f38289315d8364db557ba13c6df71aff40b19009ac09"
+  },
+  "rate_decoding_point_counts": {
+    "cloth/hrtc": 5,
+    "cloth/mdz": 5,
+    "cloth/native-bitplanes": 5,
+    "cloth/selector-four": 5,
+    "dt4d/hrtc": 5,
+    "dt4d/mdz": 5,
+    "dt4d/native-bitplanes": 5,
+    "dt4d/selector-four": 5,
+    "growfields/plain/hrtc": 5,
+    "growfields/plain/native-temporal": 5,
+    "growfields/plain/selector-balanced": 5
+  },
+  "rate_encoding_point_counts": {
+    "cloth/hrtc": 5,
+    "cloth/mdz": 5,
+    "cloth/native-bitplanes": 5,
+    "cloth/selector-four": 5,
+    "dt4d/hrtc": 5,
+    "dt4d/mdz": 5,
+    "dt4d/native-bitplanes": 5,
+    "dt4d/selector-four": 5,
+    "growfields/plain/hrtc": 5,
+    "growfields/plain/native-temporal": 5,
+    "growfields/plain/selector-balanced": 5
   },
   "rd_curve_point_counts": {
     "cloth/hrtc": 5,
@@ -640,9 +1623,6 @@
     "dt4d/mdz": 5,
     "dt4d/native-bitplanes": 5,
     "dt4d/selector-four": 5,
-    "growfields/compact/hrtc": 5,
-    "growfields/compact/native-temporal": 5,
-    "growfields/compact/selector-balanced": 5,
     "growfields/plain/hrtc": 5,
     "growfields/plain/native-temporal": 5,
     "growfields/plain/selector-balanced": 5

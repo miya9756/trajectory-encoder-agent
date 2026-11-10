@@ -22,7 +22,19 @@ The new **★ observed-field selector** handles births, retirement and visibilit
 
 On four additional subject-disjoint DeformingThings4D fields, shared temporal allocation with entropy-aware reranking remained **3.65–3.81× larger** than the shipped selector. Reranking saved only **0.064–0.160%** over shared additive allocation. This is the principal stopping evidence for further knot-search tuning.
 
-[Results and ★ shipped-selector RD curves](docs/cookbook/report.html#evidence) · [Evidence and reproduction index](docs/evidence.md)
+[★ Shipped-selector RD and execution-cost curves](docs/cookbook/report.html#evidence) · [Evidence and reproduction index](docs/evidence.md)
+
+## Rate, distortion and cost
+
+Plain complete archives throughout; **★ marks the shipped selector**. Each curve joins five measured error ceilings. Compare methods within a dataset at the same ceiling; the points do not form a fixed-quality speed frontier.
+
+![Rate versus actual RMS distortion for GrowFields, cloth and DT4D.](docs/cookbook/assets/rd-overview.png)
+
+![Rate versus verified encoding time, including the selector's full search and reconstruction audits.](docs/cookbook/assets/rate-encoding-overview.png)
+
+![Rate versus source-free decoding time; identical GrowFields archives share a decode timing witness.](docs/cookbook/assets/rate-decoding-overview.png)
+
+Time is in seconds for one GrowFields bake or six complete fields per mesh dataset. Numbers 1-5 on the time plots identify shipped-selector points from strictest to loosest error ceiling; open circles mark reused GrowFields half-unit standalone timings. Recorded timing cohorts and warmup limits are explained in the [cookbook](docs/cookbook/report.html#evidence).
 
 ## Run it
 

@@ -52,7 +52,7 @@ class CookbookReportTests(unittest.TestCase):
         _,_,headings,links,images=B.parse_document(self.source,ROOT/'docs/cookbook',ROOT)
         self.assertTrue(set(B.ANCHORS).issubset({h['anchor'] for h in headings}))
         self.assertGreater(len(links),15)
-        self.assertEqual(len(images),5)
+        self.assertEqual(len(images),7)
         self.assertFalse(any('/guides/' in s or '/research/' in s for s in links))
 
     def test_untrusted_html_and_link_schemes_are_rejected(self):
@@ -117,14 +117,26 @@ class CookbookReportTests(unittest.TestCase):
         self.assertIn('data:image/svg+xml;base64,',page)
         self.assertNotIn('ANCHOR-COOKBOOK-',page)
 
-    def test_rd_manifest_includes_both_shipped_growfields_objectives(self):
+    def test_three_comparison_figures_use_complete_plain_curves(self):
         manifest=json.loads((ROOT/'docs/cookbook/build-manifest.json').read_text())
-        counts=manifest['rd_curve_point_counts']
-        for transport in ('plain','compact'):
+        for key in ('rd_curve_point_counts','rate_encoding_point_counts','rate_decoding_point_counts'):
+            counts=manifest[key]
             for method in ('native-temporal','hrtc','selector-balanced'):
-                self.assertEqual(counts['growfields/'+transport+'/'+method],5)
-        self.assertEqual(len(counts),14)
-        self.assertTrue(all(count==5 for count in counts.values()))
+                self.assertEqual(counts['growfields/plain/'+method],5)
+            self.assertEqual(len(counts),11)
+            self.assertTrue(all(count==5 for count in counts.values()))
+            self.assertFalse(any('compact' in curve for curve in counts))
+        figures=manifest['comparison_figures']
+        expected=[(s['dataset'],s['method'],s['ceilings'],s['rate']) for s in figures['rd']['series']]
+        for key in ('rate_encoding','rate_decoding'):
+            self.assertEqual(expected,[(s['dataset'],s['method'],s['ceilings'],s['rate']) for s in figures[key]['series']])
+
+    def test_missing_standalone_time_cannot_be_plotted_as_zero(self):
+        evidence=json.loads(json.dumps(self.evidence))
+        row=next(r for r in evidence['rate_time']['points'] if r['method']=='hrtc')
+        row['verified_encode_seconds']=None
+        with self.assertRaisesRegex(ValueError,'Incomplete/nonfinite'):
+            B.curve_series(evidence)
 
 
 if __name__=='__main__':unittest.main()

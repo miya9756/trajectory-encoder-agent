@@ -31,12 +31,14 @@ EVIDENCE = {
     'shared': 'docs/benchmarks/shared-temporal-knots/summary.json',
     'observed': 'docs/benchmarks/observed-field/summary.json',
     'observed_rd': 'docs/benchmarks/observed-field-rd/summary.json',
+    'rate_time': 'docs/benchmarks/rate-time/summary.json',
 }
 COLORS = {'temporal':'#2374ab', 'hrtc':'#cc650c', 'mdz':'#6745a6',
           'selector-four':'#14795a', 'native-bitplanes':'#2374ab'}
 LABELS = {'temporal':'Native temporal', 'hrtc':'HRTC', 'mdz':'MDZ',
           'selector-four':'Shipped MDZ selector', 'native-bitplanes':'Native bitplanes'}
 MAX_INPUT_BYTES = 16 << 20
+GENERATED_PREFIXES = ('rd-overview','rate-encoding','rate-decoding','math-')
 
 
 def digest(data):
@@ -135,7 +137,9 @@ def expand_source(source, tables, *, refresh=False):
     if len(source.encode())>MAX_INPUT_BYTES:
         raise ValueError('Canonical source too large')
     regions={'table:'+name:value for name,value in tables.items()}
-    regions['figure:rd']='![Measured RD curves with the shipped selectors marked by hollow stars. GrowFields plain and compact panels use matched candidates from the same live searches; stars remain visible when selector and baseline points coincide. Cloth and DT4D retain their original measured curves.](assets/rd-overview.svg)'
+    regions['figure:rd']='![Measured rate versus actual distortion for plain archives. Hollow stars mark shipped selectors, including coincident baseline points. Each curve joins five measured error ceilings; cloth and DT4D retain their original measurements.](assets/rd-overview.svg)'
+    regions['figure:rate-encoding']='![Rate versus verified encoding time for plain archives. Lower left means less storage and faster encoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; each panel has its own workload.](assets/rate-encoding-overview.svg)'
+    regions['figure:rate-decoding']='![Rate versus source-free decoding time for plain archives. Lower left means less storage and faster decoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; identical archives share one decode witness.](assets/rate-decoding-overview.svg)'
     for name,value in regions.items():
         start='<!-- generated:'+name+':start -->';end='<!-- generated:'+name+':end -->'
         expected=start+'\n\n'+value+'\n\n'+end
@@ -178,7 +182,7 @@ def parse_document(source, source_dir, root):
     # Only exact authored anchor and pagebreak markers are supported raw HTML.
     source=re.sub(r'<a id="([a-z][a-z0-9-]*)"></a>\s*\n',r'ANCHOR-COOKBOOK-\1\n\n',source)
     source=source.replace('<!-- pagebreak -->','\n\nPAGEBREAK-COOKBOOK\n\n')
-    source=re.sub(r'<!-- generated:(?:table:[a-z]+|figure:rd):(?:start|end) -->','',source)
+    source=re.sub(r'<!-- generated:(?:table:[a-z]+|figure:[a-z-]+):(?:start|end) -->','',source)
     if re.search(r'<\s*/?[A-Za-z!]',source):
         raise ValueError('Arbitrary raw HTML is not a supported authoring construct')
     parser=MarkdownIt('commonmark',{'html':False}).enable('table')
@@ -342,68 +346,85 @@ def render_tex(tokens,headings):
     return preamble+''.join(out)+'\n\\end{document}\n'
 
 
-def render_rd(evidence,out):
-    if not (evidence['observed_rd'].get('all_new_cases_passed')
-            and evidence['observed_rd'].get('all_points_complete')):
-        raise ValueError('Incomplete observed-field RD study')
+def curve_series(evidence):
+    """One complete, plain-only point set for all three comparison figures."""
+    if not evidence['rate_time'].get('all_points_complete'):
+        raise ValueError('Incomplete matched rate/time study')
+    definitions=(
+        ('growfields','GrowFields',('native-temporal','hrtc','selector-balanced')),
+        ('cloth','Cloth',('native-bitplanes','hrtc','mdz','selector-four')),
+        ('dt4d','DT4D',('native-bitplanes','hrtc','mdz','selector-four')),
+    )
+    series=[]
+    for dataset,title,methods in definitions:
+        source=evidence['rate_time']['points'] if dataset=='growfields' else evidence['rd']['points']
+        grid=[.125,.25,.5,1.,2.] if dataset=='growfields' else [.0001,.0002,.0005,.00075,.001]
+        for method in methods:
+            rows=sorted([r for r in source if r['dataset']==dataset and r['method']==method
+                         and r['transport']=='plain'],key=lambda r:r['ceiling'])
+            if ([r['ceiling'] for r in rows]!=grid
+                    or any(not r['complete'] or r['fields']!=(1 if dataset=='growfields' else 6)
+                           or r['passing']!=r['fields'] for r in rows)):
+                raise ValueError('Incomplete plain comparison curve: '+dataset+'/'+method)
+            for row in rows:
+                for key in ('bits_per_observed_position','rms_percent_D0','verified_encode_seconds','isolated_decode_seconds'):
+                    if _number(row,key)<=0:
+                        raise ValueError('Nonpositive comparison value: '+key)
+            shipped=method in ('selector-balanced','selector-four')
+            color='#14795a' if shipped else '#2374ab' if method=='native-temporal' else COLORS[method]
+            label='★ Shipped selector' if shipped else 'Native temporal' if method=='native-temporal' else LABELS[method]
+            series.append(dict(dataset=dataset,title=title,method=method,shipped=shipped,color=color,label=label,rows=rows))
+    return series
+
+
+def render_comparisons(evidence,out):
     import matplotlib
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.ticker import MaxNLocator
-    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'svg.hashsalt':'trajectory-cookbook-rd-v1',
+    series=curve_series(evidence)
+    plt.rcParams.update({'font.family':'DejaVu Sans','font.size':8,'svg.hashsalt':'trajectory-cookbook-comparisons-v2',
                          'axes.spines.top':False,'axes.spines.right':False,'axes.labelcolor':'#25343e',
                          'axes.edgecolor':'#75838c','xtick.color':'#435360','ytick.color':'#435360'})
-    fig,axes=plt.subplots(2,2,figsize=(6.45,4.55),layout='constrained')
-    axes[0,1].sharex(axes[0,0]);axes[0,1].sharey(axes[0,0])
-    counts={}
-    for ax,transport in zip(axes[0],('plain','compact')):
-        for method,label,color,marker in (
-                ('native-temporal','Native temporal','#2374ab','o'),
-                ('hrtc','HRTC','#cc650c','s'),
-                ('selector-balanced','★ Shipped selector','#14795a','*')):
-            rows=sorted([r for r in evidence['observed_rd']['points']
-                         if r['method']==method and r['transport']==transport],key=lambda r:r['ceiling'])
-            if ([r['ceiling'] for r in rows]!=[.125,.25,.5,1.,2.]
-                    or any(not r['complete'] or r['passing']!=r['fields'] for r in rows)):
-                raise ValueError('Incomplete matched observed-field RD curve')
-            x=[_number(r,'rms_percent_D0') for r in rows]
-            y=[_number(r,'bits_per_observed_position') for r in rows]
-            shipped=method=='selector-balanced'
-            ax.plot(x,y,marker=marker,ms=7.2 if shipped else 3.2,
-                    markerfacecolor='white' if shipped else color,
-                    markeredgewidth=1.0 if shipped else .6,
-                    linestyle='--' if shipped else '-',lw=1.45 if shipped else 1.1,
-                    color=color,label=label,zorder=5 if shipped else 2)
-            counts['growfields/'+transport+'/'+method]=len(rows)
-        ax.set_title('GrowFields · '+transport,fontweight='bold',loc='left')
-    for ax,dataset,title in zip(axes[1],('cloth','dt4d'),('Cloth','DT4D')):
-        methods=('native-bitplanes','hrtc','mdz','selector-four')
-        for method in methods:
-            rows=sorted([r for r in evidence['rd']['points'] if r['dataset']==dataset and r['method']==method and r['transport']=='plain'],key=lambda r:r['ceiling'])
-            if len(rows)!=5 or any(not r['complete'] or r['passing']!=r['fields'] for r in rows):
-                raise ValueError('Incomplete RD curve')
-            x=[_number(r,'rms_percent_D0') for r in rows]; y=[_number(r,'bits_per_observed_position') for r in rows]
-            shipped=method=='selector-four'
-            ax.plot(x,y,marker='*' if shipped else 'o',ms=7.2 if shipped else 3,
-                    markerfacecolor='white' if shipped else COLORS[method],
-                    linestyle='--' if shipped else '-',lw=1.45 if shipped else 1.1,
-                    color=COLORS[method],label='★ Shipped selector' if shipped else LABELS[method],
-                    zorder=5 if shipped else 2)
-            counts[dataset+'/'+method]=len(rows)
-        ax.set_title(title,fontweight='bold',loc='left')
-    for ax in axes.flat:
-        ax.set_xlabel('Actual RMS (% D0)')
-        ax.grid(alpha=.18);ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(4))
-        ax.ticklabel_format(axis='x',style='plain',useOffset=False)
-        ax.legend(loc='upper right',frameon=False,fontsize=6.4,handlelength=1.3,handletextpad=.4)
-    for ax in axes[:,0]:ax.set_ylabel('Complete bits / observed XYZ')
-    out.mkdir(parents=True,exist_ok=True)
-    for ext in ('pdf','svg','png'):
-        metadata={'Creator':'Trajectory Encoder Agent cookbook','CreationDate':None,'ModDate':None} if ext=='pdf' else {'Date':None} if ext=='svg' else {'Software':'Trajectory Encoder Agent cookbook'}
-        path=out/f'rd-overview.{ext}';fig.savefig(path,dpi=180,metadata=metadata)
-        if ext=='svg':path.write_bytes(normalize_svg(path.read_bytes()))
-    plt.close(fig)
-    return counts
+    out.mkdir(parents=True,exist_ok=True);result={}
+    specs=(('rd','rms_percent_D0','Actual RMS (% D0)','rd-overview'),
+           ('rate_encoding','verified_encode_seconds','Verified encoding time (s)','rate-encoding-overview'),
+           ('rate_decoding','isolated_decode_seconds','Source-free decoding time (s)','rate-decoding-overview'))
+    for metric,key,xlabel,stem in specs:
+        fig,axes=plt.subplots(1,3,figsize=(6.45,2.95),layout='constrained');counts={};plotted=[]
+        for ax,dataset in zip(axes,('growfields','cloth','dt4d')):
+            for entry in [s for s in series if s['dataset']==dataset]:
+                rows=entry['rows'];shipped=entry['shipped'];color=entry['color']
+                x=[_number(r,key) for r in rows];y=[_number(r,'bits_per_observed_position') for r in rows]
+                ax.plot(x,y,marker='*' if shipped else 'o',ms=7.0 if shipped else 3,
+                        markerfacecolor='white' if shipped else color,markeredgewidth=1.0 if shipped else .6,
+                        linestyle='--' if shipped else '-',lw=1.45 if shipped else 1.1,
+                        color=color,label=entry['label'],zorder=5 if shipped else 2)
+                if dataset=='growfields' and not shipped and metric!='rd':
+                    # Visibly retain the earlier standalone half-unit cohort.
+                    index=next(i for i,r in enumerate(rows) if r['ceiling']==.5)
+                    ax.scatter([x[index]],[y[index]],s=20,facecolors='white',edgecolors=color,linewidths=1,zorder=3)
+                if shipped and metric!='rd':
+                    for number,(xx,yy) in enumerate(zip(x,y),1):
+                        ax.annotate(str(number),(xx,yy),xytext=(4,4),textcoords='offset points',
+                                    fontsize=6,color=color,zorder=6)
+                curve_key=dataset+('/plain/' if dataset=='growfields' else '/')+entry['method']
+                counts[curve_key]=len(rows)
+                plotted.append(dict(dataset=dataset,method=entry['method'],transport='plain',
+                                    x_key=key,x=x,rate=y,ceilings=[r['ceiling'] for r in rows]))
+            ax.set_title({'growfields':'GrowFields','cloth':'Cloth','dt4d':'DT4D'}[dataset],fontweight='bold',loc='left')
+            ax.set_xlabel(xlabel);ax.grid(alpha=.18)
+            ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(4))
+            ax.ticklabel_format(axis='x',style='plain',useOffset=False);ax.margins(x=.12,y=.12)
+            ax.set_xlim(left=max(0,ax.get_xlim()[0]))
+            ax.legend(loc='best',frameon=False,fontsize=5.8,handlelength=1.3,handletextpad=.4)
+        axes[0].set_ylabel('Complete bits / observed XYZ')
+        for ext in ('pdf','svg','png'):
+            metadata={'Creator':'Trajectory Encoder Agent cookbook','CreationDate':None,'ModDate':None} if ext=='pdf' else {'Date':None} if ext=='svg' else {'Software':'Trajectory Encoder Agent cookbook'}
+            path=out/(stem+'.'+ext);fig.savefig(path,dpi=180,metadata=metadata)
+            if ext=='svg':path.write_bytes(normalize_svg(path.read_bytes()))
+        plt.close(fig);result[metric]=dict(point_counts=counts,series=plotted)
+    return result
 
 
 def render_math(tokens,out):
@@ -467,12 +488,12 @@ def build(root,output,*,skip_pdf=False,wall_seconds=150,refresh=False,diagnostic
     if refresh:(source_dir/'report.md').write_text(source)
     # Asset input normalization applies only to our new documentation copies.
     for p in (source_dir/'assets').glob('*'):
-        if p.name.startswith(('rd-overview','math-')):continue
+        if p.name.startswith(GENERATED_PREFIXES):continue
         data=read_bounded(p)
         if p.suffix=='.svg':data=normalize_svg(data)
         dest=assets/p.name
         if dest.resolve()!=p.resolve() or dest.read_bytes()!=data:dest.write_bytes(data)
-    rd_curves=render_rd(evidence,assets)
+    comparisons=render_comparisons(evidence,assets)
     # Resolve generated assets against the output directory and all other links against canonical source.
     if output!=source_dir:
         shutil.copyfile(source_dir/'report.md',output/'report.md')
@@ -498,14 +519,18 @@ def build(root,output,*,skip_pdf=False,wall_seconds=150,refresh=False,diagnostic
                             pages=int(re.search(r'Output written on report.pdf \((\d+) pages',log).group(1)))
         if compile_info['overfull_boxes']:raise ValueError('PDF contains overfull boxes')
     input_paths=[root/'scripts/build_cookbook.py',root/'pyproject.toml',source_dir/'report.md',source_dir/'reused-assets.json']+[root/v for v in EVIDENCE.values()]
-    input_paths+=sorted(p for p in (source_dir/'assets').glob('*') if not p.name.startswith(('rd-overview','math-')))
+    input_paths+=sorted(p for p in (source_dir/'assets').glob('*') if not p.name.startswith(GENERATED_PREFIXES))
     inputs={str(p.relative_to(root)):digest(read_bounded(p)) for p in input_paths}
     output_names=['report.html','report.tex']+([] if skip_pdf else ['report.pdf'])
     output_paths=[output/n for n in output_names]+sorted(assets.glob('*'))
     manifest={'schema':1,'authoring_source':'docs/cookbook/report.md','metadata_only':True,
         'numerical_fits':0,'original_arrays_loaded':0,'network_requests':0,
         'inputs':inputs,'outputs':{p.relative_to(output).as_posix():digest(read_bounded(p)) for p in output_paths},
-        'anchors':headings,'local_and_external_links':links,'evidence_selection':rows,'rd_curve_point_counts':rd_curves,
+        'anchors':headings,'local_and_external_links':links,'evidence_selection':rows,
+        'rd_curve_point_counts':comparisons['rd']['point_counts'],
+        'rate_encoding_point_counts':comparisons['rate_encoding']['point_counts'],
+        'rate_decoding_point_counts':comparisons['rate_decoding']['point_counts'],
+        'comparison_figures':comparisons,
         'latex':compile_info,'source_date_epoch':1791504000,
         'dependencies':{'python':sys.version.split()[0],'markdown_it':__import__('markdown_it').__version__,
                         'matplotlib':__import__('matplotlib').__version__},

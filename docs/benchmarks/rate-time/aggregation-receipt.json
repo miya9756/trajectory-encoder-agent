@@ -1,0 +1,18 @@
+{
+  "aggregator_sha256": "3390d67dec8c2313e62c7c9517a59b257a71bf966dbac39d1093a0ca1edbe45c",
+  "decode_alias_count": 5,
+  "geometry_decodes": 0,
+  "metadata_only": true,
+  "new_fits": 0,
+  "numerical_imports": false,
+  "original_arrays_numerically_loaded": false,
+  "plot_rows": 15,
+  "points_csv_sha256": "dc4d8cfd351c794048126efa624d98231b904fd65c608961269ead5e56b1f18a",
+  "prior_live_member_archive_comparisons": 10,
+  "report_sha256": "31fc374b269f3e215b1c752ded0d2636b669a7b576cc680f5ce0e8fb64cda491",
+  "reused_selector_ledgers_checked": 5,
+  "schema": 1,
+  "standalone_cases_checked": 10,
+  "status": "PASS",
+  "summary_sha256": "6a8170982ea23bc2a903f013afe29962b8661b960a0955fe2bcf31186c96801b"
+}
