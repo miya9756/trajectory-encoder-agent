@@ -25,7 +25,7 @@ import sys
 import tempfile
 import time
 
-from trajectory_common.archive_registry import AUTHOR_FAMILIES
+from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
 from trajectory_common.publication import publish_directory as _publish_directory
 
 MAX_INPUT_BYTES = 64 << 20
@@ -65,7 +65,7 @@ def _decoder(value):
         raise argparse.ArgumentTypeError('decoder must be FAMILY=/trusted/path')
     family, path = value.split('=', 1)
     if family not in FAMILIES or not path or '\0' in path:
-        raise argparse.ArgumentTypeError('decoder family must be mdz, hrtc, pfpl, sperr or mixpiece')
+        raise argparse.ArgumentTypeError('decoder family must be '+', '.join(FAMILIES))
     return family, path
 
 
@@ -326,7 +326,7 @@ def run(args):
             # This is an explicit trusted dependency, not an archive-selected
             # I/O path. Resolve installed launchers before adapter hash checks.
             installed = Path(binary).resolve(strict=True)
-            if not installed.is_file() or not os.access(installed, os.X_OK) or installed.stat().st_size > MAX_INPUT_BYTES:
+            if not installed.is_file() or not os.access(installed, os.X_OK) or not 0 < installed.stat().st_size <= MAX_DECODER_BINARY_BYTES[family]:
                 raise ValueError('Decoder must resolve to a bounded installed executable')
             decoders[family] = str(installed)
         temporary = Path(tempfile.mkdtemp(prefix='.trajectory-archive-', dir=target.parent))

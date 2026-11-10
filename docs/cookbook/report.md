@@ -3,7 +3,7 @@
 <a id="conclusions"></a>
 ## Decisions and recommendations
 
-This project compresses dense 2D/3D trajectory fields by comparing a finite set of compatible encoders, decoding their complete output, and accepting only results that meet an explicit observation contract. It is a practical CPU tool with bounded execution. No training, GPU, hosted language model or API key is required for its ordinary encoders.
+This project compresses dense 2D/3D trajectory fields by comparing a finite set of compatible encoders, decoding their complete output, and accepting only results that meet an explicit observation contract. Its ordinary encoders run on the CPU with bounded execution. The optional PLAS video branch can use GPU preprocessing; no training, hosted language model or API key is required.
 
 For a first use, choose the workflow from the data rather than from a codec name:
 
@@ -122,6 +122,18 @@ DCT and low-rank/PCA candidates express a block with transform coefficients or b
 MDZ supplies established spatial/time-based prediction, quantization, entropy coding and adaptive choices for molecular-dynamics-style data. Our product adds explicit complete transport, original-time/topology framing, optional Morton/lattice compositions and bounded selection. HRTC is an existing temporal trajectory compressor using quantization, support vectors and durations. SPOP/SplineOP is a close spline-allocation reference with a different continuity/state and reconstruction objective. PFPL, SPERR and Mix-Piece supply additional authored coding/layout, transform and segment-sharing approaches. Their adapters preserve scoped dependencies and attribution; none becomes a native default just by being available.
 
 The practical question is which complete compatible archive wins for this request at acceptable cost. It is not whether one family sounds more sophisticated. [MDZ](#ref-mdz), [HRTC](#ref-hrtc) and [SPOP](#ref-spop) are particularly relevant prior work for interpreting this project's scope.
+
+### PLAS grids and lossless HEVC
+
+This optional composition applies the spatial-grid idea from PLAS to XYZ trajectories. Use each row's first observed position as an exact anchor and as its sorting descriptor; entirely hidden retained rows use a zero anchor. The upstream CUDA PLAS algorithm organizes these descriptors into a square grid; a separately labelled NumPy/SciPy port provides a bounded CPU option. Padding creates ghost slots, never removed trajectories. Store the complete grid-to-original-row map so decoding restores every original identity.
+
+Subtract the exact anchors and uniformly quantize the residual XYZ coordinates. With Euclidean error ceiling `epsilon`, choose `Delta = 2 * (epsilon - reserve) / sqrt(3)`. Rounding each coordinate contributes at most `Delta/2`; the reserve covers floating-point arithmetic and the final source-dtype cast. Reject an exhausted reserve or an integer-range overflow rather than clipping. The complete decoded result still faces the original-source audit; the formula alone does not authorize acceptance.
+
+Offset each integer axis to unsigned values and split it into gray8 byte planes, omitting constant planes. Lay out one grid image per original timestamp, then encode each plane with **lossless HEVC**, not a lossy CRF search. Decode and byte-compare every video plane during encoding. Quantization supplies the geometry loss; HEVC preserves the resulting integer planes exactly. Exact anchors, grid map, clock, visibility, IDs, labels or mesh triangles live in the charged side packet. Hidden samples use a canonical coding value and reconstruct as NaN.
+
+The tested FFmpeg/libx265 build uses coding-tree units, its largest coding blocks, of at most 32 pixels (16 on the smallest grid). Its default nominal lossless configuration failed exactness on synthetic picture boundary tests and seven standalone fields; both the pinned and system decoders reproduced the mismatches. A 32-pixel CTU fixed the retained cloth, smooth and wrapped motion planes while keeping B-frames and interprediction. Disabling B-frames alone was insufficient. This is a compatibility choice for the tested build, not a compression innovation. Byte checks remain mandatory. The initial rejected study and diagnostic controls are preserved separately; current table values use the corrected source identity.
+
+This is a trajectory adaptation inspired by PLAS plus video coding, rather than a reproduction of a complete Gaussian compressor. It handles XYZ only; Gaussian scales, rotations, opacity, appearance and rendered-quality evaluation remain outside this codec. The current format requires the trusted FFmpeg executable to match the SHA-256 recorded during encoding. Decoding needs no PLAS, Torch, original source arrays or GPU.
 
 <a id="temporal-allocation"></a>
 ## Temporal allocation, step by step
@@ -302,6 +314,27 @@ E measures the complete selection plus fresh common decoding and independent acc
 
 Every phase uses one CPU/thread, a 256 MiB declared workspace, 768 MiB worker address space and 120 CPU/wall seconds; an optional serial author child has its own 768 MiB cap. The study also has a 600-second wall limit and a 2 GiB monitored disk cap. Source identities and executable hashes are frozen before measurement and rechecked afterward. See [all twelve points](../benchmarks/observed-field/points.csv), [the summary](../benchmarks/observed-field/summary.json) and [portable receipts and measured source](../benchmarks/observed-field/metadata-evidence.zip). This validates compatibility and complete-byte selection on this bake, rather than establishing unseen-data generalization or optimality over every encoder.
 
+### Optional GPU PLAS plus HEVC candidate
+
+The explicit `with-video-cuda` profile adds one upstream GPU PLAS plus HEVC candidate to the ten balanced candidates. Existing `quick`, `balanced` and `thorough` profiles keep their membership. Supply a trusted FFmpeg build with `libx265`, and a separate installed Python environment with CUDA PyTorch, Kornia and the pinned upstream PLAS source. No packages are installed by the encoder. Static discovery lists dependencies without probing the GPU; the references and license notice below give the exact upstream pin.
+
+```bash
+python -m trajectory_agent.observed compress tracks.npy \
+  --times times.npy --valid visible.npy --epsilon 0.5 \
+  --profile with-video-cuda --decoder hevc=/absolute/path/to/ffmpeg \
+  --plas-python /absolute/path/to/cuda-environment/bin/python \
+  --memory-mib 8192 --work-mib 256 \
+  --cpu-seconds 120 --wall-seconds 120 --output-dir video.run
+trajectory-archive decode video.run/archive.trc \
+  --decoder hevc=/absolute/path/to/ffmpeg --output-dir decoded-video
+```
+
+Add identity and other optional decoder flags when available. A missing optional engine is recorded; CUDA failure never silently invokes CPU PLAS. The separate `with-video` profile requests the NumPy/SciPy CPU port and needs no CUDA interpreter. The older native ordering option named `plas` is a different tile heuristic, not either full-grid implementation.
+
+The ordinary 768 MiB process default is unchanged. GPU preprocessing needs an explicitly declared 8 GiB hard address-space ceiling for Torch/CUDA library mappings; the parent codec's auxiliary workspace remains capped at 256 MiB, separately from the helper's host address-space cap. The CLI's explicit `--memory-mib 8192` sets both soft and hard worker limits to 8 GiB. The helper uses one CPU and limits the PyTorch caching allocator to 512 MiB. That GPU cap excludes CUDA context/driver allocations and other allocators; allocated/reserved peaks are recorded. FFmpeg children retain their own 768 MiB address-space cap and one encoder thread. Actual upstream sorting keeps its convergence schedule and is externally deadline-bounded. The CPU port instead has explicit loop caps and is not bitwise equivalent to upstream CUDA.
+
+For a complete fully observed fixed-topology mesh, the Python `trajectory_codec.reference_hevc.encode` API accepts `triangles=faces`, `ordering="plas-cuda"` and `plas_python=interpreter`; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.
+
 <a id="archive-decoding"></a>
 ## Recipes: decode, compact and preserve identity
 
@@ -315,7 +348,7 @@ trajectory-archive decode hrtc-example.trc --output-dir decoded-hrtc \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io
 ```
 
-`python -m trajectory_agent.archive_cli` is equivalent. The caller may provide the `mdz`, `hrtc`, `pfpl`, `sperr` and `mixpiece` families once each. The adapter checks pinned executable/dependency identities. Native-only archives need no authored executable. Optional binaries are not bundled simply because their capability cards are listed.
+`python -m trajectory_agent.archive_cli` is equivalent. The caller may provide the `mdz`, `hrtc`, `pfpl`, `sperr`, `mixpiece` and `hevc` families once each. The adapter checks executable/dependency identities. Native-only archives need no authored executable. Optional binaries are not bundled simply because their capability cards are listed. The `hevc` family means a trusted FFmpeg executable; it does not select a GPU decoder.
 
 Every successful file decode writes `X.npy`, `times.npy` and `metadata.json`. Depending on the actual format, it also exports visibility, explicit IDs, labels, triangles or coverage flags. It does not fabricate missing fields. The manifest lists output shapes/dtypes/hashes, installed limits and `original_source_error_reaudited=false`.
 
@@ -494,6 +527,113 @@ Verified encoding includes the public encoder or full selector search, complete 
 
 Decoding is source-free, after one warm decode, using the median of three timed replays. When a GrowFields baseline and selector have exactly the same archive SHA-256, both curves use the same accepted decode timing witness; the original independent replay records remain preserved. Choosing an encoder does not create a different decoder for identical bytes. The MDZ-based timings include authored subprocess launch and temporary I/O. Small timing differences and nonmonotonic curves can reflect measurement noise. Mesh timing cohorts remain the recorded three-repeat anchors and single-encode extensions, rather than a newly rerun timing campaign.
 
+### Matched PLAS plus HEVC check
+
+<!-- generated:table:hevc:start -->
+
+| Cohort | Method | MB | RMS (% D0) | E (s) | D (s) |
+| --- | --- | --- | --- | --- | --- |
+| GrowFields | Native temporal | 0.139 | 0.2626 | 3.092 | 0.101 |
+| GrowFields | HRTC | 0.141 | 0.2455 | 0.671 | 0.121 |
+| GrowFields | Shipped observed selector | 0.139 | 0.2626 | 9.698 | 0.101 |
+| GrowFields | PLAS CUDA + HEVC | 0.236 | 0.2824 | 4.763 | 0.279 |
+| Cloth | MDZ | 4.400 | 0.0286 | 8.586 | 0.699 |
+| Cloth | Shipped mesh selector | 3.348 | 0.0285 | 22.538 | 0.845 |
+| Cloth | PLAS CUDA + HEVC | 4.716 | 0.0286 | 42.344 | 2.928 |
+| DT4D | MDZ | 2.539 | 0.0281 | 6.928 | 0.629 |
+| DT4D | Shipped mesh selector | 2.360 | 0.0281 | 17.732 | 0.640 |
+| DT4D | PLAS CUDA + HEVC | 4.169 | 0.0277 | 35.714 | 2.420 |
+
+<!-- generated:table:hevc:end -->
+
+This adds one middle-ceiling measurement, not a five-point HEVC RD curve. GrowFields uses the complete signed-label bake at 0.5 source units; the mesh datasets each sum six complete fields at `epsilon/D0 = 0.0005`. Every original observation and exact clock, visibility, identity or topology remains in scope. RMS is observation-weighted after per-field normalization, as above. Decimal MB includes every side packet, row map, anchor and video stream. Retained baseline values and timing cohorts are unchanged.
+
+All thirteen standalone fields pass, as does the separate eleven-candidate observed-field selector run. The XYZ video adaptation uses 69.75% more complete bytes than the shipped GrowFields selector, 40.86% more on cloth and 76.61% more on DT4D. Its RMS is also different, so this is a matched-ceiling comparison rather than an equal-distortion claim. The new `with-video-cuda` selector still chooses native temporal at 138,915 B; its verified encoding takes 16.224 s and fresh decoding 0.101 s. The ten-member baseline retains its original 9.698 s timing. Additional tools increase selection cost even when the accepted packet stays the same. These results support keeping this composition optional for the tested XYZ fields.
+
+The new branch uses upstream PLAS on an RTX A6000 and CPU libx265. E includes external Python/Torch startup, GPU sorting, quantization, lossless video encoding, per-plane byte verification, complete packet reconstruction and the extra independent original-source audit. It is one measured encode without an encoder warmup. D is the median of three source-free common decodes after one warmup; original arrays are loaded only afterward and no GPU or sorter is imported. Baseline warmups and repetitions retain their recorded cohorts. This comparison measures practical complete paths, not equal-hardware kernel speed or matched attained RMS.
+
+The study declares one CPU/thread, 256 MiB auxiliary work, a 768 MiB soft worker address-space limit, an explicit 8 GiB hard ceiling inherited by the CUDA helper, a 512 MiB PyTorch allocator cap excluding context/driver allocations, and separate 768 MiB FFmpeg children. Each phase has 120 CPU/wall seconds; the study has 1,200 wall seconds and a monitored 2 GiB disk cap. Source/input/dependency identities are frozen before numerical execution. Failures have no accepted partial bytes. See [all table points](../benchmarks/plas-hevc/points.csv), [decisions and GPU telemetry](../benchmarks/plas-hevc/summary.json), and [frozen source and raw metadata](../benchmarks/plas-hevc/metadata-evidence.zip).
+
+The complete corrected study takes 156.94 wall seconds and records 141.13 CPU seconds across its phases. Maximum measured individual process RSS is 1,137.01 MiB; that is not a simultaneous process-tree sum. The highest reported PyTorch allocation is 33.55 MiB, with 34 MiB reserved, separately from CUDA context/driver memory and the 8 GiB address-space ceiling. No phase fails its resource or acceptance limits. The rejected predecessor and the insufficient no-B-frame attempt remain in the diagnostic evidence; none of their timings is substituted into this table.
+
+<a id="hevc-crf"></a>
+### Whole-sample video: CRF and the measured envelope
+
+Lossy video should operate on whole coordinate samples rather than independently compressed high and low bytes. If an integer is `q = low + 256 * high`, changing the high byte by one changes the reconstructed integer by 256. Giving both byte planes the same CRF therefore does not give them comparable geometric precision.
+
+The experimental `trajectory_codec.reference_hevc_native` representation instead maps each axis of the anchor-relative residual field into a native 12-bit video sample. Here *native12* names the video sample depth; this remains an FFmpeg/libx265 backend. Find the minimum `low` and maximum `high` over original visible residuals, then use `step = (high - low) / 4095`:
+
+```math
+q=\operatorname{round}\left(\frac{r-\mathrm{low}}{\mathrm{step}}\right),\qquad \widehat r=\mathrm{low}+\mathrm{step}\,\widetilde q.
+```
+
+The encoder submits `q` as gray12 images; the decoder obtains video-reconstructed integers `q_tilde`. A constant axis needs no video stream. Exact first-observed anchors restore the first observations directly; subsequent observations use the decoded residual samples. The exact clock, visibility, IDs, optional labels or topology and row map remain charged side information. Ghost and hidden image pixels may change during lossy video decoding, but never become observations. Stored plane hashes describe the actual decoded video samples, not the pre-video integers.
+
+Twelve-bit quantization alone contributes up to half a step per axis before floating-point effects. CRF adds another error term with no position-space maximum guarantee. The encoder therefore freshly decodes and checks every original visible XYZ vector after casting to the original dtype. It rejects a tolerance violation with diagnostics and no accepted archive. It never clips source geometry or retries a different quality automatically. The separate native10 control is tested but is not swept here.
+
+The predeclared experiment uses all thirteen original fields and six fixed settings: lossless video, then CRF 0, 8, 16, 24 and 32. All share the same 12-bit mapping. Lossless video still includes the geometry quantization; CRF 0 is a separate coding setting, not a synonym for the lossless control. Each point must pass the existing RD grid's loosest maximum-error ceiling: 2 source units on GrowFields, or `0.001 * D0` on every mesh field. Actual RMS and maximum errors are reported. A mesh aggregate requires all six fields; failed settings cannot borrow the successful subset.
+
+<!-- generated:table:crf:start -->
+
+| Cohort | Video mode | MB | RMS (% D0) | Max (% D0) | MSE hull |
+| --- | --- | --- | --- | --- | --- |
+| GrowFields | lossless | 0.385 | 0.024928 | 0.043066 | extension |
+| GrowFields | crf0 | failed (0/1) | - | - | excluded |
+| GrowFields | crf8 | failed (0/1) | - | - | excluded |
+| GrowFields | crf16 | failed (0/1) | - | - | excluded |
+| GrowFields | crf24 | failed (0/1) | - | - | excluded |
+| GrowFields | crf32 | failed (0/1) | - | - | excluded |
+| Cloth | lossless | 5.408 | 0.016394 | 0.044952 | no |
+| Cloth | crf0 | failed (0/6) | - | - | excluded |
+| Cloth | crf8 | failed (0/6) | - | - | excluded |
+| Cloth | crf16 | failed (0/6) | - | - | excluded |
+| Cloth | crf24 | failed (0/6) | - | - | excluded |
+| Cloth | crf32 | failed (0/6) | - | - | excluded |
+| DT4D | lossless | 5.239 | 0.0081415 | 0.020642 | no |
+| DT4D | crf0 | failed (0/6) | - | - | excluded |
+| DT4D | crf8 | failed (0/6) | - | - | excluded |
+| DT4D | crf16 | failed (0/6) | - | - | excluded |
+| DT4D | crf24 | failed (0/6) | - | - | excluded |
+| DT4D | crf32 | failed (0/6) | - | - | excluded |
+
+<!-- generated:table:crf:end -->
+
+The predeclared comparison contains the 55 previously plotted points and three lossless byte-plane HEVC controls. A separate metadata-only audit broadens this to **138 reference points**: all twelve complete mesh policies at five ceilings on both datasets, the fifteen current signed-label GrowFields points, and three byte-plane controls. It uses the same pinned historical RD data, preserves the original 58-point analysis, and recomputes every mesh aggregate from its six field witnesses. This broader pool matters: SPERR+lattice enters the finer-error mesh envelope. Old unsafe or differently labelled GrowFields cohorts remain excluded.
+
+A feasible Pareto point has no measured point with both lower rate and lower distortion. A point can be Pareto-optimal yet lie above a line connecting two other points. For a mathematical convex envelope, use normalized mean squared error `D`, not RMS:
+
+```math
+(D,R)=\lambda(D_a,R_a)+(1-\lambda)(D_b,R_b),\qquad 0\leq\lambda\leq1.
+```
+
+These segments represent ideal statistical time-sharing of complete coding choices. They do not provide an intermediate archive or certify compression of an individual field at an interpolated quality. The figure maps `D` back to the familiar RMS axis, so a straight segment in MSE need not be straight in RMS. Tied points retain all method labels and shipped-selector markers. The table marks an envelope point outside the prior envelope's measured distortion support as **extension**, not evidence of an overlapping quality gain. **Pareto** means feasible and undominated but above the convex envelope.
+
+<!-- generated:figure:hevc-crf:start -->
+
+![Whole-sample 12-bit HEVC CRF sweep against the retained methods. L denotes lossless video on the same quantized geometry grid. Dashed envelopes are computed in normalized MSE and mapped to the displayed RMS axis; connecting segments denote ideal statistical mixtures, not available archives.](assets/hevc-crf-frontier.svg)
+
+<!-- generated:figure:hevc-crf:end -->
+
+**Result.** All thirteen lossless-video controls pass. All sixty-five lossy CRF cases fail their hard maximum-error ceiling, including CRF 0. Consequently only three new dataset aggregates enter the accepted-point plot. The GrowFields lossless control adds a finer-distortion range endpoint; neither mesh control lies on the broader envelope. No tested lossy CRF supplies an accepted hull improvement within the prior distortion range.
+
+To answer the RMS-only question separately, the diagnostic plot below uses complete packet sizes and actual full-source errors measured before rejection. Every field must still have a complete produced packet and a source audit; no passing subset is used. These rejected packets were discarded and have no accepted archive identity. Their coordinates are diagnostic measurements, not available compressed outputs or successful maximum-error results. Some become mathematical RMS-only hull endpoints only after extending far outside the prior distortion range. None improves the broader envelope within its retained support.
+
+<!-- generated:figure:hevc-crf-diagnostic:start -->
+
+![RMS-only diagnostic sweep on a logarithmic RMS axis. Red crosses are complete produced candidates that violate the maximum-error contract and were discarded. Their apparent hull additions extend beyond the prior distortion range. Shading marks the measured reference RMS span; dashed curves describe ideal MSE mixtures only.](assets/hevc-crf-diagnostic.svg)
+
+<!-- generated:figure:hevc-crf-diagnostic:end -->
+
+For example, GrowFields CRF 0 produces 136,706 diagnostic bytes at RMS 0.434835 source units, but its maximum error is 6.904544 against a 2-unit ceiling. It lies 17.28% above the old ideal envelope at that MSE. The lossy mesh settings' worst-error/cap ratios range from 41.6 to 1,811.5 on cloth and 29.1 to 422.2 on DT4D. A lower byte count at these losses does not demonstrate a useful matched-fidelity improvement.
+
+A small follow-up replays the accepted GrowFields lossless packet without original-array loading or a GPU refit. CRF 0 with default tuning, CRF 0 with PSNR tuning, and constant-QP0 with PSNR tuning all remain outside the 2-unit cap. Triangle inequalities with the already source-audited lossless witness give original-source maximum-error lower bounds of 6.883, 6.575 and 2.698 units respectively. QP CSVs confirm that CRF 0 varies frame QP up to 14, whereas the QP0 control uses zero on every frame. CRF and even QP0 are lossy modes, not a numerical lossless promise. These three diagnostic controls take 1.96 s, peak at 88.9 MiB, and justify stopping this round without another full sweep.
+
+The CRF study uses one CPU/thread, 256 MiB auxiliary work, a soft 768 MiB/hard 8 GiB worker address-space limit, a separate 8 GiB CUDA helper with a 512 MiB PyTorch allocator cap excluding driver/context memory, and 768 MiB FFmpeg children. Each complete encode/decode case shares a 180-second wall budget; the 78-case study has 3,600 wall seconds and a monitored 2 GiB disk cap. Every measured encode includes its own GPU helper startup/sort and fresh verification; grid work is not silently amortized across quality settings. A separate cold source-free decode verifies each accepted packet. These D measurements have no warmup and are separate from the earlier median-of-three timing cohort.
+
+The [complete sweep and exclusions](../benchmarks/hevc-crf/points.csv), [raw decisions and error diagnostics](../benchmarks/hevc-crf/summary.json), [broader accepted envelope](../benchmarks/hevc-crf/frontier.json), [original 58-point analysis](../benchmarks/hevc-crf/frontier-primary.json), [RMS-only diagnostics](../benchmarks/hevc-crf/frontier-diagnostic.json), [frozen measured source](../benchmarks/hevc-crf/metadata-evidence.zip) and [postprocessing source and reviews](../benchmarks/hevc-crf/postprocessing-source.zip) retain the distinction between layout changes, CRF changes, source acceptance and mathematical interpolation. This is a finite cookbook comparison on development-known fields, not a proof of universal optimality.
+
+For a bounded field, call `trajectory_codec.reference_hevc_native.encode(X, times, valid, epsilon, binary=ffmpeg, plas_python=cuda_python, bit_depth=12, crf=16, max_work_bytes=256 << 20, wall_seconds=178)`. It returns a complete accepted archive and metrics or raises on failure. Pass exact IDs/labels for observed fields, or `triangles=faces` for fully observed meshes. The common registered decoder uses `decoder_binaries={"hevc": ffmpeg}` and needs the matching executable hash, no GPU and no original source. This experimental API is not added to ordinary selector profiles automatically.
+
 ### What the controlled allocation studies show
 
 On six eight-track/64-frame cloth windows, mixed byte DP uses 10,301 complete bytes at the middle ceiling, versus 10,651 for mixed greedy and 12,155 for mixed uniform. This is a clean same-grammar allocation ablation, not a full-field result. Linear DP can still lose after entropy coding even when its additive objective is no larger. The SplineOP representation attains different RMS/continuity/parameter storage; its larger hard-ceiling packets do not establish an inferior same-family allocator.
@@ -589,7 +729,6 @@ Use the normal report dependencies and a working `pdflatex`; the command records
 
 The practical review is straightforward: establish which observations must remain, choose a compatible finite workflow, audit every accepted reconstruction, compare complete bytes at the requested fidelity, then consider cost. This project provides that usable implementation and evidence. Established DP, predictive coding, entropy coding and author compressors retain their attribution; the current measurements do not establish a new universal compression principle.
 
-<!-- pagebreak -->
 <a id="references"></a>
 ## References and evidence
 
@@ -619,5 +758,7 @@ M. G. Cox. *Curve Fitting with Piecewise Polynomials*. IMA Journal of Applied Ma
 Kitsios and collaborators, *Mix-Piece*, VLDB Journal, 2024, [DOI 10.1007/s00778-024-00862-z](https://doi.org/10.1007/s00778-024-00862-z); [author implementation](https://xkitsios.github.io/Mix-Piece_Sim-Piece/). Related segment storage motivates measuring complete size beyond segment counts; this project's K-best/shared-boundary heuristic is not a renamed implementation of that grouping algorithm.
 
 SPERR: [NCAR author implementation](https://github.com/NCAR/SPERR), [IPDPS 2023 paper](https://vast.ucar.edu/pdfs/SPERR_IPDPS.pdf), [DOI 10.1109/IPDPS54959.2023.00104](https://doi.org/10.1109/IPDPS54959.2023.00104). PFPL: [author implementation](https://github.com/burtscher/PFPL) and [IPDPS 2025 paper](https://userweb.cs.txstate.edu/~burtscher/papers/ipdps25a.pdf). Their numerical/transform/layout ideas remain attributed when used as references or inspiration.
+
+PLAS: [Fraunhofer HHI author implementation](https://github.com/fraunhoferhhi/PLAS), *Compact 3D Scene Representation via Self-Organizing Gaussian Grids*. The GPU branch executes the Apache-2.0 upstream core pinned to commit `4f1109c94f29a5a6de62bdf8f20cb3ce1ff0e680`, SHA-256 `dc9329fe30a09b3caf1b244ab51a87f225b696a46bdbdbc2c675aa111a21fc95`; the CPU port is separately labelled. [License and adaptation notice](../../LICENSES/PLAS-NOTICE.md). HEVC transport uses FFmpeg/libx265; see the [x265 lossless and thread controls](https://x265.readthedocs.io/en/master/cli.html). These references credit the spatial organization and video coding; this project contributes the trajectory framing, quantization, contract checks and optional selector integration.
 
 Primary measurements: [matched three-dataset aggregates](../benchmarks/matched-three-dataset/summary.json), [complete RD points](../benchmarks/rd-three/rd-points.csv), [shared-knot aggregates/cases](../benchmarks/shared-temporal-knots/summary.json), and the [evidence index](../evidence.md). These machine artifacts, their exact source snapshots and independent validations govern every numerical claim in the cookbook.

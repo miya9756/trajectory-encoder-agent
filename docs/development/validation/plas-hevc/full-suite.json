@@ -1,0 +1,11 @@
+{
+  "status": "pass",
+  "tests": 1055,
+  "isolated_modules": 126,
+  "skipped": 13,
+  "one_cpu": true,
+  "per_process_address_space_bytes": 2147483648,
+  "suite_cpu_seconds": 240,
+  "suite_wall_seconds": 300,
+  "log_sha256": "235ee9df1e81337e44c16f84c919cf0f95491bda19ca0a88ddb3f5524cbad32e"
+}

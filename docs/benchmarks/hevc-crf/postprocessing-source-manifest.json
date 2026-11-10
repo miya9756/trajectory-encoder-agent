@@ -1,0 +1,63 @@
+{
+  "archive_sha256": "af9d87e2530612f2cbfb7be6439e531d56e07e443c8419b41c89bfbe9c6f4b41",
+  "members": {
+    "diagnose_native12_quality.py": {
+      "bytes": 10432,
+      "sha256": "25db267565aed8e570d58856b824f8115c23ced0f5df71faf02900ae55ebc562"
+    },
+    "hevc-crf-frontier-review.json": {
+      "bytes": 1716,
+      "sha256": "dc88498d7b0978cad61c442cc0c7f746ed8e54d8699172f15cbb2c860259be3a"
+    },
+    "hevc-crf-harness-independent-review.json": {
+      "bytes": 2456,
+      "sha256": "039f1e41875859823e108db0e6532f646e8bc03fb6f9cba2602c4d6c6bfaccaf"
+    },
+    "hevc-native-crf-static-analysis.json": {
+      "bytes": 4823,
+      "sha256": "3436492b8b3a16ecf143b60290392fc6258d19c79ab4904897ba9eefff9b4196"
+    },
+    "hevc-native-implementation-qa.json": {
+      "bytes": 3696,
+      "sha256": "9b04ea7a14c6c252ce4f75c7e75b23f8ef9d7c38252fc32e452e6b94b6b1cfac"
+    },
+    "hevc_rd_broad_audit.py": {
+      "bytes": 17247,
+      "sha256": "eb1f34699189fed658f92445790f8c8fb33752a2c208ef6a3b7a297991261486"
+    },
+    "hevc_rd_diagnostic_hull.py": {
+      "bytes": 13156,
+      "sha256": "c81e57b2083b0a824d683e06a44edb35a7dcb8ea555dc7ff46e7309be7c8c3b7"
+    },
+    "hevc_rd_frontier.py": {
+      "bytes": 22330,
+      "sha256": "e2c535c2804a62dfaeea4504542d06d30170a2e10fd027a2ad49e9bf0e37270d"
+    },
+    "native12-quality-diagnostic.json": {
+      "bytes": 125213,
+      "sha256": "5f1c08cb6125a6e614c7708cc6bfc5a77bdf9dc864b6667e87398fb3b1f04e8c"
+    },
+    "offline-wheel-native12-final-verification.json": {
+      "bytes": 17391,
+      "sha256": "b777172f822f1c815ba869ca0b6464ffd22baa6b8dbc36cb8ea64ae886fbb1e2"
+    },
+    "reference-selection/build_cookbook.py": {
+      "bytes": 45409,
+      "sha256": "24ea924405977f3bd5ee929903f7ab458549e7f2f7006df06e5b8efe6f1f6e5c"
+    },
+    "test_hevc_rd_broad_audit.py": {
+      "bytes": 3421,
+      "sha256": "75f9d726184955ecdb8130d0c6f1bff10a7c3e6877ee279678ad2e8f493eff3f"
+    },
+    "test_hevc_rd_diagnostic_hull.py": {
+      "bytes": 4738,
+      "sha256": "2333df0fd92fb3d7b0e5fd05d098c1557287faf0e6f014039ed236a780ae8a7b"
+    },
+    "test_hevc_rd_frontier.py": {
+      "bytes": 8781,
+      "sha256": "8cba5dd9e3608df0c3c2b576055afc438bdf264a10baac42559771b7d848d372"
+    }
+  },
+  "metadata_only": true,
+  "no_arrays_or_encoded_payloads": true
+}

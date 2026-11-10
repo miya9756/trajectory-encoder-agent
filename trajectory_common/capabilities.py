@@ -14,7 +14,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 7
+CATALOGUE_VERSION = 9
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence', 'observed-field')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -523,19 +523,25 @@ _CARDS['observed-field/portfolio'] = dict(
     supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
     selectable_in=[], entrypoint='trajectory_agent.observed:select_field_encoder',
     decoder=dict(entrypoint='trajectory_agent.archive:decode_archive',external=False,source_required=False,
-                 optional_author_families=['mdz','hrtc'],identity='Exact dependency identities from the selected archive'),
-    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ and/or HRTC executable'],availability='not-probed'),
+                 optional_author_families=['mdz','hrtc','hevc'],identity='Exact dependency identities from the selected archive'),
+    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ/HRTC executable or FFmpeg with libx265',
+        'Explicit PLAS CUDA backend: trusted external Python with CUDA PyTorch and upstream PLAS'],availability='not-probed'),
     profiles=list(OBSERVED_PROFILES),profile_members={name:list(labels) for name,labels in OBSERVED_PROFILES.items()},
     candidate_descriptions=observed_candidates(),
     limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
                 max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
-                max_candidates=12,default_wall_seconds=120),
+                max_candidates=12,default_wall_seconds=120,default_process_memory_mib=768,
+                optional_cuda_helper_address_space_bytes=8<<30,cuda_memory_bytes=512<<20),
     options=dict(profile=dict(default='balanced',values=list(OBSERVED_PROFILES)),
                  objective=dict(default='plain',values=['plain','compact']),batch_tracks=dict(default=128),
-                 strict_coverage=True,decoder_binaries='Trusted explicit mdz/hrtc paths; missing/incompatible candidates are recorded'),
+                 strict_coverage=True,decoder_binaries='Trusted explicit mdz/hrtc/hevc paths; hevc is FFmpeg with libx265; missing/incompatible candidates are recorded',
+                 plas_python='Trusted caller Python for plas-hevc-cuda only; decoder never uses this path'),
     objective='Smallest freshly source-audited complete available candidate; compact mode ranks every full envelope',
     input_notes=['Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
-        'Missing IDs explicitly use original row indices; author candidates require original float32 XYZ',
+        'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
+        'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
+        'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
+        'CUDA helper requires an explicitly declared >=8192 MiB hard address-space cap and uses a 512 MiB GPU allocation cap; default 768 MiB CPU caps remain unchanged',
         'No gaps are filled, no observations removed, and no mesh faces fabricated',
         'Whole-field bounded selection is distinct from the generic native streaming pilot',
         'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win'],
@@ -559,6 +565,80 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
                  'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
                  'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory'],
     docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#references'])
+
+_CARDS['reference/hevc'] = dict(
+    id='reference/hevc',name='PLAS + HEVC',kind='experimental-composition',
+    family='hevc-quantized-attribute-transport',scope='reference',maturity='experimental',
+    contract_id=POINTS_CONTRACT,
+    execution_scope='Complete bounded XYZ observed field including births, retirement and gaps',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],
+                  topology=['none']),
+    selectable_in=[],entrypoint='trajectory_codec.reference_hevc:encode',
+    decoder=dict(entrypoint='trajectory_codec.reference_hevc:decode_archive',external=True,source_required=False,
+                 identity='Exact pinned FFmpeg binary SHA256; archive bytes never select executable paths'),
+    dependencies=dict(python=['numpy','scipy','zstandard'],external=['caller-provided FFmpeg with libx265 and HEVC decoding'],
+                      optional=['plas-cuda: trusted external Python with CUDA PyTorch and upstream PLAS'],availability='not-probed'),
+    profiles=['plas-cpu','plas-cuda'],
+    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
+                max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
+                max_decoder_binary_bytes=128<<20,effective_wall_seconds=88,threads=1,
+                cuda_helper_address_space_bytes=8<<30,cuda_memory_bytes=512<<20,
+                max_plas_python_binary_bytes=64<<20),
+    options=dict(required=['binary'],optional=['track_ids','organ_labels','max_work_bytes','wall_seconds','plas_python'],
+                 ordering=dict(default='plas-cpu',values=['plas-cpu','plas-cuda'])),
+    objective='Full source-dtype Euclidean error audit after quantization, PLAS grid packing, lossless HEVC and inverse reconstruction',
+    input_notes=['PLAS CPU algorithm adaptation is separately attributed; not a benchmark of the upstream GPU implementation',
+        'plas-cuda explicitly uses upstream PLAS in a caller-provided CUDA Python runtime; dependencies are not probed during discovery and no CPU fallback is allowed',
+        'CUDA helper needs an explicitly declared >=8192 MiB hard process cap, keeps a 512 MiB GPU cap, and shares the encoder deadline; CPU defaults remain unchanged',
+        'Every trajectory remains present; padding, grid mapping, anchors, quantization metadata, visibility, identities and topology count',
+        'HEVC carries integer code planes losslessly; actual decoded-plane equality and final source acceptance remain mandatory',
+        'Temporal polynomial knot fitting is not part of this dense video candidate',
+        'Source-free decoding reconstructs original rows, clock and source dtype; it does not repeat an original-source error audit',
+        'Existing generic/native/mesh and observed quick/balanced/thorough defaults do not automatically run HEVC'],
+    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#extension'])
+
+_CARDS['reference/hevc-mesh'] = deepcopy(_CARDS['reference/hevc'])
+_CARDS['reference/hevc-mesh'].update(
+    id='reference/hevc-mesh',name='PLAS + HEVC mesh',contract_id=MESH_CONTRACT,
+    execution_scope='Complete bounded fully observed XYZ mesh with exact original triangles',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']),
+    options=dict(required=['binary','triangles'],optional=['max_work_bytes','wall_seconds','plas_python'],
+                 ordering=dict(default='plas-cpu',values=['plas-cpu','plas-cuda'])))
+
+_CARDS['reference/hevc-native'] = dict(
+    id='reference/hevc-native',name='PLAS + native gray12 HEVC CRF experiment',kind='experimental-composition',
+    family='hevc-native-geometry-transport',scope='reference',maturity='experimental',contract_id=POINTS_CONTRACT,
+    execution_scope='Complete bounded XYZ observed field; explicit CRF/lossless experiment outside selector profiles',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
+    selectable_in=[],entrypoint='trajectory_codec.reference_hevc_native:encode',
+    decoder=dict(entrypoint='trajectory_codec.reference_hevc_native:decode_archive',external=True,source_required=False,
+                 identity='Exact FFmpeg executable SHA256 used by encoding; decoder uses no PLAS/Torch/GPU/source arrays'),
+    dependencies=dict(python=['numpy','scipy','zstandard'],
+        external=['Trusted FFmpeg with native gray12 libx265 encoding and HEVC decoding'],
+        optional=['plas-cuda: trusted external Python with CUDA PyTorch, Kornia and pinned upstream PLAS'],availability='not-probed'),
+    profiles=['lossless','crf0','crf8','crf16','crf24','crf32'],
+    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
+        max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
+        max_decoder_binary_bytes=128<<20,effective_wall_seconds=178,threads=1,
+        cuda_helper_address_space_bytes=8<<30,cuda_torch_allocator_bytes=512<<20),
+    options=dict(required=['binary'],optional=['track_ids','organ_labels','plas_python','max_work_bytes','wall_seconds'],
+        ordering=dict(default='plas-cuda',values=['plas-cpu','plas-cuda']),bit_depth=dict(default=12,values=[12]),
+        crf=dict(default=None,values=[None,0,8,16,24,32],meaning='None means actual x265 lossless; CRF0 is a separate lossy control')),
+    objective='Measure complete rate and actual RMS/max distortion for explicitly configured native-depth HEVC; fresh original-source hard-ceiling acceptance',
+    input_notes=['Fixed anchor-relative axis bounds and integer gray12 geometry planes are a separate format from lossless byte-plane HEVC',
+        'Lossless video preserves quantized integer geometry; CRF controls are lossy and may exceed epsilon, in which case accepted bytes are null',
+        'Original rows, clock, visibility, identity dtypes, optional label absence, anchors, grid mapping and side metadata all remain charged',
+        'PLAS CUDA never falls back to CPU; its 512MiB cap covers only the PyTorch caching allocator, excluding driver/context and other allocators',
+        'Parent codec workspace is 256 MiB; optional external CUDA Python has separately declared 8 GiB hard address space',
+        'No CRF setting is promoted into existing observed, mesh or generic selector profiles'],
+    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#extension'])
+
+_CARDS['reference/hevc-native-mesh'] = deepcopy(_CARDS['reference/hevc-native'])
+_CARDS['reference/hevc-native-mesh'].update(
+    id='reference/hevc-native-mesh',name='PLAS + native gray12 HEVC mesh CRF experiment',contract_id=MESH_CONTRACT,
+    execution_scope='Complete bounded fully observed fixed-topology XYZ mesh; standalone experimental encoder',
+    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']))
+_CARDS['reference/hevc-native-mesh']['options']['required'].append('triangles')
 
 # Field selection is an explicit new scope; existing trajectory/mesh defaults
 # remain unchanged. Advertise each component's availability in that scope.

@@ -66,6 +66,11 @@
       "title": "Transforms and authored references"
     },
     {
+      "anchor": "plas-grids-and-lossless-hevc",
+      "level": 3,
+      "title": "PLAS grids and lossless HEVC"
+    },
+    {
       "anchor": "temporal-allocation",
       "level": 2,
       "title": "Temporal allocation, step by step"
@@ -131,6 +136,11 @@
       "title": "Engineering validation on the complete GrowFields bake"
     },
     {
+      "anchor": "optional-gpu-plas-plus-hevc-candidate",
+      "level": 3,
+      "title": "Optional GPU PLAS plus HEVC candidate"
+    },
+    {
       "anchor": "archive-decoding",
       "level": 2,
       "title": "Recipes: decode, compact and preserve identity"
@@ -184,6 +194,16 @@
       "anchor": "rate-versus-encoding-and-decoding-cost",
       "level": 3,
       "title": "Rate versus encoding and decoding cost"
+    },
+    {
+      "anchor": "matched-plas-plus-hevc-check",
+      "level": 3,
+      "title": "Matched PLAS plus HEVC check"
+    },
+    {
+      "anchor": "hevc-crf",
+      "level": 3,
+      "title": "Whole-sample video: CRF and the measured envelope"
     },
     {
       "anchor": "what-the-controlled-allocation-studies-show",
@@ -253,6 +273,307 @@
   ],
   "authoring_source": "docs/cookbook/report.md",
   "comparison_figures": {
+    "hevc_crf": {
+      "datasets": {
+        "cloth": {
+          "new_complete_points": 1,
+          "new_hull_point_ids": [],
+          "plotted_point_ids": [
+            "retained:cloth:lossless-byteplanes-v3",
+            "retained:cloth:mdz:0.0001",
+            "retained:cloth:mdz:0.0002",
+            "retained:cloth:mdz:0.0005",
+            "retained:cloth:mdz:0.00075",
+            "retained:cloth:mdz:0.001",
+            "retained:cloth:hrtc:0.0001",
+            "retained:cloth:hrtc:0.0002",
+            "retained:cloth:hrtc:0.0005",
+            "retained:cloth:hrtc:0.00075",
+            "retained:cloth:hrtc:0.001",
+            "retained:cloth:pfpl:0.0001",
+            "retained:cloth:pfpl:0.0002",
+            "retained:cloth:pfpl:0.0005",
+            "retained:cloth:pfpl:0.00075",
+            "retained:cloth:pfpl:0.001",
+            "retained:cloth:sperr:0.0001",
+            "retained:cloth:sperr:0.0002",
+            "retained:cloth:sperr:0.0005",
+            "retained:cloth:sperr:0.00075",
+            "retained:cloth:sperr:0.001",
+            "retained:cloth:mixpiece:0.0001",
+            "retained:cloth:mixpiece:0.0002",
+            "retained:cloth:mixpiece:0.0005",
+            "retained:cloth:mixpiece:0.00075",
+            "retained:cloth:mixpiece:0.001",
+            "retained:cloth:native-auto:0.0001",
+            "retained:cloth:native-auto:0.0002",
+            "retained:cloth:native-auto:0.0005",
+            "retained:cloth:native-auto:0.00075",
+            "retained:cloth:native-auto:0.001",
+            "retained:cloth:native-bitplanes:0.0001",
+            "retained:cloth:native-bitplanes:0.0002",
+            "retained:cloth:native-bitplanes:0.0005",
+            "retained:cloth:native-bitplanes:0.00075",
+            "retained:cloth:native-bitplanes:0.001",
+            "retained:cloth:mdz-lattice:0.0001",
+            "retained:cloth:mdz-lattice:0.0002",
+            "retained:cloth:mdz-lattice:0.0005",
+            "retained:cloth:mdz-lattice:0.00075",
+            "retained:cloth:mdz-lattice:0.001",
+            "retained:cloth:mdz-morton:0.0001",
+            "retained:cloth:mdz-morton:0.0002",
+            "retained:cloth:mdz-morton:0.0005",
+            "retained:cloth:mdz-morton:0.00075",
+            "retained:cloth:mdz-morton:0.001",
+            "retained:cloth:mdz-combined:0.0001",
+            "retained:cloth:mdz-combined:0.0002",
+            "retained:cloth:mdz-combined:0.0005",
+            "retained:cloth:mdz-combined:0.00075",
+            "retained:cloth:mdz-combined:0.001",
+            "retained:cloth:sperr-lattice:0.0001",
+            "retained:cloth:sperr-lattice:0.0002",
+            "retained:cloth:sperr-lattice:0.0005",
+            "retained:cloth:sperr-lattice:0.00075",
+            "retained:cloth:sperr-lattice:0.001",
+            "retained:cloth:selector-four:0.0001",
+            "retained:cloth:selector-four:0.0002",
+            "retained:cloth:selector-four:0.0005",
+            "retained:cloth:selector-four:0.00075",
+            "retained:cloth:selector-four:0.001",
+            "new:cloth:native12-lossless"
+          ],
+          "retained_points": 61
+        },
+        "dt4d": {
+          "new_complete_points": 1,
+          "new_hull_point_ids": [],
+          "plotted_point_ids": [
+            "retained:dt4d:lossless-byteplanes-v3",
+            "retained:dt4d:mdz:0.0001",
+            "retained:dt4d:mdz:0.0002",
+            "retained:dt4d:mdz:0.0005",
+            "retained:dt4d:mdz:0.00075",
+            "retained:dt4d:mdz:0.001",
+            "retained:dt4d:hrtc:0.0001",
+            "retained:dt4d:hrtc:0.0002",
+            "retained:dt4d:hrtc:0.0005",
+            "retained:dt4d:hrtc:0.00075",
+            "retained:dt4d:hrtc:0.001",
+            "retained:dt4d:pfpl:0.0001",
+            "retained:dt4d:pfpl:0.0002",
+            "retained:dt4d:pfpl:0.0005",
+            "retained:dt4d:pfpl:0.00075",
+            "retained:dt4d:pfpl:0.001",
+            "retained:dt4d:sperr:0.0001",
+            "retained:dt4d:sperr:0.0002",
+            "retained:dt4d:sperr:0.0005",
+            "retained:dt4d:sperr:0.00075",
+            "retained:dt4d:sperr:0.001",
+            "retained:dt4d:mixpiece:0.0001",
+            "retained:dt4d:mixpiece:0.0002",
+            "retained:dt4d:mixpiece:0.0005",
+            "retained:dt4d:mixpiece:0.00075",
+            "retained:dt4d:mixpiece:0.001",
+            "retained:dt4d:native-auto:0.0001",
+            "retained:dt4d:native-auto:0.0002",
+            "retained:dt4d:native-auto:0.0005",
+            "retained:dt4d:native-auto:0.00075",
+            "retained:dt4d:native-auto:0.001",
+            "retained:dt4d:native-bitplanes:0.0001",
+            "retained:dt4d:native-bitplanes:0.0002",
+            "retained:dt4d:native-bitplanes:0.0005",
+            "retained:dt4d:native-bitplanes:0.00075",
+            "retained:dt4d:native-bitplanes:0.001",
+            "retained:dt4d:mdz-lattice:0.0001",
+            "retained:dt4d:mdz-lattice:0.0002",
+            "retained:dt4d:mdz-lattice:0.0005",
+            "retained:dt4d:mdz-lattice:0.00075",
+            "retained:dt4d:mdz-lattice:0.001",
+            "retained:dt4d:mdz-morton:0.0001",
+            "retained:dt4d:mdz-morton:0.0002",
+            "retained:dt4d:mdz-morton:0.0005",
+            "retained:dt4d:mdz-morton:0.00075",
+            "retained:dt4d:mdz-morton:0.001",
+            "retained:dt4d:mdz-combined:0.0001",
+            "retained:dt4d:mdz-combined:0.0002",
+            "retained:dt4d:mdz-combined:0.0005",
+            "retained:dt4d:mdz-combined:0.00075",
+            "retained:dt4d:mdz-combined:0.001",
+            "retained:dt4d:sperr-lattice:0.0001",
+            "retained:dt4d:sperr-lattice:0.0002",
+            "retained:dt4d:sperr-lattice:0.0005",
+            "retained:dt4d:sperr-lattice:0.00075",
+            "retained:dt4d:sperr-lattice:0.001",
+            "retained:dt4d:selector-four:0.0001",
+            "retained:dt4d:selector-four:0.0002",
+            "retained:dt4d:selector-four:0.0005",
+            "retained:dt4d:selector-four:0.00075",
+            "retained:dt4d:selector-four:0.001",
+            "new:dt4d:native12-lossless"
+          ],
+          "retained_points": 61
+        },
+        "growfields": {
+          "new_complete_points": 1,
+          "new_hull_point_ids": [
+            "new:growfields:native12-lossless"
+          ],
+          "plotted_point_ids": [
+            "retained:growfields:native-temporal:0.125",
+            "retained:growfields:native-temporal:0.25",
+            "retained:growfields:native-temporal:0.5",
+            "retained:growfields:native-temporal:1.0",
+            "retained:growfields:native-temporal:2.0",
+            "retained:growfields:hrtc:0.125",
+            "retained:growfields:hrtc:0.25",
+            "retained:growfields:hrtc:0.5",
+            "retained:growfields:hrtc:1.0",
+            "retained:growfields:hrtc:2.0",
+            "retained:growfields:selector-balanced:0.125",
+            "retained:growfields:selector-balanced:0.25",
+            "retained:growfields:selector-balanced:0.5",
+            "retained:growfields:selector-balanced:1.0",
+            "retained:growfields:selector-balanced:2.0",
+            "retained:growfields:lossless-byteplanes-v3",
+            "new:growfields:native12-lossless"
+          ],
+          "retained_points": 16
+        }
+      },
+      "distortion_domain": "normalized MSE; RMS axis display"
+    },
+    "hevc_crf_diagnostic": {
+      "datasets": {
+        "cloth": {
+          "accepted_archive_claim_for_rejected": false,
+          "produced_diagnostics": [
+            {
+              "rate": 8.220464875876013,
+              "rejected": false,
+              "rms_percent_D0": 0.016394454777418965,
+              "variant": "native12-lossless"
+            },
+            {
+              "rate": 1.9046624405223394,
+              "rejected": true,
+              "rms_percent_D0": 0.2268702833619623,
+              "variant": "native12-crf0"
+            },
+            {
+              "rate": 1.3914093735273103,
+              "rejected": true,
+              "rms_percent_D0": 0.45479985822796015,
+              "variant": "native12-crf8"
+            },
+            {
+              "rate": 1.1029415788753592,
+              "rejected": true,
+              "rms_percent_D0": 0.920423024482536,
+              "variant": "native12-crf16"
+            },
+            {
+              "rate": 0.966800443897174,
+              "rejected": true,
+              "rms_percent_D0": 2.075220391954255,
+              "variant": "native12-crf24"
+            },
+            {
+              "rate": 0.9196378893601496,
+              "rejected": true,
+              "rms_percent_D0": 4.590244029363822,
+              "variant": "native12-crf32"
+            }
+          ],
+          "reference_points": 61
+        },
+        "dt4d": {
+          "accepted_archive_claim_for_rejected": false,
+          "produced_diagnostics": [
+            {
+              "rate": 16.55241269816194,
+              "rejected": false,
+              "rms_percent_D0": 0.008141470542319132,
+              "variant": "native12-lossless"
+            },
+            {
+              "rate": 4.414227375771123,
+              "rejected": true,
+              "rms_percent_D0": 0.14352256069311814,
+              "variant": "native12-crf0"
+            },
+            {
+              "rate": 3.3765957614868762,
+              "rejected": true,
+              "rms_percent_D0": 0.31312662585141443,
+              "variant": "native12-crf8"
+            },
+            {
+              "rate": 2.7472073680302684,
+              "rejected": true,
+              "rms_percent_D0": 0.6692161699677399,
+              "variant": "native12-crf16"
+            },
+            {
+              "rate": 2.4285495375234003,
+              "rejected": true,
+              "rms_percent_D0": 1.374174699583551,
+              "variant": "native12-crf24"
+            },
+            {
+              "rate": 2.2881051492484263,
+              "rejected": true,
+              "rms_percent_D0": 2.7238738717000874,
+              "variant": "native12-crf32"
+            }
+          ],
+          "reference_points": 61
+        },
+        "growfields": {
+          "accepted_archive_claim_for_rejected": false,
+          "produced_diagnostics": [
+            {
+              "rate": 13.044732995827067,
+              "rejected": false,
+              "rms_percent_D0": 0.024927937905346646,
+              "variant": "native12-lossless"
+            },
+            {
+              "rate": 4.63321824228431,
+              "rejected": true,
+              "rms_percent_D0": 0.4279992176737057,
+              "variant": "native12-crf0"
+            },
+            {
+              "rate": 3.6328666144167427,
+              "rejected": true,
+              "rms_percent_D0": 0.9422615456642839,
+              "variant": "native12-crf8"
+            },
+            {
+              "rate": 2.9140884153445317,
+              "rejected": true,
+              "rms_percent_D0": 2.2495306106126547,
+              "variant": "native12-crf16"
+            },
+            {
+              "rate": 2.5089114363786567,
+              "rejected": true,
+              "rms_percent_D0": 5.27655074120387,
+              "variant": "native12-crf24"
+            },
+            {
+              "rate": 2.2948166663136265,
+              "rejected": true,
+              "rms_percent_D0": 11.487710825404292,
+              "variant": "native12-crf32"
+            }
+          ],
+          "reference_points": 16
+        }
+      },
+      "diagnostic_only": true,
+      "xscale": "log RMS"
+    },
     "rate_decoding": {
       "point_counts": {
         "cloth/hrtc": 5,
@@ -1202,6 +1523,1993 @@
     "python": "3.11.5"
   },
   "evidence_selection": {
+    "crf": [
+      {
+        "complete": true,
+        "complete_bytes": 384893,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_over_epsilon": 0.021876820540134952,
+        "max_error_percent_D0": 0.04306584703615151,
+        "normalized_mse": 6.214020882128181e-08,
+        "passing_fields": 1,
+        "point": {
+          "cases": 1,
+          "complete_bytes": 384893,
+          "dataset": "growfields",
+          "established_55_point_comparison": {
+            "baseline_envelope_mse_support": [
+              3.908286557482943e-07,
+              8.8062444195095e-05
+            ],
+            "baseline_ideal_mixture_rate": null,
+            "baseline_measured_rms_range_percent_D0": [
+              0.06251629033686294,
+              1.007276799056148
+            ],
+            "comparison_status": "range-extension-endpoint; no extrapolated baseline comparison",
+            "dominates_retained_measured_point_ids": [],
+            "inside_baseline_envelope_support": false,
+            "inside_baseline_measured_rms_range": false,
+            "new_rate_minus_baseline_ideal_rate": null,
+            "relative_rate_difference": null
+          },
+          "hull_interpretation": "range extension only",
+          "label": "Native12 + HEVC lossless video",
+          "max_error_percent_D0": 0.04306584703615151,
+          "method": "native12-lossless",
+          "normalized_mse": 6.214020882128181e-08,
+          "on_combined_lower_envelope": true,
+          "origin": "new-native12-video-sweep",
+          "passing": 1,
+          "point_id": "new:growfields:native12-lossless",
+          "primary_58_hull_interpretation": "range extension only",
+          "primary_58_on_lower_envelope": true,
+          "primary_58_reference_comparison": {
+            "baseline_envelope_mse_support": [
+              3.908286557482943e-07,
+              8.8062444195095e-05
+            ],
+            "baseline_ideal_mixture_rate": null,
+            "baseline_measured_rms_range_percent_D0": [
+              0.06251629033686294,
+              1.007276799056148
+            ],
+            "comparison_status": "range-extension-endpoint; no extrapolated baseline comparison",
+            "dominates_retained_measured_point_ids": [],
+            "inside_baseline_envelope_support": false,
+            "inside_baseline_measured_rms_range": false,
+            "new_rate_minus_baseline_ideal_rate": null,
+            "relative_rate_difference": null
+          },
+          "rate_bits_per_observed_XYZ": 13.044732995827067,
+          "retained_baseline_comparison": {
+            "baseline_envelope_mse_support": [
+              3.908286557482943e-07,
+              8.8062444195095e-05
+            ],
+            "baseline_ideal_mixture_rate": null,
+            "baseline_measured_rms_range_percent_D0": [
+              0.06251629033686294,
+              1.007276799056148
+            ],
+            "comparison_status": "range-extension-endpoint; no extrapolated baseline comparison",
+            "dominates_retained_measured_point_ids": [],
+            "inside_baseline_envelope_support": false,
+            "inside_baseline_measured_rms_range": false,
+            "new_rate_minus_baseline_ideal_rate": null,
+            "relative_rate_difference": null
+          },
+          "rms_percent_D0": 0.024927937905346646,
+          "shipped": false,
+          "trial_case_ids": [
+            "native12-lossless-growfields-local-trained-bake-5000"
+          ],
+          "variant_id": "native12-lossless",
+          "visible_samples": 236045
+        },
+        "rate_bits_per_observed_XYZ": 13.044732995827067,
+        "rms_percent_D0": 0.024927937905346646,
+        "status": "complete",
+        "trial_case_ids": [
+          "native12-lossless-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-lossless",
+        "visible_samples": 236045
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [
+          {
+            "case_id": "native12-crf0-growfields-local-trained-bake-5000",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-growfields-eps0.5",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf0-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-crf0"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [
+          {
+            "case_id": "native12-crf8-growfields-local-trained-bake-5000",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-growfields-eps0.5",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf8-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-crf8"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [
+          {
+            "case_id": "native12-crf16-growfields-local-trained-bake-5000",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-growfields-eps0.5",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf16-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-crf16"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [
+          {
+            "case_id": "native12-crf24-growfields-local-trained-bake-5000",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-growfields-eps0.5",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf24-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-crf24"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "growfields",
+        "expected_fields": 1,
+        "failures": [
+          {
+            "case_id": "native12-crf32-growfields-local-trained-bake-5000",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-growfields-eps0.5",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf32-growfields-local-trained-bake-5000"
+        ],
+        "variant_id": "native12-crf32"
+      },
+      {
+        "complete": true,
+        "complete_bytes": 5407504,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_over_epsilon": 0.44951982837349896,
+        "max_error_percent_D0": 0.0449519828373499,
+        "normalized_mse": 2.6877814744883554e-08,
+        "passing_fields": 6,
+        "point": {
+          "cases": 6,
+          "complete_bytes": 5407504,
+          "dataset": "cloth",
+          "established_55_point_comparison": {
+            "baseline_envelope_mse_support": [
+              1.5651935436915901e-09,
+              3.2503073016361065e-07
+            ],
+            "baseline_ideal_mixture_rate": 6.589522594141683,
+            "baseline_measured_rms_range_percent_D0": [
+              0.003956252701347059,
+              0.057124909913443045
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:cloth:hrtc:0.0005"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 1.6309422817343298,
+            "relative_rate_difference": 0.24750537818692583
+          },
+          "hull_interpretation": "not on combined lower envelope",
+          "label": "Native12 + HEVC lossless video",
+          "max_error_percent_D0": 0.0449519828373499,
+          "method": "native12-lossless",
+          "normalized_mse": 2.6877814744883554e-08,
+          "on_combined_lower_envelope": false,
+          "origin": "new-native12-video-sweep",
+          "passing": 6,
+          "point_id": "new:cloth:native12-lossless",
+          "primary_58_hull_interpretation": "not on combined lower envelope",
+          "primary_58_on_lower_envelope": false,
+          "primary_58_reference_comparison": {
+            "baseline_envelope_mse_support": [
+              1.5651935436915901e-09,
+              3.2503073016361065e-07
+            ],
+            "baseline_ideal_mixture_rate": 6.589522594141683,
+            "baseline_measured_rms_range_percent_D0": [
+              0.003956252701347059,
+              0.057124909913443045
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:cloth:hrtc:0.0005"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 1.6309422817343298,
+            "relative_rate_difference": 0.24750537818692583
+          },
+          "rate_bits_per_observed_XYZ": 8.220464875876013,
+          "retained_baseline_comparison": {
+            "baseline_envelope_mse_support": [
+              1.0843448329394568e-09,
+              3.2503073016361065e-07
+            ],
+            "baseline_ideal_mixture_rate": 6.589522594141683,
+            "baseline_measured_rms_range_percent_D0": [
+              0.003292939162722957,
+              0.05789739421886055
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:cloth:hrtc:0.0005",
+              "retained:cloth:pfpl:0.0005",
+              "retained:cloth:pfpl:0.00075",
+              "retained:cloth:sperr:0.00075",
+              "retained:cloth:sperr:0.001",
+              "retained:cloth:mixpiece:0.0005",
+              "retained:cloth:mixpiece:0.00075",
+              "retained:cloth:mixpiece:0.001",
+              "retained:cloth:native-auto:0.0005",
+              "retained:cloth:sperr-lattice:0.00075"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 1.6309422817343298,
+            "relative_rate_difference": 0.24750537818692583
+          },
+          "rms_percent_D0": 0.016394454777418965,
+          "shipped": false,
+          "trial_case_ids": [
+            "native12-lossless-cloth-garment_anim_all__sim_00023",
+            "native12-lossless-cloth-garment_anim_all__sim_00022",
+            "native12-lossless-cloth-grasp_all_case1__sim_00437",
+            "native12-lossless-cloth-grasp_all_case1__sim_00855",
+            "native12-lossless-cloth-collision_all_static_1k__sim_00759",
+            "native12-lossless-cloth-collision_all_static_1k__sim_00204"
+          ],
+          "variant_id": "native12-lossless",
+          "visible_samples": 5262480
+        },
+        "rate_bits_per_observed_XYZ": 8.220464875876013,
+        "rms_percent_D0": 0.016394454777418965,
+        "status": "complete",
+        "trial_case_ids": [
+          "native12-lossless-cloth-garment_anim_all__sim_00023",
+          "native12-lossless-cloth-garment_anim_all__sim_00022",
+          "native12-lossless-cloth-grasp_all_case1__sim_00437",
+          "native12-lossless-cloth-grasp_all_case1__sim_00855",
+          "native12-lossless-cloth-collision_all_static_1k__sim_00759",
+          "native12-lossless-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-lossless",
+        "visible_samples": 5262480
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf0-cloth-garment_anim_all__sim_00023",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-cloth-garment_anim_all__sim_00022",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-cloth-grasp_all_case1__sim_00437",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-cloth-grasp_all_case1__sim_00855",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-cloth-collision_all_static_1k__sim_00759",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-cloth-collision_all_static_1k__sim_00204",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf0-cloth-garment_anim_all__sim_00023",
+          "native12-crf0-cloth-garment_anim_all__sim_00022",
+          "native12-crf0-cloth-grasp_all_case1__sim_00437",
+          "native12-crf0-cloth-grasp_all_case1__sim_00855",
+          "native12-crf0-cloth-collision_all_static_1k__sim_00759",
+          "native12-crf0-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-crf0"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf8-cloth-garment_anim_all__sim_00023",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-cloth-garment_anim_all__sim_00022",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-cloth-grasp_all_case1__sim_00437",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-cloth-grasp_all_case1__sim_00855",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-cloth-collision_all_static_1k__sim_00759",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-cloth-collision_all_static_1k__sim_00204",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf8-cloth-garment_anim_all__sim_00023",
+          "native12-crf8-cloth-garment_anim_all__sim_00022",
+          "native12-crf8-cloth-grasp_all_case1__sim_00437",
+          "native12-crf8-cloth-grasp_all_case1__sim_00855",
+          "native12-crf8-cloth-collision_all_static_1k__sim_00759",
+          "native12-crf8-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-crf8"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf16-cloth-garment_anim_all__sim_00023",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-cloth-garment_anim_all__sim_00022",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-cloth-grasp_all_case1__sim_00437",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-cloth-grasp_all_case1__sim_00855",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-cloth-collision_all_static_1k__sim_00759",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-cloth-collision_all_static_1k__sim_00204",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf16-cloth-garment_anim_all__sim_00023",
+          "native12-crf16-cloth-garment_anim_all__sim_00022",
+          "native12-crf16-cloth-grasp_all_case1__sim_00437",
+          "native12-crf16-cloth-grasp_all_case1__sim_00855",
+          "native12-crf16-cloth-collision_all_static_1k__sim_00759",
+          "native12-crf16-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-crf16"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf24-cloth-garment_anim_all__sim_00023",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-cloth-garment_anim_all__sim_00022",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-cloth-grasp_all_case1__sim_00437",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-cloth-grasp_all_case1__sim_00855",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-cloth-collision_all_static_1k__sim_00759",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-cloth-collision_all_static_1k__sim_00204",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf24-cloth-garment_anim_all__sim_00023",
+          "native12-crf24-cloth-garment_anim_all__sim_00022",
+          "native12-crf24-cloth-grasp_all_case1__sim_00437",
+          "native12-crf24-cloth-grasp_all_case1__sim_00855",
+          "native12-crf24-cloth-collision_all_static_1k__sim_00759",
+          "native12-crf24-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-crf24"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "cloth",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf32-cloth-garment_anim_all__sim_00023",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-cloth-garment_anim_all__sim_00022",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-cloth-grasp_all_case1__sim_00437",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-cloth-grasp_all_case1__sim_00855",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-cloth-collision_all_static_1k__sim_00759",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-cloth-collision_all_static_1k__sim_00204",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf32-cloth-garment_anim_all__sim_00023",
+          "native12-crf32-cloth-garment_anim_all__sim_00022",
+          "native12-crf32-cloth-grasp_all_case1__sim_00437",
+          "native12-crf32-cloth-grasp_all_case1__sim_00855",
+          "native12-crf32-cloth-collision_all_static_1k__sim_00759",
+          "native12-crf32-cloth-collision_all_static_1k__sim_00204"
+        ],
+        "variant_id": "native12-crf32"
+      },
+      {
+        "complete": true,
+        "complete_bytes": 5238880,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_over_epsilon": 0.20641506852424688,
+        "max_error_percent_D0": 0.02064150685242469,
+        "normalized_mse": 6.628354259145017e-09,
+        "passing_fields": 6,
+        "point": {
+          "cases": 6,
+          "complete_bytes": 5238880,
+          "dataset": "dt4d",
+          "established_55_point_comparison": {
+            "baseline_envelope_mse_support": [
+              8.024957293643905e-10,
+              3.1510673841939465e-07
+            ],
+            "baseline_ideal_mixture_rate": 10.845699637037953,
+            "baseline_measured_rms_range_percent_D0": [
+              0.0028328355571130325,
+              0.056134369010383885
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:dt4d:hrtc:0.0005"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 5.706713061123989,
+            "relative_rate_difference": 0.526172884378581
+          },
+          "hull_interpretation": "not on combined lower envelope",
+          "label": "Native12 + HEVC lossless video",
+          "max_error_percent_D0": 0.02064150685242469,
+          "method": "native12-lossless",
+          "normalized_mse": 6.628354259145017e-09,
+          "on_combined_lower_envelope": false,
+          "origin": "new-native12-video-sweep",
+          "passing": 6,
+          "point_id": "new:dt4d:native12-lossless",
+          "primary_58_hull_interpretation": "not on combined lower envelope",
+          "primary_58_on_lower_envelope": false,
+          "primary_58_reference_comparison": {
+            "baseline_envelope_mse_support": [
+              8.024957293643905e-10,
+              3.1510673841939465e-07
+            ],
+            "baseline_ideal_mixture_rate": 10.845699637037953,
+            "baseline_measured_rms_range_percent_D0": [
+              0.0028328355571130325,
+              0.056134369010383885
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:dt4d:hrtc:0.0005"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 5.706713061123989,
+            "relative_rate_difference": 0.526172884378581
+          },
+          "rate_bits_per_observed_XYZ": 16.55241269816194,
+          "retained_baseline_comparison": {
+            "baseline_envelope_mse_support": [
+              8.024957293643905e-10,
+              3.1510673841939465e-07
+            ],
+            "baseline_ideal_mixture_rate": 10.845699637037953,
+            "baseline_measured_rms_range_percent_D0": [
+              0.0028328355571130325,
+              0.05769660228819838
+            ],
+            "comparison_status": "overlap",
+            "dominates_retained_measured_point_ids": [
+              "retained:dt4d:hrtc:0.0005",
+              "retained:dt4d:pfpl:0.0002",
+              "retained:dt4d:mixpiece:0.0002",
+              "retained:dt4d:mixpiece:0.0005",
+              "retained:dt4d:mixpiece:0.00075",
+              "retained:dt4d:mixpiece:0.001",
+              "retained:dt4d:native-auto:0.0002"
+            ],
+            "inside_baseline_envelope_support": true,
+            "inside_baseline_measured_rms_range": true,
+            "new_rate_minus_baseline_ideal_rate": 5.706713061123989,
+            "relative_rate_difference": 0.526172884378581
+          },
+          "rms_percent_D0": 0.008141470542319132,
+          "shipped": false,
+          "trial_case_ids": [
+            "native12-lossless-dt4d-elephantLN0_act1",
+            "native12-lossless-dt4d-foxXAT_Lie",
+            "native12-lossless-dt4d-zebraBM_eat",
+            "native12-lossless-dt4d-AJ_Snatch",
+            "native12-lossless-dt4d-TY_OneHandClubCombo",
+            "native12-lossless-dt4d-arissa_Standing1HMagicAttack03"
+          ],
+          "variant_id": "native12-lossless",
+          "visible_samples": 2532020
+        },
+        "rate_bits_per_observed_XYZ": 16.55241269816194,
+        "rms_percent_D0": 0.008141470542319132,
+        "status": "complete",
+        "trial_case_ids": [
+          "native12-lossless-dt4d-elephantLN0_act1",
+          "native12-lossless-dt4d-foxXAT_Lie",
+          "native12-lossless-dt4d-zebraBM_eat",
+          "native12-lossless-dt4d-AJ_Snatch",
+          "native12-lossless-dt4d-TY_OneHandClubCombo",
+          "native12-lossless-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-lossless",
+        "visible_samples": 2532020
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf0-dt4d-elephantLN0_act1",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-dt4d-foxXAT_Lie",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-dt4d-zebraBM_eat",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-dt4d-AJ_Snatch",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-dt4d-TY_OneHandClubCombo",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf0-dt4d-arissa_Standing1HMagicAttack03",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf0-dt4d-elephantLN0_act1",
+          "native12-crf0-dt4d-foxXAT_Lie",
+          "native12-crf0-dt4d-zebraBM_eat",
+          "native12-crf0-dt4d-AJ_Snatch",
+          "native12-crf0-dt4d-TY_OneHandClubCombo",
+          "native12-crf0-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-crf0"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf8-dt4d-elephantLN0_act1",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-dt4d-foxXAT_Lie",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-dt4d-zebraBM_eat",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-dt4d-AJ_Snatch",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-dt4d-TY_OneHandClubCombo",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf8-dt4d-arissa_Standing1HMagicAttack03",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf8-dt4d-elephantLN0_act1",
+          "native12-crf8-dt4d-foxXAT_Lie",
+          "native12-crf8-dt4d-zebraBM_eat",
+          "native12-crf8-dt4d-AJ_Snatch",
+          "native12-crf8-dt4d-TY_OneHandClubCombo",
+          "native12-crf8-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-crf8"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf16-dt4d-elephantLN0_act1",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-dt4d-foxXAT_Lie",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-dt4d-zebraBM_eat",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-dt4d-AJ_Snatch",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-dt4d-TY_OneHandClubCombo",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf16-dt4d-arissa_Standing1HMagicAttack03",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf16-dt4d-elephantLN0_act1",
+          "native12-crf16-dt4d-foxXAT_Lie",
+          "native12-crf16-dt4d-zebraBM_eat",
+          "native12-crf16-dt4d-AJ_Snatch",
+          "native12-crf16-dt4d-TY_OneHandClubCombo",
+          "native12-crf16-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-crf16"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf24-dt4d-elephantLN0_act1",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-dt4d-foxXAT_Lie",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-dt4d-zebraBM_eat",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-dt4d-AJ_Snatch",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-dt4d-TY_OneHandClubCombo",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf24-dt4d-arissa_Standing1HMagicAttack03",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf24-dt4d-elephantLN0_act1",
+          "native12-crf24-dt4d-foxXAT_Lie",
+          "native12-crf24-dt4d-zebraBM_eat",
+          "native12-crf24-dt4d-AJ_Snatch",
+          "native12-crf24-dt4d-TY_OneHandClubCombo",
+          "native12-crf24-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-crf24"
+      },
+      {
+        "complete": false,
+        "complete_bytes": null,
+        "dataset": "dt4d",
+        "expected_fields": 6,
+        "failures": [
+          {
+            "case_id": "native12-crf32-dt4d-elephantLN0_act1",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-dt4d-foxXAT_Lie",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-dt4d-zebraBM_eat",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-dt4d-AJ_Snatch",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-dt4d-TY_OneHandClubCombo",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          },
+          {
+            "case_id": "native12-crf32-dt4d-arissa_Standing1HMagicAttack03",
+            "error": "Native HEVC source-dtype Euclidean error exceeds epsilon",
+            "error_type": "ToleranceExceeded",
+            "field_id": "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005",
+            "rejection_diagnostics_present": true,
+            "status": "failed"
+          }
+        ],
+        "field_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "max_error_percent_D0": null,
+        "normalized_mse": null,
+        "passing_fields": 0,
+        "point": null,
+        "rate_bits_per_observed_XYZ": null,
+        "rms_percent_D0": null,
+        "status": "excluded-incomplete-field-cohort",
+        "trial_case_ids": [
+          "native12-crf32-dt4d-elephantLN0_act1",
+          "native12-crf32-dt4d-foxXAT_Lie",
+          "native12-crf32-dt4d-zebraBM_eat",
+          "native12-crf32-dt4d-AJ_Snatch",
+          "native12-crf32-dt4d-TY_OneHandClubCombo",
+          "native12-crf32-dt4d-arissa_Standing1HMagicAttack03"
+        ],
+        "variant_id": "native12-crf32"
+      }
+    ],
+    "hevc": [
+      {
+        "bits_per_observed_position": 4.708085322713889,
+        "cases": 1,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 138915,
+        "dataset": "growfields",
+        "decode_seconds": 0.10050642117857933,
+        "method": "native-temporal",
+        "passing": 1,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.26255797131516234,
+        "verified_encode_seconds": 3.091717189643532,
+        "visible_samples": 236045,
+        "witness": {
+          "canonical_point_sha256": "a585a647e87dafa0f125976e7deca7fbf23695095ac4effdd9024dc1f85321dc",
+          "cohort": "Previously benchmarked local GrowFields model bake; preserve original signed labels. Historical studies used canonical uint32 labels, so new complete packets/timings are a distinct source/identity cohort.",
+          "csv_record": {
+            "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+            "bits_per_observed_position": "4.708085322713889",
+            "case_id": "reused-native-temporal-eps0.5",
+            "ceiling": "0.5",
+            "ceiling_scope": "absolute source units",
+            "complete": "True",
+            "complete_bytes": "138915",
+            "dataset": "growfields",
+            "decode_alias": "{\"applied\":false,\"reason\":\"own accepted archive decoder witness\"}",
+            "decode_repetitions": "3",
+            "decode_warmup_seconds": "0.3023870950564742",
+            "decode_warmups": "1",
+            "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+            "encode_repetitions": "1",
+            "encode_warmup_seconds": "0.2741177170537412",
+            "fields": "1",
+            "isolated_decode_seconds": "0.10050642117857933",
+            "max_error": "0.4999882129245536",
+            "method": "native-temporal",
+            "original_own_decode_seconds": "0.10050642117857933",
+            "passing": "1",
+            "prior_live_ledger_comparison": "{\"archive_matches_prior_live_member\":true,\"case_id\":\"reused-native-temporal-eps0.5\",\"ceiling\":0.5,\"complete_bytes_match\":true,\"differing_archive_rule\":\"Retain independently accepted timing witness bytes/RMS/SHA; no retry or archive substitution\",\"method\":\"native-temporal\",\"prior_live_case_id\":\"observed-selector-plain\",\"prior_live_member_archive_sha256\":\"bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe\",\"rms_error_matches\":true,\"standalone_archive_sha256\":\"bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe\"}",
+            "provenance": "reused-accepted-safe-0.5-standalone",
+            "rms_error": "0.2667512200571361",
+            "rms_percent_D0": "0.26255797131516234",
+            "source_case_id": "native-temporal",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": "{\"decode_case_id\":\"native-temporal\",\"decode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"decode_scope\":\"median of three source-free common decodes after one warmup; source loaded afterwards\",\"encode_case_id\":\"native-temporal\",\"encode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"encode_scope\":\"single public candidate plus extra fresh common decode and original-source audit\",\"resource_scope\":\"oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase\"}",
+            "transport": "plain",
+            "verified_encode_seconds": "3.091717189643532",
+            "visible_samples": "236045",
+            "winner": "native-temporal"
+          },
+          "dataset": "growfields",
+          "method": "native-temporal",
+          "point": {
+            "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+            "bits_per_observed_position": 4.708085322713889,
+            "case_id": "reused-native-temporal-eps0.5",
+            "ceiling": 0.5,
+            "ceiling_scope": "absolute source units",
+            "complete": true,
+            "complete_bytes": 138915,
+            "dataset": "growfields",
+            "decode_alias": {
+              "applied": false,
+              "reason": "own accepted archive decoder witness"
+            },
+            "decode_repetitions": 3,
+            "decode_warmup_seconds": 0.3023870950564742,
+            "decode_warmups": 1,
+            "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+            "encode_repetitions": 1,
+            "encode_warmup_seconds": 0.2741177170537412,
+            "fields": 1,
+            "isolated_decode_seconds": 0.10050642117857933,
+            "max_error": 0.4999882129245536,
+            "method": "native-temporal",
+            "original_own_decode_seconds": 0.10050642117857933,
+            "passing": 1,
+            "prior_live_ledger_comparison": {
+              "archive_matches_prior_live_member": true,
+              "case_id": "reused-native-temporal-eps0.5",
+              "ceiling": 0.5,
+              "complete_bytes_match": true,
+              "differing_archive_rule": "Retain independently accepted timing witness bytes/RMS/SHA; no retry or archive substitution",
+              "method": "native-temporal",
+              "prior_live_case_id": "observed-selector-plain",
+              "prior_live_member_archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+              "rms_error_matches": true,
+              "standalone_archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe"
+            },
+            "provenance": "reused-accepted-safe-0.5-standalone",
+            "rms_error": 0.2667512200571361,
+            "rms_percent_D0": 0.26255797131516234,
+            "source_case_id": "native-temporal",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": {
+              "decode_case_id": "native-temporal",
+              "decode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "decode_scope": "median of three source-free common decodes after one warmup; source loaded afterwards",
+              "encode_case_id": "native-temporal",
+              "encode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "encode_scope": "single public candidate plus extra fresh common decode and original-source audit",
+              "resource_scope": "oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase"
+            },
+            "transport": "plain",
+            "verified_encode_seconds": 3.091717189643532,
+            "visible_samples": 236045,
+            "winner": "native-temporal"
+          },
+          "source_csv": "grow_points_csv",
+          "source_json": "grow_summary",
+          "source_json_path": "points[7]"
+        }
+      },
+      {
+        "bits_per_observed_position": 4.784850346332267,
+        "cases": 1,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 141180,
+        "dataset": "growfields",
+        "decode_seconds": 0.12081810273230076,
+        "method": "hrtc",
+        "passing": 1,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.24548843102333878,
+        "verified_encode_seconds": 0.6709362156689167,
+        "visible_samples": 236045,
+        "witness": {
+          "canonical_point_sha256": "58215589034f396a0681e95a08c10b3a6497b6057ee02c1f028125ae5b222cbd",
+          "cohort": "Previously benchmarked local GrowFields model bake; preserve original signed labels. Historical studies used canonical uint32 labels, so new complete packets/timings are a distinct source/identity cohort.",
+          "csv_record": {
+            "archive_sha256": "c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c",
+            "bits_per_observed_position": "4.784850346332267",
+            "case_id": "reused-hrtc-eps0.5",
+            "ceiling": "0.5",
+            "ceiling_scope": "absolute source units",
+            "complete": "True",
+            "complete_bytes": "141180",
+            "dataset": "growfields",
+            "decode_alias": "{\"applied\":false,\"reason\":\"own accepted archive decoder witness\"}",
+            "decode_repetitions": "3",
+            "decode_warmup_seconds": "0.12985848309472203",
+            "decode_warmups": "1",
+            "decoded_sha256": "c19eb4b93e53724098def048e32553a06df2a9968a0ee0b72fea5505c49ad062",
+            "encode_repetitions": "1",
+            "encode_warmup_seconds": "0.2723215715959668",
+            "fields": "1",
+            "isolated_decode_seconds": "0.12081810273230076",
+            "max_error": "0.44690474588499546",
+            "method": "hrtc",
+            "original_own_decode_seconds": "0.12081810273230076",
+            "passing": "1",
+            "prior_live_ledger_comparison": "{\"archive_matches_prior_live_member\":true,\"case_id\":\"reused-hrtc-eps0.5\",\"ceiling\":0.5,\"complete_bytes_match\":true,\"differing_archive_rule\":\"Retain independently accepted timing witness bytes/RMS/SHA; no retry or archive substitution\",\"method\":\"hrtc\",\"prior_live_case_id\":\"observed-selector-plain\",\"prior_live_member_archive_sha256\":\"c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c\",\"rms_error_matches\":true,\"standalone_archive_sha256\":\"c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c\"}",
+            "provenance": "reused-accepted-safe-0.5-standalone",
+            "rms_error": "0.24940906633828067",
+            "rms_percent_D0": "0.24548843102333878",
+            "source_case_id": "hrtc",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": "{\"decode_case_id\":\"hrtc\",\"decode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"decode_scope\":\"median of three source-free common decodes after one warmup; source loaded afterwards\",\"encode_case_id\":\"hrtc\",\"encode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"encode_scope\":\"single public candidate plus extra fresh common decode and original-source audit\",\"resource_scope\":\"oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase\"}",
+            "transport": "plain",
+            "verified_encode_seconds": "0.6709362156689167",
+            "visible_samples": "236045",
+            "winner": "hrtc"
+          },
+          "dataset": "growfields",
+          "method": "hrtc",
+          "point": {
+            "archive_sha256": "c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c",
+            "bits_per_observed_position": 4.784850346332267,
+            "case_id": "reused-hrtc-eps0.5",
+            "ceiling": 0.5,
+            "ceiling_scope": "absolute source units",
+            "complete": true,
+            "complete_bytes": 141180,
+            "dataset": "growfields",
+            "decode_alias": {
+              "applied": false,
+              "reason": "own accepted archive decoder witness"
+            },
+            "decode_repetitions": 3,
+            "decode_warmup_seconds": 0.12985848309472203,
+            "decode_warmups": 1,
+            "decoded_sha256": "c19eb4b93e53724098def048e32553a06df2a9968a0ee0b72fea5505c49ad062",
+            "encode_repetitions": 1,
+            "encode_warmup_seconds": 0.2723215715959668,
+            "fields": 1,
+            "isolated_decode_seconds": 0.12081810273230076,
+            "max_error": 0.44690474588499546,
+            "method": "hrtc",
+            "original_own_decode_seconds": 0.12081810273230076,
+            "passing": 1,
+            "prior_live_ledger_comparison": {
+              "archive_matches_prior_live_member": true,
+              "case_id": "reused-hrtc-eps0.5",
+              "ceiling": 0.5,
+              "complete_bytes_match": true,
+              "differing_archive_rule": "Retain independently accepted timing witness bytes/RMS/SHA; no retry or archive substitution",
+              "method": "hrtc",
+              "prior_live_case_id": "observed-selector-plain",
+              "prior_live_member_archive_sha256": "c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c",
+              "rms_error_matches": true,
+              "standalone_archive_sha256": "c584403f0c85133dcc86798c35f13707fadd0549cadcfd0ef5fbe5b6bd76664c"
+            },
+            "provenance": "reused-accepted-safe-0.5-standalone",
+            "rms_error": 0.24940906633828067,
+            "rms_percent_D0": 0.24548843102333878,
+            "source_case_id": "hrtc",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": {
+              "decode_case_id": "hrtc",
+              "decode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "decode_scope": "median of three source-free common decodes after one warmup; source loaded afterwards",
+              "encode_case_id": "hrtc",
+              "encode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "encode_scope": "single public candidate plus extra fresh common decode and original-source audit",
+              "resource_scope": "oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase"
+            },
+            "transport": "plain",
+            "verified_encode_seconds": 0.6709362156689167,
+            "visible_samples": 236045,
+            "winner": "hrtc"
+          },
+          "source_csv": "grow_points_csv",
+          "source_json": "grow_summary",
+          "source_json_path": "points[2]"
+        }
+      },
+      {
+        "bits_per_observed_position": 4.708085322713889,
+        "cases": 1,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 138915,
+        "dataset": "growfields",
+        "decode_seconds": 0.10050642117857933,
+        "method": "selector-balanced",
+        "passing": 1,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.26255797131516234,
+        "verified_encode_seconds": 9.697594305034727,
+        "visible_samples": 236045,
+        "witness": {
+          "canonical_point_sha256": "824d5ba8ea505b50b222c65980dc72380956592083e4ff83c12bf9c2422e2d55",
+          "cohort": "Previously benchmarked local GrowFields model bake; preserve original signed labels. Historical studies used canonical uint32 labels, so new complete packets/timings are a distinct source/identity cohort.",
+          "csv_record": {
+            "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+            "bits_per_observed_position": "4.708085322713889",
+            "case_id": "reused-selector-plain-eps0.5",
+            "ceiling": "0.5",
+            "ceiling_scope": "absolute source units",
+            "complete": "True",
+            "complete_bytes": "138915",
+            "dataset": "growfields",
+            "decode_alias": "{\"applied\":true,\"archive_sha256\":\"bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe\",\"complete_bytes\":138915,\"decoded_sha256\":\"60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba\",\"exact_runtime_input_binary_environment_limits\":true,\"original_selector_decode_seconds\":0.10283018462359905,\"original_selector_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"original_selector_source_case_id\":\"observed-selector-plain\",\"reason\":\"Identical complete packet and decoded record under exact runtime/source/binary/resource fingerprint; share one standalone source-free decoder witness\",\"source_case_id\":\"native-temporal\",\"source_method\":\"native-temporal\",\"source_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\"}",
+            "decode_repetitions": "3",
+            "decode_warmup_seconds": "0.3023870950564742",
+            "decode_warmups": "1",
+            "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+            "encode_repetitions": "1",
+            "encode_warmup_seconds": "0.27062976779416203",
+            "fields": "1",
+            "isolated_decode_seconds": "0.10050642117857933",
+            "max_error": "0.4999882129245536",
+            "method": "selector-balanced",
+            "original_own_decode_seconds": "0.10283018462359905",
+            "passing": "1",
+            "prior_live_ledger_comparison": "",
+            "provenance": "reused-accepted-full-plain-selector",
+            "rms_error": "0.2667512200571361",
+            "rms_percent_D0": "0.26255797131516234",
+            "source_case_id": "observed-selector-plain",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": "{\"decode_case_id\":\"native-temporal\",\"decode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"decode_scope\":\"exact-archive alias: same accepted standalone warm+three source-free common decodes\",\"encode_case_id\":\"observed-selector-plain\",\"encode_protocol_sha256\":\"4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c\",\"encode_scope\":\"full selector search plus extra fresh common decode and original-source audit\",\"resource_scope\":\"oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase\"}",
+            "transport": "plain",
+            "verified_encode_seconds": "9.697594305034727",
+            "visible_samples": "236045",
+            "winner": "native-temporal"
+          },
+          "dataset": "growfields",
+          "method": "selector-balanced",
+          "point": {
+            "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+            "bits_per_observed_position": 4.708085322713889,
+            "case_id": "reused-selector-plain-eps0.5",
+            "ceiling": 0.5,
+            "ceiling_scope": "absolute source units",
+            "complete": true,
+            "complete_bytes": 138915,
+            "dataset": "growfields",
+            "decode_alias": {
+              "applied": true,
+              "archive_sha256": "bb7151eca0009a21b99def8ccd510e6b41c94a81f58dd7186da19733f30b78fe",
+              "complete_bytes": 138915,
+              "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+              "exact_runtime_input_binary_environment_limits": true,
+              "original_selector_decode_seconds": 0.10283018462359905,
+              "original_selector_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "original_selector_source_case_id": "observed-selector-plain",
+              "reason": "Identical complete packet and decoded record under exact runtime/source/binary/resource fingerprint; share one standalone source-free decoder witness",
+              "source_case_id": "native-temporal",
+              "source_method": "native-temporal",
+              "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c"
+            },
+            "decode_repetitions": 3,
+            "decode_warmup_seconds": 0.3023870950564742,
+            "decode_warmups": 1,
+            "decoded_sha256": "60ff0ae2ea657e43280ade2ad33f3594005ddbb829e0da85dde4a49474b822ba",
+            "encode_repetitions": 1,
+            "encode_warmup_seconds": 0.27062976779416203,
+            "fields": 1,
+            "isolated_decode_seconds": 0.10050642117857933,
+            "max_error": 0.4999882129245536,
+            "method": "selector-balanced",
+            "original_own_decode_seconds": 0.10283018462359905,
+            "passing": 1,
+            "prior_live_ledger_comparison": null,
+            "provenance": "reused-accepted-full-plain-selector",
+            "rms_error": 0.2667512200571361,
+            "rms_percent_D0": 0.26255797131516234,
+            "source_case_id": "observed-selector-plain",
+            "source_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+            "timeprovenance": {
+              "decode_case_id": "native-temporal",
+              "decode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "decode_scope": "exact-archive alias: same accepted standalone warm+three source-free common decodes",
+              "encode_case_id": "observed-selector-plain",
+              "encode_protocol_sha256": "4869c161f3791eedb50f1a8eeec3e2e60890981b171ce5568b708bbb9f1adb9c",
+              "encode_scope": "full selector search plus extra fresh common decode and original-source audit",
+              "resource_scope": "oneCPU/thread;256MiBwork;768MiBworkerplusserialauthor;120CPU/wall perphase"
+            },
+            "transport": "plain",
+            "verified_encode_seconds": 9.697594305034727,
+            "visible_samples": 236045,
+            "winner": "native-temporal"
+          },
+          "source_csv": "grow_points_csv",
+          "source_json": "grow_summary",
+          "source_json_path": "points[12]"
+        }
+      },
+      {
+        "bits_per_observed_position": 7.991933741447605,
+        "case_ids": [
+          "plas-hevc-cuda-growfields-eps0.5"
+        ],
+        "cases": 1,
+        "cohort": "new-GPU-PLAS-HEVC",
+        "complete": true,
+        "complete_bytes": 235807,
+        "dataset": "growfields",
+        "decode_seconds": 0.2791410442441702,
+        "gpu_peak_allocated_bytes": 34597376,
+        "gpu_peak_reserved_bytes": 35651584,
+        "gpu_sort_seconds": 1.633896325249225,
+        "maximum_error_over_epsilon": 0.9920559152683307,
+        "method": "plas-hevc-cuda",
+        "passing": 1,
+        "resources": "one CPU plus RTX A6000 sorting",
+        "rms_percent_D0": 0.2824277867083125,
+        "verified_encode_seconds": 4.76302761817351,
+        "visible_samples": 236045
+      },
+      {
+        "bits_per_observed_position": 6.688397865645095,
+        "cases": 6,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 4399695,
+        "dataset": "cloth",
+        "decode_seconds": 0.6985302278771996,
+        "method": "mdz",
+        "passing": 6,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.028598470252677317,
+        "verified_encode_seconds": 8.585564706008881,
+        "visible_samples": 5262480,
+        "witness": {
+          "canonical_row_sha256": "14d97f717c3cda74864aec16cb79b8ad4b92c9260dea7f83ee32917b5f61f48a",
+          "cohort": "mesh baseline: first witness, 3 encodes",
+          "csv_record": {
+            "bits_per_observed_position": "6.688397865645095",
+            "ceiling": "0.0005",
+            "ceiling_scope": "epsilon/D0",
+            "cohort": "mesh baseline: first witness, 3 encodes",
+            "complete": "True",
+            "complete_bytes": "4399695",
+            "dataset": "cloth",
+            "encode_repeats": "3",
+            "fields": "6",
+            "isolated_decode_seconds": "0.6985302278771996",
+            "label": "MDZ",
+            "max_over_epsilon": "0.9965240630908019",
+            "method": "mdz",
+            "passing": "6",
+            "rms_error": "0.0003344958009818289",
+            "rms_percent_D0": "0.02859847025267732",
+            "transport": "plain",
+            "verified_encode_seconds": "8.585564706008881",
+            "visible_samples": "5262480",
+            "wrapper_seconds": ""
+          },
+          "dataset": "cloth",
+          "method": "mdz",
+          "row": {
+            "byte_repetition_max": 4399695,
+            "byte_repetition_min": 4399695,
+            "cases": 6,
+            "complete": true,
+            "complete_bytes": 4399695,
+            "dataset": "cloth",
+            "decode_seconds": 0.6985302278771996,
+            "encode_seconds": 8.585564706008881,
+            "epsilon_ratio": 0.0005,
+            "label": "MDZ",
+            "max_over_epsilon": 0.9965240630908019,
+            "method": "mdz",
+            "passing": 6,
+            "raw_bytes": 63673848,
+            "raw_ratio": 14.472332286669872,
+            "rms_error": 0.0003344958009818289,
+            "rms_percent_D0": 0.028598470252677317,
+            "visible_samples": 5262480
+          },
+          "source_csv": "mesh_rd_csv",
+          "source_json": "matched_summary",
+          "source_json_path": "rows[13]",
+          "source_protocol_sha256": "7a4944475e370d7cc1d24f7b77e5a221aa9948dda00ff20943c01c70f9eee638"
+        }
+      },
+      {
+        "bits_per_observed_position": 5.089124519238078,
+        "cases": 6,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 3347677,
+        "dataset": "cloth",
+        "decode_seconds": 0.8448871718719602,
+        "method": "selector-four",
+        "passing": 6,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.028515818820591312,
+        "verified_encode_seconds": 22.53837487474084,
+        "visible_samples": 5262480,
+        "witness": {
+          "canonical_row_sha256": "e2be03e847cca34f5c140442f81ee132ea911707348240d5be90c1bb82e42480",
+          "cohort": "mesh baseline: first witness, 3 encodes",
+          "csv_record": {
+            "bits_per_observed_position": "5.089124519238078",
+            "ceiling": "0.0005",
+            "ceiling_scope": "epsilon/D0",
+            "cohort": "mesh baseline: first witness, 3 encodes",
+            "complete": "True",
+            "complete_bytes": "3347677",
+            "dataset": "cloth",
+            "encode_repeats": "3",
+            "fields": "6",
+            "isolated_decode_seconds": "0.8448871718719602",
+            "label": "\u2605 Shipped MDZ selector",
+            "max_over_epsilon": "0.9959408784762179",
+            "method": "selector-four",
+            "passing": "6",
+            "rms_error": "0.0003329788904369714",
+            "rms_percent_D0": "0.028515818820591315",
+            "transport": "plain",
+            "verified_encode_seconds": "22.53837487474084",
+            "visible_samples": "5262480",
+            "wrapper_seconds": ""
+          },
+          "dataset": "cloth",
+          "method": "selector-four",
+          "row": {
+            "byte_repetition_max": 3347677,
+            "byte_repetition_min": 3347677,
+            "cases": 6,
+            "complete": true,
+            "complete_bytes": 3347677,
+            "dataset": "cloth",
+            "decode_seconds": 0.8448871718719602,
+            "encode_seconds": 22.53837487474084,
+            "epsilon_ratio": 0.0005,
+            "label": "\u2605 Shipped MDZ selector",
+            "max_over_epsilon": 0.9959408784762179,
+            "method": "selector-four",
+            "passing": 6,
+            "raw_bytes": 63673848,
+            "raw_ratio": 19.020308112162553,
+            "rms_error": 0.0003329788904369714,
+            "rms_percent_D0": 0.028515818820591312,
+            "visible_samples": 5262480
+          },
+          "source_csv": "mesh_rd_csv",
+          "source_json": "matched_summary",
+          "source_json_path": "rows[21]",
+          "source_protocol_sha256": "7a4944475e370d7cc1d24f7b77e5a221aa9948dda00ff20943c01c70f9eee638"
+        }
+      },
+      {
+        "bits_per_observed_position": 7.168656602970462,
+        "case_ids": [
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005",
+          "plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005",
+          "plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005",
+          "plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005"
+        ],
+        "cases": 6,
+        "cohort": "new-GPU-PLAS-HEVC",
+        "complete": true,
+        "complete_bytes": 4715614,
+        "dataset": "cloth",
+        "decode_seconds": 2.927880181465298,
+        "gpu_peak_allocated_bytes": 34597376,
+        "gpu_peak_reserved_bytes": 35651584,
+        "gpu_sort_seconds": 16.069749830290675,
+        "maximum_error_over_epsilon": 0.99443123924857,
+        "method": "plas-hevc-cuda",
+        "passing": 6,
+        "resources": "one CPU plus RTX A6000 sorting",
+        "rms_percent_D0": 0.028559909143916616,
+        "verified_encode_seconds": 42.34448034223169,
+        "visible_samples": 5262480
+      },
+      {
+        "bits_per_observed_position": 8.02238212968302,
+        "cases": 6,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 2539104,
+        "dataset": "dt4d",
+        "decode_seconds": 0.6290485383942723,
+        "method": "mdz",
+        "passing": 6,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.028148530566814167,
+        "verified_encode_seconds": 6.92841785447672,
+        "visible_samples": 2532020,
+        "witness": {
+          "canonical_row_sha256": "34c90612eda203e6f06b104425a36ca92504d6cd74cc3b57deb08594be63af08",
+          "cohort": "mesh baseline: first witness, 3 encodes",
+          "csv_record": {
+            "bits_per_observed_position": "8.02238212968302",
+            "ceiling": "0.0005",
+            "ceiling_scope": "epsilon/D0",
+            "cohort": "mesh baseline: first witness, 3 encodes",
+            "complete": "True",
+            "complete_bytes": "2539104",
+            "dataset": "dt4d",
+            "encode_repeats": "3",
+            "fields": "6",
+            "isolated_decode_seconds": "0.6290485383942723",
+            "label": "MDZ",
+            "max_over_epsilon": "0.9978208349253036",
+            "method": "mdz",
+            "passing": "6",
+            "rms_error": "0.0010307107308250422",
+            "rms_percent_D0": "0.028148530566814163",
+            "transport": "plain",
+            "verified_encode_seconds": "6.92841785447672",
+            "visible_samples": "2532020",
+            "wrapper_seconds": ""
+          },
+          "dataset": "dt4d",
+          "method": "mdz",
+          "row": {
+            "byte_repetition_max": 2539104,
+            "byte_repetition_min": 2539104,
+            "cases": 6,
+            "complete": true,
+            "complete_bytes": 2539104,
+            "dataset": "dt4d",
+            "decode_seconds": 0.6290485383942723,
+            "encode_seconds": 6.92841785447672,
+            "epsilon_ratio": 0.0005,
+            "label": "MDZ",
+            "max_over_epsilon": 0.9978208349253036,
+            "method": "mdz",
+            "passing": 6,
+            "raw_bytes": 30988256,
+            "raw_ratio": 12.204405963678527,
+            "rms_error": 0.0010307107308250422,
+            "rms_percent_D0": 0.028148530566814167,
+            "visible_samples": 2532020
+          },
+          "source_csv": "mesh_rd_csv",
+          "source_json": "matched_summary",
+          "source_json_path": "rows[49]",
+          "source_protocol_sha256": "972063b062e68cd4ad162fff679be438aad5798935a76d33d39be3e8af26f582"
+        }
+      },
+      {
+        "bits_per_observed_position": 7.457584063317036,
+        "cases": 6,
+        "cohort": "reused-compatible-baseline",
+        "complete": true,
+        "complete_bytes": 2360344,
+        "dataset": "dt4d",
+        "decode_seconds": 0.6401030165143311,
+        "method": "selector-four",
+        "passing": 6,
+        "resources": "one CPU; no GPU",
+        "rms_percent_D0": 0.028148023898356453,
+        "verified_encode_seconds": 17.73176928330213,
+        "visible_samples": 2532020,
+        "witness": {
+          "canonical_row_sha256": "c80e76dc4c450e7df8a337e28b1a86f074fb869fb9bc930f1cd1f40d0522b179",
+          "cohort": "mesh baseline: first witness, 3 encodes",
+          "csv_record": {
+            "bits_per_observed_position": "7.457584063317036",
+            "ceiling": "0.0005",
+            "ceiling_scope": "epsilon/D0",
+            "cohort": "mesh baseline: first witness, 3 encodes",
+            "complete": "True",
+            "complete_bytes": "2360344",
+            "dataset": "dt4d",
+            "encode_repeats": "3",
+            "fields": "6",
+            "isolated_decode_seconds": "0.6401030165143311",
+            "label": "\u2605 Shipped MDZ selector",
+            "max_over_epsilon": "0.9978208349253036",
+            "method": "selector-four",
+            "passing": "6",
+            "rms_error": "0.0010307523060243786",
+            "rms_percent_D0": "0.02814802389835645",
+            "transport": "plain",
+            "verified_encode_seconds": "17.73176928330213",
+            "visible_samples": "2532020",
+            "wrapper_seconds": ""
+          },
+          "dataset": "dt4d",
+          "method": "selector-four",
+          "row": {
+            "byte_repetition_max": 2360344,
+            "byte_repetition_min": 2360344,
+            "cases": 6,
+            "complete": true,
+            "complete_bytes": 2360344,
+            "dataset": "dt4d",
+            "decode_seconds": 0.6401030165143311,
+            "encode_seconds": 17.73176928330213,
+            "epsilon_ratio": 0.0005,
+            "label": "\u2605 Shipped MDZ selector",
+            "max_over_epsilon": 0.9978208349253036,
+            "method": "selector-four",
+            "passing": 6,
+            "raw_bytes": 30988256,
+            "raw_ratio": 13.128703273760095,
+            "rms_error": 0.0010307523060243786,
+            "rms_percent_D0": 0.028148023898356453,
+            "visible_samples": 2532020
+          },
+          "source_csv": "mesh_rd_csv",
+          "source_json": "matched_summary",
+          "source_json_path": "rows[57]",
+          "source_protocol_sha256": "972063b062e68cd4ad162fff679be438aad5798935a76d33d39be3e8af26f582"
+        }
+      },
+      {
+        "bits_per_observed_position": 13.17074588668336,
+        "case_ids": [
+          "plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005",
+          "plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005",
+          "plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005",
+          "plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005",
+          "plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005",
+          "plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005"
+        ],
+        "cases": 6,
+        "cohort": "new-GPU-PLAS-HEVC",
+        "complete": true,
+        "complete_bytes": 4168574,
+        "dataset": "dt4d",
+        "decode_seconds": 2.4204576406627893,
+        "gpu_peak_allocated_bytes": 35182592,
+        "gpu_peak_reserved_bytes": 35651584,
+        "gpu_sort_seconds": 12.839843001682311,
+        "maximum_error_over_epsilon": 0.9966603413641356,
+        "method": "plas-hevc-cuda",
+        "passing": 6,
+        "resources": "one CPU plus RTX A6000 sorting",
+        "rms_percent_D0": 0.027660074017513223,
+        "verified_encode_seconds": 35.71394801791757,
+        "visible_samples": 2532020
+      }
+    ],
     "matched": [
       {
         "byte_repetition_max": 152992,
@@ -1492,9 +3800,12 @@
     ]
   },
   "inputs": {
+    "docs/benchmarks/hevc-crf/frontier-diagnostic.json": "3ae57ada317f81d3a5ccba04b3d15ed1ef849e3a4ecb1f7fc91c6cd35d58888e",
+    "docs/benchmarks/hevc-crf/frontier.json": "a731650c93284bbca9ffdbfaf33463d179dcc7603e006d8ffccdcb866e53ceff",
     "docs/benchmarks/matched-three-dataset/summary.json": "d8e54ca6dbba96d4b9016f69f6345f3d6c216bd1fabf0284428d79bfc51774c1",
     "docs/benchmarks/observed-field-rd/summary.json": "ef6b244a50b1b04eaeba38da798899626121e582978ab260cb48fc2b3c4fdf23",
     "docs/benchmarks/observed-field/summary.json": "8ef4b37623fe3c4d389562e5473ae64fd2515d5328cf6cb300adf200ee2c6558",
+    "docs/benchmarks/plas-hevc/summary.json": "8f74e8ad9b355e19780278abdbedc784b04a03dc40f87fdded26399daa77ae4e",
     "docs/benchmarks/rate-time/summary.json": "6a8170982ea23bc2a903f013afe29962b8661b960a0955fe2bcf31186c96801b",
     "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
     "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
@@ -1506,14 +3817,14 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "7e0d811d45da5bdd2d699c8deb8a7ce76bc07daf6ebd9463a95c72ca89e7055e",
+    "docs/cookbook/report.md": "dd69442f4a9ae40038245019ef371ca67a62c2740ba498b4d0585838a8e32ae2",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
-    "pyproject.toml": "4bdf022537773aab55c13f0ee997c5aa30ba1d16ec1be5d6d68f4a5db92a284c",
-    "scripts/build_cookbook.py": "0ba08a369225fa6746dba2a536eebea78db83abaa00c3a260cd9f2e25f1d3243"
+    "pyproject.toml": "10fe8ddb2dc100a3c3a4b3008cd40587c18b213255d40827b9afdb309a4e5d57",
+    "scripts/build_cookbook.py": "dadfd188163dc6682dc56823c734f00814da1f7a09c2599f8504ed800770e9b7"
   },
   "latex": {
     "overfull_boxes": [],
-    "pages": 24,
+    "pages": 29,
     "passes": 2,
     "requested": true
   },
@@ -1533,6 +3844,16 @@
     "../benchmarks/rate-time/metadata-evidence.zip",
     "../benchmarks/observed-field-rd/summary.json",
     "../benchmarks/rd-three/rd-points.csv",
+    "../benchmarks/plas-hevc/points.csv",
+    "../benchmarks/plas-hevc/summary.json",
+    "../benchmarks/plas-hevc/metadata-evidence.zip",
+    "../benchmarks/hevc-crf/points.csv",
+    "../benchmarks/hevc-crf/summary.json",
+    "../benchmarks/hevc-crf/frontier.json",
+    "../benchmarks/hevc-crf/frontier-primary.json",
+    "../benchmarks/hevc-crf/frontier-diagnostic.json",
+    "../benchmarks/hevc-crf/metadata-evidence.zip",
+    "../benchmarks/hevc-crf/postprocessing-source.zip",
     "../evidence.md",
     "../history/narrative-snapshot.zip",
     "../evidence.md",
@@ -1551,6 +3872,9 @@
     "https://doi.org/10.1109/IPDPS54959.2023.00104",
     "https://github.com/burtscher/PFPL",
     "https://userweb.cs.txstate.edu/~burtscher/papers/ipdps25a.pdf",
+    "https://github.com/fraunhoferhhi/PLAS",
+    "../../LICENSES/PLAS-NOTICE.md",
+    "https://x265.readthedocs.io/en/master/cli.html",
     "../benchmarks/matched-three-dataset/summary.json",
     "../benchmarks/rd-three/rd-points.csv",
     "../benchmarks/shared-temporal-knots/summary.json",
@@ -1563,11 +3887,19 @@
   "outputs": {
     "assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
     "assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "assets/hevc-crf-diagnostic.pdf": "6fe6747060dfd5b57e9b58f5667c756c61f420d5e7d8fab2ec97e90c3f28cf44",
+    "assets/hevc-crf-diagnostic.png": "3299b1b60fbcd3dea910228276279584cc07e32a7260d0b310305e6d3138eb07",
+    "assets/hevc-crf-diagnostic.svg": "3d409f47a1b5fecec8a96ca30f36edb82f27ce15e34e67cbcb343f3dc3e23293",
+    "assets/hevc-crf-frontier.pdf": "0ba9a7d58a2a113c5552bc9952a68d959ce4ab27b77bb8a4f2fe9edbede74902",
+    "assets/hevc-crf-frontier.png": "846c766b9f178ddc3942b2febe2574566b42cf18e4cf84daec069cad6adc6249",
+    "assets/hevc-crf-frontier.svg": "2ba7d10aada222749fcd172ef1be25e3feed56e37489a3ca7dc3966be07359f3",
+    "assets/math-02abeb95fd66.svg": "1efd676b11ebfd0de4c5e15a9f0b672088080faf2180cb84a12da2de436dd06f",
     "assets/math-6db079ab142d.svg": "b9a9815dc34b1a5a7c013334bd999be7716cadc65474e17d61d1b1367b6a6202",
     "assets/math-a3ed3a3ae00e.svg": "6643984489ce927dfc31252fa0206b7766e689836bd20ae8f34d9bc014698e78",
     "assets/math-a44934c889ee.svg": "7b1af07937b4a4e60c44be21acb6ba93dcbb18cc3bd42578d7ecb770b16fad61",
     "assets/math-c016a525580c.svg": "fae432556da99ead692371de90a8cdd9c1f0bfea82b90d5afe64a22ff78d44b6",
     "assets/math-cbed41d9422d.svg": "0ee21f38c08bef49ac881950fa6cb83da309f85696748aacb05390de746d36d6",
+    "assets/math-f66db63e09d9.svg": "0d858e1c2bfe48b923115b1e4fed2c6e390fdba72dee8d98cbea3cd49872642d",
     "assets/math-f72981dfde51.svg": "eec07d847d2e925976acff114d37da3003cc1b6f5e5c921dc3af9a5fb51e7bbd",
     "assets/rate-decoding-overview.pdf": "01e89f2dcc0f35b4c24a6a28cec1ad07131f4ff69c2389f21b1a557ab63de839",
     "assets/rate-decoding-overview.png": "ad5f0c439551053cbbee837564be6b7798b00acdc8ce93adac7fb91544285eca",
@@ -1584,9 +3916,9 @@
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "a1f44eae04bd75bdde6f80eda0ee34725f09820509317e7571e3054e32f87526",
-    "report.pdf": "d60ac9ad6386192a2bbdf8dfad70b349a764307b8887cb02425ba3e9065c4164",
-    "report.tex": "8d10b7bf2ea122ff9425f38289315d8364db557ba13c6df71aff40b19009ac09"
+    "report.html": "04440d1ecf140283b5be5138facedb0f36fce31ddc31fe0c09c8b108cd00cd33",
+    "report.pdf": "d661945c54ba085664897cad56749f80748be369b947e3f14c9234f5f3ab7504",
+    "report.tex": "35c5a340de4caf48934d75cec9382441c0376123f1c478183436436e6244f3c7"
   },
   "rate_decoding_point_counts": {
     "cloth/hrtc": 5,

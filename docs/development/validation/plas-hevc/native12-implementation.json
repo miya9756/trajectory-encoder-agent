@@ -1,0 +1,102 @@
+{
+  "actual_synthetic_smoke": {
+    "limits": {
+      "cpu_seconds": 120,
+      "ffmpeg_address_space_mib": 768,
+      "one_cpu": true,
+      "parent_address_space_mib": 768,
+      "wall_seconds": 180
+    },
+    "native10_float64_mesh_control": true,
+    "native12_64pixel_smooth_wrapped_lossless": true,
+    "native12_modes": [
+      "lossless",
+      0,
+      8,
+      16,
+      24,
+      32
+    ],
+    "parent_peak_rss_mib": 80.50390625,
+    "pass": 10,
+    "seconds": 3.679844459053129,
+    "skips": 0,
+    "tests": 10
+  },
+  "catalogue_version": 9,
+  "evidence": {
+    "hevc-crf-harness-independent-review.json": {
+      "bytes": 2456,
+      "sha256": "039f1e41875859823e108db0e6532f646e8bc03fb6f9cba2602c4d6c6bfaccaf"
+    },
+    "hevc-native-ffmpeg-smoke-validated.log": {
+      "bytes": 2196,
+      "sha256": "faa6a3f41ac3d1063dd9f90274699689d0bcbf4813ea1eeacc0ef92d7025941a"
+    },
+    "hevc-native-integration-tests.json": {
+      "bytes": 336,
+      "sha256": "59b95306b784ba6a12801079a9ccf87e341ad705d2de64fe5d9d054b8b8b4c38"
+    },
+    "hevc-native-integration-tests.log": {
+      "bytes": 10081,
+      "sha256": "dd9f9856faedf2587f79c623a9c1fe4593ab98adc0e6e79106604a15bc046565"
+    },
+    "hevc-native-unit-tests.log": {
+      "bytes": 1971,
+      "sha256": "5104b42f9585a473a60a954cb373ddb40a29479942f59b57a15fa479511a71e8"
+    }
+  },
+  "final_wheel": {
+    "command": "sh validation/run_final_wheel.sh",
+    "command_script_sha256": "51be1f428e4ba5d5be63975c3cf9a49ad33a992374982ed2eaa5e178c26892e3",
+    "dependency_downloads_allowed": 0,
+    "exact_notice_files": [
+      "PLAS-Apache-2.0.txt",
+      "PLAS-NOTICE.md"
+    ],
+    "expected_catalogue_version": 9,
+    "expected_native_module": "trajectory_codec/reference_hevc_native.py",
+    "expected_python_modules": 147,
+    "offline": true,
+    "status": "prepared_not_executed_while78case_study_runs",
+    "verification_script_sha256": "51d3c790ed88886a5714d32f89b3002ceb2859c440136e3213c34fcca92f4331"
+  },
+  "frozen_crf_protocol_sha256": "e9eef04426a8e685ebc5ab4e4929a6a358448d1d373b3a1ead7743ab617ed73d",
+  "lossless_v3_runtime_bytes_unchanged": true,
+  "metadata_only_receipt_creation": true,
+  "native_test_source_sha256": "ec490ef74b371e145845141e59011797d3a5752e067d4e5eb8fb2bff64aebd4c",
+  "numerical_calls_during_receipt_creation": 0,
+  "original_arrays_loaded": 0,
+  "schema": 1,
+  "source_proof": {
+    "trajectory_codec/_plas_cuda_worker.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "114e273e08f2bbcac1148f4ebc8dfc443654e74cee4821ec6a77445313b8f0f2"
+    },
+    "trajectory_codec/plas_cuda.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "34c0ca2b8a87671e3350b69a71b5cf49ad535e2fd1fd3a8ff20310cd13c7923e"
+    },
+    "trajectory_codec/plas_grid.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "83ea8b7e11273b079541bb597ef092692d29107a4920b9bde7f87facc1da3b66"
+    },
+    "trajectory_codec/reference_hevc.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "ea554de7fa943b925143cb427f5e1911f3509059fcd5ce1826312b618e797b74"
+    },
+    "trajectory_codec/reference_hevc_native.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "dc8201733fee1d74c41b0a6b556fcc685c654b1b40fafd825b9cae0b19ff08b5"
+    },
+    "trajectory_common/archive_registry.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "1870f1d41e8a208b6cb25666b520ebdb077865545fcf5800cf59d4aecfe449d7"
+    },
+    "trajectory_common/capabilities.py": {
+      "matches_frozen_crf_source": true,
+      "sha256": "6eeae9c2b7e1975f7d88741e90b49ebf8def1ed068c7593a154d9fa9df24b563"
+    }
+  },
+  "status": "implementation_synthetic_qa_pass_final_wheel_prepared_not_executed"
+}

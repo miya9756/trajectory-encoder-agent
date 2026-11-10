@@ -28,6 +28,8 @@ class CookbookReportTests(unittest.TestCase):
         self.assertEqual(len(self.selected['matched']),6)
         self.assertEqual(len(self.selected['shared']),6)
         self.assertEqual(len(self.selected['observed']),2)
+        self.assertEqual(len(self.selected['hevc']),10)
+        self.assertEqual(len(self.selected['crf']),18)
         self.assertIn('5.001',self.tables['shared'])
         self.assertIn('1.312',self.tables['shared'])
         for r in self.selected['matched']:
@@ -52,7 +54,7 @@ class CookbookReportTests(unittest.TestCase):
         _,_,headings,links,images=B.parse_document(self.source,ROOT/'docs/cookbook',ROOT)
         self.assertTrue(set(B.ANCHORS).issubset({h['anchor'] for h in headings}))
         self.assertGreater(len(links),15)
-        self.assertEqual(len(images),7)
+        self.assertEqual(len(images),9)
         self.assertFalse(any('/guides/' in s or '/research/' in s for s in links))
 
     def test_untrusted_html_and_link_schemes_are_rejected(self):
@@ -74,8 +76,8 @@ class CookbookReportTests(unittest.TestCase):
         self.assertEqual(tex.count('\\[\n'),self.source.count('```math'))
         for anchor in B.ANCHORS:
             self.assertIn('\\hypertarget{'+anchor+'}',tex)
-        self.assertEqual(tex.count('\\begin{tabular}'),6)
-        self.assertEqual(tex.count('\\begin{minipage}'),6)
+        self.assertEqual(tex.count('\\begin{tabular}'),8)
+        self.assertEqual(tex.count('\\begin{minipage}'),8)
         self.assertNotIn('{{table:',tex)
         self.assertIn('\\pdfinfoomitdate=1',tex)
 
@@ -137,6 +139,16 @@ class CookbookReportTests(unittest.TestCase):
         row['verified_encode_seconds']=None
         with self.assertRaisesRegex(ValueError,'Incomplete/nonfinite'):
             B.curve_series(evidence)
+
+    def test_incomplete_video_comparison_never_shows_passing_subset_bytes(self):
+        evidence=json.loads(json.dumps(self.evidence))
+        row=next(r for r in evidence['hevc']['points'] if r['method']=='plas-hevc-cuda' and r['dataset']=='cloth')
+        row.update(complete=False,passing=5)
+        with self.assertRaisesRegex(ValueError,'partial winning'):
+            B.evidence_tables(evidence)
+        row.update(complete_bytes=None,verified_encode_seconds=None,decode_seconds=None,rms_percent_D0=None)
+        tables,_=B.evidence_tables(evidence)
+        self.assertIn('failed (5/6)',tables['hevc'])
 
 
 if __name__=='__main__':unittest.main()

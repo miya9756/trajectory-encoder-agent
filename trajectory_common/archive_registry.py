@@ -10,9 +10,14 @@ from __future__ import annotations
 from dataclasses import dataclass, replace
 from types import MappingProxyType
 
-AUTHOR_FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+OBSERVED_AUTHOR_FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+AUTHOR_FAMILIES = OBSERVED_AUTHOR_FAMILIES + ('hevc',)
 REFERENCE_MODULES = MappingProxyType({
     family: 'trajectory_codec.reference_' + family for family in AUTHOR_FAMILIES
+})
+MAX_DECODER_BINARY_BYTES = MappingProxyType({
+    family: (128 << 20 if family == 'hevc' else 64 << 20)
+    for family in AUTHOR_FAMILIES
 })
 DECODER_SCOPES = ('archive', 'mdz-portfolio', 'mesh-sequence-block')
 
@@ -54,6 +59,10 @@ _ROUTES = (
     DecoderRoute('observed-author-reference', 'trajectory_codec.reference_observed', 'decode_archive', None, 'observed'),
     DecoderRoute('observed-mdz-spatial-reference', 'trajectory_codec.reference_observed_mdz', 'decode_archive', 'mdz', 'observed'),
     DecoderRoute('observed-mdz-spatial-reference-v2', 'trajectory_codec.reference_observed_mdz', 'decode_archive', 'mdz', 'observed'),
+    DecoderRoute('hevc-observed-field-v1', REFERENCE_MODULES['hevc'], 'decode_archive', 'hevc', 'observed'),
+    DecoderRoute('hevc-mesh-v1', REFERENCE_MODULES['hevc'], 'decode_archive', 'hevc', 'mesh'),
+    DecoderRoute('hevc-native-observed-field-v1', 'trajectory_codec.reference_hevc_native', 'decode_archive', 'hevc', 'observed'),
+    DecoderRoute('hevc-native-mesh-v1', 'trajectory_codec.reference_hevc_native', 'decode_archive', 'hevc', 'mesh'),
 )
 ARCHIVE_DECODERS = MappingProxyType({route.kind: route for route in _ROUTES})
 AUTHOR_DECODER_KINDS = MappingProxyType({
@@ -89,7 +98,7 @@ def decoder_route(metadata, *, scope='archive'):
     route = ARCHIVE_DECODERS[kind]
     if kind == 'observed-author-reference':
         family = metadata.get('method')
-        if family not in AUTHOR_FAMILIES:
+        if family not in OBSERVED_AUTHOR_FAMILIES:
             raise ValueError('Unsupported observed author method')
         route = replace(route, family=family)
     if (scope == 'mdz-portfolio' and not route.mdz_portfolio

@@ -39,7 +39,10 @@ def dump(path,value):
 def install_limits(worker=False, *, limits=None, parent_cpu_seconds=180):
     p=DEFAULT_LIMITS if limits is None else limits
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    requested=p['worker_hard_address_space_bytes'] if worker else 2<<30
+    # A supervisor must retain enough hard-limit headroom for an explicitly
+    # configured larger child. Its own soft cap remains small. Existing callers
+    # keep the 2 GiB supervisor default; inherited hard caps are never raised.
+    requested=p['worker_hard_address_space_bytes'] if worker else p.get('parent_hard_address_space_bytes',2<<30)
     old=resource.getrlimit(resource.RLIMIT_AS)[1]
     hard=requested if old==resource.RLIM_INFINITY else min(requested,old)
     soft=p['worker_soft_address_space_bytes'] if worker else p['parent_soft_address_space_bytes']

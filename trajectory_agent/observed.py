@@ -18,7 +18,7 @@ import resource
 import time
 from collections.abc import Mapping
 
-from trajectory_common.archive_registry import AUTHOR_FAMILIES
+from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
 from trajectory_common.observed_policies import (
     CANDIDATES, PROFILES, candidate_description, candidate_descriptions,
 )
@@ -31,6 +31,9 @@ MAX_SAMPLES = 1_048_576
 MAX_CANDIDATES = 12
 MAX_METRICS_BYTES = 256 << 10
 MAX_PLAN_BYTES = 120 << 10
+MAX_PLAS_PYTHON_BINARY_BYTES = 64 << 20
+CUDA_MEMORY_BYTES = 512 << 20
+CUDA_HELPER_ADDRESS_SPACE_BYTES = 8 << 30
 _METADATA_EXPANSION = 128
 _METADATA_WORK = 16 << 20
 
@@ -251,24 +254,49 @@ def _binaries(value):
     return dict(value)
 
 
-def _compatible(candidate, source, binaries):
+def _plas_python(value):
+    """Normalize caller configuration; archive metadata never supplies this path."""
+    if value is None:
+        return None
+    if not isinstance(value, (str, os.PathLike)):
+        raise ValueError('plas_python must be an explicit trusted installed Python path or None')
+    path = os.fspath(value)
+    if not isinstance(path, str) or not path or len(path) > 4096 or '\0' in path:
+        raise ValueError('plas_python must be a bounded nonempty trusted Python path')
+    return str(Path(path).absolute())
+
+
+def _compatible(candidate, source, binaries, plas_python=None):
     if candidate['engine'] == 'native':
         return None
-    if source.positions.dtype.str != '<f4':
+    if candidate['engine'] != 'hevc' and source.positions.dtype.str != '<f4':
         return ('incompatible_dtype', 'Optional authored candidates require original float32 positions')
     family = candidate['family']
     if family not in binaries:
         return ('missing_dependency', 'No explicit caller-provided ' + family + ' decoder binary')
     try:
         path = Path(binaries[family]).resolve(strict=True)
-        if not path.is_file() or not os.access(path, os.X_OK) or not 0 < path.stat().st_size <= 64 << 20:
+        if not path.is_file() or not os.access(path, os.X_OK) or not 0 < path.stat().st_size <= MAX_DECODER_BINARY_BYTES[family]:
             return ('unavailable_dependency', 'Configured author binary is not a bounded installed executable')
     except (OSError, ValueError):
         return ('unavailable_dependency', 'Configured author binary is unavailable')
+    if candidate['engine'] == 'hevc' and candidate['options']['ordering'] == 'plas-cuda':
+        if plas_python is None:
+            return ('missing_dependency', 'PLAS CUDA requires explicit caller-provided plas_python with CUDA PyTorch and upstream PLAS; no CPU fallback')
+        try:
+            path = Path(plas_python).resolve(strict=True)
+            if (not path.is_file() or not os.access(path, os.X_OK)
+                    or not 0 < path.stat().st_size <= MAX_PLAS_PYTHON_BINARY_BYTES):
+                return ('unavailable_dependency', 'Configured PLAS Python is not a bounded installed executable')
+        except (OSError, ValueError):
+            return ('unavailable_dependency', 'Configured PLAS Python is unavailable; no CPU fallback')
+        hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+        if hard != resource.RLIM_INFINITY and hard < CUDA_HELPER_ADDRESS_SPACE_BYTES:
+            return ('insufficient_process_memory', 'PLAS CUDA helper requires an explicitly declared >=8192 MiB hard address-space cap; CPU defaults remain 768 MiB and no cap is raised automatically')
     return None
 
 
-def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall):
+def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall, plas_python=None):
     options = dict(candidate['options'])
     common = dict(track_ids=source.track_ids, organ_labels=source.organ_labels,
                   max_work_bytes=work)
@@ -280,6 +308,12 @@ def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall
         from trajectory_codec import reference_observed_mdz
         return reference_observed_mdz.encode_candidate(source.positions, source.times, source.valid, epsilon,
             binary=binaries['mdz'], profile=candidate['profile'], wall_seconds=min(88., wall), **common, **options)
+    if candidate['engine'] == 'hevc':
+        from trajectory_codec import reference_hevc
+        if options['ordering'] == 'plas-cuda':
+            options.update(plas_python=plas_python, gpu_memory_bytes=CUDA_MEMORY_BYTES)
+        return reference_hevc.encode(source.positions, source.times, source.valid, epsilon,
+            binary=binaries['hevc'], wall_seconds=min(88., wall), threads=1, **common, **options)
     from trajectory_codec import reference_observed
     profile = candidate['profile']
     if candidate['family'] == 'mdz':
@@ -307,9 +341,10 @@ def _audit_candidate(blob, source, epsilon, binaries, work, deadline):
     return quality
 
 
-def _attempt(candidate, source, epsilon, binaries, objective, batch_tracks, work, deadline):
+def _attempt(candidate, source, epsilon, binaries, objective, batch_tracks, work, deadline, plas_python=None):
     began = time.perf_counter()
-    inner, metrics = _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, _remaining(deadline))
+    encoder_options = dict(plas_python=plas_python) if candidate['options'].get('ordering') == 'plas-cuda' else {}
+    inner, metrics = _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, _remaining(deadline), **encoder_options)
     _remaining(deadline)
     if (not isinstance(inner, bytes) or not 0 < len(inner) <= MAX_ARCHIVE_BYTES
             or not isinstance(metrics, dict) or type(metrics.get('complete_bytes')) is not int
@@ -354,17 +389,19 @@ def _objective(value):
 
 def encode_candidate(X, times=None, valid=None, epsilon=.5, *, candidate='native-delta',
                      track_ids=None, organ_labels=None, decoder_binaries=None, objective='plain',
-                     batch_tracks=128, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=120):
+                     batch_tracks=128, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=120,
+                     plas_python=None):
     """Encode/audit one explicit catalogue member; return (complete bytes, metrics)."""
     deadline = time.monotonic() + _wall(wall_seconds)
     _integer(batch_tracks, 1, 256, 'batch_tracks'); _objective(objective)
     definition = candidate_description(candidate); binaries = _binaries(decoder_binaries)
+    plas_python = _plas_python(plas_python)
     source, epsilon = _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes)
-    unavailable = _compatible(definition, source, binaries)
+    unavailable = _compatible(definition, source, binaries, plas_python)
     if unavailable:
         raise CandidateUnavailable(*unavailable)
     blob, metrics = _attempt(definition, source, epsilon, binaries, objective, batch_tracks,
-        max_work_bytes - source.own_workspace_bytes, deadline)
+        max_work_bytes - source.own_workspace_bytes, deadline, plas_python)
     if _fingerprint(source.positions, source.times, source.valid, source.track_ids, source.organ_labels) != source.fingerprint:
         raise ValueError('Candidate mutated the frozen original field')
     _remaining(deadline)
@@ -383,7 +420,7 @@ def _serialized_plan(plan):
 def select_field_encoder(X, times=None, valid=None, epsilon=.5, *, track_ids=None,
                          organ_labels=None, decoder_binaries=None, profile='balanced', candidates=None,
                          objective='plain', batch_tracks=128, max_work_bytes=DEFAULT_WORK_BYTES,
-                         wall_seconds=120, progress=None):
+                         wall_seconds=120, progress=None, plas_python=None):
     """Measure a complete finite field catalogue and return its accepted winner.
 
     Byte ties retain requested order. Missing optional dependencies and float64
@@ -403,6 +440,7 @@ def select_field_encoder(X, times=None, valid=None, epsilon=.5, *, track_ids=Non
     if progress is not None and not callable(progress):
         raise ValueError('progress must be an observational callable or None')
     binaries = _binaries(decoder_binaries)
+    plas_python = _plas_python(plas_python)
     source, epsilon = _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes)
     source_start = source_fingerprints()
     plan = dict(schema=1, scope='bounded-observed-field', contract_id='points-observed-euclidean-v1',
@@ -416,6 +454,7 @@ def select_field_encoder(X, times=None, valid=None, epsilon=.5, *, track_ids=Non
         source_code_sha256=source_start, source_code_end_sha256=None, source_code_unchanged=None,
         requested_candidates=list(labels), candidates=[],
         provided_decoder_families=sorted(binaries),
+        provided_encoder_dependencies=['plas-python'] if plas_python is not None else [],
         limits=dict(max_work_bytes=max_work_bytes, own_workspace_bytes=source.own_workspace_bytes,
             wall_seconds=wall_seconds, threads=1, batch_tracks=batch_tracks, max_candidates=MAX_CANDIDATES,
             max_archive_bytes=MAX_ARCHIVE_BYTES, max_candidate_metrics_bytes=MAX_METRICS_BYTES,
@@ -437,7 +476,7 @@ def select_field_encoder(X, times=None, valid=None, epsilon=.5, *, track_ids=Non
             _remaining(deadline)
             row = dict(definition, status='pending', passed=False, complete_bytes=None,
                        retained_incumbent_bytes=len(best[0]) if best else 0)
-            unavailable = _compatible(definition, source, binaries)
+            unavailable = _compatible(definition, source, binaries, plas_python)
             if unavailable:
                 row.update(status='skipped', skip_reason=unavailable[0], error=unavailable[1])
             else:
@@ -447,7 +486,7 @@ def select_field_encoder(X, times=None, valid=None, epsilon=.5, *, track_ids=Non
                     if work < 1 << 20:
                         raise MemoryError('Retained incumbent leaves insufficient candidate workspace')
                     blob, metrics = _attempt(definition, source, epsilon, binaries, objective,
-                        batch_tracks, work, deadline)
+                        batch_tracks, work, deadline, plas_python)
                     accepted_row = dict(row, **metrics, status='pass', passed=True, candidate_workspace_bytes=work)
                     # Admit diagnostics before retaining them in the whole-plan
                     # reserve. A large new row remains charged to candidate work

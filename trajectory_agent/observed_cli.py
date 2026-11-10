@@ -52,8 +52,8 @@ def _decoder(value):
     if '=' not in value:
         raise argparse.ArgumentTypeError('use FAMILY=/trusted/installed/binary')
     family, path = value.split('=', 1)
-    if family not in ('mdz', 'hrtc') or not path or '\0' in path:
-        raise argparse.ArgumentTypeError('optional observed decoder family must be mdz or hrtc')
+    if family not in ('mdz', 'hrtc', 'hevc') or not path or '\0' in path:
+        raise argparse.ArgumentTypeError('optional observed decoder family must be mdz, hrtc or hevc (FFmpeg)')
     return family, path
 
 
@@ -66,13 +66,17 @@ def parser():
         command.add_argument('--'+name.replace('_', '-'), type=Path)
     command.add_argument('--epsilon', type=_positive, required=True)
     command.add_argument('--output-dir', type=Path, required=True)
-    command.add_argument('--profile', choices=tuple(PROFILES), default='balanced')
+    command.add_argument('--profile', choices=tuple(PROFILES), default='balanced',
+        help='with-video adds PLAS CPU + HEVC; with-video-cuda explicitly requests upstream PLAS CUDA + HEVC')
     command.add_argument('--candidate', action='append', default=None)
     command.add_argument('--objective', choices=('plain', 'compact'), default='plain')
     command.add_argument('--decoder', action='append', type=_decoder, default=[])
-    for flag, low, high, default in (('memory-mib', 64, 768, 768), ('work-mib', 1, 256, 256),
+    command.add_argument('--plas-python', type=Path,
+        help='trusted installed Python with CUDA PyTorch and upstream PLAS, for plas-hevc-cuda only; requires --memory-mib 8192 (512 MiB GPU cap); no CPU fallback')
+    for flag, low, high, default in (('memory-mib', 64, 8192, 768), ('work-mib', 1, 256, 256),
             ('disk-mib', 1, 256, 256), ('cpu-seconds', 1, 120, 120), ('batch-tracks', 1, 256, 128)):
-        command.add_argument('--'+flag, type=lambda value, a=low, b=high, n=flag: _integer(value,a,b,n), default=default)
+        command.add_argument('--'+flag, type=lambda value, a=low, b=high, n=flag: _integer(value,a,b,n), default=default,
+            help='explicit process cap; default 768 MiB, PLAS CUDA helper requires 8192 MiB' if flag == 'memory-mib' else None)
     command.add_argument('--wall-seconds', type=_wall, default=120.)
     return result
 
@@ -160,6 +164,7 @@ def _disk(path, cap, *, live=False):
 def _limits(request, *, worker):
     limits = dict(runtime.REFERENCE_LIMITS,
         parent_soft_address_space_bytes=128 << 20,
+        parent_hard_address_space_bytes=max(2 << 30, request['memory_mib'] << 20),
         worker_soft_address_space_bytes=request['memory_mib'] << 20,
         worker_hard_address_space_bytes=request['memory_mib'] << 20,
         trial_cpu_upper_bound_seconds=request['cpu_seconds'])
@@ -213,7 +218,7 @@ def _worker(request_path):
     if request_path.stat().st_size > MAX_JSON_BYTES:
         raise ValueError('Observed-field request exceeds metadata cap')
     request = json.loads(request_path.read_text())
-    for name, low, high in (('memory_mib',64,768),('work_mib',1,256),('disk_mib',1,256),('cpu_seconds',1,120),('batch_tracks',1,256)):
+    for name, low, high in (('memory_mib',64,8192),('work_mib',1,256),('disk_mib',1,256),('cpu_seconds',1,120),('batch_tracks',1,256)):
         if type(request.get(name)) is not int or not low <= request[name] <= high:
             raise ValueError('Invalid observed-field worker limit')
     if not math.isfinite(request.get('deadline',float('nan'))):
@@ -234,6 +239,7 @@ def _worker(request_path):
             blob, plan = select_field_encoder(values['positions'], values.get('times'), values.get('valid'), request['epsilon'],
                 track_ids=values.get('track_ids'),organ_labels=values.get('organ_labels'),
                 decoder_binaries=request['decoders'],profile=request['profile'],candidates=request['candidates'],
+                plas_python=request.get('plas_python'),
                 objective=request['objective'],batch_tracks=request['batch_tracks'],max_work_bytes=work,
                 wall_seconds=min(120.,request['deadline']-time.monotonic()),
                 progress=lambda snapshot:_json(request_path.parent/'progress.json',snapshot))
@@ -272,6 +278,7 @@ def run(args):
     request = dict(memory_mib=args.memory_mib,work_mib=args.work_mib,disk_mib=args.disk_mib,
         cpu_seconds=args.cpu_seconds,batch_tracks=args.batch_tracks,deadline=started+args.wall_seconds,
         epsilon=args.epsilon,profile=args.profile,candidates=args.candidate,objective=args.objective)
+    request['plas_python'] = str(args.plas_python.absolute()) if args.plas_python is not None else None
     parent_limits = _limits(request,worker=False)
     target = _path(args.output_dir,new=True)
     inputs = {name:_input(_path(getattr(args,name)),request['deadline']) for name in FIELDS if getattr(args,name) is not None}

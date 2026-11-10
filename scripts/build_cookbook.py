@@ -23,7 +23,7 @@ from urllib.parse import unquote, urlsplit
 
 ANCHORS = ('conclusions', 'data-contract', 'architecture', 'codec-families',
            'temporal-allocation', 'selection', 'recipes', 'observed-field', 'archive-decoding',
-           'mesh-sequences', 'playback', 'evidence', 'extension', 'resources',
+           'mesh-sequences', 'playback', 'evidence', 'hevc-crf', 'extension', 'resources',
            'reproduction', 'references')
 EVIDENCE = {
     'matched': 'docs/benchmarks/matched-three-dataset/summary.json',
@@ -32,13 +32,16 @@ EVIDENCE = {
     'observed': 'docs/benchmarks/observed-field/summary.json',
     'observed_rd': 'docs/benchmarks/observed-field-rd/summary.json',
     'rate_time': 'docs/benchmarks/rate-time/summary.json',
+    'hevc': 'docs/benchmarks/plas-hevc/summary.json',
+    'hevc_crf': 'docs/benchmarks/hevc-crf/frontier.json',
+    'hevc_diagnostic': 'docs/benchmarks/hevc-crf/frontier-diagnostic.json',
 }
 COLORS = {'temporal':'#2374ab', 'hrtc':'#cc650c', 'mdz':'#6745a6',
           'selector-four':'#14795a', 'native-bitplanes':'#2374ab'}
 LABELS = {'temporal':'Native temporal', 'hrtc':'HRTC', 'mdz':'MDZ',
           'selector-four':'Shipped MDZ selector', 'native-bitplanes':'Native bitplanes'}
 MAX_INPUT_BYTES = 16 << 20
-GENERATED_PREFIXES = ('rd-overview','rate-encoding','rate-decoding','math-')
+GENERATED_PREFIXES = ('rd-overview','rate-encoding','rate-decoding','hevc-crf','math-')
 
 
 def digest(data):
@@ -130,7 +133,47 @@ def evidence_tables(evidence):
                      f"{_number(r,'verified_encode_seconds'):.3f}",
                      f"{_number(r,'sourcefree_decode_median_seconds'):.3f}"])
     observed_table=_table(['Objective / chosen member','Bytes','Max L2','RMS','E (s)','D (s)'],rows)
-    return {'matched':matched,'shared':shared,'observed':observed_table}, {'matched':selected,'shared':selected_shared,'observed':selected_observed}
+    hevc=evidence['hevc'];selected_hevc=[];rows=[]
+    if not hevc.get('source_inputs_binaries_unchanged'):
+        raise ValueError('PLAS + HEVC study identity changed')
+    names={'native-temporal':'Native temporal','hrtc':'HRTC','selector-balanced':'Shipped observed selector',
+           'selector-four':'Shipped mesh selector','mdz':'MDZ','plas-hevc-cuda':'PLAS CUDA + HEVC'}
+    for dataset,methods in [('growfields',('native-temporal','hrtc','selector-balanced','plas-hevc-cuda')),
+                            ('cloth',('mdz','selector-four','plas-hevc-cuda')),
+                            ('dt4d',('mdz','selector-four','plas-hevc-cuda'))]:
+        for method in methods:
+            found=[p for p in hevc['points'] if p['dataset']==dataset and p['method']==method]
+            if len(found)!=1:raise ValueError('PLAS + HEVC table selection is not unique')
+            p=found[0];selected_hevc.append(p)
+            if p['complete']:
+                if p['passing']!=p['cases']:raise ValueError('Incomplete PLAS + HEVC aggregate')
+                values=[f"{_number(p,'complete_bytes')/1e6:.3f}",f"{_number(p,'rms_percent_D0'):.4f}",
+                        f"{_number(p,'verified_encode_seconds'):.3f}",f"{_number(p,'decode_seconds'):.3f}"]
+            else:
+                if any(p.get(k) is not None for k in ('complete_bytes','verified_encode_seconds','decode_seconds','rms_percent_D0')):
+                    raise ValueError('Failed PLAS + HEVC aggregate has partial winning values')
+                values=[f"failed ({p['passing']}/{p['cases']})",'-','-','-']
+            rows.append([{'growfields':'GrowFields','cloth':'Cloth','dt4d':'DT4D'}[dataset],names[method],*values])
+    hevc_table=_table(['Cohort','Method','MB','RMS (% D0)','E (s)','D (s)'],rows)
+    frontier=evidence['hevc_crf'];selected_crf=[];rows=[]
+    if frontier['expected_new_aggregates']!=18:raise ValueError('Missing CRF aggregate inventory')
+    for dataset in ('growfields','cloth','dt4d'):
+        data=frontier['datasets'][dataset]
+        pareto={name for g in data['rate_distortion']['pareto_groups'] for name in g['point_ids']}
+        found=[a for a in frontier['new_aggregate_admission'] if a['dataset']==dataset]
+        if len(found)!=6:raise ValueError('Missing CRF settings')
+        for a in found:
+            selected_crf.append(a);label=a['variant_id'].removeprefix('native12-')
+            if a['complete']:
+                p=a['point']
+                if a['passing_fields']!=a['expected_fields']:raise ValueError('Incomplete CRF aggregate')
+                membership=('extension' if not p['retained_baseline_comparison']['inside_baseline_envelope_support'] else 'yes') if p['on_combined_lower_envelope'] else ('Pareto' if p['point_id'] in pareto else 'no')
+                values=[f"{_number(p,'complete_bytes')/1e6:.3f}",f"{_number(p,'rms_percent_D0'):.5g}",
+                        f"{_number(p,'max_error_percent_D0'):.5g}",membership]
+            else:values=[f"failed ({a['passing_fields']}/{a['expected_fields']})",'-','-','excluded']
+            rows.append([{'growfields':'GrowFields','cloth':'Cloth','dt4d':'DT4D'}[dataset],label,*values])
+    crf_table=_table(['Cohort','Video mode','MB','RMS (% D0)','Max (% D0)','MSE hull'],rows)
+    return {'matched':matched,'shared':shared,'observed':observed_table,'hevc':hevc_table,'crf':crf_table}, {'matched':selected,'shared':selected_shared,'observed':selected_observed,'hevc':selected_hevc,'crf':selected_crf}
 
 
 def expand_source(source, tables, *, refresh=False):
@@ -140,6 +183,8 @@ def expand_source(source, tables, *, refresh=False):
     regions['figure:rd']='![Measured rate versus actual distortion for plain archives. Hollow stars mark shipped selectors, including coincident baseline points. Each curve joins five measured error ceilings; cloth and DT4D retain their original measurements.](assets/rd-overview.svg)'
     regions['figure:rate-encoding']='![Rate versus verified encoding time for plain archives. Lower left means less storage and faster encoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; each panel has its own workload.](assets/rate-encoding-overview.svg)'
     regions['figure:rate-decoding']='![Rate versus source-free decoding time for plain archives. Lower left means less storage and faster decoding. Numbers 1 through 5 identify shipped-selector points from the strictest to the loosest error ceiling. Open circles mark reused GrowFields half-unit standalone timings; identical archives share one decode witness.](assets/rate-decoding-overview.svg)'
+    regions['figure:hevc-crf']='![Whole-sample 12-bit HEVC CRF sweep against the retained methods. L denotes lossless video on the same quantized geometry grid. Dashed envelopes are computed in normalized MSE and mapped to the displayed RMS axis; connecting segments denote ideal statistical mixtures, not available archives.](assets/hevc-crf-frontier.svg)'
+    regions['figure:hevc-crf-diagnostic']='![RMS-only diagnostic sweep on a logarithmic RMS axis. Red crosses are complete produced candidates that violate the maximum-error contract and were discarded. Their apparent hull additions extend beyond the prior distortion range. Shading marks the measured reference RMS span; dashed curves describe ideal MSE mixtures only.](assets/hevc-crf-diagnostic.svg)'
     for name,value in regions.items():
         start='<!-- generated:'+name+':start -->';end='<!-- generated:'+name+':end -->'
         expected=start+'\n\n'+value+'\n\n'+end
@@ -427,6 +472,121 @@ def render_comparisons(evidence,out):
     return result
 
 
+def render_hevc_crf(frontier,out):
+    """Plot only admitted complete cohorts; interpolate ideal mixtures in MSE."""
+    import math
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    from matplotlib.ticker import MaxNLocator
+    fig,axes=plt.subplots(1,3,figsize=(6.45,3.4));inventory={}
+    for ax,dataset in zip(axes,('growfields','cloth','dt4d')):
+        data=frontier['datasets'][dataset];points=data['points']
+        old=[p for p in points if p['origin']=='retained-five-ceiling-plain']
+        for method in sorted({p['method'] for p in old}):
+            curve=sorted([p for p in old if p['method']==method],key=lambda p:p['normalized_mse'])
+            shipped=curve[0]['shipped'];color='#15745c' if shipped else '#b3bac5'
+            ax.plot([p['rms_percent_D0'] for p in curve],[p['rate_bits_per_observed_XYZ'] for p in curve],
+                    color=color,lw=1.05 if shipped else .65,marker='*' if shipped else 'o',
+                    ms=6 if shipped else 2.3,markerfacecolor='white' if shipped else color,
+                    markeredgewidth=.8,zorder=4 if shipped else 1)
+        byte=[p for p in points if p['origin']=='retained-middle-ceiling-lossless-byteplanes-v3']
+        if len(byte)!=1:raise ValueError('Missing byte-plane HEVC plot control')
+        ax.scatter([byte[0]['rms_percent_D0']],[byte[0]['rate_bits_per_observed_XYZ']],
+                   marker='s',s=19,color='#d4771b',zorder=5)
+        new=[p for p in points if p['origin']=='new-native12-video-sweep']
+        for index,p in enumerate(new):
+            ax.scatter([p['rms_percent_D0']],[p['rate_bits_per_observed_XYZ']],s=20,
+                       facecolors='#2161bc' if p['on_combined_lower_envelope'] else 'white',
+                       edgecolors='#2161bc',linewidths=.9,zorder=6)
+            label=p['variant_id'].removeprefix('native12-').replace('lossless','L').replace('crf','')
+            ax.annotate(label,(p['rms_percent_D0'],p['rate_bits_per_observed_XYZ']),
+                        xytext=(3,5 if index%2==0 else -8),textcoords='offset points',
+                        color='#174b94',fontsize=5.5,zorder=7)
+        for segment in data['rate_distortion']['connecting_segments']:
+            steps=[i/50 for i in range(51)]
+            x=[100*math.sqrt((1-u)*segment['left_distortion']+u*segment['right_distortion']) for u in steps]
+            y=[(1-u)*segment['left_rate']+u*segment['right_rate'] for u in steps]
+            ax.plot(x,y,'--',color='#273342',lw=.9,zorder=3)
+        ax.set_title({'growfields':'GrowFields','cloth':'Cloth','dt4d':'DT4D'}[dataset],loc='left',fontweight='bold')
+        ax.set_xlabel('Actual RMS (% D0)');ax.grid(alpha=.18);ax.margins(x=.12,y=.16)
+        ax.set_xlim(left=max(0,ax.get_xlim()[0]));ax.set_ylim(bottom=max(0,ax.get_ylim()[0]))
+        ax.xaxis.set_major_locator(MaxNLocator(3));ax.yaxis.set_major_locator(MaxNLocator(4))
+        ax.ticklabel_format(axis='x',style='plain',useOffset=False)
+        inventory[dataset]=dict(retained_points=len(old)+len(byte),new_complete_points=len(new),
+            plotted_point_ids=[p['point_id'] for p in points],
+            new_hull_point_ids=[p['point_id'] for p in new if p['on_combined_lower_envelope']])
+    axes[0].set_ylabel('Complete bits / observed XYZ')
+    handles=[Line2D([],[],color='#b3bac5',marker='o',ms=3,label='Existing methods'),
+             Line2D([],[],color='#15745c',marker='*',mfc='white',ms=7,label='Shipped selectors'),
+             Line2D([],[],color='#d4771b',marker='s',ms=4,ls='',label='Byte-plane HEVC'),
+             Line2D([],[],color='#2161bc',marker='o',ms=4,ls='',label='Native12 HEVC (L / CRF)'),
+             Line2D([],[],color='#273342',ls='--',label='Ideal MSE envelope')]
+    fig.legend(handles=handles,loc='lower center',ncol=3,frameon=False,fontsize=6,handlelength=1.5)
+    fig.tight_layout(rect=(0,.16,1,1),w_pad=.7)
+    for ext in ('pdf','svg','png'):
+        metadata={'Creator':'Trajectory Encoder Agent cookbook','CreationDate':None,'ModDate':None} if ext=='pdf' else {'Date':None} if ext=='svg' else {'Software':'Trajectory Encoder Agent cookbook'}
+        path=out/('hevc-crf-frontier.'+ext);fig.savefig(path,dpi=180,metadata=metadata)
+        if ext=='svg':path.write_bytes(normalize_svg(path.read_bytes()))
+    plt.close(fig)
+    return dict(distortion_domain='normalized MSE; RMS axis display',datasets=inventory)
+
+
+def render_hevc_diagnostic(frontier,diagnostic,out):
+    """Show discarded RD diagnostics without treating them as accepted output."""
+    import math
+    import matplotlib.pyplot as plt
+    from matplotlib.lines import Line2D
+    fig,axes=plt.subplots(1,3,figsize=(6.45,3.45));inventory={}
+    for ax,dataset in zip(axes,('growfields','cloth','dt4d')):
+        refs=[p for p in frontier['datasets'][dataset]['points'] if p['origin'].startswith('retained')]
+        if any(p['rms_percent_D0']<=0 for p in refs):raise ValueError('Zero distortion needs an explicit diagnostic plot layout')
+        ax.axvspan(min(p['rms_percent_D0'] for p in refs),max(p['rms_percent_D0'] for p in refs),
+                   color='#15745c',alpha=.055,zorder=0)
+        for method in sorted({p['method'] for p in refs}):
+            curve=sorted([p for p in refs if p['method']==method],key=lambda p:p['normalized_mse'])
+            shipped=curve[0]['shipped'];color='#15745c' if shipped else '#b3bac5'
+            ax.plot([p['rms_percent_D0'] for p in curve],[p['rate_bits_per_observed_XYZ'] for p in curve],
+                    color=color,lw=1.0 if shipped else .6,marker='*' if shipped else 'o',
+                    ms=6 if shipped else 2,markerfacecolor='white' if shipped else color,
+                    markeredgewidth=.8,zorder=4 if shipped else 1)
+        data=diagnostic['datasets'][dataset];cohorts=data['cohorts'];plotted=[]
+        for index,p in enumerate(cohorts):
+            if not p['complete_produced_cohort']:continue
+            x=_number(p,'rms_percent_D0');y=_number(p,'diagnostic_rate_bits_per_observed_XYZ')
+            if x<=0:raise ValueError('Zero diagnostic distortion needs an explicit plot layout')
+            rejected=p['any_max_error_rejection'];color='#bd403a' if rejected else '#2161bc'
+            ax.scatter([x],[y],marker='x' if rejected else 'o',s=21,color=color,linewidths=1,zorder=6)
+            label=p['variant_id'].removeprefix('native12-').replace('lossless','L').replace('crf','')
+            ax.annotate(label,(x,y),xytext=(3,5 if index%2==0 else -8),textcoords='offset points',
+                        fontsize=5.5,color=color,zorder=7)
+            plotted.append(dict(variant=p['variant_id'],rejected=rejected,rms_percent_D0=x,rate=y))
+        rd=data['diagnostic_rms_only_138_reference_frontier']
+        for segment in rd['connecting_segments']:
+            steps=[i/50 for i in range(51)]
+            x=[100*math.sqrt((1-u)*segment['left_distortion']+u*segment['right_distortion']) for u in steps]
+            y=[(1-u)*segment['left_rate']+u*segment['right_rate'] for u in steps]
+            ax.plot(x,y,'--',color='#273342',lw=.9,zorder=3)
+        ax.set_xscale('log');ax.set_xlabel('Actual RMS (% D0), log scale')
+        ax.set_title({'growfields':'GrowFields','cloth':'Cloth','dt4d':'DT4D'}[dataset],loc='left',fontweight='bold')
+        ax.grid(alpha=.18);ax.margins(x=.18,y=.15);ax.set_ylim(bottom=max(0,ax.get_ylim()[0]))
+        inventory[dataset]=dict(reference_points=len(refs),produced_diagnostics=plotted,
+            accepted_archive_claim_for_rejected=False)
+    axes[0].set_ylabel('Complete produced bits / XYZ')
+    handles=[Line2D([],[],color='#b3bac5',marker='o',ms=3,label='Existing methods'),
+             Line2D([],[],color='#15745c',marker='*',mfc='white',ms=7,label='Shipped selectors'),
+             Line2D([],[],color='#2161bc',marker='o',ms=4,ls='',label='Native12 lossless video'),
+             Line2D([],[],color='#bd403a',marker='x',ms=5,ls='',label='CRF: max error rejected'),
+             Line2D([],[],color='#273342',ls='--',label='RMS-only ideal envelope')]
+    fig.legend(handles=handles,loc='lower center',ncol=3,frameon=False,fontsize=6,handlelength=1.5)
+    fig.tight_layout(rect=(0,.16,1,1),w_pad=.7)
+    for ext in ('pdf','svg','png'):
+        metadata={'Creator':'Trajectory Encoder Agent cookbook','CreationDate':None,'ModDate':None} if ext=='pdf' else {'Date':None} if ext=='svg' else {'Software':'Trajectory Encoder Agent cookbook'}
+        path=out/('hevc-crf-diagnostic.'+ext);fig.savefig(path,dpi=180,metadata=metadata)
+        if ext=='svg':path.write_bytes(normalize_svg(path.read_bytes()))
+    plt.close(fig)
+    return dict(diagnostic_only=True,xscale='log RMS',datasets=inventory)
+
+
 def render_math(tokens,out):
     import matplotlib
     matplotlib.use('Agg')
@@ -494,6 +654,8 @@ def build(root,output,*,skip_pdf=False,wall_seconds=150,refresh=False,diagnostic
         dest=assets/p.name
         if dest.resolve()!=p.resolve() or dest.read_bytes()!=data:dest.write_bytes(data)
     comparisons=render_comparisons(evidence,assets)
+    comparisons['hevc_crf']=render_hevc_crf(evidence['hevc_crf'],assets)
+    comparisons['hevc_crf_diagnostic']=render_hevc_diagnostic(evidence['hevc_crf'],evidence['hevc_diagnostic'],assets)
     # Resolve generated assets against the output directory and all other links against canonical source.
     if output!=source_dir:
         shutil.copyfile(source_dir/'report.md',output/'report.md')

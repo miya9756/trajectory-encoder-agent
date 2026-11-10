@@ -1,0 +1,576 @@
+{
+  "archive_bytes": 1361206,
+  "archive_sha256": "a1088a291e66af0944de06c96f02f7319aacb480872f1da7b1a5fd831ae1001d",
+  "encoded_archives_included": false,
+  "members": {
+    "diagnostic-predecessor/frozen-inputs.json": {
+      "bytes": 148199,
+      "sha256": "ff04953ecb78d051e20d045f4b648b3fd7be72bd5e0fd60cc67fe398222fea03"
+    },
+    "diagnostic-predecessor/measured-source.zip": {
+      "bytes": 367923,
+      "sha256": "f8e330e80557ad4817e6855b055bf5ee89701cd862e196086362b56ce072658c"
+    },
+    "diagnostic-predecessor/protocol.json": {
+      "bytes": 169537,
+      "sha256": "d7a58b439f8be015d47f2961fe110f10bc2bb3d460e10aac222f7eb2c8a43192"
+    },
+    "diagnostic-predecessor/report.json": {
+      "bytes": 624958,
+      "sha256": "d9dd58ca2891db3ba84bfa1ce45e9b3b62f3c2fcb5dd9ce8ae9979f140cd012c"
+    },
+    "frozen-gpu-evidence.json": {
+      "bytes": 10192,
+      "sha256": "29a55421e6ed354349f0e183ae8487fba6cd433c9d8217ce533a78279525da69"
+    },
+    "frozen-inputs.json": {
+      "bytes": 148199,
+      "sha256": "ff04953ecb78d051e20d045f4b648b3fd7be72bd5e0fd60cc67fe398222fea03"
+    },
+    "implementation-validation/actual-cloth-byte-diagnostic.json": {
+      "bytes": 4785,
+      "sha256": "f8f64d26652fe5e9cacd8a41ee3fc7ac3df7449be930727e4e8ff4a9f2a03613"
+    },
+    "implementation-validation/ctu32-diagnostic.json": {
+      "bytes": 15282,
+      "sha256": "4c404a4473983eb71b1364cf8ce522b324f08442891b5f2682f3c224835ed963"
+    },
+    "implementation-validation/gray240-smooth-diagnostic.json": {
+      "bytes": 8359,
+      "sha256": "a6c6adce8f310909b60ccd7256b52848a0da76a326ce2d202868d13e238df3bb"
+    },
+    "implementation-validation/hevc-cuda-integration-affected.json": {
+      "bytes": 373,
+      "sha256": "70dc984a17e8d1f94c1aca38a65a9ede1c166e90284bd0f9a6c409e61012a70f"
+    },
+    "implementation-validation/hevc-cuda-smoke.log": {
+      "bytes": 2154,
+      "sha256": "5e8b2593984a0bdddd5b767e64242f7c723d330744d7d01da7049be92fe75885"
+    },
+    "implementation-validation/hevc-ffmpeg-smoke-ctu32-v3.log": {
+      "bytes": 2705,
+      "sha256": "405ea48cf2af34ca555ae8827c5b8896bbf2797ab41927ac5f4031afb9944deb"
+    },
+    "implementation-validation/hevc-ffmpeg-smoke-no-b-v2.log": {
+      "bytes": 3814,
+      "sha256": "3468b479cb7e2790bbf35e39e3f02ffb3addd044938291ab96f5d1d70d123809"
+    },
+    "implementation-validation/hevc-ffmpeg-smoke.log": {
+      "bytes": 2254,
+      "sha256": "9ef1d9f555e0454b753d2c465874fc9dc7ca28ecec5abc72d7fc1b7e9f6f8676"
+    },
+    "implementation-validation/hevc-harness-independent-review.json": {
+      "bytes": 1762,
+      "sha256": "565e715789261aa9c71b4703d79d6a60293a17a228303c3f42852774395dc788"
+    },
+    "implementation-validation/hevc-tool-diagnostic.json": {
+      "bytes": 20539,
+      "sha256": "c51c726d3b486b6151be5b2ff80e70759f81d794d4f2fc2bdc518edd0277a3b7"
+    },
+    "implementation-validation/offline-wheel-ctu32-v3-verification.json": {
+      "bytes": 17252,
+      "sha256": "5db221e4bcb6e0aec790c823ca4f4838f75883c04c92feb96940eb92813b67b0"
+    },
+    "implementation-validation/offline-wheel-no-b-v2-verification.json": {
+      "bytes": 17251,
+      "sha256": "645020b18c40bb1621080a69199f33b39d29def581b382c3dc993d825d9eac2e"
+    },
+    "implementation-validation/plas-cuda-hardware-smoke.json": {
+      "bytes": 10192,
+      "sha256": "29a55421e6ed354349f0e183ae8487fba6cd433c9d8217ce533a78279525da69"
+    },
+    "implementation-validation/plas-cuda-tests.json": {
+      "bytes": 271,
+      "sha256": "14cfef9c72d319efede849b625879dacc7a2e36e8bfda564e2df5dc0066d066d"
+    },
+    "implementation-validation/plas-grid-tests.json": {
+      "bytes": 413,
+      "sha256": "e16c26e52d60b0e530c6b436d29bb5174183b4cbcde660521eda4d05f7824ae0"
+    },
+    "implementation-validation/plas-hevc-input-prepare.json": {
+      "bytes": 938,
+      "sha256": "2accad5b9d135d956eafd08233bdf3e37f904c7b20ba3ef0b507f06a1c4e987a"
+    },
+    "implementation-validation/runtime-validation-summary.json": {
+      "bytes": 4622,
+      "sha256": "400d8e9bec9c4c15189dd65fe44f8611596e65efdd750546c8db91f846132805"
+    },
+    "measured-source.zip": {
+      "bytes": 368099,
+      "sha256": "69d5fa6aad7065b8068fde6ee10ade48df4fb13ebe86c1053a85ace039cafc6a"
+    },
+    "protocol.json": {
+      "bytes": 169543,
+      "sha256": "34f5e2c3065eec344d3a17ca8e0f94240f8691ec92c99bf00b1457313591bfbd"
+    },
+    "publisher.py": {
+      "bytes": 12731,
+      "sha256": "201df8af298136f22c833c772d2c137f955fa27e7bd10840145a5f7928a3bed2"
+    },
+    "report.json": {
+      "bytes": 1162058,
+      "sha256": "6dc983a8d2ffbf88a0e2db3c1301ae43681cdce0a455f7b1e34b4ac2832d786e"
+    },
+    "run-started.json": {
+      "bytes": 138,
+      "sha256": "234dc668aae861e32eed145ab7be9ddcd2dc3d8a1bf742e04c1fb1d791343268"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-decode/request.json": {
+      "bytes": 6487,
+      "sha256": "b9d13502add136a93af20d677617c96ae52bcc4f694b8dbbcf0596f6a05d0fd1"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-decode/result.json": {
+      "bytes": 5267,
+      "sha256": "6dedcac2e342162359ae33f31d4b2ce53884dcb12d438308d224a40ec9cb743e"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-decode/row.json": {
+      "bytes": 5573,
+      "sha256": "70121ec200b8230dcf589d55111663639044f50b55054a485a31515374805050"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-encode/request.json": {
+      "bytes": 6125,
+      "sha256": "5c3eba622aee4791b1dc62727550b48a25bb3c7502248e934bb6eee9dbe8f458"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-encode/result.json": {
+      "bytes": 48349,
+      "sha256": "92da35f8098195bba311033417d0828cf1c58fa3b06748410a4a45733b173002"
+    },
+    "trials/00-plas-hevc-cuda-growfields-eps0.5-encode/row.json": {
+      "bytes": 48833,
+      "sha256": "350174e4c3075ea05e0de04582ab4a38c55c7a99f146c71784ad0471f13729f8"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-decode/request.json": {
+      "bytes": 8483,
+      "sha256": "7845553002df20f9574d0f075555074691de3c9cd50adc4e5e002889403d53bd"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-decode/result.json": {
+      "bytes": 4870,
+      "sha256": "e520dc89bd095285077d295c2a9e0051b470b557a4c0f44c80a7e394d5679b79"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-decode/row.json": {
+      "bytes": 5203,
+      "sha256": "885ed9a7f1dda854ac1bdfaf261169a37cd59a5eb60006188f28ed6e8a127402"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-encode/request.json": {
+      "bytes": 8093,
+      "sha256": "b12a6d177941ff037670d3ebab2f88ab2417595c7c8c9819bd0a043492463ff4"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-encode/result.json": {
+      "bytes": 55139,
+      "sha256": "7007122f4cf625cf167421b8e9acf367106458b00921d8110dd67ccb3689692f"
+    },
+    "trials/01-plas-hevc-cuda-cloth-garment_anim_all__sim_00023-ratio0.0005-encode/row.json": {
+      "bytes": 55679,
+      "sha256": "95fe14436d33e5b8d62f3b92d6422906516754638231bd8d7c2ce56abbf38417"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-decode/request.json": {
+      "bytes": 8487,
+      "sha256": "ac9d952eb003420f3784cc42afe0e5953cca3d0d96317b46baff43f2acd3e657"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-decode/result.json": {
+      "bytes": 4872,
+      "sha256": "70cecbb4742a896386ac5ceebdf23790c7b1e23c9ba80f56da4e620f6f1bd22a"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-decode/row.json": {
+      "bytes": 5205,
+      "sha256": "188062f3329fe1b352e75adb55522a5b5eaf75840162f2ca1aefdb986c7e35f5"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-encode/request.json": {
+      "bytes": 8097,
+      "sha256": "c13bbbefbaa0f71a5e17b14536f3fafabacdbc7708160bcd1a36011d6e72b743"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-encode/result.json": {
+      "bytes": 55137,
+      "sha256": "8f5a76eae8268cdb6a47a2243800a5ae0985d03a0eda09c8421a004a1be509a1"
+    },
+    "trials/02-plas-hevc-cuda-cloth-garment_anim_all__sim_00022-ratio0.0005-encode/row.json": {
+      "bytes": 55677,
+      "sha256": "adb359309fccc1c7422fb7a9b0f2d1d1ccfab3d0a4a37e933bcae30ace453dd3"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-decode/request.json": {
+      "bytes": 8472,
+      "sha256": "81e861fe53a992a3ce594a2a63a4090f451125dd6820128692ecf75b38d75721"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-decode/result.json": {
+      "bytes": 4884,
+      "sha256": "7b37f4bbbff47a9d0b491b0f49dd90acc1b302b1851d3261182837c162a1949d"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-decode/row.json": {
+      "bytes": 5216,
+      "sha256": "daa3838936b4a296bab03aeaec74b61c35b13bf1bb3e3f600c2c8b2d65aa3077"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-encode/request.json": {
+      "bytes": 8083,
+      "sha256": "4d610270ce088a2bcd5b3edd1090ecd2204dd71c3fd08b1420c5247905dfea54"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-encode/result.json": {
+      "bytes": 55096,
+      "sha256": "e9b422f33a3f4252b1722216978cbefdd55d37824c8753d639e2229b7e60386c"
+    },
+    "trials/03-plas-hevc-cuda-cloth-grasp_all_case1__sim_00437-ratio0.0005-encode/row.json": {
+      "bytes": 55634,
+      "sha256": "a6dc7706e3e4a309f6437f216a026afcc0112e4aa143da3000e87b0beb4c237f"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-decode/request.json": {
+      "bytes": 8472,
+      "sha256": "b90c0c2035b67b6722e8badebf7b2cb57828df2ba8c3baab065fe685ff78da35"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-decode/result.json": {
+      "bytes": 4868,
+      "sha256": "7b22223ba5cdc792d70842a179bc04f523bdecd3623e1d56d8577f01fbbc30a9"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-decode/row.json": {
+      "bytes": 5201,
+      "sha256": "9f09287487f28ebaa4d17b2cc69c5aa5c5b3fe93616ac926ca786e0269310fe8"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-encode/request.json": {
+      "bytes": 8083,
+      "sha256": "bdd088d06ecba82175c473c9c9697d22bc9c6f826407f53beac6421d5d2b2e7c"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-encode/result.json": {
+      "bytes": 55090,
+      "sha256": "450d32bae759fb2a0e590d64e71d657b2a246a61ff8f0fb5b284444c3c121efd"
+    },
+    "trials/04-plas-hevc-cuda-cloth-grasp_all_case1__sim_00855-ratio0.0005-encode/row.json": {
+      "bytes": 55628,
+      "sha256": "20bb7c8b66a0995db64a8ed5620b308de24b6fde46514d7aaec991b40dc9bdea"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-decode/request.json": {
+      "bytes": 8558,
+      "sha256": "f6bd677c836f8f20d194f01590fc121ac42e3a6660f05cac685340001c224c04"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-decode/result.json": {
+      "bytes": 4893,
+      "sha256": "a1274a0b0d41afa3106403f973c7b7490908a7538e581189458ce45e2de218da"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-decode/row.json": {
+      "bytes": 5234,
+      "sha256": "90153ad5dad787eee995d93bc0e9f573ec85acb7ad073c05756eb9d8afb98451"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-encode/request.json": {
+      "bytes": 8161,
+      "sha256": "19f8d2c22c79abae0f26d73db9aabf0800dacd3b6e5813ae4de48481726c3210"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-encode/result.json": {
+      "bytes": 55436,
+      "sha256": "64aeffad7233989bf35667b792dd2b36590469074e741d35b55fd4d7da36de05"
+    },
+    "trials/05-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00759-ratio0.0005-encode/row.json": {
+      "bytes": 55991,
+      "sha256": "299a4b8bd812875ad1ddb7e13f1adfc45b33e72dead431fb7890981e3b7234d5"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-decode/request.json": {
+      "bytes": 8556,
+      "sha256": "6a18d39ba8bd3953ad33af81aac64df7f36daefbd8ffcfd1e65a80d2220e1978"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-decode/result.json": {
+      "bytes": 4880,
+      "sha256": "e8ca947a0da22aeee987bde4d7ef85914390fafae8a25a276afb66c20b9be171"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-decode/row.json": {
+      "bytes": 5221,
+      "sha256": "ebb2406e334c6415fa1690d542af82737f698ea74194fc8b13846169ca3018fd"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-encode/request.json": {
+      "bytes": 8159,
+      "sha256": "39a770c403ef3b6f8d15e7300f85aefe9b91f1926395af4dd3e49a25cfceb7ec"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-encode/result.json": {
+      "bytes": 55448,
+      "sha256": "60c8d9e2f61e9192a13212f694b1f03907ae95c4ea43bd5a36c9657ddd9b0ba5"
+    },
+    "trials/06-plas-hevc-cuda-cloth-collision_all_static_1k__sim_00204-ratio0.0005-encode/row.json": {
+      "bytes": 56002,
+      "sha256": "9da25af82c4f52329eccd66e7db4a9660d22de320c7480a758dcbb3b38e485a8"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-decode/request.json": {
+      "bytes": 8209,
+      "sha256": "807cbac1d89f896a4f5ba859a812b22a7ed95168244c9bd7afe2028dd3f1703f"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-decode/result.json": {
+      "bytes": 4862,
+      "sha256": "d401af91701fadac2ba271798d45acbadbcfd7ad7feb63830f58dad20706bb33"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-decode/row.json": {
+      "bytes": 5184,
+      "sha256": "48e9d606de8215bae93f32aa200d64f3658e6d89cbb3453fb8b6883d13ba851d"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-encode/request.json": {
+      "bytes": 7831,
+      "sha256": "ea00681b32d5d1747b1f6ffb351b68f7249bbb02ed5baa37875e2f70b329a0a7"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-encode/result.json": {
+      "bytes": 54609,
+      "sha256": "a20929a85c3c4fdfba9c6fd9c18e33ae8233a88ca9b84caf62a3674e23a04beb"
+    },
+    "trials/07-plas-hevc-cuda-dt4d-elephantLN0_act1-ratio0.0005-encode/row.json": {
+      "bytes": 55125,
+      "sha256": "4e768719b57f317c6a7548def42b0ac09170035c3a2441886c3dadf763a50691"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-decode/request.json": {
+      "bytes": 8165,
+      "sha256": "15bd90da447868d326bd5d166af0b90057e12ae6b4ed912a70915c85ff831a1c"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-decode/result.json": {
+      "bytes": 4858,
+      "sha256": "c3f8abd516b10ac9413e12a605d1962e360aef2e6288db245f3836f235e27fe5"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-decode/row.json": {
+      "bytes": 5174,
+      "sha256": "78b5b0337e887ff1c44c644618bec6b8e194aaa68a733c40308825c3815debe5"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-encode/request.json": {
+      "bytes": 7793,
+      "sha256": "8ecbbc9bfb3f28387222aefc4e544f19f27b57ebe760fdfb6c9e2fa015944c58"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-encode/result.json": {
+      "bytes": 54368,
+      "sha256": "18a6b54a0832750e0c7b2f0fdabd27217fb357ea171bc46b8b56274219aa10ce"
+    },
+    "trials/08-plas-hevc-cuda-dt4d-foxXAT_Lie-ratio0.0005-encode/row.json": {
+      "bytes": 54873,
+      "sha256": "169725fc49a98d3a6aa789906cd5a448e9b59692c080c173bb75cf38f0f4aa2c"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-decode/request.json": {
+      "bytes": 8174,
+      "sha256": "bceed2eb5a7c9488e08425c9b3fd382c3f6a3c12be3b1724c1da1f44884d6445"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-decode/result.json": {
+      "bytes": 4855,
+      "sha256": "df08c63e14f6b0d784e4df749996fa295903d92c96a41fe464a7aa7b712e802b"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-decode/row.json": {
+      "bytes": 5173,
+      "sha256": "7edcf0a4327e46b864849cd157c376148f3bd136744ca2df8fe9b7f222895fa8"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-encode/request.json": {
+      "bytes": 7801,
+      "sha256": "0d745abcd5591db264d27472501b3a00dc9f7a911d8670db835366fc1da930c6"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-encode/result.json": {
+      "bytes": 36237,
+      "sha256": "ed94fa3c5d397be1ad9b43281698150418f2532622deadc12db1526365361571"
+    },
+    "trials/09-plas-hevc-cuda-dt4d-zebraBM_eat-ratio0.0005-encode/row.json": {
+      "bytes": 36745,
+      "sha256": "5f8f0086680add90c0cf04e8c01c3f31740044b3204721d749c75016f2d9074d"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-decode/request.json": {
+      "bytes": 8157,
+      "sha256": "7a10c0b6d07d26cb32042d604019ed979d2e20fba8c7dc19f0ed7af992e5a1e9"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-decode/result.json": {
+      "bytes": 4867,
+      "sha256": "4773370e5d4dcdd1cd0fad1a5549f4c4f7f5ee29804998fe5833c83f927bc1fa"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-decode/row.json": {
+      "bytes": 5182,
+      "sha256": "c0b98225b799bfee8de38d014900f597130359829560b8efc94780f97e74aeeb"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-encode/request.json": {
+      "bytes": 7786,
+      "sha256": "ee40a46b73211d60b9bb438c7386a92ae971f9ac59cc95ef257179760e248612"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-encode/result.json": {
+      "bytes": 54366,
+      "sha256": "b3e599ffc8077be1ec37b3facf2e66a0c72cc75c472239ba7d81773c9446f1e6"
+    },
+    "trials/10-plas-hevc-cuda-dt4d-AJ_Snatch-ratio0.0005-encode/row.json": {
+      "bytes": 54869,
+      "sha256": "0f00d9d1f0d602f423159d4cd3ee3c73d4c137c27a4cca377c48cd974942a018"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-decode/request.json": {
+      "bytes": 8243,
+      "sha256": "98500fa1f219fa7ab7fbc3abe125e4c50f2029d652ea6120a5195b460b4a9492"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-decode/result.json": {
+      "bytes": 4875,
+      "sha256": "9b9de05a746249d0b3baccce4184fe73ad292c53ef92fbedf7413d03e59a443c"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-decode/row.json": {
+      "bytes": 5200,
+      "sha256": "ab06dce981b20f443ac1342c639764cb5f45329f03a07d70fe964a6cf20b2646"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-encode/request.json": {
+      "bytes": 7862,
+      "sha256": "1d57af39f5e31bf860033f9d11170d9b860b9a187092555935bdbe326aae24a4"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-encode/result.json": {
+      "bytes": 54736,
+      "sha256": "9400d0e5d5d1d7a15dedb5eb720026c018dd5b9db33527b0d5b478b337586647"
+    },
+    "trials/11-plas-hevc-cuda-dt4d-TY_OneHandClubCombo-ratio0.0005-encode/row.json": {
+      "bytes": 55260,
+      "sha256": "e775a8d81470ab03a6f556f816d2db730d5b7ef826e495e924f582d3ee97c506"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-decode/request.json": {
+      "bytes": 8342,
+      "sha256": "7842710f9f83cf0003051e89dc8dc5104dba244ec191d5c5bd77c4b26bf98178"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-decode/result.json": {
+      "bytes": 4872,
+      "sha256": "beefa89f019cd1ab045c902f1bea4e5a1ad8aa9df1594282069605564232b6fc"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-decode/row.json": {
+      "bytes": 5207,
+      "sha256": "a2b9bacbaeddfffe1420e55e14f4c8c21920d3bd6665d9c6974226ce20aa93cf"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-encode/request.json": {
+      "bytes": 7950,
+      "sha256": "89dd7b560092f4ea37c7c3957fd458b898b62d1ace167aef6d5be01752e8ca00"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-encode/result.json": {
+      "bytes": 55217,
+      "sha256": "d1be9a7e393a98c895e9ec1328eab0bb78f184c35fd870f64021932940a5877b"
+    },
+    "trials/12-plas-hevc-cuda-dt4d-arissa_Standing1HMagicAttack03-ratio0.0005-encode/row.json": {
+      "bytes": 55762,
+      "sha256": "6f43db9b950b2bf12555affbff8de917260ffb294a72797deb474954febae702"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-decode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-decode/request.json": {
+      "bytes": 7004,
+      "sha256": "d7481294508ba03cf72ea42f96c141ac3194ed907043486d228386e1d98cc7c3"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-decode/result.json": {
+      "bytes": 5541,
+      "sha256": "27dae66df69feb1477a9d4fd7dd52dbb6d2e13b8e4fc5cc9e5fc5895c099db12"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-decode/row.json": {
+      "bytes": 5858,
+      "sha256": "72b6cc05d54e8c51d6837fcf18f0d97a6102a341befc29df917ef19bc08d744b"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-encode/process.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-encode/request.json": {
+      "bytes": 6632,
+      "sha256": "1fc38426218a535038bbbddddfd8f5acf5bcac974c19dbf764afb7c6d450789a"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-encode/result.json": {
+      "bytes": 113091,
+      "sha256": "d02818c34d3f7bd2c26517b526513a22a23b4baea09342ca42df51f3cec3d6ef"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-encode/row.json": {
+      "bytes": 113595,
+      "sha256": "bdf9597cf9b886a3d571f6ac84844fd178bd19d8f2ee0236d984e18d13854943"
+    },
+    "trials/13-selector-with-video-cuda-growfields-eps0.5-encode/selector-progress.json": {
+      "bytes": 93870,
+      "sha256": "e898101cc3905c3f558ec7fc9507c009a960b22028f636e30978af5412ab9df5"
+    }
+  },
+  "metadata_only": true,
+  "original_source_arrays_included": false,
+  "protocol_sha256": "34f5e2c3065eec344d3a17ca8e0f94240f8691ec92c99bf00b1457313591bfbd",
+  "schema": 1,
+  "source_snapshots_included": true
+}

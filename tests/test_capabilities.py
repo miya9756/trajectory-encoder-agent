@@ -44,7 +44,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 7)
+        self.assertEqual(result['catalogue_version'], 9)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -148,7 +148,9 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertTrue(set(detail['selectable_in']).issubset({'observed-field/portfolio'}))
 
     def test_conservative_compatibility_filters_and_cli_profiles(self):
-        self.assertEqual(c.list_capabilities(scope='reference', dtype='float64'), [])
+        self.assertEqual(
+            [row['id'] for row in c.list_capabilities(scope='reference', dtype='float64')],
+            ['reference/hevc', 'reference/hevc-mesh', 'reference/hevc-native', 'reference/hevc-native-mesh'])
         self.assertEqual(c.list_capabilities(scope='mesh', visibility='gaps'), [])
         self.assertEqual(c.list_capabilities(topology='changing'), [])
         two_dimensional_pilots = c.list_capabilities(scope='pilot', dimensions=2)

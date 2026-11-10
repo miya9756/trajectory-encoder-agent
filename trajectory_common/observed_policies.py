@@ -26,19 +26,25 @@ _ROWS = (
     dict(label='hrtc', engine='author', family='hrtc', profile='qp25', options={}),
     dict(label='native-delta2', engine='native', method='delta2', options={}),
     dict(label='native-raw', engine='native', method='raw-zstd', options={}),
+    dict(label='plas-hevc', engine='hevc', family='hevc',
+         options=dict(ordering='plas-cpu')),
+    dict(label='plas-hevc-cuda', engine='hevc', family='hevc',
+         options=dict(ordering='plas-cuda')),
 )
 CANDIDATES = tuple(MappingProxyType(dict(row, options=MappingProxyType(row['options']))) for row in _ROWS)
 PROFILES = MappingProxyType({
     'quick': ('native-delta', 'native-temporal', 'mdz', 'hrtc'),
     'balanced': tuple(row['label'] for row in _ROWS[:10]),
-    'thorough': tuple(row['label'] for row in _ROWS),
+    'thorough': tuple(row['label'] for row in _ROWS[:12]),
+    'with-video': tuple(row['label'] for row in _ROWS[:10]) + ('plas-hevc',),
+    'with-video-cuda': tuple(row['label'] for row in _ROWS[:10]) + ('plas-hevc-cuda',),
 })
 
 
 def candidate_descriptions():
     """Return fresh JSON-compatible descriptions; changing them changes no policy."""
     return [dict(row, options=dict(row['options']),
-                 source_dtypes=['float32', 'float64'] if row['engine'] == 'native' else ['float32'])
+                 source_dtypes=['float32', 'float64'] if row['engine'] in ('native', 'hevc') else ['float32'])
             for row in CANDIDATES]
 
 

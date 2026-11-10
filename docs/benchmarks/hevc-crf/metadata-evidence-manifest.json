@@ -1,0 +1,2321 @@
+{
+  "files": [
+    {
+      "bytes": 674902,
+      "member": "protocol.json",
+      "sha256": "e9eef04426a8e685ebc5ab4e4929a6a358448d1d373b3a1ead7743ab617ed73d"
+    },
+    {
+      "bytes": 631379,
+      "member": "frozen-inputs.json",
+      "sha256": "6682521bcf7f20e380dad81d7a8c3ab68acf68da772bcff5fdab9738a7d16171"
+    },
+    {
+      "bytes": 10192,
+      "member": "frozen-gpu-evidence.json",
+      "sha256": "29a55421e6ed354349f0e183ae8487fba6cd433c9d8217ce533a78279525da69"
+    },
+    {
+      "bytes": 443529,
+      "member": "measured-source.zip",
+      "sha256": "e79051eb0338380f749d9af2ac1d401b8267e0eb0cd555e22b1f2c2598e770e0"
+    },
+    {
+      "bytes": 137,
+      "member": "run-started.json",
+      "sha256": "ee0ef5f0b870d8bd02470bf92fb23f00e5c0ffc498eff3eb699069ac646f5fa9"
+    },
+    {
+      "bytes": 4954993,
+      "member": "report.json",
+      "sha256": "46e74f8c5bd41d240beff447d5556f1cced63839749c26568d208cc9565482e9"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3228,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-decode/progress.json",
+      "sha256": "0d1822785a5d54091262254c185a42d78e9c0ec617fce77ffba8aa3429267d80"
+    },
+    {
+      "bytes": 6930,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-decode/request.json",
+      "sha256": "dd1a55e5c51a44e91748990019073f0646541f3169eeda0da311486be17d3d09"
+    },
+    {
+      "bytes": 4888,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-decode/result.json",
+      "sha256": "3c9386a53f627b73857a61ae8d5f62f15b13f4f8120e51a391b430478fe2c821"
+    },
+    {
+      "bytes": 5213,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-decode/row.json",
+      "sha256": "a1d9be43eb7503878bc1c1838d747988e7bc4909be47f2375ef1c805ff5bd764"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35486,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "43e9f44fb77671f768d210ba1e4a316be566d0ecb142d37928acf987fc960206"
+    },
+    {
+      "bytes": 6548,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "84dfc10d60c2423ee9a03087a93db9fd536a53fe3eec0b3a5ed9c1346054acd7"
+    },
+    {
+      "bytes": 37281,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "e15dd647be84d3c2ca40800f4b5ec22ae75e9251c6b7c0628714a0f84724b59a"
+    },
+    {
+      "bytes": 37803,
+      "member": "trials/000-native12-lossless-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "e5847c6ce4cdd8e6a6ec35fbe2603c712c6b91238f2b5a1860f313434a6358a6"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2803,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-decode/progress.json",
+      "sha256": "4c10678fb981c2a865a04b3b3c7ac4460891af680080de35b6e128d7f8ba6e1a"
+    },
+    {
+      "bytes": 8865,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-decode/request.json",
+      "sha256": "843d0e24e43dfbcf10bc0707501e567a39a3fe5b076c09b7f1280dd5dc4e4399"
+    },
+    {
+      "bytes": 4464,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-decode/result.json",
+      "sha256": "7e355ba2f88de8f66fdd212095c5ff78c7d8ef6112e5d09ebf5a11b58478148e"
+    },
+    {
+      "bytes": 4788,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-decode/row.json",
+      "sha256": "8f948244046b2d32368003bad1d7c621dc1f5c089a2dd432653c50f03ef99190"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35063,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "ba7ac17c77ab231c1bb193dc4b9e8c20458eedeeda85ba4a4bc51f323bddd7b2"
+    },
+    {
+      "bytes": 8486,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "c73bb04970e6746dcd572fddc129d531f2eb1992ff39af56f609320af85b2511"
+    },
+    {
+      "bytes": 36857,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "9301a85390ed7b5f4747422792757d9c92bf343131a7a097636670bd955d29dc"
+    },
+    {
+      "bytes": 37377,
+      "member": "trials/001-native12-lossless-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "59333217266479256d2b83334742b7a4c9b5509691f5784fe3edb46e77e453e4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2801,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-decode/progress.json",
+      "sha256": "fe674f6f4ea05782057d9b6977682e1e6c3854aef617a7616bdddd514eb9d78d"
+    },
+    {
+      "bytes": 8868,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-decode/request.json",
+      "sha256": "903dea5d0e2a5530c621480f549fcfa8057b7b965a16e5d266a0fb47d2542c16"
+    },
+    {
+      "bytes": 4461,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-decode/result.json",
+      "sha256": "451d29c3b24c6ada71f7106db06b6eb4e24db76d1706b806512fd64cb1172491"
+    },
+    {
+      "bytes": 4785,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-decode/row.json",
+      "sha256": "8a7e8405bf4105c77cfbdb0adc8a827ecfbb9234dedc7ff48976a5a7e6f2b1f0"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35044,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "a161541faa9edf1bc8467a86d28cb2b66f7457d24bedaef87442b4ec6658b0e5"
+    },
+    {
+      "bytes": 8488,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "ca2e4ca12090dc685377ae17a543e9febeac7d805bf9bc15cb4d46c4afc2839e"
+    },
+    {
+      "bytes": 36838,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "00e6ccd31b67405dfb82be9554e025cede3da31e6982bdcd684cf1b2c98c8eef"
+    },
+    {
+      "bytes": 37357,
+      "member": "trials/002-native12-lossless-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "38aae404aeec608370c6bc901e3fbe38f5e48db0c5eed0480ac27d378d5bac75"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2810,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-decode/progress.json",
+      "sha256": "c67ba684ce950f0d10e218bdee67c71ffb49ef7322b13ecfb3cc67a4c5fab1e2"
+    },
+    {
+      "bytes": 8854,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-decode/request.json",
+      "sha256": "c0c476858e970ec5cc47a5dd145f0ff1a51f12e893c8500f57ba9c8094c4d31c"
+    },
+    {
+      "bytes": 4471,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-decode/result.json",
+      "sha256": "c94ac15feebd737e041d01264713c6304c667617d23b02e4c62b6abc48f99f0a"
+    },
+    {
+      "bytes": 4794,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-decode/row.json",
+      "sha256": "45079d1cc6562edf659a842f051735ec29bb6ad10ea471ebe0261e7bc19a790e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35036,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "65e5fba86b92c6e753496b368f38832d99b22d96866e57dc43893be95f37e1ef"
+    },
+    {
+      "bytes": 8475,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "a6bb0a62750d7d6d3c05c77e21c4ab70a6cc2770e9092beecbea2c050ea9da22"
+    },
+    {
+      "bytes": 36829,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "1a6c0ee9ac965633ec7db24f8efbb1c634f7352457ce3353dccca5df13bceccb"
+    },
+    {
+      "bytes": 37347,
+      "member": "trials/003-native12-lossless-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "c94dc8fca99db7559233f2e5b795aa8f9444fa83be21f0ee26e707d2dd6d0491"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2799,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-decode/progress.json",
+      "sha256": "7139e9358ec680d9de80adcc0cc2332f560b6c3359286a12dbec73a7081d20fb"
+    },
+    {
+      "bytes": 8854,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-decode/request.json",
+      "sha256": "89739ad081c6e74ad94b930ab17e3434885f8c9bfbe4086b23a6beaed123ae3f"
+    },
+    {
+      "bytes": 4460,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-decode/result.json",
+      "sha256": "c30813fb7e4ecd786dab4d3bd60f6fe210345ab4277e39a2c9fda9796ed792f0"
+    },
+    {
+      "bytes": 4783,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-decode/row.json",
+      "sha256": "440dda7593172c7f84d79fe1f4463a19c15a49c66ebdef3291ab6eab6a0da78a"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35024,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "6babcc4f4f2fd2895790c364981787aff736d06530a322ccf9685ce65f880268"
+    },
+    {
+      "bytes": 8475,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "25af3f8438f0ea3d38cd7e79a0f30ff2408c6eda3acf102bc72dac2544ace66b"
+    },
+    {
+      "bytes": 36809,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "8b244530c46d2e38603d653b45557e3c349ad6718df392b92fedba5824ff0e18"
+    },
+    {
+      "bytes": 37327,
+      "member": "trials/004-native12-lossless-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "37a52c443a34361beed1c9b9b2e3b30d498cf53c34afb5e0a313c4335614884e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2805,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-decode/progress.json",
+      "sha256": "f2e1905ce64d25477becaf5784e59969129df2353de38cb4b43bb25833d88570"
+    },
+    {
+      "bytes": 8948,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-decode/request.json",
+      "sha256": "d52a9b911532882afb3b34db07823240eca6ee195af47fca92ccd9193281eb0f"
+    },
+    {
+      "bytes": 4465,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-decode/result.json",
+      "sha256": "9079459c879b73005189708900ab3f3e8dbaef69aa76ac2d499628f85eb0945a"
+    },
+    {
+      "bytes": 4796,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-decode/row.json",
+      "sha256": "a8f158c1e7351de2ca632e6508f9998e63a61b494f64fc1f61dc464f3aa1b2f6"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35217,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "9b72576a34512673d4800b4cfb17fd39f52cdbab4337f0853b9f6d2ed5be634f"
+    },
+    {
+      "bytes": 8561,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "4f880216998eca87bd48d83760bccbd46a5a729a4cb76510583b0ae3605c85b6"
+    },
+    {
+      "bytes": 37011,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "2cf4816f1be40a281071b84c1f561ffb6af66cfd40a88dab7a8370f2849e9e23"
+    },
+    {
+      "bytes": 37544,
+      "member": "trials/005-native12-lossless-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "dfbfd74fcd01069310e67951aa325cd5e5dcff7a8d6795f222e6c1b20006337a"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2807,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-decode/progress.json",
+      "sha256": "8579c2caa9db87f4b029daeca7b23244b7349373de35e37e1cba21f92ab85414"
+    },
+    {
+      "bytes": 8945,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-decode/request.json",
+      "sha256": "503f2580cd31e657ba90c5258f7aca8185e00e95c0ce8ccb181ac406a4d71a6e"
+    },
+    {
+      "bytes": 4468,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-decode/result.json",
+      "sha256": "341f104efc968d3c0e6b4382a433948cb95cda8ceb9e17d16565e22f24f94b71"
+    },
+    {
+      "bytes": 4800,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-decode/row.json",
+      "sha256": "7199d01b57e17336237ef0cd719646d210d8f62fa0800cf94764b4192c0deae0"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35219,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "64a12d2156536e07d602e49df269840f4ffd2d45b0a28f21327b4a2ea43fde97"
+    },
+    {
+      "bytes": 8558,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "a34979870c116e02a4d7ba88520b81a209c0718e52bf30edc89cadd9d0c430fb"
+    },
+    {
+      "bytes": 37012,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "7fe1789a88c0e18cbcab4494955806e9fdbe95fd0cedaa0e24f7fa3a05d9b1a4"
+    },
+    {
+      "bytes": 37547,
+      "member": "trials/006-native12-lossless-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "593abc331106e2c1606c9411c7824b82775f0bd6ecccc1a8df5e802a8af2f554"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2787,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-decode/progress.json",
+      "sha256": "6d62dd05d6ca40da2ccb9d5e2a48587e34cdefcd27aeb971fc31540e973388e7"
+    },
+    {
+      "bytes": 8580,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-decode/request.json",
+      "sha256": "9fc4fe4e846f32f5d2ba8b7a0dce57aaea453055e477e2e339372028366a58bc"
+    },
+    {
+      "bytes": 4447,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-decode/result.json",
+      "sha256": "624a80136e48ec2fc1b7629c2d71b6d47b53305ba77d5dd5b155b42e050c3a9e"
+    },
+    {
+      "bytes": 4760,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-decode/row.json",
+      "sha256": "0559d50eaf5d837e0163e2a195633ee924dc59a9322338738e50d241f99806e4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34741,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "e9eaf4ac354fd6ad66f923ca8e22934ce5d09e170c305ef30866ec212b90cb39"
+    },
+    {
+      "bytes": 8211,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "2409031a6aa487827e26afcef1d9812877af0bd36fa00b29e044fe9c82b5b5a1"
+    },
+    {
+      "bytes": 36525,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "07d1687402fe34a2453fb7b96f80e4fd6172a1b0d7dca07d06f9804b02da7028"
+    },
+    {
+      "bytes": 37022,
+      "member": "trials/007-native12-lossless-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "c8ea10a9bf69dfb3bb5f6983efb8eb525056e48e42453a35967e42341556df3d"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2781,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-decode/progress.json",
+      "sha256": "276df28ca0aeeec9f8711cdfbec82751d0e5d98ee9e75e1299ed6c758fbc7adc"
+    },
+    {
+      "bytes": 8530,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-decode/request.json",
+      "sha256": "ef6a035c78f9bf6e495e76ff2799ef9fd1392c1160f949db6e2830e475e56395"
+    },
+    {
+      "bytes": 4451,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-decode/result.json",
+      "sha256": "c6e13df56c18968086a7617389f0c9e8b3730e8102906db8fbb2cdc001bf5d28"
+    },
+    {
+      "bytes": 4758,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-decode/row.json",
+      "sha256": "05ddeb2a00d96ab4b8275c390a3fc4501a6726c876c5e34a89bdfb80cc9fdf36"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34614,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "247c8f1e9485aebe325c822a67d39a30b27538136e22c5a99876d0dadd1bd9cb"
+    },
+    {
+      "bytes": 8168,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "da0467d7b4df8e87a7cc7e1ac262a9acdceaf99c63f22d6e91d2ea323a6972b1"
+    },
+    {
+      "bytes": 36409,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "0aaea73eae2cb7355f84e53eb54edd0af346f3a76da123548fbb6aac54792a59"
+    },
+    {
+      "bytes": 36894,
+      "member": "trials/008-native12-lossless-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "0e1d41585e0789cf032912a8fdfbc0d40153b83cfc52f67bab92b63915a00c42"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2794,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-decode/progress.json",
+      "sha256": "0868694fbc9ed8c0e144f92b3ae1b3884a00ea9f034712d1d87e6259ac69d8e4"
+    },
+    {
+      "bytes": 8539,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-decode/request.json",
+      "sha256": "333bf061df9d4da937fd4ce76d162d1628fc8999e668dfdf8a73183744590d56"
+    },
+    {
+      "bytes": 4442,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-decode/result.json",
+      "sha256": "bcf14c4eae4a3eee70b96252cab890bea88935fcb031b7b3493edfc7bf2143ec"
+    },
+    {
+      "bytes": 4750,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-decode/row.json",
+      "sha256": "a5ee7d90d31e57053f0ed182315865111daa7a3c3af4377fee6bcd546d7a5ec7"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34620,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "9bb2b68a6febeaf69df6ffd566fbd09e44e53ecf615f42628ee616480185cc46"
+    },
+    {
+      "bytes": 8176,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "c3d2a3d750598380d74b2249b8609a9c56876a51c2878c4975b98d00b1fe436a"
+    },
+    {
+      "bytes": 36413,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "c9f3f307f5df0551f1a542c194af510acee2d35962b241c7cad1a1d7a2720cbf"
+    },
+    {
+      "bytes": 36900,
+      "member": "trials/009-native12-lossless-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "9dcafc8426bc4b45c1d2946600862b31e442a10d7902972577ea0546321343b1"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2793,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-decode/progress.json",
+      "sha256": "bf1d9c77779de193ab64f514265ba246b73b872ce3855941f500d3255930e399"
+    },
+    {
+      "bytes": 8521,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-decode/request.json",
+      "sha256": "f8a165e82bc27df2b972deb477f923e44cac181cc40e9f3f4d01df6052b97220"
+    },
+    {
+      "bytes": 4443,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-decode/result.json",
+      "sha256": "50e5e6d55687617ad97c6965c8439b4c1ba98f5a9e0e71462d27d49ca44a0b15"
+    },
+    {
+      "bytes": 4749,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-decode/row.json",
+      "sha256": "e740730f92ef43ed032120c3e68d9ea785526cd863db9b8a34448b7f7cede5b7"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34591,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "f179a3a2ea7fc96cd2902ef37550d7705e75eca6ad00b5d1bb0076acffa7dafb"
+    },
+    {
+      "bytes": 8160,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "231c823ca010f72373a57f060ad230ede97f0a37ee63ce0c2c569d86bb832f68"
+    },
+    {
+      "bytes": 36386,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "e84d60d3ff7d7e5452f1b294710f6df6c66213132a2fd8f5a19f16095d6e1e75"
+    },
+    {
+      "bytes": 36870,
+      "member": "trials/010-native12-lossless-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "f9d572cb80788479740042c75f4c6c7e9dab16e2e06ff1b8b575b3ec8ce77520"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2792,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-decode/progress.json",
+      "sha256": "aa2eb71f5733c44468d5e30b7b99151a06abddd82057c532f9b295eabd78f9db"
+    },
+    {
+      "bytes": 8616,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-decode/request.json",
+      "sha256": "11957073cf91ad0bf2a03b5fb292b17cc24c769d284965bad173b770aed35311"
+    },
+    {
+      "bytes": 4452,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-decode/result.json",
+      "sha256": "cc667f6ede128a77bafed2a6e27e2a4ea2d79b35c611d5d04811f05f593fde58"
+    },
+    {
+      "bytes": 4768,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-decode/row.json",
+      "sha256": "81552da4835cbea5c89be37fc267ff90ff351cc7d336cde861f8906c5145dd0f"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 34807,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "309c8b324df89979cb1c89e2f9698efdd66554bd67b67e39860f0d749c92e875"
+    },
+    {
+      "bytes": 8245,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "f13d4d0bd605235253a95c0d4ed091dae273bfc80c30a0335edc2ff1de151f0b"
+    },
+    {
+      "bytes": 36601,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "4231d459cd33c80efe9e6a3f48973c927065f83f6790464af566f939a5bf026f"
+    },
+    {
+      "bytes": 37104,
+      "member": "trials/011-native12-lossless-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "bb0072c67a9a271a474df6a0a3007a02d0fbb8dd58bed287a9b1a5e723e3648d"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-decode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2800,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-decode/progress.json",
+      "sha256": "0bf0efe9b2aeee65a6e3346cd5d129a70bc7b103cba51ada41bd014ad273ca7f"
+    },
+    {
+      "bytes": 8726,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-decode/request.json",
+      "sha256": "39de02d271f798164d7875a2dd98bd6bc7b3c627ab06b8552fcc729047b27071"
+    },
+    {
+      "bytes": 4459,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-decode/result.json",
+      "sha256": "7444b60e271ab1bb5cec3852d8c9c1989c47ec8aa27374cf8035d04c993978a4"
+    },
+    {
+      "bytes": 4786,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-decode/row.json",
+      "sha256": "fe0b8ee67606e9a0847005371d7c85f853e4e357afefc131b9360726636a8794"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35085,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "407df59c599943d4024b5bdd508316d24e260d7f2e74e8a5cbd3646fa7f174bc"
+    },
+    {
+      "bytes": 8344,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "85343eadf5aedb06ddb2ee17d0b5576570c6c2db90a8cbda615bf03fec91f4e6"
+    },
+    {
+      "bytes": 36889,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "2900cadf2a72d401a46cac723edad5307b531d06c1d5fb66667e2cbe6c84fd81"
+    },
+    {
+      "bytes": 37414,
+      "member": "trials/012-native12-lossless-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "5ffa01b17a8c8650e9789671f93993d87109d38a00971d36afcf939ed70ac01b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/013-native12-crf0-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1315,
+      "member": "trials/013-native12-crf0-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "a328e2af430aa23b31a2ecac911aab56db39810308a7701c118c8e2134aa2da6"
+    },
+    {
+      "bytes": 6534,
+      "member": "trials/013-native12-crf0-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "7002e8f088216c710bd7ff85967715ceeba1da0d1d3612681d44a1e1c2fd762f"
+    },
+    {
+      "bytes": 28567,
+      "member": "trials/013-native12-crf0-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "8997fbf69c2367803e173f2dc4fbd6f2e9461abc874e1084cd54e49f08e143d1"
+    },
+    {
+      "bytes": 28888,
+      "member": "trials/013-native12-crf0-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "0a6fb6f8e2897073793db32ad96b827e6db0397ccc24295441c1ff74d809a535"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/014-native12-crf0-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1328,
+      "member": "trials/014-native12-crf0-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "7a2b192f0758ae39294df8328fc007f231328e745a94ad14c4d5c3e815d7035a"
+    },
+    {
+      "bytes": 8472,
+      "member": "trials/014-native12-crf0-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "316ff0d4733631f04056a06fd7af1806cd482feda4dd367cd096e4361b46bd6a"
+    },
+    {
+      "bytes": 28577,
+      "member": "trials/014-native12-crf0-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "b60daf595128d28edc54cda42488960d1b1965e8ff1968f6c56bda3634eac9cb"
+    },
+    {
+      "bytes": 28897,
+      "member": "trials/014-native12-crf0-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "c5de5454d10e0f55171d5ce2b45fb0623f78f9c650264fce7b7716ed8e2b835e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/015-native12-crf0-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1316,
+      "member": "trials/015-native12-crf0-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "8a9546005a20f493385b67324d207efa5f5e92375b7251d99056778624be66f1"
+    },
+    {
+      "bytes": 8475,
+      "member": "trials/015-native12-crf0-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "3a379cd8f006e5f57620d2a8a5c416253aa5875b59913163b85862ea7c06d8d2"
+    },
+    {
+      "bytes": 28557,
+      "member": "trials/015-native12-crf0-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "42b6f0e4d8c5854566cd4aa203437da0fb99a74e374a14192fe2c12d0fe56ee3"
+    },
+    {
+      "bytes": 28877,
+      "member": "trials/015-native12-crf0-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "c1a82a993799b21f3251dab1eed34475d76273622e35d1b77e4db4845228c568"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/016-native12-crf0-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1317,
+      "member": "trials/016-native12-crf0-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "ffe07ae88ba28b296e7f41fa0e2086c2648f65d2df8b909e4d93e07e32106f4f"
+    },
+    {
+      "bytes": 8461,
+      "member": "trials/016-native12-crf0-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "b268629febf295a9ff5abc533a00e2e2c188eb860bc37846a097a38061822ff2"
+    },
+    {
+      "bytes": 28558,
+      "member": "trials/016-native12-crf0-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "ef12f7f3a8b9ae7b80f35879168be09cd243bfacac42e5b2aae6ebe37709c10a"
+    },
+    {
+      "bytes": 28877,
+      "member": "trials/016-native12-crf0-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "a669e9fa0d492d66afe7a2ed3490b4910577ed36180923ac2f577daf0643766f"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/017-native12-crf0-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1317,
+      "member": "trials/017-native12-crf0-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "f2a47a986410af604b71ba806055e2db3b7b4d80c67908740496d65b50cc6dc7"
+    },
+    {
+      "bytes": 8461,
+      "member": "trials/017-native12-crf0-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "e80ed610935ceedc751cf69d8ee9cd21097f295eebe6981a9280e6b0ab5b9668"
+    },
+    {
+      "bytes": 28539,
+      "member": "trials/017-native12-crf0-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "099ecff71d1b6e149fa62af3e04b08a1e5bc89085d3df8e71b730cb04cd664cc"
+    },
+    {
+      "bytes": 28858,
+      "member": "trials/017-native12-crf0-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "08570429ca1788f45daa538b8e9efa94d894faf8e678903a4f7add877ee208dc"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/018-native12-crf0-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1323,
+      "member": "trials/018-native12-crf0-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "4136f2ac81ccaa9333cc2065eb70acb61080ccd3e36a634c68a5e30e262badce"
+    },
+    {
+      "bytes": 8547,
+      "member": "trials/018-native12-crf0-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "deda9654af456922bc75fe38edf348cc0ebd4b1aedcc72ca390e52adabe2cecd"
+    },
+    {
+      "bytes": 28725,
+      "member": "trials/018-native12-crf0-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "37ddcab8bf90eaa4a3caf887ca087728383ee30046b8c2a8c9c8eecef26ee225"
+    },
+    {
+      "bytes": 29052,
+      "member": "trials/018-native12-crf0-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "32f947f6dcd7bbce46ed2a226dc751d9cfd6d29e93f023c062766e05cc15cd1b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/019-native12-crf0-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1325,
+      "member": "trials/019-native12-crf0-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "f38bb9365458c1b9652e0717d6c585398028afc0f24c084df02239038b40f4cb"
+    },
+    {
+      "bytes": 8545,
+      "member": "trials/019-native12-crf0-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "7ee1d4c08f90be981c432abe06a513ae8e78f0b142ceabe64b0a53c1cfb58e2f"
+    },
+    {
+      "bytes": 28711,
+      "member": "trials/019-native12-crf0-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "687ffd9cb0517e40f31a120f37bcf41843d64ce3a8e2aa649c987b4a98cbb959"
+    },
+    {
+      "bytes": 29038,
+      "member": "trials/019-native12-crf0-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "88275950f6a214000ff4f300113de5e69ef5cc2c7d536462c3eec74507de41da"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/020-native12-crf0-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1313,
+      "member": "trials/020-native12-crf0-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "d60f52710be271cf1e95f560e395169b025eb6599be5baf7563141cdda27a790"
+    },
+    {
+      "bytes": 8198,
+      "member": "trials/020-native12-crf0-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "cd88f6a84d9d6008c308105074ffd0173c4fe45f4936e8413cc9af1b356e33ae"
+    },
+    {
+      "bytes": 28279,
+      "member": "trials/020-native12-crf0-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "5b8307f840459cc08c0539dc1a26ca91d7676f08d3ce4b0c2a4d7e4fb16f8ec2"
+    },
+    {
+      "bytes": 28587,
+      "member": "trials/020-native12-crf0-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "90de080038c11bc3eea3033a7e51eba4b73d20706f8747ca77363892bf906246"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/021-native12-crf0-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/021-native12-crf0-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "d1683a8180f39eaae3a89708078bae553f68422503e8c435c2d44e8f3e76a64c"
+    },
+    {
+      "bytes": 8154,
+      "member": "trials/021-native12-crf0-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "df528f78fface6571241fdb1e603726201e765dc49f721416376ecfcd585b138"
+    },
+    {
+      "bytes": 28183,
+      "member": "trials/021-native12-crf0-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "c5b47a72234982e02f7cabeb0660d702bd313d6fd7859d076fc5b665852f5558"
+    },
+    {
+      "bytes": 28485,
+      "member": "trials/021-native12-crf0-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "6af93e905927ef83e44c6aa7291136a0444fa9f02e9040bc192f7d75ca63477e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/022-native12-crf0-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1307,
+      "member": "trials/022-native12-crf0-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "84076a43bb900a0dd74edb101d6a5ae106871e7b922c77ed0a4bd35406dbc57d"
+    },
+    {
+      "bytes": 8161,
+      "member": "trials/022-native12-crf0-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "cd078d1ad0928bf6d19a140a22bf8a15afd86e3418bfc1536dede1f915cc5a92"
+    },
+    {
+      "bytes": 28184,
+      "member": "trials/022-native12-crf0-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "d121a8cca0d918d8b7e01198e3a5b4d445d759d47a0674862263ebe16842d7f6"
+    },
+    {
+      "bytes": 28487,
+      "member": "trials/022-native12-crf0-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "07b36c2fdb1ace6f36c25e358e9cfce65416c0760acef18ccd2adda4702ceb51"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/023-native12-crf0-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1309,
+      "member": "trials/023-native12-crf0-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "ca58e98ef160531bee86768c33aeed67da1c092bec50fd711c6aca8dc890f8d9"
+    },
+    {
+      "bytes": 8146,
+      "member": "trials/023-native12-crf0-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "329aa2c393f62c8d94e901cc34a8c78315eed3e4fd23c27de8719e77e7b0cffa"
+    },
+    {
+      "bytes": 28162,
+      "member": "trials/023-native12-crf0-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "034e5d830f7e17a95a8748c22abe4e94e47163ea63342784625c9ea5e2e2e4fc"
+    },
+    {
+      "bytes": 28463,
+      "member": "trials/023-native12-crf0-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "e34d05ae10bfe2a83f9765aef8e8044d51371e785bec3a15608e3bf346be77e4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/024-native12-crf0-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1309,
+      "member": "trials/024-native12-crf0-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "ba2d666068975af031fd595d42aba6a5c729637c71dbdf8f5f383bc48da980d3"
+    },
+    {
+      "bytes": 8232,
+      "member": "trials/024-native12-crf0-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "4e2b9f58b0c54ac9e6b8d2cf4c285cb8b38e3ecd5bc6c72b577f8b15ab6582b2"
+    },
+    {
+      "bytes": 28361,
+      "member": "trials/024-native12-crf0-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "9a0e8235647094ab4c021809b3f5fea7a627fff4adf4e97c78b3ea78b3bdcd11"
+    },
+    {
+      "bytes": 28672,
+      "member": "trials/024-native12-crf0-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "5d4d3fab18674e1fdd03a215010da0d6ce13dd95dad61ae710c297875e5b7259"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/025-native12-crf0-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1318,
+      "member": "trials/025-native12-crf0-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "fc4171272f1f507b50443bf9462db67d5da3f5345624fbf611aa3cd17667e224"
+    },
+    {
+      "bytes": 8330,
+      "member": "trials/025-native12-crf0-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "14e021d2d70ac86f3b0df544da029e2776fa9d291e3f76033a936ab04ff68963"
+    },
+    {
+      "bytes": 28594,
+      "member": "trials/025-native12-crf0-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "070ec7bf7ff6b3bf5816c4f5782be56478eca9fe126d2302ccca9e797082a89e"
+    },
+    {
+      "bytes": 28917,
+      "member": "trials/025-native12-crf0-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "40455d7cfba963d80a95586e8836a722531803e92ded0999b5a24f06c5257af0"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/026-native12-crf8-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1330,
+      "member": "trials/026-native12-crf8-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "1fe4400229c908ab2837dc5c09e8dfa2cf03718cdf44d4400ed8fcf2c895a0a8"
+    },
+    {
+      "bytes": 6535,
+      "member": "trials/026-native12-crf8-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "8fe20284ab822f92dc270b7e00ae50fcb56abb3b7836757d68e366c64fa7c8a5"
+    },
+    {
+      "bytes": 28558,
+      "member": "trials/026-native12-crf8-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "e569a906c0fb21b0fcfc8df510e18be5a6f919da1d545ca42105789fc43ac05d"
+    },
+    {
+      "bytes": 28878,
+      "member": "trials/026-native12-crf8-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "9f3ce750503d61c36c544d75d835c84ebb61d888cee4cecc3726825c146391c4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/027-native12-crf8-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1318,
+      "member": "trials/027-native12-crf8-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "da1f417622e20aa96db9a6a6e8baa64de93bd87499684845dfb578d43a092eb2"
+    },
+    {
+      "bytes": 8471,
+      "member": "trials/027-native12-crf8-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "803137b7d1a6fabba4570afb40e16771f7633db3c8cadfd66af4fec746a25b13"
+    },
+    {
+      "bytes": 28575,
+      "member": "trials/027-native12-crf8-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "5e37647bea1b44835327451f225950c0957a3ff3f2a330ff51181de9b8e17d8c"
+    },
+    {
+      "bytes": 28895,
+      "member": "trials/027-native12-crf8-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "48dfa375abf3bb49df58c926ecacd489aa4b6dd8d20e256ca2e5ce9e2fe10c40"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/028-native12-crf8-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1315,
+      "member": "trials/028-native12-crf8-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "a2938e4bf6d79c093b9ae8eca93d5f69571fdd477d3e07a6340768ddd73fdf9f"
+    },
+    {
+      "bytes": 8475,
+      "member": "trials/028-native12-crf8-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "659b121fa30041334c2a83b64e4dd9dfec3d6e2f074be8e2fd2d4c621b6e1266"
+    },
+    {
+      "bytes": 28566,
+      "member": "trials/028-native12-crf8-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "aca416c18bff35294defb1032aa732996083a69ab65913de4830b5f391ad6623"
+    },
+    {
+      "bytes": 28886,
+      "member": "trials/028-native12-crf8-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "3a745d79e37d441e16d228ea729aa65aca554ce399f89785ef746a60aa76146b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/029-native12-crf8-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1323,
+      "member": "trials/029-native12-crf8-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "522750572cd74cb6b973a1c01b6c5ed57dc89c75a6113eec73f5148dcfcff536"
+    },
+    {
+      "bytes": 8461,
+      "member": "trials/029-native12-crf8-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "ee28636c6f3241ecc2240eabcc39acc5c86821829f44234f456abdad13aed502"
+    },
+    {
+      "bytes": 28551,
+      "member": "trials/029-native12-crf8-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "96d7a1b01bf925aad1de136874a245c66a2cdd1db480834e2204e39e2597df31"
+    },
+    {
+      "bytes": 28870,
+      "member": "trials/029-native12-crf8-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "0a8aa2c5d1f1deed86686346d02c9048ccc1917a159f2f7430d8f04fa0fdfe02"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/030-native12-crf8-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1317,
+      "member": "trials/030-native12-crf8-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "88be602d170db62f0e862b9bb25c0e8a3f02cce3afd04b8350aaf514cfe00cf0"
+    },
+    {
+      "bytes": 8461,
+      "member": "trials/030-native12-crf8-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "0eb508c19c6dc3b45293108a8f2d6d816454817e740a941872a46ace2611a58a"
+    },
+    {
+      "bytes": 28536,
+      "member": "trials/030-native12-crf8-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "3e21daecbdc358bb2c760c2277d3e56acb960bd303a83d26080da21497847ef4"
+    },
+    {
+      "bytes": 28855,
+      "member": "trials/030-native12-crf8-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "e9ba9a36da46e9bbc24d18798bf107d78b9d10eea9c33bc6c012c10b968b556e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/031-native12-crf8-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1324,
+      "member": "trials/031-native12-crf8-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "a07ff2e2300e217f04dbf8ab012346f6aeea4b9870ebd20f3545ff9d471addf5"
+    },
+    {
+      "bytes": 8547,
+      "member": "trials/031-native12-crf8-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "239decdc52ac71c74236c54e25709337c35548c35ed4cf93ddd5e5b11b59d1c6"
+    },
+    {
+      "bytes": 28715,
+      "member": "trials/031-native12-crf8-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "f2374529f065d5f58d60106d51ebc01dd4cf10732f68942d4a17e587fc4d49ae"
+    },
+    {
+      "bytes": 29041,
+      "member": "trials/031-native12-crf8-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "ad63ad5bafa2b3e645d82e6d36cf41ddabeeeb47b455f9c772c29671600270bc"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/032-native12-crf8-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1336,
+      "member": "trials/032-native12-crf8-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "2f257ae8f64664cf8fdee976d0b328310bee93ecbd2a8efc0ae7f4bdbfc32c74"
+    },
+    {
+      "bytes": 8544,
+      "member": "trials/032-native12-crf8-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "4be4a5ebedaf4caa99ef6837de14b7ca182da806ad6bc338d4c829ac88371a01"
+    },
+    {
+      "bytes": 28711,
+      "member": "trials/032-native12-crf8-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "aa1181c6496fde4c9383fa561d8bcf8864cf84da7ace36ed86e0cc2744aea67a"
+    },
+    {
+      "bytes": 29038,
+      "member": "trials/032-native12-crf8-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "3a67afa962da74c308e871e3d8c58e40daa697d08bf8efadc0605a53a19f6787"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/033-native12-crf8-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1305,
+      "member": "trials/033-native12-crf8-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "c23d7f2311b39482bece9778ffb061ffc581500f8118542f3f4c63463cbd8348"
+    },
+    {
+      "bytes": 8197,
+      "member": "trials/033-native12-crf8-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "9bf4b40eb796ba405cb94c72b76a03338870d1b30cd62fd0f797b4e9397c5b03"
+    },
+    {
+      "bytes": 28291,
+      "member": "trials/033-native12-crf8-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "7bff9ac20e96c4d7d6db8d449ccb5eeb81877b33dec25cf7a10a79bf036a97ef"
+    },
+    {
+      "bytes": 28599,
+      "member": "trials/033-native12-crf8-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "1e307e18aa83d14f6af240ee50b2fce8d0af516e72b530ae8684a46e7715c46d"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/034-native12-crf8-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1299,
+      "member": "trials/034-native12-crf8-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "ab017d2f6a794aeccc58381bafdce0637ee5d0e2be8b25b96151b193b0154eab"
+    },
+    {
+      "bytes": 8154,
+      "member": "trials/034-native12-crf8-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "ae2f3d8792b5cd3429f93731fdcacc429393d1af8aa951f01577ffee80941eff"
+    },
+    {
+      "bytes": 28183,
+      "member": "trials/034-native12-crf8-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "4f06027faebc756b6c08fffc0f814ae600dc07d12c40c24203434750e16fc683"
+    },
+    {
+      "bytes": 28485,
+      "member": "trials/034-native12-crf8-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "885bf2626b5a7afaeb67d3007203ffcc68c8d0a811c2c7c30f8886b3ed3c97d9"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/035-native12-crf8-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/035-native12-crf8-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "6b23929769c035058cac4c87363035968b3fb531a8d674699e9116ad86a2dee9"
+    },
+    {
+      "bytes": 8162,
+      "member": "trials/035-native12-crf8-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "7e92e09788ffb6d65b171a13b65d17ac377359018e4f73b8209f8980e4089aa1"
+    },
+    {
+      "bytes": 28191,
+      "member": "trials/035-native12-crf8-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "558a27515eb372bf1dbf0f185c98b5bfffae928bc33cbc6f420300152dbfbd5f"
+    },
+    {
+      "bytes": 28494,
+      "member": "trials/035-native12-crf8-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "e3f15d90269a246803bc40d53b8aeabefd2ac789d18669a659551bebdc0b22fd"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/036-native12-crf8-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1297,
+      "member": "trials/036-native12-crf8-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "ca10069563a39c484dc6ce48d2bd2122241fa8d8e1510599358ec095873f13dc"
+    },
+    {
+      "bytes": 8146,
+      "member": "trials/036-native12-crf8-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "364d6101adbf9bc1b8a8ad50c7fec99d8c97f5adc9d356729f6b1dcd392592d5"
+    },
+    {
+      "bytes": 28167,
+      "member": "trials/036-native12-crf8-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "7183a183dcee76a4be3a82e1a1c3ce7226e9beb3f9b1695e3cc1207e71ac431f"
+    },
+    {
+      "bytes": 28468,
+      "member": "trials/036-native12-crf8-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "85a00acf6b5a929b8a95371cc5b9b4df5e54a3cbd686db78116aeb3e9bdd554f"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/037-native12-crf8-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1305,
+      "member": "trials/037-native12-crf8-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "53fc106caaca463ea9773a592889fa88655092401253433eb76649b1cd47a06f"
+    },
+    {
+      "bytes": 8232,
+      "member": "trials/037-native12-crf8-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "c0399ce5d5afbc454d186009fac426c2f82207278dbc5644d04aef29b84c3f1a"
+    },
+    {
+      "bytes": 28354,
+      "member": "trials/037-native12-crf8-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "b4c3260c2cda7be0af3386e0d6673c2ea95374ec4a3f3948fc568a98af4d0a48"
+    },
+    {
+      "bytes": 28665,
+      "member": "trials/037-native12-crf8-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "f3d74825616c8d1143baeda093335e759b703b9dd0d68860fcd535ad06587bf6"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/038-native12-crf8-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "member": "trials/038-native12-crf8-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "f2c771436d6d889d69e366efa1a05465e53ed65e7a151355968b9600ef7b5333"
+    },
+    {
+      "bytes": 8330,
+      "member": "trials/038-native12-crf8-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "01424b6df08027fe03bbc3de186d1f6e6afc6025d0c7cd4765bc174e1be42ba9"
+    },
+    {
+      "bytes": 28592,
+      "member": "trials/038-native12-crf8-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "55bb96a6d735ed84b977718c35e1dab9ddc8bd60dfd9c91bc3e19e7f7e0c66ab"
+    },
+    {
+      "bytes": 28914,
+      "member": "trials/038-native12-crf8-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "5019d3deabde815cf4d22e4483f33b6c2f64ef947dea10c3d63b6187eed858b6"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/039-native12-crf16-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "member": "trials/039-native12-crf16-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "2c945c7461f13c099a48f75c6add88c2a4fc0171e88f356172316b29f1f2bb33"
+    },
+    {
+      "bytes": 6539,
+      "member": "trials/039-native12-crf16-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "3843919a5faa3a8da195997b2d81b7ede93e6a8960b00a8fb7f5bbf0b3d70e8d"
+    },
+    {
+      "bytes": 28578,
+      "member": "trials/039-native12-crf16-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "3f63a56cec097c64818522c650d76998151093ccdb414dcb691b1e8adbdafe8e"
+    },
+    {
+      "bytes": 28900,
+      "member": "trials/039-native12-crf16-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "a7bc4773af5e49359ea2208f6cf72e8b094bdbdd8403a6612d53af12918a7698"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/040-native12-crf16-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1316,
+      "member": "trials/040-native12-crf16-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "a496030e41740124d3585681775ffb9473d89a2f4595f1581a4791eac08e31da"
+    },
+    {
+      "bytes": 8475,
+      "member": "trials/040-native12-crf16-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "00392527334a47497f3c56c4a124a5ecb6768f2cf413cb183e7e83a74e7e3d2b"
+    },
+    {
+      "bytes": 28610,
+      "member": "trials/040-native12-crf16-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "e51ff51a157a1b7bbfa4e910cab17890e2b03ead39b1dd9c845b9eecca553c76"
+    },
+    {
+      "bytes": 28931,
+      "member": "trials/040-native12-crf16-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "6fac4f6a324dfa14a596760fa88af3ccd8c7b62cc0d0244bf097e7ceabeda634"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/041-native12-crf16-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1319,
+      "member": "trials/041-native12-crf16-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "246f1d92f1dbe98d8bb02aa8246c920606442e34f6b67e3eaba5b7f9b735315b"
+    },
+    {
+      "bytes": 8479,
+      "member": "trials/041-native12-crf16-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "0f9d553d5e7b4050f1c94f214f62467d227ea296e40c47b85f237ca880224ae2"
+    },
+    {
+      "bytes": 28579,
+      "member": "trials/041-native12-crf16-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "4760cbbc7bd3ddf19e58c4b5ac0a6ef926345060ab5c9e4c3d68c3132bd8e886"
+    },
+    {
+      "bytes": 28901,
+      "member": "trials/041-native12-crf16-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "1a2c879005c41908a55c2e59f61f0a8302cfd5be497a9561719e3466c629b45e"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/042-native12-crf16-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1328,
+      "member": "trials/042-native12-crf16-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "e971e806261adb266c83a291c32e5da26610bcbf1965152da05c520b1ebee627"
+    },
+    {
+      "bytes": 8465,
+      "member": "trials/042-native12-crf16-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "9431733cd321f360a6fb51e8d546e452e2b5e0ecfbdabe75c3e358864d41d027"
+    },
+    {
+      "bytes": 28579,
+      "member": "trials/042-native12-crf16-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "52076a1272814ae0cfe20c19748d8fa9a462061060c7e5ef49d39b372bc8c521"
+    },
+    {
+      "bytes": 28899,
+      "member": "trials/042-native12-crf16-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "190cc1e356db036d545d41a02f761cdabc6c6d1f1da4b67b2d3a0431455607e0"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/043-native12-crf16-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1328,
+      "member": "trials/043-native12-crf16-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "d303153c914cd617532331297d014c6ae109b0832545a5d8a7464969574ea0df"
+    },
+    {
+      "bytes": 8465,
+      "member": "trials/043-native12-crf16-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "5a6c049ead34d6f401bfa4a86b200ad358cfc416942f417c751aa99dbd257b7f"
+    },
+    {
+      "bytes": 28572,
+      "member": "trials/043-native12-crf16-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "4352db6d8094f93ce44de4e4e97fd7e77d9c33aa5e072c142e9cbec763ae7364"
+    },
+    {
+      "bytes": 28892,
+      "member": "trials/043-native12-crf16-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "1ceb9d87e72f302f59089ff3210c228322a22e9681f7235fec1f14c8540ac2a6"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/044-native12-crf16-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1336,
+      "member": "trials/044-native12-crf16-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "a73bee930070b4049dcc8facfe55e9c7d50aec45f545f3def218947380099c88"
+    },
+    {
+      "bytes": 8550,
+      "member": "trials/044-native12-crf16-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "c9abdaff4a3894cd25c51290f4e27b2f4df4ca2117e7381eac5479bc81ee3c24"
+    },
+    {
+      "bytes": 28733,
+      "member": "trials/044-native12-crf16-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "77de08d6fe5af92951b86e925e9decd09587d264d036986da43dd76dce4f6304"
+    },
+    {
+      "bytes": 29061,
+      "member": "trials/044-native12-crf16-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "048801fc90c4e7326e516e4ed564fdfee8cf939f73c06ecce494c23dc7860b5b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/045-native12-crf16-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1336,
+      "member": "trials/045-native12-crf16-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "1186b3be0ca09d4ce55c98bf240aba8e6ab16dabfef0a863146c2f346377ded8"
+    },
+    {
+      "bytes": 8548,
+      "member": "trials/045-native12-crf16-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "75fdcf74b558ad68f11cf038e113a9ca9d7b9b75e6a7ea0666564652d6ded505"
+    },
+    {
+      "bytes": 28735,
+      "member": "trials/045-native12-crf16-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "5194570c04c3c8991d6f12c4aa76d21180bb6db7fe60319559868ccf9481b479"
+    },
+    {
+      "bytes": 29063,
+      "member": "trials/045-native12-crf16-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "bec119ddae03382c53def57df43e79139a22aa8de6b1963e0bfde039eda0a4f1"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/046-native12-crf16-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1314,
+      "member": "trials/046-native12-crf16-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "b21b037949c13977b1f768343654b96b985c03017ff49253f1db502f154422d6"
+    },
+    {
+      "bytes": 8202,
+      "member": "trials/046-native12-crf16-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "df883626df2e4154e6233573baec89ce9bd634af8b825bb9800e98e0ba433cb4"
+    },
+    {
+      "bytes": 28302,
+      "member": "trials/046-native12-crf16-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "2cd1e4507c4b0e4f630b7fafa1ffde94a01fc48304f06615f5231771f00ec4cc"
+    },
+    {
+      "bytes": 28611,
+      "member": "trials/046-native12-crf16-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "e2723ba88081dc4bd13cdb00781875ab771fe3ab3464abf6a41d01f198fedccd"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/047-native12-crf16-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/047-native12-crf16-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "1b844ee443a68be6a8fd1b9c561924474ec05312b11392e3e5a714e390e7910e"
+    },
+    {
+      "bytes": 8158,
+      "member": "trials/047-native12-crf16-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "b692f97d5512ccfaa43edb2440f8d357fdaff68f44b1d7b349c1dc4f449cd489"
+    },
+    {
+      "bytes": 28209,
+      "member": "trials/047-native12-crf16-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "8fe7b206ee75bf971ac729cc764ac4cc9920a30da244a14e146a8bf40bb76355"
+    },
+    {
+      "bytes": 28512,
+      "member": "trials/047-native12-crf16-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "500a6bac8d883669822421cecba10ee02c944b800b194842dd98718d4bcdaccb"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/048-native12-crf16-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/048-native12-crf16-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "528c69350e3a7c6119fda8803751345984dc6aa83683a41ed2048ab6731f49f7"
+    },
+    {
+      "bytes": 8166,
+      "member": "trials/048-native12-crf16-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "c9c50990536624d8be4f227cad6db7419a7896debf2fee9c8c28cfca90d3fd55"
+    },
+    {
+      "bytes": 28210,
+      "member": "trials/048-native12-crf16-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "2824c330413b49d84f78365b9ebeb31068bda8368d1cefb9be72c44f97a1c051"
+    },
+    {
+      "bytes": 28514,
+      "member": "trials/048-native12-crf16-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "172cfd765194563ad10f034c6f1fa21dd2276e4f5dc28f169296268ae6d9ea30"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/049-native12-crf16-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1310,
+      "member": "trials/049-native12-crf16-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "ffe32b04cb474e1765c981a755937b7f901820b8553461f640b24407ab483ec2"
+    },
+    {
+      "bytes": 8149,
+      "member": "trials/049-native12-crf16-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "b913d14ef1807e7b4a44d090987499387e65f31fbe3b5138bf53083450485ed1"
+    },
+    {
+      "bytes": 28190,
+      "member": "trials/049-native12-crf16-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "42336f3acf1f5c9d653d7ad90552fb2995c0bb0848c648f26672dfe0141ec4af"
+    },
+    {
+      "bytes": 28492,
+      "member": "trials/049-native12-crf16-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "d5e532e6a6cf835323ea9a2f1a9b79833515ea56c01706d3b9c59160f1a546aa"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/050-native12-crf16-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1306,
+      "member": "trials/050-native12-crf16-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "5434953996d3100e37ece7f254ebbb894f0f13949304e696dc1adedcf67483f0"
+    },
+    {
+      "bytes": 8236,
+      "member": "trials/050-native12-crf16-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "3e7bb21228692cf0014672cda8fe0235304278858ec5751d1514aaf226418e99"
+    },
+    {
+      "bytes": 28375,
+      "member": "trials/050-native12-crf16-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "5aa79df653e4de30acf4acaa0cada9342ac3698d57b03857280299b8e631adee"
+    },
+    {
+      "bytes": 28688,
+      "member": "trials/050-native12-crf16-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "f8147b0e13c2b529f277105eb92bbb8a74bb6f26451302ee31c45bdb390538e7"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/051-native12-crf16-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "member": "trials/051-native12-crf16-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "6537e6bb2f53445139844b60c3eac8ae161c907e38d0ec0f9a82e0b2eac36684"
+    },
+    {
+      "bytes": 8333,
+      "member": "trials/051-native12-crf16-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "6de23980bb045a01c919e97d2f5a187cc4c7fcfbdfae60a0faf758524fd0e92b"
+    },
+    {
+      "bytes": 28618,
+      "member": "trials/051-native12-crf16-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "10dff8081e46e9e6152619e26f51300db90988e27f897aba6a646de5b6576044"
+    },
+    {
+      "bytes": 28941,
+      "member": "trials/051-native12-crf16-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "e2902d94e7d995b4d4876494c6c96c8c848818e2d4ae4ac4a8cc17b891a0c4d8"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/052-native12-crf24-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1320,
+      "member": "trials/052-native12-crf24-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "71b791d8ac653440ee938d6096f86fe1c37a8ccdd2714710f2b38d8e37688016"
+    },
+    {
+      "bytes": 6539,
+      "member": "trials/052-native12-crf24-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "0f9c4181bdff9e01a79c692aed7e163fcba9167c76c1953af0775b6655eb0739"
+    },
+    {
+      "bytes": 28575,
+      "member": "trials/052-native12-crf24-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "f2098728400dfe98123ad79065d018168e367eaad4a41cf824e25283250810ce"
+    },
+    {
+      "bytes": 28897,
+      "member": "trials/052-native12-crf24-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "419337601ef28036275f3fe346a46251d6f97e91a89a3c0e610ffac1bc18115a"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/053-native12-crf24-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1330,
+      "member": "trials/053-native12-crf24-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "15757426937f2afbe56fb55370ce028a0dcc7e26c9a9bcb7ae9a746fae652a81"
+    },
+    {
+      "bytes": 8476,
+      "member": "trials/053-native12-crf24-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "66a507595de0f65ba4f437133a0584d9af305cd91252479447ebeb832e114a45"
+    },
+    {
+      "bytes": 28594,
+      "member": "trials/053-native12-crf24-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "8a2d2e3f03cbd07719ac89c7845719b57693cda85fec4ca8ff3053e7ffa7cc81"
+    },
+    {
+      "bytes": 28915,
+      "member": "trials/053-native12-crf24-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "e87dce0fa3e7f3b79ba83169d9fcd21c2127089a5d73dbf6c44b6dcfe8fef34f"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/054-native12-crf24-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1316,
+      "member": "trials/054-native12-crf24-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "f26b5f610d8c6825e07fc30c4d9294c3fb67aa182e07881eeb282f3d8d34fd44"
+    },
+    {
+      "bytes": 8479,
+      "member": "trials/054-native12-crf24-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "0415fc22b23ddcf7c97e7d18359599c5da909021ba576352ad16ed2fa15170fc"
+    },
+    {
+      "bytes": 28574,
+      "member": "trials/054-native12-crf24-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "d1460a26c373fa5e3b015c72d09ed5af87630f859fb7fa22332e285d1770c3f7"
+    },
+    {
+      "bytes": 28895,
+      "member": "trials/054-native12-crf24-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "b711816ee24533ab31c6ec294adcd5dbbf2624f5c8f956cded9a4fd0ba959b5b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/055-native12-crf24-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1327,
+      "member": "trials/055-native12-crf24-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "10acb89ff3822430871e055934caf75c9934da43f3bb1cd98d1bddb1dfa9cfd5"
+    },
+    {
+      "bytes": 8464,
+      "member": "trials/055-native12-crf24-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "36da7042cb16214fffc7664af7f18e6b4103bdf259151b70c548800e4504978e"
+    },
+    {
+      "bytes": 28568,
+      "member": "trials/055-native12-crf24-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "92d3265a85ffa0e7c4dd66ec4f2ca66d3366eae01897fac7ab308fb9e37db560"
+    },
+    {
+      "bytes": 28888,
+      "member": "trials/055-native12-crf24-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "8e055965860c9af24a985e4ec07086cc02b07b855ba519900091de81a824bf5d"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/056-native12-crf24-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1316,
+      "member": "trials/056-native12-crf24-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "32e4c1b634d670ba19e6ba177b9828898158e3566d7d656501bb053b23761a1f"
+    },
+    {
+      "bytes": 8464,
+      "member": "trials/056-native12-crf24-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "1595458bc1ee10984faca29164f2969a0163b89141eb08d697cfabf9eba6643f"
+    },
+    {
+      "bytes": 28557,
+      "member": "trials/056-native12-crf24-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "8ec66932dc90cf4c811f62719b6a1d8c325130e0c19900d1c4a6db227bd9f95e"
+    },
+    {
+      "bytes": 28877,
+      "member": "trials/056-native12-crf24-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "009acc4b3a4509dacf0d9036738efdb0e4308a5419870415b8325b70400a297b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/057-native12-crf24-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1335,
+      "member": "trials/057-native12-crf24-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "5f1a48f917c3ffe2fb5f03d0240e50971900072c9a69ed303c0353d90c95d5aa"
+    },
+    {
+      "bytes": 8551,
+      "member": "trials/057-native12-crf24-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "7fa6e3c1a7962426dc83ba66cd6e578158af7e14cc270b1ead7d6caa11146b02"
+    },
+    {
+      "bytes": 28741,
+      "member": "trials/057-native12-crf24-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "56e9dfbb9b7c74e13690742ef9eb2fa0df2aecb285cc156da98e82c95e2dff3c"
+    },
+    {
+      "bytes": 29069,
+      "member": "trials/057-native12-crf24-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "52ace062ad3fe0db0a8684dd5629c124002a4fe5b7451450dbd2641e5c35edf4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/058-native12-crf24-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1324,
+      "member": "trials/058-native12-crf24-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "c89211bbeb16233ce7db7e0e5a0999b14ce751e5c1a4ec146c27406e5401cc76"
+    },
+    {
+      "bytes": 8548,
+      "member": "trials/058-native12-crf24-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "eac64293e68981ad6a415579531ed3a4b0a211b78876830747f9d11bc078b743"
+    },
+    {
+      "bytes": 28725,
+      "member": "trials/058-native12-crf24-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "480660dc93370c62de6568f17634a5affc980b4b0b5af48274e3e8a685150399"
+    },
+    {
+      "bytes": 29053,
+      "member": "trials/058-native12-crf24-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "2b77ec3884fcc11853e57f19d5ff4fe66280d2c6625d63f91a19e44329adc04f"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/059-native12-crf24-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1306,
+      "member": "trials/059-native12-crf24-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "8d8651c011b3736a00091b3cfea606f64da93c077ff2705d8d7b8c77647c3d80"
+    },
+    {
+      "bytes": 8202,
+      "member": "trials/059-native12-crf24-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "30e29a120e92c63993e727dbff2d5b613ae338bcf4cb739908d3393a55f8e79d"
+    },
+    {
+      "bytes": 28301,
+      "member": "trials/059-native12-crf24-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "5fcf037bda60c138679fb1fce2a7fdfb9516776d4b7021f68a01e26d7852e390"
+    },
+    {
+      "bytes": 28610,
+      "member": "trials/059-native12-crf24-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "58ba53970905b5b44d157f6a8c79f55839ad820ced107f5ce756e35c5a0f3610"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/060-native12-crf24-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1311,
+      "member": "trials/060-native12-crf24-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "02f2362b2774e9531e9fb1e685121e880f4ca4f171255e8b12b9cfe2c173faa2"
+    },
+    {
+      "bytes": 8158,
+      "member": "trials/060-native12-crf24-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "e389810ce1eb5144f88fb2cd46ccd0802fa9f189801dba985ad6546b927b72ae"
+    },
+    {
+      "bytes": 28208,
+      "member": "trials/060-native12-crf24-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "b0903200072f34b677a0df45563dddb35c02ec54a5885a1122a36e284fb5f935"
+    },
+    {
+      "bytes": 28511,
+      "member": "trials/060-native12-crf24-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "05b69081f7e3c617be165df7b3412f7d1be3cc5868b28272c99e471fddbd80e2"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/061-native12-crf24-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1301,
+      "member": "trials/061-native12-crf24-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "98f6ec78c3903346d9fe1a44414ff5436f2c219fcd7d4d8983198998cd703388"
+    },
+    {
+      "bytes": 8166,
+      "member": "trials/061-native12-crf24-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "266286f853a87baa7db56c35c38b8131ac0e4edbc85a1536c1e791058800b361"
+    },
+    {
+      "bytes": 28205,
+      "member": "trials/061-native12-crf24-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "f716cb4666d6f1c0d6120077a2db911958396e179a1492dad3e6a4c2f5528b5d"
+    },
+    {
+      "bytes": 28508,
+      "member": "trials/061-native12-crf24-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "707e996de9a7b2cc212085c95bbd0fd2327293a2dabbd3ae0a4a3b686f9ea275"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/062-native12-crf24-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/062-native12-crf24-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "f7efeb6065c8234b7b59e0c88d5d3d588f254b1a4f8c05ab2ca60e944ba6cb29"
+    },
+    {
+      "bytes": 8150,
+      "member": "trials/062-native12-crf24-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "49d217ce0534eeda91968be3acb6cc46994488b1d3b3919d8e04b426e38e5879"
+    },
+    {
+      "bytes": 28192,
+      "member": "trials/062-native12-crf24-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "213f00e69d68b3cbc7499f75f95b2577c3db703981526edbdd3933ebc10fe960"
+    },
+    {
+      "bytes": 28494,
+      "member": "trials/062-native12-crf24-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "e1215f0858f5367a22366f8ffc64a79f5b468e8dceb38006f8e892696da13426"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/063-native12-crf24-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1310,
+      "member": "trials/063-native12-crf24-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "767adb29aabbd28e9f84302f754c65ee5fd82f1bf87315767082a3e73693e73c"
+    },
+    {
+      "bytes": 8235,
+      "member": "trials/063-native12-crf24-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "dc9a4141af4e7ff8af565b5761af736efad640890d2c187861667e44411fc32a"
+    },
+    {
+      "bytes": 28371,
+      "member": "trials/063-native12-crf24-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "cf550b43c917b9cb660ccc1bf33dfeadef9bb054943578ad71558366246b0523"
+    },
+    {
+      "bytes": 28683,
+      "member": "trials/063-native12-crf24-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "106e4b41198af5d2d657fbcda6376b484c6ebd0021113684c0e5be889b1e8905"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/064-native12-crf24-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1321,
+      "member": "trials/064-native12-crf24-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "ee50826674d236706dfd3ca87fc7b3cbd2efef5f0a7b064245122544ffaa9233"
+    },
+    {
+      "bytes": 8334,
+      "member": "trials/064-native12-crf24-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "1825d3be7146b3faf0e8130eaaa5c6fb3647fa70af99cdff709940e8438b0d60"
+    },
+    {
+      "bytes": 28627,
+      "member": "trials/064-native12-crf24-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "952c50fae82cc6fde7e02b7bea31dc37bfeb64fbf909e5ba09fa074d4dd5b97b"
+    },
+    {
+      "bytes": 28950,
+      "member": "trials/064-native12-crf24-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "ee8a33ecab027c315270a080f8720c7baecbbebd2fbfdf176329d088abbe1896"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/065-native12-crf32-growfields-local-trained-bake-5000-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1330,
+      "member": "trials/065-native12-crf32-growfields-local-trained-bake-5000-encode/progress.json",
+      "sha256": "ae23322b8178083f6cb9a6b6422ba08a0585f4bfcf104d74db1b8e4fccbbaec9"
+    },
+    {
+      "bytes": 6539,
+      "member": "trials/065-native12-crf32-growfields-local-trained-bake-5000-encode/request.json",
+      "sha256": "1dcd09ce6b1352dfae2e82fbb3aba00beb48fb77bd15656908c0d789f5042c62"
+    },
+    {
+      "bytes": 28578,
+      "member": "trials/065-native12-crf32-growfields-local-trained-bake-5000-encode/result.json",
+      "sha256": "a61924c37defc4358cd38413773877d930208e425cd25e858effd4b9d44f1318"
+    },
+    {
+      "bytes": 28900,
+      "member": "trials/065-native12-crf32-growfields-local-trained-bake-5000-encode/row.json",
+      "sha256": "94d667d031e09b9aa1b0f29d5fc8b702c796ec584b71796c23677480259b0505"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/066-native12-crf32-cloth-garment_anim_all__sim_00023-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1329,
+      "member": "trials/066-native12-crf32-cloth-garment_anim_all__sim_00023-encode/progress.json",
+      "sha256": "29f659365421e9aa5fb2e4033ac88ff3bd1a945e0d7ac79f757ead0dd053ab51"
+    },
+    {
+      "bytes": 8476,
+      "member": "trials/066-native12-crf32-cloth-garment_anim_all__sim_00023-encode/request.json",
+      "sha256": "dda06d683a5059a40f45c2147015a30b34270ab06aff0b44d6a3f35b767e3d68"
+    },
+    {
+      "bytes": 28595,
+      "member": "trials/066-native12-crf32-cloth-garment_anim_all__sim_00023-encode/result.json",
+      "sha256": "2dc82b1c24034fa5180831b5edbc15b3d52d641b65a9c6057c74f3d8c57231c5"
+    },
+    {
+      "bytes": 28916,
+      "member": "trials/066-native12-crf32-cloth-garment_anim_all__sim_00023-encode/row.json",
+      "sha256": "4ed9dc19019d4ba36beba1b869181e4e85eab1f9415548a7d1649e0ccaf857d9"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/067-native12-crf32-cloth-garment_anim_all__sim_00022-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1329,
+      "member": "trials/067-native12-crf32-cloth-garment_anim_all__sim_00022-encode/progress.json",
+      "sha256": "c8f727dc27cb98c20c2f60585634f40c62eda43b85cc5cd614e7ecdce3167c9b"
+    },
+    {
+      "bytes": 8479,
+      "member": "trials/067-native12-crf32-cloth-garment_anim_all__sim_00022-encode/request.json",
+      "sha256": "cb54477b4a4122643b7d2c022a43cffa125e089e84d92d7186bfaa76368b9245"
+    },
+    {
+      "bytes": 28581,
+      "member": "trials/067-native12-crf32-cloth-garment_anim_all__sim_00022-encode/result.json",
+      "sha256": "1d4f3f7ae796ae1a790f88d30c2754f56e7f60a2a44f5c69c8ff69425072e03c"
+    },
+    {
+      "bytes": 28901,
+      "member": "trials/067-native12-crf32-cloth-garment_anim_all__sim_00022-encode/row.json",
+      "sha256": "c297126f9c98bb72827d31b9b6a8aed65a2cdc81744da588db60ecaf6d007994"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/068-native12-crf32-cloth-grasp_all_case1__sim_00437-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1327,
+      "member": "trials/068-native12-crf32-cloth-grasp_all_case1__sim_00437-encode/progress.json",
+      "sha256": "09b46611e60e5ff755dec102b2cad7b4bb43872542d46bbe47ab983ceacbdc65"
+    },
+    {
+      "bytes": 8465,
+      "member": "trials/068-native12-crf32-cloth-grasp_all_case1__sim_00437-encode/request.json",
+      "sha256": "20bf323bf3ac5bc8ae7528f0e32abeff1b5852ff97decedb1c106696eef1cddf"
+    },
+    {
+      "bytes": 28583,
+      "member": "trials/068-native12-crf32-cloth-grasp_all_case1__sim_00437-encode/result.json",
+      "sha256": "e6332cd6c5799f9a9e638182dcfde7c8b0d68074577c7a067f9b49dbf22a2681"
+    },
+    {
+      "bytes": 28903,
+      "member": "trials/068-native12-crf32-cloth-grasp_all_case1__sim_00437-encode/row.json",
+      "sha256": "cc403b152c747510d667c6730e65014f61fe40ca75f6d13c495ec5f04680cf64"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/069-native12-crf32-cloth-grasp_all_case1__sim_00855-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1316,
+      "member": "trials/069-native12-crf32-cloth-grasp_all_case1__sim_00855-encode/progress.json",
+      "sha256": "af87ec831b7fa5c8a5e28af77ccf7d532780fed0c710320bb2a878cdb7811e29"
+    },
+    {
+      "bytes": 8464,
+      "member": "trials/069-native12-crf32-cloth-grasp_all_case1__sim_00855-encode/request.json",
+      "sha256": "e0686a8dd5a9ca16fea945538b1547444f65e5b7d2b4d19db3629adb399a1832"
+    },
+    {
+      "bytes": 28565,
+      "member": "trials/069-native12-crf32-cloth-grasp_all_case1__sim_00855-encode/result.json",
+      "sha256": "a68ba61fc67db1f156c01851e852b0495d4b3a1945b5bd155ff11de1f9c28ad1"
+    },
+    {
+      "bytes": 28885,
+      "member": "trials/069-native12-crf32-cloth-grasp_all_case1__sim_00855-encode/row.json",
+      "sha256": "05c3f5ed2101551b9739e003cec6cd7a9741cbe2c34dc42674add2287e8dd7fc"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/070-native12-crf32-cloth-collision_all_static_1k__sim_00759-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1321,
+      "member": "trials/070-native12-crf32-cloth-collision_all_static_1k__sim_00759-encode/progress.json",
+      "sha256": "220aa37026f4e39dff1d492d5ea09c4e42c0aca931665fa611095d34687877a7"
+    },
+    {
+      "bytes": 8551,
+      "member": "trials/070-native12-crf32-cloth-collision_all_static_1k__sim_00759-encode/request.json",
+      "sha256": "18e22c576a491a37f14149aa789c1f02564244255df0b00ed14592b7bc2f5aeb"
+    },
+    {
+      "bytes": 28734,
+      "member": "trials/070-native12-crf32-cloth-collision_all_static_1k__sim_00759-encode/result.json",
+      "sha256": "b5edf83ca7bd70d0257d6fb1523065ef5b7e6d9c17786a9557b8d57ab772df94"
+    },
+    {
+      "bytes": 29062,
+      "member": "trials/070-native12-crf32-cloth-collision_all_static_1k__sim_00759-encode/row.json",
+      "sha256": "f1da67d8c233bf616468a9afa66d97d9998656a8e22209e3144178b15cb812cb"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/071-native12-crf32-cloth-collision_all_static_1k__sim_00204-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1326,
+      "member": "trials/071-native12-crf32-cloth-collision_all_static_1k__sim_00204-encode/progress.json",
+      "sha256": "cb7167317a536aaedd803f6f089b18621a2d08b90b6863a25c12b43e9327eb8f"
+    },
+    {
+      "bytes": 8549,
+      "member": "trials/071-native12-crf32-cloth-collision_all_static_1k__sim_00204-encode/request.json",
+      "sha256": "f47faefb58bf829de8fc4176a1f826b55edc0e08e6ad858ad21d67a65422a621"
+    },
+    {
+      "bytes": 28732,
+      "member": "trials/071-native12-crf32-cloth-collision_all_static_1k__sim_00204-encode/result.json",
+      "sha256": "e0463b5d7dc49adcabbe1d90dcb6f0a632f560fe4c3e92fda3f493d1c06a8da0"
+    },
+    {
+      "bytes": 29060,
+      "member": "trials/071-native12-crf32-cloth-collision_all_static_1k__sim_00204-encode/row.json",
+      "sha256": "b325f92b93e9ea137a79ccbd0a53cd172a7b5ad728af3e825c19134ebd3cd00b"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/072-native12-crf32-dt4d-elephantLN0_act1-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1314,
+      "member": "trials/072-native12-crf32-dt4d-elephantLN0_act1-encode/progress.json",
+      "sha256": "0114b9e9dfa8c40499b9c8e4fef7d0d511408d67a9f05accc6b54d7d7aef2d06"
+    },
+    {
+      "bytes": 8202,
+      "member": "trials/072-native12-crf32-dt4d-elephantLN0_act1-encode/request.json",
+      "sha256": "21f6513a85db376ec6bce4c4d8238ed6442488f8a7e4d45e667ac080302bbcb5"
+    },
+    {
+      "bytes": 28300,
+      "member": "trials/072-native12-crf32-dt4d-elephantLN0_act1-encode/result.json",
+      "sha256": "1398bf28d2fea23228b477db0f966a006069102b45d5460b3bb3355cd0fd2253"
+    },
+    {
+      "bytes": 28608,
+      "member": "trials/072-native12-crf32-dt4d-elephantLN0_act1-encode/row.json",
+      "sha256": "4d1eb36cafe910502a79fca9e99883e3adbb25c324ac7687864450eafe3fcc43"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/073-native12-crf32-dt4d-foxXAT_Lie-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1301,
+      "member": "trials/073-native12-crf32-dt4d-foxXAT_Lie-encode/progress.json",
+      "sha256": "626e953ea55667ac46b5ff2bcc9f03ac7135fac088c4e5ce27bab45fb05a5e2a"
+    },
+    {
+      "bytes": 8158,
+      "member": "trials/073-native12-crf32-dt4d-foxXAT_Lie-encode/request.json",
+      "sha256": "383ffd0bf4cb2895c37a9c966319b317b1921a7bbddce32ec4b55073111426d5"
+    },
+    {
+      "bytes": 28204,
+      "member": "trials/073-native12-crf32-dt4d-foxXAT_Lie-encode/result.json",
+      "sha256": "fafa340ac0fa1acbb9a75ff7b4b631c7abe57ebe13c05310b03fd0c8a4c0f366"
+    },
+    {
+      "bytes": 28507,
+      "member": "trials/073-native12-crf32-dt4d-foxXAT_Lie-encode/row.json",
+      "sha256": "8a843e60dce1fe4633679ebdc3e16a3cb0394c32938b0ac970dc2ebc0fcec2f2"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/074-native12-crf32-dt4d-zebraBM_eat-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1300,
+      "member": "trials/074-native12-crf32-dt4d-zebraBM_eat-encode/progress.json",
+      "sha256": "5a37cfe5de7d94c55e32409c7aedd4f18ee59e466441c088d8d71df61af33f46"
+    },
+    {
+      "bytes": 8165,
+      "member": "trials/074-native12-crf32-dt4d-zebraBM_eat-encode/request.json",
+      "sha256": "17289047267cf16d5d2f377b571068ed71e96b15ebc6f38a498a296b80f883ff"
+    },
+    {
+      "bytes": 28204,
+      "member": "trials/074-native12-crf32-dt4d-zebraBM_eat-encode/result.json",
+      "sha256": "cfe8d9ce6539cf87a9810d033d0c9271b42fc6a916f7494600574a2e0d69fbcd"
+    },
+    {
+      "bytes": 28508,
+      "member": "trials/074-native12-crf32-dt4d-zebraBM_eat-encode/row.json",
+      "sha256": "5927cc2db065a62aa7d40df57904c3a43ad4808b5549caa8954c1a93890e906a"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/075-native12-crf32-dt4d-AJ_Snatch-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1298,
+      "member": "trials/075-native12-crf32-dt4d-AJ_Snatch-encode/progress.json",
+      "sha256": "a70cc1632e3823fc575660ab60a599d4685bb70a73d5182bcf2aca813ccafff2"
+    },
+    {
+      "bytes": 8149,
+      "member": "trials/075-native12-crf32-dt4d-AJ_Snatch-encode/request.json",
+      "sha256": "897f037955fea21b6af439b0bb79ca9131ff10566fcb76fe975c816e309effe2"
+    },
+    {
+      "bytes": 28180,
+      "member": "trials/075-native12-crf32-dt4d-AJ_Snatch-encode/result.json",
+      "sha256": "f71328fb081c0d6f564c73e22d8999a0b457199e478bd6ceb6ae5abc1eea3ad2"
+    },
+    {
+      "bytes": 28482,
+      "member": "trials/075-native12-crf32-dt4d-AJ_Snatch-encode/row.json",
+      "sha256": "b68ebf8c30aa56e321f5c6fa354f0a458d9266e8866df026702533c77bed45d4"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/076-native12-crf32-dt4d-TY_OneHandClubCombo-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1309,
+      "member": "trials/076-native12-crf32-dt4d-TY_OneHandClubCombo-encode/progress.json",
+      "sha256": "ed175fecbfbdec9c10dbac3b28ff1ddbb5d44fb80ac3539aa82d47706072515f"
+    },
+    {
+      "bytes": 8236,
+      "member": "trials/076-native12-crf32-dt4d-TY_OneHandClubCombo-encode/request.json",
+      "sha256": "a3e0c0e2d8a79ff162b30b38b9e17664a45cf01822801caf861c74a5ffe24f89"
+    },
+    {
+      "bytes": 28373,
+      "member": "trials/076-native12-crf32-dt4d-TY_OneHandClubCombo-encode/result.json",
+      "sha256": "0a81c4f23d586c422a8cf4c29479412469f9f64b0d2e0b68c7643ba03e486734"
+    },
+    {
+      "bytes": 28685,
+      "member": "trials/076-native12-crf32-dt4d-TY_OneHandClubCombo-encode/row.json",
+      "sha256": "6482dccc31f1bebb4ea1a92edc45978e33da5d1b950b4bcc458a8a0dc73575e0"
+    },
+    {
+      "bytes": 0,
+      "member": "trials/077-native12-crf32-dt4d-arissa_Standing1HMagicAttack03-encode/process.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1319,
+      "member": "trials/077-native12-crf32-dt4d-arissa_Standing1HMagicAttack03-encode/progress.json",
+      "sha256": "577d9c26d402d761ef17ddde1f64b33e93b2266401508bfea97106db9cdbf759"
+    },
+    {
+      "bytes": 8333,
+      "member": "trials/077-native12-crf32-dt4d-arissa_Standing1HMagicAttack03-encode/request.json",
+      "sha256": "9f2b373128f2816fb8f6f070172fe6f424cb1164047528c7a2e13b0aef0f91a2"
+    },
+    {
+      "bytes": 28614,
+      "member": "trials/077-native12-crf32-dt4d-arissa_Standing1HMagicAttack03-encode/result.json",
+      "sha256": "23cdcabb30da1f52a7a27d279e728c10a586e6cf47e3e37e407da5743c82473c"
+    },
+    {
+      "bytes": 28937,
+      "member": "trials/077-native12-crf32-dt4d-arissa_Standing1HMagicAttack03-encode/row.json",
+      "sha256": "af0d76405215657a0238c5a1c96c59341793e6dc8919b6405ce8c8211422f3fd"
+    }
+  ],
+  "geometry_archives_included": false,
+  "metadata_only": true,
+  "metadata_zip": {
+    "bytes": 2104945,
+    "sha256": "d99aa428485f214fb85ad16181d9fbe06e3ce1db7ba080952d904af1c1e68954"
+  },
+  "original_arrays_included": false,
+  "points_csv_sha256": "af945b67d3e1abd295eb7016548564e317f34b96e70dde5a630c739ce6c9671c",
+  "protocol_sha256": "e9eef04426a8e685ebc5ab4e4929a6a358448d1d373b3a1ead7743ab617ed73d",
+  "publisher_sha256": "9fb6479f0fb3831c910c257d7310c49b23a4f3cfdf7aa48314cef35368647fae",
+  "schema": 1,
+  "summary_sha256": "f59e7aa717ba0e3d23ff9c048b8bd33cb0a9d1b50a4628ea98a0ec03390cfc89"
+}

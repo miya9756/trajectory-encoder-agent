@@ -1,24 +1,31 @@
 # Trajectory Encoder Agent
 
-**A modular CPU toolkit and practical cookbook for dense spatiotemporal trajectory compression.** Combine established temporal and spatial methods, compare complete archive sizes, and verify reconstructed observations under explicit error and resource limits. No hosted model or API key is required.
+**A modular toolkit and practical cookbook for dense spatiotemporal trajectory compression.** Combine established temporal and spatial methods, compare complete archive sizes, and verify reconstructed observations under explicit error and resource limits. Ordinary encoders use the CPU; optional PLAS preprocessing can use CUDA. No hosted model or API key is required.
 
 **Our conclusion:** our strongest contribution is a practical encoding/selection system and reproducible empirical cookbook. The technical work is in compatible codec compositions, selection by complete decodable bytes, explicit data/decoder contracts, full observation audits and bounded execution. On the fields tested, representation and encoder choice matter more than increasingly elaborate knot allocation. These measurements do not establish a new compression principle or a generally superior knot-allocation algorithm; the underlying methods retain their references.
 
 **Long-term direction:** a reusable trajectory-compression component for **dynamic Gaussian compression**, beginning with position trajectories, persistent identities, births and retirement. Current validation covers trajectory and mesh reconstruction. A complete Gaussian codec and evaluation of rendered quality remain future work.
 
+**HEVC finding:** a 78-case native12 CRF sweep adds no hull improvement within the tested reference distortion range. All 65 lossy cases exceed their maximum-error caps. This remains an optional experimental component; the existing selectors remain the recommended starting point.
+
 **Read the cookbook:** [HTML](docs/cookbook/report.html) · [PDF](docs/cookbook/report.pdf) · [editable source](docs/cookbook/report.md)
 
 ## What we measured
 
-| Dataset / tested path | Complete archive | Comparison with authored reference | Verified encode / decode |
-| --- | --- | --- | --- |
-| GrowFields, native greedy temporal | 0.153 MB | 8.37% more bytes than HRTC | 0.65 / 0.09 s |
-| Cloth, **★ shipped mesh selector** | **3.348 MB (19.02×)** | **23.91% fewer bytes than MDZ** | 22.54 / 0.84 s |
-| DeformingThings4D, **★ shipped mesh selector** | **2.360 MB (13.13×)** | **7.04% fewer bytes than MDZ** | 17.73 / 0.64 s |
+| Dataset / tested path | Complete archive | Verified encode / decode |
+| --- | --- | --- |
+| GrowFields, **★ shipped observed selector** | **0.139 MB** | 9.70 / 0.10 s |
+| GrowFields, optional GPU PLAS + HEVC byte planes | 0.236 MB | 4.76 / 0.28 s |
+| Cloth, **★ shipped mesh selector** | **3.348 MB** | 22.54 / 0.84 s |
+| Cloth, optional GPU PLAS + HEVC byte planes | 4.716 MB | 42.34 / 2.93 s |
+| DeformingThings4D, **★ shipped mesh selector** | **2.360 MB** | 17.73 / 0.64 s |
+| DeformingThings4D, optional GPU PLAS + HEVC byte planes | 4.169 MB | 35.71 / 2.42 s |
 
-Matched maximum-error ceilings, complete decoder side information, full observation coverage. Mesh rows sum six complete fields at `epsilon = 0.0005 × D0`; GrowFields is one complete bake at 0.5 source units. Timings include verification and use the recorded baseline cohort. Actual RMS errors differ. These inputs were development-known.
+Matched maximum-error ceilings, complete decoder side information, full observation coverage. Mesh rows sum six complete fields at `epsilon = 0.0005 × D0`; GrowFields is one complete signed-label bake at 0.5 source units. CPU baselines retain their recorded timing cohorts; the new HEVC branch uses one CPU plus A6000 sorting, with GPU startup and verification included. Actual RMS errors differ. These inputs were development-known. [Full table, RMS and provenance](docs/cookbook/report.html#evidence).
 
-The new **★ observed-field selector** handles births, retirement and visibility gaps. On the complete GrowFields bake, its guarded ten-candidate run selects **138,915 B** in plain mode and **114,260 B** in compact mode, retaining every observation at a 0.5-unit maximum-error ceiling. Compact selection takes **9.77 s** with **0.106 s** source-free decoding. This is a separate timing/identity cohort with original signed labels; see [all twelve validation cases](docs/benchmarks/observed-field/points.csv). The shipped browser bundle is **177,001 B (21.31×)** and uses a separate playback transport.
+The lossless byte-plane PLAS + HEVC composition passes all thirteen fields but uses **69.75%, 40.86% and 76.61% more bytes** than the respective shipped selectors. The optional eleven-candidate GrowFields run still selects native temporal: **138,915 B**, 16.22 s verified encoding. The mesh selectors retain **23.91% / 7.04% fewer bytes than MDZ** on cloth / DT4D.
+
+The **★ observed-field selector** handles births, retirement and visibility gaps. On the complete GrowFields bake, its guarded ten-candidate run selects **138,915 B** in plain mode and **114,260 B** in compact mode, retaining every observation at a 0.5-unit maximum-error ceiling. Compact selection takes **9.77 s** with **0.106 s** source-free decoding; see [all twelve validation cases](docs/benchmarks/observed-field/points.csv). The shipped browser bundle is **177,001 B (21.31×)** and uses a separate playback transport.
 
 On four additional subject-disjoint DeformingThings4D fields, shared temporal allocation with entropy-aware reranking remained **3.65–3.81× larger** than the shipped selector. Reranking saved only **0.064–0.160%** over shared additive allocation. This is the principal stopping evidence for further knot-search tuning.
 
@@ -26,7 +33,7 @@ On four additional subject-disjoint DeformingThings4D fields, shared temporal al
 
 ## Rate, distortion and cost
 
-Plain complete archives throughout; **★ marks the shipped selector**. Each curve joins five measured error ceilings. Compare methods within a dataset at the same ceiling; the points do not form a fixed-quality speed frontier.
+Plain complete archives throughout; **★ marks the shipped selector**. Each curve joins five measured error ceilings. PLAS + HEVC has only the middle-ceiling table measurement and is omitted from these curves. Compare methods within a dataset at the same ceiling; the points do not form a fixed-quality speed frontier.
 
 ![Rate versus actual RMS distortion for GrowFields, cloth and DT4D.](docs/cookbook/assets/rd-overview.png)
 
@@ -35,6 +42,10 @@ Plain complete archives throughout; **★ marks the shipped selector**. Each cur
 ![Rate versus source-free decoding time; identical GrowFields archives share a decode timing witness.](docs/cookbook/assets/rate-decoding-overview.png)
 
 Time is in seconds for one GrowFields bake or six complete fields per mesh dataset. Numbers 1-5 on the time plots identify shipped-selector points from strictest to loosest error ceiling; open circles mark reused GrowFields half-unit standalone timings. Recorded timing cohorts and warmup limits are explained in the [cookbook](docs/cookbook/report.html#evidence).
+
+The native12 experiment tests lossless video and CRF 0/8/16/24/32 against **138 retained reference points**, including all twelve mesh policies. Red crosses below are discarded candidates that violate the maximum-error contract; their RMS-only hull endpoints extend into previously untested distortion ranges. Shading marks the reference RMS span. [Accepted-point hull, actual maximum errors and diagnostic details](docs/cookbook/report.html#hevc-crf).
+
+![HEVC CRF diagnostics: no overlapping-range hull gain; red crosses exceed the maximum-error caps.](docs/cookbook/assets/hevc-crf-diagnostic.png)
 
 ## Run it
 
@@ -56,6 +67,8 @@ The observed-field command accepts bounded C-order `.npy` arrays shaped `(tracks
 [Choose a workflow](docs/cookbook/report.html#recipes) · [Decode an archive](docs/cookbook/report.html#archive-decoding) · [Long mesh sequences](docs/cookbook/report.html#mesh-sequences) · [Playback](docs/cookbook/report.html#playback) · [Extend the pipeline](docs/cookbook/report.html#extension)
 
 For fields with **births, retirement or visibility gaps**, the bounded [observed-field selector](docs/cookbook/report.html#observed-field) compares native codecs with optional MDZ/HRTC candidates while preserving exact IDs, labels and observations. Use `trajectory-field compress ... --output-dir NEW`; missing optional decoder binaries are recorded. The accepted archive is `example.run/archive.trc`. Use the generic native streaming workflow for larger fields or 2D data.
+
+The explicit `with-video-cuda` profile additionally tries upstream GPU PLAS + lossless HEVC. Its [recipe](docs/cookbook/report.html#observed-field) declares FFmpeg, the CUDA Python environment and an 8 GiB process allowance. Decoding needs the matching FFmpeg binary and no GPU.
 
 Discover compatible capabilities before loading implementations:
 

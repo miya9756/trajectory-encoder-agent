@@ -1,0 +1,50 @@
+{
+  "all14_cases_pass": true,
+  "all_gpu_helpers_one_cpu_8GiB_AS": true,
+  "all_replay_records_identical": true,
+  "all_sourcefree_decodes_have_no_torch_or_sorter_imports": true,
+  "codec_calls": 0,
+  "dataset_aggregates": [
+    {
+      "cases": 1,
+      "complete_bytes": 235807,
+      "dataset": "growfields",
+      "decode_seconds": 0.2791410442441702,
+      "rms_percent_D0": 0.2824277867083125,
+      "verified_encode_seconds": 4.76302761817351
+    },
+    {
+      "cases": 6,
+      "complete_bytes": 4715614,
+      "dataset": "cloth",
+      "decode_seconds": 2.927880181465298,
+      "rms_percent_D0": 0.028559909143916616,
+      "verified_encode_seconds": 42.34448034223169
+    },
+    {
+      "cases": 6,
+      "complete_bytes": 4168574,
+      "dataset": "dt4d",
+      "decode_seconds": 2.4204576406627893,
+      "rms_percent_D0": 0.027660074017513223,
+      "verified_encode_seconds": 35.71394801791757
+    }
+  ],
+  "final_summary_sha256": "8f74e8ad9b355e19780278abdbedc784b04a03dc40f87fdded26399daa77ae4e",
+  "gpu_allocator_cap_bytes": 536870912,
+  "maximum_error_over_epsilon": 0.9999764258491072,
+  "maximum_measured_individual_rss_mib": 1137.01171875,
+  "metadata_only": true,
+  "metadata_zip_members_verified": 141,
+  "numerical_libraries_imported": false,
+  "old_evidence_files_size_sha_match": 11,
+  "optional_cases": 1,
+  "original_arrays_loaded": false,
+  "peak_gpu_reserved_bytes": 35651584,
+  "primary_cases": 13,
+  "protocol_sha256": "34f5e2c3065eec344d3a17ca8e0f94240f8691ec92c99bf00b1457313591bfbd",
+  "retained_baseline_points_unchanged": 7,
+  "schema": 1,
+  "seconds": 0.04006837587803602,
+  "status": "pass"
+}

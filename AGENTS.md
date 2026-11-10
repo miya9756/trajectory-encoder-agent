@@ -29,4 +29,4 @@ Keep numerical imports out of capability and decoder-route discovery. Archive by
 
 Use shared runtime helpers rather than importing private infrastructure from another codec. Inspect normalized trial results and the search ledger: an outer profile count is not the number of numerical subtrials. Run the bounded isolated test runner and the affected roundtrip/dispatch checks after a refactor; use the [reproduction recipe](docs/cookbook/report.md#reproduction) for recorded experiments.
 
-The runtime is deterministic CPU software. An external coding agent can drive saved plans and evidence; no external LLM or API key is required inside the compression loop.
+Ordinary encoders are deterministic CPU software. The explicit PLAS CUDA + HEVC branch runs pinned upstream sorting in a bounded GPU helper; keep its allocator cap, context exclusions and external environment explicit. Never silently substitute the CPU port or raise a memory limit. Decoding requires FFmpeg but no GPU. An external coding agent can drive saved plans and evidence; no external LLM or API key is required inside the compression loop.
