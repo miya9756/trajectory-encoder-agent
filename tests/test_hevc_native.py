@@ -121,7 +121,7 @@ class NativeHevcContracts(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'bit depth'):self.decode(self.repack(blob,bad_sample))
 
     def test_admission_fixed_crf_grid_and_workspace_fail_before_video(self):
-        for options in (dict(crf=True),dict(crf=7),dict(bit_depth=8),dict(bit_depth=True)):
+        for options in (dict(crf=True),dict(crf=7),dict(bit_depth=9),dict(bit_depth=True)):
             with self.subTest(options=options),self.assertRaises(ValueError):self.encode(**options)
         with self.assertRaises(MemoryError):self.encode(max_work_bytes=1<<20)
         self.X[0,0,0]=np.inf

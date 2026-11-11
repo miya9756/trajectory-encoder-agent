@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "status": "interrupted",
+  "session_exit_code": 130,
+  "last_checkpoint_cases": 43,
+  "last_checkpoint_passed": 41,
+  "reason": "Shared native8 helper concrete ObservedRecord class assertion is narrower than registered author observed-record structural contract; v2 evidence unchanged",
+  "budget_raised": false
+}

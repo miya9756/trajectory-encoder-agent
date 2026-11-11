@@ -1,0 +1,488 @@
+{
+  "binaries": {
+    "hevc": {
+      "bytes": 79928672,
+      "path": "/home/mingyang/.local/bin/ffmpeg",
+      "sha256": "3ee15e5145c9eb4775c193ab824c592d4ff3744bb7f283f8db29bd3c3c961589"
+    }
+  },
+  "decode_repetitions": 1,
+  "encode_repetitions": 1,
+  "environment": {
+    "distributions": {
+      "numba": {
+        "metadata": {
+          "bytes": 2889,
+          "path": "/home/mingyang/.local/lib/python3.11/site-packages/numba-0.64.0.dist-info/METADATA",
+          "sha256": "9257b1dea53a9481f369dd6bc2f2f4b8de7875667d248124569bccb853816c0d"
+        },
+        "version": "0.64.0"
+      },
+      "numpy": {
+        "metadata": {
+          "bytes": 5495,
+          "path": "/media/disk1/anaconda3/lib/python3.11/site-packages/numpy-1.24.3.dist-info/METADATA",
+          "sha256": "7785197d602f756ac0509b8a96b270eb3ea9fc11d518dfa1deb8d3a9a8120b81"
+        },
+        "version": "1.24.3"
+      },
+      "scipy": {
+        "metadata": {
+          "bytes": 7892,
+          "path": "/media/disk1/anaconda3/lib/python3.11/site-packages/scipy-1.11.1.dist-info/METADATA",
+          "sha256": "5467f09ccaf266516faa35db20b1b0e93b3e733efa2acc0c0ce3fc538aefa4d7"
+        },
+        "version": "1.11.1"
+      },
+      "threadpoolctl": {
+        "metadata": {
+          "bytes": 13850,
+          "path": "/home/mingyang/.local/lib/python3.11/site-packages/threadpoolctl-3.5.0.dist-info/METADATA",
+          "sha256": "6e28baa733e393b2e472180903e6c7efc094a6858916091835b03d1a045cb08c"
+        },
+        "version": "3.5.0"
+      },
+      "zstandard": {
+        "metadata": {
+          "bytes": 2960,
+          "path": "/home/mingyang/.local/lib/python3.11/site-packages/zstandard-0.23.0.dist-info/METADATA",
+          "sha256": "c7305bc6589a6d264640d135b5dc9704247cf8063a41d653f35285b568428e01"
+        },
+        "version": "0.23.0"
+      }
+    },
+    "executable": {
+      "bytes": 24527224,
+      "path": "/media/disk1/anaconda3/bin/python3.11",
+      "sha256": "b4749db7f98d5361d6e4be7ed0d8b66fb61ee93b7868d40d4c7ae317217bb13b"
+    },
+    "platform": "Linux-6.8.0-138-generic-x86_64-with-glibc2.35",
+    "python": "3.11.5 (main, Sep 11 2023, 13:54:46) [GCC 11.2.0]"
+  },
+  "expected_cases": 156,
+  "exploration_scope": "Source-only finite formula; independent of observed errors, layout, CRF or encoding outcome",
+  "external_cuda_versions": {
+    "cuda_device_name": "NVIDIA RTX A6000",
+    "kornia_version": "0.8.1",
+    "numpy_version": "1.26.4",
+    "torch_cuda_version": "12.4",
+    "torch_version": "2.6.0+cu124"
+  },
+  "gpu_scope": "512MiB PyTorch allocator only; driver/context excluded; serial8GiB-address-space helper",
+  "input_files": [
+    {
+      "bytes": 3470012,
+      "header": {
+        "descr": "<f4",
+        "fortran_order": false,
+        "offset": 128,
+        "shape": [
+          2981,
+          97,
+          3
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/X.npy",
+      "sha256": "792a8ea271474fca749ef17f029f79a8f3816ef4fb4073a8a20a9e4633ac8e99"
+    },
+    {
+      "bytes": 12052,
+      "header": {
+        "descr": "<i4",
+        "fortran_order": false,
+        "offset": 128,
+        "shape": [
+          2981
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/organ_ids.npy",
+      "sha256": "593843c4e41c5a26c6d4c5ef7f1635cfdf3e0beed3d3ee53e1edb78c26728921"
+    },
+    {
+      "bytes": 63267,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/provenance.json",
+      "sha256": "5360cf25543df6ff06d98c2f4854710fd44101795291c24d168457877228dfee"
+    },
+    {
+      "bytes": 904,
+      "header": {
+        "descr": "<f8",
+        "fortran_order": false,
+        "offset": 128,
+        "shape": [
+          97
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/times.npy",
+      "sha256": "b00533008864442c07ab2e2ad4fa3945eed9ef7c2f9bf886465abfffb002b2f5"
+    },
+    {
+      "bytes": 289285,
+      "header": {
+        "descr": "|b1",
+        "fortran_order": false,
+        "offset": 128,
+        "shape": [
+          2981,
+          97
+        ],
+        "version": [
+          1,
+          0
+        ]
+      },
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/growfields-demo/local-trained-bake-5000/valid.npy",
+      "sha256": "91638dfb732ade574a95971abbbb7531cae74bb430aa72676658c89003737219"
+    },
+    {
+      "bytes": 8959808,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/X.npy",
+      "sha256": "7a04a4fac1740f02766bd0831d6dcdf4839bc94495928dc834ba3d08229d55e9"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 73640,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/triangles.npy",
+      "sha256": "adb1ae485f9e35b0d5fc85e5c8a910eaaee9c8db3bc2a1786fdc471d2222c222"
+    },
+    {
+      "bytes": 746768,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00023/valid.npy",
+      "sha256": "60ae32af3da929da94dff5192b7e4ca4fb9bf569b242452cae955ee6447d37d9"
+    },
+    {
+      "bytes": 10414208,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/X.npy",
+      "sha256": "def6d331ca55141d97b5469bf3a98a8027095b3a66322915481e2e2953b28246"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 85640,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/triangles.npy",
+      "sha256": "85c86254cf8d7e01bad7226868d3bfcec316341718c1772b7b72dcd0dbbdf3e1"
+    },
+    {
+      "bytes": 867968,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/garment_anim_all__sim_00022/valid.npy",
+      "sha256": "72c095e27ec3bb55431376d989645c29563bec608b2deb7e5bc05cba8e4ff9f9"
+    },
+    {
+      "bytes": 11520128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/X.npy",
+      "sha256": "1c180b024d527bc2e17a5242a2fa2a3542ba5df43ffd6743e80c79de278ab115"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 93380,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/triangles.npy",
+      "sha256": "84ecdf69aa83d00e8081740a4544151107d9eacfcf2125642ebf90636de71cb2"
+    },
+    {
+      "bytes": 960128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00437/valid.npy",
+      "sha256": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f"
+    },
+    {
+      "bytes": 11520128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/X.npy",
+      "sha256": "4c71e1f6de47d5bfc14182536b3dabc4698c7eb6b77afbbb234ee1e366e7cc02"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 93332,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/triangles.npy",
+      "sha256": "26fd109d1006d5d675285f98c14f70e8932bd716fde8abfade83b578bb6c9d46"
+    },
+    {
+      "bytes": 960128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/grasp_all_case1__sim_00855/valid.npy",
+      "sha256": "7b1d1c8afde2ab8157cf1adf0137aed26b558a06ea5fdeb6800b4511aa5f648f"
+    },
+    {
+      "bytes": 10368128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/X.npy",
+      "sha256": "9bc949c558c752bac8ec3572b057cd35032cb5d7b82f610f7b93b86c69a088aa"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 83672,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/triangles.npy",
+      "sha256": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0"
+    },
+    {
+      "bytes": 864128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00759/valid.npy",
+      "sha256": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d"
+    },
+    {
+      "bytes": 10368128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/X.npy",
+      "sha256": "3541634cecb511055851898a47e2db35617a81383a9aec1a77dcb1b6125b63c2"
+    },
+    {
+      "bytes": 2048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/times.npy",
+      "sha256": "334cbcb8919d28ba241a4fc9ac976abeb49259c6fa93c367fb824b5e41c309df"
+    },
+    {
+      "bytes": 83672,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/triangles.npy",
+      "sha256": "ceda404aacd0a5b8bd1ba0c48361faa28d6e79557bbd7881b8ec18bafbfcdbe0"
+    },
+    {
+      "bytes": 864128,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/cloth-mesh/data/prepared/collision_all_static_1k__sim_00204/valid.npy",
+      "sha256": "88006cfaadced2ed70917678897ff41c3ba0da369bb2efc73f4c70dba7d4823d"
+    },
+    {
+      "bytes": 4104548,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/X.npy",
+      "sha256": "2cf06de08a6dc760ad11084305cbb10a13fe4460cbdb7e180adf84d7c358fed8"
+    },
+    {
+      "bytes": 664,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/times.npy",
+      "sha256": "9c1b85ec3368c80758363947405b74d424f1c3472046737547bee79d2f241f3f"
+    },
+    {
+      "bytes": 122528,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/elephantLN0_act1/triangles.npy",
+      "sha256": "cece9b4aa952f97e05cc04e9dcdb115ecb32ac23b581d71d23edbe5fde4be8b3"
+    },
+    {
+      "bytes": 6808556,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/X.npy",
+      "sha256": "07963dba2a616579ab9ef717e2e2e88fac3d36d8f810ea9b5a86b0b0893e45ab"
+    },
+    {
+      "bytes": 1096,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/times.npy",
+      "sha256": "05ec08d4f968040ef91b605e1f44bde495f7e534aeca6407e0db71948729b86b"
+    },
+    {
+      "bytes": 104456,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/foxXAT_Lie/triangles.npy",
+      "sha256": "dab4626cdc03a298e37ee496cfa698f91278950e595b37e124faa5267cac1306"
+    },
+    {
+      "bytes": 3243728,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/X.npy",
+      "sha256": "80038ae9fd4345e8a4185d58ade8d3d7679e756dbbc95833b8518440555e9051"
+    },
+    {
+      "bytes": 608,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/times.npy",
+      "sha256": "13e234ec1551955bd5fef473c90ba79b8e555ad472b181a4674b3b37bbc1b255"
+    },
+    {
+      "bytes": 100784,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/zebraBM_eat/triangles.npy",
+      "sha256": "c232f1d2731433b50636b5568d7d5bf32276729c93a3d34990eb9d735121ee12"
+    },
+    {
+      "bytes": 8253920,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/X.npy",
+      "sha256": "550a50dd999469e124330899ee429a53e6743c87d1bdfaa5ff9fa456c6fe0ab4"
+    },
+    {
+      "bytes": 1440,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/times.npy",
+      "sha256": "2325de0073439723a03c66cd0838352a7b8954ca14aa2e52d97abfbbc6fec6b5"
+    },
+    {
+      "bytes": 96728,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/AJ_Snatch/triangles.npy",
+      "sha256": "0ffe95abe9f8759e49802753d5f9d2e6c7e299fda678cd0f65050998b5658a39"
+    },
+    {
+      "bytes": 3869048,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/X.npy",
+      "sha256": "b018aa61a9a58f253644c0e1b6d9e9192a33e0dd3c0f4282b3e2036f5c4d404c"
+    },
+    {
+      "bytes": 1008,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/times.npy",
+      "sha256": "3996e62be3935b66fe4014d27a1149dc978b1495b5a7a7fe1c33b81b8ece1e29"
+    },
+    {
+      "bytes": 67784,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/TY_OneHandClubCombo/triangles.npy",
+      "sha256": "7c2821f188c86402c55e10ab392921f3dcb5909dedf7893fdf434519672ef508"
+    },
+    {
+      "bytes": 4105208,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/X.npy",
+      "sha256": "aec10df3a5a749d625a7a2acccdb43d1afe0e9f0ee1e7c64eac3449456267829"
+    },
+    {
+      "bytes": 688,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/times.npy",
+      "sha256": "dd7c86c738fe03e2432b68e377d351ac953f90adeb34245fee5d0d3aa265c666"
+    },
+    {
+      "bytes": 107768,
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/mesh-sequence-round/prepared/arissa_Standing1HMagicAttack03/triangles.npy",
+      "sha256": "af5ae6d42e50e8eb81c3e3f4b031e728a3b9e78068c62a6d61942a36bf1e9e41"
+    }
+  ],
+  "limits": {
+    "author_child_address_space_bytes": 805306368,
+    "case_wall_seconds": 180,
+    "gpu_helper_hard_address_space_bytes": 8589934592,
+    "gpu_torch_allocator_bytes": 536870912,
+    "max_work_bytes": 268435456,
+    "one_cpu": true,
+    "parent_hard_address_space_bytes": 8589934592,
+    "parent_soft_address_space_bytes": 268435456,
+    "study_disk_cap_bytes": 2147483648,
+    "study_wall_seconds": 3600,
+    "transient_disk_reserve_bytes": 134217728,
+    "trial_cpu_upper_bound_seconds": 180,
+    "trial_wall_seconds": 180,
+    "worker_hard_address_space_bytes": 8589934592,
+    "worker_soft_address_space_bytes": 805306368
+  },
+  "manifest_sha256": "f29bc0033c7a01339aba61e015ae1287114353c1d05c98e7fa0c864ab3f6cc83",
+  "measurement_root": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/measurement-v2",
+  "no_retries": true,
+  "old_manifest": {
+    "bytes": 631379,
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/plas-hevc-nov10/validation/crf-measurement/frozen-inputs.json",
+    "sha256": "6682521bcf7f20e380dad81d7a8c3ab68acf68da772bcff5fdab9738a7d16171"
+  },
+  "old_protocol": {
+    "bytes": 674902,
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/plas-hevc-nov10/validation/crf-measurement/protocol.json",
+    "sha256": "e9eef04426a8e685ebc5ab4e4929a6a358448d1d373b3a1ead7743ab617ed73d"
+  },
+  "original_product": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/product",
+  "plas_core": {
+    "bytes": 17027,
+    "path": "/home/mingyang/.conda/envs/4dre/lib/python3.9/site-packages/plas/core.py",
+    "sha256": "dc9329fe30a09b3caf1b244ab51a87f225b696a46bdbdbc2c675aa111a21fc95"
+  },
+  "plas_python": {
+    "bytes": 16259560,
+    "path": "/home/mingyang/.conda/envs/4dre/bin/python3.9",
+    "sha256": "db2e8d72f6906256cdbf9769b82f4f392ccabd2ccf18a7aef0b81cbf0b8c1367"
+  },
+  "rate_scope": "Complete native8 archives including exact anchors, map, clock, visibility, identities/labels and topology",
+  "schema": 1,
+  "source_sha256": {
+    "LICENSES/PLAS-Apache-2.0.txt": "1f5ca94e6d2bd298c1b44c4af5ae826a843081f1bce13704aea22065d637526c",
+    "LICENSES/PLAS-NOTICE.md": "729fff0c3e0aaf4774f358fa57de8949ce69cd003a22cb188e4ff6b26f1d1d8a",
+    "benchmarks/__init__.py": "55d5fe9c551f771848f478547b7775ff5ada9667e6320e3e485b7ca560cf210f",
+    "benchmarks/hevc_native8_study.py": "1c434f8e4f87e9d66518e2895823b3e3734012587f6dae874cbf4661962a268f",
+    "benchmarks/hevc_native8_worker.py": "54ad13df52934696e4c2e9d64b6c1bdc7dcb7a4444cd7606d8847774fa832e54",
+    "trajectory_agent/__init__.py": "fe7719003905701b9ce0ed8c9137d885991f619f2913dc48195144f8d8d42b3e",
+    "trajectory_agent/__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "trajectory_agent/archive.py": "a7c556fbfbca25cfc592260fa4c7342e75e944aa3bbaa8d4f018e3794722ed02",
+    "trajectory_agent/archive_cli.py": "9fb65999b5231b357dcca8718c60e32c21d71a6b7431c53d3680e91c1572ee1a",
+    "trajectory_agent/browser_codec.py": "32a5ae1b294bf3d0c18e7a095eaed8f23ddc852813599461f5e49b36979e2242",
+    "trajectory_agent/cli.py": "673f9ad8f1636eebe053677a6c43385155154e4ea0445169a2ff13f66d1706b4",
+    "trajectory_agent/mesh.py": "3f058031192d5bb4ea6bbcf487b83ce31206a5b359201917045857e82ce972af",
+    "trajectory_agent/mesh_sequence.py": "d3ca573e4f67ada39b821547cba31423bec12203ef5c1748ce4faae1bf2ff129",
+    "trajectory_agent/observed.py": "8ffd30997c727ddd14bba2862363acb160cefd38efbf1d0d2d6fc66a2ac8921c",
+    "trajectory_agent/observed_cli.py": "1d5c29989b4807ebb8400ef7c18201fc29cb279d4cf09259d39cd0028d5ec339",
+    "trajectory_agent/player.py": "04fb1c189c08185e537bc285c1f43e769922c8d74cb4ad1f1f418b9376db2197",
+    "trajectory_agent/selection.py": "36dfd35dda8c980e2aed315be31293555e0dec798cfc5e76bb44e490688b4333",
+    "trajectory_codec/__init__.py": "05feef5fd6e3c1f85d4187d4f43758be59cb36a86cca32c7d67ed47036bbce5f",
+    "trajectory_codec/_plas_cuda_worker.py": "114e273e08f2bbcac1148f4ebc8dfc443654e74cee4821ec6a77445313b8f0f2",
+    "trajectory_codec/_temporal_kernels.py": "956559db4300e1fa4aab48bdc15af897d5122ab4e64db733d4c0c02bde117ceb",
+    "trajectory_codec/affine_field.py": "e1948655e3aa8923bba72141c8cead3156fae2fc45a3a7e83d01429a373f0a7e",
+    "trajectory_codec/api.py": "e7347149d8eaaa1af284050b20ff04b119ba71f1f2690655899cc09a226a185d",
+    "trajectory_codec/archive_envelope.py": "afe28f048a4d144d8c0155d9bc20c9e73569e0d59db48eb070bb7e460631af8c",
+    "trajectory_codec/baselines.py": "9345a8c78e994d956c093de3bc4b3da80b95d6b857819d16da890e98d1b817e4",
+    "trajectory_codec/cli.py": "cc6e780749e1c921306a113282f31aeb10d17a9775154c820ac7c104c6d68482",
+    "trajectory_codec/container.py": "4201a25b3f4d5590a519b03fb14568e161a3b4464fa13d9978aa45ef153b6b11",
+    "trajectory_codec/control_field.py": "28403198c2a5b35a5a910bf8313c00921c5a767919d4ab60b4a1bb6a0dab8602",
+    "trajectory_codec/coverage.py": "46fe5bc2b114fcdc0cd1dd306197d3eb3b0bb6ecd553950ccc496f490e625b3f",
+    "trajectory_codec/grouped_sparse.py": "9175807aa5502174260083e74a8b9804ae50b7e73fdc1558db80708cf0591004",
+    "trajectory_codec/hybrid_common.py": "638edcb0e6e7014c037501c6978586fab1addb1d6968f87208d9da7a2098f880",
+    "trajectory_codec/mesh_archive.py": "6ff327ad20390f863293c0b8b927dd2f95cd74f7ec849600b2018374da8778ed",
+    "trajectory_codec/mesh_graph.py": "8989de573c22ea870fd982906866a74ebed59cf978944e8ab6f623ace048b4ea",
+    "trajectory_codec/mesh_metrics.py": "0b68bfd9714accecdf29f2b055de10f8d2aab2bbc4dcfa19c6113bf327189a01",
+    "trajectory_codec/mesh_sequence.py": "df14c9fed5089ae25dc06e2908f23c2eaa1fa2bd29d8ab1c072850ddda051791",
+    "trajectory_codec/motion_model.py": "789f57269226c29e925b7da394356e460ae5d04e9fbe68845a683cdb7b7aa4e7",
+    "trajectory_codec/observed_archive.py": "e7a33dada5f50e88c9425bd61553a57bf1a3f8e0270b664acbe8042146005b2c",
+    "trajectory_codec/ordering.py": "fd945d7f0d2c6654b62ad1880f42012c832e63cad3108f38e25a53b9cafc53ae",
+    "trajectory_codec/plas_cuda.py": "34c0ca2b8a87671e3350b69a71b5cf49ad535e2fd1fd3a8ff20310cd13c7923e",
+    "trajectory_codec/plas_grid.py": "83ea8b7e11273b079541bb597ef092692d29107a4920b9bde7f87facc1da3b66",
+    "trajectory_codec/predictive_extra.py": "e6d2eadfdb434a6bac569586c3a222130bc0658070bb9caca1dc0c0444edafef",
+    "trajectory_codec/reference_hevc.py": "ea554de7fa943b925143cb427f5e1911f3509059fcd5ce1826312b618e797b74",
+    "trajectory_codec/reference_hevc_native.py": "4604a5d9534f3744fcf10ba531707da4e89541e9f99ddf82e8f4948896d7bf8f",
+    "trajectory_codec/reference_hrtc.py": "3424d201c96a5c5fa75ef48ce3301a78782ea4c484dbef4411bf48309acb0aac",
+    "trajectory_codec/reference_mdz.py": "fa94c2209c16ffea307782c123efef4cddfd3596c471b34536d7e3427f2fa5bf",
+    "trajectory_codec/reference_mdz_models.py": "b6de2d726b2ea7baa3f0b844754683dc12e0b7c5bdd2727fcd395b36b178b868",
+    "trajectory_codec/reference_mdz_ordered.py": "e580f1f1a734d76f837c82b5db988045d72edfc211bf53a97fa6660e064ce5cf",
+    "trajectory_codec/reference_mdz_ordered_models.py": "12a7ac2828f73b23b20661261a856e9acf46905abbf32b6ad6855964493765a0",
+    "trajectory_codec/reference_mdz_pipeline.py": "2f90d0aaed85322bdba187cf44802163f0f9cb996b73b190a4b0b5c4d92860bd",
+    "trajectory_codec/reference_mixpiece.py": "3b6f58a377fbf79a426829f9a33ff1623008feb20b9c7720c7b702a3af2ab419",
+    "trajectory_codec/reference_observed.py": "a16a0df8609799b5ef0c249593eb87b050b82e82009782a3a413df9484731bff",
+    "trajectory_codec/reference_observed_mdz.py": "a97c6a64fabff191801aa63f3597d954fb37f59f4bc89ddff2081d45db9027dc",
+    "trajectory_codec/reference_pfpl.py": "062188774f0c47ef396d8a24824d2447d4d262a60b0a9419c769796913da25d6",
+    "trajectory_codec/reference_sperr.py": "c7ce3e19eb626488b18b404c4f49cbb10165004217ca22944a9ce3892c1f8859",
+    "trajectory_codec/reference_sperr_models.py": "3fdd24c5954a16dbfb8683922a88dec3951d59cc9a3c13b2aa8b5cca884e3ee7",
+    "trajectory_codec/rigid_groups.py": "96ad48b3878b86656ad17f0c2ac9589a0bc649925555a1b2c23c58f5820f31d8",
+    "trajectory_codec/search.py": "9b5c03668930c5f1a760e6f1add4b0459e643961127dc145d850bd679aa2d766",
+    "trajectory_codec/shared_temporal.py": "662941fd8836c24d36d3ff345772d8a44cb5fe8e00078867b8720c93314bf3c7",
+    "trajectory_codec/spatial_anchors.py": "d6fc1716e74d2300d85e699ff012ac879def46c8590b0a471c6c21331d4fc7fd",
+    "trajectory_codec/spatial_basis.py": "6d9f48e449e301ed2aed878fd217cd787e60083d8acb0d4e222ddf7e63d967bb",
+    "trajectory_codec/temporal.py": "ad09a590c5d5646b14d3771d4fc18ade2adbf173afa6e78e57538df59cc65cee",
+    "trajectory_codec/temporal_layout.py": "f8bbf8cafaa957232c2c65db7c7e25ac76850bef5a20d4a929ea32df14181beb",
+    "trajectory_codec/temporal_lp.py": "68e4b5c098f6daf8a221625d4dd33a53dda24d4c545700e14e8cef8d875ffc8b",
+    "trajectory_codec/temporal_paths.py": "c6d38f034444bce2e804d20dff2e6147b573335f7d1e2e2853b38139743b81a2",
+    "trajectory_codec/temporal_refinement.py": "76563b0d61f24d2b63bc6f735462d3c85eb1565063fd9706dc589822168b89b0",
+    "trajectory_codec/transforms.py": "c2de7819ba318e1330350bb0d2577bb9cd49fb4f00c9dbe13f7baf7b406d7d66",
+    "trajectory_codec/unified_grid.py": "5d9f51fe2c258ae6852330c643a44a27050e27d4441d04726025b6f3749f00d0",
+    "trajectory_codec/unified_normalized.py": "444eea0c03895248d6140196edf6bc249f0fe1520c45bd689c1dd8de5d4c8625",
+    "trajectory_codec/zfp_tuned.py": "d0cfa856ff8cb85929191b350c2d55102b7e9d838d60c4d641b8aed0f14e813c",
+    "trajectory_common/__init__.py": "cbfb294a0f8b9b9668940cf0746b3bd0da817f4aa1689ba7a56dfe747f51b0e1",
+    "trajectory_common/archive_registry.py": "1870f1d41e8a208b6cb25666b520ebdb077865545fcf5800cf59d4aecfe449d7",
+    "trajectory_common/capabilities.py": "e3b1fd0a57c6fb989d3ebc49e740089d15068c94bda3631cc99ec6c7d3f75b06",
+    "trajectory_common/contracts.py": "5af9fa38b5e8cc97f20f97efb4c995af94ac20454128d7b1df65fd86a6461940",
+    "trajectory_common/experiment_runtime.py": "332c774f758d558b6bdc32babe71090f5b8d7a35e181274287673ebffe378bfe",
+    "trajectory_common/mdz_policy.py": "3c0fc55c58a3db2a1f3726fb650f94cbc6a58ff33c6b89fffea2c559bb2792f3",
+    "trajectory_common/npy_io.py": "c9b2ae14aaba643e8e9a5b9798d8f659812abcde3eb8584ba07f4f8fd8ceec57",
+    "trajectory_common/observed_policies.py": "863d1cb461c0240151e0578dfd34926a1b5ad4c2a881f9a7d408a8a557cbc395",
+    "trajectory_common/publication.py": "b41b93fb3164e5a51f919dd4fc9ae58685718a4f63e845e9d3201e2286c1b06b",
+    "trajectory_common/reference_encoding.py": "3eb056fa8b3668cf303dc54f03e8041448a5cb5956fc8c2300d957bd044c15ba",
+    "trajectory_common/reference_exec.py": "546363e4f10adffac326379db8a5c1b3c745ccaa2fa417bb788993d376ea6605",
+    "trajectory_common/reference_runtime.py": "cf58effb4abf019d2dd980ec24520852355a6b112dbc6255feee254295624fca",
+    "trajectory_common/reference_transport.py": "6dbc09943a5e1c6766908d139085e2bc250cc06bfb4ae83901cec87c5fc14579"
+  },
+  "source_zip_sha256": "3ff885c0c9ea18df90d04716af5d77e9e2a6241d9d53bc88992623f19d498d15",
+  "warmups": 0
+}

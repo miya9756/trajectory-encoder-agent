@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "status": "interrupted",
+  "reason": "Six cloth selector archives failed strict original topology dtype audit; MDZ source format stores uint32 while original cloth triangles are int32",
+  "last_checkpoint_cases": 13,
+  "last_checkpoint_passed": 7,
+  "session_exit_code": 130,
+  "evidence_preserved": "measurement/ left unchanged, including its final running checkpoint and frozen source",
+  "budget_raised": false,
+  "source_inputs_modified": false
+}

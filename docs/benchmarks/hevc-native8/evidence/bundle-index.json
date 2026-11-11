@@ -1,0 +1,30 @@
+{
+  "cohorts": {
+    "coarse": {
+      "accepted_cases": 104,
+      "immutable_worker_results": 208,
+      "measured_source_zip_sha256": "940aa237ff740e0f4112c589731d519ec10755b2bb643089bdc13aaed881112f",
+      "protocol_sha256": "df7de0c90800c81896e7ece4f6238db9547ee71b1968ce1b2a97f49fcabad9dc",
+      "runtime_seconds": 481.3014988079667,
+      "source_inputs_binaries_unchanged": true,
+      "status": "complete"
+    },
+    "native8": {
+      "accepted_cases": 156,
+      "immutable_worker_results": 312,
+      "measured_source_zip_sha256": "3ff885c0c9ea18df90d04716af5d77e9e2a6241d9d53bc88992623f19d498d15",
+      "protocol_sha256": "82436bb9b3e7c00523c7dfd33bc58a1f076ba6e17f08b50bd590ef513faced37",
+      "runtime_seconds": 1122.8528468389995,
+      "source_inputs_binaries_unchanged": true,
+      "status": "complete"
+    }
+  },
+  "compressed_trajectory_archives_included": false,
+  "metadata_only": true,
+  "note": "Original immutable JSON keeps its original absolute provenance paths. ZIP member names map each retained worker result under its successful cohort.",
+  "original_arrays_included": false,
+  "postprocessing_source_scope": "No plot/report producers included; use the separately published final postprocessing-source.zip",
+  "schema": 1,
+  "scope": "Successful native8 and coarse cohorts plus validation/source evidence; diagnostic namespaces are explicitly excluded from successful measurements",
+  "worker_receipts": 520
+}

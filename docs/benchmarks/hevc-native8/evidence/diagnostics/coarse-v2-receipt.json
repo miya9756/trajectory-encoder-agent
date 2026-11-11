@@ -1,0 +1,14 @@
+{
+  "accepted_as_success": false,
+  "checkpoint_summary_sha256": "310a8eae679829b1626be7bef5826507e46da9298f870799dfc191daad88f6b9",
+  "cohort": "coarse-v2",
+  "error": null,
+  "error_type": null,
+  "interpretation": "Failed or interrupted engineering cohort. No values are used as successful final benchmark measurements.",
+  "passed_cases": 41,
+  "raw_checkpoint_status": "running",
+  "recorded_cases": 43,
+  "schema": 1,
+  "scope": "diagnostic-only-excluded",
+  "source_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-coarse-nov11/validation/measurement-v2"
+}

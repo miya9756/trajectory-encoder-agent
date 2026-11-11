@@ -66,7 +66,9 @@ class NativeHEVCIntegration(unittest.TestCase):
             card=capabilities.describe_capability(name)
             self.assertEqual(card['supports']['topology'],[topology]);self.assertEqual(card['supports']['visibility'],visibility)
             self.assertEqual(card['options']['crf']['values'],[None,0,8,16,24,32])
-            self.assertEqual(card['options']['bit_depth'],dict(default=12,values=[12]))
+            self.assertEqual(card['options']['bit_depth'],dict(default=12,values=[8,10,12]))
+            self.assertEqual(card['options']['sample_layout'],dict(default='gray',values=['gray','rgb'],
+                constraint='RGB requires bit_depth=8'))
             self.assertEqual(card['selectable_in'],[]);self.assertEqual(card['default_profiles'],[])
             self.assertTrue(card['decoder']['external']);self.assertFalse(card['decoder']['source_required'])
         labels={row['label'] for row in observed_policies.candidate_descriptions()}

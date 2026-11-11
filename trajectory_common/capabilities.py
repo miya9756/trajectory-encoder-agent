@@ -14,7 +14,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 9
+CATALOGUE_VERSION = 10
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence', 'observed-field')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -606,7 +606,7 @@ _CARDS['reference/hevc-mesh'].update(
                  ordering=dict(default='plas-cpu',values=['plas-cpu','plas-cuda'])))
 
 _CARDS['reference/hevc-native'] = dict(
-    id='reference/hevc-native',name='PLAS + native gray12 HEVC CRF experiment',kind='experimental-composition',
+    id='reference/hevc-native',name='PLAS + native8/10/12 HEVC experiment',kind='experimental-composition',
     family='hevc-native-geometry-transport',scope='reference',maturity='experimental',contract_id=POINTS_CONTRACT,
     execution_scope='Complete bounded XYZ observed field; explicit CRF/lossless experiment outside selector profiles',
     supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
@@ -614,7 +614,7 @@ _CARDS['reference/hevc-native'] = dict(
     decoder=dict(entrypoint='trajectory_codec.reference_hevc_native:decode_archive',external=True,source_required=False,
                  identity='Exact FFmpeg executable SHA256 used by encoding; decoder uses no PLAS/Torch/GPU/source arrays'),
     dependencies=dict(python=['numpy','scipy','zstandard'],
-        external=['Trusted FFmpeg with native gray12 libx265 encoding and HEVC decoding'],
+        external=['Trusted FFmpeg with gray8/10/12 or RGB8 libx265 encoding and HEVC decoding'],
         optional=['plas-cuda: trusted external Python with CUDA PyTorch, Kornia and pinned upstream PLAS'],availability='not-probed'),
     profiles=['lossless','crf0','crf8','crf16','crf24','crf32'],
     limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
@@ -622,10 +622,12 @@ _CARDS['reference/hevc-native'] = dict(
         max_decoder_binary_bytes=128<<20,effective_wall_seconds=178,threads=1,
         cuda_helper_address_space_bytes=8<<30,cuda_torch_allocator_bytes=512<<20),
     options=dict(required=['binary'],optional=['track_ids','organ_labels','plas_python','max_work_bytes','wall_seconds'],
-        ordering=dict(default='plas-cuda',values=['plas-cpu','plas-cuda']),bit_depth=dict(default=12,values=[12]),
+        ordering=dict(default='plas-cuda',values=['plas-cpu','plas-cuda']),bit_depth=dict(default=12,values=[8,10,12]),
+        sample_layout=dict(default='gray',values=['gray','rgb'],constraint='RGB requires bit_depth=8'),
         crf=dict(default=None,values=[None,0,8,16,24,32],meaning='None means actual x265 lossless; CRF0 is a separate lossy control')),
     objective='Measure complete rate and actual RMS/max distortion for explicitly configured native-depth HEVC; fresh original-source hard-ceiling acceptance',
-    input_notes=['Fixed anchor-relative axis bounds and integer gray12 geometry planes are a separate format from lossless byte-plane HEVC',
+    input_notes=['Fixed anchor-relative axis bounds and native8/10/12 geometry samples are separate from lossless byte-plane HEVC',
+        'Native8 supports separate gray planes or one RGB/gbrp stream; explicit profiles preserve legacy native10/12 decoding',
         'Lossless video preserves quantized integer geometry; CRF controls are lossy and may exceed epsilon, in which case accepted bytes are null',
         'Original rows, clock, visibility, identity dtypes, optional label absence, anchors, grid mapping and side metadata all remain charged',
         'PLAS CUDA never falls back to CPU; its 512MiB cap covers only the PyTorch caching allocator, excluding driver/context and other allocators',
@@ -635,7 +637,7 @@ _CARDS['reference/hevc-native'] = dict(
 
 _CARDS['reference/hevc-native-mesh'] = deepcopy(_CARDS['reference/hevc-native'])
 _CARDS['reference/hevc-native-mesh'].update(
-    id='reference/hevc-native-mesh',name='PLAS + native gray12 HEVC mesh CRF experiment',contract_id=MESH_CONTRACT,
+    id='reference/hevc-native-mesh',name='PLAS + native8/10/12 HEVC mesh experiment',contract_id=MESH_CONTRACT,
     execution_scope='Complete bounded fully observed fixed-topology XYZ mesh; standalone experimental encoder',
     supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']))
 _CARDS['reference/hevc-native-mesh']['options']['required'].append('triangles')

@@ -6,7 +6,7 @@
 
 **Long-term direction:** a reusable trajectory-compression component for **dynamic Gaussian compression**, beginning with position trajectories, persistent identities, births and retirement. Current validation covers trajectory and mesh reconstruction. A complete Gaussian codec and evaluation of rendered quality remain future work.
 
-**HEVC finding:** a 78-case native12 CRF sweep adds no hull improvement within the tested reference distortion range. All 65 lossy cases exceed their maximum-error caps. This remains an optional experimental component; the existing selectors remain the recommended starting point.
+**HEVC finding:** an 8-bit PLAS + HEVC follow-up contributes five points on cloth and five on DeformingThings4D to the expanded rate–RMS envelope, after adding coarse selector controls. No new native8 GrowFields point survives. These choices exceed the original maximum-error caps; the existing selectors remain the recommended starting point for strict bounds. [Study, full error tails and evidence](docs/benchmarks/hevc-native8/index.html).
 
 **Read the cookbook:** [HTML](docs/cookbook/report.html) · [PDF](docs/cookbook/report.pdf) · [editable source](docs/cookbook/report.md)
 
@@ -43,9 +43,19 @@ Plain complete archives throughout; **★ marks the shipped selector**. Each cur
 
 Time is in seconds for one GrowFields bake or six complete fields per mesh dataset. Numbers 1-5 on the time plots identify shipped-selector points from strictest to loosest error ceiling; open circles mark reused GrowFields half-unit standalone timings. Recorded timing cohorts and warmup limits are explained in the [cookbook](docs/cookbook/report.html#evidence).
 
-The native12 experiment tests lossless video and CRF 0/8/16/24/32 against **138 retained reference points**, including all twelve mesh policies. Red crosses below are discarded candidates that violate the maximum-error contract; their RMS-only hull endpoints extend into previously untested distortion ranges. Shading marks the reference RMS span. [Accepted-point hull, actual maximum errors and diagnostic details](docs/cookbook/report.html#hevc-crf).
+The **8-bit PLAS + HEVC follow-up** evaluates 156 cases and adds 104 coarse-bound selector controls on the same thirteen complete fields. Its expanded RMS-only envelope contains these new choices:
 
-![HEVC CRF diagnostics: no overlapping-range hull gain; red crosses exceed the maximum-error caps.](docs/cookbook/assets/hevc-crf-diagnostic.png)
+| Dataset | New native8 hull settings | Rate reduction versus extended ★ selector envelope |
+| --- | ---: | ---: |
+| GrowFields | 0 | — |
+| Cloth | 5 | 11.6–34.0% |
+| DeformingThings4D | 5 | 3.6–21.0% |
+
+The reductions compare complete measured HEVC packets with the selector's **ideal interpolated MSE envelope**, not produced equal-RMS archives. Every surviving native8 setting exceeds the old maximum-error ceiling: worst errors range **8.54–220.50% of D0** on cloth and **7.04–46.17%** on DT4D, versus the old **0.1%** cap. Full identity, visibility and observation coverage are retained. These are average-distortion tradeoffs; strict acceptance still requires a fresh maximum-error audit.
+
+![Native8 PLAS + HEVC with expanded selector controls; rings identify native8 hull settings and crosses mark old maximum-error violations.](docs/benchmarks/hevc-native8/native8-rd.png)
+
+[All settings, encoding/decoding times and reproducibility](docs/benchmarks/hevc-native8/index.html). The earlier [native12 sweep and diagnostics](docs/cookbook/report.html#hevc-crf) remain preserved under their original protocol.
 
 ## Run it
 

@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "purpose": "Portable publication of unchanged native8/coarse benchmark metadata; no recomputed rates or archive payloads",
+  "postprocessing_sources": [
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/analyze_native8.py",
+      "member": "analyze_native8.py",
+      "bytes": 12955,
+      "sha256": "e1be9b4c057a66ea92723936bd4c89be80b47eb3b8413dc2c2a62431ccd50a66"
+    },
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/analyze_coarse_context.py",
+      "member": "analyze_coarse_context.py",
+      "bytes": 19195,
+      "sha256": "ba9eac73810c68465b2235ea99d3a475b6b1ab4335b1e984290262161321c1c9"
+    },
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/plot_native8.py",
+      "member": "plot_native8.py",
+      "bytes": 8045,
+      "sha256": "f00a3151ef8aee6b6b1447194d3d5b602da9f881186098ed218f5585577a8bd2"
+    },
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/report_native8.py",
+      "member": "report_native8.py",
+      "bytes": 29172,
+      "sha256": "96dbd77192b1318e817ae182cf4c1e584be32c674279a37dd940d5070bec4ef9"
+    },
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/prepare_publication.py",
+      "member": "prepare_publication.py",
+      "bytes": 4360,
+      "sha256": "86bcc39487a36297ab59db027fa733a848c13b2d98af9bd1c6daafe2de423542"
+    },
+    {
+      "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/plas-hevc-nov10/validation/hevc_rd_frontier.py",
+      "member": "hevc_rd_frontier.py",
+      "bytes": 22330,
+      "sha256": "e2c535c2804a62dfaeea4504542d06d30170a2e10fd027a2ad49e9bf0e37270d"
+    }
+  ],
+  "report_input_sha256": "435aeddfed9eadf2c69300e862acd8fde80a2b529e6e190828153ebc851be261",
+  "historical_json_paths": "Preserved unchanged; use portable report links and evidence manifest for copied metadata.",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 6036,
+      "sha256": "541347c8b7faf40b8ba3dd0e60e99aeeed971ae55ce077a59851040cc6a34bb2"
+    },
+    {
+      "path": "coarse-context-source-hashes.json",
+      "bytes": 162972,
+      "sha256": "233eb2bd486de02c6498b1c90362b07174edae5424c683a21674870c1e6c920d"
+    },
+    {
+      "path": "coarse-points.csv",
+      "bytes": 3927,
+      "sha256": "39d4adf308e62c6ec39fffdf973469c32aba28237e316646d0a10278daa8fb17"
+    },
+    {
+      "path": "conclusions.json",
+      "bytes": 11741,
+      "sha256": "319dcc858c7dfdbedfdc661122e6d9530839cef0bd370bb5e59987d7524a8140"
+    },
+    {
+      "path": "evidence/bundle-index.json",
+      "bytes": 1446,
+      "sha256": "22d847bee9e5defa04ff434d962389d280ffe4f2e443708e7bd1f083c6a0749e"
+    },
+    {
+      "path": "evidence/coarse/manifest.json",
+      "bytes": 770793,
+      "sha256": "2760e2f18a5db03c79a26d53ead7ab0124feb75c7b44b1d1bf61aef48c9c7d49"
+    },
+    {
+      "path": "evidence/coarse/measured-source.zip",
+      "bytes": 467693,
+      "sha256": "940aa237ff740e0f4112c589731d519ec10755b2bb643089bdc13aaed881112f"
+    },
+    {
+      "path": "evidence/coarse/protocol.json",
+      "bytes": 26525,
+      "sha256": "df7de0c90800c81896e7ece4f6238db9547ee71b1968ce1b2a97f49fcabad9dc"
+    },
+    {
+      "path": "evidence/coarse/summary.json",
+      "bytes": 1014029,
+      "sha256": "0cc41d8b290dd567764da2117bc35be12b8c3b967353e845a71cec7ed2f6e26f"
+    },
+    {
+      "path": "evidence/diagnostics/coarse-v1-interruption.json",
+      "bytes": 469,
+      "sha256": "ecdf4dae4c6bd2988dfc41d92be080fe2505cf9880925ab5c83b7c874d9ed1cb"
+    },
+    {
+      "path": "evidence/diagnostics/coarse-v1-receipt.json",
+      "bytes": 583,
+      "sha256": "ea5f99e133842d05964e336f66b3e62711a12abd2212f5e6b1c63bcc5ecc71f9"
+    },
+    {
+      "path": "evidence/diagnostics/coarse-v2-interruption.json",
+      "bytes": 332,
+      "sha256": "aef3814a8e511add16b9f9388a51910a1735c22854e5d3804c2f55a695fc761d"
+    },
+    {
+      "path": "evidence/diagnostics/coarse-v2-receipt.json",
+      "bytes": 587,
+      "sha256": "21fa8c9bd0777adc3ae4a4c139fa1e8df9b3b1f2c1436508a076bf59f735af6e"
+    },
+    {
+      "path": "evidence/diagnostics/native8-v1-receipt.json",
+      "bytes": 851,
+      "sha256": "19e4730527e05b5d50f82e18293f1fdcff23945ecf17dc9e5a8360c6e56a5ef8"
+    },
+    {
+      "path": "evidence/metadata-evidence-manifest.json",
+      "bytes": 257123,
+      "sha256": "7444380fd958a390cec0f51e70f5521d6274a5d4b5951b79e8fc01532d8c231c"
+    },
+    {
+      "path": "evidence/metadata-evidence.zip",
+      "bytes": 3177887,
+      "sha256": "afe78e74defd9a5130173d603e359a8977caa7b2c6a062a5143414cb6a9aa008"
+    },
+    {
+      "path": "evidence/native8/manifest.json",
+      "bytes": 1179507,
+      "sha256": "f29bc0033c7a01339aba61e015ae1287114353c1d05c98e7fa0c864ab3f6cc83"
+    },
+    {
+      "path": "evidence/native8/measured-source.zip",
+      "bytes": 497009,
+      "sha256": "3ff885c0c9ea18df90d04716af5d77e9e2a6241d9d53bc88992623f19d498d15"
+    },
+    {
+      "path": "evidence/native8/protocol.json",
+      "bytes": 26067,
+      "sha256": "82436bb9b3e7c00523c7dfd33bc58a1f076ba6e17f08b50bd590ef513faced37"
+    },
+    {
+      "path": "evidence/native8/summary.json",
+      "bytes": 3516532,
+      "sha256": "9dd4f8dd1549ada6d665409d1b4c08eb3ea65d239e7680430fe1ba88352fa98c"
+    },
+    {
+      "path": "frontier-with-coarse.json",
+      "bytes": 2544662,
+      "sha256": "c2f889e0060744435529bebdc0c4943d94acddc58d28e6f3887bd9f72b08fe6c"
+    },
+    {
+      "path": "frontier.json",
+      "bytes": 1373829,
+      "sha256": "c45bc12ca1e61c7b9f9a1d2a86077c0ddb1ffa8f1cd5b5e63d0956283f224470"
+    },
+    {
+      "path": "index.html",
+      "bytes": 31502,
+      "sha256": "e0757fabce21cfdf01a8147dd96d48cf07174984094dbedd4e9eeb338cc376c0"
+    },
+    {
+      "path": "native8-rd.png",
+      "bytes": 628153,
+      "sha256": "22e7a40d850574827cd1bb173dc36305a0a381cad89c7a3e711c0f3c69c28479"
+    },
+    {
+      "path": "native8-rd.svg",
+      "bytes": 597418,
+      "sha256": "692d2bbf9db7905498b019a9e6b5ac273bce696f358c4b52603d1483e98359f1"
+    },
+    {
+      "path": "points.csv",
+      "bytes": 5698,
+      "sha256": "9a8d14236a1290fb772c36e6db06583d035f3d3f0f5faa4b8b734ce5e63b715c"
+    },
+    {
+      "path": "postprocessing-source.zip",
+      "bytes": 31879,
+      "sha256": "588d4995f65db37698192571cd16c22868abcb852b22cea06f831b4b839b957e"
+    }
+  ]
+}

@@ -50,6 +50,8 @@ _ROUTES = (
                  'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
     DecoderRoute('mdz-ordered-shared-model-reference', 'trajectory_codec.reference_mdz_ordered_models', 'decode_archive',
                  'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
+    DecoderRoute('mdz-mesh-dtype-envelope-v1', 'trajectory_codec.mesh_dtype_envelope', 'decode_archive',
+                 'mdz', 'mesh'),
     DecoderRoute('hrtc-mesh-reference', REFERENCE_MODULES['hrtc'], 'decode_archive', 'hrtc', 'mesh'),
     DecoderRoute('pfpl-mesh-reference', REFERENCE_MODULES['pfpl'], 'decode_archive',
                  'pfpl', 'mesh', sequence_block=True),

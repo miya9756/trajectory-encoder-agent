@@ -1,0 +1,364 @@
+{
+  "schema": 1,
+  "headline": "Expanded RMS-only hull contains 10 new native8 points (GrowFields 0, Cloth 5, DeformingThings4D 5) after adding the measured coarse-selector context. None of those hull points meets the old maximum-error ceilings.",
+  "coarse_extension_note": "16 of 36 compared native8 points lie below the baseline envelope that includes coarse selectors, inside shared support. Being below that baseline envelope and belonging to the final combined hull are different tests; new native8 points also compete with one another.",
+  "native8_points": 36,
+  "complete_settings": 36,
+  "expected_settings": 36,
+  "expected_cases": 156,
+  "recorded_cases": 156,
+  "passing_cases": 156,
+  "old_maximum_error_compatible_settings": 2,
+  "previous_retained_points": 138,
+  "previous_native12_controls": 3,
+  "old_all_method_overlap_compatible_gains": [],
+  "old_selector_overlap_compatible_gains": [],
+  "old_all_method_overlap_rms_gains": [],
+  "old_selector_overlap_rms_gains": [],
+  "old_all_method_support_counts": {
+    "inside_envelope": 5,
+    "inside_measured_range_but_outside_envelope": 0,
+    "outside_measured_range": 31
+  },
+  "coarse_selector_points": {
+    "growfields": 8,
+    "cloth": 8,
+    "dt4d": 8
+  },
+  "expanded_rms_only_hull_native8_points": [
+    {
+      "dataset": "cloth",
+      "layout": "gray",
+      "crf": 8,
+      "complete_bytes": 1180296,
+      "rms_percent_D0": 0.48170230457620583,
+      "max_error_percent_D0": 8.543200869106851,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-gray-crf8"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 0,
+      "complete_bytes": 1203782,
+      "rms_percent_D0": 0.4667857054411141,
+      "max_error_percent_D0": 16.25075781373005,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf0"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 8,
+      "complete_bytes": 814541,
+      "rms_percent_D0": 0.7367161797269787,
+      "max_error_percent_D0": 38.169218311822654,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf8"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 16,
+      "complete_bytes": 622785,
+      "rms_percent_D0": 1.3668617705227784,
+      "max_error_percent_D0": 107.70997509556383,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf16"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 24,
+      "complete_bytes": 551636,
+      "rms_percent_D0": 3.4495346598527044,
+      "max_error_percent_D0": 220.50354052247266,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf24"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 8,
+      "complete_bytes": 1228611,
+      "rms_percent_D0": 0.32903923767157905,
+      "max_error_percent_D0": 7.0405075976305636,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf8"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 16,
+      "complete_bytes": 928616,
+      "rms_percent_D0": 0.6125619736977346,
+      "max_error_percent_D0": 10.626764649074742,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf16"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 8,
+      "complete_bytes": 959589,
+      "rms_percent_D0": 0.5247460158035914,
+      "max_error_percent_D0": 9.422097433230174,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf8"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 16,
+      "complete_bytes": 776411,
+      "rms_percent_D0": 1.008573043784582,
+      "max_error_percent_D0": 26.411288112406506,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf16"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 24,
+      "complete_bytes": 696428,
+      "rms_percent_D0": 2.1154043754873673,
+      "max_error_percent_D0": 46.17292426195714,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf24"
+    }
+  ],
+  "expanded_rms_only_hull_native8_counts": {
+    "growfields": 0,
+    "cloth": 5,
+    "dt4d": 5
+  },
+  "expanded_rms_only_hull_old_cap_compatible_points": [],
+  "coarse_context_scope": {
+    "expected_cases": 104,
+    "expected_dataset_settings": 24,
+    "complete_dataset_settings": 24,
+    "ratios": [
+      0.002,
+      0.005,
+      0.01,
+      0.02,
+      0.05,
+      0.1,
+      0.2,
+      0.5
+    ],
+    "source_identity": {
+      "matched_input_files": 47,
+      "matched_fields": 13,
+      "observed_positions": {
+        "growfields": 236045,
+        "cloth": 5262480,
+        "dt4d": 2532020
+      }
+    },
+    "input_paths": {
+      "native8": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/measurement-v2/analysis/frontier.json",
+      "coarse_study": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-coarse-nov11/validation/measurement-v3"
+    },
+    "input_sha256": {
+      "native8": "c45bc12ca1e61c7b9f9a1d2a86077c0ddb1ffa8f1cd5b5e63d0956283f224470",
+      "summary": "0cc41d8b290dd567764da2117bc35be12b8c3b967353e845a71cec7ed2f6e26f",
+      "manifest": "2760e2f18a5db03c79a26d53ead7ab0124feb75c7b44b1d1bf61aef48c9c7d49",
+      "protocol": "df7de0c90800c81896e7ece4f6238db9547ee71b1968ce1b2a97f49fcabad9dc",
+      "source_zip": "940aa237ff740e0f4112c589731d519ec10755b2bb643089bdc13aaed881112f",
+      "frontier_utility": "e2c535c2804a62dfaeea4504542d06d30170a2e10fd027a2ad49e9bf0e37270d",
+      "analyzer": "ba9eac73810c68465b2235ea99d3a475b6b1ab4335b1e984290262161321c1c9"
+    }
+  },
+  "coarse_all_method_overlap_gains": [
+    {
+      "dataset": "cloth",
+      "layout": "gray",
+      "crf": 8,
+      "complete_bytes": 1180296,
+      "rms_percent_D0": 0.48170230457620583,
+      "max_error_percent_D0": 8.543200869106851,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-gray-crf8"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "gray",
+      "crf": 16,
+      "complete_bytes": 824094,
+      "rms_percent_D0": 0.8091220874563633,
+      "max_error_percent_D0": 13.513672942116287,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-gray-crf16"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "gray",
+      "crf": 24,
+      "complete_bytes": 679271,
+      "rms_percent_D0": 1.5379637616717114,
+      "max_error_percent_D0": 54.315824850210106,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-gray-crf24"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "gray",
+      "crf": 32,
+      "complete_bytes": 626502,
+      "rms_percent_D0": 3.9945716090910715,
+      "max_error_percent_D0": 215.23345490279857,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-gray-crf32"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 0,
+      "complete_bytes": 1203782,
+      "rms_percent_D0": 0.4667857054411141,
+      "max_error_percent_D0": 16.25075781373005,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf0"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 8,
+      "complete_bytes": 814541,
+      "rms_percent_D0": 0.7367161797269787,
+      "max_error_percent_D0": 38.169218311822654,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf8"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 16,
+      "complete_bytes": 622785,
+      "rms_percent_D0": 1.3668617705227784,
+      "max_error_percent_D0": 107.70997509556383,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf16"
+    },
+    {
+      "dataset": "cloth",
+      "layout": "rgb",
+      "crf": 24,
+      "complete_bytes": 551636,
+      "rms_percent_D0": 3.4495346598527044,
+      "max_error_percent_D0": 220.50354052247266,
+      "reference_pass": false,
+      "point_id": "native8:cloth:native8-rgb-crf24"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 8,
+      "complete_bytes": 1228611,
+      "rms_percent_D0": 0.32903923767157905,
+      "max_error_percent_D0": 7.0405075976305636,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf8"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 16,
+      "complete_bytes": 928616,
+      "rms_percent_D0": 0.6125619736977346,
+      "max_error_percent_D0": 10.626764649074742,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf16"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 24,
+      "complete_bytes": 795243,
+      "rms_percent_D0": 1.1630976111596363,
+      "max_error_percent_D0": 24.154667620161142,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf24"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "gray",
+      "crf": 32,
+      "complete_bytes": 736647,
+      "rms_percent_D0": 2.3439131987874022,
+      "max_error_percent_D0": 45.127458897511076,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-gray-crf32"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 8,
+      "complete_bytes": 959589,
+      "rms_percent_D0": 0.5247460158035914,
+      "max_error_percent_D0": 9.422097433230174,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf8"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 16,
+      "complete_bytes": 776411,
+      "rms_percent_D0": 1.008573043784582,
+      "max_error_percent_D0": 26.411288112406506,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf16"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 24,
+      "complete_bytes": 696428,
+      "rms_percent_D0": 2.1154043754873673,
+      "max_error_percent_D0": 46.17292426195714,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf24"
+    },
+    {
+      "dataset": "dt4d",
+      "layout": "rgb",
+      "crf": 32,
+      "complete_bytes": 664481,
+      "rms_percent_D0": 4.131768220485937,
+      "max_error_percent_D0": 69.91151318662655,
+      "reference_pass": false,
+      "point_id": "native8:dt4d:native8-rgb-crf32"
+    }
+  ],
+  "source_inputs_binaries_unchanged": true,
+  "pinned_input_files": 47,
+  "full_observation_audits_passed": true,
+  "study_seconds": 1122.8528468389995,
+  "maximum_measured_individual_rss_mib": 1141.0625,
+  "limits": {
+    "author_child_address_space_bytes": 805306368,
+    "case_wall_seconds": 180,
+    "gpu_helper_hard_address_space_bytes": 8589934592,
+    "gpu_torch_allocator_bytes": 536870912,
+    "max_work_bytes": 268435456,
+    "one_cpu": true,
+    "parent_hard_address_space_bytes": 8589934592,
+    "parent_soft_address_space_bytes": 268435456,
+    "study_disk_cap_bytes": 2147483648,
+    "study_wall_seconds": 3600,
+    "transient_disk_reserve_bytes": 134217728,
+    "trial_cpu_upper_bound_seconds": 180,
+    "trial_wall_seconds": 180,
+    "worker_hard_address_space_bytes": 8589934592,
+    "worker_soft_address_space_bytes": 805306368
+  },
+  "caution": "A hull uses ideal mixtures in normalized MSE. It does not provide an intermediate archive, equal-max-error guarantee, novel SOTA claim or rendered-quality evaluation.",
+  "report_source_sha256": "96dbd77192b1318e817ae182cf4c1e584be32c674279a37dd940d5070bec4ef9",
+  "input_sha256": {
+    "frontier": "c2f889e0060744435529bebdc0c4943d94acddc58d28e6f3887bd9f72b08fe6c",
+    "summary": "9dd4f8dd1549ada6d665409d1b4c08eb3ea65d239e7680430fe1ba88352fa98c",
+    "protocol": "82436bb9b3e7c00523c7dfd33bc58a1f076ba6e17f08b50bd590ef513faced37"
+  }
+}

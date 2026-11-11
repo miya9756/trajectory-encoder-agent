@@ -1,0 +1,14 @@
+{
+  "accepted_as_success": false,
+  "checkpoint_summary_sha256": "2e0b64fe08b6de93deb3f8f34dd61fb0022d17d636935481da092d9dde4e7b3d",
+  "cohort": "native8-v1",
+  "error": "[Errno 2] No such file or directory: '/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/measurement/trials/004-native8-gray-lossless-cloth-grasp_all_case1__sim_00855-decode/scratch/trajectory-native-hevc-decode-38y12o7p/tmpvccgae0e'",
+  "error_type": "FileNotFoundError",
+  "interpretation": "Failed or interrupted engineering cohort. No values are used as successful final benchmark measurements.",
+  "passed_cases": 4,
+  "raw_checkpoint_status": "failed",
+  "recorded_cases": 4,
+  "schema": 1,
+  "scope": "diagnostic-only-excluded",
+  "source_path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/hevc-native8-nov11/validation/measurement"
+}

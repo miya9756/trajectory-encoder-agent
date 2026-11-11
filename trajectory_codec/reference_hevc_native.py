@@ -1,9 +1,13 @@
 """Experimental native-depth geometry video with strict original-source audits.
 
-Each axis uses one gray10le/gray12le video of anchor-relative residuals scaled
+Each axis uses one gray8/gray10le/gray12le video of anchor-relative residuals scaled
 to the complete unsigned sample range. CRF operates on whole coordinate samples,
 never independent high byte planes. Lossless is a separate explicit control.
+Native8 can alternatively pack all three axes in one RGB/gbrp stream; its
+distinct profile fixes that channel layout and decoder route.
 This representation is independent of the shipped lossless byte-plane format.
+Native8 uses a 16-pixel coding-tree-unit compatibility profile; native10/12
+retain their prior 32-pixel profile. Every nominally lossless stream is verified.
 """
 from __future__ import annotations
 import hashlib
@@ -20,6 +24,8 @@ from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntim
 OBSERVED_KIND='hevc-native-observed-field-v1'
 MESH_KIND='hevc-native-mesh-v1'
 VIDEO_PROFILE='gray-native-geometry-ctu32-v1'
+VIDEO_PROFILE_8='gray-native8-geometry-ctu16-v1'
+VIDEO_PROFILE_8_RGB='rgb-native8-geometry-ctu16-v1'
 QUANTIZER='first-observed-seed-axis-minmax-native-v1'
 CRFS=(0,8,16,24,32)
 DEFAULT_WORK_BYTES=256<<20
@@ -55,10 +61,17 @@ def _wall(value):
 def _side(n):return max(16,16*((math.isqrt(n-1)+16)//16))
 
 
-def _workspace(shape,dtype,work,packet_bytes=0):
+def _sample(bits):
+    """Pixel format, NumPy wire descriptor and bytes per full-coordinate sample."""
+    if type(bits) is not int or bits not in (8,10,12):
+        raise ValueError('Native HEVC requires an explicit 8, 10 or 12-bit sample')
+    return ('gray','|u1',1) if bits==8 else ('gray'+str(bits)+'le','<u2',2)
+
+
+def _workspace(shape,dtype,work,packet_bytes=0,*,sample_layout='gray'):
     import numpy as np
     n,t,_=_runtime.shape(list(shape));side=_side(n);raw=n*t*3*np.dtype(dtype).itemsize
-    own=raw*6+n*t*24+t*side*side*12+packet_bytes*4+(16<<20)
+    own=raw*6+n*t*24+t*side*side*(18 if sample_layout=='rgb' else 12)+packet_bytes*4+(16<<20)
     if own>work:raise MemoryError('Native HEVC source/video/framing copies exceed workspace')
     return own
 
@@ -148,31 +161,55 @@ def _grid(value,n,side):
     return value
 
 
-def _decode_plane(stream,raw,side,frames,bits,binary,budget):
-    expected=2*side*side*frames
+def _decode_video(stream,raw,side,frames,pixel,sample_bytes,binary,budget):
+    expected=sample_bytes*side*side*frames
     _runtime.run([binary,'-nostdin','-hide_banner','-loglevel','error','-threads','1',
         '-filter_threads','1','-filter_complex_threads','1','-f','hevc','-i',stream,
-        '-map','0:v:0','-an','-sn','-dn','-frames:v',str(frames+1),'-pix_fmt','gray'+str(bits)+'le',
-        '-vsync','0','-f','rawvideo','-y',raw],raw.parent,budget,expected+2*side*side)
+        '-map','0:v:0','-an','-sn','-dn','-frames:v',str(frames+1),'-pix_fmt',pixel,
+        '-vsync','0','-f','rawvideo','-y',raw],raw.parent,budget,expected+sample_bytes*side*side)
     if not raw.is_file() or raw.stat().st_size!=expected:raise ValueError('Native HEVC frame/sample extent differs')
 
 
-def _encode_plane(raw,side,frames,bits,crf,binary,budget,folder):
+def _decode_plane(stream,raw,side,frames,bits,binary,budget):
+    pixel,_,sample_bytes=_sample(bits)
+    return _decode_video(stream,raw,side,frames,pixel,sample_bytes,binary,budget)
+
+
+def _decode_rgb(stream,raw,side,frames,binary,budget):
+    return _decode_video(stream,raw,side,frames,'rgb24',3,binary,budget)
+
+
+def _encode_video(raw,side,frames,bits,crf,binary,budget,folder,*,rgb=False):
     import numpy as np
+    pixel,sample_dtype,sample_bytes=_sample(bits)
+    if rgb:
+        if bits!=8:raise ValueError('Native RGB video requires8-bit samples')
+        pixel,sample_bytes='rgb24',3
+    if len(raw)!=sample_bytes*side*side*frames:raise ValueError('Native HEVC input frame/sample extent differs')
     source,stream,decoded=folder/'input.raw',folder/'stream.hevc',folder/'decoded.raw'
-    source.write_bytes(raw);pixel='gray'+str(bits)+'le'
-    params='lossless='+str(int(crf is None))+':ctu='+str(min(32,side))+':pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
+    source.write_bytes(raw)
+    params='lossless='+str(int(crf is None))+':ctu='+str(min(16 if bits==8 else 32,side))+':pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
     command=[binary,'-nostdin','-hide_banner','-loglevel','error','-threads','1','-filter_threads','1',
         '-filter_complex_threads','1','-f','rawvideo','-pix_fmt',pixel,'-video_size',str(side)+'x'+str(side),
-        '-framerate','30','-i',source,'-an','-c:v','libx265','-preset','medium','-pix_fmt',pixel,
+        '-framerate','30','-i',source,'-an','-c:v','libx265','-preset','medium','-pix_fmt','gbrp' if rgb else pixel,
         '-x265-params',params]
     if crf is not None:command+=['-crf',str(crf)]
     command+=['-f','hevc','-y',stream];_runtime.run(command,folder,budget,32<<20)
     if not stream.is_file() or not 0<stream.stat().st_size<=32<<20:raise ValueError('Invalid native HEVC stream extent')
-    _decode_plane(stream,decoded,side,frames,bits,binary,budget);rebuilt=decoded.read_bytes()
-    if np.any(np.frombuffer(rebuilt,dtype='<u2')>((1<<bits)-1)):raise ValueError('Decoded native sample exceeds declared bit depth')
+    if rgb:_decode_rgb(stream,decoded,side,frames,binary,budget)
+    else:_decode_plane(stream,decoded,side,frames,bits,binary,budget)
+    rebuilt=decoded.read_bytes()
+    if np.any(np.frombuffer(rebuilt,dtype=sample_dtype)>((1<<bits)-1)):raise ValueError('Decoded native sample exceeds declared bit depth')
     if crf is None and rebuilt!=raw:raise ValueError('Native HEVC lossless control changed quantized samples')
     return stream.read_bytes(),rebuilt
+
+
+def _encode_plane(raw,side,frames,bits,crf,binary,budget,folder):
+    return _encode_video(raw,side,frames,bits,crf,binary,budget,folder)
+
+
+def _encode_rgb(raw,side,frames,crf,binary,budget,folder):
+    return _encode_video(raw,side,frames,8,crf,binary,budget,folder,rgb=True)
 
 
 def _layout(blob,cap,compression):
@@ -218,21 +255,26 @@ def _decode(blob,binary,digest,work,budget):
             'bit_depth','crf','ordering','planes','side_sha256','organ_labels_present','triangles_dtype'}
     if (set(m)!=fields or type(m['schema']) is not int or m['schema']!=1 or m['kind'] not in (OBSERVED_KIND,MESH_KIND)
             or m['dtype'] not in ('<f4','<f8') or m['full_coverage'] is not True or m['binary_sha256']!=digest
-            or m['video_profile']!=VIDEO_PROFILE or m['quantizer']!=QUANTIZER or type(m['bit_depth']) is not int
-            or m['bit_depth'] not in (10,12) or m['crf'] is not None and (type(m['crf']) is not int or m['crf'] not in CRFS)
+            or m['quantizer']!=QUANTIZER or type(m['bit_depth']) is not int or m['bit_depth'] not in (8,10,12)
+            or m['bit_depth']==8 and m['video_profile'] not in (VIDEO_PROFILE_8,VIDEO_PROFILE_8_RGB)
+            or m['bit_depth']!=8 and m['video_profile']!=VIDEO_PROFILE
+            or m['crf'] is not None and (type(m['crf']) is not int or m['crf'] not in CRFS)
             or m['ordering'] not in ('plas-cpu','plas-cuda') or not _hex(m['side_sha256'])
             or type(m['organ_labels_present']) is not bool or isinstance(m['epsilon'],bool)
             or not isinstance(m['epsilon'],(float,int)) or not math.isfinite(m['epsilon']) or m['epsilon']<=0):
         raise ValueError('Unsupported native geometry HEVC policy or identity')
     n,t,_=_runtime.shape(m['shape']);side=_side(n);bits=m['bit_depth'];maximum=(1<<bits)-1
-    _workspace((n,t,3),m['dtype'],work,len(blob));planes=m['planes']
-    if not isinstance(planes,list) or len(planes)!=3:raise ValueError('Expected three whole-coordinate gray planes')
+    _,sample_dtype,sample_bytes=_sample(bits)
+    rgb=m['video_profile']==VIDEO_PROFILE_8_RGB;sample_layout='rgb' if rgb else 'gray'
+    _workspace((n,t,3),m['dtype'],work,len(blob),sample_layout=sample_layout);planes=m['planes']
+    if not isinstance(planes,list) or len(planes)!=(1 if rgb else 3):raise ValueError('Native coordinate plane count differs from profile')
     expected={'side'}
     for axis,p in enumerate(planes):
         if (not isinstance(p,dict) or set(p)!={'axis','constant','stream','decoded_sha256'}
-                or type(p['axis']) is not int or p['axis']!=axis or not _hex(p['decoded_sha256'])):raise ValueError('Malformed native plane route')
+                or (p['axis']!='rgb' if rgb else type(p['axis']) is not int or p['axis']!=axis)
+                or not _hex(p['decoded_sha256'])):raise ValueError('Malformed native plane route')
         if p['constant'] is None:
-            if p['stream']!='axis'+str(axis):raise ValueError('Malformed native stream route')
+            if p['stream']!=('rgb' if rgb else 'axis'+str(axis)):raise ValueError('Malformed native stream route')
             expected.add(p['stream'])
         elif type(p['constant']) is not int or p['constant']!=0 or p['stream'] is not None:raise ValueError('Malformed native constant plane')
     if set(outer)!=expected:raise ValueError('Native stream inventory differs')
@@ -284,13 +326,16 @@ def _decode(blob,binary,digest,work,budget):
             if p['constant'] is None:
                 with tempfile.TemporaryDirectory(dir=temporary) as tmp:
                     folder=Path(tmp);stream=folder/'stream.hevc';raw_path=folder/'decoded.raw'
-                    stream.write_bytes(arrays[p['stream']].tobytes());_decode_plane(stream,raw_path,side,t,bits,binary,budget)
+                    stream.write_bytes(arrays[p['stream']].tobytes())
+                    if rgb:_decode_rgb(stream,raw_path,side,t,binary,budget)
+                    else:_decode_plane(stream,raw_path,side,t,bits,binary,budget)
                     raw=raw_path.read_bytes()
-            else:raw=bytes(2*t*side*side)
+            else:raw=bytes((3 if rgb else sample_bytes)*t*side*side)
             if _sha(raw)!=p['decoded_sha256']:raise ValueError('Decoded native plane integrity hash differs')
-            values=np.frombuffer(raw,dtype='<u2').reshape(t,side*side)
+            values=np.frombuffer(raw,dtype=sample_dtype).reshape((t,side*side,3) if rgb else (t,side*side))
             if np.any(values>maximum):raise ValueError('Decoded native sample exceeds declared bit depth')
-            codes[rows,:,axis]=values[:,slots].T
+            if rgb:codes[rows]=values[:,slots].transpose(1,0,2)
+            else:codes[rows,:,axis]=values[:,slots].T
     output=np.full((n,t,3),np.nan,dtype=np.dtype(m['dtype']))
     for first in range(0,n,128):
         budget.remaining();live=mask[first:first+128]
@@ -315,19 +360,28 @@ def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=
 
 def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,triangles=None,
            max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=178,threads=1,ordering='plas-cuda',
-           plas_python=None,gpu_memory_bytes=512<<20,bit_depth=12,crf=None):
+           plas_python=None,gpu_memory_bytes=512<<20,bit_depth=12,crf=None,sample_layout='gray'):
+    """Encode/audit geometry; native8 permits gray axes or one RGB8 stream.
+
+    Quantization uses original anchor-relative axis ranges. ``epsilon`` is the
+    post-decode source-position acceptance ceiling, not a CRF quality promise.
+    """
     import numpy as np
     from . import container
-    if type(threads) is not int or threads!=1 or type(bit_depth) is not int or bit_depth not in (10,12):
-        raise ValueError('Native HEVC requires one CPU thread and native10/12 bit depth')
+    if type(threads) is not int or threads!=1 or type(bit_depth) is not int or bit_depth not in (8,10,12):
+        raise ValueError('Native HEVC requires one CPU thread and native8/10/12 bit depth')
     if crf is not None and (type(crf) is not int or crf not in CRFS):raise ValueError('CRF must be a fixed tested setting or None for lossless')
+    if sample_layout not in ('gray','rgb') or sample_layout=='rgb' and bit_depth!=8:
+        raise ValueError('Native sample_layout must be gray, or rgb with8-bit samples')
     if ordering not in ('plas-cpu','plas-cuda') or ordering=='plas-cpu' and plas_python is not None:
         raise ValueError('PLAS backend must be explicit; no silent fallback')
     work=_runtime.work(max_work_bytes);budget=_runtime.budget(_wall(wall_seconds));started=time.monotonic()
     source,clock,mask,ids,labels,faces,eps=_inputs(X,times,valid,epsilon,track_ids,organ_labels,triangles,work)
     n,t,_=source.shape;side=_side(n);executable,digest=_runtime.binary(binary)
     anchors,low,high,codes=_quantize(source,mask,bit_depth);left,_=budget.remaining()
-    sorting_work=work-_workspace(source.shape,source.dtype,work)
+    _,sample_dtype,_=_sample(bit_depth)
+    video_profile=(VIDEO_PROFILE_8_RGB if sample_layout=='rgb' else VIDEO_PROFILE_8) if bit_depth==8 else VIDEO_PROFILE
+    sorting_work=work-_workspace(source.shape,source.dtype,work,sample_layout=sample_layout)
     if ordering=='plas-cpu':
         from .plas_grid import grid_order
         grid,stats=grid_order(anchors.astype(np.float64),side,max_work_bytes=sorting_work,wall_seconds=min(left,120.))
@@ -338,17 +392,25 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
     grid=_grid(np.asarray(grid),n,side);slots=np.flatnonzero(grid>=0);rows=grid[slots]
     streams={};planes=[];video_bytes=0
     with tempfile.TemporaryDirectory(prefix='trajectory-native-hevc-encode-') as temporary:
-        for axis in range(3):
-            budget.remaining();plane=np.zeros((t,side*side),dtype='<u2');plane[:,slots]=codes[rows,:,axis].T
+        for axis in range(1 if sample_layout=='rgb' else 3):
+            budget.remaining()
+            if sample_layout=='rgb':
+                plane=np.zeros((t,side*side,3),dtype=sample_dtype);plane[:,slots]=codes[rows].transpose(1,0,2)
+                nonzero=np.any(codes)
+            else:
+                plane=np.zeros((t,side*side),dtype=sample_dtype);plane[:,slots]=codes[rows,:,axis].T
+                nonzero=np.any(codes[:,:,axis])
             raw=plane.tobytes();del plane
-            if not np.any(codes[:,:,axis]):encoded=None;decoded=raw;name=None
+            if not nonzero:encoded=None;decoded=raw;name=None
             else:
                 with tempfile.TemporaryDirectory(dir=temporary) as tmp:
-                    encoded,decoded=_encode_plane(raw,side,t,bit_depth,crf,executable,budget,Path(tmp))
-                name='axis'+str(axis);video_bytes+=len(encoded)
+                    if sample_layout=='rgb':encoded,decoded=_encode_rgb(raw,side,t,crf,executable,budget,Path(tmp))
+                    else:encoded,decoded=_encode_plane(raw,side,t,bit_depth,crf,executable,budget,Path(tmp))
+                name='rgb' if sample_layout=='rgb' else 'axis'+str(axis);video_bytes+=len(encoded)
                 if video_bytes>MAX_ARCHIVE_BYTES:raise MemoryError('Native streams exceed complete archive cap')
-                _workspace(source.shape,source.dtype,work,video_bytes);streams[name]=np.frombuffer(encoded,dtype=np.uint8)
-            planes.append(dict(axis=axis,constant=0 if encoded is None else None,stream=name,decoded_sha256=_sha(decoded)))
+                _workspace(source.shape,source.dtype,work,video_bytes,sample_layout=sample_layout);streams[name]=np.frombuffer(encoded,dtype=np.uint8)
+            planes.append(dict(axis='rgb' if sample_layout=='rgb' else axis,constant=0 if encoded is None else None,
+                               stream=name,decoded_sha256=_sha(decoded)))
     exact=dict(anchors=anchors,axis_min=low,axis_max=high,times=clock,valid=mask,grid_to_track=grid)
     if faces is not None:exact['triangles']=faces
     else:
@@ -357,13 +419,13 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
     side_blob=container.pack(exact,dict(schema=1,kind='hevc-native-exact-side-v1'),compression='zstd')
     if len(side_blob)>MAX_SIDE_BYTES:raise MemoryError('Native exact sidepacket exceeds cap')
     meta=dict(schema=1,kind=MESH_KIND if faces is not None else OBSERVED_KIND,shape=list(source.shape),dtype=source.dtype.str,
-        full_coverage=True,binary_sha256=digest,video_profile=VIDEO_PROFILE,quantizer=QUANTIZER,epsilon=eps,
+        full_coverage=True,binary_sha256=digest,video_profile=video_profile,quantizer=QUANTIZER,epsilon=eps,
         bit_depth=bit_depth,crf=crf,ordering=ordering,planes=planes,side_sha256=_sha(side_blob),
         organ_labels_present=labels is not None,triangles_dtype=None if faces is None else faces.dtype.str)
-    _workspace(source.shape,source.dtype,work,video_bytes+len(side_blob)+MAX_HEADER_BYTES)
+    _workspace(source.shape,source.dtype,work,video_bytes+len(side_blob)+MAX_HEADER_BYTES,sample_layout=sample_layout)
     blob=container.pack(dict(streams,side=np.frombuffer(side_blob,dtype=np.uint8)),meta,compression='none')
     if len(blob)>MAX_ARCHIVE_BYTES:raise MemoryError('Native complete archive exceeds cap')
-    _workspace(source.shape,source.dtype,work,len(blob));restored=_decode(blob,executable,digest,work,budget)
+    _workspace(source.shape,source.dtype,work,len(blob),sample_layout=sample_layout);restored=_decode(blob,executable,digest,work,budget)
     if restored.positions.dtype!=source.dtype or restored.times.tobytes()!=clock.tobytes():raise ValueError('Native source dtype/clock changed')
     if faces is not None:
         if restored.triangles.dtype!=faces.dtype or restored.triangles.tobytes()!=faces.tobytes():raise ValueError('Original topology changed')
@@ -388,11 +450,12 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
         exact_original_timestamps=True,exact_original_visibility=True,exact_original_identities=True,exact_original_organ_labels=True,
         exact_original_topology=faces is not None,hidden_samples_are_nan=True,source_dtype=source.dtype.str)
     quality['exact_first_observed_seeds']=True
-    metrics=dict(method='plas-hevc-native',bit_depth=bit_depth,crf=crf,lossless=crf is None,video_profile=VIDEO_PROFILE,
+    metrics=dict(method='plas-hevc-native',bit_depth=bit_depth,crf=crf,lossless=crf is None,video_profile=video_profile,
         ordering=ordering,ordering_stats=stats,audit_passed=passed,full_coverage=True,audit=quality,max_error=maximum,rms_error=rms,
         complete_bytes=len(blob),produced_bytes=len(blob),side_packet_bytes=len(side_blob),video_stream_bytes=video_bytes,
-        coded_planes=len(streams),omitted_constant_planes=3-len(streams),video_frames=t,grid_side=side,padded_slots=side*side-n,
-        axis_min=low.tolist(),axis_max=high.tolist(),coding_tree_unit_size=min(32,side),commands=budget.commands,
+        coded_planes=len(streams),omitted_constant_planes=(1 if sample_layout=='rgb' else 3)-len(streams),
+        sample_layout=sample_layout,video_frames=t,grid_side=side,padded_slots=side*side-n,
+        axis_min=low.tolist(),axis_max=high.tolist(),coding_tree_unit_size=min(16 if bit_depth==8 else 32,side),commands=budget.commands,
         child_limits=budget.child_limits,elapsed_seconds=time.monotonic()-started)
     budget.remaining()
     if not passed:raise ToleranceExceeded(metrics)
