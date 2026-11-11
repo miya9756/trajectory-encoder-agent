@@ -142,15 +142,19 @@ def pack_mesh(native, triangles, *, max_work_bytes=DEFAULT_WORK_BYTES):
     from . import container
     budget = _budget(max_work_bytes)
     h,shape,dtype,_ = _header(native,budget)
+    from .mesh_identity import capture_faces
+    original_faces = capture_faces(triangles, shape[0], max_work_bytes=budget)
     faces = _triangles(triangles,shape[0],budget)
     if len(native)*5+faces.nbytes*8+(2<<20) > budget:
         raise MemoryError('Mesh serialization exceeds workspace; use a smaller field')
     topology = container.pack({'triangles':faces},dict(schema=1,vertices=shape[0]),compression='zstd')
-    return container.pack(dict(topology=np.frombuffer(topology,dtype=np.uint8),
+    blob = container.pack(dict(topology=np.frombuffer(topology,dtype=np.uint8),
                                trajectories=np.frombuffer(native,dtype=np.uint8)),
         dict(schema=1,kind='fixed-topology-mesh',shape=list(shape),dtype=dtype.str,
              full_coverage=True,topology='lossless-original-vertex-indices',
              attributes='positions-and-static-faces-only'),compression='none')
+    from .mesh_topology_envelope import wrap
+    return wrap(blob, original_faces, max_work_bytes=budget)
 
 
 def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
@@ -165,6 +169,10 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     except (KeyError,TypeError,AttributeError) as error:
         raise ValueError('Malformed mesh packet header') from error
     if not isinstance(meta,dict):raise ValueError('Mesh metadata must be an object')
+    if meta.get('kind') == 'mesh-topology-dtype-envelope-v1':
+        from .mesh_topology_envelope import decode_archive
+        return decode_archive(blob, max_work_bytes=budget, threads=threads,
+            allowed_inner_kinds=('fixed-topology-mesh', 'fixed-topology-mesh-graph'))
     if meta.get('kind')=='fixed-topology-mesh-graph':
         from . import mesh_graph
         d=mesh_graph.decode(blob,max_work_bytes=budget)

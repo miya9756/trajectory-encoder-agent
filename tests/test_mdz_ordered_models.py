@@ -110,7 +110,7 @@ class OrderedModelMdzContracts(unittest.TestCase):
             record=original(*args,**kwargs)
             return MeshRecord(record.positions+.02,record.times,record.triangles,record.metadata)
         with patch.object(ref,"_decode",side_effect=shifted):
-            with self.assertRaisesRegex(ValueError,"original-order Euclidean"):self.encode()
+            with self.assertRaisesRegex(ValueError,"source Euclidean error"):self.encode()
 
     def test_extra_arrays_and_compressed_outer_payloads_are_rejected(self):
         blob,_=self.encode();a,m=container.unpack(blob)

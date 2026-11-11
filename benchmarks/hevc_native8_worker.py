@@ -13,38 +13,7 @@ import time
 from types import SimpleNamespace
 
 
-def record_hash(record):
-    import numpy as np
-    total = hashlib.sha256(); fields = {}
-    for name in ('positions','times','valid','track_ids','organ_labels','triangles'):
-        value = getattr(record,name,None); total.update(name.encode())
-        if value is None: total.update(b'none'); fields[name]=None; continue
-        component = hashlib.sha256()
-        for first in range(0,len(value),32):
-            component.update(memoryview(np.ascontiguousarray(value[first:first+32])).cast('B'))
-        item=dict(shape=list(value.shape),dtype=value.dtype.str,sha256=component.hexdigest())
-        fields[name]=item; total.update(json.dumps(item,sort_keys=True,separators=(',',':')).encode())
-    return total.hexdigest(),fields
-
-
-def source_arrays(case):
-    import numpy as np
-    values={name:np.load(case['input_files'][key]['path'],allow_pickle=False)
-            for name,key in case['semantic_files'].items() if key is not None}
-    x=values['positions']; n,t,_=case['source_shape']
-    if list(x.shape)!=case['source_shape'] or x.dtype.str!=case['source_dtype']:
-        raise ValueError('Frozen source shape/dtype differs')
-    if values['times'].dtype!=np.float64 or values['times'].shape!=(t,):raise ValueError('Original clock differs')
-    if 'valid' not in values:values['valid']=np.ones((n,t),bool)
-    if (values['valid'].dtype!=np.bool_ or values['valid'].shape!=(n,t)
-            or int(values['valid'].sum())!=case['visibility']['visible_samples']):
-        raise ValueError('Original observation scope differs')
-    if case['record_scope']=='observed':
-        values['track_ids']=np.arange(n,dtype='<u4')
-        if values['organ_labels'].dtype.str!='<i4':raise ValueError('Signed source labels changed')
-    elif not values['valid'].all() or values['triangles'].shape!=(case['topology']['faces'],3):
-        raise ValueError('Original fixed-topology scope differs')
-    return values
+from benchmarks.field_audit import source_arrays, record_hash, full_audit
 
 
 def source_bounds(values,case):
@@ -63,52 +32,16 @@ def source_bounds(values,case):
 
 
 def audit(values,record,case,epsilon):
-    import numpy as np
-    from trajectory_codec.mesh_archive import MeshRecord
-    from trajectory_codec.observed_archive import ObservedRecord
-    if case['record_scope']=='observed':
-        if not isinstance(record,ObservedRecord) or getattr(record,'triangles',None) is not None:
-            raise ValueError('Observed typed record changed')
-        from trajectory_agent.observed import audit_record
-        quality=audit_record(values['positions'],values['times'],values['valid'],record,epsilon,
-            track_ids=values['track_ids'],organ_labels=values['organ_labels'])
-    else:
-        if not isinstance(record,MeshRecord) or any(getattr(record,k,None) is not None for k in ('valid','track_ids','organ_labels')):
-            raise ValueError('Mesh typed record changed')
-        x,y,clock,faces=values['positions'],record.positions,values['times'],values['triangles']
-        if (y.shape!=x.shape or y.dtype!=x.dtype or record.times.dtype!=clock.dtype
-                or record.times.tobytes()!=clock.tobytes() or record.triangles.dtype!=faces.dtype
-                or record.triangles.shape!=faces.shape or record.triangles.tobytes()!=faces.tobytes()):
-            raise ValueError('Original clock, shape, dtype or topology changed')
-        maximum=squared=0.;count=0
-        for first in range(0,len(x),32):
-            error=np.hypot.reduce(y[first:first+32].astype(np.float64)-x[first:first+32].astype(np.float64),axis=2)
-            if not np.isfinite(error).all():raise ValueError('Nonfinite original-source errors')
-            maximum=max(maximum,float(error.max(initial=0.)));squared+=float(np.square(error/epsilon).sum());count+=error.size
-        if maximum>epsilon:raise ValueError('Declared exploration contract exceeded')
-        quality=dict(audit_passed=True,full_coverage=True,max_error=maximum,rms_error=epsilon*math.sqrt(squared/count),
-            visible_samples=count,source_dtype=x.dtype.str,exact_original_timestamps=True,
-            exact_original_topology=True,exact_original_identities=True)
-    if not quality['audit_passed'] or not quality['full_coverage']:raise ValueError('Full source audit failed')
-    quality=dict(quality,reference_epsilon=case['original_max_error_ceiling'],
+    """Native8 exploration policy around shared exact-record acceptance."""
+    quality=full_audit(values,record,case,epsilon)
+    return dict(quality,reference_epsilon=case['original_max_error_ceiling'],
         reference_pass=quality['max_error']<=case['original_max_error_ceiling'],exploration_epsilon=epsilon)
-    return quality
 
 
 def imported_sources(root,protocol):
-    from benchmarks.hevc_native8_study import sha
-    found={}
-    for name,module in list(sys.modules.items()):
-        if not name.startswith(('trajectory_common','trajectory_codec','trajectory_agent','benchmarks.hevc_native8')):continue
-        filename=getattr(module,'__file__',None)
-        if filename is None:continue
-        path=Path(filename).resolve()
-        if not path.is_relative_to(root):raise ValueError('Runtime escaped frozen snapshot: '+name)
-        relative=path.relative_to(root).as_posix()
-        if relative not in protocol['source_sha256'] or sha(path)!=protocol['source_sha256'][relative]:
-            raise ValueError('Imported source identity differs: '+name)
-        found[name]=relative
-    return found
+    from trajectory_common.source_inventory import imported_source_receipt, PRODUCT_PACKAGES
+    return imported_source_receipt(root,protocol['source_sha256'],
+        prefixes=PRODUCT_PACKAGES+('benchmarks.hevc_native8_study','benchmarks.hevc_native8_worker','benchmarks.field_audit'))
 
 
 def no_sorter_or_torch():

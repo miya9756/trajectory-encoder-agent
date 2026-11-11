@@ -109,7 +109,7 @@ class MixPieceContracts(unittest.TestCase):
         def shifted(*a,**kw):
             r=original(*a,**kw);return MeshRecord(r.positions+.01,r.times,r.triangles,r.metadata)
         with patch.object(ref,"_decode",side_effect=shifted):
-            with self.assertRaisesRegex(ValueError,"fresh float32 Euclidean"):self.encode()
+            with self.assertRaisesRegex(ValueError,"source Euclidean error"):self.encode()
 
     def test_extra_arrays_compressed_outer_and_dependency_path_escape_reject(self):
         blob,_=self.encode();a,m=container.unpack(blob)

@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "status": "pass",
+  "runtime_source_files": 163,
+  "all_measured_stage_and_installed_source_hashes_match": true,
+  "source_membership_exact": true,
+  "README_images": [
+    "docs/benchmarks/unified-current/assets/architecture-overview.png",
+    "docs/benchmarks/unified-current/assets/rd-unified-overview.png",
+    "docs/benchmarks/unified-current/assets/rd-max-error-overview.png"
+  ],
+  "accepted_cases": 1021,
+  "complete_points": 201,
+  "full_tests": {
+    "modules": 145,
+    "tests": 1233,
+    "skipped": 9,
+    "passed": 1224,
+    "failed_modules": 0,
+    "suite_log_sha256": "77628ea9bf26c2630138f6829831369fbc0c7fa94e91d7f88eadbef17442ca4b",
+    "scope": "Full isolated suite v4,145 modules; v3 failed-fixture log preserved separately"
+  },
+  "cookbook_pages": 30,
+  "cookbook_output_hashes_verified": 37,
+  "latex_overfull_boxes": [],
+  "historical_evidence_tracked_changes": [],
+  "preserved_document_files": 729,
+  "gaussian_specific_source_changes": 0,
+  "git_diff_check": "pass",
+  "head": "c0b20b9d12fc42fa902584f3ddf81108193e36ac",
+  "commit_created_this_round": false,
+  "original_arrays_loaded": false,
+  "encoder_or_decoder_called": false
+}

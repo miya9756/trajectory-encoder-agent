@@ -1,0 +1,139 @@
+{
+  "accepted_cases": 1021,
+  "aggregate_sha256": "463f04effe2d8a6b6d986bd55aedf8876050da5b8da8040e9b95cb28ca4315be",
+  "aggregator_imported": false,
+  "complete_points": 201,
+  "decoders_called": false,
+  "elapsed_seconds": 1.5360646480694413,
+  "fields_per_dataset": {
+    "cloth": 6,
+    "dt4d": 6,
+    "growfields": 1
+  },
+  "fresh_points": 42,
+  "hulls": {
+    "cloth": {
+      "max_error_hull": {
+        "coordinate": "max_error_percent_D0",
+        "points": 14,
+        "support_constraints": 1722,
+        "support_witness_sha256": "6b5abab8962ded8328da5f4f0adf3a85059566d81b4d26b0258b6c9d6db34365"
+      },
+      "mse_hull": {
+        "coordinate": "normalized_mse",
+        "points": 16,
+        "support_constraints": 2050,
+        "support_witness_sha256": "e5b150367d70196841b66a4fba1af9c009e841fd5419a09afb8b0608097fefdc"
+      },
+      "rms_hull": {
+        "coordinate": "rms_percent_D0",
+        "points": 16,
+        "support_constraints": 2050,
+        "support_witness_sha256": "9d0b7f3326988b09057d56b9ed4eeae16c9888291e27ce4cbde2cd7865e879a5"
+      }
+    },
+    "dt4d": {
+      "max_error_hull": {
+        "coordinate": "max_error_percent_D0",
+        "points": 15,
+        "support_constraints": 1722,
+        "support_witness_sha256": "c42a82c8be03963a52a34d7de7b32f153b1bc59e074ee43bf8ee1481de521de3"
+      },
+      "mse_hull": {
+        "coordinate": "normalized_mse",
+        "points": 17,
+        "support_constraints": 1886,
+        "support_witness_sha256": "74ccda56c10b1ae67988b6cca2b60d57df5ad0ab5db27c75cbad1c1ce7aea6e9"
+      },
+      "rms_hull": {
+        "coordinate": "rms_percent_D0",
+        "points": 14,
+        "support_constraints": 1886,
+        "support_witness_sha256": "5ab972fa6d9214065fa4f55f96be3f1f450d206ce989286de56519b9528160b9"
+      }
+    },
+    "growfields": {
+      "max_error_hull": {
+        "coordinate": "max_error_percent_D0",
+        "points": 15,
+        "support_constraints": 703,
+        "support_witness_sha256": "52e1484812db3d1fae77fa0c8a80e9d0e0eed9d8b00bff6af56d7eabc0a3496c"
+      },
+      "mse_hull": {
+        "coordinate": "normalized_mse",
+        "points": 19,
+        "support_constraints": 777,
+        "support_witness_sha256": "9ede378e16ed31bc38fe4a07b2b07954f0e8c0506639a4f3d9dfeb79353911a2"
+      },
+      "rms_hull": {
+        "coordinate": "rms_percent_D0",
+        "points": 17,
+        "support_constraints": 777,
+        "support_witness_sha256": "3377f59510169c420a725d70adeeae87cda6cca71b83c4b3525024c2ec2c2e4e"
+      }
+    }
+  },
+  "independent_point_arithmetic_sha256": "ac3c748c0bea94ca49d74d66d0bd8a428f5f7ac9bc1a7185c3918d2c0c72414c",
+  "input_pins": 47,
+  "maximum_relative_float_roundoff": {
+    "decode_seconds": 0.0,
+    "encode_seconds": 0.0,
+    "max_error_percent_D0": 2.079263810621322e-16,
+    "normalized_mse": 2.6760585209061223e-16,
+    "rms_percent_D0": 2.4793210667139454e-16
+  },
+  "metadata_only": true,
+  "method": "Exact rational raw-error pooling; per-point complete field/byte checks; independent supporting-slope interval feasibility",
+  "original_failed_prefix_diagnostics_excluded": 2,
+  "original_prefix_batch_status": "failed",
+  "packet_hashes_checked": 1021,
+  "points_per_dataset": {
+    "cloth": 82,
+    "dt4d": 82,
+    "growfields": 37
+  },
+  "producer_sha256": "29cdf923d491eb4554fb94a827dd7ce881824d8b941321cfaf304284170cb0be",
+  "raw_phase_receipts_checked": 2042,
+  "retained_points_without_fresh_encoding_time": 159,
+  "retained_prefix_closure_sha256": "c497d78857a8aa1bc3aa7e7cf0bcfea7a6bbba7443b03ce33c209a0c2a206682",
+  "schema": "independent-unified-rd-review-v1",
+  "source_arrays_loaded": false,
+  "status": "pass",
+  "studies": {
+    "byteplanes": {
+      "accepted_cases": 13,
+      "original_batch_status": "complete",
+      "original_recorded_cases": 13,
+      "protocol_sha256": "b586ad16dd78ea87fb4805488bc989edba92f93f733d032dbfec183298c659e1",
+      "source_zip_sha256": "a9a31b0555ee9cd57ab8cace949f08b0dfd6b5f0da77163078b3102a95000b3e"
+    },
+    "retained-prefix": {
+      "accepted_cases": 660,
+      "original_batch_status": "failed",
+      "original_recorded_cases": 662,
+      "protocol_sha256": "389b35335d18305fed10800fbc48b187067d7fccc01b2941f292211b7dba7c23",
+      "source_zip_sha256": "24cfb7ea5f941bbe8208eac36aadafb0dd1aaa2a5734d7795531d1b76aa589b5"
+    },
+    "retained-tail": {
+      "accepted_cases": 179,
+      "original_batch_status": "complete",
+      "original_recorded_cases": 179,
+      "protocol_sha256": "a6f24e06b55f46e7a8db77e5435f4551c94ae145477a209d10c7a66e7969ab10",
+      "source_zip_sha256": "47dd853511896cb686f0b36abded012962c860c734d546470cb86626f25c3537"
+    },
+    "selector": {
+      "accepted_cases": 169,
+      "original_batch_status": "complete",
+      "original_recorded_cases": 169,
+      "protocol_sha256": "aae43204dd666b9f88f7ba5b8228bc47d2a7508251407cfe1acb24af85a28aad",
+      "source_zip_sha256": "3c7af6e199a4ca968e16aba0d0ff390f965b1cd064c4b075dd1f40acb0bf5494"
+    }
+  },
+  "support_constraints_checked": 13573,
+  "verification_limits": {
+    "address_space_bytes": 536870912,
+    "cpu_seconds": 90,
+    "one_cpu": true,
+    "wall_seconds": 180
+  }
+}

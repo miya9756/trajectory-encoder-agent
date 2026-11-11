@@ -13,7 +13,7 @@ def fixture():
     clock=np.array([0.,.03,.12,.23,.5,.7,1.],np.float64)
     seeds=np.array([[0,0,0],[.2,0,0],[0,.3,0],[.2,.3,.1]],np.float32)
     x=(seeds[:,None,:]+np.arange(t)[None,:,None]*np.array([.02,.03,.04])[None,None,:]).astype(np.float32)
-    faces=np.array([[0,1,2],[1,3,2]],np.int32)
+    faces=np.array([[0,1,2],[1,3,2]],np.uint32)
     return x,clock,faces
 
 

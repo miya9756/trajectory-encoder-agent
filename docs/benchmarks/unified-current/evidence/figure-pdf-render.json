@@ -1,0 +1,24 @@
+{
+  "renderer": "/usr/bin/pdftoppm",
+  "dpi": 110,
+  "rows": [
+    {
+      "stem": "architecture-overview",
+      "pdf_sha256": "08a4d7f0896d5ed62c0d59671c4835f0354d01cce5139f85b780f51e35cda166",
+      "render": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/figure-pdf-review/architecture-overview.png",
+      "render_sha256": "4e680a9b0e271ccc061b196649c2ba0b5508bc0dcf142febc079b959a6edfd83"
+    },
+    {
+      "stem": "rd-unified-overview",
+      "pdf_sha256": "b0cbfaccb16415acaa8b0c3b9d07752333b03d39439e2d26bd7df08c9c1933f1",
+      "render": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/figure-pdf-review/rd-unified-overview.png",
+      "render_sha256": "0398a1a19478f7feab159df53f2925698ff07bc3eec69a636de599361207d79b"
+    },
+    {
+      "stem": "rd-max-error-overview",
+      "pdf_sha256": "e68815227a97f9b70a4195c21932267f3b9cab425dca5fcf729b455fdb8c5dea",
+      "render": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/figure-pdf-review/rd-max-error-overview.png",
+      "render_sha256": "61de8fe284feff3723474c50cc3bbc7fb2e85b4d4c98ee60d434e4566a5eac99"
+    }
+  ]
+}

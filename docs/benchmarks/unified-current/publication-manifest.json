@@ -1,0 +1,153 @@
+{
+  "closed_valid_prefix": {
+    "accepted_cases": 660,
+    "original_batch_complete": false,
+    "receipt_sha256": "c497d78857a8aa1bc3aa7e7cf0bcfea7a6bbba7443b03ce33c209a0c2a206682"
+  },
+  "complete_cases": 1021,
+  "complete_points": 201,
+  "connector_rule": "Straight measured-point segments only; no smoothed or ideal-mixture curve",
+  "cookbook": {
+    "overfull_boxes": 0,
+    "pages": 30,
+    "pdf_sha256": "c5b221def014a844e45dc82e446f0fdbfd07be98d7ef85c2ccbf6efe279528dd"
+  },
+  "files": {
+    "assets/architecture-overview.pdf": {
+      "bytes": 36005,
+      "sha256": "08a4d7f0896d5ed62c0d59671c4835f0354d01cce5139f85b780f51e35cda166"
+    },
+    "assets/architecture-overview.png": {
+      "bytes": 550431,
+      "sha256": "0561b3b36ac070163d77b0d7dd4e0f3fc6f2fa395966d09c6fb642fb2d6de445"
+    },
+    "assets/architecture-overview.svg": {
+      "bytes": 24404,
+      "sha256": "aaa299890268232a690f8cf48213248e04ad1adc80adb71a3f4669c3732957c8"
+    },
+    "assets/figure-manifest.json": {
+      "bytes": 1251,
+      "sha256": "05e153e0c93070cf543bea547c1a1edc74ea5fd2e24fe45a9d23cbc88dcc9eb0"
+    },
+    "assets/rd-max-error-overview.pdf": {
+      "bytes": 60865,
+      "sha256": "e68815227a97f9b70a4195c21932267f3b9cab425dca5fcf729b455fdb8c5dea"
+    },
+    "assets/rd-max-error-overview.png": {
+      "bytes": 467860,
+      "sha256": "4d509ba4328480a666613162cf892dc6fe07bf779cdf4960f041b44ec467c7c9"
+    },
+    "assets/rd-max-error-overview.svg": {
+      "bytes": 116371,
+      "sha256": "8b407f41ed3f6397f2c9df7cb8aeaac16377825c8fef19b99edae9c66829c96e"
+    },
+    "assets/rd-unified-overview.pdf": {
+      "bytes": 62233,
+      "sha256": "b0cbfaccb16415acaa8b0c3b9d07752333b03d39439e2d26bd7df08c9c1933f1"
+    },
+    "assets/rd-unified-overview.png": {
+      "bytes": 457142,
+      "sha256": "d2dcf6e5e61b1f68da8f80ab115a8c48066a7886b37298dc6032be10f2461419"
+    },
+    "assets/rd-unified-overview.svg": {
+      "bytes": 115117,
+      "sha256": "cfb82ee9166d7c11fea5c58bebfaa930002a6f3bce4da00d93055e624fa75354"
+    },
+    "evidence/README.txt": {
+      "bytes": 1244,
+      "sha256": "4d2b43e421dd685280656ca5fb63f79cc10cb12d31e06d6f1493bd0f79d76d74"
+    },
+    "evidence/cookbook-visual-review.json": {
+      "bytes": 1219,
+      "sha256": "98c4661629071dcefd130833d8c84e53436d0528d94db72781f53c5e7f40deed"
+    },
+    "evidence/figure-pdf-render.json": {
+      "bytes": 1210,
+      "sha256": "6f5c62970370f1b1e060a83f24ca101cd39f6df4f4a7c3a4788413a77271973c"
+    },
+    "evidence/figure-visual-review.json": {
+      "bytes": 2133,
+      "sha256": "b63e68ef9a6746be2c32a216c9ac41b60f5c79dbb0457d3946845961873c25d0"
+    },
+    "evidence/final-audit.json": {
+      "bytes": 1179,
+      "sha256": "a26309111cd2f7255cc6739066f88abb9afbfd1b14354d673625f1ec1a6c86b6"
+    },
+    "evidence/full-test-counts.json": {
+      "bytes": 278,
+      "sha256": "8d244eefc6b8dc49f2c1551c37ada7be46691d85272672e9a1f07ffca672618a"
+    },
+    "evidence/historical-preservation.json": {
+      "bytes": 422,
+      "sha256": "3bc9dbd859865f6b811df0d8e33e0e236793f5d50194eb9de25768dbd40b9dc2"
+    },
+    "evidence/independent-RD-review.json": {
+      "bytes": 5154,
+      "sha256": "4033d8c80e1c836f93fd1cdbc48e63b3dfc417a4af779ccc318656e5d0bba714"
+    },
+    "evidence/independent-RD-review.py": {
+      "bytes": 18408,
+      "sha256": "29cdf923d491eb4554fb94a827dd7ce881824d8b941321cfaf304284170cb0be"
+    },
+    "evidence/installed-cookbook.json": {
+      "bytes": 223,
+      "sha256": "234ee027f73853cc0cf61843bb7f8dd51e45097c9e29b2a1a85fc5a1c267a34b"
+    },
+    "evidence/local-reproduction.json": {
+      "bytes": 1802025,
+      "sha256": "2e964021da0fa9b217eedd833d0cec2a77beead53613c43f4f1db9d74aba069b"
+    },
+    "evidence/manifest.json": {
+      "bytes": 2888524,
+      "sha256": "8dc12079c6f25fdfb5c3622e0b7d57913926dfbad0c3a2dd3d5fcfff3e6939ad"
+    },
+    "evidence/metadata-evidence.zip": {
+      "bytes": 21444408,
+      "sha256": "122fec54672c7a81dbe148ed3f3bcf9fd175be3cacbf3c87891168e28c3268a5"
+    },
+    "evidence/postprocessing-source.zip": {
+      "bytes": 62805,
+      "sha256": "c98192a25329ab2797a1a8a9e01992e6fbb89a1ee2f6edba3631a73367e1c2a5"
+    },
+    "index.html": {
+      "bytes": 14679,
+      "sha256": "be1f910cfe49fb8c673991825b7e81b238c2b40fb18dbb1a8cb3233b78ae4d94"
+    },
+    "index.provenance.json": {
+      "bytes": 1731,
+      "sha256": "10163e4fb603fca6d2d3bb5aac968d736e1cb9fe8d382bdec792e1ec5475d065"
+    },
+    "middle-scorecard.md": {
+      "bytes": 1084,
+      "sha256": "c70cb93e61027311352086471554f302a155a1a2b41bd528638dc9143899434c"
+    },
+    "points.csv": {
+      "bytes": 29197,
+      "sha256": "c0167dc15bf937139ab36ec4f5a65e0e4e5d70e05e1172ce747b93a2ef5211b7"
+    },
+    "summary.json": {
+      "bytes": 802808,
+      "sha256": "463f04effe2d8a6b6d986bd55aedf8876050da5b8da8040e9b95cb28ca4315be"
+    }
+  },
+  "previous_failed_cohort": "retained-refresh-v1,287 passing cases then abnormal coordinator termination; preserved separately and excluded from the1021 accepted cases",
+  "schema": 1,
+  "scope": "GrowFields, cloth and DeformingThings4D; Gaussian benchmark excluded",
+  "source_publication": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/publication/unified-current-v1",
+  "source_variance": {
+    "trajectory_common/study_runtime.py": {
+      "current_sha256": "1f85d0449a66e92089b43c478d0241a13f46eefc41f11c8085e0710ef80b77ea",
+      "scope": "Reviewed neutral disk_inventory extraction; legacy disk_bytes behavior unchanged. No codec, selector, input, error-bound or archive change.",
+      "selector_snapshot_sha256": "6b445e98969ced7d9fb8c055d0a1a2a5b33ed6b79e589f358643d040dd7a24e0"
+    }
+  },
+  "status": "complete",
+  "validation": {
+    "cookbook_visual_review": "98c4661629071dcefd130833d8c84e53436d0528d94db72781f53c5e7f40deed",
+    "figure_review": "b63e68ef9a6746be2c32a216c9ac41b60f5c79dbb0457d3946845961873c25d0",
+    "final_audit": "a26309111cd2f7255cc6739066f88abb9afbfd1b14354d673625f1ec1a6c86b6",
+    "full_tests": "313fd4b41fad1c44d78817b25ab7adc28b310ec5ffc50c331e30a6d490605760",
+    "historical_preservation": "3bc9dbd859865f6b811df0d8e33e0e236793f5d50194eb9de25768dbd40b9dc2",
+    "independent_RD": "4033d8c80e1c836f93fd1cdbc48e63b3dfc417a4af779ccc318656e5d0bba714"
+  }
+}

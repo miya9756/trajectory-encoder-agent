@@ -16,7 +16,7 @@ For a first use, choose the workflow from the data rather than from a codec name
 | A long fixed-topology sequence or random frame access | Indexed sequence workflow | Independent temporal blocks preserve the original global clock. |
 | Read an existing supported bounded archive | Common archive decoder | It reconstructs stored data without refitting or original positions. |
 
-**Current recommendation.** Use the bounded observed-field portfolio when births, retirement or gaps must be supported across native codecs and optional MDZ/HRTC candidates. Keep the generic native streaming profiles for larger point fields and 2D data. For the tested complete mesh fields, the optional MDZ compositions give the strongest measured storage results. Keep the new shared-temporal-knot method experimental: its held-out test missed the predeclared practical size/cost target at all three error ceilings. A smaller knot count is not the objective; complete decodable bytes are.
+**Current recommendation.** Use the bounded observed-field portfolio when births, retirement or gaps must be supported across native codecs and optional MDZ/HRTC candidates. Keep the generic native streaming profiles for larger point fields and 2D data. For the tested complete mesh fields under the strict maximum-error ceilings, the optional MDZ compositions give the strongest measured storage results. Keep the new shared-temporal-knot method experimental: its held-out test missed the predeclared practical size/cost target at all three error ceilings. A smaller knot count is not the objective; complete decodable bytes are.
 
 The word *agentic* describes the inspect, propose, measure, select and verify workflow. The shipped selector is deterministic software. An external coding agent can drive its interfaces, but an LLM is not part of the numerical decoder or a requirement for reproducibility. A finite measured search does not establish an optimum over all possible encoders.
 
@@ -72,6 +72,12 @@ Think of the product as three layers. A numerical backend fits or predicts value
 | `benchmarks` | Study plans, measurement boundaries, historical compatibility names and evidence generation. |
 
 Author implementations and their product adapters live under `trajectory_codec.reference_*`. Historical `benchmarks.*` adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
+
+The current [architecture figure](assets/architecture-overview.svg) shows the encoding and source-free decoding paths. Shared metadata now has one owner for mesh policies, recursive bounded source inventories, immutable study bindings and race-safe disk accounting. Adding a module or moving a helper into a subpackage changes the measured source identity without exhausting the former 66-file mesh limit. Discovery still imports no numerical backend.
+
+Public complete-field mesh encoders retain the original integer face dtype, shape and C-order bytes before an authored engine creates its canonical uint32 copy. A fixed, versioned topology-identity transport restores those original bytes when necessary. Each candidate receives its required transport before full-size comparison, dominance checks or winner selection. A partial inner-byte lower bound remains safe only when compared with the complete final incumbent. Matching already-preserved identity needs no additional envelope.
+
+The generic topology transport accepts only fixed product-owned mesh kinds and derives its optional decoder family from that whitelist. It introduces no archive-controlled module or executable path. Native codecs keep their own larger admission limits; the shared identity helper is constrained by declared workspace rather than borrowing an author codec's smaller vertex or face caps. Indexed mesh sequences retain their separately declared uint32 topology format and do not automatically admit this complete-field envelope.
 
 The capability index is descriptive and imports no numerical runtime. It answers compatibility, maturity, entry points, options and dependencies. It does not certify that an optional binary is installed, that a request fits memory, or that a method passes its error bound. The fixed archive route registry is a different object: it controls which versioned kinds may actually dispatch to which product decoder.
 
@@ -131,7 +137,7 @@ Subtract the exact anchors and uniformly quantize the residual XYZ coordinates. 
 
 Offset each integer axis to unsigned values and split it into gray8 byte planes, omitting constant planes. Lay out one grid image per original timestamp, then encode each plane with **lossless HEVC**, not a lossy CRF search. Decode and byte-compare every video plane during encoding. Quantization supplies the geometry loss; HEVC preserves the resulting integer planes exactly. Exact anchors, grid map, clock, visibility, IDs, labels or mesh triangles live in the charged side packet. Hidden samples use a canonical coding value and reconstruct as NaN.
 
-The tested FFmpeg/libx265 build uses coding-tree units, its largest coding blocks, of at most 32 pixels (16 on the smallest grid). Its default nominal lossless configuration failed exactness on synthetic picture boundary tests and seven standalone fields; both the pinned and system decoders reproduced the mismatches. A 32-pixel CTU fixed the retained cloth, smooth and wrapped motion planes while keeping B-frames and interprediction. Disabling B-frames alone was insufficient. This is a compatibility choice for the tested build, not a compression innovation. Byte checks remain mandatory. The initial rejected study and diagnostic controls are preserved separately; current table values use the corrected source identity.
+The preserved byte-plane version-3 study used coding-tree units, the largest coding blocks, of at most 32 pixels (16 on the smallest grid). Its default nominal lossless configuration failed exactness on synthetic picture boundary tests and seven standalone fields; both the pinned and system decoders reproduced the mismatches. A 32-pixel CTU fixed the retained cloth, smooth and wrapped motion planes while keeping B-frames and interprediction. Disabling B-frames alone was insufficient. This is a compatibility choice for the tested build, not a compression innovation. Byte checks remain mandatory. The initial rejected study and diagnostic controls are preserved separately; current table values use the corrected source identity. The current shared pixel backend additionally verifies a wrapped gray8 boundary regression and uses CTU16 for new gray8/RGB8 streams. New byte-plane archives declare version-4 compatibility; version-3 archives still decode through their original profile, and native10/12 keep their CTU32 metadata. The geometry quantizers, exact anchors and row maps remain with the geometry adapters. Trusted FFmpeg identity is checked again before public results are returned.
 
 This is a trajectory adaptation inspired by PLAS plus video coding, rather than a reproduction of a complete Gaussian compressor. It handles XYZ only; Gaussian scales, rotations, opacity, appearance and rendered-quality evaluation remain outside this codec. The current format requires the trusted FFmpeg executable to match the SHA-256 recorded during encoding. Decoding needs no PLAS, Torch, original source arrays or GPU.
 
@@ -460,7 +466,30 @@ For indexed sequences, `frame --time 12.35` linearly interpolates adjacent canon
 <a id="evidence"></a>
 ## Read the measurements fairly
 
-### Three matched datasets
+### Current three-dataset refresh after contract cleanup
+
+The [latest source-bound R-D study](../benchmarks/unified-current/index.html) uses the same one GrowFields bake, six cloth fields and six DeformingThings4D fields, with the same 47 original input identities. Gaussian package experiments are outside this round. The current selectors are freshly encoded at five strict and eight coarse settings; retained reference geometry is separately decoded, given lossless identity framing if needed, and fully audited again. New byte-plane version-4 controls are freshly encoded at the original middle bound. Retained packets receive new adaptation/decode receipts and no inherited encoding-time measurement.
+
+Each cohort keeps its own exact source snapshot. A neutral disk-inventory helper and study supervision were refined after the selector study; numerical codec and selection sources stayed unchanged. The incomplete first coordinator run is preserved as a diagnostic and contributes no points. From the later retained batch, 660 individually successful mesh cases were independently closed with source, input, dependency and phase-witness checks before correcting an old GrowFields descriptor convention; the remaining 179 cases use a separate complete run. The original failed batch is never relabelled complete.
+
+| Dataset | Method | Complete MB | RMS (%D0) | Verified E (s) | New cold D (s) |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GrowFields | **★ Current selector** | 0.139 | 0.2626 | 10.27 | 0.414 |
+| GrowFields | PLAS + HEVC byte planes · v4 | 0.239 | 0.2824 | 4.77 | 0.362 |
+| Cloth | **★ Current selector** | 3.351 | 0.0285 | 25.66 | 1.613 |
+| Cloth | PLAS + HEVC byte planes · v4 | 4.758 | 0.0286 | 42.28 | 3.440 |
+| DeformingThings4D | **★ Current selector** | 2.360 | 0.0281 | 19.94 | 0.739 |
+| DeformingThings4D | PLAS + HEVC byte planes · v4 | 4.176 | 0.0277 | 35.53 | 2.805 |
+
+Matched maximum-error ceilings: GrowFields 0.5 source units; cloth and DT4D 0.0005 × D0. Each mesh row sums six complete fields; GrowFields is one complete bake. Actual RMS differs. MB is decimal complete archive storage. Verified E is a fresh one-run measurement including reconstruction and source acceptance. New cold D is one source-free decode call in a separate process, excluding interpreter startup and the subsequent original-source audit; it is not a historical replay median.
+
+The [unified RMS figure](assets/rd-unified-overview.svg) and [maximum-error figure](assets/rd-max-error-overview.svg) connect measured settings with straight segments. They draw no fitted curve or ideal-mixture interpolation and promise no intermediate archive. RMS pools observation-weighted normalized MSE, then takes its square root. Maximum error takes the worst per-field normalized Euclidean maximum. These are different objectives; source-relative tolerance, visibility and complete bytes remain explicit in the tables.
+
+The report retains MSE-, RMS- and maximum-error hull memberships as distinct calculations. Figure rings use linear RMS or maximum-error coordinates; the displayed axes are logarithmic, so the rings need not appear convex after that transform. Lossless video preserves the quantized geometry samples, rather than the original floating-point positions. Native8 exploratory points may exceed the earlier maximum-error caps even when their RMS is useful.
+
+The following tables and timing curves retain their original numerical and source identities. They describe those earlier cohorts; the current refresh is linked above.
+
+### Preserved matched datasets
 
 The preserved matched cohort compares twelve mesh policies on six complete cloth fields and six complete DeformingThings4D fields, at three common maximum-error ratios. GrowFields compares thirteen candidates on one complete bake with 236,045 observed positions and visibility/organ identity. Those inputs are development-known. The table below selects representative rows at the middle mesh ceiling and the GrowFields half-unit ceiling; it is generated from the original aggregate JSON, not newly measured.
 
@@ -701,9 +730,11 @@ Meaningful extension checks include decoder round trips after source-dtype casti
 <a id="resources"></a>
 ## Keep CPU, memory and failure behavior bounded
 
-An array-work estimate and a process limit solve different problems. `max_work_bytes` reserves declared numerical buffers, framing copies, output and bounded caches. Interpreter, JIT, native libraries and caller-owned arrays still consume process address space. Install hard limits before numerical imports; a Python deadline cannot interrupt an already running native call. A supervisor enforces whole-process-group wall deadlines.
+An array-work estimate and a process limit solve different problems. `max_work_bytes` reserves declared numerical buffers, framing copies, output and bounded caches. Interpreter, JIT, native libraries and caller-owned arrays still consume process address space. Install hard limits before numerical imports; a Python deadline cannot interrupt an already running native call. A supervisor enforces whole-process-group wall deadlines. The refreshed retained-packet study accounts for sealed outputs and the active phase/cache separately, with complete per-case disk reconciliation. This avoids repeatedly walking every earlier trial at each poll while preserving the declared disk and entry caps. Its coordinator has its own recorded CPU budget.
 
 Use one CPU/thread unless the application explicitly budgets more. Track batches and temporal blocks bound numerical work. Avoid a whole-field pairwise matrix, unbounded candidate catalogue or a cache that outlives its request. The sequence path reads bounded source windows; large-file and format limits still need preflight. More parallel workers can multiply memory and external child processes even when each worker is bounded.
+
+A study's declared child allowance is now propagated to the shared reference launcher. The effective host address-space limit is the minimum of the adapter policy, the trusted caller's scope-specific allowance and the ancestor hard cap. CPU author/video children and the explicitly selected CUDA helper have separate scopes; configuring a larger GPU-helper allowance cannot enlarge a CPU author allowance. The actual pre-exec kernel limits are recorded. Legacy protocol declarations remain unchanged, and their recorded actual-limit receipts are authoritative.
 
 Address space is not measured resident RAM. Parent, worker and an optional serial authored child have distinct ceilings; a maximum individual RSS is not their sum. On abnormal exit or timeout, final resource totals may be unknown. Preserve any earlier producer snapshots as partial diagnostics and leave final measurements null. A cap is not a measured peak, and a stopped process does not prove how much memory it would have needed.
 

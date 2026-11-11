@@ -84,6 +84,27 @@ class NativeHevcContracts(unittest.TestCase):
         self.assertGreater(details['diagnostic_complete_bytes'],0);self.assertFalse(details['audit_passed'])
         self.assertTrue(math.isfinite(details['rms_error']));self.assertGreater(details['max_error'],0.)
 
+    def test_changed_binary_blocks_success_and_tolerance_diagnostic_publication(self):
+        original=self.binary.read_bytes();decode=codec._decode
+        def mutate(*args,**kwargs):
+            record=decode(*args,**kwargs);self.binary.write_bytes(b'changed executable');return record
+        for epsilon in (.01,1e-320):
+            try:
+                with mock.patch.object(codec,'_decode',side_effect=mutate):
+                    with self.assertRaisesRegex(ValueError,'binary identity changed') as caught:
+                        self.encode(epsilon=epsilon)
+                self.assertNotIsInstance(caught.exception,codec.ToleranceExceeded)
+            finally:self.binary.write_bytes(original)
+
+    def test_changed_binary_blocks_decode_result(self):
+        blob,_=self.encode();original=self.binary.read_bytes();decode=codec._decode
+        def mutate(*args,**kwargs):
+            record=decode(*args,**kwargs);self.binary.write_bytes(b'changed executable');return record
+        try:
+            with mock.patch.object(codec,'_decode',side_effect=mutate):
+                with self.assertRaisesRegex(ValueError,'binary identity changed'):self.decode(blob)
+        finally:self.binary.write_bytes(original)
+
     def test_float64_mesh_keeps_topology_and_native10_is_an_explicit_control(self):
         X=np.nan_to_num(self.X).astype(np.float64);faces=np.array([[0,1,2],[3,4,5]],dtype=np.int64)
         blob,metrics=codec.encode(X,self.clock,None,.01,binary=self.binary,triangles=faces,ordering='plas-cpu',bit_depth=10)

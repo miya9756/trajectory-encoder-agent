@@ -14,6 +14,7 @@ import numpy as np
 from benchmarks import mdz_pipeline as pipeline
 from benchmarks import mdz_reference as mdz
 from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import mesh_topology_envelope,mesh_identity
 from trajectory_common.reference_encoding import DominatedPayload
 
 
@@ -47,13 +48,22 @@ class ExactSelectorDominance(unittest.TestCase):
             elif corrupt == 'faces': faces = faces[:, [0, 2, 1]].copy()
             elif corrupt == 'dtype': positions = positions.astype(np.float64)
             return MeshRecord(positions, clock, faces, {})
-        return types.SimpleNamespace(PROFILES=('affine','motion','morton-lattice'),
+        return types.SimpleNamespace(test_label=label,PROFILES=('affine','motion','morton-lattice'),
             _encode_payload=Mock(side_effect=build), _decode=Mock(side_effect=decode))
 
     def run_portfolio(self, codecs, **options):
-        options.setdefault('normal_diagnostics', False)
-        with patch.object(mdz, '_binary', return_value=(Path('/fake'), 'a'*64)), \
-                patch.object(pipeline.importlib, 'import_module', side_effect=lambda name:codecs[name]):
+        options.setdefault('normal_diagnostics',False)
+        framing=options.pop('test_framing',lambda blob,faces,**kwargs:blob)
+        def decode(blob,**kwargs):
+            codec=next(c for c in codecs.values() if blob.startswith(c.test_label.encode()))
+            return codec._decode(blob,Path('/fake'),'a'*64,kwargs['max_work_bytes'],None)
+        # These fixtures model byte costs and corruption, not real containers.
+        # The real finalizer still performs its independent exact source audit;
+        # actual registered transport formats have separate roundtrip coverage.
+        with patch.object(mdz,'_binary',return_value=(Path('/fake'),'a'*64)), \
+                patch.object(pipeline.importlib,'import_module',side_effect=lambda name:codecs[name]), \
+                patch.object(mesh_topology_envelope,'wrap',side_effect=framing), \
+                patch.object(mesh_topology_envelope,'decode_mesh',side_effect=decode):
             return pipeline.encode_candidate(self.X,self.clock,self.faces,.01,binary='/fake',**options)
 
     def full_portfolio(self, codecs, **options):
@@ -73,7 +83,7 @@ class ExactSelectorDominance(unittest.TestCase):
             if candidate['status']=='dominated':
                 self.assertIsNone(candidate['complete_bytes'])
                 self.assertFalse(candidate['audit_passed'])
-                self.assertEqual(candidate['bound_scope'],'complete-candidate-packet')
+                self.assertEqual(candidate['bound_scope'],'complete-transported-candidate-lower-bound')
                 self.assertEqual(candidate['byte_limit'],candidate['accepted_incumbent_bytes'])
                 self.assertGreaterEqual(candidate['lower_bound'],candidate['byte_limit'])
                 self.assertNotIn('metrics',candidate)
@@ -85,6 +95,33 @@ class ExactSelectorDominance(unittest.TestCase):
         self.assertEqual(blob,b'd'*20)
         self.assertEqual(row['selected_label'],'MDZ')
         self.assertEqual(row['candidates'][1]['status'],'dominated')
+        self.assertEqual(codecs[MODULES[1]]._decode.call_count,0)
+
+    def test_complete_transported_bytes_can_reverse_inner_payload_ranking(self):
+        self.faces=self.faces.astype('<i4')
+        codecs={MODULES[0]:self.codec('d',50),MODULES[1]:self.codec('m',60)}
+        def frame(blob,faces,**options):
+            target=110 if blob.startswith(b'd') else 80
+            return blob if len(blob)==target else blob+b'F'*(target-len(blob))
+        blob,row=self.run_portfolio(codecs,model_profile='affine',test_framing=frame)
+        self.assertEqual(row['selected_label'],'model')
+        self.assertEqual(len(blob),80)
+        self.assertEqual([r['complete_bytes'] for r in row['candidates']],[110,80])
+        self.assertEqual([r['metrics']['inner_bytes'] for r in row['candidates']],[50,60])
+        self.assertEqual(self.calls[1][1],110)
+
+    def test_complete_identity_framing_is_charged_before_dominance_audit(self):
+        self.faces=self.faces.astype('<i4')
+        codecs={MODULES[0]:self.codec('d',50),MODULES[1]:self.codec('m',40)}
+        def frame(blob,faces,**options):
+            target=110 if blob.startswith(b'd') else 120
+            return blob if len(blob)==target else blob+b'F'*(target-len(blob))
+        blob,row=self.run_portfolio(codecs,model_profile='affine',test_framing=frame)
+        self.assertEqual(row['selected_label'],'MDZ')
+        self.assertEqual(len(blob),110)
+        self.assertEqual(row['candidates'][1]['status'],'dominated')
+        self.assertEqual(row['candidates'][1]['lower_bound'],120)
+        self.assertEqual(row['candidates'][1]['accepted_incumbent_bytes'],110)
         self.assertEqual(codecs[MODULES[1]]._decode.call_count,0)
 
     def test_smallest_unverified_packet_cannot_block_later_valid_winner(self):
@@ -139,7 +176,7 @@ class ExactSelectorDominance(unittest.TestCase):
         self.assertEqual(len(blob),24)
         self.assertEqual(len(attempts),2)
         self.assertLess(attempts[0][0],64<<20)
-        self.assertEqual(attempts[1][0],64<<20)
+        self.assertEqual(attempts[1][0],(64<<20)-row['source_identity_snapshot_bytes'])
         self.assertLessEqual(attempts[1][1],attempts[0][1])
         self.assertEqual(row['execution_counters']['cache_reservation_fallbacks'],1)
         self.assertEqual([a['status'] for a in row['candidates'][0]['attempts']],['failed','pass'])
@@ -147,7 +184,7 @@ class ExactSelectorDominance(unittest.TestCase):
     def test_native_witness_must_pass_audit_before_its_size_bounds_builders(self):
         codecs={MODULES[0]:self.codec('d',100,bound=30)}
         checked=dict(complete_bytes=8,audit_passed=True,full_coverage=True,max_error=0.,rms_error=0.)
-        with patch.object(pipeline,'_kind',return_value='fixed-topology-mesh'), \
+        with patch.object(pipeline,'_metadata',return_value={'kind':'fixed-topology-mesh'}), \
                 patch.object(pipeline,'_audit',return_value=checked) as audited:
             blob,row=self.run_portfolio(codecs,native_witness=bytes(8))
         audited.assert_called_once()
@@ -160,7 +197,7 @@ class ExactSelectorDominance(unittest.TestCase):
         with patch.object(pipeline,'_audit',return_value=dict(normal_p95_degrees=0.)) as final:
             blob,row=self.run_portfolio(codecs,model_profile='affine',normal_diagnostics=True)
         final.assert_called_once()
-        self.assertEqual(final.call_args.args[7],(256<<20)-len(blob))
+        self.assertEqual(final.call_args.args[7],(256<<20)-row['source_identity_snapshot_bytes']-len(blob))
         self.assertTrue(row['normal_diagnostics_performed'])
         self.assertEqual(row['execution_counters']['source_position_audits'],1)
 

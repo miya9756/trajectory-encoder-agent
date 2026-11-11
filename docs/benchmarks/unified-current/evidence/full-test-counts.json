@@ -1,0 +1,9 @@
+{
+  "modules": 145,
+  "tests": 1233,
+  "skipped": 9,
+  "passed": 1224,
+  "failed_modules": 0,
+  "suite_log_sha256": "77628ea9bf26c2630138f6829831369fbc0c7fa94e91d7f88eadbef17442ca4b",
+  "scope": "Full isolated suite v4,145 modules; v3 failed-fixture log preserved separately"
+}

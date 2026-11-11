@@ -40,24 +40,8 @@ class SelectionFailure(ValueError):
 
 
 def _source_fingerprints():
-    from trajectory_codec import api
-    files = [('trajectory_agent/selection.py', Path(__file__).resolve())]
-    codec_files = sorted(Path(api.__file__).resolve().parent.glob('*.py'))
-    if len(codec_files) > 64:
-        raise ValueError('codec source inventory exceeds fingerprint limit')
-    files += [('trajectory_codec/' + p.name, p) for p in codec_files]
-    from trajectory_common import contracts
-    common_files=sorted(Path(contracts.__file__).resolve().parent.glob('*.py'))
-    if len(common_files)>32:raise ValueError('common source inventory exceeds fingerprint limit')
-    files += [('trajectory_common/'+p.name,p) for p in common_files]
-    result, total = {}, 0
-    for name, path in files:
-        size = path.stat().st_size
-        total += size
-        if size > 2 << 20 or total > 16 << 20:
-            raise ValueError('local source bytes exceed fingerprint limit')
-        result[name] = hashlib.sha256(path.read_bytes()).hexdigest()
-    return result
+    from trajectory_common.source_inventory import source_fingerprints
+    return source_fingerprints(Path(__file__).resolve().parents[1])
 
 
 def _integer(value, name, low, high):

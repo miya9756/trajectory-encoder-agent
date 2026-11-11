@@ -12,8 +12,7 @@ import sys
 import time
 from types import SimpleNamespace
 
-from benchmarks.hevc_native8_worker import (source_arrays,record_hash,audit as _legacy_audit,
-                                           imported_sources as _shared_imported_sources)
+from benchmarks.field_audit import source_arrays,record_hash,full_audit,initial_diagonal
 
 
 def no_gpu_encoder_dependencies():
@@ -27,18 +26,8 @@ def no_gpu_encoder_dependencies():
 
 def audit(values,record,case,epsilon):
     """The declared coarse ceiling is primary; old ceilings remain context only."""
-    if case['record_scope']=='observed':
-        # Registered author decoders use their own observed-record dataclass.
-        # The shared structural contract, not one concrete class, defines exact
-        # dtype/clock/mask/identity and observed-position acceptance.
-        if getattr(record,'triangles',None) is not None:raise ValueError('Observed record invented topology')
-        from trajectory_agent.observed import audit_record
-        quality=audit_record(values['positions'],values['times'],values['valid'],record,epsilon,
-            track_ids=values['track_ids'],organ_labels=values['organ_labels'])
-        old_epsilon=case['original_max_error_ceiling'];old_pass=quality['max_error']<=old_epsilon
-    else:
-        quality=_legacy_audit(values,record,case,epsilon)
-        old_epsilon=quality.pop('reference_epsilon');old_pass=quality.pop('reference_pass')
+    quality=full_audit(values,record,case,epsilon)
+    old_epsilon=case['original_max_error_ceiling'];old_pass=quality['max_error']<=old_epsilon
     quality.pop('exploration_epsilon',None)
     quality.update(epsilon=epsilon,acceptance_epsilon=epsilon,reference_epsilon=epsilon,
         reference_pass=quality['audit_passed'] and quality['max_error']<=epsilon,
@@ -48,45 +37,30 @@ def audit(values,record,case,epsilon):
 
 def imported_sources(root,protocol):
     """Include both shared helper modules and this fixed coarse harness."""
-    from benchmarks.hevc_coarse_study import sha
-    found=_shared_imported_sources(root,protocol)
-    for name in ('benchmarks.hevc_coarse_study','benchmarks.hevc_coarse_worker','__main__'):
-        module=sys.modules.get(name);filename=getattr(module,'__file__',None)
-        if filename is None:continue
-        path=Path(filename).resolve()
-        if name=='__main__' and path!=root/'benchmarks/hevc_coarse_worker.py':continue
-        if not path.is_relative_to(root):raise ValueError('Coarse harness import escaped snapshot')
-        relative=path.relative_to(root).as_posix()
-        if relative not in protocol['source_sha256'] or sha(path)!=protocol['source_sha256'][relative]:
-            raise ValueError('Coarse harness source identity differs')
-        found[name]=relative
-    return found
+    from trajectory_common.source_inventory import imported_source_receipt, PRODUCT_PACKAGES
+    names=('benchmarks.field_audit','benchmarks.hevc_coarse_study','benchmarks.hevc_coarse_worker')
+    main=sys.modules.get('__main__');filename=getattr(main,'__file__',None)
+    if filename is not None and Path(filename).resolve()==root/'benchmarks/hevc_coarse_worker.py':
+        names+=('__main__',)
+    return imported_source_receipt(root,protocol['source_sha256'],prefixes=PRODUCT_PACKAGES,modules=names)
 
 
 def normalize(values,case):
-    import numpy as np
-    initial=values['positions'][values['valid'][:,0],0].astype(np.float64)
-    diagonal=float(np.linalg.norm(initial.max(axis=0)-initial.min(axis=0)))
-    if not math.isclose(diagonal,case['initial_bbox_diagonal'],rel_tol=2e-15,abs_tol=0):
-        raise ValueError('Original frame0 normalizer changed')
-    return diagonal
+    return initial_diagonal(values,case)
 
 
 def encode_mesh(values,epsilon,*,binary,max_work_bytes,wall_seconds):
-    """Keep the shipped numerical winner and preserve source topology dtype."""
+    """Use the public selector's already-complete, exact-identity packet."""
     from benchmarks.hevc_coarse_study import MESH_OPTIONS
     from trajectory_codec.reference_mdz_pipeline import encode_candidate
-    from trajectory_codec.mesh_dtype_envelope import wrap
-    inner,metrics=encode_candidate(values['positions'],values['times'],values['triangles'],epsilon,
+    blob,metrics=encode_candidate(values['positions'],values['times'],values['triangles'],epsilon,
         binary=binary,max_work_bytes=max_work_bytes,wall_seconds=wall_seconds,**MESH_OPTIONS)
-    blob=wrap(inner,values['triangles'],max_work_bytes=max_work_bytes)
-    framing=dict(inner_bytes=len(inner),complete_bytes=len(blob),overhead_bytes=len(blob)-len(inner),
-                 source_dtype=values['triangles'].dtype.str)
-    metrics=dict(metrics,inner_metrics=metrics,inner_selector_complete_bytes=len(inner),complete_bytes=len(blob),
-                 topology_dtype_framing=framing,
-                 numerical_selection_scope='Unchanged shipped selector winner before counted identity framing')
-    return blob,metrics,dict(inner_selector_bytes=len(inner),topology_dtype_framing_bytes=len(blob)-len(inner),
-        source_topology_dtype=values['triangles'].dtype.str)
+    if metrics.get('complete_bytes')!=len(blob) or metrics.get('source_topology_dtype')!=values['triangles'].dtype.str:
+        raise ValueError('Public selector returned incomplete bytes or a different source topology dtype')
+    return blob,metrics,dict(public_selector_bytes=len(blob),
+        topology_identity_bytes=metrics.get('topology_identity_bytes',0),
+        source_topology_dtype=values['triangles'].dtype.str,
+        framing_scope='Product complete transported packet before winner selection; no benchmark-only wrapping')
 
 
 def phase(request_path):

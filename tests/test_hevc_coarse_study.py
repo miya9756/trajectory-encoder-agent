@@ -85,8 +85,8 @@ class CoarseProtocol(unittest.TestCase):
         from benchmarks.hevc_coarse_worker import audit
         old=dict(audit_passed=True,full_coverage=True,max_error=.01,reference_epsilon=.001,
                  reference_pass=False,exploration_epsilon=.02)
-        with mock.patch('benchmarks.hevc_coarse_worker._legacy_audit',return_value=old):
-            q=audit(None,None,dict(record_scope='mesh'),.02)
+        with mock.patch('benchmarks.hevc_coarse_worker.full_audit',return_value=old):
+            q=audit(None,None,dict(record_scope='mesh',original_max_error_ceiling=.001),.02)
         self.assertEqual(q['reference_epsilon'],.02);self.assertTrue(q['reference_pass'])
         self.assertEqual(q['acceptance_epsilon'],.02);self.assertNotIn('exploration_epsilon',q)
         self.assertEqual(q['old_cap_epsilon'],.001);self.assertFalse(q['old_cap_pass'])
@@ -109,22 +109,21 @@ class CoarseProtocol(unittest.TestCase):
         self.assertAlmostEqual(normalize(values,dict(initial_bbox_diagonal=math.sqrt(2))),math.sqrt(2))
         with self.assertRaises(ValueError):normalize(values,dict(initial_bbox_diagonal=1.))
 
-    def test_mesh_worker_wraps_original_signed_topology_and_counts_framing(self):
+    def test_mesh_worker_uses_complete_public_packet_without_benchmark_wrap(self):
         import numpy as np
         from benchmarks.hevc_coarse_worker import encode_mesh
         faces=np.array([[0,1,2]],np.int32)
         values=dict(positions=np.zeros((3,20,3),np.float32),times=np.arange(20,dtype=np.float64),triangles=faces)
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.encode_candidate',return_value=(b'inner',{'selected':'MDZ'})) as encode:
-            with mock.patch('trajectory_codec.mesh_dtype_envelope.wrap',return_value=b'wrapped-inner') as wrap:
-                blob,metrics,framing=encode_mesh(values,.01,binary='/trusted/mdz',max_work_bytes=256<<20,wall_seconds=88.)
-        self.assertEqual(blob,b'wrapped-inner');self.assertEqual(metrics['selected'],'MDZ')
-        self.assertIs(wrap.call_args.args[1],faces)
+        metrics=dict(selected='MDZ',complete_bytes=13,source_topology_dtype='<i4',inner_bytes=5,topology_identity_bytes=8)
+        with mock.patch('trajectory_codec.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',metrics)) as encode:
+            with mock.patch('trajectory_codec.mesh_dtype_envelope.wrap',side_effect=AssertionError('Benchmark must not wrap product packets')):
+                blob,row,framing=encode_mesh(values,.01,binary='/trusted/mdz',max_work_bytes=256<<20,wall_seconds=88.)
+        self.assertEqual(blob,b'public-packet');self.assertIs(row,metrics)
+        self.assertIs(encode.call_args.args[2],faces)
         self.assertEqual(framing['source_topology_dtype'],'<i4')
-        self.assertEqual(framing['inner_selector_bytes'],5);self.assertEqual(framing['topology_dtype_framing_bytes'],8)
-        self.assertEqual(metrics['complete_bytes'],13)
-        self.assertEqual(metrics['topology_dtype_framing']['inner_bytes'],5)
-        self.assertEqual(metrics['topology_dtype_framing']['overhead_bytes'],8)
-        for key,value in study.MESH_OPTIONS.items():self.assertEqual(encode.call_args.kwargs[key],value)
+        self.assertEqual(framing['public_selector_bytes'],13);self.assertEqual(framing['topology_identity_bytes'],8)
+        with mock.patch('trajectory_codec.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',dict(metrics,complete_bytes=5))):
+            with self.assertRaises(ValueError):encode_mesh(values,.01,binary='/trusted/mdz',max_work_bytes=256<<20,wall_seconds=88.)
 
 
 if __name__=='__main__':unittest.main()

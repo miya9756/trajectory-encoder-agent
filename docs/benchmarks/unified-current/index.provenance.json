@@ -1,0 +1,37 @@
+{
+  "aggregate_sha256": "463f04effe2d8a6b6d986bd55aedf8876050da5b8da8040e9b95cb28ca4315be",
+  "complete_cases": 1021,
+  "complete_points": 201,
+  "links": {
+    "cookbook": "../../cookbook/report.html",
+    "evidence_bundle": "evidence/metadata-evidence.zip",
+    "evidence_manifest": "evidence/manifest.json",
+    "figures": "assets",
+    "historical": "../../cookbook/report.html#evidence",
+    "points": "points.csv",
+    "postprocessing": "evidence/postprocessing-source.zip",
+    "publication_manifest": "publication-manifest.json",
+    "reproduction": "evidence/local-reproduction.json",
+    "summary": "summary.json"
+  },
+  "metadata_only": true,
+  "producer_sha256": "4af899b327a6e67b172ed1d4a26fd478dffc1de27d4e0c325fe9cb187ae95229",
+  "protocols_sha256": {
+    "byteplanes": "b586ad16dd78ea87fb4805488bc989edba92f93f733d032dbfec183298c659e1",
+    "retained-prefix": "389b35335d18305fed10800fbc48b187067d7fccc01b2941f292211b7dba7c23",
+    "retained-tail": "a6f24e06b55f46e7a8db77e5435f4551c94ae145477a209d10c7a66e7969ab10",
+    "selector": "aae43204dd666b9f88f7ba5b8228bc47d2a7508251407cfe1acb24af85a28aad"
+  },
+  "report_sha256": "be1f910cfe49fb8c673991825b7e81b238c2b40fb18dbb1a8cb3233b78ae4d94",
+  "retained_prefix_closure": {
+    "original_batch_status": "failed",
+    "original_passed_cases": 660,
+    "original_recorded_cases": 662,
+    "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/retained-prefix-closure.json",
+    "prefix_cases": 660,
+    "sha256": "c497d78857a8aa1bc3aa7e7cf0bcfea7a6bbba7443b03ce33c209a0c2a206682"
+  },
+  "schema": 1,
+  "scorecard_sha256": "c70cb93e61027311352086471554f302a155a1a2b41bd528638dc9143899434c",
+  "source_arrays_loaded": false
+}

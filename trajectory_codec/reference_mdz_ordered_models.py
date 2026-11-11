@@ -90,6 +90,11 @@ def _decode(blob,binary,digest,max_work_bytes,budget,*,source_live_bytes=0):
 
 
 def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    metadata=container.packet_info(blob)['metadata']
+    if isinstance(metadata,dict) and metadata.get('kind')==topology_transport.KIND:
+        return topology_transport.decode_archive(blob,binary=binary,max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,allowed_inner_kinds=('mdz-ordered-shared-model-reference',))
     budget=mdz._Budget(wall_seconds); binary,digest=mdz._binary(binary)
     return _decode(blob,binary,digest,model._work(max_work_bytes),budget)
 
@@ -156,19 +161,27 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
                      max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage="legacy",
                      normal_diagnostics=True,_context=None):
     """Accept only after a complete fresh decode in the original vertex domain."""
-    from trajectory_common.reference_encoding import EncodingWork,accept,boolean
+    from trajectory_common.reference_encoding import EncodingWork,boolean
     boolean(normal_diagnostics,'normal_diagnostics')
     budget=mdz._Budget(wall_seconds);work=model._work(max_work_bytes)
+    from trajectory_codec import mesh_identity
+    original_faces=mesh_identity.capture_faces(triangles, X.shape[0] if getattr(X,'ndim',0)==3 else 0,
+        max_work_bytes=work)
+    clock,canonical_faces,*_=mdz._inputs(X,times,original_faces,epsilon,work)
+    payload_work=work-original_faces.nbytes-canonical_faces.nbytes-clock.nbytes
+    if payload_work<1<<20:raise MemoryError('Original topology snapshot exhausts public mesh workspace')
     context=_context or EncodingWork((0,0,0),0,work)
     before=context.snapshot()
-    blob,metrics=_encode_payload(X,times,triangles,epsilon,binary=binary,profile=profile,
-        author_commit=author_commit,max_work_bytes=work,wall_seconds=budget.remaining()[0],
+    blob,metrics=_encode_payload(X,clock,canonical_faces,epsilon,binary=binary,profile=profile,
+        author_commit=author_commit,max_work_bytes=payload_work,wall_seconds=budget.remaining()[0],
         model_storage=model_storage,_context=context)
     binary,digest=mdz._binary(binary)
-    metrics=accept(X,times,triangles,epsilon,blob,metrics,
-        lambda packet:_decode(packet,binary,digest,work,budget,source_live_bytes=X.nbytes),
-        max_work_bytes=work,budget=budget,context=context,normal_diagnostics=normal_diagnostics,
-        error_message='Morton/lattice fresh original-order Euclidean audit failed')
-    metrics.update(execution_counters=context.delta(before),
+    left,cpu=budget.remaining()
+    blob,metrics=mesh_identity.finalize(blob,X,clock,original_faces,epsilon,binary=binary,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu),
+        normal_diagnostics=normal_diagnostics,metrics=metrics,audit_counter=context.increment)
+    budget.remaining()
+    metrics.update(raw_geometry_bytes=int(X.nbytes+clock.nbytes+original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),execution_counters=context.delta(before),
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
     return blob,metrics

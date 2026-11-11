@@ -668,15 +668,19 @@ def pack_mesh(field_blob, triangles, *, max_work_bytes=MAX_WORK_BYTES):
     """Product-owned identical topology wrapper for all grouped temporal arms."""
     budget = _budget(max_work_bytes)
     _, _, shape, dtype, _ = _field_meta(field_blob)
+    from .mesh_identity import capture_faces
+    original_faces = capture_faces(triangles, shape[0], max_work_bytes=budget)
     from .mesh_archive import _triangles
     faces = _triangles(triangles, shape[0], budget)
     if 5*len(field_blob)+8*faces.nbytes+(2<<20) > budget:
         raise MemoryError('Grouped temporal mesh framing exceeds workspace')
     topology = container.pack({'triangles':faces}, dict(schema=1, vertices=shape[0]), compression='zstd', level=3)
-    return container.pack(dict(topology=np.frombuffer(topology, np.uint8),
+    blob = container.pack(dict(topology=np.frombuffer(topology, np.uint8),
         trajectories=np.frombuffer(field_blob, np.uint8)),
         dict(schema=1, kind=MESH_KIND, shape=list(shape), dtype=dtype.str,
              full_coverage=True, topology='lossless-original-vertex-indices'), compression='none')
+    from .mesh_topology_envelope import wrap
+    return wrap(blob, original_faces, max_work_bytes=budget)
 
 
 def decode_mesh(blob, *, max_work_bytes=MAX_WORK_BYTES, threads=1):
@@ -687,6 +691,10 @@ def decode_mesh(blob, *, max_work_bytes=MAX_WORK_BYTES, threads=1):
         raise ValueError('Need a bounded grouped temporal mesh archive')
     info = _info(blob)
     meta = info['metadata']
+    if isinstance(meta, dict) and meta.get('kind') == 'mesh-topology-dtype-envelope-v1':
+        from .mesh_topology_envelope import decode_archive
+        return decode_archive(blob, max_work_bytes=budget, threads=1,
+                              allowed_inner_kinds=(MESH_KIND,))
     if (not isinstance(meta, dict) or meta.get('schema') != 1 or meta.get('kind') != MESH_KIND or
             meta.get('full_coverage') is not True or meta.get('topology') != 'lossless-original-vertex-indices' or
             not isinstance(meta.get('dtype'), str)):

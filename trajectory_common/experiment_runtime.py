@@ -38,6 +38,9 @@ def dump(path,value):
 
 def install_limits(worker=False, *, limits=None, parent_cpu_seconds=180):
     p=DEFAULT_LIMITS if limits is None else limits
+    from trajectory_common.reference_runtime import configure_reference_child_limits
+    configure_reference_child_limits(p['author_child_address_space_bytes'],
+        gpu_helper_bytes=p.get('gpu_helper_hard_address_space_bytes'))
     os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
     # A supervisor must retain enough hard-limit headroom for an explicitly
     # configured larger child. Its own soft cap remains small. Existing callers

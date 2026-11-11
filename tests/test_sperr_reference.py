@@ -14,7 +14,7 @@ class ReferenceContracts(unittest.TestCase):
         self.clock=np.array([0.,.03,.12,.23,.5,.7,1.],np.float64)
         seed=np.array([[0,0,0],[.2,0,0],[0,.3,0],[.2,.3,.1]],np.float32)
         self.X=(seed[:,None,:]+np.arange(7)[None,:,None]*np.array([.02,.03,.04])[None,None,:]).astype(np.float32)
-        self.faces=np.array([[0,1,2],[1,3,2]],np.int32);self.commands=[]
+        self.faces=np.array([[0,1,2],[1,3,2]],np.uint32);self.commands=[]
 
     def fake_run(self,command,directory,budget,file_limit):
         self.commands.append(command)

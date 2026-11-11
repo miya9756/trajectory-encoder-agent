@@ -77,6 +77,10 @@ class ReferenceOwnershipContracts(unittest.TestCase):
             metadata = dict(kind=route.kind)
             if route.kind == 'observed-author-reference':
                 metadata['method'] = 'hrtc'
+            if route.kind == 'mesh-topology-dtype-envelope-v1':
+                # This route requires an admitted inner mesh identity. HRTC
+                # retains the descriptor's archive-only scope in this loop.
+                metadata['inner_kind'] = 'hrtc-mesh-reference'
             for scope, accepted in [('archive', True), ('mdz-portfolio', route.mdz_portfolio),
                                     ('mesh-sequence-block', route.sequence_block)]:
                 with self.subTest(kind=route.kind, scope=scope):
@@ -85,7 +89,12 @@ class ReferenceOwnershipContracts(unittest.TestCase):
                     else:
                         with self.assertRaises(ValueError):
                             registry.decoder_route(metadata, scope=scope)
-        for metadata in (dict(kind='untrusted.module'), dict(kind=[]), dict(kind='observed-author-reference', method='os')):
+        for metadata in (dict(kind='untrusted.module'), dict(kind=[]),
+                         dict(kind='observed-author-reference', method='os'),
+                         dict(kind='mesh-topology-dtype-envelope-v1'),
+                         dict(kind='mesh-topology-dtype-envelope-v1', inner_kind='untrusted.module'),
+                         dict(kind='mesh-topology-dtype-envelope-v1', inner_kind='observed-native'),
+                         dict(kind='mesh-topology-dtype-envelope-v1', inner_kind='mesh-topology-dtype-envelope-v1')):
             with self.assertRaises(ValueError):
                 registry.decoder_route(metadata)
 

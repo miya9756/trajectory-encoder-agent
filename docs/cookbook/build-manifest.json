@@ -181,9 +181,14 @@
       "title": "Read the measurements fairly"
     },
     {
-      "anchor": "three-matched-datasets",
+      "anchor": "current-three-dataset-refresh-after-contract-cleanup",
       "level": 3,
-      "title": "Three matched datasets"
+      "title": "Current three-dataset refresh after contract cleanup"
+    },
+    {
+      "anchor": "preserved-matched-datasets",
+      "level": 3,
+      "title": "Preserved matched datasets"
     },
     {
       "anchor": "rate-versus-actual-distortion",
@@ -3809,27 +3814,31 @@
     "docs/benchmarks/rate-time/summary.json": "6a8170982ea23bc2a903f013afe29962b8661b960a0955fe2bcf31186c96801b",
     "docs/benchmarks/rd-three/summary.json": "51548aeeab2cd48291f3dcedb8b670729b5c128d3e88bc62236ac57f21c7a062",
     "docs/benchmarks/shared-temporal-knots/summary.json": "0eb9f3c021fb27e0e5417111801cbfd0db8f768fc8245d5f7546d951f613086c",
+    "docs/cookbook/assets/architecture-overview.svg": "aaa299890268232a690f8cf48213248e04ad1adc80adb71a3f4669c3732957c8",
     "docs/cookbook/assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
     "docs/cookbook/assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
+    "docs/cookbook/assets/rd-max-error-overview.svg": "8b407f41ed3f6397f2c9df7cb8aeaac16377825c8fef19b99edae9c66829c96e",
+    "docs/cookbook/assets/rd-unified-overview.svg": "cfb82ee9166d7c11fea5c58bebfaa930002a6f3bce4da00d93055e624fa75354",
     "docs/cookbook/assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
     "docs/cookbook/assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
     "docs/cookbook/assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "dd69442f4a9ae40038245019ef371ca67a62c2740ba498b4d0585838a8e32ae2",
+    "docs/cookbook/report.md": "a8bbc4d25f96eefd5820eac0a7640bbd11677087a7a2923f933fc27774ecc848",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "10fe8ddb2dc100a3c3a4b3008cd40587c18b213255d40827b9afdb309a4e5d57",
     "scripts/build_cookbook.py": "dadfd188163dc6682dc56823c734f00814da1f7a09c2599f8504ed800770e9b7"
   },
   "latex": {
     "overfull_boxes": [],
-    "pages": 29,
+    "pages": 30,
     "passes": 2,
     "requested": true
   },
   "local_and_external_links": [
     "../evidence.md",
+    "assets/architecture-overview.svg",
     "#ref-mdz",
     "#ref-hrtc",
     "#ref-spop",
@@ -3839,6 +3848,9 @@
     "../benchmarks/observed-field/metadata-evidence.zip",
     "../../benchmarks/reference_drivers/README.md",
     "../demos/cloth/mdz-hybrids/attribution.md",
+    "../benchmarks/unified-current/index.html",
+    "assets/rd-unified-overview.svg",
+    "assets/rd-max-error-overview.svg",
     "../benchmarks/rate-time/points.csv",
     "../benchmarks/rate-time/summary.json",
     "../benchmarks/rate-time/metadata-evidence.zip",
@@ -3885,6 +3897,7 @@
   "numerical_fits": 0,
   "original_arrays_loaded": 0,
   "outputs": {
+    "assets/architecture-overview.svg": "aaa299890268232a690f8cf48213248e04ad1adc80adb71a3f4669c3732957c8",
     "assets/contract.pdf": "785b3ebdf4af9fdb46feb67e943ba1281230e82feed68a9c0ff8735ec7d16190",
     "assets/contract.svg": "2241be8d8aadb3b37f1af986907ad591806a0b4325cb9480de619365df432ee2",
     "assets/hevc-crf-diagnostic.pdf": "6fe6747060dfd5b57e9b58f5667c756c61f420d5e7d8fab2ec97e90c3f28cf44",
@@ -3907,18 +3920,20 @@
     "assets/rate-encoding-overview.pdf": "bb644c492b740e044261ecb750b81a392495cc4ff6658f8de0c36659648170c3",
     "assets/rate-encoding-overview.png": "fcdc64356100542d94ef9082a4c46b0adea28f2e5cc0255fed2d2dbfa06f87a6",
     "assets/rate-encoding-overview.svg": "645cc738f0c1710106fc6fdfbd20f737d8b8e60ce1bfeb8139024586efe03088",
+    "assets/rd-max-error-overview.svg": "8b407f41ed3f6397f2c9df7cb8aeaac16377825c8fef19b99edae9c66829c96e",
     "assets/rd-overview.pdf": "d396669333de3096bec68e5f04915343d7c39b40091a278f7546fd2cd1682a40",
     "assets/rd-overview.png": "fd3e17b2104946b294ccf06fe5c25671e7130ffda578957668c48a14612cec15",
     "assets/rd-overview.svg": "c37d4501679cf0a34505206b19e7ade64ae22588ea077ba80c37fee083c40e80",
+    "assets/rd-unified-overview.svg": "cfb82ee9166d7c11fea5c58bebfaa930002a6f3bce4da00d93055e624fa75354",
     "assets/selection.pdf": "b31d05c4ae701d20109959ddf8185a8f1eb79c02d849f741969e4b918107cdbc",
     "assets/selection.svg": "8d0a82bf68ce074267b6ad7600762424a764a7a145611c840ade39c473217a0e",
     "assets/shared-motion.pdf": "da26591f43f9d6d91ee920295f2832a7c5643ba9ef70d809d070ab0392443388",
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "04440d1ecf140283b5be5138facedb0f36fce31ddc31fe0c09c8b108cd00cd33",
-    "report.pdf": "d661945c54ba085664897cad56749f80748be369b947e3f14c9234f5f3ab7504",
-    "report.tex": "35c5a340de4caf48934d75cec9382441c0376123f1c478183436436e6244f3c7"
+    "report.html": "83dae29c2198e2a937587ba779cf62d024f3c8085382a2e10bf23619a24138f1",
+    "report.pdf": "c5b221def014a844e45dc82e446f0fdbfd07be98d7ef85c2ccbf6efe279528dd",
+    "report.tex": "030c878f9d5466793d4cae7b8c3534e0fb31ead1681ec79d6db8193f5439ce46"
   },
   "rate_decoding_point_counts": {
     "cloth/hrtc": 5,

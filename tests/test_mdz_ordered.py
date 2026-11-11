@@ -101,7 +101,7 @@ class OrderedMdzContracts(unittest.TestCase):
             d=original(*args,**kwargs)
             return MeshRecord(d.positions+.01,d.times,d.triangles,d.metadata)
         with patch.object(ref,"_decode",side_effect=shifted):
-            with self.assertRaisesRegex(ValueError,"original-order Euclidean"):
+            with self.assertRaisesRegex(ValueError,"source Euclidean error"):
                 self.encode()
 
     def test_author_failure_and_outer_deadline_propagate_without_fallback(self):

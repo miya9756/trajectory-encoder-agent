@@ -251,7 +251,7 @@ class MdzModelContracts(unittest.TestCase):
             d = original(*args, **kwargs)
             return MeshRecord(d.positions + .02, d.times, d.triangles, d.metadata)
         with mock.patch.object(ref.mdz, "decode_archive", side_effect=shifted):
-            with self.assertRaisesRegex(ValueError, "fresh Euclidean error"):
+            with self.assertRaisesRegex(ValueError, "source Euclidean error"):
                 self.encode()
 
     def test_float32_residual_rounding_requires_final_original_source_audit(self):
@@ -271,7 +271,7 @@ class MdzModelContracts(unittest.TestCase):
         # fraction is not a proof; the outer original-X audit must reject it.
         with mock.patch.object(ref, "_fit_model", side_effect=cancellation_model), \
                 mock.patch.object(ref.mdz, "_encode_payload", side_effect=checked_inner):
-            with self.assertRaisesRegex(ValueError, "fresh Euclidean error"):
+            with self.assertRaisesRegex(ValueError, "source Euclidean error"):
                 self.encode("translation")
         self.assertEqual(inner_errors, [(False,"unverified-payload",None)])
 

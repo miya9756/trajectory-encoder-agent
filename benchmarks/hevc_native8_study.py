@@ -8,16 +8,12 @@ from __future__ import annotations
 import argparse
 import copy
 import fcntl
-import hashlib
-import importlib.metadata
 import json
 import math
 import os
 from pathlib import Path
-import platform
 import resource
 import shutil
-import stat
 import sys
 import time
 import zipfile
@@ -25,8 +21,12 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 CRFS = (None, 0, 8, 16, 24, 32)
 LAYOUTS = ('gray', 'rgb')
-THREADS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS',
-           'NUMEXPR_NUM_THREADS', 'OMP_THREAD_LIMIT', 'BLIS_NUM_THREADS')
+from trajectory_common.study_runtime import (sha, load, dump, pin, verify_files, disk_bytes,
+    environment, THREADS, MAX_JSON, verify_study_binding)
+from trajectory_common.source_inventory import source_paths
+
+SOURCE_OPTIONS = dict(files=('benchmarks/__init__.py', 'benchmarks/hevc_native8_study.py',
+    'benchmarks/hevc_native8_worker.py','benchmarks/field_audit.py'), asset_directories=('LICENSES',))
 LIMITS = dict(one_cpu=True, parent_soft_address_space_bytes=256 << 20,
     parent_hard_address_space_bytes=8 << 30, worker_soft_address_space_bytes=768 << 20,
     worker_hard_address_space_bytes=8 << 30, author_child_address_space_bytes=768 << 20,
@@ -34,40 +34,6 @@ LIMITS = dict(one_cpu=True, parent_soft_address_space_bytes=256 << 20,
     max_work_bytes=256 << 20, trial_cpu_upper_bound_seconds=180, trial_wall_seconds=180,
     case_wall_seconds=180, study_wall_seconds=3600, study_disk_cap_bytes=2 << 30,
     transient_disk_reserve_bytes=128 << 20)
-MAX_JSON = 16 << 20
-
-
-def sha(path):
-    value = hashlib.sha256()
-    with Path(path).open('rb') as stream:
-        for block in iter(lambda: stream.read(1 << 20), b''): value.update(block)
-    return value.hexdigest()
-
-
-def load(path):
-    path = Path(path)
-    if not 0 < path.stat().st_size <= MAX_JSON: raise MemoryError('Metadata exceeds16MiB')
-    return json.loads(path.read_bytes())
-
-
-def dump(path, value):
-    raw = (json.dumps(value, sort_keys=True, indent=2, allow_nan=False)+'\n').encode()
-    if len(raw) > MAX_JSON: raise MemoryError('Metadata exceeds16MiB')
-    path = Path(path); temporary = path.with_name(path.name+'.tmp')
-    temporary.write_bytes(raw); temporary.replace(path)
-
-
-def pin(path):
-    p = Path(path).resolve(strict=True)
-    if not p.is_file() or not 0 < p.stat().st_size <= 256 << 20: raise ValueError('Pinned file extent exceeds256MiB')
-    return dict(path=str(p), bytes=p.stat().st_size, sha256=sha(p))
-
-
-def verify_files(records):
-    for r in records:
-        p = Path(r['path'])
-        if not p.is_file() or p.stat().st_size != r['bytes'] or sha(p) != r['sha256']:
-            raise ValueError('Pinned file changed: '+str(p))
 
 
 def prepare_cases(old):
@@ -120,48 +86,12 @@ def exploration_epsilon(peak):
     return value
 
 
-def disk_bytes(root):
-    total = count = 0
-    root = Path(root)
-    if root.is_symlink(): raise ValueError('Study paths cannot contain symlinks')
-    def vanished(error):
-        # Worker TemporaryDirectories may disappear between walk/scandir calls.
-        # Permission, I/O and all other failures must remain visible.
-        if not isinstance(error, FileNotFoundError): raise error
-    for folder, directories, files in os.walk(root, topdown=True, followlinks=False, onerror=vanished):
-        count += len(directories)+len(files)
-        if count > 12000: raise MemoryError('Study file inventory exceeds cap')
-        for name in directories:
-            path = Path(folder)/name
-            try:
-                if path.is_symlink(): raise ValueError('Study paths cannot contain symlinks')
-            except FileNotFoundError: pass
-        for name in files:
-            try:
-                info = (Path(folder)/name).lstat()
-                if stat.S_ISLNK(info.st_mode): raise ValueError('Study paths cannot contain symlinks')
-                if stat.S_ISREG(info.st_mode): total += info.st_size
-            except FileNotFoundError: pass
-    return total
-
-
-def environment():
-    packages = {}
-    for name in ('numpy', 'scipy', 'numba', 'zstandard', 'threadpoolctl'):
-        d = importlib.metadata.distribution(name)
-        packages[name] = dict(version=d.version, metadata=pin(Path(d._path)/'METADATA'))
-    return dict(python=sys.version, executable=pin(sys.executable), platform=platform.platform(), distributions=packages)
 
 
 def verify_binding(protocol, root, case=None, *, protocol_sha256):
     root = Path(root)
-    if sha(root/'protocol.json') != protocol_sha256:
-        raise ValueError('Initially pinned protocol identity changed')
-    for name, key in [('manifest.json','manifest_sha256'), ('measured-source.zip','source_zip_sha256')]:
-        if sha(root/name) != protocol[key]: raise ValueError('Frozen study metadata/source snapshot changed')
-    for name, digest in protocol['source_sha256'].items():
-        if sha(root/'runtime'/name) != digest or sha(Path(protocol['original_product'])/name) != digest:
-            raise ValueError('Frozen or original runtime changed: '+name)
+    verify_study_binding(protocol, root, protocol_sha256=protocol_sha256,
+                         source_options=SOURCE_OPTIONS)
     verify_files(case['input_files'].values() if case else protocol['input_files'])
     verify_files([protocol['old_manifest'], protocol['old_protocol'], protocol['plas_python'], protocol['plas_core'],
                   protocol['binaries']['hevc'], protocol['environment']['executable']])
@@ -190,14 +120,10 @@ def prepare(args):
     if ffmpeg['sha256'] != prior['binaries']['hevc']['sha256'] or python['sha256'] != prior['plas_python']['sha256'] or core['sha256'] != prior['plas_core']['sha256']:
         raise ValueError('Prior trusted FFmpeg/CUDA Python/PLAS core identity differs')
     if not os.access(ffmpeg['path'], os.X_OK) or not os.access(python['path'], os.X_OK): raise ValueError('Trusted executable required')
-    paths = [p for name in ('trajectory_common','trajectory_codec','trajectory_agent') for p in (product/name).rglob('*.py')]
-    paths += [product/'benchmarks'/n for n in ('__init__.py','hevc_native8_study.py','hevc_native8_worker.py')]
-    paths += [p for p in (product/'LICENSES').rglob('*') if p.is_file()]
-    if not 3 <= len(paths) <= 180 or sum(p.stat().st_size for p in paths) > 16 << 20:
-        raise MemoryError('Source inventory exceeds finite scope')
+    paths = source_paths(product, **SOURCE_OPTIONS)
     out.mkdir(parents=True); sources = {}
-    for path in sorted(paths):
-        name = path.relative_to(product).as_posix(); target = out/'runtime'/name
+    for name, path in paths.items():
+        target = out/'runtime'/name
         target.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(path, target)
         sources[name] = sha(target); target.chmod(0o444)
     manifest = dict(schema=1, cases=cases, expected_fields_per_dataset=dict(growfields=1,cloth=6,dt4d=6),

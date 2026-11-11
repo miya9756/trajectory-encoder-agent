@@ -150,12 +150,16 @@ def encode(X, times, triangles, epsilon, *, max_work_bytes=DEFAULT_WORK_BYTES,
     X = np.asarray(X)
     if X.dtype not in (np.dtype("float32"),np.dtype("float64")) or not np.all(np.isfinite(X)):
         raise ValueError("mesh-graph requires fully visible finite float32/64 XYZ")
+    from .mesh_identity import capture_faces, finalize, MeshSourceError
+    original_faces = capture_faces(triangles, shape[0], max_work_bytes=max_work_bytes)
     times = _times(times,shape[1]);faces = _faces(triangles,shape[0])
     base = dict(schema=1,kind=KIND,method=METHOD,shape=list(shape),dtype=X.dtype.str,
                 face_count=len(faces),epsilon=float(epsilon),full_coverage=True,
                 scope="whole-field-bfs-reference",attributes="positions-and-static-faces-only")
     raw_meta = dict(base,mode="raw",temporal_order=0)
     best = container.pack(dict(positions=X,times=times,triangles=faces),raw_meta,compression="zstd")
+    best, _ = finalize(best, X, times, original_faces, float(epsilon),
+                       max_work_bytes=max_work_bytes)
     q = float(epsilon)*(1.9/math.sqrt(3))
     origin = X[0,0].astype(np.float64)
     with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
@@ -175,8 +179,12 @@ def encode(X, times, triangles, epsilon, *, max_work_bytes=DEFAULT_WORK_BYTES,
                         quant_limit=QUANT_LIMIT,tree="deterministic-bfs-triangle-edges")
         candidate = container.pack(dict(values=values,parent=parent,order=order,origin=origin,
                                         times=times,triangles=faces),metadata,compression="zstd")
-        decoded = decode(candidate,max_work_bytes=max_work_bytes)
-        if _passed(X,decoded.positions,float(epsilon)) and len(candidate) < len(best):best = candidate
+        try:
+            candidate, _ = finalize(candidate, X, times, original_faces, float(epsilon),
+                                   max_work_bytes=max_work_bytes-len(best))
+        except MeshSourceError:
+            continue
+        if len(candidate) < len(best):best = candidate
     return best
 
 
@@ -184,6 +192,10 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
     """Decode with pre-decompression allocation guards and strict tree validation."""
     info = container.packet_info(blob)
     meta = info.get("metadata")
+    if isinstance(meta, dict) and meta.get('kind') == 'mesh-topology-dtype-envelope-v1':
+        from .mesh_topology_envelope import decode_archive
+        return decode_archive(blob, max_work_bytes=max_work_bytes,
+                              allowed_inner_kinds=(KIND,))
     if not isinstance(meta,dict) or meta.get("schema") != 1 or meta.get("kind") != KIND or meta.get("method") != METHOD or meta.get("full_coverage") is not True:
         raise ValueError("Unsupported mesh-graph packet")
     shape = _shape(meta.get("shape"));_guard(shape,meta.get("face_count"),max_work_bytes)

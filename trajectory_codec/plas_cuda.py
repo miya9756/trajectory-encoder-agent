@@ -20,7 +20,7 @@ ALGORITHM = 'plas-upstream-cuda-v1'
 CHILD_ADDRESS_SPACE_BYTES = 8 << 30
 MAX_GPU_MEMORY_BYTES = 512 << 20
 _RT = ReferenceRuntime(ReferencePolicy(
-    label='Upstream PLAS CUDA', cpu_seconds=90,
+    label='Upstream PLAS CUDA', cpu_seconds=90, child_scope='gpu-helper',
     child_address_space_bytes=CHILD_ADDRESS_SPACE_BYTES,
     max_stream_bytes=1 << 20, max_transient_bytes=4 << 20,
     max_binary_bytes=128 << 20, max_work_bytes=256 << 20))

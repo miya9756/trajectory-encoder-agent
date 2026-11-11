@@ -15,6 +15,49 @@ import sys
 import tempfile
 import time
 
+AUTHOR_AS_CAP_ENV = 'TRAJECTORY_REFERENCE_AUTHOR_AS_CAP_BYTES'
+GPU_AS_CAP_ENV = 'TRAJECTORY_REFERENCE_GPU_HELPER_AS_CAP_BYTES'
+
+
+def configure_reference_child_limits(author_bytes, *, gpu_helper_bytes=None):
+    """Set trusted caller ceilings; adapters and ancestor limits stay stricter.
+
+    This is worker configuration, never archive-controlled metadata. CUDA
+    helpers have a separate explicit allowance from CPU author/video children.
+    """
+    for value in (author_bytes, gpu_helper_bytes):
+        if value is not None and (type(value) is not int or not 0 < value <= 2**63-1):
+            raise ValueError('Reference child caps must be bounded positive integers')
+    if author_bytes is None:
+        raise ValueError('An explicit CPU author child cap is required')
+    os.environ[AUTHOR_AS_CAP_ENV] = str(author_bytes)
+    if gpu_helper_bytes is None:
+        os.environ.pop(GPU_AS_CAP_ENV, None)
+    else:
+        os.environ[GPU_AS_CAP_ENV] = str(gpu_helper_bytes)
+
+
+def effective_child_address_space(policy):
+    """Resolve a requested child cap without lifting any declared boundary."""
+    key = AUTHOR_AS_CAP_ENV if policy.child_scope == 'author' else GPU_AS_CAP_ENV
+    value = os.environ.get(key)
+    if value is None:
+        if policy.child_scope == 'gpu-helper' and AUTHOR_AS_CAP_ENV in os.environ:
+            raise ValueError('A study GPU helper needs its separate explicit address-space cap')
+        configured = None
+    else:
+        if not value or len(value) > 19 or not value.isdecimal() or not 0 < int(value) <= 2**63-1:
+            raise ValueError('Malformed trusted reference child address-space cap')
+        configured = int(value)
+    effective = min(policy.child_address_space_bytes, configured) if configured is not None else policy.child_address_space_bytes
+    hard = resource.getrlimit(resource.RLIMIT_AS)[1]
+    if hard != resource.RLIM_INFINITY:
+        effective = min(effective, hard)
+    if effective <= 0:
+        raise MemoryError('Ancestor address-space allowance cannot launch a reference child')
+    return effective, configured
+
+
 @dataclass(frozen=True)
 class ReferencePolicy:
     label: str
@@ -28,8 +71,11 @@ class ReferencePolicy:
     little_endian: bool = False
     return_source_bound: bool = False
     max_scalar_trajectories: int | None = None
+    child_scope: str = 'author'
 
     def __post_init__(self):
+        if self.child_scope not in ('author', 'gpu-helper'):
+            raise ValueError('Reference child scope must be author or gpu-helper')
         if not isinstance(self.label,str) or not self.label.strip():raise ValueError('Reference policy requires an engine label')
         for name in ('cpu_seconds','child_address_space_bytes','max_stream_bytes','max_transient_bytes','max_binary_bytes','max_work_bytes','input_copies'):
             value=getattr(self,name)
@@ -145,6 +191,7 @@ class ReferenceRuntime:
 
     def run(self,command,directory,budget,file_limit):
         wall,cpu=budget.remaining();p=self.policy
+        child_as, configured_as = effective_child_address_space(p)
         file_limit=min(p.max_stream_bytes,int(file_limit))
         if file_limit<1:raise MemoryError(p.label+' stream/disk allowance exhausted')
         file_limit=max(64<<10,file_limit)
@@ -160,9 +207,10 @@ class ReferenceRuntime:
         fd,receipt=tempfile.mkstemp(prefix='author-limits-',suffix='.json',dir=directory)
         os.close(fd);receipt=Path(receipt).resolve()
         env['TRAJECTORY_REFERENCE_LIMITS_PATH']=str(receipt)
-        command=[sys.executable,'-S',str(launcher),str(p.child_address_space_bytes),str(cpu),str(file_limit),'--',*author_argv]
-        requested=dict(address_space_bytes=p.child_address_space_bytes,cpu_seconds=cpu,file_size_bytes=file_limit)
-        observation=dict(command_index=len(budget.commands)-1,requested=requested,known=False,actual=None,reason='launcher receipt missing')
+        command=[sys.executable,'-S',str(launcher),str(child_as),str(cpu),str(file_limit),'--',*author_argv]
+        requested=dict(address_space_bytes=child_as,cpu_seconds=cpu,file_size_bytes=file_limit)
+        observation=dict(command_index=len(budget.commands)-1,resource_scope=p.child_scope,
+            policy_address_space_bytes=p.child_address_space_bytes,caller_address_space_cap_bytes=configured_as,requested=requested,known=False,actual=None,reason='launcher receipt missing')
         started=time.monotonic()
         try:
             with log.open('xb') as handle:

@@ -106,7 +106,10 @@ def decode_archive(blob, *, decoder_binaries=None, max_work_bytes=DEFAULT_WORK_B
     module = importlib.import_module(route.module)
     decoder = getattr(module, route.entrypoint)
     if route.family is None:
-        record = decoder(blob, max_work_bytes=remaining, threads=1)
+        options = dict(max_work_bytes=remaining, threads=1)
+        if meta.get('kind') == 'mesh-topology-dtype-envelope-v1':
+            options['wall_seconds'] = deadline-time.monotonic()
+        record = decoder(blob, **options)
     else:
         wall = deadline-time.monotonic()
         if wall <= 0:

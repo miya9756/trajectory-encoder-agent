@@ -9,7 +9,7 @@ from __future__ import annotations
 import json, math, struct, tempfile, time
 from pathlib import Path
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
-from trajectory_common.reference_transport import finish_mesh_reference as _finish, unpack_mesh_reference as _unpack_common
+from trajectory_common.reference_transport import pack_mesh_reference as _pack, unpack_mesh_reference as _unpack_common
 _runtime = ReferenceRuntime(ReferencePolicy("PFPL"))
 _Budget = _runtime.budget
 _binary = _runtime.binary
@@ -96,11 +96,16 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
+    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    metadata=container.packet_info(blob)['metadata']
+    if isinstance(metadata,dict) and metadata.get('kind')==topology_transport.KIND:
+        return topology_transport.decode_archive(blob,binary=binary,max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,allowed_inner_kinds=('pfpl-mesh-reference',))
     budget = _Budget(wall_seconds); binary, digest = _binary(binary)
     return _decode(blob, binary, digest, _work(max_work_bytes), budget)
 
 
-def encode_candidate(X, times, triangles, epsilon, *, binary, profile="abs-serial", author_commit=AUTHOR_COMMIT,
+def _encode_payload(X, times, triangles, epsilon, *, binary, profile="abs-serial", author_commit=AUTHOR_COMMIT,
                      max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
     import numpy as np
     budget = _Budget(wall_seconds); max_work_bytes = _work(max_work_bytes)
@@ -129,6 +134,29 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, profile="abs-seria
         native_format="PFPL-f32-ABS-chunk16384", author_commit=author_commit, binary_sha256=digest,
         epsilon=epsilon, scalar_tolerance=scalar, effective_scalar_tolerance_f32=effective,
         topology="lossless-original-vertex-indices", external_decoder_required=True)
-    blob, metrics = _finish(X, clock, faces, arrays, metadata, total, own, started, binary, digest, max_work_bytes, budget, _decode)
+    blob, metrics = _pack(X, clock, faces, arrays, metadata, total, own, started, digest, max_work_bytes, budget)
     metrics["options"] = dict(scalar_tolerance=scalar, effective_scalar_tolerance_f32=effective, chunk_bytes=16384, invocations=1, threads=1)
     return blob, metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile="abs-serial",author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    """Return a complete public packet preserving the exact source face dtype."""
+    from trajectory_codec import mesh_identity
+    budget=_Budget(wall_seconds);work=_work(max_work_bytes)
+    original_faces=mesh_identity.capture_faces(triangles,X.shape[0] if getattr(X,'ndim',0)==3 else 0,
+        max_work_bytes=work)
+    clock,canonical_faces,*_=_inputs(X,times,original_faces,epsilon,work)
+    payload_work=work-original_faces.nbytes-canonical_faces.nbytes-clock.nbytes
+    if payload_work<1<<20:raise MemoryError('Original topology snapshot exhausts public mesh workspace')
+    left,cpu=budget.remaining()
+    blob,metrics=_encode_payload(X,clock,canonical_faces,epsilon,binary=binary,profile=profile,author_commit=author_commit,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu))
+    left,cpu=budget.remaining()
+    blob,metrics=mesh_identity.finalize(blob,X,clock,original_faces,epsilon,binary=binary,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu),normal_diagnostics=True,metrics=metrics)
+    metrics.update(raw_geometry_bytes=int(X.nbytes+clock.nbytes+original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    budget.remaining()
+    return blob,metrics

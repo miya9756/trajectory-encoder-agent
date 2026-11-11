@@ -115,11 +115,16 @@ def _decode(blob,binary,digest,max_work_bytes,budget):
 
 def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=120):
     """Decode from the complete archived settings and stream, with no source data."""
+    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    metadata=container.packet_info(blob)['metadata']
+    if isinstance(metadata,dict) and metadata.get('kind')==topology_transport.KIND:
+        return topology_transport.decode_archive(blob,binary=binary,max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,allowed_inner_kinds=('hrtc-mesh-reference',))
     budget=_Budget(wall_seconds);binary,digest=_binary(binary)
     return _decode(blob,binary,digest,_work(max_work_bytes),budget)
 
 
-def encode_candidate(X,times,triangles,epsilon,*,binary,profile='qp10',author_commit=AUTHOR_COMMIT,
+def _encode_payload(X,times,triangles,epsilon,*,binary,profile='qp10',author_commit=AUTHOR_COMMIT,
                      max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=120):
     """Run original HRTC numerical core, count complete bytes, freshly audit XYZ."""
     import numpy as np
@@ -150,28 +155,41 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile='qp10',author_co
     blob=container.pack(dict(stream=np.frombuffer(stream,np.uint8),times=clock,
         topology=np.frombuffer(topology,np.uint8)),metadata,compression='none')
     if len(blob)>MAX_ARCHIVE_BYTES:raise MemoryError('HRTC complete archive exceeds declared byte cap')
-    encode_seconds=time.monotonic()-started;started=time.monotonic()
-    restored=_decode(blob,binary,digest,work,budget);decode_seconds=time.monotonic()-started;started=time.monotonic()
-    if (restored.positions.dtype!=X.dtype or restored.positions.shape!=X.shape
-            or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)):
-        raise ValueError('HRTC archive changed shape/dtype/times/original triangles')
-    quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),epsilon)
-    if not quality['passed']:raise ValueError(f"HRTC source-dtype Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=work)
-    if normals['max_error']>epsilon:raise ValueError('HRTC independent full mesh audit exceeded epsilon')
-    audit_seconds=time.monotonic()-started;budget.remaining()
+    encode_seconds=time.monotonic()-started;budget.remaining()
     metrics=dict(method='HRTC author core + binary I/O',profile=profile,options=dict(**settings,scalar_tolerance=scalar),
         author_commit=author_commit,dependency_commit=DEPENDENCY_COMMIT,binary_sha256=digest,
         complete_bytes=len(blob),author_stream_bytes=len(stream),raw_coordinate_bytes=int(X.nbytes),
         raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),source_shape=list(X.shape),source_dtype=X.dtype.str,
-        visible_samples=int(X.shape[0]*X.shape[1]),full_coverage=True,audit_passed=True,
-        epsilon=epsilon,max_error=quality['max_error'],rms_error=quality['rms_error'],
-        encode_seconds=encode_seconds,decode_seconds=decode_seconds,audit_seconds=audit_seconds,
-        normal_metrics=normals,total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu,
+        visible_samples=int(X.shape[0]*X.shape[1]),full_coverage=True,audit_passed=False,audit_status="unverified-private-payload",
+        epsilon=epsilon,max_error=None,rms_error=None,
+        encode_seconds=encode_seconds,decode_seconds=0.,audit_seconds=0.,
+        normal_metrics=None,total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu,
         prediction_context='Every scalar trajectory encoded independently by HRTC; one full-field framed stream',
         scalar_error_scope='epsilon/sqrt(3) rounded toward zero; source float32 Euclidean audit is authoritative',
         error_scope='all original float32 XYZ samples at original times',
         byte_scope='actual author core stream + all decoder parameters, exact float64 times, static faces and wrapper',
         author_core_unchanged=True,external_io_driver=True)
-    metrics.update({key:value for key,value in normals.items() if key.startswith('normal_')})
+    return blob,metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile='qp10',author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=120):
+    """Return a complete public packet preserving the exact source face dtype."""
+    from trajectory_codec import mesh_identity
+    budget=_Budget(wall_seconds);work=_work(max_work_bytes)
+    original_faces=mesh_identity.capture_faces(triangles,X.shape[0] if getattr(X,'ndim',0)==3 else 0,
+        max_work_bytes=work)
+    clock,canonical_faces,*_=_inputs(X,times,original_faces,epsilon,work)
+    payload_work=work-original_faces.nbytes-canonical_faces.nbytes-clock.nbytes
+    if payload_work<1<<20:raise MemoryError('Original topology snapshot exhausts public mesh workspace')
+    left,cpu=budget.remaining()
+    blob,metrics=_encode_payload(X,clock,canonical_faces,epsilon,binary=binary,profile=profile,author_commit=author_commit,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu))
+    left,cpu=budget.remaining()
+    blob,metrics=mesh_identity.finalize(blob,X,clock,original_faces,epsilon,binary=binary,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu),normal_diagnostics=True,metrics=metrics)
+    metrics.update(raw_geometry_bytes=int(X.nbytes+clock.nbytes+original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    budget.remaining()
     return blob,metrics

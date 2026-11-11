@@ -1,0 +1,32 @@
+{
+  "pdf_sha256": "c5b221def014a844e45dc82e446f0fdbfd07be98d7ef85c2ccbf6efe279528dd",
+  "pages": 30,
+  "rendered": 30,
+  "contact_sheets": [
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/cookbook-pdf-review/contact-1.png",
+    "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/architecture-cleanup-nov11/validation/cookbook-pdf-review/contact-2.png"
+  ],
+  "changed_page_closeups": [
+    5,
+    19,
+    29
+  ],
+  "renderer": "/usr/bin/pdftoppm",
+  "base_dpi": 85,
+  "closeup_dpi": 130,
+  "latex": {
+    "overfull_boxes": [],
+    "pages": 30,
+    "passes": 2,
+    "requested": true
+  },
+  "status": "pass",
+  "visual_review": "All30renderedpages inspected on two contact sheets; architecture/contracts page5, newresults page19 andresource/reproduction page29 inspected at130dpi.",
+  "checks": [
+    "No clipping, overlapping table cells, broken equations or blank body pages",
+    "Six fresh scorecard values match independently verified aggregate",
+    "Current and historical evidence separated; closed-prefix status explicit",
+    "New architecture and RD links present; source/caps and timing definitions readable",
+    "Two LaTeX passes, zero overfull boxes"
+  ]
+}

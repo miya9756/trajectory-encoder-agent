@@ -127,11 +127,16 @@ def _decode(blob,binary,digest,dependencies,max_work_bytes,budget):
 
 
 def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    metadata=container.packet_info(blob)['metadata']
+    if isinstance(metadata,dict) and metadata.get('kind')==topology_transport.KIND:
+        return topology_transport.decode_archive(blob,binary=binary,max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,allowed_inner_kinds=('mixpiece-mesh-reference',))
     budget=_Budget(wall_seconds);binary,digest=_binary(binary);dependencies=_dependencies(binary)
     return _decode(blob,binary,digest,dependencies,_budget(max_work_bytes),budget)
 
 
-def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+def _encode_payload(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
     import numpy as np
     from trajectory_codec import api,container,mesh_metrics
     budget=_Budget(wall_seconds);max_work_bytes=_budget(max_work_bytes)
@@ -154,20 +159,36 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AU
     topology=container.pack({"triangles":faces},dict(schema=1,vertices=n),compression="zstd")
     if own+(total+len(topology)+clock.nbytes)*4>max_work_bytes:raise MemoryError("Mix-Piece complete archive exceeds workspace")
     arrays.update(times=clock,topology=np.frombuffer(topology,np.uint8));metadata=_metadata(X.shape,profile,epsilon,digest,dependencies)
-    blob=container.pack(arrays,metadata,compression="none");encode_seconds=time.monotonic()-started;started=time.monotonic()
-    restored=_decode(blob,binary,digest,dependencies,max_work_bytes,budget);decode_seconds=time.monotonic()-started;started=time.monotonic()
-    if restored.positions.dtype!=X.dtype or restored.positions.shape!=X.shape or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces):raise ValueError("Mix-Piece changed original mesh identity")
-    quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),epsilon)
-    if not quality["passed"]:raise ValueError(f"Mix-Piece fresh float32 Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=max_work_bytes)
-    if normals["max_error"]>epsilon:raise ValueError("Mix-Piece independent mesh audit failed")
+    blob=container.pack(arrays,metadata,compression="none");encode_seconds=time.monotonic()-started
     budget.remaining()
     metrics=dict(method="Mix-Piece author numerical core with bounded Java I/O transport",profile=profile,layout=profile,author_commit=AUTHOR_COMMIT,binary_sha256=digest,
         decoder_files_sha256=dependencies,complete_bytes=len(blob),author_stream_bytes=total,raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
-        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(n*t),full_coverage=True,audit_passed=True,epsilon=epsilon,max_error=quality["max_error"],rms_error=quality["rms_error"],
-        encode_seconds=encode_seconds,decode_seconds=decode_seconds,audit_seconds=time.monotonic()-started,normal_metrics=normals,options=dict(scalar_tolerance=scalar,layout=profile),
+        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(n*t),full_coverage=True,audit_passed=False,audit_status="unverified-private-payload",epsilon=epsilon,max_error=None,rms_error=None,
+        encode_seconds=encode_seconds,decode_seconds=0.,audit_seconds=0.,normal_metrics=None,options=dict(scalar_tolerance=scalar,layout=profile),
         byte_scope="All author scalar streams, native headers/models/groups, exact physical times, one lossless face array and wrapper metadata",
         prediction_context="Independent XYZ sample-index series; flat-nt may fit across original track boundaries; per-track restarts each trajectory",
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith("normal_")})
+    return blob,metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile,author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    """Return a complete public packet preserving the exact source face dtype."""
+    from trajectory_codec import mesh_identity
+    budget=_Budget(wall_seconds);work=_budget(max_work_bytes)
+    original_faces=mesh_identity.capture_faces(triangles,X.shape[0] if getattr(X,'ndim',0)==3 else 0,
+        max_work_bytes=work)
+    clock,canonical_faces,*_=_inputs(X,times,original_faces,epsilon,work)
+    payload_work=work-original_faces.nbytes-canonical_faces.nbytes-clock.nbytes
+    if payload_work<1<<20:raise MemoryError('Original topology snapshot exhausts public mesh workspace')
+    left,cpu=budget.remaining()
+    blob,metrics=_encode_payload(X,clock,canonical_faces,epsilon,binary=binary,profile=profile,author_commit=author_commit,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu))
+    left,cpu=budget.remaining()
+    blob,metrics=mesh_identity.finalize(blob,X,clock,original_faces,epsilon,binary=binary,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu),normal_diagnostics=True,metrics=metrics)
+    metrics.update(raw_geometry_bytes=int(X.nbytes+clock.nbytes+original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    budget.remaining()
     return blob,metrics

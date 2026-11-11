@@ -8,6 +8,14 @@ import numpy as np
 from trajectory_codec import container, mesh_graph as codec
 
 
+def numerical_packet(blob):
+    """Inspect the graph wire packet inside counted topology identity transport."""
+    arrays, metadata = container.unpack(blob)
+    if metadata.get('kind') == 'mesh-topology-dtype-envelope-v1':
+        return arrays['inner'].tobytes()
+    return blob
+
+
 def cloth(dtype=np.float32, frames=31):
     side=9
     x,z=np.meshgrid(np.linspace(-1,1,side),np.linspace(-1,1,side))
@@ -52,7 +60,7 @@ class MeshGraphContracts(unittest.TestCase):
         one=codec.encode(x,t,f,.005,temporal_orders=(1,))
         two=codec.encode(x,t,f,.005,temporal_orders=(2,))
         self.assertEqual(len(blob),min(len(one),len(two)))
-        a,m=container.unpack(blob)
+        a,m=container.unpack(numerical_packet(blob))
         self.assertEqual(set(a),{"values","parent","order","origin","times","triangles"})
         self.assertEqual(m["scope"],"whole-field-bfs-reference")
         np.testing.assert_array_equal(a["triangles"],f)
@@ -95,7 +103,7 @@ class MeshGraphContracts(unittest.TestCase):
     def test_huge_metadata_and_decompression_padding_rejected_before_unpack(self):
         x,t,f=cloth()
         blob=codec.encode(x,t,f,.005)
-        a,m=container.unpack(blob)
+        a,m=container.unpack(numerical_packet(blob))
         bad=copy.deepcopy(m);bad["shape"]=[8193,1,3]
         forged=container.pack(a,bad)
         with mock.patch.object(container,"unpack",side_effect=AssertionError("decompressed early")):
@@ -110,7 +118,7 @@ class MeshGraphContracts(unittest.TestCase):
 
     def test_corrupt_tree_integer_transform_origin_and_metadata_rejected(self):
         x,t,f=cloth()
-        a,m=container.unpack(codec.encode(x,t,f,.005))
+        a,m=container.unpack(numerical_packet(codec.encode(x,t,f,.005)))
         for name in ("tree","order","overflow","float_values","origin","degree","face_count"):
             with self.subTest(name=name):
                 b={k:v.copy() for k,v in a.items()};d=copy.deepcopy(m)

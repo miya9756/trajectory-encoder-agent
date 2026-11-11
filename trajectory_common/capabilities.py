@@ -222,24 +222,8 @@ _GENERIC_THOROUGH = [
     dict(label='old-auto', method='auto-spatiotemporal', options={}),
     dict(label='new-auto', method='auto-grouped', options={}),
 ]
-_MESH_POLICIES = [
-    dict(label='lossless', method='raw-zstd', options={}),
-    dict(label='delta', method='delta', options={}),
-    dict(label='delta2', method='delta2', options={}),
-    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
-    dict(label='affine', method='affine-field', options={}),
-    dict(label='basis', method='spatial-basis', options={}),
-    dict(label='control', method='control-field', options={}),
-    dict(label='rigid', method='rigid-groups', options={}),
-    dict(label='pca', method='pca', options={}),
-    dict(label='mesh-graph', method='mesh-graph', options={}),
-]
-_MESH_PROFILE_LABELS = {
-    'quick': ('delta', 'temporal', 'grouped-motion'),
-    'balanced': ('delta', 'temporal', 'grouped-motion', 'affine', 'basis', 'control', 'mesh-graph'),
-    'thorough': tuple(p['label'] for p in _MESH_POLICIES),
-}
+from .mesh_policies import PROFILES as _MESH_PROFILE_LABELS, candidate_descriptions as _mesh_candidates
+_MESH_POLICIES = _mesh_candidates()
 
 _CARDS = {card['id']: card for card in map(_native_card, PUBLIC_TRAJECTORY_METHODS + LIBRARY_ONLY_METHODS)}
 for policy in _MESH_POLICIES:

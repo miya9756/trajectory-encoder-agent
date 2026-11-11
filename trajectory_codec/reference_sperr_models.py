@@ -105,11 +105,16 @@ def _decode(blob,binary,digest,work,budget,source_live_bytes=0):
 
 
 def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    metadata=container.packet_info(blob)['metadata']
+    if isinstance(metadata,dict) and metadata.get('kind')==topology_transport.KIND:
+        return topology_transport.decode_archive(blob,binary=binary,max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,allowed_inner_kinds=('sperr-shared-model-reference',))
     budget=_runtime.budget(wall_seconds);binary,digest=_runtime.binary(binary)
     return _decode(blob,binary,digest,_work(max_work_bytes),budget)
 
 
-def encode_candidate(X,times,triangles,epsilon,*,binary,profile='lattice',ordering_profile='none',
+def _encode_payload(X,times,triangles,epsilon,*,binary,profile='lattice',ordering_profile='none',
                      author_commit=AUTHOR_COMMIT,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
     import numpy as np
     from trajectory_codec import api,container,mesh_metrics,ordering
@@ -134,7 +139,7 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile='lattice',orderi
         residual=np.ascontiguousarray(residual[order]);inner_faces=np.ascontiguousarray(inverse[faces],dtype='<u4')
     inner_budget=work-X.nbytes-len(model)*4-(8<<20)
     if inner_budget<1<<20:raise MemoryError('SPERR model nested encoder workspace exhausted')
-    inner,inner_metrics=sperr.encode_candidate(residual,clock,inner_faces,residual_eps,binary=binary,
+    inner,inner_metrics=sperr._encode_payload(residual,clock,inner_faces,residual_eps,binary=binary,
         profile=RESIDUAL_PROFILE,author_commit=AUTHOR_COMMIT,max_work_bytes=inner_budget,wall_seconds=budget.remaining()[0])
     del residual
     payload=dict(model=np.frombuffer(model,np.uint8),residual=np.frombuffer(inner,np.uint8))
@@ -143,25 +148,38 @@ def encode_candidate(X,times,triangles,epsilon,*,binary,profile='lattice',orderi
     _guard(X.shape,work,len(faces),len(model)+len(inner)+(1<<20))
     blob=container.pack(payload,metadata,compression='none')
     if len(blob)>MAX_ARCHIVE_BYTES:raise MemoryError('SPERR model complete archive exceeds cap')
-    encoded=time.monotonic()-started;start_decode=time.monotonic()
-    restored=_decode(blob,binary,digest,work,budget,source_live_bytes=X.nbytes)
-    decoded=time.monotonic()-start_decode;start_audit=time.monotonic()
-    if (restored.positions.shape!=X.shape or restored.positions.dtype!=X.dtype or not np.array_equal(restored.times,clock)
-            or not np.array_equal(restored.triangles,faces)):raise ValueError('SPERR model changed original mesh identities')
-    quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),epsilon)
-    if not quality['passed']:raise ValueError('SPERR decoded model plus correction exceeds original-sample epsilon')
-    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=work)
-    if normals['max_error']>epsilon:raise ValueError('Independent SPERR model full-mesh audit failed')
-    budget.remaining()
+    encoded=time.monotonic()-started;budget.remaining()
     metrics=dict(method='First-party shared lattice predictor + authored SPERR corrections',profile=profile,ordering_profile=ordering_profile,
         complete_bytes=len(blob),model_bytes=len(model),residual_geometry_bytes=len(inner),permutation_bytes=0 if order is None else order.nbytes,
         outer_header_bytes=len(blob)-len(model)-len(inner)-(0 if order is None else order.nbytes),
         author_stream_bytes=inner_metrics['author_stream_bytes'],raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
-        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(X.shape[0]*X.shape[1]),full_coverage=True,audit_passed=True,
-        epsilon=epsilon,max_error=quality['max_error'],rms_error=quality['rms_error'],encode_seconds=encoded,decode_seconds=decoded,
-        audit_seconds=time.monotonic()-start_audit,model_fit_seconds=model_seconds,author_commit=AUTHOR_COMMIT,binary_sha256=digest,
+        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(X.shape[0]*X.shape[1]),full_coverage=True,audit_passed=False,audit_status="unverified-private-payload",
+        epsilon=epsilon,max_error=None,rms_error=None,encode_seconds=encoded,decode_seconds=0.,
+        audit_seconds=0.,model_fit_seconds=model_seconds,author_commit=AUTHOR_COMMIT,binary_sha256=digest,
         residual_profile=RESIDUAL_PROFILE,residual_epsilon=residual_eps,byte_scope='Complete decoded model, SPERR correction geometry packet, optional lossless permutation and outer framing',
         error_scope='Every original float32 sample after decoded predictor plus correction and source-dtype cast',
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith('normal_')})
+    return blob,metrics
+
+
+def encode_candidate(X,times,triangles,epsilon,*,binary,profile='lattice',ordering_profile='none',author_commit=AUTHOR_COMMIT,
+                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88):
+    """Return a complete public packet preserving the exact source face dtype."""
+    from trajectory_codec import mesh_identity
+    budget=_runtime.budget(wall_seconds);work=_work(max_work_bytes)
+    original_faces=mesh_identity.capture_faces(triangles,X.shape[0] if getattr(X,'ndim',0)==3 else 0,
+        max_work_bytes=work)
+    clock,canonical_faces,*_=_runtime.inputs(X,times,original_faces,epsilon,work)
+    payload_work=work-original_faces.nbytes-canonical_faces.nbytes-clock.nbytes
+    if payload_work<1<<20:raise MemoryError('Original topology snapshot exhausts public mesh workspace')
+    left,cpu=budget.remaining()
+    blob,metrics=_encode_payload(X,clock,canonical_faces,epsilon,binary=binary,profile=profile,ordering_profile=ordering_profile,author_commit=author_commit,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu))
+    left,cpu=budget.remaining()
+    blob,metrics=mesh_identity.finalize(blob,X,clock,original_faces,epsilon,binary=binary,
+        max_work_bytes=payload_work,wall_seconds=min(left,cpu),normal_diagnostics=True,metrics=metrics)
+    metrics.update(raw_geometry_bytes=int(X.nbytes+clock.nbytes+original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    budget.remaining()
     return blob,metrics

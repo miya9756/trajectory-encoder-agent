@@ -24,24 +24,10 @@ MAX_VERTICES = 8192
 MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
 MAX_FACES = 16384
-CANDIDATES = [
-    dict(label="lossless", method="raw-zstd", options={}),
-    dict(label="delta", method="delta", options={}),
-    dict(label="delta2", method="delta2", options={}),
-    dict(label="temporal", method="greedy-mixed", options={"storage_layout":"auto-bitplanes"}),
-    dict(label="grouped-motion", method="grouped-sparse", options={"storage_layout":"auto-bitplanes","ordering_mode":"motion"}),
-    dict(label="affine", method="affine-field", options={}),
-    dict(label="basis", method="spatial-basis", options={}),
-    dict(label="control", method="control-field", options={}),
-    dict(label="rigid", method="rigid-groups", options={}),
-    dict(label="pca", method="pca", options={}),
-    dict(label="mesh-graph", method="mesh-graph", options={}),
-]
-PROFILES = {
-    "quick": ("delta", "temporal", "grouped-motion"),
-    "balanced": ("delta", "temporal", "grouped-motion", "affine", "basis", "control", "mesh-graph"),
-    "thorough": tuple(row["label"] for row in CANDIDATES),
-}
+from trajectory_common.mesh_policies import PROFILES, candidate_descriptions
+
+# Public rows stay detached JSON-compatible dictionaries for custom callers.
+CANDIDATES = candidate_descriptions()
 PROTECTED_OPTIONS = {"X","method","triangles","epsilon","times","valid","threads","max_work_bytes","verify","drop_fraction"}
 
 
@@ -99,7 +85,7 @@ def _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes):
     for first in range(0,n,batch_tracks):
         if not np.all(np.isfinite(X[first:first+batch_tracks])):
             raise ValueError("Fixed-topology mesh requires full visibility and finite vertex positions")
-    return X,clock,np.ascontiguousarray(triangles,dtype="<u4"),float(epsilon)
+    return X,clock,np.ascontiguousarray(triangles),float(epsilon)
 
 
 def _options(value):
@@ -126,8 +112,10 @@ def encode_candidate(X,times,triangles,epsilon,method,options=None,*,
     import numpy as np
     from trajectory_codec import api,container,mesh_archive,mesh_metrics
     X,clock,faces,epsilon=_inputs(X,times,triangles,epsilon,batch_tracks,max_work_bytes)
+    from trajectory_codec.mesh_identity import capture_faces, audit_faces
+    faces = capture_faces(faces, len(X), max_work_bytes=max_work_bytes)
     opts=_options(options)
-    aliases={row["label"]:row["method"] for row in CANDIDATES}
+    aliases={row["label"]:row["method"] for row in candidate_descriptions()}
     method=aliases.get(method,method)
     if method not in api.METHODS and method!="mesh-graph":
         raise ValueError("Unknown mesh codec policy: "+str(method))
@@ -154,9 +142,10 @@ def encode_candidate(X,times,triangles,epsilon,method,options=None,*,
     decode_seconds=time.monotonic()-started
     started=time.monotonic()
     if (restored.positions.shape!=X.shape or restored.positions.dtype!=X.dtype
-            or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)
+            or restored.times.dtype.str!=clock.dtype.str or restored.times.tobytes()!=clock.tobytes()
             or not np.all(np.isfinite(restored.positions))):
         raise ValueError("Decoded mesh changed shape, dtype, timestamps, original faces or full coverage")
+    audit_faces(restored.triangles, faces, vertices=len(X), max_work_bytes=max_work_bytes)
     valid=np.ones(X.shape[:2],dtype=bool)
     quality=api.audit(X,restored.positions,valid,epsilon)
     if not quality["passed"]:
@@ -170,6 +159,7 @@ def encode_candidate(X,times,triangles,epsilon,method,options=None,*,
                  complete_bytes=len(blob),native_bytes=len(blob),
                  raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
                  raw_topology_bytes=int(faces.nbytes),source_shape=list(X.shape),source_dtype=X.dtype.str,
+                 source_topology_dtype=faces.dtype.str,source_topology_shape=list(faces.shape),
                  packet_count=packet_count,packet_codecs=hist,epsilon=epsilon,
                  max_error=quality["max_error"],rms_error=quality["rms_error"],
                  visible_samples=int(len(X)*X.shape[1]),full_coverage=True,audit_passed=True,
@@ -183,24 +173,13 @@ def encode_candidate(X,times,triangles,epsilon,method,options=None,*,
 
 
 def _source_fingerprints():
-    from trajectory_codec import api
-    paths=[("trajectory_agent/mesh.py",Path(__file__).resolve())]
-    paths += [("trajectory_codec/"+p.name,p) for p in sorted(Path(api.__file__).resolve().parent.glob("*.py"))]
-    common_files=sorted((Path(__file__).resolve().parents[1]/"trajectory_common").glob("*.py"))
-    if len(common_files)>32:raise ValueError("Common source fingerprint inventory exceeds bounds")
-    paths += [("trajectory_common/"+p.name,p) for p in common_files]
-    if len(paths)>66 or sum(p.stat().st_size for _,p in paths)>16<<20:
-        raise ValueError("Source fingerprint inventory exceeds bounds")
-    return {name:hashlib.sha256(p.read_bytes()).hexdigest() for name,p in paths}
+    from trajectory_common.source_inventory import source_fingerprints
+    return source_fingerprints(Path(__file__).resolve().parents[1])
 
 
 def _identity(X,times,triangles):
-    digest=hashlib.sha256()
-    digest.update(json.dumps(dict(shape=list(X.shape),dtype=X.dtype.str),sort_keys=True).encode())
-    for a in (X,times,triangles):
-        data=memoryview(a).cast("B")
-        for start in range(0,len(data),1<<20):digest.update(data[start:start+(1<<20)])
-    return digest.hexdigest()
+    from trajectory_codec.mesh_identity import source_identity
+    return source_identity(X,times,triangles)
 
 
 def select_mesh_encoder(X,times,triangles,epsilon,*,profile="balanced",candidates=None,
@@ -216,7 +195,7 @@ def select_mesh_encoder(X,times,triangles,epsilon,*,profile="balanced",candidate
     if profile not in PROFILES:raise ValueError("Unknown mesh profile")
     if wall_seconds is not None and (isinstance(wall_seconds,bool) or not math.isfinite(float(wall_seconds)) or wall_seconds<=0):
         raise ValueError("wall_seconds must be finite and positive")
-    selected_rows=([row for label in PROFILES[profile] for row in CANDIDATES if row["label"]==label]
+    selected_rows=([row for label in PROFILES[profile] for row in candidate_descriptions() if row["label"]==label]
                    if candidates is None else candidates)
     if not isinstance(selected_rows,(list,tuple)) or not 1<=len(selected_rows)<=12:
         raise ValueError("Mesh candidate list must contain1–12 policies")
@@ -236,6 +215,7 @@ def select_mesh_encoder(X,times,triangles,epsilon,*,profile="balanced",candidate
               comparison_scope="same complete bounded mesh; no pilot extrapolation",
               objective="smallest passing complete geometry archive bytes",
               source_shape=list(x.shape),source_dtype=x.dtype.str,full_coverage=True,
+              source_topology_dtype=faces.dtype.str,source_topology_shape=list(faces.shape),
               source_sha256=_identity(x,clock,faces),source_code_sha256=fingerprints,
               limits=dict(batch_tracks=batch_tracks,max_work_bytes=max_work_bytes,wall_seconds=wall_seconds,
                           max_vertices=MAX_VERTICES,max_frames=MAX_FRAMES,max_samples=MAX_SAMPLES,max_faces=MAX_FACES),

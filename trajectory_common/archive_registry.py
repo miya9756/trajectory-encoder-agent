@@ -20,6 +20,14 @@ MAX_DECODER_BINARY_BYTES = MappingProxyType({
     for family in AUTHOR_FAMILIES
 })
 DECODER_SCOPES = ('archive', 'mdz-portfolio', 'mesh-sequence-block')
+MESH_TOPOLOGY_INNER_KINDS = (
+    'fixed-topology-mesh', 'fixed-topology-mesh-graph', 'grouped-temporal-mesh',
+    'mdz-mesh-reference', 'mdz-ordered-mesh-reference',
+    'mdz-shared-model-reference', 'mdz-ordered-shared-model-reference',
+    'hrtc-mesh-reference', 'pfpl-mesh-reference', 'sperr-mesh-reference',
+    'sperr-shared-model-reference', 'mixpiece-mesh-reference',
+    'hevc-mesh-v1', 'hevc-native-mesh-v1',
+)
 
 
 @dataclass(frozen=True)
@@ -52,6 +60,8 @@ _ROUTES = (
                  'mdz', 'mesh', sequence_block=True, mdz_portfolio=True),
     DecoderRoute('mdz-mesh-dtype-envelope-v1', 'trajectory_codec.mesh_dtype_envelope', 'decode_archive',
                  'mdz', 'mesh'),
+    DecoderRoute('mesh-topology-dtype-envelope-v1', 'trajectory_codec.mesh_topology_envelope', 'decode_archive',
+                 None, 'mesh'),
     DecoderRoute('hrtc-mesh-reference', REFERENCE_MODULES['hrtc'], 'decode_archive', 'hrtc', 'mesh'),
     DecoderRoute('pfpl-mesh-reference', REFERENCE_MODULES['pfpl'], 'decode_archive',
                  'pfpl', 'mesh', sequence_block=True),
@@ -103,6 +113,15 @@ def decoder_route(metadata, *, scope='archive'):
         if family not in OBSERVED_AUTHOR_FAMILIES:
             raise ValueError('Unsupported observed author method')
         route = replace(route, family=family)
+    if kind == 'mesh-topology-dtype-envelope-v1':
+        # A fixed mesh-kind whitelist owns dependency resolution. Never import
+        # a module, executable or arbitrary nested route named by a packet.
+        inner_kind = metadata.get('inner_kind')
+        if inner_kind not in MESH_TOPOLOGY_INNER_KINDS:
+            raise ValueError('Unsupported mesh topology transport inner kind')
+        inner = ARCHIVE_DECODERS[inner_kind]
+        route = replace(route, family=inner.family,
+                        mdz_portfolio=inner.mdz_portfolio, sequence_block=False)
     if (scope == 'mdz-portfolio' and not route.mdz_portfolio
             or scope == 'mesh-sequence-block' and not route.sequence_block):
         raise ValueError('Unsupported ' + scope + ' decoder kind: ' + kind)

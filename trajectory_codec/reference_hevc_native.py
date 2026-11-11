@@ -20,14 +20,15 @@ import time
 import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from . import hevc_pixels
 
 OBSERVED_KIND='hevc-native-observed-field-v1'
 MESH_KIND='hevc-native-mesh-v1'
-VIDEO_PROFILE='gray-native-geometry-ctu32-v1'
-VIDEO_PROFILE_8='gray-native8-geometry-ctu16-v1'
-VIDEO_PROFILE_8_RGB='rgb-native8-geometry-ctu16-v1'
+VIDEO_PROFILE=hevc_pixels.NATIVE_GRAY
+VIDEO_PROFILE_8=hevc_pixels.NATIVE_GRAY8
+VIDEO_PROFILE_8_RGB=hevc_pixels.NATIVE_RGB8
 QUANTIZER='first-observed-seed-axis-minmax-native-v1'
-CRFS=(0,8,16,24,32)
+CRFS=hevc_pixels.CRFS
 DEFAULT_WORK_BYTES=256<<20
 MAX_ARCHIVE_BYTES=64<<20
 MAX_SIDE_BYTES=8<<20
@@ -63,9 +64,8 @@ def _side(n):return max(16,16*((math.isqrt(n-1)+16)//16))
 
 def _sample(bits):
     """Pixel format, NumPy wire descriptor and bytes per full-coordinate sample."""
-    if type(bits) is not int or bits not in (8,10,12):
-        raise ValueError('Native HEVC requires an explicit 8, 10 or 12-bit sample')
-    return ('gray','|u1',1) if bits==8 else ('gray'+str(bits)+'le','<u2',2)
+    spec=hevc_pixels.native_profile(bits)
+    return spec.raw_pixel_format,spec.wire_dtype,spec.bytes_per_pixel
 
 
 def _workspace(shape,dtype,work,packet_bytes=0,*,sample_layout='gray'):
@@ -161,55 +161,24 @@ def _grid(value,n,side):
     return value
 
 
-def _decode_video(stream,raw,side,frames,pixel,sample_bytes,binary,budget):
-    expected=sample_bytes*side*side*frames
-    _runtime.run([binary,'-nostdin','-hide_banner','-loglevel','error','-threads','1',
-        '-filter_threads','1','-filter_complex_threads','1','-f','hevc','-i',stream,
-        '-map','0:v:0','-an','-sn','-dn','-frames:v',str(frames+1),'-pix_fmt',pixel,
-        '-vsync','0','-f','rawvideo','-y',raw],raw.parent,budget,expected+sample_bytes*side*side)
-    if not raw.is_file() or raw.stat().st_size!=expected:raise ValueError('Native HEVC frame/sample extent differs')
-
-
 def _decode_plane(stream,raw,side,frames,bits,binary,budget):
-    pixel,_,sample_bytes=_sample(bits)
-    return _decode_video(stream,raw,side,frames,pixel,sample_bytes,binary,budget)
+    return hevc_pixels.decode(_runtime,stream,raw,side,frames,
+        hevc_pixels.native_profile(bits),binary,budget)
 
 
 def _decode_rgb(stream,raw,side,frames,binary,budget):
-    return _decode_video(stream,raw,side,frames,'rgb24',3,binary,budget)
-
-
-def _encode_video(raw,side,frames,bits,crf,binary,budget,folder,*,rgb=False):
-    import numpy as np
-    pixel,sample_dtype,sample_bytes=_sample(bits)
-    if rgb:
-        if bits!=8:raise ValueError('Native RGB video requires8-bit samples')
-        pixel,sample_bytes='rgb24',3
-    if len(raw)!=sample_bytes*side*side*frames:raise ValueError('Native HEVC input frame/sample extent differs')
-    source,stream,decoded=folder/'input.raw',folder/'stream.hevc',folder/'decoded.raw'
-    source.write_bytes(raw)
-    params='lossless='+str(int(crf is None))+':ctu='+str(min(16 if bits==8 else 32,side))+':pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
-    command=[binary,'-nostdin','-hide_banner','-loglevel','error','-threads','1','-filter_threads','1',
-        '-filter_complex_threads','1','-f','rawvideo','-pix_fmt',pixel,'-video_size',str(side)+'x'+str(side),
-        '-framerate','30','-i',source,'-an','-c:v','libx265','-preset','medium','-pix_fmt','gbrp' if rgb else pixel,
-        '-x265-params',params]
-    if crf is not None:command+=['-crf',str(crf)]
-    command+=['-f','hevc','-y',stream];_runtime.run(command,folder,budget,32<<20)
-    if not stream.is_file() or not 0<stream.stat().st_size<=32<<20:raise ValueError('Invalid native HEVC stream extent')
-    if rgb:_decode_rgb(stream,decoded,side,frames,binary,budget)
-    else:_decode_plane(stream,decoded,side,frames,bits,binary,budget)
-    rebuilt=decoded.read_bytes()
-    if np.any(np.frombuffer(rebuilt,dtype=sample_dtype)>((1<<bits)-1)):raise ValueError('Decoded native sample exceeds declared bit depth')
-    if crf is None and rebuilt!=raw:raise ValueError('Native HEVC lossless control changed quantized samples')
-    return stream.read_bytes(),rebuilt
+    return hevc_pixels.decode(_runtime,stream,raw,side,frames,
+        hevc_pixels.native_profile(8,'rgb'),binary,budget)
 
 
 def _encode_plane(raw,side,frames,bits,crf,binary,budget,folder):
-    return _encode_video(raw,side,frames,bits,crf,binary,budget,folder)
+    return hevc_pixels.encode(_runtime,raw,side,frames,
+        hevc_pixels.native_profile(bits),crf,binary,budget,folder)
 
 
 def _encode_rgb(raw,side,frames,crf,binary,budget,folder):
-    return _encode_video(raw,side,frames,8,crf,binary,budget,folder,rgb=True)
+    return hevc_pixels.encode(_runtime,raw,side,frames,
+        hevc_pixels.native_profile(8,'rgb'),crf,binary,budget,folder)
 
 
 def _layout(blob,cap,compression):
@@ -354,8 +323,11 @@ def _decode(blob,binary,digest,work,budget):
 
 
 def decode_archive(blob,*,binary,max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=178):
+    """Decode supported native profiles with entry/exit executable-byte checks."""
     work=_runtime.work(max_work_bytes);budget=_runtime.budget(_wall(wall_seconds));executable,digest=_runtime.binary(binary)
-    return _decode(blob,executable,digest,work,budget)
+    record=_decode(blob,executable,digest,work,budget)
+    hevc_pixels.verify_executable_identity(_runtime,executable,digest)
+    return record
 
 
 def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,triangles=None,
@@ -365,6 +337,8 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
 
     Quantization uses original anchor-relative axis ranges. ``epsilon`` is the
     post-decode source-position acceptance ceiling, not a CRF quality promise.
+    FFmpeg executable bytes are pinned on entry and rechecked before returning
+    an archive or publishing a structured ToleranceExceeded diagnostic.
     """
     import numpy as np
     from . import container
@@ -376,8 +350,9 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
     if ordering not in ('plas-cpu','plas-cuda') or ordering=='plas-cpu' and plas_python is not None:
         raise ValueError('PLAS backend must be explicit; no silent fallback')
     work=_runtime.work(max_work_bytes);budget=_runtime.budget(_wall(wall_seconds));started=time.monotonic()
+    executable,digest=_runtime.binary(binary)
     source,clock,mask,ids,labels,faces,eps=_inputs(X,times,valid,epsilon,track_ids,organ_labels,triangles,work)
-    n,t,_=source.shape;side=_side(n);executable,digest=_runtime.binary(binary)
+    n,t,_=source.shape;side=_side(n)
     anchors,low,high,codes=_quantize(source,mask,bit_depth);left,_=budget.remaining()
     _,sample_dtype,_=_sample(bit_depth)
     video_profile=(VIDEO_PROFILE_8_RGB if sample_layout=='rgb' else VIDEO_PROFILE_8) if bit_depth==8 else VIDEO_PROFILE
@@ -455,9 +430,10 @@ def encode(X,times,valid,epsilon,*,binary,track_ids=None,organ_labels=None,trian
         complete_bytes=len(blob),produced_bytes=len(blob),side_packet_bytes=len(side_blob),video_stream_bytes=video_bytes,
         coded_planes=len(streams),omitted_constant_planes=(1 if sample_layout=='rgb' else 3)-len(streams),
         sample_layout=sample_layout,video_frames=t,grid_side=side,padded_slots=side*side-n,
-        axis_min=low.tolist(),axis_max=high.tolist(),coding_tree_unit_size=min(16 if bit_depth==8 else 32,side),commands=budget.commands,
+        axis_min=low.tolist(),axis_max=high.tolist(),coding_tree_unit_size=min(hevc_pixels.native_profile(bit_depth,sample_layout).coding_tree_unit_size,side),commands=budget.commands,
         child_limits=budget.child_limits,elapsed_seconds=time.monotonic()-started)
     budget.remaining()
+    hevc_pixels.verify_executable_identity(_runtime,executable,digest)
     if not passed:raise ToleranceExceeded(metrics)
     return blob,metrics
 

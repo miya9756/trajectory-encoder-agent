@@ -1,0 +1,11 @@
+{
+  "archive_sha256": "f56742e1146ab3773adbeeaa39bdcc272534de341fcce0c50b46d76df2d68eff",
+  "archived_original_bytes": 8273706,
+  "encoders_or_decoders_run": false,
+  "original_measured_files_unchanged": true,
+  "preserved_document_files": 729,
+  "retired_files": 80,
+  "retirement_manifest_sha256": "5ddd4637d622ff045e25e54a2b6caee706b8f411327699c6adbbf8511bd2409f",
+  "source_arrays_opened": false,
+  "status": "pass"
+}

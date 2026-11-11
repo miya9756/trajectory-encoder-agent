@@ -28,7 +28,7 @@ class SharedSPERRTests(unittest.TestCase):
     def test_final_source_audit_is_required_after_residual_audit(self):
         bad=mesh_archive.MeshRecord(self.X+.1,self.clock,self.faces,{})
         with mock.patch.object(ref.sperr,'_run',side_effect=self.fake_run),mock.patch.object(ref,'_decode',return_value=bad):
-            with self.assertRaisesRegex(ValueError,'original-sample'):ref.encode_candidate(self.X,self.clock,self.faces,.001,binary=self.binary)
+            with self.assertRaisesRegex(ValueError,'source Euclidean error'):ref.encode_candidate(self.X,self.clock,self.faces,.001,binary=self.binary)
 
     def test_malformed_identity_order_nested_quality_and_binary_reject_before_author(self):
         blob,_=self.encoded('morton');a,m=container.unpack(blob)

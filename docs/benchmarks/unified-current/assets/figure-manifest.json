@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "metadata_only": true,
+  "producer_sha256": "2c167ebdc1843ce340536a24ca218c8605863d35606ed9fad28a5abc38c60279",
+  "summary_sha256": "463f04effe2d8a6b6d986bd55aedf8876050da5b8da8040e9b95cb28ca4315be",
+  "outputs": {
+    "architecture-overview.pdf": "08a4d7f0896d5ed62c0d59671c4835f0354d01cce5139f85b780f51e35cda166",
+    "architecture-overview.png": "0561b3b36ac070163d77b0d7dd4e0f3fc6f2fa395966d09c6fb642fb2d6de445",
+    "architecture-overview.svg": "aaa299890268232a690f8cf48213248e04ad1adc80adb71a3f4669c3732957c8",
+    "rd-max-error-overview.pdf": "e68815227a97f9b70a4195c21932267f3b9cab425dca5fcf729b455fdb8c5dea",
+    "rd-max-error-overview.png": "4d509ba4328480a666613162cf892dc6fe07bf779cdf4960f041b44ec467c7c9",
+    "rd-max-error-overview.svg": "8b407f41ed3f6397f2c9df7cb8aeaac16377825c8fef19b99edae9c66829c96e",
+    "rd-unified-overview.pdf": "b0cbfaccb16415acaa8b0c3b9d07752333b03d39439e2d26bd7df08c9c1933f1",
+    "rd-unified-overview.png": "d2dcf6e5e61b1f68da8f80ab115a8c48066a7886b37298dc6032be10f2461419",
+    "rd-unified-overview.svg": "cfb82ee9166d7c11fea5c58bebfaa930002a6f3bce4da00d93055e624fa75354"
+  },
+  "connector_rule": "Straight segments between measured vertices; no smoothing/interpolated mixture curves"
+}

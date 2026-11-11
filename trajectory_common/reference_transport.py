@@ -74,40 +74,46 @@ def unpack_mesh_reference(blob, max_work_bytes, *, kind, method, profiles, valid
     return arrays, metadata, faces
 
 
-def finish_mesh_reference(X, clock, faces, arrays, metadata, total, own, started, binary, digest, max_work_bytes, budget, decode):
+def pack_mesh_reference(X,clock,faces,arrays,metadata,total,own,started,digest,max_work_bytes,budget):
+    """Construct a private unverified payload; public acceptance stays separate."""
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics
-    topology = container.pack({"triangles": faces}, dict(schema=1, vertices=len(X)), compression="zstd")
-    if own + (total + len(topology) + clock.nbytes) * 4 > max_work_bytes:
-        raise MemoryError("Complete reference archive serialization exceeds workspace")
-    arrays.update(times=clock, topology=np.frombuffer(topology, np.uint8))
-    blob = container.pack(arrays, metadata, compression="none")
-    if len(blob) > MAX_STREAM_BYTES + (2 << 20):
-        raise MemoryError("Complete reference archive exceeds byte cap")
-    encode_seconds = time.monotonic()-started
-    started = time.monotonic(); restored = decode(blob, binary, digest, max_work_bytes, budget)
-    decode_seconds = time.monotonic()-started; started = time.monotonic()
-    if (restored.positions.dtype != X.dtype or restored.positions.shape != X.shape
-            or not np.array_equal(restored.times, clock) or not np.array_equal(restored.triangles, faces)):
-        raise ValueError("Reference archive changed mesh/source identities")
-    epsilon = metadata["epsilon"]
-    quality = api.audit(X, restored.positions, np.ones(X.shape[:2], bool), epsilon)
-    if not quality["passed"]:
-        raise ValueError(f"Fresh Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals = mesh_metrics.compare_mesh(X, restored.positions, faces, times=clock, max_work_bytes=max_work_bytes)
-    if normals["max_error"] > epsilon:
-        raise ValueError("Independent reference mesh audit failed")
-    audit_seconds = time.monotonic()-started; budget.remaining()
-    metrics = dict(method=metadata["method"], profile=metadata["profile"], layout=metadata["layout"],
-        author_commit=metadata["author_commit"], binary_sha256=digest, complete_bytes=len(blob), author_stream_bytes=total,
-        raw_coordinate_bytes=int(X.nbytes), raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
-        source_shape=list(X.shape), source_dtype=X.dtype.str, visible_samples=int(X.shape[0]*X.shape[1]),
-        full_coverage=True, audit_passed=True, epsilon=epsilon, max_error=quality["max_error"], rms_error=quality["rms_error"],
-        encode_seconds=encode_seconds, decode_seconds=decode_seconds, audit_seconds=audit_seconds, normal_metrics=normals,
-        scalar_error_scope="per-coordinate epsilon/sqrt(3) rounded down, plus mandatory fresh float32 Euclidean audit",
-        error_scope="all original float32 vertex samples at original times",
-        byte_scope="complete native author streams, exact float64 times, original static faces and all method metadata",
-        prediction_context="whole scalar planes; original vertex order; layout/profile frozen on calibration",
+    from trajectory_codec import container
+    topology=container.pack({'triangles':faces},dict(schema=1,vertices=len(X)),compression='zstd')
+    if own+(total+len(topology)+clock.nbytes)*4>max_work_bytes:
+        raise MemoryError('Complete reference archive serialization exceeds workspace')
+    arrays.update(times=clock,topology=np.frombuffer(topology,np.uint8))
+    blob=container.pack(arrays,metadata,compression='none')
+    if len(blob)>MAX_STREAM_BYTES+(2<<20):raise MemoryError('Complete reference archive exceeds byte cap')
+    metrics=dict(method=metadata['method'],profile=metadata['profile'],layout=metadata['layout'],
+        author_commit=metadata['author_commit'],binary_sha256=digest,complete_bytes=len(blob),author_stream_bytes=total,
+        raw_coordinate_bytes=int(X.nbytes),raw_geometry_bytes=int(X.nbytes+clock.nbytes+faces.nbytes),
+        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(X.shape[0]*X.shape[1]),
+        full_coverage=True,audit_passed=False,audit_status='unverified-private-payload',epsilon=metadata['epsilon'],
+        max_error=None,rms_error=None,encode_seconds=time.monotonic()-started,decode_seconds=0.,audit_seconds=0.,normal_metrics=None,
+        scalar_error_scope='per-coordinate epsilon/sqrt(3) rounded down, plus mandatory fresh float32 Euclidean audit',
+        error_scope='all original float32 vertex samples at original times',
+        byte_scope='complete native author streams, exact float64 times, original static faces and all method metadata',
+        prediction_context='whole scalar planes; original vertex order; layout/profile frozen on calibration',
         total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
-    metrics.update({k:v for k,v in normals.items() if k.startswith("normal_")})
-    return blob, metrics
+    budget.remaining();return blob,metrics
+
+
+def finish_mesh_reference(X,clock,faces,arrays,metadata,total,own,started,binary,digest,max_work_bytes,budget,decode):
+    """Legacy complete canonical acceptance, retained for adapter compatibility."""
+    import numpy as np
+    from trajectory_codec import api,mesh_metrics
+    blob,metrics=pack_mesh_reference(X,clock,faces,arrays,metadata,total,own,started,digest,max_work_bytes,budget)
+    started=time.monotonic();restored=decode(blob,binary,digest,max_work_bytes,budget)
+    decoded=time.monotonic()-started;started=time.monotonic()
+    if (restored.positions.dtype!=X.dtype or restored.positions.shape!=X.shape
+            or not np.array_equal(restored.times,clock) or not np.array_equal(restored.triangles,faces)):
+        raise ValueError('Reference archive changed mesh/source identities')
+    epsilon=metadata['epsilon'];quality=api.audit(X,restored.positions,np.ones(X.shape[:2],bool),epsilon)
+    if not quality['passed']:raise ValueError(f"Fresh Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
+    normals=mesh_metrics.compare_mesh(X,restored.positions,faces,times=clock,max_work_bytes=max_work_bytes)
+    if normals['max_error']>epsilon:raise ValueError('Independent reference mesh audit failed')
+    metrics.update(audit_passed=True,audit_status='fresh-complete-source-audit',max_error=quality['max_error'],
+        rms_error=quality['rms_error'],decode_seconds=decoded,audit_seconds=time.monotonic()-started,normal_metrics=normals,
+        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu)
+    metrics.update({k:v for k,v in normals.items() if k.startswith('normal_')})
+    budget.remaining();return blob,metrics

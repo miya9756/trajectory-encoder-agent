@@ -114,20 +114,9 @@ def _fingerprint(x, clock, mask, ids, labels):
 
 
 def source_fingerprints():
-    """Bounded complete implementation inventory for this measured workflow."""
-    root = Path(__file__).resolve().parents[1]
-    files = [path for package in ('trajectory_common', 'trajectory_codec', 'trajectory_agent')
-             for path in sorted((root / package).glob('*.py'))]
-    if len(files) > 128 or sum(path.stat().st_size for path in files) > 16 << 20:
-        raise MemoryError('Observed-field source inventory exceeds its bounded scope')
-    result = {}
-    for path in files:
-        digest = hashlib.sha256()
-        with path.open('rb') as handle:
-            for block in iter(lambda: handle.read(1 << 20), b''):
-                digest.update(block)
-        result[str(path.relative_to(root))] = digest.hexdigest()
-    return result
+    """Bounded recursive implementation inventory for this measured workflow."""
+    from trajectory_common.source_inventory import source_fingerprints as inventory
+    return inventory(Path(__file__).resolve().parents[1])
 
 
 def _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes):

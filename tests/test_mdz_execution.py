@@ -74,18 +74,18 @@ class ReferenceExecutionContracts(unittest.TestCase):
         self.assertLessEqual(counter['cache_peak_bytes'],row['cache_reserved_bytes'])
         self.assertLessEqual(row['cache_reserved_bytes'],MAX_CACHE_BYTES)
         self.assertTrue(row['normal_diagnostics_performed'])
-        self.assertEqual(row['final_audit_work_bytes'],(256<<20)-len(blob))
+        self.assertEqual(row['final_audit_work_bytes'],(256<<20)-row['source_identity_snapshot_bytes']-len(blob))
         current_best=None
         for candidate in row['candidates']:
             attempt=candidate['attempts'][0]
             retained=0 if current_best is None else current_best
             self.assertEqual(attempt['retained_packet_bytes'],retained)
-            self.assertEqual(attempt['max_work_bytes'],(256<<20)-row['cache_reserved_bytes']-retained)
+            self.assertEqual(attempt['max_work_bytes'],(256<<20)-row['source_identity_snapshot_bytes']-row['cache_reserved_bytes']-retained)
             current_best=min(current_best,candidate['complete_bytes']) if current_best is not None else candidate['complete_bytes']
         for candidate in row['candidates']:
             metrics=candidate['metrics']
             self.assertTrue(metrics['audit_passed'])
-            self.assertEqual(metrics['audit_status'],'fresh-complete-source-audit')
+            self.assertEqual(metrics['audit_status'],'fresh-final-transported-source-audit')
             self.assertFalse(metrics['normal_diagnostics_performed'])
             self.assertIsNone(metrics['normal_metrics'])
         with patch.object(mdz,'_run',side_effect=PortfolioAuthor()):
@@ -190,7 +190,7 @@ class ReferenceExecutionContracts(unittest.TestCase):
                 normal_diagnostics=False,max_work_bytes=64<<20,prune_dominated=False)
         self.assertEqual(len(calls),2)
         self.assertLess(calls[0][0],64<<20)
-        self.assertEqual(calls[1][0],64<<20)
+        self.assertEqual(calls[1][0],(64<<20)-row['source_identity_snapshot_bytes'])
         self.assertLessEqual(calls[1][1],calls[0][1])
         self.assertEqual(row['execution_counters']['author_encode_streams'],6)
         self.assertEqual(row['execution_counters']['source_position_audits'],1)
@@ -207,14 +207,14 @@ class ReferenceExecutionContracts(unittest.TestCase):
         def marginal_witness(X,clock,faces,epsilon,blob,binary,budget,work,**options):
             # A reservation before any cached allocation must not exclude a
             # caller-owned witness that just fits the original audit workspace.
-            self.assertEqual(work,requested)
+            self.assertEqual(work,requested-self.faces.nbytes*2-self.clock.nbytes)
             self.assertTrue(options['context'].enabled)
             self.assertEqual(options['context'].live_bytes,0)
-            if work<requested:raise MemoryError('marginal witness workspace')
+            if work<requested-self.faces.nbytes*2-self.clock.nbytes:raise MemoryError('marginal witness workspace')
             return dict(complete_bytes=len(blob),audit_passed=True,full_coverage=True,
                         max_error=0.,rms_error=0.,normal_diagnostics_performed=False)
         with patch.object(mdz,'_run',side_effect=PortfolioAuthor()), \
-                patch.object(pipeline,'_kind',return_value='fixed-topology-mesh'), \
+                patch.object(pipeline,'_metadata',return_value={'kind':'fixed-topology-mesh'}), \
                 patch.object(pipeline,'_audit',side_effect=marginal_witness) as audit:
             blob,row=pipeline.encode_candidate(self.X,self.clock,self.faces,.005,binary=self.binary,
                 native_witness=bytes(8),normal_diagnostics=False,max_work_bytes=requested)

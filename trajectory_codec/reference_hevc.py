@@ -23,6 +23,7 @@ import time
 import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from . import hevc_pixels
 
 OBSERVED_KIND = 'hevc-observed-field-v1'
 MESH_KIND = 'hevc-mesh-v1'
@@ -32,11 +33,10 @@ MAX_SIDE_BYTES = 8 << 20
 MAX_HEADER_BYTES = 64 << 10
 QUANTIZER = 'anchor-relative-uniform-int32-full-budget-v1'
 RESERVE_RULE = 'one-source-cast-ulp-plus-16-f64-epsilon-v1'
-VIDEO_PROFILE = 'gray8-lossless-byteplanes-ctu32-v3'
-# The pinned libx265 CTU64 inter-prediction path changed smooth picture-edge
-# samples despite lossless=1. A fixed CTU<=32 avoids the reproduced issue while
-# retaining P/B prediction. Fresh byte-exactness verification remains mandatory.
-X265_PARAMETERS = 'lossless=1:pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
+VIDEO_PROFILE = hevc_pixels.BYTEPLANES_V4
+LEGACY_VIDEO_PROFILE = hevc_pixels.BYTEPLANES_V3
+# CTU16 fixes the separately reproduced gray8 picture-edge compatibility issue.
+# Legacy CTU32 packets remain decodable and are never rewritten.
 _runtime = ReferenceRuntime(ReferencePolicy(
     'PLAS HEVC', child_address_space_bytes=768 << 20, max_binary_bytes=128 << 20,
     max_stream_bytes=32 << 20, max_transient_bytes=96 << 20,
@@ -177,30 +177,14 @@ def _grid_map(value, n, side):
 
 
 def _ffmpeg_decode(stream_path, raw_path, side, frames, binary, budget):
-    expected = side*side*frames
-    _runtime.run([binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-        '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'hevc', '-i', stream_path,
-        '-map', '0:v:0', '-an', '-sn', '-dn', '-frames:v', str(frames+1),
-        '-pix_fmt', 'gray', '-vsync', '0', '-f', 'rawvideo', '-y', raw_path],
-        raw_path.parent, budget, expected+side*side)
-    if not raw_path.is_file() or raw_path.stat().st_size != expected:
-        raise ValueError('HEVC decoded gray plane has a different frame count or size')
+    return hevc_pixels.decode(_runtime, stream_path, raw_path, side, frames,
+        hevc_pixels.profile(VIDEO_PROFILE, 8), binary, budget)
 
 
 def _encode_plane(raw, side, frames, binary, budget, directory):
-    raw_path, stream_path, decoded_path = directory/'input.raw', directory/'stream.hevc', directory/'decoded.raw'
-    raw_path.write_bytes(raw)
-    _runtime.run([binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-        '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'rawvideo', '-pix_fmt', 'gray',
-        '-video_size', str(side)+'x'+str(side), '-framerate', '30', '-i', raw_path,
-        '-an', '-c:v', 'libx265', '-preset', 'medium', '-pix_fmt', 'gray',
-        '-x265-params', X265_PARAMETERS+':ctu='+str(min(32,side)), '-f', 'hevc', '-y', stream_path], directory, budget, 32 << 20)
-    if not stream_path.is_file() or not 0 < stream_path.stat().st_size <= 32 << 20:
-        raise ValueError('HEVC encoder returned an empty or oversized stream')
-    _ffmpeg_decode(stream_path, decoded_path, side, frames, binary, budget)
-    if decoded_path.read_bytes() != raw:
-        raise ValueError('HEVC lossless mode changed quantized codes; candidate rejected')
-    return stream_path.read_bytes()
+    encoded, _ = hevc_pixels.encode(_runtime, raw, side, frames,
+        hevc_pixels.profile(VIDEO_PROFILE, 8), None, binary, budget, directory)
+    return encoded
 
 
 def _outer(blob, work):
@@ -238,7 +222,7 @@ def _decode(blob, binary, digest, work, budget):
     if (set(m) != fields or type(m.get('schema')) is not int or m['schema'] != 1
             or m.get('kind') not in (OBSERVED_KIND, MESH_KIND) or m.get('full_coverage') is not True
             or m.get('binary_sha256') != digest or not _hex(digest)
-            or m.get('video_profile') != VIDEO_PROFILE or m.get('quantizer') != QUANTIZER
+            or m.get('video_profile') not in (VIDEO_PROFILE, LEGACY_VIDEO_PROFILE) or m.get('quantizer') != QUANTIZER
             or m.get('reserve_rule') != RESERVE_RULE or type(m.get('side')) is not int or m['side'] != side
             or m.get('ordering') not in ('plas-cpu', 'plas-cuda') or not _hex(m.get('side_sha256'))
             or type(m.get('organ_labels_present')) is not bool):
@@ -366,16 +350,18 @@ def _decode(blob, binary, digest, work, budget):
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
-    """Decode one fixed-format archive using only caller-supplied pinned FFmpeg."""
+    """Decode legacy v3 or current v4 packets with entry/exit-pinned FFmpeg."""
     work = _runtime.work(max_work_bytes);budget = _runtime.budget(_wall(wall_seconds))
     executable, digest = _runtime.binary(binary)
-    return _decode(blob, executable, digest, work, budget)
+    record = _decode(blob, executable, digest, work, budget)
+    hevc_pixels.verify_executable_identity(_runtime, executable, digest)
+    return record
 
 
 def encode(X, times, valid, epsilon, *, binary, track_ids=None, organ_labels=None, triangles=None,
            max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88, threads=1, ordering='plas-cpu',
            plas_python=None, gpu_memory_bytes=512 << 20):
-    """Encode and audit a complete observed field or fully visible mesh."""
+    """Encode/audit a complete field with CTU16 video and entry/exit-pinned FFmpeg."""
     import numpy as np
     from . import container
     if type(threads) is not int or threads != 1:raise ValueError('HEVC uses exactly one numerical thread')
@@ -383,8 +369,9 @@ def encode(X, times, valid, epsilon, *, binary, track_ids=None, organ_labels=Non
     if ordering == 'plas-cpu' and plas_python is not None:
         raise ValueError('plas_python belongs to the explicit plas-cuda encoder backend')
     work = _runtime.work(max_work_bytes);budget = _runtime.budget(_wall(wall_seconds));started = time.monotonic()
+    executable, digest = _runtime.binary(binary)
     source, clock, mask, ids, labels, faces = _inputs(X, times, valid, epsilon, track_ids, organ_labels, triangles, work)
-    n, t, _ = source.shape;side = _side(n);executable, digest = _runtime.binary(binary)
+    n, t, _ = source.shape;side = _side(n)
     anchors, codes, qmin, step, reserve = _quantize(source, mask, float(epsilon))
     left, _ = budget.remaining()
     sorting_work = work-_workspace(source.shape, source.dtype, work)
@@ -465,12 +452,13 @@ def encode(X, times, valid, epsilon, *, binary, track_ids=None, organ_labels=Non
         rms_error=float(epsilon)*math.sqrt(squared/max(1, count)), visible_samples=count, exact_original_timestamps=True,
         exact_original_visibility=True, exact_original_identities=True, exact_original_organ_labels=True,
         hidden_samples_are_nan=True, source_dtype=source.dtype.str)
+    hevc_pixels.verify_executable_identity(_runtime, executable, digest)
     return blob, dict(method='plas-hevc', ordering=ordering, ordering_stats=order_stats,
         audit_passed=True, full_coverage=True, audit=quality, max_error=maximum, rms_error=quality['rms_error'],
         complete_bytes=len(blob), side_packet_bytes=len(side_blob), video_stream_bytes=stream_bytes,
         coded_planes=len(streams), omitted_constant_planes=12-len(streams), video_frames=t,
         grid_side=side, padded_slots=side*side-n, quantization_step=step, formation_reserve=reserve,
-        video_profile=VIDEO_PROFILE, coding_tree_unit_size=min(32,side),
+        video_profile=VIDEO_PROFILE, coding_tree_unit_size=hevc_pixels.profile(VIDEO_PROFILE, 8).coding_tree_unit_size,
         commands=budget.commands, child_limits=budget.child_limits, elapsed_seconds=time.monotonic()-started)
 
 

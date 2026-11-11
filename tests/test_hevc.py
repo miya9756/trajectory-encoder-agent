@@ -86,6 +86,24 @@ class HevcContracts(unittest.TestCase):
         self.assertEqual(metrics['max_error'],0.);self.assertTrue(np.isnan(record.positions).all())
         self.assertIsNone(record.organ_labels);self.assertFalse(record.valid.any())
 
+    def test_legacy_profile_remains_decode_only_compatible(self):
+        blob,metrics=self.encode()
+        self.assertEqual(metrics['video_profile'],'gray8-lossless-byteplanes-ctu16-v4')
+        legacy=self.repack(blob,lambda a,m:m.update(video_profile=codec.LEGACY_VIDEO_PROFILE))
+        self.assertEqual(self.decode(legacy).positions.tobytes(),self.decode(blob).positions.tobytes())
+
+    def test_changed_executable_cannot_publish_encode_or_decode_result(self):
+        blob,_=self.encode();original=self.binary.read_bytes();decode=codec._decode
+        def mutate(*args,**kwargs):
+            record=decode(*args,**kwargs);self.binary.write_bytes(b'changed executable');return record
+        try:
+            with mock.patch.object(codec,'_decode',side_effect=mutate):
+                with self.assertRaisesRegex(ValueError,'binary identity changed'):self.decode(blob)
+            self.binary.write_bytes(original)
+            with mock.patch.object(codec,'_decode',side_effect=mutate):
+                with self.assertRaisesRegex(ValueError,'binary identity changed'):self.encode()
+        finally:self.binary.write_bytes(original)
+
     def test_float64_mesh_preserves_exact_triangles_and_has_no_fabricated_observed_fields(self):
         X=np.nan_to_num(self.X).astype(np.float64);faces=np.array([[0,1,2],[2,3,4]],dtype=np.int64)
         blob,metrics=codec.encode(X,self.times,np.ones(X.shape[:2],bool),.001,binary=self.binary,triangles=faces)
@@ -214,7 +232,7 @@ class RealHevcSmoke(unittest.TestCase):
             path=Path(retained)
             self.assertEqual(path.stat().st_size,240*64*64)
             cases.append(('retained-failed-plane',path.read_bytes(),240))
-        self.assertEqual(codec.VIDEO_PROFILE,'gray8-lossless-byteplanes-ctu32-v3')
+        self.assertEqual(codec.VIDEO_PROFILE,'gray8-lossless-byteplanes-ctu16-v4')
         for name,raw,count in cases:
             with self.subTest(pattern=name),tempfile.TemporaryDirectory() as tmp:
                 directory=Path(tmp);budget=codec._runtime.budget(60.)
@@ -222,7 +240,7 @@ class RealHevcSmoke(unittest.TestCase):
                 self.assertGreater(len(stream),0)
                 self.assertEqual((directory/'decoded.raw').read_bytes(),raw)
                 command=budget.commands[0]
-                self.assertTrue(command[command.index('-x265-params')+1].endswith(':ctu=32'))
+                self.assertIn(':ctu=16:',command[command.index('-x265-params')+1])
 
     def test_real_gray_planes_observed_float32_and_mesh_float64(self):
         binary=Path(os.environ['TRAJECTORY_HEVC_TEST_BINARY'])
