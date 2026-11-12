@@ -62,7 +62,7 @@ def main(argv=None):
     from trajectory_codec import api, container
     from benchmarks.trajectory.datasets import load_cases
     root = Path(__file__).resolve().parents[2]
-    source_hashes = {str(path.relative_to(root)): _hash(path) for path in sorted((root/'trajectory_codec').glob('*.py'))}
+    source_hashes = {str(path.relative_to(root)): _hash(path) for path in sorted((root/'trajectory_codec').rglob('*.py'))}
     source_hashes[str(Path(__file__).relative_to(root))] = _hash(Path(__file__))
     rows = []
     started = time.perf_counter()

@@ -153,10 +153,10 @@ def encode_candidate(
     """
     import numpy as np
     from trajectory_codec import api, container
-    from trajectory_codec import mesh_archive, mesh_metrics
+    from trajectory_codec.mesh import mesh_archive, mesh_metrics
 
     X, clock, faces, epsilon = _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes)
-    from trajectory_codec.mesh_identity import capture_faces, audit_faces
+    from trajectory_codec.mesh.mesh_identity import capture_faces, audit_faces
 
     faces = capture_faces(faces, len(X), max_work_bytes=max_work_bytes)
     opts = _options(options)
@@ -168,7 +168,7 @@ def encode_candidate(
     hist = {}
     packet_count = 0
     if method == "mesh-graph":
-        from trajectory_codec import mesh_graph
+        from trajectory_codec.mesh import mesh_graph
 
         blob = mesh_graph.encode(X, clock, faces, epsilon, max_work_bytes=max_work_bytes, **opts)
         packet_count = 1
@@ -275,7 +275,7 @@ def _source_fingerprints():
 
 
 def _identity(X, times, triangles):
-    from trajectory_codec.mesh_identity import source_identity
+    from trajectory_codec.mesh.mesh_identity import source_identity
 
     return source_identity(X, times, triangles)
 
@@ -659,7 +659,7 @@ def main(argv=None):
             archive_sha256=hashlib.sha256(blob).hexdigest(),
         )
         _unchanged(identities)
-        from trajectory_codec.mesh_archive import _publish_arrays
+        from trajectory_codec.mesh.mesh_archive import _publish_arrays
 
         encoded_summary = (
             json.dumps(summary, indent=2, sort_keys=True, allow_nan=False) + "\n"

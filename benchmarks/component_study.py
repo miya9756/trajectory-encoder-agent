@@ -238,7 +238,7 @@ def worker(path):
         phase='encode-decode-audit'
         if config['kind']=='packing':
             from trajectory_agent import mesh
-            from trajectory_codec import mesh_archive
+            from trajectory_codec.mesh import mesh_archive
             blob,metrics=mesh.encode_candidate(x,clock,faces,q['epsilon'],'greedy-mixed',
                 {'storage_layout':config['storage_layout']},batch_tracks=128,**kwargs)
             packet_check(blob,metrics)

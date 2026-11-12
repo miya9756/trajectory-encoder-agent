@@ -68,8 +68,8 @@ def validate_manifest(value):
         return not p.is_absolute() and p.as_posix() == v and all(x not in ('.', '..') for x in p.parts)
     if not digest(value.get('canonical_npz_sha256')):
         raise ValueError('Canonical NPZ requires a bounded SHA256 identity')
-    from trajectory_codec.unified_grid import METHODS as GRID_METHODS
-    from trajectory_codec.unified_normalized import METHODS as NORMAL_METHODS
+    from trajectory_codec.video.unified_grid import METHODS as GRID_METHODS
+    from trajectory_codec.video.unified_normalized import METHODS as NORMAL_METHODS
     paths = set()
     for expected, g in enumerate(value['gops']):
         n, t = g['rows'], g['frames']
@@ -114,10 +114,10 @@ def decode_record(bundle, g, *, ffmpeg=None, ffprobe=None, scratch, wall_seconds
                    max_work_bytes=WORK, wall_seconds=wall_seconds)
         codes = read_code_array(Path(scratch)/'code.npy')
     elif g['route'] == 'grid':
-        from trajectory_codec.unified_grid import decode
+        from trajectory_codec.video.unified_grid import decode
         codes = decode(path.read_bytes(), ffmpeg=ffmpeg, max_work_bytes=WORK, wall_seconds=min(120., wall_seconds))
     elif g['route'] == 'normalized':
-        from trajectory_codec.unified_normalized import decode
+        from trajectory_codec.video.unified_normalized import decode
         codes = decode(path.read_bytes(), load_metas(bundle, g['meta_files'], g['rows']),
                        max_work_bytes=WORK, wall_seconds=min(120., wall_seconds))
     else:

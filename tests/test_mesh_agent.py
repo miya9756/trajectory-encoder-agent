@@ -13,7 +13,7 @@ from unittest.mock import patch
 import numpy as np
 
 from trajectory_agent import mesh
-from trajectory_codec import mesh_archive
+from trajectory_codec.mesh import mesh_archive
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -70,13 +70,13 @@ class MeshCandidateContracts(unittest.TestCase):
         def shifted(blob,**kwargs):
             d=decode(blob,**kwargs)
             return mesh_archive.MeshRecord(d.positions+.02,d.times,d.triangles,d.metadata)
-        with patch("trajectory_codec.mesh_archive.unpack_mesh",side_effect=shifted):
+        with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh",side_effect=shifted):
             with self.assertRaisesRegex(ValueError,"exceeds epsilon"):
                 mesh.encode_candidate(x,t,f,.005,"raw-zstd")
         def changed_clock(blob,**kwargs):
             d=decode(blob,**kwargs)
             return mesh_archive.MeshRecord(d.positions,d.times+1,d.triangles,d.metadata)
-        with patch("trajectory_codec.mesh_archive.unpack_mesh",side_effect=changed_clock):
+        with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh",side_effect=changed_clock):
             with self.assertRaisesRegex(ValueError,"timestamps"):
                 mesh.encode_candidate(x,t,f,.005,"raw-zstd")
 

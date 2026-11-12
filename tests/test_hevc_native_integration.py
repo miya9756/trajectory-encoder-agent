@@ -12,7 +12,7 @@ import numpy as np
 from trajectory_agent import archive,observed
 from trajectory_codec import container
 from trajectory_codec.observed_archive import ObservedRecord
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 from trajectory_common import archive_registry as routes,capabilities,observed_policies
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,11 +24,11 @@ class NativeHEVCIntegration(unittest.TestCase):
         for kind,scope in KINDS:
             route=routes.decoder_route(dict(kind=kind,module='os.system',binary='/archive/executable'))
             self.assertEqual((route.module,route.entrypoint,route.family,route.record_scope),
-                ('trajectory_codec.reference_hevc_native','decode_archive','hevc',scope))
+                ('trajectory_codec.video.reference_hevc_native','decode_archive','hevc',scope))
             for narrower in ('mesh-sequence-block','mdz-portfolio'):
                 with self.assertRaises(ValueError):routes.decoder_route(dict(kind=kind),scope=narrower)
         self.assertEqual(routes.decoder_route(dict(kind='hevc-observed-field-v1')).module,
-                         'trajectory_codec.reference_hevc')
+                         'trajectory_codec.video.reference_hevc')
 
     def test_sourcefree_observed_route_keeps_signed_and_uint64_identity_contract(self):
         x=np.arange(18,dtype=np.float32).reshape(2,3,3);mask=np.ones((2,3),bool);mask[1,0]=False;x[~mask]=np.nan
@@ -38,7 +38,7 @@ class NativeHEVCIntegration(unittest.TestCase):
         called=mock.Mock(return_value=record)
         with mock.patch.object(archive.importlib,'import_module',return_value=SimpleNamespace(decode_archive=called)) as imported:
             result=archive.decode_archive(blob,decoder_binaries={'hevc':Path('/trusted/ffmpeg')})
-        imported.assert_called_once_with('trajectory_codec.reference_hevc_native')
+        imported.assert_called_once_with('trajectory_codec.video.reference_hevc_native')
         self.assertEqual(called.call_args.kwargs['binary'],Path('/trusted/ffmpeg'))
         self.assertTrue(observed.audit_record(x,times,mask,result,.1,track_ids=ids,organ_labels=labels)['audit_passed'])
 
@@ -83,7 +83,7 @@ sys.meta_path.insert(0,Reject())
 from trajectory_common.capabilities import describe_capability
 from trajectory_common.archive_registry import decoder_route
 assert describe_capability('reference/hevc-native')['options']['bit_depth']['default']==12
-assert decoder_route({'kind':'hevc-native-mesh-v1'}).module=='trajectory_codec.reference_hevc_native'
+assert decoder_route({'kind':'hevc-native-mesh-v1'}).module=='trajectory_codec.video.reference_hevc_native'
 """
         result=subprocess.run([sys.executable,'-S','-c',code],cwd=ROOT,stdout=subprocess.PIPE,stderr=subprocess.PIPE,
             text=True,timeout=10,env=dict(os.environ,PYTHONDONTWRITEBYTECODE='1'))

@@ -45,7 +45,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
         for kind,scope in (('hevc-observed-field-v1','observed'),('hevc-mesh-v1','mesh')):
             route=registry.decoder_route(dict(kind=kind,module='os.system',binary='/archive/chosen'))
             self.assertEqual((route.module,route.entrypoint,route.family,route.record_scope),
-                             ('trajectory_codec.reference_hevc','decode_archive','hevc',scope))
+                             ('trajectory_codec.video.reference_hevc','decode_archive','hevc',scope))
             for narrow in ('mdz-portfolio','mesh-sequence-block'):
                 with self.assertRaises(ValueError):registry.decoder_route(dict(kind=kind),scope=narrow)
 
@@ -61,7 +61,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
             record=object();called=mock.Mock(return_value=record)
             with mock.patch.object(archive.importlib,'import_module',return_value=SimpleNamespace(decode_archive=called)) as imported:
                 self.assertIs(archive.decode_archive(blob,decoder_binaries={'hevc':Path('/installed/ffmpeg')}),record)
-            imported.assert_called_once_with('trajectory_codec.reference_hevc')
+            imported.assert_called_once_with('trajectory_codec.video.reference_hevc')
             self.assertEqual(called.call_args.kwargs['binary'],Path('/installed/ffmpeg'))
             self.assertLess(called.call_args.kwargs['max_work_bytes'],256<<20)
             with mock.patch.object(archive.importlib,'import_module') as imported:
@@ -93,12 +93,12 @@ class HEVCIntegrationContracts(unittest.TestCase):
         self.assertIsNone(row['complete_bytes']);self.assertIsNone(caught.exception.plan['selected'])
 
     def test_encoder_route_forwards_original_dtype_identity_and_exact_ordering(self):
-        import trajectory_codec
+        import trajectory_codec.video
         x=np.ones((2,3,3),np.float64);clock=np.array([-0.,.1,.3]);mask=np.ones((2,3),bool)
         ids=np.array([2**63+1,7],np.uint64);labels=np.array([-1,5],np.int16)
         source=SimpleNamespace(positions=x,times=clock,valid=mask,track_ids=ids,organ_labels=labels)
         result=(b'packet',{'complete_bytes':6});called=mock.Mock(return_value=result)
-        with mock.patch.object(trajectory_codec,'reference_hevc',SimpleNamespace(encode=called),create=True):
+        with mock.patch.object(trajectory_codec.video,'reference_hevc',SimpleNamespace(encode=called),create=True):
             got=observed._encode_inner(observed_policies.candidate_description('plas-hevc'),source,.01,
                 {'hevc':'/installed/ffmpeg'},128,64<<20,100.)
         self.assertIs(got,result)
@@ -143,19 +143,19 @@ class HEVCIntegrationContracts(unittest.TestCase):
         self.assertEqual(observed._plas_python(Path(sys.executable)),str(Path(sys.executable).absolute()))
 
     def test_cuda_encoder_gets_caller_python_and_fixed_gpu_cap_only(self):
-        import trajectory_codec
+        import trajectory_codec.video
         x=np.ones((1,2,3),np.float32)
         source=SimpleNamespace(positions=x,times=np.arange(2,dtype=np.float64),
             valid=np.ones((1,2),bool),track_ids=None,organ_labels=None)
         called=mock.Mock(return_value=(b'packet',{'complete_bytes':6}))
-        with mock.patch.object(trajectory_codec,'reference_hevc',SimpleNamespace(encode=called),create=True):
+        with mock.patch.object(trajectory_codec.video,'reference_hevc',SimpleNamespace(encode=called),create=True):
             observed._encode_inner(observed_policies.candidate_description('plas-hevc-cuda'),
                 source,.01,{'hevc':'/trusted/ffmpeg'},128,64<<20,20.,'/trusted/cuda/python')
         self.assertEqual(called.call_args.kwargs['ordering'],'plas-cuda')
         self.assertEqual(called.call_args.kwargs['plas_python'],'/trusted/cuda/python')
         self.assertEqual(called.call_args.kwargs['gpu_memory_bytes'],512<<20)
         called.reset_mock()
-        with mock.patch.object(trajectory_codec,'reference_hevc',SimpleNamespace(encode=called),create=True):
+        with mock.patch.object(trajectory_codec.video,'reference_hevc',SimpleNamespace(encode=called),create=True):
             observed._encode_inner(observed_policies.candidate_description('plas-hevc'),
                 source,.01,{'hevc':'/trusted/ffmpeg'},128,64<<20,20.,'/unused/python')
         self.assertNotIn('plas_python',called.call_args.kwargs)

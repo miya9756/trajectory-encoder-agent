@@ -1,6 +1,6 @@
 import unittest
 import numpy as np
-from trajectory_codec import encode,decode,audit
+from trajectory_codec import encode, decode, audit
 
 class ComposedAPI(unittest.TestCase):
  def test_auto_returns_actual_smallest_tested_packet(self):

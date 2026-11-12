@@ -122,7 +122,8 @@ def worker(request_path):
     sys.path.insert(0, q["root"])
     import numpy as np
     from benchmarks import mdz_pipeline
-    from trajectory_codec import api, mesh_metrics
+    from trajectory_codec import api
+    from trajectory_codec.mesh import mesh_metrics
     sample, selected = q["sample"], q["winner"]
     started = time.monotonic()
     checks = {}

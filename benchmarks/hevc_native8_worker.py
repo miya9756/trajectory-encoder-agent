@@ -45,7 +45,7 @@ def imported_sources(root,protocol):
 
 
 def no_sorter_or_torch():
-    forbidden=('torch','plas','trajectory_codec.plas_cuda','trajectory_codec.plas_grid','trajectory_codec._plas_cuda_worker')
+    forbidden=('torch','plas','trajectory_codec.video.plas_cuda','trajectory_codec.video.plas_grid','trajectory_codec.video._plas_cuda_worker')
     if any(n==p or n.startswith(p+'.') for n in sys.modules for p in forbidden):
         raise ValueError('Source-free decoder loaded encoder GPU/sorter dependency')
     return dict(torch_loaded=False,plas_sorter_loaded=False,source_arrays_loaded_before_decode=False)
@@ -85,7 +85,8 @@ def phase(request_path):
         for name,expected in protocol['environment']['distributions'].items():
             if importlib.metadata.version(name)!=expected['version']:raise ValueError('Base dependency changed: '+name)
         from trajectory_agent.archive import decode_archive
-        from trajectory_codec import reference_hevc_native,container
+        from trajectory_codec.video import reference_hevc_native
+        from trajectory_codec import container
         binaries={k:v['path'] for k,v in protocol['binaries'].items()}
         if request['phase']=='encode':
             values=source_arrays(case);peak,epsilon=source_bounds(values,case)

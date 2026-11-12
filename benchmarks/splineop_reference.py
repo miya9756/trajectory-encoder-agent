@@ -215,7 +215,8 @@ def _raw_limit(shape):
 
 def _unpack(blob, max_work_bytes):
     import numpy as np
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_PACKET_BYTES:
         raise ValueError("Expected bounded complete SplineOP pilot packet")
     info, desc = mesh_archive._layout(blob)

@@ -6,7 +6,7 @@ import subprocess
 import sys
 import numpy as np
 from unittest import mock
-from trajectory_codec import temporal, temporal_lp
+from trajectory_codec.native import temporal, temporal_lp
 
 
 class TemporalLPPilot(unittest.TestCase):
@@ -80,7 +80,7 @@ class TemporalLPPilot(unittest.TestCase):
         code = """
 import numpy as np
 from scipy.optimize import milp, Bounds
-from trajectory_codec import temporal, temporal_lp
+from trajectory_codec.native import temporal, temporal_lp
 result = milp(np.ones(2), integrality=np.ones(2), bounds=Bounds([0,0], [1,1]))
 assert result.success, result.message
 t = np.linspace(0,1,5)

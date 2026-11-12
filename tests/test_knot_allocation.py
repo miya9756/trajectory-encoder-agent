@@ -6,7 +6,8 @@ import unittest
 from unittest import mock
 import numpy as np
 from benchmarks import knot_allocation as pilot
-from trajectory_codec import container, temporal
+from trajectory_codec import container
+from trajectory_codec.native import temporal
 
 
 def fixture(frames=12):

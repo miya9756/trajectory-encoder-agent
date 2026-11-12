@@ -53,7 +53,8 @@ def _identity(track_ids, organ_labels, tracks):
 def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     """Decode source-free, retaining exact IDs, labels, visibility and clock."""
     import numpy as np
-    from . import api, container, mesh_archive
+    from trajectory_codec import api, container
+    from trajectory_codec.mesh import mesh_archive
 
     budget = _budget(max_work_bytes)
     if type(threads) is not int or threads != 1:
@@ -203,7 +204,8 @@ def encode_candidate(
 ):
     """Encode and audit a complete bounded field without dropping observations."""
     import numpy as np
-    from . import api, container, mesh_archive
+    from trajectory_codec import api, container
+    from trajectory_codec.mesh import mesh_archive
 
     budget = _budget(max_work_bytes)
     if type(threads) is not int or threads != 1:

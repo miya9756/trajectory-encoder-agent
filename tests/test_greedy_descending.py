@@ -10,7 +10,7 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import _temporal_kernels as kernels
+from trajectory_codec.native import _temporal_kernels as kernels
 from trajectory_codec import api
 
 _in_family = kernels._in_family

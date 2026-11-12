@@ -102,14 +102,14 @@ def worker(request_path):
         else:
             family, mode = method.split(':', 1)
             if family == 'grid':
-                from trajectory_codec.unified_grid import encode, decode
+                from trajectory_codec.video.unified_grid import encode, decode
                 blob, metrics = encode(codes, method=mode, ffmpeg=ffmpeg,
                                        max_work_bytes=WORK, wall_seconds=120)
                 public_encode_seconds = time.perf_counter()-stage
                 d = time.perf_counter()
                 rebuilt = decode(blob, ffmpeg=ffmpeg, max_work_bytes=WORK, wall_seconds=120)
             elif family == 'normalized':
-                from trajectory_codec.unified_normalized import encode, decode
+                from trajectory_codec.video.unified_normalized import encode, decode
                 metas = load_metas(source, spec['meta_files'], spec['rows'])
                 blob, metrics = encode(codes, metas, method=mode, max_work_bytes=WORK, wall_seconds=120)
                 public_encode_seconds = time.perf_counter()-stage

@@ -5,7 +5,7 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec.mesh_metrics import compare_mesh
+from trajectory_codec.mesh.mesh_metrics import compare_mesh
 
 
 def triangle(frames=3, dtype=np.float64):
@@ -147,7 +147,7 @@ class MeshMetricContracts(unittest.TestCase):
         # Broadcast views are cheap but advertise a clip that cannot fit.
         x = np.broadcast_to(np.array([0., 0., 0.]), (1000, 240, 3))
         faces = np.broadcast_to(np.array([0, 1, 2]), (200_000, 3))
-        with mock.patch("trajectory_codec.mesh_metrics.np.empty", side_effect=AssertionError("allocation before guard")):
+        with mock.patch("trajectory_codec.mesh.mesh_metrics.np.empty", side_effect=AssertionError("allocation before guard")):
             with self.assertRaises(MemoryError):
                 compare_mesh(x, x, faces, max_work_bytes=2 << 20)
 

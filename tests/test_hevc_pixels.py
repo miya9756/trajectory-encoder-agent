@@ -4,7 +4,7 @@ import tempfile
 from types import SimpleNamespace
 import unittest
 
-from trajectory_codec import hevc_pixels as pixels
+from trajectory_codec.video import hevc_pixels as pixels
 
 
 class PixelContracts(unittest.TestCase):

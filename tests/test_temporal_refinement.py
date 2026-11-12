@@ -4,7 +4,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import api, container, temporal, temporal_lp, temporal_refinement as recipe
+from trajectory_codec import api, container
+from trajectory_codec.native import temporal, temporal_lp, temporal_refinement as recipe
 from trajectory_agent.archive import decode_archive
 
 

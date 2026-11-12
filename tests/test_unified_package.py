@@ -213,7 +213,7 @@ class UnifiedPackageContracts(unittest.TestCase):
 
     def test_published_grid_package_decodes_without_original_source(self):
         import numpy as np
-        from trajectory_codec import unified_grid
+        from trajectory_codec.video import unified_grid
         source, inv, cache = self.fixture(numerical=True)
         codes = np.array([[[0, 255, 127], [255, 0, 128]],
                           [[3, 8, 17], [19, 201, 249]],

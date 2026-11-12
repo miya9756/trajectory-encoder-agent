@@ -28,7 +28,7 @@ BLUE, LINE, PALE = "#3485b8", "#dfe8ed", "#eaf4f3"
 
 def build(output_dir: Path):
     """Write ``mesh-methods.png`` and ``mesh-methods.svg`` to the supplied path."""
-    from trajectory_codec.mesh_graph import tree
+    from trajectory_codec.mesh.mesh_graph import tree
 
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)

@@ -6,8 +6,9 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import container, mesh_dtype_envelope as codec
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import container
+from trajectory_codec.mesh import mesh_dtype_envelope as codec
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 from trajectory_common.archive_registry import decoder_route
 
 
@@ -28,7 +29,7 @@ class MeshDtypeEnvelopeTests(unittest.TestCase):
             self.faces.astype('<u4') if faces is None else faces, dict(kind=codec.INNER_KINDS[0]))
 
     def decode(self, blob, record=None, **kwargs):
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.decode_archive', return_value=record or self.record()) as decode:
+        with mock.patch('trajectory_codec.author.reference_mdz_pipeline.decode_archive', return_value=record or self.record()) as decode:
             result = codec.decode_archive(blob, binary='/trusted/mdz', **kwargs)
         self.assertEqual(decode.call_args.kwargs['binary'], '/trusted/mdz')
         return result, decode
@@ -63,14 +64,14 @@ class MeshDtypeEnvelopeTests(unittest.TestCase):
                 _, meta = container.unpack(wrapped); self.assertEqual(meta['inner_kind'], kind)
                 _, called = self.decode(wrapped); self.assertEqual(called.call_args.args[0], inner)
         route = decoder_route(dict(kind=codec.KIND, module='os.system', binary='/untrusted'))
-        self.assertEqual((route.module, route.family, route.record_scope), ('trajectory_codec.mesh_dtype_envelope','mdz','mesh'))
+        self.assertEqual((route.module, route.family, route.record_scope), ('trajectory_codec.mesh.mesh_dtype_envelope','mdz','mesh'))
         for scope in ('mdz-portfolio','mesh-sequence-block'):
             with self.subTest(scope=scope), self.assertRaises(ValueError): decoder_route(dict(kind=codec.KIND), scope=scope)
 
     def test_sourcefree_common_route_uses_only_trusted_caller_dependency(self):
         from trajectory_agent import archive
         blob = codec.wrap(self.inner, self.faces)
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.decode_archive', return_value=self.record()) as decoded, \
+        with mock.patch('trajectory_codec.author.reference_mdz_pipeline.decode_archive', return_value=self.record()) as decoded, \
              mock.patch.object(codec, 'wrap', side_effect=AssertionError('source arrays unavailable')):
             result = archive.decode_archive(blob, decoder_binaries={'mdz':'/trusted/mdz'})
         self.assertEqual(decoded.call_args.kwargs['binary'], '/trusted/mdz')
@@ -100,7 +101,7 @@ class MeshDtypeEnvelopeTests(unittest.TestCase):
     def test_truncated_compressed_oversized_or_undescribed_payloads_reject_before_decode(self):
         blob = codec.wrap(self.inner, self.faces); arrays, meta = container.unpack(blob)
         bads = (blob[:-1], blob+b'x', container.pack(arrays, meta, compression='zstd'))
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.decode_archive', side_effect=AssertionError('unexpected inner decode')):
+        with mock.patch('trajectory_codec.author.reference_mdz_pipeline.decode_archive', side_effect=AssertionError('unexpected inner decode')):
             for bad in bads:
                 with self.subTest(size=len(bad)), self.assertRaises(ValueError): codec.decode_archive(bad, binary='/trusted/mdz')
         with self.assertRaises(MemoryError): codec.wrap(self.inner, self.faces, max_work_bytes=1 << 20)
@@ -115,7 +116,7 @@ class MeshDtypeEnvelopeTests(unittest.TestCase):
             with self.subTest(record=rec), self.assertRaises(ValueError): self.decode(blob, rec)
         for wall in (True, 0, math.inf, math.nan):
             with self.subTest(wall=wall), self.assertRaises(ValueError): self.decode(blob, wall_seconds=wall)
-        with mock.patch('trajectory_codec.mesh_dtype_envelope.time.monotonic', side_effect=[0.,0.,2.]):
+        with mock.patch('trajectory_codec.mesh.mesh_dtype_envelope.time.monotonic', side_effect=[0.,0.,2.]):
             with self.assertRaises(TimeoutError): self.decode(blob, wall_seconds=1.)
 
 

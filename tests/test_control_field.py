@@ -5,7 +5,7 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import control_field as codec, hybrid_common as common, temporal
+from trajectory_codec.native import control_field as codec, hybrid_common as common, temporal
 
 
 def bilinear(n=100, frames=32, dims=3, dtype=np.float32):

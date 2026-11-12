@@ -6,7 +6,7 @@ import unittest
 import weakref
 from unittest import mock
 import numpy as np
-from trajectory_codec import temporal, temporal_paths as paths
+from trajectory_codec.native import temporal, temporal_paths as paths
 
 
 def fixture(dtype=np.float32, dimensions=3):

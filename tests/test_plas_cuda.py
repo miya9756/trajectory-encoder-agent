@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from trajectory_codec import plas_cuda as P
+from trajectory_codec.video import plas_cuda as P
 from trajectory_common.reference_runtime import ReferenceRuntime
 
 
@@ -48,7 +48,7 @@ class PlasCudaTests(unittest.TestCase):
 
     def test_lazy_discovery_imports_no_numeric_or_cuda_packages(self):
         root = Path(__file__).resolve().parents[1]
-        code = ('import sys;sys.path.insert(0,'+repr(str(root))+');import trajectory_codec.plas_cuda;'
+        code = ('import sys;sys.path.insert(0,'+repr(str(root))+');import trajectory_codec.video.plas_cuda;'
                 'assert not any(n.split(".")[0] in {"numpy","scipy","torch","kornia","plas"} for n in sys.modules)')
         subprocess.run([sys.executable, '-S', '-c', code], timeout=5, check=True)
 

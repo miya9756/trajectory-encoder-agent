@@ -9,7 +9,8 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import container,reference_hevc_native as codec
+from trajectory_codec import container
+from trajectory_codec.video import reference_hevc_native as codec
 
 
 def identity_grid(descriptors,side,**kwargs):
@@ -27,7 +28,7 @@ class NativeHevcContracts(unittest.TestCase):
         self.mask=np.ones((8,17),bool);self.mask[2,:4]=False;self.mask[3,6:11]=False;self.mask[6]=False;self.mask[7,1:]=False
         self.X[~self.mask]=np.nan;self.ids=np.arange(8,dtype=np.uint64)+(1<<63);self.labels=np.arange(8,dtype=np.int16)-4
         self.perturb=False;self.decoded_planes=[]
-        for patch in (mock.patch('trajectory_codec.plas_grid.grid_order',side_effect=identity_grid),
+        for patch in (mock.patch('trajectory_codec.video.plas_grid.grid_order',side_effect=identity_grid),
             mock.patch.object(codec,'_encode_plane',side_effect=self.encode_plane),
             mock.patch.object(codec,'_decode_plane',side_effect=self.decode_plane)):
             patch.start();self.addCleanup(patch.stop)
@@ -122,7 +123,7 @@ class NativeHevcContracts(unittest.TestCase):
         blob,_=self.encode()
         with mock.patch.object(codec,'_inputs',side_effect=AssertionError('source load')), \
              mock.patch.object(codec,'_quantize',side_effect=AssertionError('refit')), \
-             mock.patch('trajectory_codec.plas_grid.grid_order',side_effect=AssertionError('sort')):
+             mock.patch('trajectory_codec.video.plas_grid.grid_order',side_effect=AssertionError('sort')):
             self.assertEqual(self.decode(blob).positions.shape,self.X.shape)
 
     def test_corrupted_stream_hash_models_permutation_and_truncation_reject(self):

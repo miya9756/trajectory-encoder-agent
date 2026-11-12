@@ -111,7 +111,7 @@ def _quantization(X, epsilon):
 def _uniform(X, times, epsilon, mixed, setup, budget):
     """Best feasible integer step per track; all arcs use native admission."""
     import numpy as np
-    from trajectory_codec import temporal
+    from trajectory_codec.native import temporal
     x64, endpoints, origin, q, qmax, dtype = setup
     n, frames, dimensions = X.shape
     ends = []; degrees = []; controls = []; rs = [0]; rc = [0]; widths = []
@@ -161,7 +161,8 @@ def _raw_limit(shape):
 
 def _unpack(blob, max_work_bytes):
     import numpy as np
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_PACKET_BYTES:
         raise ValueError("Expected a bounded complete knot-allocation packet")
     info, descriptors = mesh_archive._layout(blob)
@@ -203,7 +204,7 @@ def _unpack(blob, max_work_bytes):
 def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
     """Decode complete packet only, preserving original window times/track IDs."""
     import numpy as np
-    from trajectory_codec import temporal
+    from trajectory_codec.native import temporal
     arrays, metadata = _unpack(blob, max_work_bytes)
     valid = np.ones(tuple(metadata["shape"][:2]), bool)
     payload = {name:arrays[name] for name in PAYLOAD_NAMES}
@@ -218,7 +219,8 @@ def encode_candidate(X, times, original_track_ids, epsilon, *, profile,
                      max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
     """Fit, frame once with common Zstd3, freshly decode, and audit every sample."""
     import numpy as np
-    from trajectory_codec import api, container, temporal
+    from trajectory_codec import api, container
+    from trajectory_codec.native import temporal
     budget = _Budget(wall_seconds)
     clock, ids = _inputs(X, times, original_track_ids, epsilon, max_work_bytes)
     if not isinstance(profile, str) or profile not in PROFILES:

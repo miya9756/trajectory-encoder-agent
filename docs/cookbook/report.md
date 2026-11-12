@@ -66,12 +66,12 @@ Think of the product as three layers. A numerical backend fits or predicts value
 
 | Owner | Responsibility |
 | --- | --- |
-| `trajectory_codec` | Native representations, containers, explicit author adapters and compositions, source-free reconstruction. |
+| `trajectory_codec` | The shared packet API and container, plus four family subpackages: `native` representations, `mesh` archives and identity transports, `author` adapters and compositions, and `video` grid codecs. Source-free reconstruction. |
 | `trajectory_agent` | Inspect/select/compress workflows, supervised CLIs, archive facade, streaming and sequence application. |
 | `trajectory_common` | Static capabilities, fixed decoder route registry, observation/result contracts and bounded runtime helpers. |
 | `benchmarks` | Study plans, measurement boundaries, historical compatibility names and evidence generation. |
 
-Author implementations and their product adapters live under `trajectory_codec.reference_*`. Historical `benchmarks.*` adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
+Author implementations and their product adapters live under `trajectory_codec.author.reference_*`; the PLAS and HEVC codecs live under `trajectory_codec.video`. Historical `benchmarks.*` adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
 
 The current [architecture figure](assets/architecture-overview.svg) shows the encoding and source-free decoding paths. Shared metadata now has one owner for mesh policies, recursive bounded source inventories, immutable study bindings and race-safe disk accounting. Adding a module or moving a helper into a subpackage changes the measured source identity without exhausting the former 66-file mesh limit. Discovery still imports no numerical backend.
 
@@ -265,9 +265,9 @@ The common native API owns clock/mask framing. Backend arrays cannot use its res
 
 ### Explicit allocation experiments
 
-Use `method="dp-mixed"` in the native packet call for the additive byte-DAG allocator. The optional `trajectory_codec.temporal_refinement.encode` accepts only 1-8 tracks, 1-64 frames and 2/3 coordinates, with at most 64 MiB declared work; it returns `(packet, evidence)` and uses the ordinary native decoder. Its `lp_strategy`, candidate/solver-call budgets and LP deadlines belong in the evidence. It is a small-window research API, not the generic streaming profile.
+Use `method="dp-mixed"` in the native packet call for the additive byte-DAG allocator. The optional `trajectory_codec.native.temporal_refinement.encode` accepts only 1-8 tracks, 1-64 frames and 2/3 coordinates, with at most 64 MiB declared work; it returns `(packet, evidence)` and uses the ordinary native decoder. Its `lp_strategy`, candidate/solver-call budgets and LP deadlines belong in the evidence. It is a small-window research API, not the generic streaming profile.
 
-The separate `trajectory_codec.shared_temporal.encode(X, times, epsilon, policy="entropy", group_size=32, max_work_bytes=256 << 20, threads=1)` returns `(field_blob, evidence)`. Use `policy="additive"` for its retained K-best seed control; `decode(field_blob, ...)` returns the typed native record. This experimental API accepts fully observed XYZ float32/64 arrays only, up to 8,192 rows and 512 frames, with groups at most 32 and K at most 8. Defaults use `max_span=16`, `quantization_ratio=0.5`, `k_paths=8`, a library wall deadline of 88 seconds, 20 million candidate fits and one billion conservative sample visits. The frozen held-out protocol raises the declared sample-visit cap to two billion before measurement; it keeps all other fixed search settings and the hard process supervisor. These caps include reconstruction refits. Shape admission does not guarantee a request fits work, fit-count or wall limits. `pack_mesh(field_blob, faces, ...)` and `decode_mesh(...)` provide the explicit topology wrapper. It is not automatically added to native or MDZ default searches.
+The separate `trajectory_codec.native.shared_temporal.encode(X, times, epsilon, policy="entropy", group_size=32, max_work_bytes=256 << 20, threads=1)` returns `(field_blob, evidence)`. Use `policy="additive"` for its retained K-best seed control; `decode(field_blob, ...)` returns the typed native record. This experimental API accepts fully observed XYZ float32/64 arrays only, up to 8,192 rows and 512 frames, with groups at most 32 and K at most 8. Defaults use `max_span=16`, `quantization_ratio=0.5`, `k_paths=8`, a library wall deadline of 88 seconds, 20 million candidate fits and one billion conservative sample visits. The frozen held-out protocol raises the declared sample-visit cap to two billion before measurement; it keeps all other fixed search settings and the hard process supervisor. These caps include reconstruction refits. Shape admission does not guarantee a request fits work, fit-count or wall limits. `pack_mesh(field_blob, faces, ...)` and `decode_mesh(...)` provide the explicit topology wrapper. It is not automatically added to native or MDZ default searches.
 
 <a id="observed-field"></a>
 ## Recipes: select a codec with births and retirement
@@ -339,7 +339,7 @@ Add identity and other optional decoder flags when available. A missing optional
 
 The ordinary 768 MiB process default is unchanged. GPU preprocessing needs an explicitly declared 8 GiB hard address-space ceiling for Torch/CUDA library mappings; the parent codec's auxiliary workspace remains capped at 256 MiB, separately from the helper's host address-space cap. The CLI's explicit `--memory-mib 8192` sets both soft and hard worker limits to 8 GiB. The helper uses one CPU and limits the PyTorch caching allocator to 512 MiB. That GPU cap excludes CUDA context/driver allocations and other allocators; allocated/reserved peaks are recorded. FFmpeg children retain their own 768 MiB address-space cap and one encoder thread. Actual upstream sorting keeps its convergence schedule and is externally deadline-bounded. The CPU port instead has explicit loop caps and is not bitwise equivalent to upstream CUDA.
 
-For a complete fully observed fixed-topology mesh, the Python `trajectory_codec.reference_hevc.encode` API accepts `triangles=faces`, `ordering="plas-cuda"` and `plas_python=interpreter`; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.
+For a complete fully observed fixed-topology mesh, the Python `trajectory_codec.video.reference_hevc.encode` API accepts `triangles=faces`, `ordering="plas-cuda"` and `plas_python=interpreter`; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.
 
 <a id="archive-decoding"></a>
 ## Recipes: decode, compact and preserve identity
@@ -402,7 +402,7 @@ This interface materializes a bounded complete reconstruction and caps dimension
 Build the pinned MDZ transport using the preserved [driver/build instructions](../../benchmarks/reference_drivers/README.md). Install process limits before importing numerical code. On a compatible complete float32 field:
 
 ```python
-from trajectory_codec import reference_mdz_pipeline
+from trajectory_codec.author import reference_mdz_pipeline
 
 blob, evidence = reference_mdz_pipeline.encode_candidate(
     X, times, faces, epsilon=epsilon, binary=binary,
@@ -590,7 +590,7 @@ The complete corrected study takes 156.94 wall seconds and records 141.13 CPU se
 
 Lossy video should operate on whole coordinate samples rather than independently compressed high and low bytes. If an integer is `q = low + 256 * high`, changing the high byte by one changes the reconstructed integer by 256. Giving both byte planes the same CRF therefore does not give them comparable geometric precision.
 
-The experimental `trajectory_codec.reference_hevc_native` representation instead maps each axis of the anchor-relative residual field into a native 12-bit video sample. Here *native12* names the video sample depth; this remains an FFmpeg/libx265 backend. Find the minimum `low` and maximum `high` over original visible residuals, then use `step = (high - low) / 4095`:
+The experimental `trajectory_codec.video.reference_hevc_native` representation instead maps each axis of the anchor-relative residual field into a native 12-bit video sample. Here *native12* names the video sample depth; this remains an FFmpeg/libx265 backend. Find the minimum `low` and maximum `high` over original visible residuals, then use `step = (high - low) / 4095`:
 
 ```math
 q=\operatorname{round}\left(\frac{r-\mathrm{low}}{\mathrm{step}}\right),\qquad \widehat r=\mathrm{low}+\mathrm{step}\,\widetilde q.
@@ -661,7 +661,7 @@ The CRF study uses one CPU/thread, 256 MiB auxiliary work, a soft 768 MiB/hard 8
 
 The [complete sweep and exclusions](../benchmarks/hevc-crf/points.csv), [raw decisions and error diagnostics](../benchmarks/hevc-crf/summary.json), [broader accepted envelope](../benchmarks/hevc-crf/frontier.json), [original 58-point analysis](../benchmarks/hevc-crf/frontier-primary.json), [RMS-only diagnostics](../benchmarks/hevc-crf/frontier-diagnostic.json), [frozen measured source](../benchmarks/hevc-crf/metadata-evidence.zip) and [postprocessing source and reviews](../benchmarks/hevc-crf/postprocessing-source.zip) retain the distinction between layout changes, CRF changes, source acceptance and mathematical interpolation. This is a finite cookbook comparison on development-known fields, not a proof of universal optimality.
 
-For a bounded field, call `trajectory_codec.reference_hevc_native.encode(X, times, valid, epsilon, binary=ffmpeg, plas_python=cuda_python, bit_depth=12, crf=16, max_work_bytes=256 << 20, wall_seconds=178)`. It returns a complete accepted archive and metrics or raises on failure. Pass exact IDs/labels for observed fields, or `triangles=faces` for fully observed meshes. The common registered decoder uses `decoder_binaries={"hevc": ffmpeg}` and needs the matching executable hash, no GPU and no original source. This experimental API is not added to ordinary selector profiles automatically.
+For a bounded field, call `trajectory_codec.video.reference_hevc_native.encode(X, times, valid, epsilon, binary=ffmpeg, plas_python=cuda_python, bit_depth=12, crf=16, max_work_bytes=256 << 20, wall_seconds=178)`. It returns a complete accepted archive and metrics or raises on failure. Pass exact IDs/labels for observed fields, or `triangles=faces` for fully observed meshes. The common registered decoder uses `decoder_binaries={"hevc": ffmpeg}` and needs the matching executable hash, no GPU and no original source. This experimental API is not added to ordinary selector profiles automatically.
 
 ### What the controlled allocation studies show
 
@@ -715,7 +715,7 @@ def decode(arrays, details, times, valid, *,
     return positions
 ```
 
-This is an interface sketch, not executable plugin registration. Integrate encode and decode explicitly in `trajectory_codec.api`; argument forwarding differs by family. Backend array names must not begin with `_`. Validate source dtype, shapes, finite visible values, clocks, gaps, options and declared workspace before large allocations. Quantize all transmitted state before forming dependent residuals. Reject a malformed/truncated packet, unsupported version, unreasonable decompression extent or nonfinite reconstructed observation.
+This is an interface sketch, not executable plugin registration. Put the module in `trajectory_codec.native` and add one `NATIVE_METHODS` entry in `trajectory_codec.api`; its flags state which shared budgets the backend receives. Backend array names must not begin with `_`. Validate source dtype, shapes, finite visible values, clocks, gaps, options and declared workspace before large allocations. Quantize all transmitted state before forming dependent residuals. Reject a malformed/truncated packet, unsupported version, unreasonable decompression extent or nonfinite reconstructed observation.
 
 ### Add an archive or authored adapter
 

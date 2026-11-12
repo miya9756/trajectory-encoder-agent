@@ -139,7 +139,7 @@ def block_codec(codec, *, binary=None):
                 X, times, faces, epsilon, method, options, max_work_bytes=max_work_bytes
             )
         if codec == 'mdz-selector':
-            from trajectory_codec import reference_mdz_pipeline as mdz_pipeline
+            from trajectory_codec.author import reference_mdz_pipeline as mdz_pipeline
 
             return mdz_pipeline.encode_candidate(
                 X,
@@ -155,7 +155,7 @@ def block_codec(codec, *, binary=None):
                 wall_seconds=wall_seconds,
             )
         if codec == 'mdz-joint':
-            from trajectory_codec import reference_mdz_ordered_models as mdz_ordered_models
+            from trajectory_codec.author import reference_mdz_ordered_models as mdz_ordered_models
 
             return mdz_ordered_models.encode_candidate(
                 X,
@@ -169,7 +169,7 @@ def block_codec(codec, *, binary=None):
                 wall_seconds=wall_seconds,
             )
         if codec == 'mdz':
-            from trajectory_codec import reference_mdz as mdz_reference
+            from trajectory_codec.author import reference_mdz as mdz_reference
 
             return mdz_reference.encode_candidate(
                 X,
@@ -181,7 +181,7 @@ def block_codec(codec, *, binary=None):
                 max_work_bytes=max_work_bytes,
                 wall_seconds=wall_seconds,
             )
-        from trajectory_codec import reference_pfpl as pfpl_reference
+        from trajectory_codec.author import reference_pfpl as pfpl_reference
 
         return pfpl_reference.encode_candidate(
             X,
@@ -226,7 +226,7 @@ def compress_file(
     """
     import numpy as np
     from trajectory_common.npy_io import NpyPositionSource, NpyReader
-    from trajectory_codec import mesh_sequence as archive
+    from trajectory_codec.mesh import mesh_sequence as archive
 
     if (
         isinstance(wall_seconds, bool)
@@ -442,8 +442,8 @@ def decode_file(
 ):
     """Scatter decoded time blocks into a C-order NPY, with bounded output size."""
     import numpy as np
-    from trajectory_codec.mesh_sequence import MeshSequenceReader
-    from trajectory_codec.mesh_archive import _publish_arrays
+    from trajectory_codec.mesh.mesh_sequence import MeshSequenceReader
+    from trajectory_codec.mesh.mesh_archive import _publish_arrays
 
     output = Path(output).absolute()
     with MeshSequenceReader(
@@ -589,7 +589,7 @@ def main(argv=None):
                 **limits,
             )
         else:
-            from trajectory_codec.mesh_sequence import MeshSequenceReader
+            from trajectory_codec.mesh.mesh_sequence import MeshSequenceReader
 
             with MeshSequenceReader(args.input, **limits) as reader:
                 if args.command == 'inspect':
@@ -601,7 +601,7 @@ def main(argv=None):
                     )
                 else:
                     import numpy as np
-                    from trajectory_codec.mesh_archive import _publish_arrays
+                    from trajectory_codec.mesh.mesh_archive import _publish_arrays
 
                     def decode(blob, **options):
                         return decode_mesh_block(blob, binary=args.binary, **options)

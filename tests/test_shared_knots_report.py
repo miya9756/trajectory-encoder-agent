@@ -36,7 +36,7 @@ def fixture():
         all_vertices_and_frames_retained=True) for i in range(4)]
     options = dict(group_size=32, max_span=16, quantization_ratio=.5,
                    threads=1, max_work_bytes=256 << 20, wall_seconds=88)
-    methods = {m:dict(module='trajectory_codec.shared_temporal', options=dict(options)) for m in report.METHODS[:4]}
+    methods = {m:dict(module='trajectory_codec.native.shared_temporal', options=dict(options)) for m in report.METHODS[:4]}
     for method in report.METHODS[2:4]:
         methods[method]['options'].update(k_paths=8, max_sample_evaluations=2_000_000_000)
     methods.update(mdz=dict(module='benchmarks.mdz_reference'),

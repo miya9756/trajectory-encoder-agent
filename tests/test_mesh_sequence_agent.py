@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 
 from trajectory_agent import mesh_sequence as agent
-from trajectory_codec.mesh_sequence import MeshSequenceReader
+from trajectory_codec.mesh.mesh_sequence import MeshSequenceReader
 
 ROOT = Path(__file__).resolve().parents[1]
 

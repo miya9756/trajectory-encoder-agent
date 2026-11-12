@@ -24,7 +24,7 @@ def build(output):
         for j in range(side-1):
             k=i*side+j;faces.extend(((k,k+1,k+side),(k+1,k+side+1,k+side)))
     triangles=np.asarray(faces,np.uint32)
-    from trajectory_codec.mesh_archive import _publish_arrays
+    from trajectory_codec.mesh.mesh_archive import _publish_arrays
     values=[(output/'X.npy',x),(output/'times.npy',times),(output/'triangles.npy',triangles)]
     meta=dict(kind='synthetic-wave-sheet',coordinate_unit='arbitrary world units',up_axis='y',shape=list(x.shape),faces=len(triangles),full_visibility=True)
     encoded=(json.dumps(meta,indent=2,allow_nan=False)+'\n').encode()

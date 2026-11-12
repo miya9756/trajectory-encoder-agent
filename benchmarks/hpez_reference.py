@@ -50,7 +50,8 @@ def _stream_specs(shape, layout):
 
 def _unpack(blob, max_work_bytes):
     import numpy as np
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
     if not isinstance(blob, bytes) or len(blob) > MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected a bounded complete HPEZ geometry archive")
     info, descriptors = mesh_archive._layout(blob)
@@ -91,7 +92,7 @@ def _unpack(blob, max_work_bytes):
 
 def _decode(blob, binary, digest, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh_archive import MeshRecord
+    from trajectory_codec.mesh.mesh_archive import MeshRecord
     arrays, m, faces, specs = _unpack(blob, max_work_bytes)
     if digest != m["binary_sha256"]:
         raise ValueError("HPEZ decoder binary differs from the archived identity")
@@ -137,7 +138,8 @@ def encode_candidate(X, times, triangles, epsilon, *, binary, layout,
                      wall_seconds=120):
     """Run official full-q4 HPEZ, frame complete bytes, freshly decode and audit."""
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics
+    from trajectory_codec import api, container
+    from trajectory_codec.mesh import mesh_metrics
     budget = _Budget(wall_seconds)
     max_work_bytes = _work(max_work_bytes)
     clock, faces, own = _inputs(X, times, triangles, epsilon, max_work_bytes)

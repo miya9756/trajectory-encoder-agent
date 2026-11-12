@@ -152,7 +152,8 @@ def _model_parts(blob,family):
 
 
 def _model_proof(old_blob,new_blob,family):
-    from trajectory_codec import container,motion_model
+    from trajectory_codec import container
+    from trajectory_codec.native import motion_model
     old_model,old_residual,old_meta,old_order=_model_parts(old_blob,family)
     new_model,new_residual,new_meta,new_order=_model_parts(new_blob,family)
     if old_meta!=new_meta or old_residual!=new_residual:
@@ -189,7 +190,7 @@ def worker(request_path):
         if len(new_blob)>len(old_blob):raise ValueError('New complete archive is larger than its paired legacy archive')
         phase='complete-source-free-decode'
         if pair['mode']=='packing':
-            from trajectory_codec import mesh_archive
+            from trajectory_codec.mesh import mesh_archive
             old=mesh_archive.unpack_mesh(old_blob,max_work_bytes=WORK_BYTES,threads=1)
             new=mesh_archive.unpack_mesh(new_blob,max_work_bytes=WORK_BYTES,threads=1)
         else:

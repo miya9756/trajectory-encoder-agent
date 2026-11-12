@@ -74,7 +74,7 @@ def full_audit(values, record, case, epsilon, *, max_work_bytes=256 << 20):
     elif case['record_scope']=='mesh':
         if any(getattr(record,k,None) is not None for k in ('valid','track_ids','organ_labels')):
             raise ValueError('Mesh record invented observed-field attributes')
-        from trajectory_codec.mesh_identity import audit_record
+        from trajectory_codec.mesh.mesh_identity import audit_record
         quality=audit_record(values['positions'],values['times'],values['triangles'],epsilon,record,
             max_work_bytes=max_work_bytes,normal_diagnostics=False)
         quality=dict(quality,visible_samples=len(values['positions'])*values['positions'].shape[1],

@@ -95,7 +95,7 @@ class KnotPathContracts(unittest.TestCase):
         def pack(arrays,m,**kw):
             code=tuple(arrays['rankcode']);size=costs[code];blob=('P'+str(code)).encode().ljust(size,b'_');packets[blob]=arrays;return blob
         quality=dict(passed=True,max_error=0.,rms_error=0.)
-        from trajectory_codec import temporal_paths
+        from trajectory_codec.native import temporal_paths
         with mock.patch.object(pilot,'encode_candidate',side_effect=seed),mock.patch.object(container,'unpack',side_effect=unpack),\
              mock.patch.object(container,'pack',side_effect=pack),mock.patch.object(container,'packet_info',return_value=dict(header_bytes=10,payload_bytes=60)),\
              mock.patch.object(knot_paths,'_audit',return_value=(quality,0.,0.)),\

@@ -2,7 +2,8 @@
 import unittest
 import numpy as np
 from trajectory_agent.archive import decode_archive
-from trajectory_codec import api,container,mesh_archive,observed_archive
+from trajectory_codec import api, container, observed_archive
+from trajectory_codec.mesh import mesh_archive
 
 class ObservedIdentityContracts(unittest.TestCase):
     def setUp(self):

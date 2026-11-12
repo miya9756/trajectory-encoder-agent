@@ -16,7 +16,7 @@ import numpy as np
 
 from benchmarks import mdz_models as ref
 from trajectory_codec import api, container
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 
 
 def fixture():

@@ -50,14 +50,14 @@ def read(path, maximum=64 << 20):
 def definitions():
     old = unified.definitions()
     return {
-        'independent-greedy': dict(module='trajectory_codec.shared_temporal',
+        'independent-greedy': dict(module='trajectory_codec.native.shared_temporal',
             family='independent', allocator='greedy-mixed', options=dict(TEMPORAL_OPTIONS)),
-        'independent-dp': dict(module='trajectory_codec.shared_temporal',
+        'independent-dp': dict(module='trajectory_codec.native.shared_temporal',
             family='independent', allocator='dp-mixed', options=dict(TEMPORAL_OPTIONS)),
-        'shared-additive': dict(module='trajectory_codec.shared_temporal',
+        'shared-additive': dict(module='trajectory_codec.native.shared_temporal',
             family='shared', allocator='additive', options=dict(TEMPORAL_OPTIONS, k_paths=8,
                 max_sample_evaluations=SHARED_SAMPLE_EVALUATIONS)),
-        'shared-entropy': dict(module='trajectory_codec.shared_temporal',
+        'shared-entropy': dict(module='trajectory_codec.native.shared_temporal',
             family='shared', allocator='entropy', options=dict(TEMPORAL_OPTIONS, k_paths=8,
                 max_sample_evaluations=SHARED_SAMPLE_EVALUATIONS)),
         'mdz': copy.deepcopy(old['mdz']),
@@ -245,9 +245,9 @@ def audit_source(source, record, epsilon):
 
 def encode_call(definition, authors, source, epsilon):
     x, clock, faces = source
-    if definition.get('module') != 'trajectory_codec.shared_temporal':
+    if definition.get('module') != 'trajectory_codec.native.shared_temporal':
         return unified.encode_call(definition, authors, x, clock, faces, epsilon)
-    from trajectory_codec import shared_temporal
+    from trajectory_codec.native import shared_temporal
     options = dict(definition['options'])
     if definition['family'] == 'independent':
         field, metrics = shared_temporal.encode_independent(
@@ -263,8 +263,8 @@ def encode_call(definition, authors, source, epsilon):
 
 
 def decode_call(definition, authors, blob):
-    if definition.get('module') == 'trajectory_codec.shared_temporal':
-        from trajectory_codec.shared_temporal import decode_mesh
+    if definition.get('module') == 'trajectory_codec.native.shared_temporal':
+        from trajectory_codec.native.shared_temporal import decode_mesh
         return decode_mesh(blob, max_work_bytes=LIMITS['max_work_bytes'], threads=1)
     return unified.decode_call(definition, authors, blob)
 
@@ -296,7 +296,7 @@ def warmup_worker():
     """One tiny common native/shared warmup, charged to every encoder phase."""
     rt.install_limits(True, limits=LIMITS)
     import numpy as np
-    from trajectory_codec import shared_temporal
+    from trajectory_codec.native import shared_temporal
     clock = np.arange(12, dtype=np.float64)
     x = np.zeros((4, len(clock), 3), np.float32)
     for row in range(len(x)):
@@ -309,7 +309,7 @@ def warmup_worker():
     for policy in ('additive', 'entropy'):
         blob, _ = shared_temporal.encode(x, clock, .001, policy=policy, k_paths=8, **options)
         shared_temporal.decode(blob, max_work_bytes=LIMITS['max_work_bytes'], threads=1)
-    from trajectory_codec import _temporal_kernels
+    from trajectory_codec.native import _temporal_kernels
     threads = 1
     if _temporal_kernels.NUMBA_AVAILABLE:
         import numba

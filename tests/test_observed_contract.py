@@ -130,7 +130,7 @@ class IndependentObservedContracts(unittest.TestCase):
         self.assertIsNone(failure.exception.plan['selected'])
 
     def test_float64_keeps_dtype_and_skips_authors_without_calling_them(self):
-        from trajectory_codec import reference_observed, reference_observed_mdz
+        from trajectory_codec.author import reference_observed, reference_observed_mdz
         source = self.X.astype(np.float64)
         with mock.patch.object(reference_observed, 'encode_candidate') as direct, \
                 mock.patch.object(reference_observed_mdz, 'encode_candidate') as spatial:

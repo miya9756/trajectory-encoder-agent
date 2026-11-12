@@ -128,7 +128,7 @@ def encode_call(definition,authors,x,clock,faces,epsilon):
 
 def decode_call(definition,authors,blob):
     if definition['module']=='trajectory_agent.mesh':
-        from trajectory_codec import mesh_archive
+        from trajectory_codec.mesh import mesh_archive
         return mesh_archive.unpack_mesh(blob,threads=1,max_work_bytes=LIMITS['max_work_bytes'])
     module=importlib.import_module(definition['module'])
     return module.decode_archive(blob,binary=_author(definition,authors)['binary'],max_work_bytes=LIMITS['max_work_bytes'],wall_seconds=86)
@@ -152,7 +152,7 @@ def _tiny_native_warmup():
     from trajectory_agent import mesh
     x,clock,faces=_warmup()
     mesh.encode_candidate(x,clock,faces,.001,'greedy-mixed',dict(storage_layout='auto-bitplanes'),batch_tracks=128,max_work_bytes=LIMITS['max_work_bytes'])
-    from trajectory_codec import _temporal_kernels
+    from trajectory_codec.native import _temporal_kernels
     layer=None;threads=1
     if _temporal_kernels.NUMBA_AVAILABLE:
         import numba

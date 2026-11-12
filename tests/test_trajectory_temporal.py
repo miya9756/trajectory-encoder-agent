@@ -4,8 +4,8 @@ import itertools
 import unittest
 import numpy as np
 
-from trajectory_codec import temporal
-from trajectory_codec import _temporal_kernels as k
+from trajectory_codec.native import temporal
+from trajectory_codec.native import _temporal_kernels as k
 
 
 class TemporalContracts(unittest.TestCase):

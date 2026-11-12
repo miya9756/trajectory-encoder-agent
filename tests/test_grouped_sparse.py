@@ -5,7 +5,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import api, container, grouped_sparse, temporal
+from trajectory_codec import api, container
+from trajectory_codec.native import grouped_sparse, temporal
 
 
 class GroupedSparseContracts(unittest.TestCase):

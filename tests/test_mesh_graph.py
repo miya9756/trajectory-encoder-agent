@@ -5,7 +5,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import container, mesh_graph as codec
+from trajectory_codec import container
+from trajectory_codec.mesh import mesh_graph as codec
 
 
 def numerical_packet(blob):

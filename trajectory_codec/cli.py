@@ -63,7 +63,7 @@ def _npy_header(handle, shape, dtype):
 
 def encode_file(args):
     import numpy as np
-    from . import api
+    from trajectory_codec import api
 
     started = time.monotonic()
     source = NpyReader(args.input)
@@ -152,7 +152,7 @@ def encode_file(args):
                 handle.write(U64.pack(len(packet)))
                 handle.write(packet)
                 total += len(block)
-                from . import container
+                from trajectory_codec import container
 
                 info = container.packet_info(packet)['metadata']
                 progress = dict(tracks=total, of=M, archive_bytes=handle.tell())
@@ -179,7 +179,7 @@ def encode_file(args):
 
 def decode_file(args):
     import numpy as np
-    from . import api
+    from trajectory_codec import api
 
     started = time.monotonic()
     output = Path(args.output)

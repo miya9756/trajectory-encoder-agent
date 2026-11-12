@@ -32,7 +32,8 @@ def row_permutation(value, rows, error):
 def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False, max_faces=16384):
     """Decode lossless topology and check the exact clock after outer preflight."""
     import numpy as np
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
 
     topology = arrays['topology'].tobytes()
     info, descriptors = mesh_archive._layout(topology)
@@ -73,7 +74,8 @@ def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False,
 def unpack_mesh_reference(blob, max_work_bytes, *, kind, method, profiles, validate):
     """Shared non-numerical geometry framing for PFPL and SPERR references."""
     import numpy as np
-    from trajectory_codec import container, mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or len(blob) > MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected a bounded complete reference geometry archive")
@@ -193,7 +195,8 @@ def finish_mesh_reference(
 ):
     """Legacy complete canonical acceptance, retained for adapter compatibility."""
     import numpy as np
-    from trajectory_codec import api, mesh_metrics
+    from trajectory_codec import api
+    from trajectory_codec.mesh import mesh_metrics
 
     blob, metrics = pack_mesh_reference(
         X, clock, faces, arrays, metadata, total, own, started, digest, max_work_bytes, budget

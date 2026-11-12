@@ -9,7 +9,8 @@ import zlib
 
 import numpy as np
 
-from trajectory_codec import api, container, shared_temporal as shared
+from trajectory_codec import api, container
+from trajectory_codec.native import shared_temporal as shared
 
 
 def fixture(dtype=np.float32, tracks=5, frames=17):

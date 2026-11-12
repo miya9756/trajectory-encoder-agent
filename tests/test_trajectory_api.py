@@ -53,7 +53,7 @@ class TrajectoryAPI(unittest.TestCase):
             encode(x,valid=self.v)
 
     def test_budget_rejected_before_backend(self):
-        with mock.patch('trajectory_codec.baselines.encode',side_effect=AssertionError('too late')):
+        with mock.patch('trajectory_codec.native.baselines.encode',side_effect=AssertionError('too late')):
             with self.assertRaises(MemoryError):
                 encode(self.x,max_work_bytes=1<<20)
         b=encode(self.x)

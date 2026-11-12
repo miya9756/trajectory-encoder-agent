@@ -5,8 +5,9 @@ from unittest import mock
 import numpy as np
 
 from trajectory_agent.archive import decode_archive
-from trajectory_codec import api, archive_envelope, shared_temporal
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import api, archive_envelope
+from trajectory_codec.native import shared_temporal
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 
 
 class SharedTemporalIntegration(unittest.TestCase):

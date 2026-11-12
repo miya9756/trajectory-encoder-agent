@@ -109,7 +109,7 @@ Think of the product as three layers. A numerical backend fits or predicts value
 \toprule
 \textbf{Owner} & \textbf{Responsibility} \\
 \midrule
-\texttt{\nolinkurl{trajectory_codec}} & Native representations, containers, explicit author adapters and compositions, source-free reconstruction. \\
+\texttt{\nolinkurl{trajectory_codec}} & The shared packet API and container, plus four family subpackages: \texttt{\nolinkurl{native}} representations, \texttt{\nolinkurl{mesh}} archives and identity transports, \texttt{\nolinkurl{author}} adapters and compositions, and \texttt{\nolinkurl{video}} grid codecs. Source-free reconstruction. \\
 \texttt{\nolinkurl{trajectory_agent}} & Inspect/select/compress workflows, supervised CLIs, archive facade, streaming and sequence application. \\
 \texttt{\nolinkurl{trajectory_common}} & Static capabilities, fixed decoder route registry, observation/result contracts and bounded runtime helpers. \\
 \texttt{\nolinkurl{benchmarks}} & Study plans, measurement boundaries, historical compatibility names and evidence generation. \\
@@ -117,7 +117,7 @@ Think of the product as three layers. A numerical backend fits or predicts value
 \end{tabular}
 \end{minipage}
 \par\medskip
-Author implementations and their product adapters live under \texttt{\nolinkurl{trajectory_codec.reference_*}}. Historical \texttt{\nolinkurl{benchmarks.*}} adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
+Author implementations and their product adapters live under \texttt{\nolinkurl{trajectory_codec.author.reference_*}}; the PLAS and HEVC codecs live under \texttt{\nolinkurl{trajectory_codec.video}}. Historical \texttt{\nolinkurl{benchmarks.*}} adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
 
 The current \href{assets/architecture-overview.svg}{architecture figure} shows the encoding and source-free decoding paths. Shared metadata now has one owner for mesh policies, recursive bounded source inventories, immutable study bindings and race-safe disk accounting. Adding a module or moving a helper into a subpackage changes the measured source identity without exhausting the former 66-file mesh limit. Discovery still imports no numerical backend.
 
@@ -351,9 +351,9 @@ The common native API owns clock/mask framing. Backend arrays cannot use its res
 
 \Needspace{65pt}\hypertarget{explicit-allocation-experiments}{}
 \subsection{Explicit allocation experiments}
-Use \texttt{\nolinkurl{method="dp-mixed"}} in the native packet call for the additive byte-DAG allocator. The optional \texttt{\nolinkurl{trajectory_codec.temporal_refinement.encode}} accepts only 1-8 tracks, 1-64 frames and 2/3 coordinates, with at most 64 MiB declared work; it returns \texttt{\nolinkurl{(packet, evidence)}} and uses the ordinary native decoder. Its \texttt{\nolinkurl{lp_strategy}}, candidate/solver-call budgets and LP deadlines belong in the evidence. It is a small-window research API, not the generic streaming profile.
+Use \texttt{\nolinkurl{method="dp-mixed"}} in the native packet call for the additive byte-DAG allocator. The optional \texttt{\nolinkurl{trajectory_codec.native.temporal_refinement.encode}} accepts only 1-8 tracks, 1-64 frames and 2/3 coordinates, with at most 64 MiB declared work; it returns \texttt{\nolinkurl{(packet, evidence)}} and uses the ordinary native decoder. Its \texttt{\nolinkurl{lp_strategy}}, candidate/solver-call budgets and LP deadlines belong in the evidence. It is a small-window research API, not the generic streaming profile.
 
-The separate \texttt{\nolinkurl{trajectory_codec.shared_temporal.encode(X, times, epsilon, policy="entropy", group_size=32, max_work_bytes=256 << 20, threads=1)}} returns \texttt{\nolinkurl{(field_blob, evidence)}}. Use \texttt{\nolinkurl{policy="additive"}} for its retained K-best seed control; \texttt{\nolinkurl{decode(field_blob, ...)}} returns the typed native record. This experimental API accepts fully observed XYZ float32/64 arrays only, up to 8,192 rows and 512 frames, with groups at most 32 and K at most 8. Defaults use \texttt{\nolinkurl{max_span=16}}, \texttt{\nolinkurl{quantization_ratio=0.5}}, \texttt{\nolinkurl{k_paths=8}}, a library wall deadline of 88 seconds, 20 million candidate fits and one billion conservative sample visits. The frozen held-out protocol raises the declared sample-visit cap to two billion before measurement; it keeps all other fixed search settings and the hard process supervisor. These caps include reconstruction refits. Shape admission does not guarantee a request fits work, fit-count or wall limits. \texttt{\nolinkurl{pack_mesh(field_blob, faces, ...)}} and \texttt{\nolinkurl{decode_mesh(...)}} provide the explicit topology wrapper. It is not automatically added to native or MDZ default searches.
+The separate \texttt{\nolinkurl{trajectory_codec.native.shared_temporal.encode(X, times, epsilon, policy="entropy", group_size=32, max_work_bytes=256 << 20, threads=1)}} returns \texttt{\nolinkurl{(field_blob, evidence)}}. Use \texttt{\nolinkurl{policy="additive"}} for its retained K-best seed control; \texttt{\nolinkurl{decode(field_blob, ...)}} returns the typed native record. This experimental API accepts fully observed XYZ float32/64 arrays only, up to 8,192 rows and 512 frames, with groups at most 32 and K at most 8. Defaults use \texttt{\nolinkurl{max_span=16}}, \texttt{\nolinkurl{quantization_ratio=0.5}}, \texttt{\nolinkurl{k_paths=8}}, a library wall deadline of 88 seconds, 20 million candidate fits and one billion conservative sample visits. The frozen held-out protocol raises the declared sample-visit cap to two billion before measurement; it keeps all other fixed search settings and the hard process supervisor. These caps include reconstruction refits. Shape admission does not guarantee a request fits work, fit-count or wall limits. \texttt{\nolinkurl{pack_mesh(field_blob, faces, ...)}} and \texttt{\nolinkurl{decode_mesh(...)}} provide the explicit topology wrapper. It is not automatically added to native or MDZ default searches.
 
 
 \Needspace{350pt}\hypertarget{observed-field}{}
@@ -431,7 +431,7 @@ Add identity and other optional decoder flags when available. A missing optional
 
 The ordinary 768 MiB process default is unchanged. GPU preprocessing needs an explicitly declared 8 GiB hard address-space ceiling for Torch/CUDA library mappings; the parent codec's auxiliary workspace remains capped at 256 MiB, separately from the helper's host address-space cap. The CLI's explicit \texttt{\nolinkurl{--memory-mib 8192}} sets both soft and hard worker limits to 8 GiB. The helper uses one CPU and limits the PyTorch caching allocator to 512 MiB. That GPU cap excludes CUDA context/driver allocations and other allocators; allocated/reserved peaks are recorded. FFmpeg children retain their own 768 MiB address-space cap and one encoder thread. Actual upstream sorting keeps its convergence schedule and is externally deadline-bounded. The CPU port instead has explicit loop caps and is not bitwise equivalent to upstream CUDA.
 
-For a complete fully observed fixed-topology mesh, the Python \texttt{\nolinkurl{trajectory_codec.reference_hevc.encode}} API accepts \texttt{\nolinkurl{triangles=faces}}, \texttt{\nolinkurl{ordering="plas-cuda"}} and \texttt{\nolinkurl{plas_python=interpreter}}; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.
+For a complete fully observed fixed-topology mesh, the Python \texttt{\nolinkurl{trajectory_codec.video.reference_hevc.encode}} API accepts \texttt{\nolinkurl{triangles=faces}}, \texttt{\nolinkurl{ordering="plas-cuda"}} and \texttt{\nolinkurl{plas_python=interpreter}}; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.
 
 
 \Needspace{180pt}\hypertarget{archive-decoding}{}
@@ -503,7 +503,7 @@ Build the pinned MDZ transport using the preserved \href{../../benchmarks/refere
 
 \Needspace{128pt}
 \begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single,framesep=5pt,rulecolor=\color{border}]
-from trajectory_codec import reference_mdz_pipeline
+from trajectory_codec.author import reference_mdz_pipeline
 
 blob, evidence = reference_mdz_pipeline.encode_candidate(
     X, times, faces, epsilon=epsilon, binary=binary,
@@ -708,11 +708,11 @@ The study declares one CPU/thread, 256 MiB auxiliary work, a 768 MiB soft worker
 The complete corrected study takes 156.94 wall seconds and records 141.13 CPU seconds across its phases. Maximum measured individual process RSS is 1,137.01 MiB; that is not a simultaneous process-tree sum. The highest reported PyTorch allocation is 33.55 MiB, with 34 MiB reserved, separately from CUDA context/driver memory and the 8 GiB address-space ceiling. No phase fails its resource or acceptance limits. The rejected predecessor and the insufficient no-B-frame attempt remain in the diagnostic evidence; none of their timings is substituted into this table.
 
 
-\Needspace{175pt}\hypertarget{hevc-crf}{}
+\Needspace{176pt}\hypertarget{hevc-crf}{}
 \subsection{Whole-sample video: CRF and the measured envelope}
 Lossy video should operate on whole coordinate samples rather than independently compressed high and low bytes. If an integer is \texttt{\nolinkurl{q = low + 256 * high}}, changing the high byte by one changes the reconstructed integer by 256. Giving both byte planes the same CRF therefore does not give them comparable geometric precision.
 
-The experimental \texttt{\nolinkurl{trajectory_codec.reference_hevc_native}} representation instead maps each axis of the anchor-relative residual field into a native 12-bit video sample. Here \emph{native12} names the video sample depth; this remains an FFmpeg/libx265 backend. Find the minimum \texttt{\nolinkurl{low}} and maximum \texttt{\nolinkurl{high}} over original visible residuals, then use \texttt{\nolinkurl{step = (high - low) / 4095}}:
+The experimental \texttt{\nolinkurl{trajectory_codec.video.reference_hevc_native}} representation instead maps each axis of the anchor-relative residual field into a native 12-bit video sample. Here \emph{native12} names the video sample depth; this remains an FFmpeg/libx265 backend. Find the minimum \texttt{\nolinkurl{low}} and maximum \texttt{\nolinkurl{high}} over original visible residuals, then use \texttt{\nolinkurl{step = (high - low) / 4095}}:
 
 
 \[
@@ -787,7 +787,7 @@ The CRF study uses one CPU/thread, 256 MiB auxiliary work, a soft 768 MiB/hard 8
 
 The \href{../benchmarks/hevc-crf/points.csv}{complete sweep and exclusions}, \href{../benchmarks/hevc-crf/summary.json}{raw decisions and error diagnostics}, \href{../benchmarks/hevc-crf/frontier.json}{broader accepted envelope}, \href{../benchmarks/hevc-crf/frontier-primary.json}{original 58-point analysis}, \href{../benchmarks/hevc-crf/frontier-diagnostic.json}{RMS-only diagnostics}, \href{../benchmarks/hevc-crf/metadata-evidence.zip}{frozen measured source} and \href{../benchmarks/hevc-crf/postprocessing-source.zip}{postprocessing source and reviews} retain the distinction between layout changes, CRF changes, source acceptance and mathematical interpolation. This is a finite cookbook comparison on development-known fields, not a proof of universal optimality.
 
-For a bounded field, call \texttt{\nolinkurl{trajectory_codec.reference_hevc_native.encode(X, times, valid, epsilon, binary=ffmpeg, plas_python=cuda_python, bit_depth=12, crf=16, max_work_bytes=256 << 20, wall_seconds=178)}}. It returns a complete accepted archive and metrics or raises on failure. Pass exact IDs/labels for observed fields, or \texttt{\nolinkurl{triangles=faces}} for fully observed meshes. The common registered decoder uses \texttt{\nolinkurl{decoder_binaries={"hevc": ffmpeg}}} and needs the matching executable hash, no GPU and no original source. This experimental API is not added to ordinary selector profiles automatically.
+For a bounded field, call \texttt{\nolinkurl{trajectory_codec.video.reference_hevc_native.encode(X, times, valid, epsilon, binary=ffmpeg, plas_python=cuda_python, bit_depth=12, crf=16, max_work_bytes=256 << 20, wall_seconds=178)}}. It returns a complete accepted archive and metrics or raises on failure. Pass exact IDs/labels for observed fields, or \texttt{\nolinkurl{triangles=faces}} for fully observed meshes. The common registered decoder uses \texttt{\nolinkurl{decoder_binaries={"hevc": ffmpeg}}} and needs the matching executable hash, no GPU and no original source. This experimental API is not added to ordinary selector profiles automatically.
 
 
 \Needspace{65pt}\hypertarget{what-the-controlled-allocation-studies-show}{}
@@ -847,7 +847,7 @@ def decode(arrays, details, times, valid, *,
     # Reconstruct only from serialized state, never original X.
     return positions
 \end{Verbatim}
-This is an interface sketch, not executable plugin registration. Integrate encode and decode explicitly in \texttt{\nolinkurl{trajectory_codec.api}}; argument forwarding differs by family. Backend array names must not begin with \texttt{\nolinkurl{_}}. Validate source dtype, shapes, finite visible values, clocks, gaps, options and declared workspace before large allocations. Quantize all transmitted state before forming dependent residuals. Reject a malformed/truncated packet, unsupported version, unreasonable decompression extent or nonfinite reconstructed observation.
+This is an interface sketch, not executable plugin registration. Put the module in \texttt{\nolinkurl{trajectory_codec.native}} and add one \texttt{\nolinkurl{NATIVE_METHODS}} entry in \texttt{\nolinkurl{trajectory_codec.api}}; its flags state which shared budgets the backend receives. Backend array names must not begin with \texttt{\nolinkurl{_}}. Validate source dtype, shapes, finite visible values, clocks, gaps, options and declared workspace before large allocations. Quantize all transmitted state before forming dependent residuals. Reject a malformed/truncated packet, unsupported version, unreasonable decompression extent or nonfinite reconstructed observation.
 
 
 \Needspace{65pt}\hypertarget{add-an-archive-or-authored-adapter}{}

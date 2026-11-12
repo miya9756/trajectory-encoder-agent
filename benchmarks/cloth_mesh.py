@@ -53,7 +53,7 @@ def _identity(value):
 
 
 def source_hashes(root=ROOT):
-    paths = [*shared_runtime.source_files(root),*sorted((root / "trajectory_codec").glob("*.py")),
+    paths = [*shared_runtime.source_files(root),*sorted((root / "trajectory_codec").rglob("*.py")),
              *sorted((root / "trajectory_agent").glob("*.py")),
              root / "benchmarks/cloth_mesh.py"]
     return {str(p.relative_to(root)): _sha(p) for p in paths}

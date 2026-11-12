@@ -4,7 +4,7 @@ import unittest
 from unittest import mock
 import numpy as np
 
-from trajectory_codec import spatial_basis as codec, hybrid_common as common, temporal
+from trajectory_codec.native import spatial_basis as codec, hybrid_common as common, temporal
 
 
 def coherent(M=128, T=96, D=3, dtype=np.float32):

@@ -157,7 +157,7 @@ def _hardware() -> dict:
 
 def _source_identities() -> dict:
     root = Path(__file__).resolve().parents[2]
-    paths = sorted((root / "trajectory_codec").glob("*.py"))
+    paths = sorted((root / "trajectory_codec").rglob("*.py"))
     paths += [Path(__file__).resolve(), Path(__file__).with_name("datasets.py").resolve()]
     paths += [root/'benchmarks'/'trajectory'/'datasets.py']
     return {str(path.relative_to(root)): hashlib.sha256(path.read_bytes()).hexdigest()

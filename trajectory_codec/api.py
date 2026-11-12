@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from trajectory_codec import baselines
+from trajectory_codec.native import baselines
 from trajectory_codec import container
 
 BASELINES = baselines.METHODS
@@ -64,19 +64,21 @@ _BUDGETED = dict(encode_threads=True, decode_budget=True)
 # The single table of native packet methods. Composite Auto methods are searches
 # over these and have no backend module of their own.
 NATIVE_METHODS = {
-    **_family(BASELINES, 'baselines', encode_work=False),
-    **_family(EXTRA, 'predictive_extra'),
-    **_family(ZFP_TUNED, 'zfp_tuned'),
-    **_family(TRANSFORMS, 'transforms'),
-    **_family(TEMPORAL, 'temporal', quantization_ratio=True, storage_layouts=True, **_BUDGETED),
-    'dp-mixed-lp': NativeMethod('temporal_lp', quantization_ratio=True, **_BUDGETED),
-    'spatial-anchors': NativeMethod('spatial_anchors', **_BUDGETED),
-    'spatial-anchors-blend': NativeMethod('spatial_anchors', **_BUDGETED),
-    'spatial-basis': NativeMethod('spatial_basis', **_BUDGETED),
-    'affine-field': NativeMethod('affine_field', **_BUDGETED),
-    'control-field': NativeMethod('control_field', **_BUDGETED),
-    'grouped-sparse': NativeMethod('grouped_sparse', storage_layouts=True, **_BUDGETED),
-    'rigid-groups': NativeMethod('rigid_groups', **_BUDGETED),
+    **_family(BASELINES, 'native.baselines', encode_work=False),
+    **_family(EXTRA, 'native.predictive_extra'),
+    **_family(ZFP_TUNED, 'native.zfp_tuned'),
+    **_family(TRANSFORMS, 'native.transforms'),
+    **_family(
+        TEMPORAL, 'native.temporal', quantization_ratio=True, storage_layouts=True, **_BUDGETED
+    ),
+    'dp-mixed-lp': NativeMethod('native.temporal_lp', quantization_ratio=True, **_BUDGETED),
+    'spatial-anchors': NativeMethod('native.spatial_anchors', **_BUDGETED),
+    'spatial-anchors-blend': NativeMethod('native.spatial_anchors', **_BUDGETED),
+    'spatial-basis': NativeMethod('native.spatial_basis', **_BUDGETED),
+    'affine-field': NativeMethod('native.affine_field', **_BUDGETED),
+    'control-field': NativeMethod('native.control_field', **_BUDGETED),
+    'grouped-sparse': NativeMethod('native.grouped_sparse', storage_layouts=True, **_BUDGETED),
+    'rigid-groups': NativeMethod('native.rigid_groups', **_BUDGETED),
     'coverage-subset': NativeMethod('coverage', encode_work=False, decode_budget=True),
 }
 assert set(SPATIOTEMPORAL + GROUPED) <= set(NATIVE_METHODS)
@@ -584,7 +586,7 @@ def _encode_impl(
         arrays, metadata, compression='none' if method == 'raw' else 'zstd', level=3
     )
     if storage_layout != 'absolute':
-        from trajectory_codec import temporal_layout
+        from trajectory_codec.native import temporal_layout
 
         layout_valid = valid[arrays['track_order']] if details.get('track_ordered') else valid
         automatic = storage_layout in ('auto', 'auto-bitplanes')

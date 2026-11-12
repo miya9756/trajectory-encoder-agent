@@ -14,7 +14,8 @@ import zlib
 import numpy as np
 
 from trajectory_agent import mesh as agent_mesh
-from trajectory_codec import api, container, mesh_archive as mesh
+from trajectory_codec import api, container
+from trajectory_codec.mesh import mesh_archive as mesh
 
 ROOT = Path(__file__).resolve().parents[1]
 

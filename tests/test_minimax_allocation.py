@@ -37,7 +37,7 @@ class MinimaxPacketContracts(unittest.TestCase):
             run_controls=np.array([0, 3], np.int64))
         proposal = {k: a.copy() for k, a in baseline.items()}; proposal['controls'][1, 0] = 1
         details = dict(format='polynomial-runs', q=q, origin=[0., 0., 0.], lp={'calls':3})
-        with patch('trajectory_codec.temporal_lp.encode_with_baseline', return_value=(proposal, details, baseline)) as engine:
+        with patch('trajectory_codec.native.temporal_lp.encode_with_baseline', return_value=(proposal, details, baseline)) as engine:
             blob, row, witnesses = study.encode_candidate(x, clock, ids, epsilon, profile='scan-lp')
         self.assertEqual(engine.call_count, 1)
         self.assertEqual(row['baseline']['additive_arc_bytes'], row['raw_proposal']['additive_arc_bytes'])
@@ -50,11 +50,12 @@ class MinimaxPacketContracts(unittest.TestCase):
     def test_lp_uses_frozen_options_and_identical_decoder_metadata(self):
         x = np.zeros((1, 5, 3), np.float32); clock = np.arange(5, dtype=np.float64)
         ids = np.array([31], np.uint32)
-        from trajectory_codec import container, temporal
+        from trajectory_codec import container
+        from trajectory_codec.native import temporal
         arrays, details = temporal.encode(x, clock, np.ones((1, 5), bool), .01,
                                          method='dp-mixed', **study.TEMPORAL_OPTIONS)
         details = dict(details, lp={'calls':0})
-        with patch('trajectory_codec.temporal_lp.encode_with_baseline', return_value=(arrays, details, arrays)) as engine:
+        with patch('trajectory_codec.native.temporal_lp.encode_with_baseline', return_value=(arrays, details, arrays)) as engine:
             blob, _, _ = study.encode_candidate(x, clock, ids, .01, profile='incumbent-lp')
         self.assertEqual(engine.call_args.kwargs['lp_strategy'], 'incumbent')
         for key, value in study.LP_OPTIONS.items():

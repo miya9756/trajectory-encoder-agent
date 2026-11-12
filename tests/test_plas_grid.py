@@ -10,7 +10,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from trajectory_codec import plas_grid as P
+from trajectory_codec.video import plas_grid as P
 
 
 class PlasGridTests(unittest.TestCase):
@@ -105,7 +105,7 @@ class PlasGridTests(unittest.TestCase):
 
     def test_module_discovery_does_not_import_numerical_libraries(self):
         root = Path(__file__).resolve().parents[1]
-        code = ('import sys;sys.path.insert(0,'+repr(str(root))+');import trajectory_codec.plas_grid;'
+        code = ('import sys;sys.path.insert(0,'+repr(str(root))+');import trajectory_codec.video.plas_grid;'
                 'assert not any(n.split(".")[0] in {"numpy","scipy","torch","kornia"} for n in sys.modules)')
         subprocess.run([sys.executable, '-S', '-c', code], check=True, timeout=5)
 

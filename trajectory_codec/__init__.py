@@ -9,7 +9,7 @@ __all__ = ['METHODS', 'TrajectoryRecord', 'audit', 'decode', 'encode', 'workspac
 
 def __getattr__(name):
     if name in __all__:
-        from . import api
+        from trajectory_codec import api
 
         return getattr(api, name)
     raise AttributeError(name)

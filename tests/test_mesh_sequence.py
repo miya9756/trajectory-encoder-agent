@@ -11,8 +11,9 @@ from unittest.mock import patch
 import zlib
 
 import numpy as np
-from trajectory_codec import api,container,mesh_archive,mesh_sequence as sequence
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import api, container
+from trajectory_codec.mesh import mesh_archive, mesh_sequence as sequence
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 
 
 def fixture(dtype=np.float32,frames=10):

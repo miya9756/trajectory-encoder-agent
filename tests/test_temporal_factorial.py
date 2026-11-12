@@ -6,7 +6,8 @@ from unittest import mock
 import numpy as np
 
 from benchmarks import temporal_factorial as study
-from trajectory_codec import api, container, temporal
+from trajectory_codec import api, container
+from trajectory_codec.native import temporal
 
 
 def fixture(tracks=6):
@@ -65,7 +66,7 @@ class TemporalFactorialContracts(unittest.TestCase):
 
     def test_source_motion_permutation_does_not_use_complexity_or_refit(self):
         x, clock, mask = fixture()
-        from trajectory_codec import ordering
+        from trajectory_codec.native import ordering
         with mock.patch.object(ordering, 'order', wraps=ordering.order) as order:
             study.encode_packet(x, clock, mask, .01, 'T1S1', max_work_bytes=64 << 20)
         self.assertIsNone(order.call_args.kwargs['complexity'])

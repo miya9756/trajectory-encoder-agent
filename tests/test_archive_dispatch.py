@@ -9,7 +9,8 @@ from unittest import mock
 import numpy as np
 
 from trajectory_agent import archive
-from trajectory_codec import api, container, mesh_archive, observed_archive
+from trajectory_codec import api, container, observed_archive
+from trajectory_codec.mesh import mesh_archive
 
 
 class ArchiveDispatchContracts(unittest.TestCase):
@@ -90,7 +91,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
 
     def test_whitelisted_author_routes_only_use_caller_decoder_paths(self):
         cases = list(archive._AUTHOR_KINDS.items())
-        cases += [('observed-author-reference', ('trajectory_codec.reference_observed', 'hrtc'))]
+        cases += [('observed-author-reference', ('trajectory_codec.author.reference_observed', 'hrtc'))]
         for kind, (target, family) in cases:
             with self.subTest(kind=kind):
                 meta = dict(schema=1, kind=kind, binary='/archive/cannot/choose/me')
@@ -119,7 +120,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
                                          decode_mesh=mock.Mock(return_value=record))
                 with mock.patch.object(archive.importlib, 'import_module', return_value=module) as imported:
                     self.assertIs(archive.decode_archive(blob), record)
-                imported.assert_called_once_with('trajectory_codec.shared_temporal')
+                imported.assert_called_once_with('trajectory_codec.native.shared_temporal')
                 called = getattr(module, decoder_name)
                 called.assert_called_once()
                 self.assertEqual(called.call_args.args, (blob,))

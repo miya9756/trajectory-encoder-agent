@@ -5,7 +5,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import container, temporal, temporal_layout as layout
+from trajectory_codec import container
+from trajectory_codec.native import temporal, temporal_layout as layout
 from tests.test_temporal_layout import fixture
 
 NAMES = ('zigzag-bitplanes', 'delta-zigzag-bitplanes')

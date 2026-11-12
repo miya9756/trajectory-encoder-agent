@@ -1,7 +1,7 @@
 import unittest
 import numpy as np
 
-from trajectory_codec import rigid_groups as f, hybrid_common as c
+from trajectory_codec.native import rigid_groups as f, hybrid_common as c
 
 
 class RigidGroups(unittest.TestCase):

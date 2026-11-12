@@ -54,7 +54,7 @@ try{
 
 def reference_sample(packet,time):
     """Independent de Casteljau evaluation of the stored native integer controls."""
-    from trajectory_codec import temporal,temporal_layout
+    from trajectory_codec.native import temporal, temporal_layout
     record=api.decode(packet);a,meta=container.unpack(packet);details=meta['details'];times=record.times;v=record.valid;m,t,d=record.positions.shape
     result=np.full((m,d),np.nan,np.float32);mask=np.zeros(m,np.uint8)
     if time<times[0] or time>times[-1]:return result,mask

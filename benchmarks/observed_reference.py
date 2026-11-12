@@ -3,6 +3,6 @@
 This name is an identity alias; there is no second encoder or decoder.
 """
 import sys as _sys
-from trajectory_codec import reference_observed as _implementation
+from trajectory_codec.author import reference_observed as _implementation
 
 _sys.modules[__name__] = _implementation

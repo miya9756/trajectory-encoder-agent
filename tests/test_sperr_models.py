@@ -4,7 +4,9 @@ from unittest import mock
 import numpy as np
 from tests import test_sperr_reference as fixtures
 from benchmarks import sperr_models as ref
-from trajectory_codec import container,motion_model,mesh_archive
+from trajectory_codec import container
+from trajectory_codec.native import motion_model
+from trajectory_codec.mesh import mesh_archive
 
 class SharedSPERRTests(unittest.TestCase):
     setUp=fixtures.ReferenceContracts.setUp

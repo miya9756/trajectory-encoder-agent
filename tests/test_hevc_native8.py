@@ -9,7 +9,8 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import container, reference_hevc_native as codec
+from trajectory_codec import container
+from trajectory_codec.video import reference_hevc_native as codec
 
 
 def identity_grid(values, side, **kwargs):
@@ -30,7 +31,7 @@ class Native8Contracts(unittest.TestCase):
         self.ids = np.arange(8, dtype=np.uint64)+(1 << 63)
         self.labels = np.arange(8, dtype=np.int16)-3
         self.raws = []; self.perturb = False
-        for p in (mock.patch('trajectory_codec.plas_grid.grid_order', side_effect=identity_grid),
+        for p in (mock.patch('trajectory_codec.video.plas_grid.grid_order', side_effect=identity_grid),
                   mock.patch.object(codec, '_encode_plane', side_effect=self.encode_plane),
                   mock.patch.object(codec, '_decode_plane', side_effect=self.decode_plane),
                   mock.patch.object(codec, '_encode_rgb', side_effect=self.encode_rgb),
@@ -123,7 +124,7 @@ class Native8Contracts(unittest.TestCase):
         from trajectory_agent.archive import decode_archive
         with mock.patch.object(codec, '_inputs', side_effect=AssertionError('source load')), \
              mock.patch.object(codec, '_quantize', side_effect=AssertionError('refit')), \
-             mock.patch('trajectory_codec.plas_grid.grid_order', side_effect=AssertionError('sort')):
+             mock.patch('trajectory_codec.video.plas_grid.grid_order', side_effect=AssertionError('sort')):
             record = decode_archive(blob, decoder_binaries={'hevc': self.binary})
         self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
 
@@ -186,7 +187,7 @@ class RealNative8Smoke(unittest.TestCase):
         X = (seed[:, None]+.1*np.sin(times[None, :, None]*np.array([2., 3., 4.]))).astype(np.float32)
         valid = np.ones(X.shape[:2], bool); valid[0, :3] = False; valid[1, 5:8] = False; valid[2] = False; X[~valid] = np.nan
         ids = np.arange(16, dtype=np.uint64)+(1 << 63); labels = np.arange(16, dtype=np.int16)-3
-        with mock.patch('trajectory_codec.plas_grid.grid_order', side_effect=identity_grid):
+        with mock.patch('trajectory_codec.video.plas_grid.grid_order', side_effect=identity_grid):
             for layout, crf in ((layout, crf) for layout in ('gray', 'rgb') for crf in (None, 0)):
                 with self.subTest(layout=layout, crf=crf):
                     blob, metrics = codec.encode(X, times, valid, .1, binary=binary,

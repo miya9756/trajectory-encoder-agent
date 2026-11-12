@@ -55,7 +55,7 @@ def _digest(value):
 def _adjacent(X, times, valid, epsilon, work):
     """Every observed endpoint, using the native canonical endpoint quantizer."""
     import numpy as np
-    from trajectory_codec import temporal
+    from trajectory_codec.native import temporal
     X, times, valid = temporal._input(X, times, valid, epsilon)
     temporal._validate_finite_tiles(X, valid)
     n, frames, dimensions = X.shape
@@ -96,7 +96,8 @@ def _adjacent(X, times, valid, epsilon, work):
 def encode_packet(X, times, valid, epsilon, cell, *, max_work_bytes=256 << 20):
     """One <=128-track packet, decoded by ordinary trajectory_codec.api.decode."""
     import numpy as np
-    from trajectory_codec import container, grouped_sparse, ordering, temporal, temporal_layout
+    from trajectory_codec import container
+    from trajectory_codec.native import grouped_sparse, ordering, temporal, temporal_layout
     if cell not in CELLS or not 0 < len(X) <= BATCH_TRACKS:
         raise ValueError('Need a declared cell and 1..128 original tracks')
     if cell.startswith('T0'):

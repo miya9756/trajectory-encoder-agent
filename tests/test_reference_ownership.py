@@ -32,21 +32,21 @@ class ReferenceOwnershipContracts(unittest.TestCase):
         for old, new in MODULES.items():
             with self.subTest(module=old):
                 legacy = importlib.import_module('benchmarks.' + old)
-                product = importlib.import_module('trajectory_codec.' + new)
+                product = importlib.import_module('trajectory_codec.author.' + new)
                 self.assertIs(legacy, product)
                 self.assertIs(legacy.encode_candidate, product.encode_candidate)
                 self.assertIs(legacy.decode_archive, product.decode_archive)
         # Compatibility must preserve monkeypatch identity, not just copy
         # public callables whose globals still live in another implementation.
         legacy = importlib.import_module('benchmarks.mdz_reference')
-        product = importlib.import_module('trajectory_codec.reference_mdz')
+        product = importlib.import_module('trajectory_codec.author.reference_mdz')
         marker = object()
         with patch.object(legacy, '_run', marker):
             self.assertIs(product._run, marker)
 
     def test_product_reference_imports_need_no_benchmark_package(self):
         code = 'import importlib,sys,json\n'
-        code += 'modules=' + repr(['trajectory_codec.' + new for new in MODULES.values()]) + '\n'
+        code += 'modules=' + repr(['trajectory_codec.author.' + new for new in MODULES.values()]) + '\n'
         code += 'for name in modules: importlib.import_module(name)\n'
         code += "assert not any(n=='benchmarks' or n.startswith('benchmarks.') for n in sys.modules)\n"
         result = subprocess.run([sys.executable, '-c', code], cwd=ROOT,
@@ -100,7 +100,7 @@ class ReferenceOwnershipContracts(unittest.TestCase):
 
     def test_all_three_active_decoders_resolve_through_the_same_registry(self):
         from trajectory_agent import archive, mesh_sequence
-        from trajectory_codec import reference_mdz_pipeline
+        from trajectory_codec.author import reference_mdz_pipeline
         self.assertIs(archive.decoder_route, registry.decoder_route)
         self.assertIs(mesh_sequence.decoder_route, registry.decoder_route)
         self.assertIs(reference_mdz_pipeline.decoder_route, registry.decoder_route)
@@ -125,7 +125,7 @@ class ReferenceOwnershipContracts(unittest.TestCase):
         with patch.object(mesh_sequence.importlib, 'import_module', return_value=module) as imported:
             result = mesh_sequence.decode_mesh_block(packet, binary='/trusted/pinned',
                 max_work_bytes=19 << 20, wall_seconds=7)
-        imported.assert_called_once_with('trajectory_codec.reference_mdz_ordered_models')
+        imported.assert_called_once_with('trajectory_codec.author.reference_mdz_ordered_models')
         self.assertIs(result, marker)
         called.assert_called_once_with(packet, binary='/trusted/pinned', max_work_bytes=19 << 20, wall_seconds=7)
 

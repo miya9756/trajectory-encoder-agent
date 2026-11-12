@@ -16,7 +16,8 @@ for key in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS'):
 def export(source,archive,output,epsilon,*,name='Fixed mesh',method='audited native mesh',units='world units',up_axis='y'):
     import numpy as np
     from build_mesh_demo import pack_mesh_view,mesh_view_info
-    from trajectory_codec import api,mesh_archive
+    from trajectory_codec import api
+    from trajectory_codec.mesh import mesh_archive
     if output.exists() and any(output.iterdir()):raise ValueError('Export directory must be new or empty')
     if isinstance(epsilon,bool) or not math.isfinite(float(epsilon)) or epsilon<=0:
         raise ValueError('epsilon must be finite and positive')

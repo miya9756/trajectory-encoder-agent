@@ -13,13 +13,13 @@ from unittest.mock import Mock, patch
 import numpy as np
 from benchmarks import mdz_pipeline as pipeline
 from benchmarks import mdz_reference as mdz
-from trajectory_codec.mesh_archive import MeshRecord
-from trajectory_codec import mesh_topology_envelope,mesh_identity
+from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.mesh import mesh_topology_envelope, mesh_identity
 from trajectory_common.reference_encoding import DominatedPayload
 
 
-MODULES = ('trajectory_codec.reference_mdz', 'trajectory_codec.reference_mdz_models',
-           'trajectory_codec.reference_mdz_ordered', 'trajectory_codec.reference_mdz_ordered_models')
+MODULES = ('trajectory_codec.author.reference_mdz', 'trajectory_codec.author.reference_mdz_models',
+           'trajectory_codec.author.reference_mdz_ordered', 'trajectory_codec.author.reference_mdz_ordered_models')
 
 
 class ExactSelectorDominance(unittest.TestCase):
@@ -209,7 +209,7 @@ class ExactSelectorDominance(unittest.TestCase):
 
     def test_transparent_author_packet_and_selected_geometry_match_eager_path(self):
         import tempfile
-        from trajectory_codec import ordering
+        from trajectory_codec.native import ordering
         from tests.test_mdz_execution import PortfolioAuthor
         from tests.test_mdz_models import fixture
         X,clock,faces=fixture()

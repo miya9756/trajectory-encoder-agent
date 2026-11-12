@@ -5,7 +5,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import container,motion_model as model
+from trajectory_codec import container
+from trajectory_codec.native import motion_model as model
 
 
 def field(n=37,t=19):

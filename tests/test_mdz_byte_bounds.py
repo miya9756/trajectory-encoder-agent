@@ -20,7 +20,8 @@ from benchmarks import mdz_ordered as ordered
 from benchmarks import mdz_ordered_models as joint
 from tests.test_mdz_models import fixture
 from tests.test_mdz_reference import TransparentAuthor
-from trajectory_codec import container, ordering
+from trajectory_codec import container
+from trajectory_codec.native import ordering
 from trajectory_common.reference_encoding import DominatedPayload, EncodingWork
 
 

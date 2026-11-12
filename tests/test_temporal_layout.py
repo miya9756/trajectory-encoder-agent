@@ -4,7 +4,8 @@ import unittest
 
 import numpy as np
 
-from trajectory_codec import container, grouped_sparse, temporal, temporal_layout as layout
+from trajectory_codec import container
+from trajectory_codec.native import grouped_sparse, temporal, temporal_layout as layout
 
 
 def fixture(dtype=np.int32):

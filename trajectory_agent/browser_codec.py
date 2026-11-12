@@ -75,7 +75,8 @@ def _array(array):
 
 
 def _canonical_packet(blob, max_work_bytes):
-    from trajectory_codec import api, container, temporal_layout
+    from trajectory_codec import api, container
+    from trajectory_codec.native import temporal_layout
 
     decoded = api.decode(blob, threads=1, max_work_bytes=max_work_bytes)
     arrays, meta = container.unpack(blob, max_bytes=max_work_bytes)

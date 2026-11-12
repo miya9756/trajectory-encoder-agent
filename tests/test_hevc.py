@@ -18,7 +18,8 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import container, reference_hevc as codec
+from trajectory_codec import container
+from trajectory_codec.video import reference_hevc as codec
 
 
 def identity_grid(descriptors, side, **kwargs):
@@ -37,7 +38,7 @@ class HevcContracts(unittest.TestCase):
         self.X[~self.mask]=np.nan
         self.ids=np.arange(8,dtype=np.uint64)+(1<<63);self.labels=np.arange(8,dtype=np.int16)-4
         self.encodes=0
-        self.patches=[mock.patch('trajectory_codec.plas_grid.grid_order',side_effect=identity_grid),
+        self.patches=[mock.patch('trajectory_codec.video.plas_grid.grid_order',side_effect=identity_grid),
             mock.patch.object(codec,'_encode_plane',side_effect=self.encode_plane),
             mock.patch.object(codec,'_ffmpeg_decode',side_effect=self.decode_plane)]
         for patch in self.patches:patch.start();self.addCleanup(patch.stop)
@@ -114,7 +115,7 @@ class HevcContracts(unittest.TestCase):
 
     def test_decoder_never_calls_sorter_or_reads_source_arrays(self):
         blob,_=self.encode()
-        with mock.patch('trajectory_codec.plas_grid.grid_order',side_effect=AssertionError('decoder invoked sort')), \
+        with mock.patch('trajectory_codec.video.plas_grid.grid_order',side_effect=AssertionError('decoder invoked sort')), \
              mock.patch.object(codec,'_inputs',side_effect=AssertionError('decoder read source')):
             self.assertEqual(self.decode(blob).positions.shape,self.X.shape)
 
@@ -157,7 +158,7 @@ class HevcContracts(unittest.TestCase):
             arrays['side']=np.frombuffer(value,dtype=np.uint8)
             meta['side_sha256']=hashlib.sha256(value).hexdigest()
         malformed=self.repack(blob,enlarge_header)
-        with mock.patch('trajectory_codec.mesh_archive._layout',side_effect=AssertionError('parsed oversized side header')):
+        with mock.patch('trajectory_codec.mesh.mesh_archive._layout',side_effect=AssertionError('parsed oversized side header')):
             with self.assertRaisesRegex(ValueError,'exact-side header'):
                 self.decode(malformed)
 
@@ -185,15 +186,15 @@ class HevcContracts(unittest.TestCase):
             self.encode(plas_python='/not-used')
 
     def test_cuda_is_an_explicit_encoder_only_backend(self):
-        backend=ModuleType('trajectory_codec.plas_cuda');sorter=mock.Mock(side_effect=identity_grid)
+        backend=ModuleType('trajectory_codec.video.plas_cuda');sorter=mock.Mock(side_effect=identity_grid)
         backend.grid_order=sorter
-        with mock.patch.dict(sys.modules,{'trajectory_codec.plas_cuda':backend}):
+        with mock.patch.dict(sys.modules,{'trajectory_codec.video.plas_cuda':backend}):
             blob,metrics=self.encode(ordering='plas-cuda',plas_python='/trusted/python',gpu_memory_bytes=512<<20)
         self.assertEqual(metrics['ordering'],'plas-cuda')
         self.assertEqual(sorter.call_args.kwargs['python_executable'],'/trusted/python')
         self.assertEqual(sorter.call_args.kwargs['gpu_memory_bytes'],512<<20)
         sorter.side_effect=AssertionError('decoder invoked CUDA')
-        with mock.patch.dict(sys.modules,{'trajectory_codec.plas_cuda':backend}):
+        with mock.patch.dict(sys.modules,{'trajectory_codec.video.plas_cuda':backend}):
             self.assertEqual(self.decode(blob).track_ids.tobytes(),self.ids.tobytes())
 
     def test_constant_planes_include_declared_zero_ghost_padding(self):

@@ -137,22 +137,26 @@ _GENERIC_LIMITS = {
 
 def _native_info(method):
     if method in PUBLIC_TRAJECTORY_METHODS[:7]:
-        return 'predictive', 'trajectory_codec.baselines', {}
+        return 'predictive', 'trajectory_codec.native.baselines', {}
     if method in PUBLIC_TRAJECTORY_METHODS[7:14]:
-        return 'temporal-polynomial', 'trajectory_codec.temporal', deepcopy(_TEMPORAL_OPTIONS)
+        return (
+            'temporal-polynomial',
+            'trajectory_codec.native.temporal',
+            deepcopy(_TEMPORAL_OPTIONS),
+        )
     if method in ('dct', 'pca', 'zfp', 'zfp-delta'):
         opts = {'max_prefix_trials': {'default': 256}} if method == 'dct' else {}
         if method == 'pca':
             opts = {'block_size': {'default': 256}, 'ranks': {'default': [0, 1, 2, 4, 8]}}
-        return 'transform', 'trajectory_codec.transforms', opts
+        return 'transform', 'trajectory_codec.native.transforms', opts
     if method in ('delta2-shuffle', 'adaptive-delta', 'auto-predict'):
-        return 'predictive', 'trajectory_codec.predictive_extra', {}
+        return 'predictive', 'trajectory_codec.native.predictive_extra', {}
     if method in ('zfp-auto', 'zfp-delta-auto'):
-        return 'transform', 'trajectory_codec.zfp_tuned', {}
+        return 'transform', 'trajectory_codec.native.zfp_tuned', {}
     if method in ('spatial-anchors', 'spatial-anchors-blend'):
         return (
             'shared-motion',
-            'trajectory_codec.spatial_anchors',
+            'trajectory_codec.native.spatial_anchors',
             {
                 'block_size': {'default': 128, 'maximum': 256},
                 'anchor_counts': {'default': [1, 2, 4]},
@@ -166,7 +170,7 @@ def _native_info(method):
     if method == 'spatial-basis':
         return (
             'shared-motion',
-            'trajectory_codec.spatial_basis',
+            'trajectory_codec.native.spatial_basis',
             {
                 'block_size': {'default': 128, 'maximum': 256},
                 'ranks': {'default': [1, 2, 4]},
@@ -180,7 +184,7 @@ def _native_info(method):
     if method == 'affine-field':
         return (
             'shared-motion',
-            'trajectory_codec.affine_field',
+            'trajectory_codec.native.affine_field',
             {
                 'block_size': {'default': 128, 'maximum': 256},
                 'degrees': {'default': [0, 1]},
@@ -192,7 +196,7 @@ def _native_info(method):
     if method == 'control-field':
         return (
             'shared-motion',
-            'trajectory_codec.control_field',
+            'trajectory_codec.native.control_field',
             {
                 'block_size': {'default': 128, 'maximum': 256},
                 'model_factor': {'default': 0.5},
@@ -203,7 +207,7 @@ def _native_info(method):
     if method == 'grouped-sparse':
         return (
             'ordered-temporal',
-            'trajectory_codec.grouped_sparse',
+            'trajectory_codec.native.grouped_sparse',
             {
                 'temporal_method': {
                     'default': 'greedy-mixed',
@@ -236,7 +240,7 @@ def _native_info(method):
     if method == 'rigid-groups':
         return (
             'shared-motion',
-            'trajectory_codec.rigid_groups',
+            'trajectory_codec.native.rigid_groups',
             {
                 'block_size': {'default': 128, 'maximum': 256},
                 'group_counts': {'default': [1, 2, 4]},
@@ -275,7 +279,7 @@ def _native_info(method):
     if method == 'dp-mixed-lp':
         return (
             'temporal-polynomial',
-            'trajectory_codec.temporal_lp',
+            'trajectory_codec.native.temporal_lp',
             {
                 'lp_strategy': {
                     'default': 'scan',
@@ -499,7 +503,7 @@ for policy in _MESH_POLICIES:
             else dict(python=['numpy', 'zstandard'], optional=[], availability='not-probed')
         ),
         decoder=dict(
-            entrypoint='trajectory_codec.mesh_archive:unpack_mesh',
+            entrypoint='trajectory_codec.mesh.mesh_archive:unpack_mesh',
             external=False,
             source_required=False,
         ),
@@ -623,9 +627,9 @@ for suffix, variants, role in (
     ),
 ):
     card = deepcopy(_CARDS['reference/mdz'])
-    module = 'trajectory_codec.reference_' + suffix.replace('-', '_')
+    module = 'trajectory_codec.author.reference_' + suffix.replace('-', '_')
     if suffix == 'mdz-portfolio':
-        module = 'trajectory_codec.reference_mdz_pipeline'
+        module = 'trajectory_codec.author.reference_mdz_pipeline'
     card.update(
         id='reference/' + suffix,
         name=suffix,
@@ -823,7 +827,7 @@ _CARDS['pilot/temporal-refinement'] = dict(
         topology=['none'],
     ),
     selectable_in=[],
-    entrypoint='trajectory_codec.temporal_refinement:encode',
+    entrypoint='trajectory_codec.native.temporal_refinement:encode',
     decoder=dict(entrypoint='trajectory_codec.api:decode', external=False, source_required=False),
     dependencies=dict(
         python=['numpy', 'scipy', 'numba', 'zstandard', 'threadpoolctl'],
@@ -871,9 +875,9 @@ _card.update(
     maturity='experimental',
     family='shared-motion-correction',
     profiles=['lattice'],
-    entrypoint='trajectory_codec.reference_sperr_models:encode_candidate',
+    entrypoint='trajectory_codec.author.reference_sperr_models:encode_candidate',
     decoder=dict(
-        entrypoint='trajectory_codec.reference_sperr_models:decode_archive',
+        entrypoint='trajectory_codec.author.reference_sperr_models:decode_archive',
         external=True,
         source_required=False,
         identity='exact pinned SPERR decoder binary SHA256',
@@ -970,7 +974,7 @@ _CARDS['mesh-sequence/indexed'] = dict(
     selectable_in=[],
     entrypoint='trajectory_agent.mesh_sequence:compress_file',
     decoder=dict(
-        entrypoint='trajectory_codec.mesh_sequence:MeshSequenceReader',
+        entrypoint='trajectory_codec.mesh.mesh_sequence:MeshSequenceReader',
         block_dispatch='trajectory_agent.mesh_sequence:decode_mesh_block',
         external=False,
         external_payload_policies=['mdz', 'mdz-joint', 'mdz-selector', 'pfpl'],
@@ -1040,13 +1044,15 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
         topology=['none', 'fixed-triangles'],
     ),
     selectable_in=[],
-    entrypoint='trajectory_codec.shared_temporal:encode',
+    entrypoint='trajectory_codec.native.shared_temporal:encode',
     decoder=dict(
-        entrypoint='trajectory_codec.shared_temporal:decode', external=False, source_required=False
+        entrypoint='trajectory_codec.native.shared_temporal:decode',
+        external=False,
+        source_required=False,
     ),
     mesh_framing=dict(
-        encoder='trajectory_codec.shared_temporal:pack_mesh',
-        decoder='trajectory_codec.shared_temporal:decode_mesh',
+        encoder='trajectory_codec.native.shared_temporal:pack_mesh',
+        decoder='trajectory_codec.native.shared_temporal:decode_mesh',
     ),
     dependencies=dict(
         python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'
@@ -1172,9 +1178,9 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
         dimensions=[3], dtypes=['float32'], visibility=['complete', 'gaps'], topology=['none']
     ),
     selectable_in=[],
-    entrypoint='trajectory_codec.reference_observed_mdz:encode_candidate',
+    entrypoint='trajectory_codec.author.reference_observed_mdz:encode_candidate',
     decoder=dict(
-        entrypoint='trajectory_codec.reference_observed_mdz:decode_archive',
+        entrypoint='trajectory_codec.author.reference_observed_mdz:decode_archive',
         external=True,
         source_required=False,
         identity='Exact pinned MDZ executable identity',
@@ -1222,9 +1228,9 @@ _CARDS['reference/hevc'] = dict(
         topology=['none'],
     ),
     selectable_in=[],
-    entrypoint='trajectory_codec.reference_hevc:encode',
+    entrypoint='trajectory_codec.video.reference_hevc:encode',
     decoder=dict(
-        entrypoint='trajectory_codec.reference_hevc:decode_archive',
+        entrypoint='trajectory_codec.video.reference_hevc:decode_archive',
         external=True,
         source_required=False,
         identity='Exact pinned FFmpeg binary SHA256; archive bytes never select executable paths',
@@ -1305,9 +1311,9 @@ _CARDS['reference/hevc-native'] = dict(
         topology=['none'],
     ),
     selectable_in=[],
-    entrypoint='trajectory_codec.reference_hevc_native:encode',
+    entrypoint='trajectory_codec.video.reference_hevc_native:encode',
     decoder=dict(
-        entrypoint='trajectory_codec.reference_hevc_native:decode_archive',
+        entrypoint='trajectory_codec.video.reference_hevc_native:decode_archive',
         external=True,
         source_required=False,
         identity='Exact FFmpeg executable SHA256 used by encoding; decoder uses no PLAS/Torch/GPU/source arrays',

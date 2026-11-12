@@ -3,7 +3,7 @@ import json
 import unittest
 from unittest.mock import patch
 import numpy as np
-from trajectory_codec import zfp_tuned
+from trajectory_codec.native import zfp_tuned
 
 
 @unittest.skipUnless(importlib.util.find_spec('zfpy'), 'optional zfpy unavailable')

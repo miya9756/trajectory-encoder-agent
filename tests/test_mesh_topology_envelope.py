@@ -6,7 +6,8 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import container, mesh_identity, mesh_topology_envelope as codec
+from trajectory_codec import container
+from trajectory_codec.mesh import mesh_identity, mesh_topology_envelope as codec
 from trajectory_common.archive_registry import decoder_route, MESH_TOPOLOGY_INNER_KINDS
 
 
@@ -60,7 +61,7 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
             self.assertIs(codec.wrap(inner, self.faces), inner)
 
     def test_existing_new_and_legacy_matching_transports_are_idempotent(self):
-        from trajectory_codec import mesh_dtype_envelope
+        from trajectory_codec.mesh import mesh_dtype_envelope
         blob = codec.wrap(self.inner, self.faces)
         self.assertIs(codec.wrap(blob, self.faces), blob)
         legacy = mesh_dtype_envelope.wrap(inner_packet(mesh_dtype_envelope.INNER_KINDS[0]), self.faces)
@@ -79,7 +80,7 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
                 metadata = container.packet_info(blob)['metadata']
                 metadata.update(module='os.system', binary='/untrusted')
                 route = decoder_route(metadata)
-                self.assertEqual(route.module, 'trajectory_codec.mesh_topology_envelope')
+                self.assertEqual(route.module, 'trajectory_codec.mesh.mesh_topology_envelope')
                 self.assertEqual(route.family, decoder_route(dict(kind=kind)).family)
                 self.assertEqual(route.record_scope, 'mesh')
                 with self.assertRaises(ValueError): decoder_route(metadata, scope='mesh-sequence-block')
@@ -210,7 +211,7 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
 
     def test_real_native_public_pair_and_finalizer_count_full_transport(self):
         from trajectory_agent import archive, mesh
-        from trajectory_codec import mesh_archive, mesh_graph
+        from trajectory_codec.mesh import mesh_archive, mesh_graph
         for method in ('raw-zstd', 'mesh-graph'):
             for dtype in ('<i4', '>i4', '<u4'):
                 with self.subTest(method=method, dtype=dtype):
@@ -231,7 +232,7 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
 
     def test_real_grouped_temporal_public_pair_retains_original_dtype(self):
         from trajectory_agent import archive
-        from trajectory_codec import shared_temporal
+        from trajectory_codec.native import shared_temporal
         field, _ = shared_temporal.encode_independent(self.positions, self.times, .01,
             method='greedy-mixed', group_size=2)
         for dtype in ('<i4', '>i4', '<u4'):
@@ -242,7 +243,8 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
                     mesh_identity.audit_record(self.positions, self.times, faces, .01, restored)
 
     def test_native_pack_preserves_preexisting_8193_vertex_scope_and_explicit_threads(self):
-        from trajectory_codec import api, mesh_archive
+        from trajectory_codec import api
+        from trajectory_codec.mesh import mesh_archive
         source = np.arange(8193*3, dtype=np.float32).reshape(8193, 1, 3)
         clock = np.array([-0.], dtype='<f8'); faces = np.array([[0, 1, 8192]], '<i4')
         packets = [api.encode(source[first:first+4096], clock, epsilon=.01, method='raw-zstd')
@@ -259,7 +261,7 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
         mesh_identity.audit_record(source, clock, faces, .01, record)
 
     def test_graph_preserves_preexisting_16385_face_scope(self):
-        from trajectory_codec import mesh_graph
+        from trajectory_codec.mesh import mesh_graph
         source = self.positions[:, :1].copy(); clock = self.times[:1].copy()
         faces = np.tile(np.array([[0, 1, 2]], '<i4'), (16385, 1))
         blob = mesh_graph.encode(source, clock, faces, .01, temporal_orders=(1,))

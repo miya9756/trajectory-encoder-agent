@@ -5,7 +5,7 @@ from unittest.mock import patch
 
 import numpy as np
 
-from trajectory_codec import transforms
+from trajectory_codec.native import transforms
 
 
 class TransformCodecs(unittest.TestCase):

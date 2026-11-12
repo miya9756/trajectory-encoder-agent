@@ -32,7 +32,8 @@ class NativeAllocationTheoryContracts(unittest.TestCase):
             self.assertLessEqual(float(np.linalg.norm(restored.positions-x,axis=2).max()),epsilon)
 
     def test_rejected_least_squares_proposal_does_not_prove_arc_infeasible(self):
-        from trajectory_codec import container, temporal
+        from trajectory_codec import container
+        from trajectory_codec.native import temporal
         clock=np.array([0.,.25,.5,.75,1.],np.float64)
         x=np.zeros((1,5,3),np.float32);x[0,2,2]=1.
         ids=np.array([29],np.uint32);epsilon=.47

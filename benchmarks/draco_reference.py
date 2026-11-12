@@ -73,7 +73,8 @@ def _native(payload, shape, expected_faces=None, expected_mode=None):
 
 def _unpack(blob,max_work_bytes):
     import numpy as np
-    from trajectory_codec import container,mesh_archive
+    from trajectory_codec import container
+    from trajectory_codec.mesh import mesh_archive
     if not isinstance(blob,bytes) or not 0<len(blob)<=MAX_STREAM_BYTES+(2 << 20):
         raise ValueError('Expected bounded complete Draco reference archive')
     info,descriptors=mesh_archive._layout(blob)
@@ -118,7 +119,7 @@ def _unpack(blob,max_work_bytes):
 
 def _decode(blob,binary,digest,max_work_bytes,budget):
     import numpy as np
-    from trajectory_codec.mesh_archive import MeshRecord
+    from trajectory_codec.mesh.mesh_archive import MeshRecord
     arrays,m,faces=_unpack(blob,max_work_bytes)
     if m['binary_sha256']!=digest: raise ValueError('Draco decoder binary differs from archived identity')
     n,t,_=m['shape']; expected=_HEADER.size+faces.nbytes+n*t*12

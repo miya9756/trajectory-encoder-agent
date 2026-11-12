@@ -10,7 +10,7 @@ from unittest.mock import patch
 import numpy as np
 from benchmarks import mdz_reference as ref
 from trajectory_codec import container
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 
 
 def fixture():

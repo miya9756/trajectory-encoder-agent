@@ -10,7 +10,8 @@ from unittest import mock
 import numpy as np
 from benchmarks import mdz_models as direct,mdz_ordered_models as ordered
 from tests.test_mdz_models import fixture,TransparentMdz
-from trajectory_codec import api,container,motion_model
+from trajectory_codec import api, container
+from trajectory_codec.native import motion_model
 
 
 def components(blob,combined=False):

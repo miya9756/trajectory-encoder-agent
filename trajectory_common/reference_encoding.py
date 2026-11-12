@@ -172,7 +172,7 @@ class EncodingWork:
 
     def ordered(self, X, clock, faces, profile, max_work_bytes):
         import numpy as np
-        from trajectory_codec import ordering
+        from trajectory_codec.native import ordering
 
         key = (
             (profile, fingerprint(X), fingerprint(clock), fingerprint(faces))
@@ -207,7 +207,7 @@ class EncodingWork:
 
 
 def normal_metrics(X, restored, clock, faces, epsilon, max_work_bytes, context):
-    from trajectory_codec import mesh_metrics
+    from trajectory_codec.mesh import mesh_metrics
 
     context.increment('normal_diagnostic_audits')
     result = mesh_metrics.compare_mesh(

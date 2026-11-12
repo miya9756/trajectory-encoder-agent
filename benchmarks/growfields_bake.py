@@ -69,7 +69,7 @@ console.log(JSON.stringify({shape:d.shape,compressed_bytes:d.compressedBytes,pac
 
 def run(args):
     import numpy as np
-    from trajectory_codec import api,container
+    from trajectory_codec import api, container
     from trajectory_agent.browser_codec import pack_browser_archive,SUPPORTED_METHODS
     root=Path.cwd();directory=args.data_dir.resolve();out=args.output_dir.resolve()
     if out.exists() and any(out.iterdir()):raise ValueError('Output directory must be new or empty')

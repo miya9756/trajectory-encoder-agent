@@ -6,7 +6,8 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import api,container,mesh_archive as mesh
+from trajectory_codec import api, container
+from trajectory_codec.mesh import mesh_archive as mesh
 
 
 def source():

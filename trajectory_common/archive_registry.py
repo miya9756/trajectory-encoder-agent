@@ -14,7 +14,13 @@ from types import MappingProxyType
 OBSERVED_AUTHOR_FAMILIES = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
 AUTHOR_FAMILIES = OBSERVED_AUTHOR_FAMILIES + ('hevc',)
 REFERENCE_MODULES = MappingProxyType(
-    {family: 'trajectory_codec.reference_' + family for family in AUTHOR_FAMILIES}
+    {
+        family: 'trajectory_codec.'
+        + ('video' if family == 'hevc' else 'author')
+        + '.reference_'
+        + family
+        for family in AUTHOR_FAMILIES
+    }
 )
 MAX_DECODER_BINARY_BYTES = MappingProxyType(
     {family: (128 << 20 if family == 'hevc' else 64 << 20) for family in AUTHOR_FAMILIES}
@@ -53,7 +59,7 @@ _NATIVE_PACKET = DecoderRoute(None, 'trajectory_codec.api', 'decode', None, 'poi
 _ROUTES = (
     DecoderRoute(
         'fixed-topology-mesh',
-        'trajectory_codec.mesh_archive',
+        'trajectory_codec.mesh.mesh_archive',
         'unpack_mesh',
         None,
         'mesh',
@@ -62,7 +68,7 @@ _ROUTES = (
     ),
     DecoderRoute(
         'fixed-topology-mesh-graph',
-        'trajectory_codec.mesh_archive',
+        'trajectory_codec.mesh.mesh_archive',
         'unpack_mesh',
         None,
         'mesh',
@@ -73,10 +79,18 @@ _ROUTES = (
         'observed-native', 'trajectory_codec.observed_archive', 'decode_archive', None, 'observed'
     ),
     DecoderRoute(
-        'grouped-temporal-field', 'trajectory_codec.shared_temporal', 'decode', None, 'points'
+        'grouped-temporal-field',
+        'trajectory_codec.native.shared_temporal',
+        'decode',
+        None,
+        'points',
     ),
     DecoderRoute(
-        'grouped-temporal-mesh', 'trajectory_codec.shared_temporal', 'decode_mesh', None, 'mesh'
+        'grouped-temporal-mesh',
+        'trajectory_codec.native.shared_temporal',
+        'decode_mesh',
+        None,
+        'mesh',
     ),
     DecoderRoute(
         'mdz-mesh-reference',
@@ -89,7 +103,7 @@ _ROUTES = (
     ),
     DecoderRoute(
         'mdz-ordered-mesh-reference',
-        'trajectory_codec.reference_mdz_ordered',
+        'trajectory_codec.author.reference_mdz_ordered',
         'decode_archive',
         'mdz',
         'mesh',
@@ -98,7 +112,7 @@ _ROUTES = (
     ),
     DecoderRoute(
         'mdz-shared-model-reference',
-        'trajectory_codec.reference_mdz_models',
+        'trajectory_codec.author.reference_mdz_models',
         'decode_archive',
         'mdz',
         'mesh',
@@ -107,7 +121,7 @@ _ROUTES = (
     ),
     DecoderRoute(
         'mdz-ordered-shared-model-reference',
-        'trajectory_codec.reference_mdz_ordered_models',
+        'trajectory_codec.author.reference_mdz_ordered_models',
         'decode_archive',
         'mdz',
         'mesh',
@@ -116,14 +130,14 @@ _ROUTES = (
     ),
     DecoderRoute(
         'mdz-mesh-dtype-envelope-v1',
-        'trajectory_codec.mesh_dtype_envelope',
+        'trajectory_codec.mesh.mesh_dtype_envelope',
         'decode_archive',
         'mdz',
         'mesh',
     ),
     DecoderRoute(
         'mesh-topology-dtype-envelope-v1',
-        'trajectory_codec.mesh_topology_envelope',
+        'trajectory_codec.mesh.mesh_topology_envelope',
         'decode_archive',
         None,
         'mesh',
@@ -144,7 +158,7 @@ _ROUTES = (
     ),
     DecoderRoute(
         'sperr-shared-model-reference',
-        'trajectory_codec.reference_sperr_models',
+        'trajectory_codec.author.reference_sperr_models',
         'decode_archive',
         'sperr',
         'mesh',
@@ -158,21 +172,21 @@ _ROUTES = (
     ),
     DecoderRoute(
         'observed-author-reference',
-        'trajectory_codec.reference_observed',
+        'trajectory_codec.author.reference_observed',
         'decode_archive',
         None,
         'observed',
     ),
     DecoderRoute(
         'observed-mdz-spatial-reference',
-        'trajectory_codec.reference_observed_mdz',
+        'trajectory_codec.author.reference_observed_mdz',
         'decode_archive',
         'mdz',
         'observed',
     ),
     DecoderRoute(
         'observed-mdz-spatial-reference-v2',
-        'trajectory_codec.reference_observed_mdz',
+        'trajectory_codec.author.reference_observed_mdz',
         'decode_archive',
         'mdz',
         'observed',
@@ -183,14 +197,14 @@ _ROUTES = (
     DecoderRoute('hevc-mesh-v1', REFERENCE_MODULES['hevc'], 'decode_archive', 'hevc', 'mesh'),
     DecoderRoute(
         'hevc-native-observed-field-v1',
-        'trajectory_codec.reference_hevc_native',
+        'trajectory_codec.video.reference_hevc_native',
         'decode_archive',
         'hevc',
         'observed',
     ),
     DecoderRoute(
         'hevc-native-mesh-v1',
-        'trajectory_codec.reference_hevc_native',
+        'trajectory_codec.video.reference_hevc_native',
         'decode_archive',
         'hevc',
         'mesh',

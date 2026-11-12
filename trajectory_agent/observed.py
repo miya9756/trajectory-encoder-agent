@@ -434,7 +434,7 @@ def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall
             **common,
         )
     if candidate['engine'] == 'mdz-spatial':
-        from trajectory_codec import reference_observed_mdz
+        from trajectory_codec.author import reference_observed_mdz
 
         return reference_observed_mdz.encode_candidate(
             source.positions,
@@ -448,7 +448,7 @@ def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall
             **options,
         )
     if candidate['engine'] == 'hevc':
-        from trajectory_codec import reference_hevc
+        from trajectory_codec.video import reference_hevc
 
         if options['ordering'] == 'plas-cuda':
             options.update(plas_python=plas_python, gpu_memory_bytes=CUDA_MEMORY_BYTES)
@@ -463,7 +463,7 @@ def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall
             **common,
             **options,
         )
-    from trajectory_codec import reference_observed
+    from trajectory_codec.author import reference_observed
 
     profile = candidate['profile']
     if candidate['family'] == 'mdz':

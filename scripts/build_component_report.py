@@ -228,7 +228,7 @@ This is **not entropy-global optimization**: compressed bytes couple records, an
 
 ## Lattice prediction followed by authored SPERR
 
-The shared-motion numerical code now has neutral ownership in `trajectory_codec.motion_model`; the original MDZ wrapper and new SPERR wrapper use it. Lossless float32 seeds and float64 lattice curves are serialized and decoded before forming float32 corrections. Optional Morton order stores one exact permutation and remaps faces back to original vertices. SPERR uses its unchanged pinned `planes-tn` scalar-plane engine with correction tolerance `0.999 × epsilon` and at most that tolerance/sqrt(3) per coordinate. The final original-float32 Euclidean audit remains authoritative after correction rounding and addition.
+The shared-motion numerical code now has neutral ownership in `trajectory_codec.native.motion_model`; the original MDZ wrapper and new SPERR wrapper use it. Lossless float32 seeds and float64 lattice curves are serialized and decoded before forming float32 corrections. Optional Morton order stores one exact permutation and remaps faces back to original vertices. SPERR uses its unchanged pinned `planes-tn` scalar-plane engine with correction tolerance `0.999 × epsilon` and at most that tolerance/sqrt(3) per coordinate. The final original-float32 Euclidean audit remains authoritative after correction rounding and addition.
 
 {table(sperr['aggregates'])}
 

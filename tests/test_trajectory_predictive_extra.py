@@ -2,7 +2,7 @@ import copy
 import unittest
 from unittest.mock import patch
 import numpy as np
-from trajectory_codec import baselines, predictive_extra
+from trajectory_codec.native import baselines, predictive_extra
 
 
 class ExtraPredictors(unittest.TestCase):

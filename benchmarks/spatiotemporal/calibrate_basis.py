@@ -95,7 +95,8 @@ def _limits(args):
 
 
 def _inspect(blob):
-    from trajectory_codec import container, hybrid_common as common
+    from trajectory_codec import container
+    from trajectory_codec.native import hybrid_common as common
     arrays, metadata = container.unpack(blob, max_bytes=256 << 20)
     details = metadata["details"]
     _, blocks = common.unpack_blocks(arrays, details)
@@ -168,7 +169,7 @@ def main():
     resource_limits = _limits(args)
     selected_profiles = profiles(args.include_combined)
     repo = Path(__file__).resolve().parents[2]
-    modules = ("spatial_basis.py", "hybrid_common.py", "temporal.py", "_temporal_kernels.py", "baselines.py", "api.py", "container.py")
+    modules = ("native/spatial_basis.py", "native/hybrid_common.py", "native/temporal.py", "native/_temporal_kernels.py", "native/baselines.py", "api.py", "container.py")
     hashes = {name: _sha(repo / "trajectory_codec" / name) for name in modules}
     document = dict(schema=1, status="running", calibration_only=True,
         protocol="All6 old calibration files/all tracks/all valid samples; frozen middle epsilon per dataset. One global profile minimizes SUM of actual complete level3 Zstd packet bytes. Any failure disqualifies the profile. Exact byte ties prefer fewer allowed model trials, then profile ID. Encoding timings include every internal model/residual trial; single warm measurement per row, exploratory timing only. Pareto CPU/bytes is diagnostic, not an alternate selection rule.",

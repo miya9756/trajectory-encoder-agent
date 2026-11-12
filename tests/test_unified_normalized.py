@@ -7,7 +7,7 @@ import zlib
 
 import numpy as np
 
-from trajectory_codec import unified_normalized as codec
+from trajectory_codec.video import unified_normalized as codec
 
 
 def metadata(rows, frames, *, zeros=False):

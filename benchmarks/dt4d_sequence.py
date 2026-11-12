@@ -44,7 +44,7 @@ def full_decode(path, sample, binary):
     """Reconstruct the complete field with retained output charged to workspace."""
     import numpy as np
     from trajectory_agent.mesh_sequence import decode_mesh_block
-    from trajectory_codec.mesh_sequence import MeshSequenceReader
+    from trajectory_codec.mesh.mesh_sequence import MeshSequenceReader
     shape = tuple(sample['shape'])
     retained = shape[0]*shape[1]*shape[2]*4 + shape[1]*8 + sample['faces']*12
     remaining = LIMITS['max_work_bytes']-retained
@@ -68,7 +68,7 @@ def full_decode(path, sample, binary):
 
 def frame_decode(path, index, binary, *, retained_bytes=0):
     from trajectory_agent.mesh_sequence import decode_mesh_block
-    from trajectory_codec.mesh_sequence import MeshSequenceReader
+    from trajectory_codec.mesh.mesh_sequence import MeshSequenceReader
     def decode(packet, **options):
         return decode_mesh_block(packet, binary=binary, **options)
     with MeshSequenceReader(path, max_work_bytes=LIMITS['max_work_bytes']-retained_bytes,

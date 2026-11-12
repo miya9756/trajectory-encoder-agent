@@ -75,9 +75,9 @@ class CoarseProtocol(unittest.TestCase):
 
     def test_cpu_grid_definitions_allowed_and_gpu_dependencies_rejected(self):
         from benchmarks.hevc_coarse_worker import no_gpu_encoder_dependencies
-        with mock.patch.dict(sys.modules,{'trajectory_codec.plas_grid':SimpleNamespace()}):
+        with mock.patch.dict(sys.modules,{'trajectory_codec.video.plas_grid':SimpleNamespace()}):
             self.assertTrue(no_gpu_encoder_dependencies()['cpu_grid_module_loaded'])
-        for name in ['torch','trajectory_codec.plas_cuda','numba.cuda','plas.core']:
+        for name in ['torch','trajectory_codec.video.plas_cuda','numba.cuda','plas.core']:
             with mock.patch.dict(sys.modules,{name:SimpleNamespace()}):
                 with self.assertRaises(ValueError):no_gpu_encoder_dependencies()
 
@@ -115,14 +115,14 @@ class CoarseProtocol(unittest.TestCase):
         faces=np.array([[0,1,2]],np.int32)
         values=dict(positions=np.zeros((3,20,3),np.float32),times=np.arange(20,dtype=np.float64),triangles=faces)
         metrics=dict(selected='MDZ',complete_bytes=13,source_topology_dtype='<i4',inner_bytes=5,topology_identity_bytes=8)
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',metrics)) as encode:
-            with mock.patch('trajectory_codec.mesh_dtype_envelope.wrap',side_effect=AssertionError('Benchmark must not wrap product packets')):
+        with mock.patch('trajectory_codec.author.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',metrics)) as encode:
+            with mock.patch('trajectory_codec.mesh.mesh_dtype_envelope.wrap',side_effect=AssertionError('Benchmark must not wrap product packets')):
                 blob,row,framing=encode_mesh(values,.01,binary='/trusted/mdz',max_work_bytes=256<<20,wall_seconds=88.)
         self.assertEqual(blob,b'public-packet');self.assertIs(row,metrics)
         self.assertIs(encode.call_args.args[2],faces)
         self.assertEqual(framing['source_topology_dtype'],'<i4')
         self.assertEqual(framing['public_selector_bytes'],13);self.assertEqual(framing['topology_identity_bytes'],8)
-        with mock.patch('trajectory_codec.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',dict(metrics,complete_bytes=5))):
+        with mock.patch('trajectory_codec.author.reference_mdz_pipeline.encode_candidate',return_value=(b'public-packet',dict(metrics,complete_bytes=5))):
             with self.assertRaises(ValueError):encode_mesh(values,.01,binary='/trusted/mdz',max_work_bytes=256<<20,wall_seconds=88.)
 
 

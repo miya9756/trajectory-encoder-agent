@@ -7,7 +7,7 @@ import numpy as np
 from trajectory_common import mdz_policy
 from trajectory_common.observed_policies import candidate_description
 from trajectory_agent import observed
-from trajectory_codec import reference_observed
+from trajectory_codec.author import reference_observed
 
 
 class MdzSafetyPolicyTests(unittest.TestCase):

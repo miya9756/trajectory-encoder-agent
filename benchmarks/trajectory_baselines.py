@@ -22,7 +22,7 @@ def limits(worker=False):
  return runtime.install_limits(worker,limits=LIMITS)
 
 def source_hashes():
- paths=[*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').glob('*.py')),ROOT/'trajectory_agent/mesh.py',ROOT/'benchmarks/cloth_mesh.py',ROOT/'benchmarks/hpez_reference.py',
+ paths=[*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').rglob('*.py')),ROOT/'trajectory_agent/mesh.py',ROOT/'benchmarks/cloth_mesh.py',ROOT/'benchmarks/hpez_reference.py',
         ROOT/'benchmarks/mdz_reference.py',ROOT/'benchmarks/hrtc_reference.py',Path(__file__).resolve()]
  return {str(p.relative_to(ROOT)):sha(p) for p in paths}
 

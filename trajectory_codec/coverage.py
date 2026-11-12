@@ -12,7 +12,8 @@ import math
 
 import numpy as np
 
-from . import container, grouped_sparse, hybrid_common, ordering, temporal
+from trajectory_codec import container
+from trajectory_codec.native import grouped_sparse, hybrid_common, ordering, temporal
 
 DEFAULT_WORK_BYTES = 256 << 20
 _TILE = 256
@@ -124,7 +125,7 @@ def encode_subset(
     existing invisible identities are kept. Callers must never audit a dropped
     output against the full source mask as though it reconstructed those samples.
     """
-    from . import api
+    from trajectory_codec import api
 
     fraction = _fraction(drop_fraction)
     _guard(np.shape(X), max_work_bytes)
@@ -300,7 +301,7 @@ def _summary(details, source, retained, covered):
 
 def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=DEFAULT_WORK_BYTES):
     """Decode retained original identities; every dropped coordinate stays NaN."""
-    from . import api
+    from trajectory_codec import api
 
     if (
         not isinstance(arrays, dict)

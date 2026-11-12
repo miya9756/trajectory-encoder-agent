@@ -64,7 +64,8 @@ def encode_candidate(X,times,original_track_ids,epsilon,*,profile='entropy-reran
     comparisons include the original common metadata, clocks, IDs and Zstd3.
     """
     import numpy as np
-    from trajectory_codec import container,temporal_paths
+    from trajectory_codec import container
+    from trajectory_codec.native import temporal_paths
     if profile not in PROFILES:raise ValueError('Unknown bounded knot-path profile')
     if type(k_paths) is not int or k_paths not in K_PATHS:raise ValueError('k_paths must be1,4or8')
     if type(max_packet_trials) is not int or not 3<=max_packet_trials<=MAX_PACKET_TRIALS:

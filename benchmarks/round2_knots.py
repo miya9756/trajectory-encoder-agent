@@ -38,7 +38,7 @@ EXTRA_SOURCES = ('benchmarks/trajectory_baselines.py',
 
 
 def source_hashes():
-    paths = [*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').glob('*.py')),
+    paths = [*runtime.source_files(ROOT),*sorted((ROOT/'trajectory_codec').rglob('*.py')),
              *sorted((ROOT/'trajectory_agent').glob('*.py')),
              *sorted((ROOT/'benchmarks/author_drivers/bbsolver').glob('*.py')),
              *(ROOT/name for name in EXTRA_SOURCES)]

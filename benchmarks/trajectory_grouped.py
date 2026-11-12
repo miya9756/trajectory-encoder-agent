@@ -25,11 +25,12 @@ PROFILES={
 
 def hashes():
     return {str(p):hashlib.sha256(p.read_bytes()).hexdigest()
-            for p in sorted(Path('trajectory_codec').glob('*.py'))}
+            for p in sorted(Path('trajectory_codec').rglob('*.py'))}
 
 def run(args):
     import numpy as np
-    from trajectory_codec import api,container,hybrid_common as common
+    from trajectory_codec import api, container
+    from trajectory_codec.native import hybrid_common as common
     from benchmarks.spatiotemporal.datasets import load_cases,Case
     config=dict(schema=1,split=args.split,profile=args.profile,profiles=PROFILES[args.profile],
                 batch_tracks=args.batch_tracks,error_budgets='0.5 pixel / 0.01 meter; synthetic 0.005 units',

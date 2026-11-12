@@ -4,8 +4,9 @@ import unittest
 from unittest import mock
 import numpy as np
 
-from trajectory_codec import container, spatial_anchors as anchors
-from trajectory_codec import hybrid_common as common
+from trajectory_codec import container
+from trajectory_codec.native import spatial_anchors as anchors
+from trajectory_codec.native import hybrid_common as common
 
 
 class SpatialAnchorContracts(unittest.TestCase):
@@ -118,7 +119,7 @@ class SpatialAnchorContracts(unittest.TestCase):
             anchors._decode_block(malformed,bd,np.arange(16,dtype=np.float64),np.ones((8,16),bool),1,256<<20)
 
     def test_wrong_nested_seed_shape_is_rejected_before_float_expansion(self):
-        from trajectory_codec import affine_field,spatial_basis
+        from trajectory_codec.native import affine_field, spatial_basis
         seed_blob = np.frombuffer(common.serialize_component(
             {'values':np.zeros((2,2),np.float32)},
             dict(v=1,shape=[2,2],dtype='<f4',quantized=False)),np.uint8)
@@ -137,7 +138,7 @@ class SpatialAnchorContracts(unittest.TestCase):
                     decode.assert_not_called()
 
     def test_tiny_block_header_budget_rejects_before_fitting_or_unpacking(self):
-        from trajectory_codec import affine_field
+        from trajectory_codec.native import affine_field
         X=np.zeros((256,1,2),np.float32)
         valid=np.ones((256,1),bool)
         times=np.zeros(1,np.float64)

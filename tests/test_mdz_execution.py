@@ -20,8 +20,10 @@ from benchmarks import mdz_ordered_models as combined
 from benchmarks import mdz_pipeline as pipeline
 from tests.test_mdz_models import fixture
 from tests.test_mdz_reference import TransparentAuthor
-from trajectory_codec import api, mesh_metrics, ordering
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import api
+from trajectory_codec.mesh import mesh_metrics
+from trajectory_codec.native import ordering
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 from trajectory_common.reference_encoding import EncodingWork, MAX_CACHE_BYTES
 
 

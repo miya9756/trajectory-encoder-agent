@@ -4,7 +4,7 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import hybrid_common, ordering
+from trajectory_codec.native import hybrid_common, ordering
 
 
 class TrajectoryOrdering(unittest.TestCase):

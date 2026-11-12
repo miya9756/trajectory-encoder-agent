@@ -2,7 +2,7 @@
 import unittest
 from unittest import mock
 import numpy as np
-from trajectory_codec import api,container
+from trajectory_codec import api, container
 from trajectory_agent.selection import select_encoder
 
 class BitplaneAPI(unittest.TestCase):

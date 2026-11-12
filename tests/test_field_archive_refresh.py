@@ -15,8 +15,9 @@ import numpy as np
 from benchmarks import field_archive_refresh as study
 from benchmarks import field_archive_refresh_worker as worker
 from benchmarks.field_audit import record_hash
-from trajectory_codec import container,mesh_topology_envelope
-from trajectory_codec.mesh_archive import MeshRecord
+from trajectory_codec import container
+from trajectory_codec.mesh import mesh_topology_envelope
+from trajectory_codec.mesh.mesh_archive import MeshRecord
 from trajectory_agent.archive import decode_archive
 
 
@@ -176,7 +177,7 @@ class RefreshContracts(unittest.TestCase):
         fields=record_hash(original)[1];witness=dict(kind='legacy-mesh-arrays-v1',sha256=worker.legacy_mesh_digest(original))
         worker.assert_historical_witness(original,witness);worker.assert_face_values(original,faces)
         final=mesh_topology_envelope.wrap(inner,faces);self.assertGreater(len(final),len(inner))
-        with mock.patch('trajectory_codec.mesh_archive.unpack_mesh',return_value=original), \
+        with mock.patch('trajectory_codec.mesh.mesh_archive.unpack_mesh',return_value=original), \
              mock.patch.object(worker,'source_arrays',side_effect=AssertionError('source arrays read during decode')):
             record=decode_archive(final)
         self.assertEqual(worker.position_time_identity(record_hash(record)[1]),worker.position_time_identity(fields))

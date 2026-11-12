@@ -5,8 +5,9 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_codec import api, container, hybrid_common as common
-from trajectory_codec import affine_field
+from trajectory_codec import api, container
+from trajectory_codec.native import hybrid_common as common
+from trajectory_codec.native import affine_field
 
 
 class ComposedResidualContracts(unittest.TestCase):

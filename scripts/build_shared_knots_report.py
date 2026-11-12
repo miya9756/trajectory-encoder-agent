@@ -109,7 +109,7 @@ def validate_protocol(protocol):
     for method in METHODS[:4]:
         row = protocol['methods'][method]
         options = row.get('options', {})
-        _check(row.get('module') == 'trajectory_codec.shared_temporal' and
+        _check(row.get('module') == 'trajectory_codec.native.shared_temporal' and
             options.get('group_size') == 32 and options.get('max_span') == 16 and
             options.get('quantization_ratio') == .5 and options.get('threads') == 1 and
             options.get('max_work_bytes') == 256 << 20 and options.get('wall_seconds') == 88,

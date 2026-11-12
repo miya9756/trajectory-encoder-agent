@@ -122,7 +122,7 @@ def encode_candidate(X, times, original_track_ids, epsilon, *, profile,
     outside this measured public boundary and all witness bytes are bounded.
     """
     import numpy as np
-    from trajectory_codec import temporal
+    from trajectory_codec.native import temporal
     budget = native._Budget(wall_seconds)
     clock, ids = native._inputs(X, times, original_track_ids, epsilon, max_work_bytes)
     if profile not in PROFILES:
@@ -136,7 +136,7 @@ def encode_candidate(X, times, original_track_ids, epsilon, *, profile,
                                            method='dp-mixed', **options)
         proposed = baseline
     else:
-        from trajectory_codec import temporal_lp
+        from trajectory_codec.native import temporal_lp
         proposed, details, baseline = temporal_lp.encode_with_baseline(
             X, clock, np.ones(X.shape[:2], bool), epsilon,
             lp_strategy='scan' if profile == 'scan-lp' else 'incumbent',

@@ -17,11 +17,11 @@ from benchmarks.field_audit import source_arrays,record_hash,full_audit,initial_
 
 def no_gpu_encoder_dependencies():
     """CPU grid definitions are harmless; GPU/sorter execution dependencies are not."""
-    forbidden=('torch','plas','cupy','pycuda','numba.cuda','trajectory_codec.plas_cuda','trajectory_codec._plas_cuda_worker')
+    forbidden=('torch','plas','cupy','pycuda','numba.cuda','trajectory_codec.video.plas_cuda','trajectory_codec.video._plas_cuda_worker')
     loaded=[name for name in sys.modules if any(name==p or name.startswith(p+'.') for p in forbidden)]
     if loaded:raise ValueError('GPU-free source-free decoder loaded encoder dependencies: '+','.join(loaded))
     return dict(torch_loaded=False,cuda_helper_loaded=False,upstream_plas_loaded=False,
-        cpu_grid_module_loaded='trajectory_codec.plas_grid' in sys.modules,source_arrays_loaded_before_decode=False)
+        cpu_grid_module_loaded='trajectory_codec.video.plas_grid' in sys.modules,source_arrays_loaded_before_decode=False)
 
 
 def audit(values,record,case,epsilon):
@@ -52,7 +52,7 @@ def normalize(values,case):
 def encode_mesh(values,epsilon,*,binary,max_work_bytes,wall_seconds):
     """Use the public selector's already-complete, exact-identity packet."""
     from benchmarks.hevc_coarse_study import MESH_OPTIONS
-    from trajectory_codec.reference_mdz_pipeline import encode_candidate
+    from trajectory_codec.author.reference_mdz_pipeline import encode_candidate
     blob,metrics=encode_candidate(values['positions'],values['times'],values['triangles'],epsilon,
         binary=binary,max_work_bytes=max_work_bytes,wall_seconds=wall_seconds,**MESH_OPTIONS)
     if metrics.get('complete_bytes')!=len(blob) or metrics.get('source_topology_dtype')!=values['triangles'].dtype.str:

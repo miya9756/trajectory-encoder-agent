@@ -20,7 +20,7 @@ from benchmarks.field_audit import source_arrays,record_hash,initial_diagonal,fu
 
 
 def no_gpu_dependencies():
-    prefixes=('torch','plas','cupy','pycuda','numba.cuda','trajectory_codec.plas_cuda','trajectory_codec._plas_cuda_worker')
+    prefixes=('torch','plas','cupy','pycuda','numba.cuda','trajectory_codec.video.plas_cuda','trajectory_codec.video._plas_cuda_worker')
     found=[name for name in sys.modules if any(name==p or name.startswith(p+'.') for p in prefixes)]
     if found:raise ValueError('Source-free decoder loaded GPU encoder dependencies: '+','.join(found))
     return dict(gpu_calls=0,torch_loaded=False,cuda_helper_loaded=False,upstream_plas_loaded=False)
@@ -165,7 +165,7 @@ def phase(request_path):
             original_hash=record_hash(SimpleNamespace(**values))[0]
             if case['record_scope']=='mesh':
                 assert_face_values(record,values['triangles'])
-                from trajectory_codec.mesh_topology_envelope import wrap
+                from trajectory_codec.mesh.mesh_topology_envelope import wrap
                 tick=time.perf_counter();final=wrap(blob,values['triangles'],max_work_bytes=work)
                 row['topology_framing_seconds']=time.perf_counter()-tick
             else:final=blob
@@ -180,7 +180,7 @@ def phase(request_path):
             blob=final
         elif request['phase']=='encode':
             values=source_arrays(case);initial_diagonal(values,case);original_hash=record_hash(SimpleNamespace(**values))[0]
-            from trajectory_codec.reference_hevc import encode
+            from trajectory_codec.video.reference_hevc import encode
             start=time.perf_counter();blob,metrics=encode(values['positions'],values['times'],values['valid'],case['epsilon'],
                 binary=binaries['hevc'],track_ids=values.get('track_ids'),organ_labels=values.get('organ_labels'),
                 triangles=values.get('triangles'),ordering='plas-cuda',plas_python=protocol['plas_python']['path'],

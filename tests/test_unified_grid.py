@@ -8,7 +8,7 @@ import unittest
 
 import numpy as np
 
-from trajectory_codec import unified_grid as grid
+from trajectory_codec.video import unified_grid as grid
 
 
 class ExactGridContracts(unittest.TestCase):

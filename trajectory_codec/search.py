@@ -31,13 +31,16 @@ def current_session():
 def source_identity():
     """Identity of native Python producer/decoder code; once per Auto request."""
     h = hashlib.sha256()
-    paths = sorted(Path(__file__).parent.glob('*.py'))
-    if len(paths) > 64 or sum(p.stat().st_size for p in paths) > 16 << 20:
+    package = Path(__file__).parent
+    paths = sorted(
+        p for p in package.rglob('*.py') if '__pycache__' not in p.relative_to(package).parts
+    )
+    if len(paths) > 128 or sum(p.stat().st_size for p in paths) > 16 << 20:
         raise ValueError('search source inventory exceeds bounds')
     for p in paths:
         if p.stat().st_size > 2 << 20:
             raise ValueError('search source file exceeds bounds')
-        h.update(p.name.encode())
+        h.update(p.relative_to(package).as_posix().encode())
         with p.open('rb') as handle:
             for chunk in iter(lambda: handle.read(65536), b''):
                 h.update(chunk)

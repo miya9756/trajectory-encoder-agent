@@ -14,7 +14,8 @@ import zlib
 
 import numpy as np
 
-from trajectory_codec import api, baselines, container
+from trajectory_codec import api, container
+from trajectory_codec.native import baselines
 from trajectory_codec.cli import ARCHIVE_MAGIC, NpyReader, U64, _npy_header
 
 ROOT = Path(__file__).resolve().parents[1]

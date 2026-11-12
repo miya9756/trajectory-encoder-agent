@@ -7,8 +7,9 @@ import unittest
 from unittest import mock
 
 import numpy as np
-from trajectory_codec import container,reference_observed as base
-from trajectory_codec import reference_observed_mdz as codec
+from trajectory_codec import container
+from trajectory_codec.author import reference_observed as base
+from trajectory_codec.author import reference_observed_mdz as codec
 
 
 class ObservedMdzSpatialContracts(unittest.TestCase):
@@ -77,7 +78,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
         for hidden in (False,True):
             X=np.arange(2*7*3,dtype=np.float32).reshape(2,7,3);valid=np.full((2,7),not hidden,bool)
             X[~valid]=np.nan;times=np.arange(7,dtype=np.float64)
-            with mock.patch.object(base,'_run') as run, mock.patch('trajectory_codec.motion_model.fit_model') as fit:
+            with mock.patch.object(base,'_run') as run, mock.patch('trajectory_codec.native.motion_model.fit_model') as fit:
                 direct,_=base.encode_candidate(X,times,valid,.001,method='mdz',binary=self.binary,profile='adp-full')
                 for profile in codec.PROFILES:
                     blob,metrics=codec.encode_candidate(X,times,valid,.001,binary=self.binary,profile=profile)
@@ -157,7 +158,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 run.assert_not_called()
 
     def test_declared_model_cap_preflights_before_fit(self):
-        with mock.patch.object(codec,'MAX_MODEL_RAW_BYTES',1),mock.patch('trajectory_codec.motion_model.fit_model') as fit:
+        with mock.patch.object(codec,'MAX_MODEL_RAW_BYTES',1),mock.patch('trajectory_codec.native.motion_model.fit_model') as fit:
             with self.assertRaisesRegex(MemoryError,'model extent'):self.encode('lattice')
             fit.assert_not_called()
 
@@ -205,7 +206,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
             run.assert_not_called()
 
     def test_mesh_payload_full_probe_guard_precedes_any_author_command(self):
-        from trajectory_codec import reference_mdz
+        from trajectory_codec.author import reference_mdz
         X=np.zeros((8,13,3),np.float32);clock=np.arange(13,dtype=np.float64)
         faces=np.array([[0,1,2]],np.uint32)
         with mock.patch.object(reference_mdz,'_run') as run:
