@@ -1,8 +1,8 @@
-# Formatting covers the product packages only; benchmarks, scripts and tests keep
-# their recorded text. Kept outside pyproject.toml, whose hash the cookbook
-# build manifest pins.
+# One formatter for all Python in the repository. Scripts kept under docs/ are
+# recorded evidence and stay as written. Kept outside pyproject.toml, whose hash
+# the cookbook build manifest pins.
 line-length = 100
-include = ["trajectory_common/**/*.py", "trajectory_codec/**/*.py", "trajectory_agent/**/*.py"]
+extend-exclude = ["docs"]
 
 [format]
 quote-style = "preserve"

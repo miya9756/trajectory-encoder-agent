@@ -5,6 +5,7 @@ Old three-bound mesh anchors and two new mesh bounds form a five-point grid.
 GrowFields is a fresh five-bound plain/compact sweep. Numerical timing cohorts
 stay separate. All fields must pass before a method's aggregate point exists.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -26,53 +27,114 @@ from build_matched_three_report import LABELS, validate as validate_anchor
 
 CORPORA = ('growfields', 'cloth', 'dt4d')
 TITLES = dict(growfields='GrowFields', cloth='Cloth', dt4d='DeformingThings4D')
-MESH_GRID = (.0001, .0002, .0005, .00075, .001)
-MESH_NEW = (.0002, .00075)
-GROW_GRID = (.125, .25, .5, 1., 2.)
-MESH_METHODS = ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece', 'native-auto',
-                'native-bitplanes', 'mdz-lattice', 'mdz-morton', 'mdz-combined',
-                'sperr-lattice', 'selector-four')
-GROW_METHODS = ('lossless', 'delta', 'delta2', 'temporal', 'grouped-motion',
-                'grouped-plas', 'affine', 'rigid', 'mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+MESH_GRID = (0.0001, 0.0002, 0.0005, 0.00075, 0.001)
+MESH_NEW = (0.0002, 0.00075)
+GROW_GRID = (0.125, 0.25, 0.5, 1.0, 2.0)
+MESH_METHODS = (
+    'mdz',
+    'hrtc',
+    'pfpl',
+    'sperr',
+    'mixpiece',
+    'native-auto',
+    'native-bitplanes',
+    'mdz-lattice',
+    'mdz-morton',
+    'mdz-combined',
+    'sperr-lattice',
+    'selector-four',
+)
+GROW_METHODS = (
+    'lossless',
+    'delta',
+    'delta2',
+    'temporal',
+    'grouped-motion',
+    'grouped-plas',
+    'affine',
+    'rigid',
+    'mdz',
+    'hrtc',
+    'pfpl',
+    'sperr',
+    'mixpiece',
+)
 CHOICES = ('MDZ', 'model', 'ordering', 'combined')
-CHOICE_LABELS = {'MDZ': 'Direct MDZ', 'model': 'Lattice + MDZ',
-                 'ordering': 'Morton + MDZ', 'combined': 'Morton + lattice + MDZ',
-                 'failed': 'No accepted choice'}
-CHOICE_COLORS = {'MDZ': '#4f78a8', 'model': '#9165b4', 'ordering': '#188e88',
-                 'combined': '#d09128', 'failed': '#aab2bb'}
-COLORS = {'mdz': '#0072b2', 'hrtc': '#cc79a7', 'pfpl': '#009e73',
-          'sperr': '#d55e00', 'mixpiece': '#a87b00', 'selector-four': '#ce900a',
-          'mdz-lattice': '#8a67a9', 'mdz-morton': '#4d728b', 'mdz-combined': '#b66c4d',
-          'sperr-lattice': '#9a9291', 'native-auto': '#26959b', 'native-bitplanes': '#076970',
-          'lossless': '#59616a', 'delta': '#9c8b75', 'delta2': '#b6aaa0',
-          'temporal': '#076970', 'grouped-motion': '#6c65ad', 'grouped-plas': '#9b8abd',
-          'affine': '#53917a', 'rigid': '#7a9d3c'}
-MARKERS = {'mdz': 'o', 'hrtc': 'D', 'pfpl': 's', 'sperr': '^', 'mixpiece': 'v',
-           'selector-four': '*', 'lossless': 'X'}
-CORE_EXCLUSIONS = {'trajectory_codec/temporal_lp.py', 'trajectory_common/capabilities.py',
-                   'benchmarks/growfields_study.py'}
+CHOICE_LABELS = {
+    'MDZ': 'Direct MDZ',
+    'model': 'Lattice + MDZ',
+    'ordering': 'Morton + MDZ',
+    'combined': 'Morton + lattice + MDZ',
+    'failed': 'No accepted choice',
+}
+CHOICE_COLORS = {
+    'MDZ': '#4f78a8',
+    'model': '#9165b4',
+    'ordering': '#188e88',
+    'combined': '#d09128',
+    'failed': '#aab2bb',
+}
+COLORS = {
+    'mdz': '#0072b2',
+    'hrtc': '#cc79a7',
+    'pfpl': '#009e73',
+    'sperr': '#d55e00',
+    'mixpiece': '#a87b00',
+    'selector-four': '#ce900a',
+    'mdz-lattice': '#8a67a9',
+    'mdz-morton': '#4d728b',
+    'mdz-combined': '#b66c4d',
+    'sperr-lattice': '#9a9291',
+    'native-auto': '#26959b',
+    'native-bitplanes': '#076970',
+    'lossless': '#59616a',
+    'delta': '#9c8b75',
+    'delta2': '#b6aaa0',
+    'temporal': '#076970',
+    'grouped-motion': '#6c65ad',
+    'grouped-plas': '#9b8abd',
+    'affine': '#53917a',
+    'rigid': '#7a9d3c',
+}
+MARKERS = {
+    'mdz': 'o',
+    'hrtc': 'D',
+    'pfpl': 's',
+    'sperr': '^',
+    'mixpiece': 'v',
+    'selector-four': '*',
+    'lossless': 'X',
+}
+CORE_EXCLUSIONS = {
+    'trajectory_codec/temporal_lp.py',
+    'trajectory_common/capabilities.py',
+    'benchmarks/growfields_study.py',
+}
 MAX_METADATA = 64 << 20
 
 
 def sha(path):
     h = hashlib.sha256()
     with Path(path).open('rb') as f:
-        for block in iter(lambda: f.read(1 << 20), b''): h.update(block)
+        for block in iter(lambda: f.read(1 << 20), b''):
+            h.update(block)
     return h.hexdigest()
 
 
 def identity(value):
-    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':'),
-                                    allow_nan=False).encode()).hexdigest()
+    return hashlib.sha256(
+        json.dumps(value, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
+    ).hexdigest()
 
 
 def read(path):
     path = Path(path)
     if path.is_symlink() or not path.is_file() or not 0 < path.stat().st_size <= MAX_METADATA:
         raise ValueError('Need bounded regular metadata: ' + str(path))
-    with (gzip.open(path, 'rb') if path.suffix == '.gz' else path.open('rb')) as f:
+    with gzip.open(path, 'rb') if path.suffix == '.gz' else path.open('rb') as f:
         raw = f.read(MAX_METADATA + 1)
-    if len(raw) > MAX_METADATA: raise ValueError('Decompressed metadata exceeds cap')
+    if len(raw) > MAX_METADATA:
+        raise ValueError('Decompressed metadata exceeds cap')
     return json.loads(raw)
 
 
@@ -81,13 +143,18 @@ def write(path, data):
 
 
 def check_snapshot(raw, protocol):
-    if len(raw) > 16 << 20 or hashlib.sha256(raw).hexdigest() != protocol['measured_source_zip_sha256']:
+    if (
+        len(raw) > 16 << 20
+        or hashlib.sha256(raw).hexdigest() != protocol['measured_source_zip_sha256']
+    ):
         raise ValueError('Measured source ZIP identity differs')
     with zipfile.ZipFile(io.BytesIO(raw)) as z:
         infos = z.infolist()
-        if (len(infos) != len(protocol['source_sha256'])
-                or {i.filename for i in infos} != set(protocol['source_sha256'])
-                or sum(i.file_size for i in infos) > 8 << 20):
+        if (
+            len(infos) != len(protocol['source_sha256'])
+            or {i.filename for i in infos} != set(protocol['source_sha256'])
+            or sum(i.file_size for i in infos) > 8 << 20
+        ):
             raise ValueError('Measured source inventory differs/exceeds cap')
         for i in infos:
             if hashlib.sha256(z.read(i)).hexdigest() != protocol['source_sha256'][i.filename]:
@@ -96,13 +163,15 @@ def check_snapshot(raw, protocol):
 
 def selection(row):
     """Use recorded decisions and verify their actual stable tie policy."""
-    if row['status'] != 'pass': return None
+    if row['status'] != 'pass':
+        return None
     label = row.get('selected_label', row.get('metrics', {}).get('selected_label'))
     ledger = row.get('candidates') or row.get('metrics', {}).get('candidates')
     if label not in CHOICES or not isinstance(ledger, list):
         raise ValueError('Shipped selector has no recorded bounded decision')
     passed = [q for q in ledger if q.get('status') == 'pass']
-    if not passed: raise ValueError('Selected pipeline lacks an accepted member')
+    if not passed:
+        raise ValueError('Selected pipeline lacks an accepted member')
     winner = min(enumerate(passed), key=lambda pair: (pair[1]['complete_bytes'], pair[0]))[1]
     if winner['label'] != label or winner['complete_bytes'] != row['complete_bytes']:
         raise ValueError('Selected label/complete bytes violate recorded stable tie rule')
@@ -110,120 +179,183 @@ def selection(row):
         raise ValueError('Recorded selector labels disagree')
     for candidate in ledger:
         if candidate.get('status') == 'dominated':
-            if (candidate.get('complete_bytes') is not None
-                    or not 0 < candidate['byte_limit'] <= candidate['lower_bound']):
+            if (
+                candidate.get('complete_bytes') is not None
+                or not 0 < candidate['byte_limit'] <= candidate['lower_bound']
+            ):
                 raise ValueError('Invalid unverified byte-dominance receipt')
     repetitions = row.get('encode_repetitions', [])
     rep_labels = [q.get('selected_label') for q in repetitions]
-    return dict(selected_label=label, selected_pipeline=CHOICE_LABELS[label],
-                profile=row.get('metrics', {}).get('profile'),
-                model_storage=row.get('metrics', {}).get('model_storage'),
-                repeated_choice_labels=rep_labels,
-                choice_stable_across_encode_repeats=len(set(rep_labels)) <= 1 if rep_labels else None)
+    return dict(
+        selected_label=label,
+        selected_pipeline=CHOICE_LABELS[label],
+        profile=row.get('metrics', {}).get('profile'),
+        model_storage=row.get('metrics', {}).get('model_storage'),
+        repeated_choice_labels=rep_labels,
+        choice_stable_across_encode_repeats=len(set(rep_labels)) <= 1 if rep_labels else None,
+    )
 
 
 def check_quality(audit, sample, epsilon, grow):
     expected = sample['visible_positions'] if grow else math.prod(sample['shape'][:2])
-    if (audit.get('audit_passed') is not True or audit.get('full_coverage') is not True
-            or audit.get('visible_samples') != expected
-            or audit.get('exact_original_timestamps') is not True
-            or audit.get('exact_original_identities') is not True
-            or not math.isfinite(audit['rms_error'])
-            or not 0 <= audit['max_error'] <= epsilon or audit['rms_error'] < 0):
+    if (
+        audit.get('audit_passed') is not True
+        or audit.get('full_coverage') is not True
+        or audit.get('visible_samples') != expected
+        or audit.get('exact_original_timestamps') is not True
+        or audit.get('exact_original_identities') is not True
+        or not math.isfinite(audit['rms_error'])
+        or not 0 <= audit['max_error'] <= epsilon
+        or audit['rms_error'] < 0
+    ):
         raise ValueError('Changed source identities/coverage/error acceptance')
-    if grow and any(audit.get(k) is not True for k in
-                    ('exact_original_visibility', 'exact_original_organ_labels', 'hidden_samples_are_nan')):
+    if grow and any(
+        audit.get(k) is not True
+        for k in (
+            'exact_original_visibility',
+            'exact_original_organ_labels',
+            'hidden_samples_are_nan',
+        )
+    ):
         raise ValueError('GrowFields mask/label identity changed')
 
 
-def check_process(receipt,exit_codes=(0,)):
+def check_process(receipt, exit_codes=(0,)):
     """Passing points need measured final resources, not producer snapshots."""
     if receipt.get('process_returncode') not in exit_codes or receipt.get('supervisor_timeout'):
         raise ValueError('Abnormal worker cannot supply winning bytes')
-    caps={'cpu_seconds':90.,'max_individual_process_rss_mib':768.,'elapsed_seconds':90.,
-          'process_wall_seconds':91.}
+    caps = {
+        'cpu_seconds': 90.0,
+        'max_individual_process_rss_mib': 768.0,
+        'elapsed_seconds': 90.0,
+        'process_wall_seconds': 91.0,
+    }
     # The extra second is supervisor collection overhead, not extra worker
     # execution allowance: the worker's own elapsed time is capped at 90 s.
-    for name,cap in caps.items():
-        value=receipt.get(name)
-        if type(value) not in (int,float) or not math.isfinite(value) or not 0<=value<=cap:
-            raise ValueError('Missing or out-of-bounds final process resource: '+name)
+    for name, cap in caps.items():
+        value = receipt.get(name)
+        if type(value) not in (int, float) or not math.isfinite(value) or not 0 <= value <= cap:
+            raise ValueError('Missing or out-of-bounds final process resource: ' + name)
 
 
 def normalize(row, sample, dataset, cohort, repeats):
     passing = row['status'] == 'pass'
-    out = dict(dataset=dataset, sample_id=row['sample_id'], method=row['method'],
-        label=LABELS.get(row['method'], row['method']), epsilon=row['epsilon'],
-        epsilon_ratio=row['epsilon_ratio'], initial_bbox_diagonal=sample['initial_bbox_diagonal'],
-        expected_visible_samples=sample['visible_positions'] if dataset == 'growfields' else math.prod(sample['shape'][:2]),
-        status=row['status'], cohort=cohort, encode_repeats=repeats,
-        complete_bytes=None, compact=None, selection=None)
+    out = dict(
+        dataset=dataset,
+        sample_id=row['sample_id'],
+        method=row['method'],
+        label=LABELS.get(row['method'], row['method']),
+        epsilon=row['epsilon'],
+        epsilon_ratio=row['epsilon_ratio'],
+        initial_bbox_diagonal=sample['initial_bbox_diagonal'],
+        expected_visible_samples=sample['visible_positions']
+        if dataset == 'growfields'
+        else math.prod(sample['shape'][:2]),
+        status=row['status'],
+        cohort=cohort,
+        encode_repeats=repeats,
+        complete_bytes=None,
+        compact=None,
+        selection=None,
+    )
     if not passing:
-        if row.get('complete_bytes') is not None: raise ValueError('Failed rows have no winning bytes')
+        if row.get('complete_bytes') is not None:
+            raise ValueError('Failed rows have no winning bytes')
         out['failure'] = row.get('error', row.get('error_type', 'Recorded failure'))
-    repetitions = row.get('encode_repetitions',[])
+    repetitions = row.get('encode_repetitions', [])
     if passing:
         check_quality(row['independent_audit'], sample, row['epsilon'], dataset == 'growfields')
-        if (row.get('source_loaded_after_all_decode_timers') is not True
-                or type(row['complete_bytes']) is not int or row['complete_bytes'] <= 0
-                or len(row['encode_seconds']['samples']) != repeats
-                or len(row['decode_seconds']['samples']) != 3
-                or len(row.get('decode_repetitions', [])) != 3):
+        if (
+            row.get('source_loaded_after_all_decode_timers') is not True
+            or type(row['complete_bytes']) is not int
+            or row['complete_bytes'] <= 0
+            or len(row['encode_seconds']['samples']) != repeats
+            or len(row['decode_seconds']['samples']) != 3
+            or len(row.get('decode_repetitions', [])) != 3
+        ):
             raise ValueError('Changed timing/packet/source-free acceptance')
         if len(repetitions) != repeats or repetitions[0]['complete_bytes'] != row['complete_bytes']:
             raise ValueError('Point must retain its first accepted packet witness')
-        if repetitions[0]['archive_sha256']!=row['archive_sha256']:
+        if repetitions[0]['archive_sha256'] != row['archive_sha256']:
             raise ValueError('First accepted packet SHA differs')
-        digest=row.get('encode_decoded_sha256',row.get('warmup_decoded_sha256'))
-        if (not isinstance(digest,str) or len(digest)!=64 or row.get('warmup_decoded_sha256')!=digest
-                or any(r.get('decoded_sha256')!=digest for r in row['decode_repetitions'])):
+        digest = row.get('encode_decoded_sha256', row.get('warmup_decoded_sha256'))
+        if (
+            not isinstance(digest, str)
+            or len(digest) != 64
+            or row.get('warmup_decoded_sha256') != digest
+            or any(r.get('decoded_sha256') != digest for r in row['decode_repetitions'])
+        ):
             raise ValueError('Source-free replay output identities differ')
-        for process in ('encode_process','decode_process'):
-            receipt=row.get(process) or {}
+        for process in ('encode_process', 'decode_process'):
+            receipt = row.get(process) or {}
             check_process(receipt)
         for rep in repetitions:
             check_quality(rep['audit'], sample, row['epsilon'], dataset == 'growfields')
         audit = row['independent_audit']
-        out.update(complete_bytes=row['complete_bytes'], archive_sha256=row['archive_sha256'],
-            visible_samples=audit['visible_samples'], rms_error=audit['rms_error'], max_error=audit['max_error'],
-            rms_percent_D0=100*audit['rms_error']/sample['initial_bbox_diagonal'],
-            max_over_epsilon=audit['max_error']/row['epsilon'],
+        out.update(
+            complete_bytes=row['complete_bytes'],
+            archive_sha256=row['archive_sha256'],
+            visible_samples=audit['visible_samples'],
+            rms_error=audit['rms_error'],
+            max_error=audit['max_error'],
+            rms_percent_D0=100 * audit['rms_error'] / sample['initial_bbox_diagonal'],
+            max_over_epsilon=audit['max_error'] / row['epsilon'],
             verified_encode_seconds=row['encode_seconds']['median'],
-            isolated_decode_seconds=row['decode_seconds']['median'])
-        if row['method'] == 'selector-four': out['selection'] = selection(row)
+            isolated_decode_seconds=row['decode_seconds']['median'],
+        )
+        if row['method'] == 'selector-four':
+            out['selection'] = selection(row)
     if dataset == 'growfields' and row.get('compact') is not None:
-        c = row['compact']; out['compact'] = dict(status=c['status'], complete_bytes=None)
+        c = row['compact']
+        out['compact'] = dict(status=c['status'], complete_bytes=None)
         if c['status'] == 'pass':
             check_quality(c['independent_audit'], sample, row['epsilon'], True)
-            if len(repetitions)!=repeats: raise ValueError('Compact point lacks accepted encoded inner witness')
-            encoded_audit=repetitions[0]['audit'];check_quality(encoded_audit,sample,row['epsilon'],True)
-            decoded_hash=c.get('decoded_sha256')
-            if (c.get('original_archive_sha256') != row['archive_sha256']
-                    or c.get('exact_inner_bytes') is not True or c.get('matches_encoded_output') is not True
-                    or not isinstance(decoded_hash,str) or len(decoded_hash)!=64
-                    or decoded_hash!=encoded_audit.get('decoded_sha256')
-                    or c.get('warmup_decoded_sha256')!=decoded_hash
-                    or any(r.get('decoded_sha256')!=decoded_hash for r in c.get('decode_repetitions',[]))
-                    or passing and c.get('decoded_bitwise_equal') is not True
-                    or c.get('source_loaded_after_all_decode_timers') is not True
-                    or len(c.get('decode_repetitions', [])) != 3
-                    or c['independent_audit']['rms_error'] != encoded_audit['rms_error']
-                    or c['independent_audit']['max_error'] != encoded_audit['max_error']
-                    or type(c['complete_bytes']) is not int or c['complete_bytes'] <= 0):
+            if len(repetitions) != repeats:
+                raise ValueError('Compact point lacks accepted encoded inner witness')
+            encoded_audit = repetitions[0]['audit']
+            check_quality(encoded_audit, sample, row['epsilon'], True)
+            decoded_hash = c.get('decoded_sha256')
+            if (
+                c.get('original_archive_sha256') != row['archive_sha256']
+                or c.get('exact_inner_bytes') is not True
+                or c.get('matches_encoded_output') is not True
+                or not isinstance(decoded_hash, str)
+                or len(decoded_hash) != 64
+                or decoded_hash != encoded_audit.get('decoded_sha256')
+                or c.get('warmup_decoded_sha256') != decoded_hash
+                or any(
+                    r.get('decoded_sha256') != decoded_hash for r in c.get('decode_repetitions', [])
+                )
+                or passing
+                and c.get('decoded_bitwise_equal') is not True
+                or c.get('source_loaded_after_all_decode_timers') is not True
+                or len(c.get('decode_repetitions', [])) != 3
+                or c['independent_audit']['rms_error'] != encoded_audit['rms_error']
+                or c['independent_audit']['max_error'] != encoded_audit['max_error']
+                or type(c['complete_bytes']) is not int
+                or c['complete_bytes'] <= 0
+            ):
                 raise ValueError('Compact point changed accepted reconstruction/inner identity')
-            process=row.get('decode_process') or {}
-            check_process(process,(0,2))
-            process=row.get('encode_process') or {}
+            process = row.get('decode_process') or {}
+            check_process(process, (0, 2))
+            process = row.get('encode_process') or {}
             check_process(process)
-            if process.get('status')!='pass':
+            if process.get('status') != 'pass':
                 raise ValueError('Compact point has no normally accepted encoded inner witness')
-            qa=c['independent_audit']
-            out['compact'].update(complete_bytes=c['complete_bytes'], archive_sha256=c['archive_sha256'],
-                visible_samples=qa['visible_samples'],rms_error=qa['rms_error'],max_error=qa['max_error'],
-                rms_percent_D0=100*qa['rms_error']/sample['initial_bbox_diagonal'],
-                max_over_epsilon=qa['max_error']/row['epsilon'],
-                isolated_decode_seconds=c['decode_seconds']['median'], wrapper_seconds=c['wrapper_seconds']['median'],
-                paired_plain_decode_passed=passing, encoded_output_sha256=decoded_hash)
+            qa = c['independent_audit']
+            out['compact'].update(
+                complete_bytes=c['complete_bytes'],
+                archive_sha256=c['archive_sha256'],
+                visible_samples=qa['visible_samples'],
+                rms_error=qa['rms_error'],
+                max_error=qa['max_error'],
+                rms_percent_D0=100 * qa['rms_error'] / sample['initial_bbox_diagonal'],
+                max_over_epsilon=qa['max_error'] / row['epsilon'],
+                isolated_decode_seconds=c['decode_seconds']['median'],
+                wrapper_seconds=c['wrapper_seconds']['median'],
+                paired_plain_decode_passed=passing,
+                encoded_output_sha256=decoded_hash,
+            )
         elif c.get('complete_bytes') is not None:
             raise ValueError('Failed compact point advertises bytes')
     return out
@@ -231,141 +363,251 @@ def normalize(row, sample, dataset, cohort, repeats):
 
 def load_anchor(path):
     """Normalize old anchors sequentially; keep no full report after this call."""
-    result = {}; protocols = {}
-    if Path(path).stat().st_size > MAX_METADATA: raise ValueError('Anchor archive exceeds cap')
+    result = {}
+    protocols = {}
+    if Path(path).stat().st_size > MAX_METADATA:
+        raise ValueError('Anchor archive exceeds cap')
     with zipfile.ZipFile(path) as z:
-        if sum(i.file_size for i in z.infolist()) > 128 << 20: raise ValueError('Anchor ZIP exceeds cap')
+        if sum(i.file_size for i in z.infolist()) > 128 << 20:
+            raise ValueError('Anchor ZIP exceeds cap')
         for dataset in CORPORA:
             report = json.loads(z.read(dataset + '/report.json'))
             p = validate_anchor(report, dataset)
-            if json.loads(z.read(dataset + '/protocol.json')) != p: raise ValueError('Anchor protocol differs')
+            if json.loads(z.read(dataset + '/protocol.json')) != p:
+                raise ValueError('Anchor protocol differs')
             check_snapshot(z.read(dataset + '/measured-source.zip'), p)
             protocols[dataset] = p
             samples = {s['id']: s for s in p['samples']}
-            if dataset!='growfields':
-                result[dataset] = [normalize(r, samples[r['sample_id']], dataset, 'mesh baseline: first witness, 3 encodes', 3)
-                                   for r in report['rows']]
+            if dataset != 'growfields':
+                result[dataset] = [
+                    normalize(
+                        r,
+                        samples[r['sample_id']],
+                        dataset,
+                        'mesh baseline: first witness, 3 encodes',
+                        3,
+                    )
+                    for r in report['rows']
+                ]
             del report
     return result, protocols
 
 
 def load_extension(folder, dataset, old_protocol=None):
-    folder = Path(folder); report = read(folder/'report.json'); p = report['protocol']
-    if (report.get('status') != 'complete' or report.get('source_unchanged') is not True
-            or report.get('evidence_unchanged') is not True
-            or report.get('protocol_sha256') != identity(p)
-            or report.get('finished_cases') != report.get('expected_cases')
-            or len(report['rows']) != report['expected_cases']
-            or p.get('corpus') != dataset or p.get('repeats') != 1
-            or p.get('decode_repeats', 3) != 3 or read(folder/'protocol.json') != p):
+    folder = Path(folder)
+    report = read(folder / 'report.json')
+    p = report['protocol']
+    if (
+        report.get('status') != 'complete'
+        or report.get('source_unchanged') is not True
+        or report.get('evidence_unchanged') is not True
+        or report.get('protocol_sha256') != identity(p)
+        or report.get('finished_cases') != report.get('expected_cases')
+        or len(report['rows']) != report['expected_cases']
+        or p.get('corpus') != dataset
+        or p.get('repeats') != 1
+        or p.get('decode_repeats', 3) != 3
+        or read(folder / 'protocol.json') != p
+    ):
         raise ValueError('Incomplete/changed RD extension: ' + dataset)
-    check_snapshot((folder/'measured-source.zip').read_bytes(), p)
-    approved_limits=dict(max_work_bytes=256<<20,trial_wall_seconds=90,trial_cpu_upper_bound_seconds=90,
-        parent_soft_address_space_bytes=384<<20,worker_soft_address_space_bytes=768<<20,
-        worker_hard_address_space_bytes=768<<20,author_child_address_space_bytes=768<<20,
-        study_wall_seconds=900 if dataset=='growfields' else 1500,study_disk_cap_bytes=1<<30,
-        trial_disk_reserve_bytes=272<<20,one_cpu=True)
-    if any(p['limits'].get(k)!=v for k,v in approved_limits.items()):
+    check_snapshot((folder / 'measured-source.zip').read_bytes(), p)
+    approved_limits = dict(
+        max_work_bytes=256 << 20,
+        trial_wall_seconds=90,
+        trial_cpu_upper_bound_seconds=90,
+        parent_soft_address_space_bytes=384 << 20,
+        worker_soft_address_space_bytes=768 << 20,
+        worker_hard_address_space_bytes=768 << 20,
+        author_child_address_space_bytes=768 << 20,
+        study_wall_seconds=900 if dataset == 'growfields' else 1500,
+        study_disk_cap_bytes=1 << 30,
+        trial_disk_reserve_bytes=272 << 20,
+        one_cpu=True,
+    )
+    if any(p['limits'].get(k) != v for k, v in approved_limits.items()):
         raise ValueError('Changed approved CPU, memory, deadline or disk limits')
     samples = {s['id']: s for s in p['samples']}
     methods = MESH_METHODS if dataset != 'growfields' else GROW_METHODS
     if len(samples) != (6 if dataset != 'growfields' else 1) or set(p['methods']) != set(methods):
         raise ValueError('Changed complete field/method scope')
     expected_count = 144 if dataset != 'growfields' else 65
-    if len(report['rows']) != expected_count: raise ValueError('Incomplete RD point grid')
-    expected = {(s, e, m) for s in samples for e in (MESH_NEW if dataset != 'growfields' else GROW_GRID) for m in methods}
-    key = lambda r: (r['sample_id'], r['epsilon_ratio'] if dataset != 'growfields' else r['epsilon'], r['method'])
+    if len(report['rows']) != expected_count:
+        raise ValueError('Incomplete RD point grid')
+    expected = {
+        (s, e, m)
+        for s in samples
+        for e in (MESH_NEW if dataset != 'growfields' else GROW_GRID)
+        for m in methods
+    }
+    key = lambda r: (
+        r['sample_id'],
+        r['epsilon_ratio'] if dataset != 'growfields' else r['epsilon'],
+        r['method'],
+    )
     if {key(r) for r in report['rows']} != expected or len(expected) != len(report['rows']):
         raise ValueError('Missing/duplicate/unplanned extension point')
-    planned=[(r['sample_id'],r['epsilon_ratio'],r['method']) for r in p['planned_cases']]
-    if (len(planned)!=len(set(planned)) or set(planned)!=
-            {(r['sample_id'],r['epsilon_ratio'],r['method']) for r in report['rows']}):
+    planned = [(r['sample_id'], r['epsilon_ratio'], r['method']) for r in p['planned_cases']]
+    if len(planned) != len(set(planned)) or set(planned) != {
+        (r['sample_id'], r['epsilon_ratio'], r['method']) for r in report['rows']
+    }:
         raise ValueError('Protocol plan and completed case grid disagree')
-    if dataset=='growfields' and tuple(p.get('absolute_epsilons',()))!=GROW_GRID:
+    if dataset == 'growfields' and tuple(p.get('absolute_epsilons', ())) != GROW_GRID:
         raise ValueError('GrowFields absolute error grid changed')
     if old_protocol is not None:
         old_samples = {s['id']: s for s in old_protocol['samples']}
-        if (set(samples) != set(old_samples) or p['methods'] != old_protocol['methods']
-                or p['authors']!=old_protocol['authors']):
+        if (
+            set(samples) != set(old_samples)
+            or p['methods'] != old_protocol['methods']
+            or p['authors'] != old_protocol['authors']
+        ):
             raise ValueError('Extension changed field identities or encoder configurations')
         for name, sample in samples.items():
             old = old_samples[name]
-            fields=(('shape','initial_bbox_diagonal','visible_positions','source_files','total_positions','visibility_context')
-                    if dataset=='growfields' else
-                    ('shape', 'source_dtype', 'initial_bbox_diagonal', 'positions_path', 'times_path', 'triangles_path', 'prepared_files'))
+            fields = (
+                (
+                    'shape',
+                    'initial_bbox_diagonal',
+                    'visible_positions',
+                    'source_files',
+                    'total_positions',
+                    'visibility_context',
+                )
+                if dataset == 'growfields'
+                else (
+                    'shape',
+                    'source_dtype',
+                    'initial_bbox_diagonal',
+                    'positions_path',
+                    'times_path',
+                    'triangles_path',
+                    'prepared_files',
+                )
+            )
             for field in fields:
-                if sample.get(field) != old.get(field): raise ValueError('Extension changed original field: '+field)
+                if sample.get(field) != old.get(field):
+                    raise ValueError('Extension changed original field: ' + field)
     seen = set()
     for row in report['rows']:
         sample = samples[row['sample_id']]
-        if row['epsilon'] != row['epsilon_ratio']*sample['initial_bbox_diagonal']:
+        if row['epsilon'] != row['epsilon_ratio'] * sample['initial_bbox_diagonal']:
             raise ValueError('Changed original error normalization')
-        if key(row) in seen: raise ValueError('Repeated case')
+        if key(row) in seen:
+            raise ValueError('Repeated case')
         seen.add(key(row))
     failed = sum(r['status'] != 'pass' for r in report['rows'])
-    if report.get('failed_cases') != failed: raise ValueError('Failure count differs')
-    if dataset=='growfields' and report.get('failed_compact_cases')!=sum((r.get('compact') or {}).get('status')!='pass' for r in report['rows']):
+    if report.get('failed_cases') != failed:
+        raise ValueError('Failure count differs')
+    if dataset == 'growfields' and report.get('failed_compact_cases') != sum(
+        (r.get('compact') or {}).get('status') != 'pass' for r in report['rows']
+    ):
         raise ValueError('Compact failure count differs')
-    rows = [normalize(r, samples[r['sample_id']], dataset, 'RD extension: 1 encode', 1) for r in report['rows']]
-    return rows, p, dict(status=report['status'], expected_cases=expected_count, failed_cases=failed,
-                        failed_compact_cases=report.get('failed_compact_cases'), elapsed_seconds=report.get('elapsed_seconds'))
+    rows = [
+        normalize(r, samples[r['sample_id']], dataset, 'RD extension: 1 encode', 1)
+        for r in report['rows']
+    ]
+    return (
+        rows,
+        p,
+        dict(
+            status=report['status'],
+            expected_cases=expected_count,
+            failed_cases=failed,
+            failed_compact_cases=report.get('failed_compact_cases'),
+            elapsed_seconds=report.get('elapsed_seconds'),
+        ),
+    )
 
 
 def core_parity(old, new, proof):
     """Independently compare all shared old files except two unused experiments."""
-    if proof.get('status') != 'pass': raise ValueError('Need passing numerical-core parity evidence')
-    evidence=proof['source_parity']
-    if (evidence['legacy_inventory']!=old['source_sha256']
-            or any(new['source_sha256'].get(n)!=h for n,h in evidence['current_hashes'].items())
-            or proof['grow_native_packing']['all_normalized_expressions_equal'] is not True):
+    if proof.get('status') != 'pass':
+        raise ValueError('Need passing numerical-core parity evidence')
+    evidence = proof['source_parity']
+    if (
+        evidence['legacy_inventory'] != old['source_sha256']
+        or any(new['source_sha256'].get(n) != h for n, h in evidence['current_hashes'].items())
+        or proof['grow_native_packing']['all_normalized_expressions_equal'] is not True
+    ):
         raise ValueError('Recorded source-parity inventory does not bind these snapshots')
     shared = set(old['source_sha256']) & set(new['source_sha256'])
     changed = {n for n in shared if old['source_sha256'][n] != new['source_sha256'][n]}
-    if not changed <= CORE_EXCLUSIONS: raise ValueError('Reused mesh anchors have changed numerical code: '+str(changed))
-    if shared != set(old['source_sha256']): raise ValueError('An old source module disappeared')
+    if not changed <= CORE_EXCLUSIONS:
+        raise ValueError('Reused mesh anchors have changed numerical code: ' + str(changed))
+    if shared != set(old['source_sha256']):
+        raise ValueError('An old source module disappeared')
     for key in ('python', 'runtime_versions'):
         if old['hardware'].get(key) != new['hardware'].get(key):
             raise ValueError('Numerical runtime changed across RD cohorts')
-    if old.get('authors') != new.get('authors'): raise ValueError('Pinned reference source/binary configuration changed')
-    return dict(shared_files=len(shared), identical_files=len(shared)-len(changed),
-                excluded_changed_files=sorted(changed),
-                excluded_reason='Experimental LP/static discovery are not used by this catalogue; Grow transport delegates to the product wrapper and is freshly measured, not reused as a mesh anchor')
+    if old.get('authors') != new.get('authors'):
+        raise ValueError('Pinned reference source/binary configuration changed')
+    return dict(
+        shared_files=len(shared),
+        identical_files=len(shared) - len(changed),
+        excluded_changed_files=sorted(changed),
+        excluded_reason='Experimental LP/static discovery are not used by this catalogue; Grow transport delegates to the product wrapper and is freshly measured, not reused as a mesh anchor',
+    )
 
 
-def runtime_parity(old_protocols,new_protocols,proof,baseline_sha):
-    if (proof.get('status')!='pass' or proof.get('recorded_runtime_fields_equal') is not True
-            or proof.get('legacy_bundle_sha256')!=baseline_sha):
+def runtime_parity(old_protocols, new_protocols, proof, baseline_sha):
+    if (
+        proof.get('status') != 'pass'
+        or proof.get('recorded_runtime_fields_equal') is not True
+        or proof.get('legacy_bundle_sha256') != baseline_sha
+    ):
         raise ValueError('Need matching recorded-runtime parity proof')
-    for dataset,p in new_protocols.items():
-        if p['hardware']!=proof['current']:
+    for dataset, p in new_protocols.items():
+        if p['hardware'] != proof['current']:
             raise ValueError('New study changed recorded runtime/hardware fields')
-    for dataset,p in old_protocols.items():
-        if p['hardware']!=proof['legacy'][dataset] or p['hardware']!=proof['current']:
+    for dataset, p in old_protocols.items():
+        if p['hardware'] != proof['legacy'][dataset] or p['hardware'] != proof['current']:
             raise ValueError('Old mesh anchor runtime differs')
-    return dict(status='pass',scope=proof['scope'],current=proof['current'])
+    return dict(status='pass', scope=proof['scope'], current=proof['current'])
 
 
-def grow_anchor_check(path,cases):
-    with zipfile.ZipFile(path) as z:old=json.loads(z.read('growfields/report.json'))
-    old_rows={r['method']:r for r in old['rows']}
-    result=[]
+def grow_anchor_check(path, cases):
+    with zipfile.ZipFile(path) as z:
+        old = json.loads(z.read('growfields/report.json'))
+    old_rows = {r['method']: r for r in old['rows']}
+    result = []
     for row in cases:
-        if row['epsilon']!=.5:continue
-        previous=old_rows[row['method']];native=row['method'] not in ('mdz','hrtc','pfpl','sperr','mixpiece')
-        equal=(row['status']=='pass' and previous['status']=='pass'
-               and row['archive_sha256']==previous['archive_sha256']
-               and row['complete_bytes']==previous['complete_bytes'])
-        same_error=(row['status']=='pass' and previous['status']=='pass'
-                    and row['rms_error']==previous['independent_audit']['rms_error']
-                    and row['max_error']==previous['independent_audit']['max_error'])
-        result.append(dict(method=row['method'],native=native,exact_archive_equal=equal,
-            exact_error_equal=same_error,
-            old_complete_bytes=previous['complete_bytes'],fresh_complete_bytes=row['complete_bytes'],
-            old_rms_error=previous['independent_audit']['rms_error'],fresh_rms_error=row.get('rms_error'),
-            old_max_error=previous['independent_audit']['max_error'],fresh_max_error=row.get('max_error'),
-            anchor_status=('equal' if equal and same_error else 'changed-needs-investigation') if native and row['status']=='pass' else ('unavailable' if row['status']!='pass' else 'descriptive'),
-            scope='Native transport diagnostic; fresh RD is independently audited' if native else 'Descriptive authored-output comparison; source audit is authoritative'))
-    if len(result)!=13 or sum(r['native'] for r in result)!=8:raise ValueError('Grow half-unit anchor comparison is incomplete')
+        if row['epsilon'] != 0.5:
+            continue
+        previous = old_rows[row['method']]
+        native = row['method'] not in ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+        equal = (
+            row['status'] == 'pass'
+            and previous['status'] == 'pass'
+            and row['archive_sha256'] == previous['archive_sha256']
+            and row['complete_bytes'] == previous['complete_bytes']
+        )
+        same_error = (
+            row['status'] == 'pass'
+            and previous['status'] == 'pass'
+            and row['rms_error'] == previous['independent_audit']['rms_error']
+            and row['max_error'] == previous['independent_audit']['max_error']
+        )
+        result.append(
+            dict(
+                method=row['method'],
+                native=native,
+                exact_archive_equal=equal,
+                exact_error_equal=same_error,
+                old_complete_bytes=previous['complete_bytes'],
+                fresh_complete_bytes=row['complete_bytes'],
+                old_rms_error=previous['independent_audit']['rms_error'],
+                fresh_rms_error=row.get('rms_error'),
+                old_max_error=previous['independent_audit']['max_error'],
+                fresh_max_error=row.get('max_error'),
+                anchor_status=('equal' if equal and same_error else 'changed-needs-investigation')
+                if native and row['status'] == 'pass'
+                else ('unavailable' if row['status'] != 'pass' else 'descriptive'),
+                scope='Native transport diagnostic; fresh RD is independently audited'
+                if native
+                else 'Descriptive authored-output comparison; source audit is authoritative',
+            )
+        )
+    if len(result) != 13 or sum(r['native'] for r in result) != 8:
+        raise ValueError('Grow half-unit anchor comparison is incomplete')
     return result
 
 
@@ -376,225 +618,595 @@ def aggregate(cases, dataset, transport='plain'):
     points = []
     for method in methods:
         for ceiling in grid:
-            rows = [r for r in cases if r['method'] == method and
-                    (r['epsilon_ratio'] if dataset != 'growfields' else r['epsilon']) == ceiling]
-            if len(rows) != expected_fields: raise ValueError('Curve lacks a declared original field')
-            passing = [r for r in rows if (r['status'] == 'pass' if transport=='plain'
-                       else (r.get('compact') or {}).get('status') == 'pass')]
-            p = dict(dataset=dataset, method=method, label=LABELS[method], transport=transport,
-                     ceiling=ceiling, ceiling_scope='epsilon/D0' if dataset != 'growfields' else 'absolute source units',
-                     fields=len(rows), passing=len(passing), complete=len(passing)==len(rows),
-                     complete_bytes=None, bits_per_observed_position=None, rms_percent_D0=None,
-                     rms_error=None, max_over_epsilon=None, verified_encode_seconds=None,
-                     isolated_decode_seconds=None, wrapper_seconds=None,
-                     cohort=rows[0]['cohort'], encode_repeats=rows[0]['encode_repeats'])
+            rows = [
+                r
+                for r in cases
+                if r['method'] == method
+                and (r['epsilon_ratio'] if dataset != 'growfields' else r['epsilon']) == ceiling
+            ]
+            if len(rows) != expected_fields:
+                raise ValueError('Curve lacks a declared original field')
+            passing = [
+                r
+                for r in rows
+                if (
+                    r['status'] == 'pass'
+                    if transport == 'plain'
+                    else (r.get('compact') or {}).get('status') == 'pass'
+                )
+            ]
+            p = dict(
+                dataset=dataset,
+                method=method,
+                label=LABELS[method],
+                transport=transport,
+                ceiling=ceiling,
+                ceiling_scope='epsilon/D0' if dataset != 'growfields' else 'absolute source units',
+                fields=len(rows),
+                passing=len(passing),
+                complete=len(passing) == len(rows),
+                complete_bytes=None,
+                bits_per_observed_position=None,
+                rms_percent_D0=None,
+                rms_error=None,
+                max_over_epsilon=None,
+                verified_encode_seconds=None,
+                isolated_decode_seconds=None,
+                wrapper_seconds=None,
+                cohort=rows[0]['cohort'],
+                encode_repeats=rows[0]['encode_repeats'],
+            )
             if p['complete']:
-                qualities=rows if transport=='plain' else [r['compact'] for r in rows]
+                qualities = rows if transport == 'plain' else [r['compact'] for r in rows]
                 count = sum(r['visible_samples'] for r in qualities)
-                size = sum(r['complete_bytes'] if transport == 'plain' else r['compact']['complete_bytes'] for r in rows)
-                p.update(complete_bytes=size, visible_samples=count, bits_per_observed_position=size*8/count,
-                    rms_percent_D0=math.sqrt(sum(r['rms_percent_D0']**2*r['visible_samples'] for r in qualities)/count),
-                    rms_error=math.sqrt(sum(r['rms_error']**2*r['visible_samples'] for r in qualities)/count),
+                size = sum(
+                    r['complete_bytes'] if transport == 'plain' else r['compact']['complete_bytes']
+                    for r in rows
+                )
+                p.update(
+                    complete_bytes=size,
+                    visible_samples=count,
+                    bits_per_observed_position=size * 8 / count,
+                    rms_percent_D0=math.sqrt(
+                        sum(r['rms_percent_D0'] ** 2 * r['visible_samples'] for r in qualities)
+                        / count
+                    ),
+                    rms_error=math.sqrt(
+                        sum(r['rms_error'] ** 2 * r['visible_samples'] for r in qualities) / count
+                    ),
                     max_over_epsilon=max(r['max_over_epsilon'] for r in qualities),
-                    verified_encode_seconds=sum(r['verified_encode_seconds'] for r in rows) if transport=='plain' else None,
-                    isolated_decode_seconds=sum(r['isolated_decode_seconds'] if transport=='plain' else r['compact']['isolated_decode_seconds'] for r in rows),
-                    wrapper_seconds=sum(r['compact']['wrapper_seconds'] for r in rows) if transport=='compact' else None)
+                    verified_encode_seconds=sum(r['verified_encode_seconds'] for r in rows)
+                    if transport == 'plain'
+                    else None,
+                    isolated_decode_seconds=sum(
+                        r['isolated_decode_seconds']
+                        if transport == 'plain'
+                        else r['compact']['isolated_decode_seconds']
+                        for r in rows
+                    ),
+                    wrapper_seconds=sum(r['compact']['wrapper_seconds'] for r in rows)
+                    if transport == 'compact'
+                    else None,
+                )
             points.append(p)
     return points
 
 
 def choice_summary(cases):
-    records=[]
+    records = []
     for dataset in ('cloth', 'dt4d'):
         for row in cases[dataset]:
-            if row['method'] != 'selector-four': continue
-            records.append(dict(dataset=dataset, sample_id=row['sample_id'], epsilon=row['epsilon'],
-                epsilon_ratio=row['epsilon_ratio'], cohort=row['cohort'], encode_repeats=row['encode_repeats'],
-                complete_bytes=row['complete_bytes'], **(row['selection'] or dict(selected_label='failed',selected_pipeline='No accepted choice'))))
-    if len(records) != 60 or len({(r['dataset'],r['sample_id'],r['epsilon_ratio']) for r in records}) != 60:
+            if row['method'] != 'selector-four':
+                continue
+            records.append(
+                dict(
+                    dataset=dataset,
+                    sample_id=row['sample_id'],
+                    epsilon=row['epsilon'],
+                    epsilon_ratio=row['epsilon_ratio'],
+                    cohort=row['cohort'],
+                    encode_repeats=row['encode_repeats'],
+                    complete_bytes=row['complete_bytes'],
+                    **(
+                        row['selection']
+                        or dict(selected_label='failed', selected_pipeline='No accepted choice')
+                    ),
+                )
+            )
+    if (
+        len(records) != 60
+        or len({(r['dataset'], r['sample_id'], r['epsilon_ratio']) for r in records}) != 60
+    ):
         raise ValueError('Expected sixty one-vote mesh decisions')
-    groups={}
-    for scope in ('cloth','dt4d','pooled-mesh'):
-        rows=[r for r in records if scope=='pooled-mesh' or r['dataset']==scope]
-        counts=Counter(r['selected_label'] for r in rows)
-        accepted=sum(counts.get(k,0) for k in CHOICES)
-        best=max(CHOICES,key=lambda k:counts.get(k,0)) if accepted else None
-        groups[scope]=dict(decisions=len(rows), accepted_decisions=accepted,
-            counts={k:counts.get(k,0) for k in (*CHOICES,'failed')},
-            most_frequent=best, most_frequent_count=counts.get(best,0) if best else 0,
-            most_frequent_percent=100*counts.get(best,0)/len(rows) if best else 0,
-            strict_majority=counts.get(best,0)>len(rows)/2 if best else False)
-    return dict(records=records,groups=groups,scope='One recorded shipped-selector decision per original mesh field and error ceiling; repetitions are not additional votes')
+    groups = {}
+    for scope in ('cloth', 'dt4d', 'pooled-mesh'):
+        rows = [r for r in records if scope == 'pooled-mesh' or r['dataset'] == scope]
+        counts = Counter(r['selected_label'] for r in rows)
+        accepted = sum(counts.get(k, 0) for k in CHOICES)
+        best = max(CHOICES, key=lambda k: counts.get(k, 0)) if accepted else None
+        groups[scope] = dict(
+            decisions=len(rows),
+            accepted_decisions=accepted,
+            counts={k: counts.get(k, 0) for k in (*CHOICES, 'failed')},
+            most_frequent=best,
+            most_frequent_count=counts.get(best, 0) if best else 0,
+            most_frequent_percent=100 * counts.get(best, 0) / len(rows) if best else 0,
+            strict_majority=counts.get(best, 0) > len(rows) / 2 if best else False,
+        )
+    return dict(
+        records=records,
+        groups=groups,
+        scope='One recorded shipped-selector decision per original mesh field and error ceiling; repetitions are not additional votes',
+    )
 
 
 def catalogue_minima(points):
-    result=[]
-    for transport in ('plain','compact'):
+    result = []
+    for transport in ('plain', 'compact'):
         for epsilon in GROW_GRID:
-            rows=[r for r in points if r['dataset']=='growfields' and r['transport']==transport and r['ceiling']==epsilon]
-            passing=[r for r in rows if r['complete']]
-            if len(passing)!=len(GROW_METHODS):
-                result.append(dict(transport=transport,epsilon=epsilon,complete=False,passing=len(passing),expected=len(GROW_METHODS)))
+            rows = [
+                r
+                for r in points
+                if r['dataset'] == 'growfields'
+                and r['transport'] == transport
+                and r['ceiling'] == epsilon
+            ]
+            passing = [r for r in rows if r['complete']]
+            if len(passing) != len(GROW_METHODS):
+                result.append(
+                    dict(
+                        transport=transport,
+                        epsilon=epsilon,
+                        complete=False,
+                        passing=len(passing),
+                        expected=len(GROW_METHODS),
+                    )
+                )
                 continue
-            winner=min(passing,key=lambda r:(r['complete_bytes'],GROW_METHODS.index(r['method'])))
-            result.append(dict(transport=transport,epsilon=epsilon,complete=True,method=winner['method'],label=winner['label'],
-                complete_bytes=winner['complete_bytes'],rms_percent_D0=winner['rms_percent_D0'],rms_error=winner['rms_error'],
-                role='Post-hoc measured catalogue minimum; not a deployed thirteen-way selector'))
+            winner = min(
+                passing, key=lambda r: (r['complete_bytes'], GROW_METHODS.index(r['method']))
+            )
+            result.append(
+                dict(
+                    transport=transport,
+                    epsilon=epsilon,
+                    complete=True,
+                    method=winner['method'],
+                    label=winner['label'],
+                    complete_bytes=winner['complete_bytes'],
+                    rms_percent_D0=winner['rms_percent_D0'],
+                    rms_error=winner['rms_error'],
+                    role='Post-hoc measured catalogue minimum; not a deployed thirteen-way selector',
+                )
+            )
     return result
 
 
 def method_style(method):
-    return dict(color=COLORS[method], marker=MARKERS.get(method,'o'),
-                linewidth=2.3 if method=='selector-four' else (1.4 if method in ('mdz','hrtc','pfpl','sperr','mixpiece') else 1.),
-                markersize=9 if method=='selector-four' else 4.5,
-                linestyle='none' if method=='lossless' else '-' if method in ('selector-four','mdz','hrtc','pfpl','sperr','mixpiece') else '--')
+    return dict(
+        color=COLORS[method],
+        marker=MARKERS.get(method, 'o'),
+        linewidth=2.3
+        if method == 'selector-four'
+        else (1.4 if method in ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece') else 1.0),
+        markersize=9 if method == 'selector-four' else 4.5,
+        linestyle='none'
+        if method == 'lossless'
+        else '-'
+        if method in ('selector-four', 'mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece')
+        else '--',
+    )
 
 
 def curve_series(rows):
     """Keep ceiling order and explicit missing-point gaps, not RMS-sorted fits."""
-    ordered=sorted(rows,key=lambda p:p['ceiling'])
-    return ordered,[p['rms_percent_D0'] if p['complete'] else math.nan for p in ordered],\
-        [p['bits_per_observed_position'] if p['complete'] else math.nan for p in ordered]
+    ordered = sorted(rows, key=lambda p: p['ceiling'])
+    return (
+        ordered,
+        [p['rms_percent_D0'] if p['complete'] else math.nan for p in ordered],
+        [p['bits_per_observed_position'] if p['complete'] else math.nan for p in ordered],
+    )
 
 
 def draw_rd_axis(ax, points, dataset, transport='plain'):
-    methods=MESH_METHODS if dataset!='growfields' else GROW_METHODS
+    methods = MESH_METHODS if dataset != 'growfields' else GROW_METHODS
     for method in methods:
-        rows=[p for p in points if p['dataset']==dataset and p['transport']==transport and p['method']==method]
-        rows,x,y=curve_series(rows)
-        style=method_style(method)
-        if method=='lossless':style['clip_on']=False
-        ax.plot(x,y,label=LABELS[method],zorder=7 if method=='selector-four' else 3,**style)
-    ax.set_title(TITLES[dataset]+(' / compact envelope' if transport=='compact' else ''),fontweight='bold',fontsize=13)
-    ax.set_xlabel('Actual observed RMS / D0 (%)',fontsize=11)
-    ax.set_ylabel('Complete bits per observed XYZ position',fontsize=11)
-    ax.set_xlim(left=0);ax.set_yscale('log');ax.grid(alpha=.2,which='both')
-    ax.spines['top'].set_visible(False);ax.spines['right'].set_visible(False)
+        rows = [
+            p
+            for p in points
+            if p['dataset'] == dataset and p['transport'] == transport and p['method'] == method
+        ]
+        rows, x, y = curve_series(rows)
+        style = method_style(method)
+        if method == 'lossless':
+            style['clip_on'] = False
+        ax.plot(x, y, label=LABELS[method], zorder=7 if method == 'selector-four' else 3, **style)
+    ax.set_title(
+        TITLES[dataset] + (' / compact envelope' if transport == 'compact' else ''),
+        fontweight='bold',
+        fontsize=13,
+    )
+    ax.set_xlabel('Actual observed RMS / D0 (%)', fontsize=11)
+    ax.set_ylabel('Complete bits per observed XYZ position', fontsize=11)
+    ax.set_xlim(left=0)
+    ax.set_yscale('log')
+    ax.grid(alpha=0.2, which='both')
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
     ax.tick_params(labelsize=10)
 
 
-def figure_build(summary,out):
+def figure_build(summary, out):
     """Scientific plots; axes and segments retain all measured finite points."""
     import matplotlib
+
     matplotlib.use('Agg')
     import matplotlib.pyplot as plt
     from matplotlib.lines import Line2D
     from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
-    plt.rcParams.update({'font.size':10,'font.family':'DejaVu Sans','svg.fonttype':'none',
-                         'svg.hashsalt':'trajectory-rd-three-v1','axes.unicode_minus':False})
-    figure_dir=out/'figures';figure_dir.mkdir(exist_ok=True)
-    def save(fig,name):
-        fig.savefig(figure_dir/(name+'.png'),dpi=150,bbox_inches='tight')
-        fig.savefig(figure_dir/(name+'.svg'),bbox_inches='tight',metadata={'Date':None})
+
+    plt.rcParams.update(
+        {
+            'font.size': 10,
+            'font.family': 'DejaVu Sans',
+            'svg.fonttype': 'none',
+            'svg.hashsalt': 'trajectory-rd-three-v1',
+            'axes.unicode_minus': False,
+        }
+    )
+    figure_dir = out / 'figures'
+    figure_dir.mkdir(exist_ok=True)
+
+    def save(fig, name):
+        fig.savefig(figure_dir / (name + '.png'), dpi=150, bbox_inches='tight')
+        fig.savefig(figure_dir / (name + '.svg'), bbox_inches='tight', metadata={'Date': None})
         plt.close(fig)
-        p=figure_dir/(name+'.svg')
-        p.write_text('\n'.join(x.rstrip() for x in p.read_text().splitlines())+'\n')
+        p = figure_dir / (name + '.svg')
+        p.write_text('\n'.join(x.rstrip() for x in p.read_text().splitlines()) + '\n')
+
     for dataset in CORPORA:
-        for transport in (('plain','compact') if dataset=='growfields' else ('plain',)):
-            fig,ax=plt.subplots(figsize=(9.4,6.7))
-            draw_rd_axis(ax,summary['points'],dataset,transport)
-            handles,labels=ax.get_legend_handles_labels()
-            fig.subplots_adjust(left=.12,right=.97,top=.90,bottom=.32)
-            fig.legend(handles,labels,loc='lower center',bbox_to_anchor=(.5,.035),ncol=3,
-                       frameon=False,fontsize=9.5,columnspacing=1.3)
-            fig.text(.12,.015,'Five measured ceilings; straight segments are visual guides. Missing aggregate points break the line.',fontsize=8,color='#50616f')
-            save(fig,dataset+'-'+transport)
-    fig,axes=plt.subplots(1,3,figsize=(17.6,7.8))
-    for ax,dataset in zip(axes,CORPORA):draw_rd_axis(ax,summary['points'],dataset)
-    fig.subplots_adjust(left=.065,right=.985,top=.83,bottom=.35,wspace=.25)
-    fig.suptitle('Measured rate-distortion across three trajectory datasets',x=.065,y=.98,ha='left',fontsize=21,fontweight='bold')
-    fig.text(.065,.925,'All observations and complete decoder side information count. ★ is the shipped mesh selector; GrowFields has no shipped thirteen-way selector.',fontsize=10.5,color='#425563')
-    union=list(dict.fromkeys((*GROW_METHODS,*MESH_METHODS)))
-    handles=[Line2D([],[],label=LABELS[m],**method_style(m)) for m in union]
-    fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.52,.045),ncol=4,frameon=False,fontsize=11,columnspacing=1.7,labelspacing=.65)
-    fig.text(.065,.018,'Actual RMS is on a linear axis, including true-zero lossless markers. Lines join measured points in error-ceiling order; no fitted or simulated intermediate results.',fontsize=9,color='#425563')
-    save(fig,'rd-overview')
-    choices=summary['choices'];fig,ax=plt.subplots(figsize=(10,3.8))
-    for i,key in enumerate(('cloth','dt4d','pooled-mesh')):
-        group=choices['groups'][key];offset=0
-        for label in (*CHOICES,'failed'):
-            count=group['counts'][label]
-            if not count:continue
-            ax.barh(i,count,left=offset,color=CHOICE_COLORS[label],height=.58)
-            if count>=2:ax.text(offset+count/2,i,str(count),ha='center',va='center',color='white',fontweight='bold')
-            offset+=count
-        ax.text(offset+.7,i,f"{group['decisions']} cases",va='center',fontsize=9)
-    ax.set_yticks(range(3),['Cloth','DeformingThings4D','Pooled mesh cases']);ax.invert_yaxis()
-    ax.set_xlim(0,66);ax.set_xlabel('Recorded shipped-selector choices (one field × ceiling = one vote)')
-    ax.spines[['top','right','left']].set_visible(False);ax.grid(axis='x',alpha=.18);ax.set_axisbelow(True)
-    frequency_labels=(*CHOICES,'failed') if choices['groups']['pooled-mesh']['counts']['failed'] else CHOICES
-    handles=[Line2D([],[],marker='s',linestyle='none',color=CHOICE_COLORS[k],label=CHOICE_LABELS[k],markersize=8) for k in frequency_labels]
-    fig.subplots_adjust(left=.19,right=.97,top=.86,bottom=.28)
-    fig.legend(handles=handles,loc='lower center',bbox_to_anchor=(.5,.04),ncol=4,frameon=False,fontsize=9)
-    fig.suptitle('Which pipeline does the shipped mesh selector choose?',fontsize=15,fontweight='bold',y=.98)
-    save(fig,'selection-frequency')
-    winner=choices['groups']['pooled-mesh']['most_frequent']
+        for transport in ('plain', 'compact') if dataset == 'growfields' else ('plain',):
+            fig, ax = plt.subplots(figsize=(9.4, 6.7))
+            draw_rd_axis(ax, summary['points'], dataset, transport)
+            handles, labels = ax.get_legend_handles_labels()
+            fig.subplots_adjust(left=0.12, right=0.97, top=0.90, bottom=0.32)
+            fig.legend(
+                handles,
+                labels,
+                loc='lower center',
+                bbox_to_anchor=(0.5, 0.035),
+                ncol=3,
+                frameon=False,
+                fontsize=9.5,
+                columnspacing=1.3,
+            )
+            fig.text(
+                0.12,
+                0.015,
+                'Five measured ceilings; straight segments are visual guides. Missing aggregate points break the line.',
+                fontsize=8,
+                color='#50616f',
+            )
+            save(fig, dataset + '-' + transport)
+    fig, axes = plt.subplots(1, 3, figsize=(17.6, 7.8))
+    for ax, dataset in zip(axes, CORPORA):
+        draw_rd_axis(ax, summary['points'], dataset)
+    fig.subplots_adjust(left=0.065, right=0.985, top=0.83, bottom=0.35, wspace=0.25)
+    fig.suptitle(
+        'Measured rate-distortion across three trajectory datasets',
+        x=0.065,
+        y=0.98,
+        ha='left',
+        fontsize=21,
+        fontweight='bold',
+    )
+    fig.text(
+        0.065,
+        0.925,
+        'All observations and complete decoder side information count. ★ is the shipped mesh selector; GrowFields has no shipped thirteen-way selector.',
+        fontsize=10.5,
+        color='#425563',
+    )
+    union = list(dict.fromkeys((*GROW_METHODS, *MESH_METHODS)))
+    handles = [Line2D([], [], label=LABELS[m], **method_style(m)) for m in union]
+    fig.legend(
+        handles=handles,
+        loc='lower center',
+        bbox_to_anchor=(0.52, 0.045),
+        ncol=4,
+        frameon=False,
+        fontsize=11,
+        columnspacing=1.7,
+        labelspacing=0.65,
+    )
+    fig.text(
+        0.065,
+        0.018,
+        'Actual RMS is on a linear axis, including true-zero lossless markers. Lines join measured points in error-ceiling order; no fitted or simulated intermediate results.',
+        fontsize=9,
+        color='#425563',
+    )
+    save(fig, 'rd-overview')
+    choices = summary['choices']
+    fig, ax = plt.subplots(figsize=(10, 3.8))
+    for i, key in enumerate(('cloth', 'dt4d', 'pooled-mesh')):
+        group = choices['groups'][key]
+        offset = 0
+        for label in (*CHOICES, 'failed'):
+            count = group['counts'][label]
+            if not count:
+                continue
+            ax.barh(i, count, left=offset, color=CHOICE_COLORS[label], height=0.58)
+            if count >= 2:
+                ax.text(
+                    offset + count / 2,
+                    i,
+                    str(count),
+                    ha='center',
+                    va='center',
+                    color='white',
+                    fontweight='bold',
+                )
+            offset += count
+        ax.text(offset + 0.7, i, f"{group['decisions']} cases", va='center', fontsize=9)
+    ax.set_yticks(range(3), ['Cloth', 'DeformingThings4D', 'Pooled mesh cases'])
+    ax.invert_yaxis()
+    ax.set_xlim(0, 66)
+    ax.set_xlabel('Recorded shipped-selector choices (one field × ceiling = one vote)')
+    ax.spines[['top', 'right', 'left']].set_visible(False)
+    ax.grid(axis='x', alpha=0.18)
+    ax.set_axisbelow(True)
+    frequency_labels = (
+        (*CHOICES, 'failed') if choices['groups']['pooled-mesh']['counts']['failed'] else CHOICES
+    )
+    handles = [
+        Line2D(
+            [],
+            [],
+            marker='s',
+            linestyle='none',
+            color=CHOICE_COLORS[k],
+            label=CHOICE_LABELS[k],
+            markersize=8,
+        )
+        for k in frequency_labels
+    ]
+    fig.subplots_adjust(left=0.19, right=0.97, top=0.86, bottom=0.28)
+    fig.legend(
+        handles=handles,
+        loc='lower center',
+        bbox_to_anchor=(0.5, 0.04),
+        ncol=4,
+        frameon=False,
+        fontsize=9,
+    )
+    fig.suptitle(
+        'Which pipeline does the shipped mesh selector choose?',
+        fontsize=15,
+        fontweight='bold',
+        y=0.98,
+    )
+    save(fig, 'selection-frequency')
+    winner = choices['groups']['pooled-mesh']['most_frequent']
     if winner is None:
-        fig,ax=plt.subplots(figsize=(13.5,3.3));ax.axis('off')
-        ax.text(.5,.6,'No accepted shipped-selector branch',ha='center',fontsize=18,fontweight='bold')
-        ax.text(.5,.4,'All measured selector cases failed acceptance. No winner or decoder path can be assigned.',
-                ha='center',fontsize=11,color='#415865')
-        save(fig,'most-frequent-pipeline')
+        fig, ax = plt.subplots(figsize=(13.5, 3.3))
+        ax.axis('off')
+        ax.text(
+            0.5,
+            0.6,
+            'No accepted shipped-selector branch',
+            ha='center',
+            fontsize=18,
+            fontweight='bold',
+        )
+        ax.text(
+            0.5,
+            0.4,
+            'All measured selector cases failed acceptance. No winner or decoder path can be assigned.',
+            ha='center',
+            fontsize=11,
+            color='#415865',
+        )
+        save(fig, 'most-frequent-pipeline')
         return
-    if winner=='ordering':
-        boxes=['Original XYZ\nvertex trajectories','Lossless Morton order\nfrom initial XYZ','Authored MDZ adp-full\npredict / quantize\nentropy code','Store MDZ stream +\npermutation / clock / faces','MDZ decode +\nrestore original IDs']
-    elif winner=='combined':
-        boxes=['Original XYZ\nvertex trajectories','Lossless Morton order\nfrom initial XYZ','Decode fitted lattice;\nform float32 correction','MDZ correction + model\npermutation / clock / faces','Decode correction + model;\nrestore original IDs']
-    elif winner=='model':
-        boxes=['Original XYZ\nvertex trajectories','Fit lattice motion\nfrom initial XYZ','Serialize/decode model;\nform float32 correction','MDZ correction + model\nclock / faces','Decode correction + model;\nrestore original IDs']
+    if winner == 'ordering':
+        boxes = [
+            'Original XYZ\nvertex trajectories',
+            'Lossless Morton order\nfrom initial XYZ',
+            'Authored MDZ adp-full\npredict / quantize\nentropy code',
+            'Store MDZ stream +\npermutation / clock / faces',
+            'MDZ decode +\nrestore original IDs',
+        ]
+    elif winner == 'combined':
+        boxes = [
+            'Original XYZ\nvertex trajectories',
+            'Lossless Morton order\nfrom initial XYZ',
+            'Decode fitted lattice;\nform float32 correction',
+            'MDZ correction + model\npermutation / clock / faces',
+            'Decode correction + model;\nrestore original IDs',
+        ]
+    elif winner == 'model':
+        boxes = [
+            'Original XYZ\nvertex trajectories',
+            'Fit lattice motion\nfrom initial XYZ',
+            'Serialize/decode model;\nform float32 correction',
+            'MDZ correction + model\nclock / faces',
+            'Decode correction + model;\nrestore original IDs',
+        ]
     else:
-        boxes=['Original XYZ\nvertex trajectories','Original scalar planes\n(T, N)','Authored MDZ adp-full\npredict / quantize\nentropy code','Store MDZ stream +\nclock / faces','MDZ decode;\noriginal row IDs']
-    fig,ax=plt.subplots(figsize=(13.5,3.3));ax.axis('off');ax.set_xlim(0,1);ax.set_ylim(0,1)
-    width=.172;xs=[.01+i*.199 for i in range(5)]
-    for i,(x,text) in enumerate(zip(xs,boxes)):
-        ax.add_patch(FancyBboxPatch((x,.39),width,.33,boxstyle='round,pad=0.01,rounding_size=.025',
-                                  facecolor='#edf6f5' if i in (1,2) else '#f1f4f7',edgecolor='#71929a',linewidth=1.1))
-        ax.text(x+width/2,.555,text,ha='center',va='center',fontsize=10.5)
-        if i<4:ax.add_patch(FancyArrowPatch((x+width+.004,.555),(xs[i+1]-.012,.555),arrowstyle='-|>',mutation_scale=11,color='#50717b'))
-    group=choices['groups']['pooled-mesh'];name=CHOICE_LABELS.get(winner,'No accepted mode')
-    fig.text(.03,.94,f"Most frequent measured mesh pipeline: {name}",fontsize=16,fontweight='bold',va='top')
-    fig.text(.03,.83,f"{group['most_frequent_count']}/{group['decisions']} field × ceiling choices ({group['most_frequent_percent']:.1f}%). This grid frequency is not a universal best-pipeline claim.",fontsize=10,color='#415865')
-    ax.text(.5,.21,'Returned branch after bounded four-candidate search: source-audit potential winners, then select the smallest accepted complete packet.',ha='center',fontsize=10,color='#415865')
-    ax.text(.5,.09,'After source-free decoding, encoder acceptance checks source-dtype Euclidean L2 error ≤ ε at every original observed time. No temporal-knot DP.',ha='center',fontsize=10,color='#415865')
-    fig.subplots_adjust(left=.015,right=.985,top=.77,bottom=.06)
-    save(fig,'most-frequent-pipeline')
+        boxes = [
+            'Original XYZ\nvertex trajectories',
+            'Original scalar planes\n(T, N)',
+            'Authored MDZ adp-full\npredict / quantize\nentropy code',
+            'Store MDZ stream +\nclock / faces',
+            'MDZ decode;\noriginal row IDs',
+        ]
+    fig, ax = plt.subplots(figsize=(13.5, 3.3))
+    ax.axis('off')
+    ax.set_xlim(0, 1)
+    ax.set_ylim(0, 1)
+    width = 0.172
+    xs = [0.01 + i * 0.199 for i in range(5)]
+    for i, (x, text) in enumerate(zip(xs, boxes)):
+        ax.add_patch(
+            FancyBboxPatch(
+                (x, 0.39),
+                width,
+                0.33,
+                boxstyle='round,pad=0.01,rounding_size=.025',
+                facecolor='#edf6f5' if i in (1, 2) else '#f1f4f7',
+                edgecolor='#71929a',
+                linewidth=1.1,
+            )
+        )
+        ax.text(x + width / 2, 0.555, text, ha='center', va='center', fontsize=10.5)
+        if i < 4:
+            ax.add_patch(
+                FancyArrowPatch(
+                    (x + width + 0.004, 0.555),
+                    (xs[i + 1] - 0.012, 0.555),
+                    arrowstyle='-|>',
+                    mutation_scale=11,
+                    color='#50717b',
+                )
+            )
+    group = choices['groups']['pooled-mesh']
+    name = CHOICE_LABELS.get(winner, 'No accepted mode')
+    fig.text(
+        0.03,
+        0.94,
+        f"Most frequent measured mesh pipeline: {name}",
+        fontsize=16,
+        fontweight='bold',
+        va='top',
+    )
+    fig.text(
+        0.03,
+        0.83,
+        f"{group['most_frequent_count']}/{group['decisions']} field × ceiling choices ({group['most_frequent_percent']:.1f}%). This grid frequency is not a universal best-pipeline claim.",
+        fontsize=10,
+        color='#415865',
+    )
+    ax.text(
+        0.5,
+        0.21,
+        'Returned branch after bounded four-candidate search: source-audit potential winners, then select the smallest accepted complete packet.',
+        ha='center',
+        fontsize=10,
+        color='#415865',
+    )
+    ax.text(
+        0.5,
+        0.09,
+        'After source-free decoding, encoder acceptance checks source-dtype Euclidean L2 error ≤ ε at every original observed time. No temporal-knot DP.',
+        ha='center',
+        fontsize=10,
+        color='#415865',
+    )
+    fig.subplots_adjust(left=0.015, right=0.985, top=0.77, bottom=0.06)
+    save(fig, 'most-frequent-pipeline')
 
 
-def markdown_table(headers,rows):
-    return '\n'.join(['| '+' | '.join(headers)+' |','| '+' | '.join(['---']*len(headers))+' |']+
-                     ['| '+' | '.join(map(str,row))+' |' for row in rows])
+def markdown_table(headers, rows):
+    return '\n'.join(
+        ['| ' + ' | '.join(headers) + ' |', '| ' + ' | '.join(['---'] * len(headers)) + ' |']
+        + ['| ' + ' | '.join(map(str, row)) + ' |' for row in rows]
+    )
 
 
-def tables(summary,out):
-    rows=[]
+def tables(summary, out):
+    rows = []
     for p in summary['points']:
-        rows.append([TITLES[p['dataset']],p['transport'],p['label'],f"{p['ceiling']:g}",
-            f"{p['passing']}/{p['fields']}",f"{p['complete_bytes']:,}" if p['complete'] else '—',
-            f"{p['bits_per_observed_position']:.5f}" if p['complete'] else '—',
-            f"{p['rms_percent_D0']:.7f}" if p['complete'] else '—',
-            f"{p['rms_error']:.7g}" if p['complete'] else '—',p['cohort']])
-    (out/'rd-table.md').write_text(markdown_table(['Dataset','Transport','Method','Ceiling¹','Pass','Complete B','bits / XYZ','RMS / D0 (%)','RMS units','Cohort'],rows)+'\n\n¹ Mesh ceilings are epsilon/D0; GrowFields ceilings are absolute source units.\n')
-    with (out/'rd-points.csv').open('w',newline='') as f:
-        fields=list(summary['points'][0]);w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(summary['points'])
-    with (out/'selector-choices.csv').open('w',newline='') as f:
-        fields=['dataset','sample_id','epsilon','epsilon_ratio','cohort','encode_repeats','complete_bytes','selected_label','selected_pipeline','profile','model_storage','repeated_choice_labels','choice_stable_across_encode_repeats']
-        w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n');w.writeheader();w.writerows(summary['choices']['records'])
+        rows.append(
+            [
+                TITLES[p['dataset']],
+                p['transport'],
+                p['label'],
+                f"{p['ceiling']:g}",
+                f"{p['passing']}/{p['fields']}",
+                f"{p['complete_bytes']:,}" if p['complete'] else '—',
+                f"{p['bits_per_observed_position']:.5f}" if p['complete'] else '—',
+                f"{p['rms_percent_D0']:.7f}" if p['complete'] else '—',
+                f"{p['rms_error']:.7g}" if p['complete'] else '—',
+                p['cohort'],
+            ]
+        )
+    (out / 'rd-table.md').write_text(
+        markdown_table(
+            [
+                'Dataset',
+                'Transport',
+                'Method',
+                'Ceiling¹',
+                'Pass',
+                'Complete B',
+                'bits / XYZ',
+                'RMS / D0 (%)',
+                'RMS units',
+                'Cohort',
+            ],
+            rows,
+        )
+        + '\n\n¹ Mesh ceilings are epsilon/D0; GrowFields ceilings are absolute source units.\n'
+    )
+    with (out / 'rd-points.csv').open('w', newline='') as f:
+        fields = list(summary['points'][0])
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+        w.writeheader()
+        w.writerows(summary['points'])
+    with (out / 'selector-choices.csv').open('w', newline='') as f:
+        fields = [
+            'dataset',
+            'sample_id',
+            'epsilon',
+            'epsilon_ratio',
+            'cohort',
+            'encode_repeats',
+            'complete_bytes',
+            'selected_label',
+            'selected_pipeline',
+            'profile',
+            'model_storage',
+            'repeated_choice_labels',
+            'choice_stable_across_encode_repeats',
+        ]
+        w = csv.DictWriter(f, fieldnames=fields, lineterminator='\n')
+        w.writeheader()
+        w.writerows(summary['choices']['records'])
 
 
 def readme(summary):
-    group=summary['choices']['groups']['pooled-mesh'];best=group['most_frequent']
-    native_anchors=[r for r in summary['growfields_half_unit_anchor'] if r['native']]
-    native_equal=sum(r['exact_archive_equal'] and r['exact_error_equal'] for r in native_anchors)
-    anchor_note=(f"At the overlapping GrowFields half-unit ceiling, all {len(native_anchors)} native packets reproduce the preserved archive hashes and error audits exactly."
-                 if native_equal==len(native_anchors) else
-                 f"**Anchor diagnostic: {native_equal}/{len(native_anchors)} native half-unit packets reproduce both preserved archive hashes and error audits. Changed valid fresh packets need investigation; this report does not claim old/new native equivalence.**")
-    frequency=markdown_table(['Scope','Most frequent recorded pipeline','Choices','Share'],[
-        [TITLES.get(scope,'Pooled mesh cases'),CHOICE_LABELS.get(g['most_frequent'],'None'),
-         f"{g['most_frequent_count']}/{g['decisions']}",f"{g['most_frequent_percent']:.1f}%"]
-        for scope,g in summary['choices']['groups'].items()])
-    grow_rows=[[r['transport'],f"{r['epsilon']:g}",r.get('label','Incomplete catalogue'),
-                f"{r['complete_bytes']:,}" if r.get('complete') else '—',
-                f"{r['rms_error']:.6g}" if r.get('complete') else '—'] for r in summary['growfields_catalogue_minima']]
+    group = summary['choices']['groups']['pooled-mesh']
+    best = group['most_frequent']
+    native_anchors = [r for r in summary['growfields_half_unit_anchor'] if r['native']]
+    native_equal = sum(r['exact_archive_equal'] and r['exact_error_equal'] for r in native_anchors)
+    anchor_note = (
+        f"At the overlapping GrowFields half-unit ceiling, all {len(native_anchors)} native packets reproduce the preserved archive hashes and error audits exactly."
+        if native_equal == len(native_anchors)
+        else f"**Anchor diagnostic: {native_equal}/{len(native_anchors)} native half-unit packets reproduce both preserved archive hashes and error audits. Changed valid fresh packets need investigation; this report does not claim old/new native equivalence.**"
+    )
+    frequency = markdown_table(
+        ['Scope', 'Most frequent recorded pipeline', 'Choices', 'Share'],
+        [
+            [
+                TITLES.get(scope, 'Pooled mesh cases'),
+                CHOICE_LABELS.get(g['most_frequent'], 'None'),
+                f"{g['most_frequent_count']}/{g['decisions']}",
+                f"{g['most_frequent_percent']:.1f}%",
+            ]
+            for scope, g in summary['choices']['groups'].items()
+        ],
+    )
+    grow_rows = [
+        [
+            r['transport'],
+            f"{r['epsilon']:g}",
+            r.get('label', 'Incomplete catalogue'),
+            f"{r['complete_bytes']:,}" if r.get('complete') else '—',
+            f"{r['rms_error']:.6g}" if r.get('complete') else '—',
+        ]
+        for r in summary['growfields_catalogue_minima']
+    ]
     return f'''# Five-point rate-distortion curves across three datasets
 
 The curves cover every predeclared method at every ceiling on the complete original GrowFields bake, six cloth fields and six DeformingThings4D fields. They use actual decoded observation RMS and complete bytes, including clocks, visibility, labels, permutations, models and topology where applicable. These are development-known inputs.
@@ -682,27 +1294,48 @@ The five reference codecs retain their original attribution: MDZ, HRTC, SPERR, M
 '''
 
 
-def html_report(summary,out):
+def html_report(summary, out):
     """One self-contained file: inline data, SVG interaction and SVG diagrams."""
-    data=json.dumps(summary,sort_keys=True,separators=(',',':'),allow_nan=False).replace('<','\\u003c')
-    config=json.dumps(dict(methods={'growfields':GROW_METHODS,'cloth':MESH_METHODS,'dt4d':MESH_METHODS},
-                           titles=TITLES,colors=COLORS,labels=LABELS),separators=(',',':')).replace('<','\\u003c')
+    data = json.dumps(summary, sort_keys=True, separators=(',', ':'), allow_nan=False).replace(
+        '<', '\\u003c'
+    )
+    config = json.dumps(
+        dict(
+            methods={'growfields': GROW_METHODS, 'cloth': MESH_METHODS, 'dt4d': MESH_METHODS},
+            titles=TITLES,
+            colors=COLORS,
+            labels=LABELS,
+        ),
+        separators=(',', ':'),
+    ).replace('<', '\\u003c')
+
     def encoded_svg(name):
-        value=base64.b64encode((out/'figures'/name).read_bytes()).decode()
-        return 'data:image/svg+xml;base64,'+value
-    group=summary['choices']['groups']['pooled-mesh']
-    winner=html.escape(CHOICE_LABELS.get(group['most_frequent'],'No accepted pipeline'))
-    native_anchors=[r for r in summary['growfields_half_unit_anchor'] if r['native']]
-    exact=sum(r['exact_archive_equal'] and r['exact_error_equal'] for r in native_anchors)
-    anchor_note=(f"All {exact} native half-unit packets reproduce the preserved archive hashes and error audits exactly."
-                 if exact==len(native_anchors) else
-                 f"Anchor diagnostic: {exact}/{len(native_anchors)} native half-unit packets reproduce preserved archive hashes and error audits. Valid changes need investigation; native old/new equivalence is not claimed.")
+        value = base64.b64encode((out / 'figures' / name).read_bytes()).decode()
+        return 'data:image/svg+xml;base64,' + value
+
+    group = summary['choices']['groups']['pooled-mesh']
+    winner = html.escape(CHOICE_LABELS.get(group['most_frequent'], 'No accepted pipeline'))
+    native_anchors = [r for r in summary['growfields_half_unit_anchor'] if r['native']]
+    exact = sum(r['exact_archive_equal'] and r['exact_error_equal'] for r in native_anchors)
+    anchor_note = (
+        f"All {exact} native half-unit packets reproduce the preserved archive hashes and error audits exactly."
+        if exact == len(native_anchors)
+        else f"Anchor diagnostic: {exact}/{len(native_anchors)} native half-unit packets reproduce preserved archive hashes and error audits. Valid changes need investigation; native old/new equivalence is not claimed."
+    )
     # Tables are built from controlled report values and escaped cell text.
-    freq_rows=''.join('<tr>'+''.join('<td>'+html.escape(str(c))+'</td>' for c in row)+'</tr>' for row in [
-        [TITLES.get(scope,'Pooled mesh'),CHOICE_LABELS.get(g['most_frequent'],'None'),
-         f"{g['most_frequent_count']}/{g['decisions']}",f"{g['most_frequent_percent']:.1f}%"]
-        for scope,g in summary['choices']['groups'].items()])
-    template=r'''<!doctype html>
+    freq_rows = ''.join(
+        '<tr>' + ''.join('<td>' + html.escape(str(c)) + '</td>' for c in row) + '</tr>'
+        for row in [
+            [
+                TITLES.get(scope, 'Pooled mesh'),
+                CHOICE_LABELS.get(g['most_frequent'], 'None'),
+                f"{g['most_frequent_count']}/{g['decisions']}",
+                f"{g['most_frequent_percent']:.1f}%",
+            ]
+            for scope, g in summary['choices']['groups'].items()
+        ]
+    )
+    template = r'''<!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Trajectory compression: measured RD and pipeline choices</title>
 <style>
@@ -766,108 +1399,212 @@ $('choices').innerHTML=D.choices.records.map(r=>'<tr><td>'+escape(C.titles[r.dat
 $('growmin').innerHTML=D.growfields_catalogue_minima.map(r=>'<tr><td>'+escape(r.transport)+'</td><td>'+fmt(r.epsilon)+'</td><td>'+escape(r.complete?r.label:'Incomplete catalogue ('+r.passing+'/'+r.expected+')')+'</td><td>'+number(r.complete_bytes)+'</td><td>'+fmt(r.rms_error,7)+'</td></tr>').join('');
 setLegend();draw();
 </script></html>'''
-    replacements={'__DATA__':data,'__CONFIG__':config,'__WINNER__':winner,
-        '__COUNT__':str(group['most_frequent_count']),'__TOTAL__':str(group['decisions']),
-        '__ANCHORNOTE__':html.escape(anchor_note),
-        '__FREQUENCY__':encoded_svg('selection-frequency.svg'),'__PIPELINE__':encoded_svg('most-frequent-pipeline.svg'),
-        '__FREQROWS__':freq_rows}
-    for token,value in replacements.items():template=template.replace(token,value)
+    replacements = {
+        '__DATA__': data,
+        '__CONFIG__': config,
+        '__WINNER__': winner,
+        '__COUNT__': str(group['most_frequent_count']),
+        '__TOTAL__': str(group['decisions']),
+        '__ANCHORNOTE__': html.escape(anchor_note),
+        '__FREQUENCY__': encoded_svg('selection-frequency.svg'),
+        '__PIPELINE__': encoded_svg('most-frequent-pipeline.svg'),
+        '__FREQROWS__': freq_rows,
+    }
+    for token, value in replacements.items():
+        template = template.replace(token, value)
     return template
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--baseline-metadata',type=Path,default=ROOT/'docs/benchmarks/matched-three-dataset/evidence/source-metadata.zip')
-    parser.add_argument('--studies-dir',type=Path,required=True)
-    parser.add_argument('--parity-proof',type=Path,required=True)
-    parser.add_argument('--runtime-parity-proof',type=Path)
-    parser.add_argument('--post-run-receipts-dir',type=Path,
-                        help='Optional independent audit receipts; defaults to the parity-proof directory')
-    parser.add_argument('--output-dir',type=Path,required=True)
-    args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        '--baseline-metadata',
+        type=Path,
+        default=ROOT / 'docs/benchmarks/matched-three-dataset/evidence/source-metadata.zip',
+    )
+    parser.add_argument('--studies-dir', type=Path, required=True)
+    parser.add_argument('--parity-proof', type=Path, required=True)
+    parser.add_argument('--runtime-parity-proof', type=Path)
+    parser.add_argument(
+        '--post-run-receipts-dir',
+        type=Path,
+        help='Optional independent audit receipts; defaults to the parity-proof directory',
+    )
+    parser.add_argument('--output-dir', type=Path, required=True)
+    args = parser.parse_args()
     # All limits precede Matplotlib/numerical imports. The caller serializes
     # this presentation build with numerical studies when required.
-    import os,resource,signal
-    os.sched_setaffinity(0,{min(os.sched_getaffinity(0))})
-    for name in ('OPENBLAS_NUM_THREADS','OMP_NUM_THREADS','MKL_NUM_THREADS','NUMEXPR_NUM_THREADS'):os.environ[name]='1'
-    cache=tempfile.TemporaryDirectory(prefix='trajectory-rd-plot-cache-')
-    os.environ['MPLCONFIGDIR']=cache.name
-    os.environ['XDG_CACHE_HOME']=cache.name
-    for what,requested in ((resource.RLIMIT_AS,512<<20),(resource.RLIMIT_CPU,90)):
-        _,hard=resource.getrlimit(what);value=requested if hard==resource.RLIM_INFINITY else min(requested,hard)
-        resource.setrlimit(what,(value,value))
-    signal.signal(signal.SIGALRM,lambda *_:(_ for _ in ()).throw(TimeoutError('RD presentation wall limit exceeded')))
+    import os, resource, signal
+
+    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    for name in (
+        'OPENBLAS_NUM_THREADS',
+        'OMP_NUM_THREADS',
+        'MKL_NUM_THREADS',
+        'NUMEXPR_NUM_THREADS',
+    ):
+        os.environ[name] = '1'
+    cache = tempfile.TemporaryDirectory(prefix='trajectory-rd-plot-cache-')
+    os.environ['MPLCONFIGDIR'] = cache.name
+    os.environ['XDG_CACHE_HOME'] = cache.name
+    for what, requested in ((resource.RLIMIT_AS, 512 << 20), (resource.RLIMIT_CPU, 90)):
+        _, hard = resource.getrlimit(what)
+        value = requested if hard == resource.RLIM_INFINITY else min(requested, hard)
+        resource.setrlimit(what, (value, value))
+    signal.signal(
+        signal.SIGALRM,
+        lambda *_: (_ for _ in ()).throw(TimeoutError('RD presentation wall limit exceeded')),
+    )
     signal.alarm(120)
-    baseline=args.baseline_metadata.resolve(strict=True);proof_path=args.parity_proof.resolve(strict=True)
-    runtime_path=(args.runtime_parity_proof or proof_path.with_name('runtime-parity.json')).resolve(strict=True)
-    proof=read(proof_path);runtime=read(runtime_path)
-    if proof.get('legacy_bundle',{}).get('sha256')!=sha(baseline):raise ValueError('Parity proof refers to another baseline bundle')
-    cases,old=load_anchor(baseline);new={};studies={};parity={}
+    baseline = args.baseline_metadata.resolve(strict=True)
+    proof_path = args.parity_proof.resolve(strict=True)
+    runtime_path = (
+        args.runtime_parity_proof or proof_path.with_name('runtime-parity.json')
+    ).resolve(strict=True)
+    proof = read(proof_path)
+    runtime = read(runtime_path)
+    if proof.get('legacy_bundle', {}).get('sha256') != sha(baseline):
+        raise ValueError('Parity proof refers to another baseline bundle')
+    cases, old = load_anchor(baseline)
+    new = {}
+    studies = {}
+    parity = {}
     for dataset in CORPORA:
-        rows,p,study=load_extension(args.studies_dir/dataset,dataset,old.get(dataset))
-        if p.get('source_parity_receipt_sha256')!=sha(proof_path) or p.get('runtime_parity_receipt_sha256')!=sha(runtime_path):
+        rows, p, study = load_extension(args.studies_dir / dataset, dataset, old.get(dataset))
+        if p.get('source_parity_receipt_sha256') != sha(proof_path) or p.get(
+            'runtime_parity_receipt_sha256'
+        ) != sha(runtime_path):
             raise ValueError('Measured study did not pin these parity receipts')
-        new[dataset]=p;studies[dataset]=study
-        if dataset!='growfields':
-            parity[dataset]=core_parity(old[dataset],p,proof);cases[dataset].extend(rows)
-        else:cases[dataset]=rows
-    recorded_runtime=runtime_parity(old,new,runtime,sha(baseline))
-    points=[p for dataset in CORPORA for transport in (('plain','compact') if dataset=='growfields' else ('plain',))
-            for p in aggregate(cases[dataset],dataset,transport)]
-    choices=choice_summary(cases);anchor=grow_anchor_check(baseline,cases['growfields'])
-    post_run={}
-    for name in ('growfields-anchor.json','growfields-complete-review.json',
-                 'cloth-complete-review.json','dt4d-complete-review.json'):
-        path=(args.post_run_receipts_dir or proof_path.parent)/name
-        if not path.exists():continue
-        receipt=read(path)
-        if receipt.get('status')!='pass':raise ValueError('Post-run receipt did not pass: '+name)
+        new[dataset] = p
+        studies[dataset] = study
+        if dataset != 'growfields':
+            parity[dataset] = core_parity(old[dataset], p, proof)
+            cases[dataset].extend(rows)
+        else:
+            cases[dataset] = rows
+    recorded_runtime = runtime_parity(old, new, runtime, sha(baseline))
+    points = [
+        p
+        for dataset in CORPORA
+        for transport in (('plain', 'compact') if dataset == 'growfields' else ('plain',))
+        for p in aggregate(cases[dataset], dataset, transport)
+    ]
+    choices = choice_summary(cases)
+    anchor = grow_anchor_check(baseline, cases['growfields'])
+    post_run = {}
+    for name in (
+        'growfields-anchor.json',
+        'growfields-complete-review.json',
+        'cloth-complete-review.json',
+        'dt4d-complete-review.json',
+    ):
+        path = (args.post_run_receipts_dir or proof_path.parent) / name
+        if not path.exists():
+            continue
+        receipt = read(path)
+        if receipt.get('status') != 'pass':
+            raise ValueError('Post-run receipt did not pass: ' + name)
         if name.endswith('-complete-review.json'):
-            dataset=name.removesuffix('-complete-review.json')
-            if (receipt.get('parity_receipt_sha256')!=sha(proof_path)
-                    or receipt.get('runtime_receipt_sha256')!=sha(runtime_path)):
+            dataset = name.removesuffix('-complete-review.json')
+            if receipt.get('parity_receipt_sha256') != sha(proof_path) or receipt.get(
+                'runtime_receipt_sha256'
+            ) != sha(runtime_path):
                 raise ValueError('Post-run review refers to another parity proof')
-            bound={Path(k).name:v for k,v in receipt['input_hashes'].items()}
-            for item in ('report.json','protocol.json','measured-source.zip'):
-                if bound.get(item)!=sha(args.studies_dir/dataset/item):
-                    raise ValueError('Post-run review refers to another '+dataset+' study')
-        post_run[name]=dict(path=str(path),sha256=sha(path),status=receipt['status'],scope=receipt['scope'])
-    summary=dict(schema=1,scope='Finite five-point complete-observation RD grid; development-known fields',
-        points=points,choices=choices,growfields_catalogue_minima=catalogue_minima(points),
+            bound = {Path(k).name: v for k, v in receipt['input_hashes'].items()}
+            for item in ('report.json', 'protocol.json', 'measured-source.zip'):
+                if bound.get(item) != sha(args.studies_dir / dataset / item):
+                    raise ValueError('Post-run review refers to another ' + dataset + ' study')
+        post_run[name] = dict(
+            path=str(path), sha256=sha(path), status=receipt['status'], scope=receipt['scope']
+        )
+    summary = dict(
+        schema=1,
+        scope='Finite five-point complete-observation RD grid; development-known fields',
+        points=points,
+        choices=choices,
+        growfields_catalogue_minima=catalogue_minima(points),
         growfields_catalogue_tie_order=list(GROW_METHODS),
-        studies=studies,mesh_anchor_parity=parity,recorded_runtime_parity=recorded_runtime,
+        studies=studies,
+        mesh_anchor_parity=parity,
+        recorded_runtime_parity=recorded_runtime,
         growfields_half_unit_anchor=anchor,
         post_run_audit_receipts=post_run,
-        grids=dict(mesh_ratios=list(MESH_GRID),grow_absolute_epsilons=list(GROW_GRID)),
-        case_counts={d:len(rows) for d,rows in cases.items()},
-        numerical_fits_run=False,source_arrays_loaded=False,
-        all_plain_aggregates_complete=all(p['complete'] for p in points if p['transport']=='plain'),
-        all_compact_aggregates_complete=all(p['complete'] for p in points if p['transport']=='compact'))
-    out=args.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
-    write(out/'summary.json',summary);tables(summary,out);figure_build(summary,out)
-    (out/'README.md').write_text(readme(summary))
-    (out/'report.html').write_text(html_report(summary,out))
-    evidence=out/'evidence';evidence.mkdir(exist_ok=True)
-    shutil.copy2(baseline,evidence/'baseline-source-metadata.zip')
-    shutil.copy2(proof_path,evidence/'source-parity.json');shutil.copy2(runtime_path,evidence/'runtime-parity.json')
-    inputs={'baseline-source-metadata.zip':sha(baseline),'source-parity.json':sha(proof_path),'runtime-parity.json':sha(runtime_path)}
-    for name,receipt in post_run.items():
-        shutil.copy2(receipt['path'],evidence/name);inputs[name]=receipt['sha256']
-    with zipfile.ZipFile(evidence/'new-source-metadata.zip','w',zipfile.ZIP_DEFLATED,compresslevel=6) as z:
+        grids=dict(mesh_ratios=list(MESH_GRID), grow_absolute_epsilons=list(GROW_GRID)),
+        case_counts={d: len(rows) for d, rows in cases.items()},
+        numerical_fits_run=False,
+        source_arrays_loaded=False,
+        all_plain_aggregates_complete=all(
+            p['complete'] for p in points if p['transport'] == 'plain'
+        ),
+        all_compact_aggregates_complete=all(
+            p['complete'] for p in points if p['transport'] == 'compact'
+        ),
+    )
+    out = args.output_dir.resolve()
+    out.mkdir(parents=True, exist_ok=True)
+    write(out / 'summary.json', summary)
+    tables(summary, out)
+    figure_build(summary, out)
+    (out / 'README.md').write_text(readme(summary))
+    (out / 'report.html').write_text(html_report(summary, out))
+    evidence = out / 'evidence'
+    evidence.mkdir(exist_ok=True)
+    shutil.copy2(baseline, evidence / 'baseline-source-metadata.zip')
+    shutil.copy2(proof_path, evidence / 'source-parity.json')
+    shutil.copy2(runtime_path, evidence / 'runtime-parity.json')
+    inputs = {
+        'baseline-source-metadata.zip': sha(baseline),
+        'source-parity.json': sha(proof_path),
+        'runtime-parity.json': sha(runtime_path),
+    }
+    for name, receipt in post_run.items():
+        shutil.copy2(receipt['path'], evidence / name)
+        inputs[name] = receipt['sha256']
+    with zipfile.ZipFile(
+        evidence / 'new-source-metadata.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=6
+    ) as z:
         for dataset in CORPORA:
-            for name in ('report.json','protocol.json','measured-source.zip'):
-                path=args.studies_dir/dataset/name;key=dataset+'/'+name;inputs[key]=sha(path)
-                info=zipfile.ZipInfo(key,(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED
-                z.writestr(info,path.read_bytes())
-    inputs['new-source-metadata.zip']=sha(evidence/'new-source-metadata.zip')
-    write(out/'source-manifest.json',dict(schema=1,builder_sha256=sha(Path(__file__)),inputs=inputs,
-        outputs={str(p.relative_to(out)):sha(p) for p in sorted(out.rglob('*')) if p.is_file() and p.name!='source-manifest.json'},
-        numerical_fits_run=False,source_arrays_loaded=False))
+            for name in ('report.json', 'protocol.json', 'measured-source.zip'):
+                path = args.studies_dir / dataset / name
+                key = dataset + '/' + name
+                inputs[key] = sha(path)
+                info = zipfile.ZipInfo(key, (1980, 1, 1, 0, 0, 0))
+                info.compress_type = zipfile.ZIP_DEFLATED
+                z.writestr(info, path.read_bytes())
+    inputs['new-source-metadata.zip'] = sha(evidence / 'new-source-metadata.zip')
+    write(
+        out / 'source-manifest.json',
+        dict(
+            schema=1,
+            builder_sha256=sha(Path(__file__)),
+            inputs=inputs,
+            outputs={
+                str(p.relative_to(out)): sha(p)
+                for p in sorted(out.rglob('*'))
+                if p.is_file() and p.name != 'source-manifest.json'
+            },
+            numerical_fits_run=False,
+            source_arrays_loaded=False,
+        ),
+    )
     signal.alarm(0)
     cache.cleanup()
-    print(json.dumps(dict(status='complete',output_dir=str(out),aggregate_points=len(points),mesh_selector_decisions=len(choices['records']),
-        most_frequent=choices['groups']['pooled-mesh'],all_plain_complete=summary['all_plain_aggregates_complete'],all_compact_complete=summary['all_compact_aggregates_complete']),sort_keys=True))
+    print(
+        json.dumps(
+            dict(
+                status='complete',
+                output_dir=str(out),
+                aggregate_points=len(points),
+                mesh_selector_decisions=len(choices['records']),
+                most_frequent=choices['groups']['pooled-mesh'],
+                all_plain_complete=summary['all_plain_aggregates_complete'],
+                all_compact_complete=summary['all_compact_aggregates_complete'],
+            ),
+            sort_keys=True,
+        )
+    )
 
 
-ROOT=Path(__file__).resolve().parents[1]
-if __name__=='__main__':main()
+ROOT = Path(__file__).resolve().parents[1]
+if __name__ == '__main__':
+    main()

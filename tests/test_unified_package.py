@@ -1,4 +1,5 @@
 """Portable publication, incumbent and source-free exact-package contracts."""
+
 from __future__ import annotations
 
 import copy
@@ -24,9 +25,11 @@ def digest(path):
 
 
 def file_inventory(root):
-    return [dict(relative_path=p.relative_to(root).as_posix(), bytes=p.stat().st_size,
-                 sha256=digest(p))
-            for p in sorted(root.rglob('*')) if p.is_file()]
+    return [
+        dict(relative_path=p.relative_to(root).as_posix(), bytes=p.stat().st_size, sha256=digest(p))
+        for p in sorted(root.rglob('*'))
+        if p.is_file()
+    ]
 
 
 class UnifiedPackageContracts(unittest.TestCase):
@@ -47,33 +50,55 @@ class UnifiedPackageContracts(unittest.TestCase):
             name = f'gop_0_motion_vectors_meta/xyz/{j+1:03d}.json'
             path = source / name
             path.parent.mkdir(parents=True, exist_ok=True)
-            meta = dict(shape=[n, 3], dtype='float32',
-                        mins=[-.1 + j * .02, -.2, .3],
-                        maxs=[.2 + j * .03, .4, .7])
+            meta = dict(
+                shape=[n, 3],
+                dtype='float32',
+                mins=[-0.1 + j * 0.02, -0.2, 0.3],
+                maxs=[0.2 + j * 0.03, 0.4, 0.7],
+            )
             path.write_text(json.dumps(meta))
             meta_names.append(name)
             metas.append(meta)
         npz = 'quantized_gaussian_pruned.npz'
         if numerical:
             import numpy as np
+
             canonical = np.arange(n * 3, dtype=np.float16).reshape(n, 3) / np.float16(8)
             np.savez(source / npz, gop_0_position=canonical)
         else:
             (source / npz).write_bytes(b'retained-canonical-and-other-gaussian-attributes')
-        spec = dict(gop_id=0, rows=n, frames=t, codes_shape=[n, t, 3],
-                    video_shape=[int(n ** .5), int(n ** .5), 3],
-                    frame_indices=list(range(1, t + 1)),
-                    local_frame_indices=list(range(1, t + 1)), keyframe_index=0,
-                    meta_files=meta_names, metas=metas, means_mkv=movie,
-                    canonical_npz=npz, source_mkv_sha256=digest(source / movie))
+        spec = dict(
+            gop_id=0,
+            rows=n,
+            frames=t,
+            codes_shape=[n, t, 3],
+            video_shape=[int(n**0.5), int(n**0.5), 3],
+            frame_indices=list(range(1, t + 1)),
+            local_frame_indices=list(range(1, t + 1)),
+            keyframe_index=0,
+            meta_files=meta_names,
+            metas=metas,
+            means_mkv=movie,
+            canonical_npz=npz,
+            source_mkv_sha256=digest(source / movie),
+        )
         files = file_inventory(source)
         total = sum(row['bytes'] for row in files)
-        inventory = dict(schema=1, source_root=str(source), files=files, gops=[spec],
-                         total_bytes=total, means_mkv_bytes=(source / movie).stat().st_size,
-                         unchanged_bytes=total - (source / movie).stat().st_size,
-                         xyz_meta_bytes=sum((source / name).stat().st_size for name in meta_names),
-                         clock=dict(basis='Caller-declared exporter GOP convention; physical sampling clock not recorded',
-                                    step_size=30, overlap_frames=5))
+        inventory = dict(
+            schema=1,
+            source_root=str(source),
+            files=files,
+            gops=[spec],
+            total_bytes=total,
+            means_mkv_bytes=(source / movie).stat().st_size,
+            unchanged_bytes=total - (source / movie).stat().st_size,
+            xyz_meta_bytes=sum((source / name).stat().st_size for name in meta_names),
+            clock=dict(
+                basis='Caller-declared exporter GOP convention; physical sampling clock not recorded',
+                step_size=30,
+                overlap_frames=5,
+            ),
+        )
         cache = dict(gops=[dict(spec, code_payload_sha256='a' * 64)])
         return source, inventory, cache
 
@@ -83,14 +108,21 @@ class UnifiedPackageContracts(unittest.TestCase):
         else:
             path = self.base / 'candidate.bin'
             path.write_bytes(blob if blob is not None else b'c' * size)
-        return dict(gop_id=0, method=method, status='pass',
-                    complete_bytes=path.stat().st_size, payload_path=str(path),
-                    payload_sha256=digest(path))
+        return dict(
+            gop_id=0,
+            method=method,
+            status='pass',
+            complete_bytes=path.stat().st_size,
+            payload_path=str(path),
+            payload_sha256=digest(path),
+        )
 
     def test_incumbent_is_required_and_failed_candidates_cannot_win(self):
-        rows = [dict(gop_id=0, method='keep-original', status='pass', complete_bytes=10),
-                dict(gop_id=0, method='grid:raw', status='failed', complete_bytes=1),
-                dict(gop_id=0, method='grid:space-time', status='pass', complete_bytes=9)]
+        rows = [
+            dict(gop_id=0, method='keep-original', status='pass', complete_bytes=10),
+            dict(gop_id=0, method='grid:raw', status='failed', complete_bytes=1),
+            dict(gop_id=0, method='grid:space-time', status='pass', complete_bytes=9),
+        ]
         self.assertEqual(choose_winner(rows, 0)['method'], 'grid:space-time')
         with self.assertRaises(ValueError):
             choose_winner(rows[1:], 0)
@@ -109,7 +141,13 @@ class UnifiedPackageContracts(unittest.TestCase):
         original = dict(gop_id=0, method='keep-original', status='pass', complete_bytes=10)
         for value in (None, True, 0, -1, 1.5):
             with self.subTest(size=value), self.assertRaises(ValueError):
-                choose_winner([original, dict(gop_id=0, method='grid:raw', status='pass', complete_bytes=value)], 0)
+                choose_winner(
+                    [
+                        original,
+                        dict(gop_id=0, method='grid:raw', status='pass', complete_bytes=value),
+                    ],
+                    0,
+                )
 
     def test_manifest_overhead_can_force_exact_original_copy(self):
         source, inv, cache = self.fixture(movie_bytes=1024)
@@ -137,12 +175,20 @@ class UnifiedPackageContracts(unittest.TestCase):
         manifest = json.loads((out / package.MANIFEST).read_text())
         self.assertEqual(package.validate_manifest(manifest), manifest)
         actual = sum(row['bytes'] for row in file_inventory(out))
-        self.assertEqual(actual, inv['unchanged_bytes'] + winner['complete_bytes'] + (out / package.MANIFEST).stat().st_size)
+        self.assertEqual(
+            actual,
+            inv['unchanged_bytes']
+            + winner['complete_bytes']
+            + (out / package.MANIFEST).stat().st_size,
+        )
         self.assertEqual(result['complete_bytes'], actual)
         self.assertLess(actual, inv['total_bytes'])
         self.assertFalse((out / inv['gops'][0]['means_mkv']).exists())
         self.assertEqual((out / 'code_packets/gop_000.bin').read_bytes(), b'c' * 7)
-        self.assertEqual(digest(out / 'quantized_gaussian_pruned.npz'), digest(source / 'quantized_gaussian_pruned.npz'))
+        self.assertEqual(
+            digest(out / 'quantized_gaussian_pruned.npz'),
+            digest(source / 'quantized_gaussian_pruned.npz'),
+        )
         self.assertEqual(file_inventory(source), before)
         self.assertNotIn(str(source), (out / package.MANIFEST).read_text())
 
@@ -214,11 +260,17 @@ class UnifiedPackageContracts(unittest.TestCase):
     def test_published_grid_package_decodes_without_original_source(self):
         import numpy as np
         from trajectory_codec.video import unified_grid
+
         source, inv, cache = self.fixture(numerical=True)
-        codes = np.array([[[0, 255, 127], [255, 0, 128]],
-                          [[3, 8, 17], [19, 201, 249]],
-                          [[255, 255, 255], [0, 0, 0]],
-                          [[15, 52, 131], [254, 1, 65]]], dtype=np.uint8)
+        codes = np.array(
+            [
+                [[0, 255, 127], [255, 0, 128]],
+                [[3, 8, 17], [19, 201, 249]],
+                [[255, 255, 255], [0, 0, 0]],
+                [[15, 52, 131], [254, 1, 65]],
+            ],
+            dtype=np.uint8,
+        )
         cache['gops'][0]['code_payload_sha256'] = hashlib.sha256(codes.tobytes()).hexdigest()
         blob, _ = unified_grid.encode(codes, method='space-time')
         winner = self.winner(source, inv, method='grid:space-time', blob=blob)
@@ -234,44 +286,58 @@ class UnifiedPackageContracts(unittest.TestCase):
         self.assertEqual(report['status'], 'complete')
         self.assertTrue(report['source_free'])
         np.testing.assert_array_equal(np.load(restored / 'gop_000/code.npy'), codes)
-        np.testing.assert_array_equal(np.load(restored / 'gop_000/times.npy'), [1., 2.])
+        np.testing.assert_array_equal(np.load(restored / 'gop_000/times.npy'), [1.0, 2.0])
         expected = np.empty(codes.shape, np.float32)
         for j, meta in enumerate(inv['gops'][0]['metas']):
-            normalized = ((codes[:, j].astype(np.uint16) << 8).astype(np.float64) / 65535.).astype(np.float32)
+            normalized = ((codes[:, j].astype(np.uint16) << 8).astype(np.float64) / 65535.0).astype(
+                np.float32
+            )
             low = np.asarray(meta['mins'], np.float32)
             high = np.asarray(meta['maxs'], np.float32)
             expected[:, j] = normalized * (high - low) + low
         np.testing.assert_array_equal(np.load(restored / 'gop_000/physicaloffset.npy'), expected)
         canonical = np.arange(12, dtype=np.float16).reshape(4, 3) / np.float16(8)
-        np.testing.assert_array_equal(np.load(restored / 'gop_000/dynamicpositions.npy'),
-                                      canonical.astype(np.float32)[:, None, :] + expected)
+        np.testing.assert_array_equal(
+            np.load(restored / 'gop_000/dynamicpositions.npy'),
+            canonical.astype(np.float32)[:, None, :] + expected,
+        )
         self.assertEqual(file_inventory(out), before)
 
     def test_real_supervised_worker_entrypoints_use_the_standalone_script_cwd(self):
         """Exercise the real -m launch that a conflicting ``scripts`` package broke."""
         import numpy as np
+
         source, inv, cache = self.fixture(numerical=True)
         codes = np.arange(4 * 2 * 3, dtype=np.uint8).reshape(4, 2, 3)
         decoded = self.base / 'decoded-reference'
         decoded.mkdir()
         np.save(decoded / 'code.npy', codes, allow_pickle=False)
-        np.save(decoded / 'times.npy', np.array([1., 2.], np.float64), allow_pickle=False)
-        spec = dict(cache['gops'][0], code_path='code.npy', times_path='times.npy',
-                    code_file_sha256=digest(decoded / 'code.npy'),
-                    times_file_sha256=digest(decoded / 'times.npy'),
-                    code_payload_sha256=hashlib.sha256(codes.tobytes()).hexdigest())
+        np.save(decoded / 'times.npy', np.array([1.0, 2.0], np.float64), allow_pickle=False)
+        spec = dict(
+            cache['gops'][0],
+            code_path='code.npy',
+            times_path='times.npy',
+            code_file_sha256=digest(decoded / 'code.npy'),
+            times_file_sha256=digest(decoded / 'times.npy'),
+            code_payload_sha256=hashlib.sha256(codes.tobytes()).hexdigest(),
+        )
         cache['gops'] = [spec]
         # Neither route invokes video. Explicit pinned executable placeholders
         # still exercise both workers' dependency-identity guards.
         binary = dict(path=sys.executable, sha256=digest(sys.executable))
         binaries = dict(ffmpeg=binary, ffprobe=binary)
-        limits = dict(selector.LIMITS, trial_cpu_upper_bound_seconds=30,
-                      trial_wall_seconds=30)
+        limits = dict(selector.LIMITS, trial_cpu_upper_bound_seconds=30, trial_wall_seconds=30)
         run = self.base / 'cohort'
         run.mkdir()
-        request = dict(method='grid:space-time', spec=spec, source=str(source),
-                       decoded=str(decoded), software_sources={}, binaries=binaries,
-                       limits=limits)
+        request = dict(
+            method='grid:space-time',
+            spec=spec,
+            source=str(source),
+            decoded=str(decoded),
+            software_sources={},
+            binaries=binaries,
+            limits=limits,
+        )
         row = selector.execute_trial(run, request, 0, time.monotonic() + 30)
         self.assertEqual(row['status'], 'pass', row)
         self.assertTrue(row['exact_rgb_bytes'])
@@ -280,10 +346,17 @@ class UnifiedPackageContracts(unittest.TestCase):
         self.assertFalse(publication['keep_original'])
         final = run / 'final-audit'
         final.mkdir()
-        final_request = dict(source=str(source), decoded=str(decoded),
-                             bundle=str(selected), output=str(run / 'restored'),
-                             cache=cache, binaries=binaries, limits=limits,
-                             software_sources={}, trial_dir=str(final))
+        final_request = dict(
+            source=str(source),
+            decoded=str(decoded),
+            bundle=str(selected),
+            output=str(run / 'restored'),
+            cache=cache,
+            binaries=binaries,
+            limits=limits,
+            software_sources={},
+            trial_dir=str(final),
+        )
         (final / 'request.json').write_text(json.dumps(final_request))
         outcome = selector.execute_final_audit(final, time.monotonic() + 30)
         self.assertEqual(outcome['returncode'], 0, (final / 'process.log').read_text())

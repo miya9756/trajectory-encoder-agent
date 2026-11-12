@@ -1,4 +1,5 @@
 """Native archive, coverage, preview and local HTTP resource contracts."""
+
 import hashlib
 import http.client
 import io
@@ -18,204 +19,344 @@ from trajectory_agent import player
 from trajectory_codec import api, container
 
 
-def archive(path, X, times, valid, *, batch=4, method='delta', epsilon=.01, **options):
-    identity=dict(version=1,shape=list(X.shape),dtype=X.dtype.str,batch_tracks=batch)
-    raw=json.dumps(identity,separators=(',',':')).encode()
+def archive(path, X, times, valid, *, batch=4, method='delta', epsilon=0.01, **options):
+    identity = dict(version=1, shape=list(X.shape), dtype=X.dtype.str, batch_tracks=batch)
+    raw = json.dumps(identity, separators=(',', ':')).encode()
     with Path(path).open('wb') as handle:
-        handle.write(player.ARCHIVE_MAGIC);handle.write(player.U64.pack(len(raw)));handle.write(raw)
-        for start in range(0,len(X),batch):
-            blob=api.encode(X[start:start+batch],times,valid[start:start+batch],epsilon,
-                            method,threads=1,**options)
-            handle.write(player.U64.pack(len(blob)));handle.write(blob)
+        handle.write(player.ARCHIVE_MAGIC)
+        handle.write(player.U64.pack(len(raw)))
+        handle.write(raw)
+        for start in range(0, len(X), batch):
+            blob = api.encode(
+                X[start : start + batch],
+                times,
+                valid[start : start + batch],
+                epsilon,
+                method,
+                threads=1,
+                **options,
+            )
+            handle.write(player.U64.pack(len(blob)))
+            handle.write(blob)
 
 
 def preview(data):
-    magic,length=player.TVIEW_PREFIX.unpack_from(data)
-    assert magic==player.TVIEW_MAGIC
-    meta=json.loads(data[12:12+length]);payload=memoryview(data)[12+length:]
-    arrays={}
+    magic, length = player.TVIEW_PREFIX.unpack_from(data)
+    assert magic == player.TVIEW_MAGIC
+    meta = json.loads(data[12 : 12 + length])
+    payload = memoryview(data)[12 + length :]
+    arrays = {}
     for item in meta['layout']:
-        arrays[item['name']]=np.frombuffer(payload,dtype=item['dtype'],
-            count=int(np.prod(item['shape'])),offset=item['offset']).reshape(item['shape'])
-    assert sum(a.nbytes for a in arrays.values())==len(payload)
-    return meta,arrays
+        arrays[item['name']] = np.frombuffer(
+            payload, dtype=item['dtype'], count=int(np.prod(item['shape'])), offset=item['offset']
+        ).reshape(item['shape'])
+    assert sum(a.nbytes for a in arrays.values()) == len(payload)
+    return meta, arrays
 
 
 class NativePlayer(unittest.TestCase):
     def source(self):
-        times=np.array([0.,.03,.1,.4,.41,1.,1.8])
-        X=(1e8+np.arange(11*7*3).reshape(11,7,3)*.125).astype(np.float64)
-        valid=np.ones(X.shape[:2],bool);valid[0]=False;valid[3,2:4]=False
-        X[~valid]=np.nan
-        return X,times,valid
+        times = np.array([0.0, 0.03, 0.1, 0.4, 0.41, 1.0, 1.8])
+        X = (1e8 + np.arange(11 * 7 * 3).reshape(11, 7, 3) * 0.125).astype(np.float64)
+        valid = np.ones(X.shape[:2], bool)
+        valid[0] = False
+        valid[3, 2:4] = False
+        X[~valid] = np.nan
+        return X, times, valid
 
     def test_seek_index_and_preview_restore_global_ids_masks_times_and_dtype(self):
-        X,t,v=self.source()
+        X, t, v = self.source()
         with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/'native.trc';archive(path,X,t,v)
-            with mock.patch.object(api,'decode',side_effect=AssertionError('index must not decode')):
-                index=player.ArchiveIndex(path)
-            self.assertEqual(len(index.packets),3)
-            self.assertEqual([(p.row_start,p.row_stop) for p in index.packets],[(0,4),(4,8),(8,11)])
-            data=player.make_preview(index,1,max_tracks=3)
-            meta,arrays=preview(data)
-            self.assertEqual(meta['source_dtype'],'float64')
-            self.assertEqual(meta['shape'],[3,7,3]);self.assertEqual(meta['source_shape'],[4,7,3])
-            self.assertEqual(meta['original_ids'],[4,5,7])
-            np.testing.assert_array_equal(arrays['times'],t)
-            np.testing.assert_array_equal(arrays['valid'],v[[4,5,7]])
-            np.testing.assert_array_equal(arrays['source_valid'],v[[4,5,7]])
-            np.testing.assert_array_equal(arrays['retained'],np.ones(3))
-            decoded=api.decode(index.packet_bytes(1))
-            values=decoded.positions[[0,1,3]]
-            expected=np.hypot.reduce((values-arrays['positions'].astype(float)).reshape(-1,3),axis=1).max()
-            self.assertEqual(meta['extra_float32_max_error'],expected)
-            self.assertGreater(expected,0)
-            self.assertEqual(meta['preview_position_error_bound'],.01+expected)
-            self.assertEqual(data,player.make_preview(index,1,max_tracks=3))
+            path = Path(directory) / 'native.trc'
+            archive(path, X, t, v)
+            with mock.patch.object(
+                api, 'decode', side_effect=AssertionError('index must not decode')
+            ):
+                index = player.ArchiveIndex(path)
+            self.assertEqual(len(index.packets), 3)
+            self.assertEqual(
+                [(p.row_start, p.row_stop) for p in index.packets], [(0, 4), (4, 8), (8, 11)]
+            )
+            data = player.make_preview(index, 1, max_tracks=3)
+            meta, arrays = preview(data)
+            self.assertEqual(meta['source_dtype'], 'float64')
+            self.assertEqual(meta['shape'], [3, 7, 3])
+            self.assertEqual(meta['source_shape'], [4, 7, 3])
+            self.assertEqual(meta['original_ids'], [4, 5, 7])
+            np.testing.assert_array_equal(arrays['times'], t)
+            np.testing.assert_array_equal(arrays['valid'], v[[4, 5, 7]])
+            np.testing.assert_array_equal(arrays['source_valid'], v[[4, 5, 7]])
+            np.testing.assert_array_equal(arrays['retained'], np.ones(3))
+            decoded = api.decode(index.packet_bytes(1))
+            values = decoded.positions[[0, 1, 3]]
+            expected = np.hypot.reduce(
+                (values - arrays['positions'].astype(float)).reshape(-1, 3), axis=1
+            ).max()
+            self.assertEqual(meta['extra_float32_max_error'], expected)
+            self.assertGreater(expected, 0)
+            self.assertEqual(meta['preview_position_error_bound'], 0.01 + expected)
+            self.assertEqual(data, player.make_preview(index, 1, max_tracks=3))
 
     def test_preview_positions_and_track_count_are_hard_capped(self):
-        X=np.zeros((256,2048,2),np.float32);t=np.arange(2048,dtype=float);v=np.ones(X.shape[:2],bool)
+        X = np.zeros((256, 2048, 2), np.float32)
+        t = np.arange(2048, dtype=float)
+        v = np.ones(X.shape[:2], bool)
         with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/'bounded.trc';archive(path,X,t,v,batch=256)
-            index=player.ArchiveIndex(path)
-            meta,arrays=preview(player.make_preview(index,max_tracks=1024))
-            self.assertEqual(meta['shape'],[128,2048,2])
-            self.assertEqual(arrays['valid'].size,player.MAX_POSITIONS)
-            for invalid in (0,1025,True):
-                with self.assertRaises(ValueError):player.make_preview(index,max_tracks=invalid)
+            path = Path(directory) / 'bounded.trc'
+            archive(path, X, t, v, batch=256)
+            index = player.ArchiveIndex(path)
+            meta, arrays = preview(player.make_preview(index, max_tracks=1024))
+            self.assertEqual(meta['shape'], [128, 2048, 2])
+            self.assertEqual(arrays['valid'].size, player.MAX_POSITIONS)
+            for invalid in (0, 1025, True):
+                with self.assertRaises(ValueError):
+                    player.make_preview(index, max_tracks=invalid)
 
     def test_coverage_survives_preview_and_is_not_confused_with_invisibility(self):
-        rng=np.random.default_rng(20261106);t=np.linspace(0.,1.,256)
-        X=(100*rng.normal(size=(31,len(t),2)).cumsum(axis=1)).astype(np.float32)
-        X=np.concatenate((X,np.full((1,len(t),2),np.nan,np.float32)))
-        v=np.isfinite(X).all(axis=2)
+        rng = np.random.default_rng(20261106)
+        t = np.linspace(0.0, 1.0, 256)
+        X = (100 * rng.normal(size=(31, len(t), 2)).cumsum(axis=1)).astype(np.float32)
+        X = np.concatenate((X, np.full((1, len(t), 2), np.nan, np.float32)))
+        v = np.isfinite(X).all(axis=2)
         with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/'coverage.trc'
-            archive(path,X,t,v,batch=32,method='grouped-sparse',epsilon=.04,
-                    ordering_mode='plas',plas_passes=1,storage_layout='auto',drop_fraction=.25)
-            meta,arrays=preview(player.make_preview(player.ArchiveIndex(path)))
-            self.assertEqual(meta['codec'],'coverage-subset')
-            self.assertGreater(meta['coverage']['dropped_tracks'],0)
-            np.testing.assert_array_equal(arrays['source_valid'],v)
-            np.testing.assert_array_equal(arrays['valid'],arrays['source_valid']&arrays['retained'][:,None])
-            self.assertEqual(arrays['retained'][-1],1)
+            path = Path(directory) / 'coverage.trc'
+            archive(
+                path,
+                X,
+                t,
+                v,
+                batch=32,
+                method='grouped-sparse',
+                epsilon=0.04,
+                ordering_mode='plas',
+                plas_passes=1,
+                storage_layout='auto',
+                drop_fraction=0.25,
+            )
+            meta, arrays = preview(player.make_preview(player.ArchiveIndex(path)))
+            self.assertEqual(meta['codec'], 'coverage-subset')
+            self.assertGreater(meta['coverage']['dropped_tracks'], 0)
+            np.testing.assert_array_equal(arrays['source_valid'], v)
+            np.testing.assert_array_equal(
+                arrays['valid'], arrays['source_valid'] & arrays['retained'][:, None]
+            )
+            self.assertEqual(arrays['retained'][-1], 1)
             self.assertFalse(arrays['source_valid'][-1].any())
-            self.assertTrue(np.isnan(arrays['positions'][arrays['valid']==0]).all())
+            self.assertTrue(np.isnan(arrays['positions'][arrays['valid'] == 0]).all())
 
     def test_index_malformed_lengths_packet_limit_and_mutation_rejected(self):
-        X,t,v=self.source()
+        X, t, v = self.source()
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);good=root/'good.trc';archive(good,X,t,v)
-            for data in (b'',player.ARCHIVE_MAGIC+player.U64.pack(65537),
-                         good.read_bytes()[:-1],good.read_bytes()+b'extra'):
-                bad=root/'bad.trc';bad.write_bytes(data)
-                with self.assertRaises(ValueError):player.ArchiveIndex(bad)
-            with self.assertRaisesRegex(ValueError,'packet-index'):
-                player.ArchiveIndex(good,max_packets=2)
-            index=player.ArchiveIndex(good);good.write_bytes(good.read_bytes()+b'x')
-            with self.assertRaisesRegex(ValueError,'changed'):index.packet_bytes(0)
-            link=root/'link.trc';link.symlink_to(good)
-            with self.assertRaises(ValueError):player.ArchiveIndex(link)
+            root = Path(directory)
+            good = root / 'good.trc'
+            archive(good, X, t, v)
+            for data in (
+                b'',
+                player.ARCHIVE_MAGIC + player.U64.pack(65537),
+                good.read_bytes()[:-1],
+                good.read_bytes() + b'extra',
+            ):
+                bad = root / 'bad.trc'
+                bad.write_bytes(data)
+                with self.assertRaises(ValueError):
+                    player.ArchiveIndex(bad)
+            with self.assertRaisesRegex(ValueError, 'packet-index'):
+                player.ArchiveIndex(good, max_packets=2)
+            index = player.ArchiveIndex(good)
+            good.write_bytes(good.read_bytes() + b'x')
+            with self.assertRaisesRegex(ValueError, 'changed'):
+                index.packet_bytes(0)
+            link = root / 'link.trc'
+            link.symlink_to(good)
+            with self.assertRaises(ValueError):
+                player.ArchiveIndex(link)
 
     def test_corrupt_packet_checksum_and_nonfinite_float32_preview_rejected(self):
-        X,t,v=self.source()
+        X, t, v = self.source()
         with tempfile.TemporaryDirectory() as directory:
-            path=Path(directory)/'source.trc';archive(path,X,t,v)
-            index=player.ArchiveIndex(path);data=bytearray(path.read_bytes())
+            path = Path(directory) / 'source.trc'
+            archive(path, X, t, v)
+            index = player.ArchiveIndex(path)
+            data = bytearray(path.read_bytes())
             # The seek-only index validates descriptors and allocation limits;
             # a full decode checks the packet checksum before returning pixels.
-            packet=index.packets[0];data[packet.offset+12]^=1;path.write_bytes(data)
-            changed=player.ArchiveIndex(path)
-            with self.assertRaisesRegex(ValueError,'checksum'):player.make_preview(changed)
-            X=np.full((2,3,2),1e100);t=np.arange(3,dtype=float);v=np.ones((2,3),bool)
-            archive(path,X,t,v)
-            with self.assertRaisesRegex(ValueError,'float32 preview range'):
+            packet = index.packets[0]
+            data[packet.offset + 12] ^= 1
+            path.write_bytes(data)
+            changed = player.ArchiveIndex(path)
+            with self.assertRaisesRegex(ValueError, 'checksum'):
+                player.make_preview(changed)
+            X = np.full((2, 3, 2), 1e100)
+            t = np.arange(3, dtype=float)
+            v = np.ones((2, 3), bool)
+            archive(path, X, t, v)
+            with self.assertRaisesRegex(ValueError, 'float32 preview range'):
                 player.make_preview(player.ArchiveIndex(path))
 
     def test_registry_bounded_listing_upload_spool_and_display_name(self):
-        X,t,v=self.source()
+        X, t, v = self.source()
         with tempfile.TemporaryDirectory() as directory:
-            root=Path(directory);good=root/'good.trc';archive(good,X,t,v);raw=good.read_bytes()
-            for i in range(129):(root/f'{i:03}.trc').write_bytes(b'not indexed until requested')
-            registry=player.ArchiveRegistry(root,max_upload_bytes=len(raw)+10)
+            root = Path(directory)
+            good = root / 'good.trc'
+            archive(good, X, t, v)
+            raw = good.read_bytes()
+            for i in range(129):
+                (root / f'{i:03}.trc').write_bytes(b'not indexed until requested')
+            registry = player.ArchiveRegistry(root, max_upload_bytes=len(raw) + 10)
             try:
-                listing=registry.refresh();self.assertEqual(len(listing),128);self.assertTrue(registry.listing_truncated)
-                uploaded=registry.upload(io.BytesIO(raw),len(raw),'../../display.trc')
-                self.assertEqual(uploaded.name,'display.trc');self.assertEqual(len(registry._entries),128)
-                self.assertEqual(len(list(registry.spool.iterdir())),1)
-                with self.assertRaises(MemoryError):registry.upload(io.BytesIO(raw),len(raw))
-                self.assertEqual(len(list(registry.spool.iterdir())),1)
-                with self.assertRaises(LookupError):registry.index('../../etc/passwd')
-            finally:registry.close()
+                listing = registry.refresh()
+                self.assertEqual(len(listing), 128)
+                self.assertTrue(registry.listing_truncated)
+                uploaded = registry.upload(io.BytesIO(raw), len(raw), '../../display.trc')
+                self.assertEqual(uploaded.name, 'display.trc')
+                self.assertEqual(len(registry._entries), 128)
+                self.assertEqual(len(list(registry.spool.iterdir())), 1)
+                with self.assertRaises(MemoryError):
+                    registry.upload(io.BytesIO(raw), len(raw))
+                self.assertEqual(len(list(registry.spool.iterdir())), 1)
+                with self.assertRaises(LookupError):
+                    registry.index('../../etc/passwd')
+            finally:
+                registry.close()
             self.assertFalse(registry.spool.exists())
 
     def test_failed_upload_and_native_oversize_preflight_leave_no_spool(self):
         with tempfile.TemporaryDirectory() as directory:
-            registry=player.ArchiveRegistry(directory,max_upload_bytes=100)
+            registry = player.ArchiveRegistry(directory, max_upload_bytes=100)
             try:
-                for stream,length in ((io.BytesIO(b'no'),3),(io.BytesIO(b'bad'),3)):
-                    with self.assertRaises(ValueError):registry.upload(stream,length)
+                for stream, length in ((io.BytesIO(b'no'), 3), (io.BytesIO(b'bad'), 3)):
+                    with self.assertRaises(ValueError):
+                        registry.upload(stream, length)
                     self.assertFalse(list(registry.spool.iterdir()))
-                with self.assertRaises(ValueError):registry.upload(io.BytesIO(b'x'),101)
+                with self.assertRaises(ValueError):
+                    registry.upload(io.BytesIO(b'x'), 101)
                 self.assertFalse(list(registry.spool.iterdir()))
-            finally:registry.close()
+            finally:
+                registry.close()
 
     def test_absolute_request_deadline_propagates(self):
         with self.assertRaises(TimeoutError):
-            with player._deadline(.01):time.sleep(.04)
+            with player._deadline(0.01):
+                time.sleep(0.04)
 
 
 class PlayerHTTP(unittest.TestCase):
     def setUp(self):
-        self.temporary=tempfile.TemporaryDirectory();self.root=Path(self.temporary.name)
-        t=np.arange(4,dtype=float);X=np.arange(6*4*2,dtype=np.float32).reshape(6,4,2);v=np.ones(X.shape[:2],bool)
-        archive(self.root/'example.trc',X,t,v,batch=4)
-        self.raw=(self.root/'example.trc').read_bytes()
-        self.server=player.PlayerServer(self.root,port=0,max_upload_bytes=len(self.raw)*2,request_seconds=.5)
-        self.thread=threading.Thread(target=self.server.serve_forever,kwargs=dict(poll_interval=.02),daemon=True)
-        self.thread.start();self.port=self.server.server_port
+        self.temporary = tempfile.TemporaryDirectory()
+        self.root = Path(self.temporary.name)
+        t = np.arange(4, dtype=float)
+        X = np.arange(6 * 4 * 2, dtype=np.float32).reshape(6, 4, 2)
+        v = np.ones(X.shape[:2], bool)
+        archive(self.root / 'example.trc', X, t, v, batch=4)
+        self.raw = (self.root / 'example.trc').read_bytes()
+        self.server = player.PlayerServer(
+            self.root, port=0, max_upload_bytes=len(self.raw) * 2, request_seconds=0.5
+        )
+        self.thread = threading.Thread(
+            target=self.server.serve_forever, kwargs=dict(poll_interval=0.02), daemon=True
+        )
+        self.thread.start()
+        self.port = self.server.server_port
 
     def tearDown(self):
-        self.server.shutdown();self.thread.join(2);self.server.server_close();self.temporary.cleanup()
+        self.server.shutdown()
+        self.thread.join(2)
+        self.server.server_close()
+        self.temporary.cleanup()
 
-    def request(self,method,path,body=None,headers=None):
-        c=http.client.HTTPConnection('127.0.0.1',self.port,timeout=3)
+    def request(self, method, path, body=None, headers=None):
+        c = http.client.HTTPConnection('127.0.0.1', self.port, timeout=3)
         try:
-            c.request(method,path,body=body,headers=headers or {})
-            response=c.getresponse();return response.status,dict(response.getheaders()),response.read()
-        finally:c.close()
+            c.request(method, path, body=body, headers=headers or {})
+            response = c.getresponse()
+            return response.status, dict(response.getheaders()), response.read()
+        finally:
+            c.close()
 
     def test_local_listing_packet_and_static_assets(self):
-        status,headers,data=self.request('GET','/api/archives')
-        self.assertEqual(status,200);listing=json.loads(data);self.assertFalse(listing['truncated'])
-        key=listing['archives'][0]['id']
-        status,_,data=self.request('GET','/api/archives/'+key)
-        self.assertEqual(status,200);self.assertEqual(json.loads(data)['archive']['packet_count'],2)
-        status,_,data=self.request('GET',f'/api/archives/{key}/packets/1?max_tracks=1')
-        self.assertEqual(status,200);meta,arrays=preview(data);self.assertEqual(meta['original_ids'],[4])
-        status,headers,_=self.request('GET','/')
-        self.assertEqual(status,200);self.assertIn("script-src 'self'",headers['Content-Security-Policy'])
-        self.assertEqual(self.request('GET','/?preview=demo.tview')[0],200)
-        self.assertNotIn('Access-Control-Allow-Origin',headers)
-        self.assertEqual(self.request('GET','/../../etc/passwd')[0],404)
+        status, headers, data = self.request('GET', '/api/archives')
+        self.assertEqual(status, 200)
+        listing = json.loads(data)
+        self.assertFalse(listing['truncated'])
+        key = listing['archives'][0]['id']
+        status, _, data = self.request('GET', '/api/archives/' + key)
+        self.assertEqual(status, 200)
+        self.assertEqual(json.loads(data)['archive']['packet_count'], 2)
+        status, _, data = self.request('GET', f'/api/archives/{key}/packets/1?max_tracks=1')
+        self.assertEqual(status, 200)
+        meta, arrays = preview(data)
+        self.assertEqual(meta['original_ids'], [4])
+        status, headers, _ = self.request('GET', '/')
+        self.assertEqual(status, 200)
+        self.assertIn("script-src 'self'", headers['Content-Security-Policy'])
+        self.assertEqual(self.request('GET', '/?preview=demo.tview')[0], 200)
+        self.assertNotIn('Access-Control-Allow-Origin', headers)
+        self.assertEqual(self.request('GET', '/../../etc/passwd')[0], 404)
 
     def test_origin_host_and_fixed_upload_lengths(self):
-        self.assertEqual(self.request('GET','/api/archives',headers={'Origin':'https://external.example'})[0],403)
-        self.assertEqual(self.request('GET','/api/archives',headers={'Host':'external.example'})[0],403)
-        self.assertEqual(self.request('POST','/api/open',headers={'Content-Length':str(len(self.raw)*2+1),'Content-Type':'application/octet-stream'})[0],413)
-        self.assertEqual(self.request('POST','/api/open',headers={'Transfer-Encoding':'chunked','Content-Length':'0','Content-Type':'application/octet-stream'})[0],400)
-        c=http.client.HTTPConnection('127.0.0.1',self.port,timeout=3)
+        self.assertEqual(
+            self.request('GET', '/api/archives', headers={'Origin': 'https://external.example'})[0],
+            403,
+        )
+        self.assertEqual(
+            self.request('GET', '/api/archives', headers={'Host': 'external.example'})[0], 403
+        )
+        self.assertEqual(
+            self.request(
+                'POST',
+                '/api/open',
+                headers={
+                    'Content-Length': str(len(self.raw) * 2 + 1),
+                    'Content-Type': 'application/octet-stream',
+                },
+            )[0],
+            413,
+        )
+        self.assertEqual(
+            self.request(
+                'POST',
+                '/api/open',
+                headers={
+                    'Transfer-Encoding': 'chunked',
+                    'Content-Length': '0',
+                    'Content-Type': 'application/octet-stream',
+                },
+            )[0],
+            400,
+        )
+        c = http.client.HTTPConnection('127.0.0.1', self.port, timeout=3)
         try:
-            c.putrequest('POST','/api/open');c.putheader('Content-Type','application/octet-stream');c.endheaders()
-            response=c.getresponse();self.assertEqual(response.status,400);response.read()
-        finally:c.close()
-        status,_,data=self.request('POST','/api/open?name=uploaded.trc',body=self.raw,
-                                  headers={'Content-Type':'application/octet-stream','Origin':f'http://127.0.0.1:{self.port}'})
-        self.assertEqual(status,201);self.assertEqual(json.loads(data)['archive']['packet_count'],2)
-        self.assertEqual(len(list(self.server.registry.spool.iterdir())),1)
-        self.assertEqual(self.request('POST','/api/open',body=b'not-a-trc',headers={'Content-Type':'application/octet-stream'})[0],400)
-        self.assertEqual(len(list(self.server.registry.spool.iterdir())),1)
+            c.putrequest('POST', '/api/open')
+            c.putheader('Content-Type', 'application/octet-stream')
+            c.endheaders()
+            response = c.getresponse()
+            self.assertEqual(response.status, 400)
+            response.read()
+        finally:
+            c.close()
+        status, _, data = self.request(
+            'POST',
+            '/api/open?name=uploaded.trc',
+            body=self.raw,
+            headers={
+                'Content-Type': 'application/octet-stream',
+                'Origin': f'http://127.0.0.1:{self.port}',
+            },
+        )
+        self.assertEqual(status, 201)
+        self.assertEqual(json.loads(data)['archive']['packet_count'], 2)
+        self.assertEqual(len(list(self.server.registry.spool.iterdir())), 1)
+        self.assertEqual(
+            self.request(
+                'POST',
+                '/api/open',
+                body=b'not-a-trc',
+                headers={'Content-Type': 'application/octet-stream'},
+            )[0],
+            400,
+        )
+        self.assertEqual(len(list(self.server.registry.spool.iterdir())), 1)
 
 
-if __name__=='__main__':unittest.main()
+if __name__ == '__main__':
+    unittest.main()

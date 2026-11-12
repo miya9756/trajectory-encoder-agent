@@ -3828,7 +3828,7 @@
     "docs/cookbook/report.md": "de5e180a6e98cf0144ed1d48a2acb93c6d16a67f5cb4de0fe0bad853ffa866d6",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "10fe8ddb2dc100a3c3a4b3008cd40587c18b213255d40827b9afdb309a4e5d57",
-    "scripts/build_cookbook.py": "dadfd188163dc6682dc56823c734f00814da1f7a09c2599f8504ed800770e9b7"
+    "scripts/build_cookbook.py": "704f2a2cbf83f69bdb4cc57c0d18be4c3c8f49f6c284bff6b1376aef0e6c7ac3"
   },
   "latex": {
     "overfull_boxes": [],

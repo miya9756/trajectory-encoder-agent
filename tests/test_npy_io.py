@@ -1,4 +1,5 @@
 """Exact row-window I/O, including files larger than process address space."""
+
 import hashlib
 import os
 from pathlib import Path
@@ -20,8 +21,11 @@ class NpyInputContracts(unittest.TestCase):
 
     def test_temporal_windows_preserve_axis_identity_dtype_and_sequential_cursor(self):
         for dtype in (np.float32, np.float64):
-            x = (np.arange(7)[:, None, None] * 1000 +
-                 np.arange(11)[None, :, None] * 10 + np.arange(3)).astype(dtype)
+            x = (
+                np.arange(7)[:, None, None] * 1000
+                + np.arange(11)[None, :, None] * 10
+                + np.arange(3)
+            ).astype(dtype)
             np.save(self.path, x)
             with NpyPositionSource(self.path) as source:
                 for start, stop in ((0, 1), (3, 8), (10, 11), (0, 11)):
@@ -38,12 +42,14 @@ class NpyInputContracts(unittest.TestCase):
     def test_sparse_source_larger_than_address_space_is_never_mapped(self):
         shape = (200, 1_000_000, 3)
         with self.path.open('wb') as handle:
-            np.lib.format.write_array_header_2_0(handle, dict(
-                descr='<f4', fortran_order=False, shape=shape))
+            np.lib.format.write_array_header_2_0(
+                handle, dict(descr='<f4', fortran_order=False, shape=shape)
+            )
             handle.truncate(handle.tell() + int(np.prod(shape)) * 4)
         self.assertGreater(self.path.stat().st_size, 2 << 30)
-        with patch.object(np, 'memmap', side_effect=AssertionError('No whole-file map')), \
-                patch.object(np, 'load', side_effect=AssertionError('No whole-array load')):
+        with patch.object(
+            np, 'memmap', side_effect=AssertionError('No whole-file map')
+        ), patch.object(np, 'load', side_effect=AssertionError('No whole-array load')):
             with NpyPositionSource(self.path) as source:
                 out = source.read_frames(999_999, 1_000_000, max_work_bytes=2 << 20)
                 self.assertEqual(out.shape, (200, 1, 3))
@@ -51,9 +57,10 @@ class NpyInputContracts(unittest.TestCase):
 
     def test_invalid_windows_and_work_are_rejected_before_output_allocation(self):
         np.save(self.path, np.zeros((3, 5, 3), np.float32))
-        with NpyPositionSource(self.path) as source, \
-                patch.object(np, 'empty', side_effect=AssertionError('Rejected before allocation')):
-            for start, stop in ((-1, 2), (0, 0), (2, 1), (0, 6), (True, 2), (0., 2)):
+        with NpyPositionSource(self.path) as source, patch.object(
+            np, 'empty', side_effect=AssertionError('Rejected before allocation')
+        ):
+            for start, stop in ((-1, 2), (0, 0), (2, 1), (0, 6), (True, 2), (0.0, 2)):
                 with self.subTest(window=(start, stop)), self.assertRaises(ValueError):
                     source.read_frames(start, stop, max_work_bytes=2 << 20)
             with self.assertRaises(MemoryError):
@@ -71,10 +78,12 @@ class NpyInputContracts(unittest.TestCase):
         with NpyPositionSource(self.path) as source:
             with self.path.open('r+b') as handle:
                 handle.seek(source.data_offset)
-                handle.write(np.array([4.], np.float32).tobytes())
+                handle.write(np.array([4.0], np.float32).tobytes())
             # Filesystems may coalesce timestamps of writes in the same tick.
             # This check tests stat identity; final pipeline hashes are separate.
-            os.utime(self.path, ns=(source._stat[3]+1_000_000_000,source._stat[3]+1_000_000_000))
+            os.utime(
+                self.path, ns=(source._stat[3] + 1_000_000_000, source._stat[3] + 1_000_000_000)
+            )
             with self.assertRaisesRegex(ValueError, 'changed'):
                 source.unchanged()
 
@@ -95,10 +104,11 @@ class NpyInputContracts(unittest.TestCase):
 
     def test_legacy_alias_and_count_validation(self):
         from trajectory_codec.cli import NpyReader as original
+
         self.assertIs(original, NpyReader)
         np.save(self.path, np.arange(12))
         with NpyReader(self.path) as source:
-            for bad in (-1, True, np.bool_(True), .5):
+            for bad in (-1, True, np.bool_(True), 0.5):
                 with self.subTest(count=bad), self.assertRaises(ValueError):
                     source.read(bad)
             with self.assertRaises(ValueError):
