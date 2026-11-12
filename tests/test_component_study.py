@@ -21,7 +21,6 @@ def samples():
             split='evaluation',
             initial_bbox_diagonal=1.0 + i,
             raw_geometry_bytes=100,
-            pilot_identity=dict(raw_bytes=40),
         )
         for i in range(6)
     ]
@@ -57,7 +56,6 @@ class ComponentStudyContracts(unittest.TestCase):
     def test_modes_have_finite_distinct_plans_and_original_ratios(self):
         for mode, count, methods in [
             ('packing', 6, 2),
-            ('pilot', 15, 3),
             ('sperr', 9, 2),
             ('models', 12, 4),
         ]:
@@ -83,13 +81,6 @@ class ComponentStudyContracts(unittest.TestCase):
                 'native-bitplanes': {
                     'auto-bitplanes': dict(kind='packing', storage_layout='auto-bitplanes')
                 },
-            },
-            'pilot': {
-                'native-dp': {'dp-mixed': dict(kind='pilot-control', native_profile='dp-mixed')},
-                'native-greedy': {
-                    'greedy-mixed': dict(kind='pilot-control', native_profile='greedy-mixed')
-                },
-                'path-rerank': {f'k{k}': dict(kind='pilot-rerank', k_paths=k) for k in (1, 4, 8)},
             },
             'sperr': {
                 'sperr-direct': {'planes-tn': dict(kind='sperr-direct')},
@@ -132,7 +123,7 @@ class ComponentStudyContracts(unittest.TestCase):
         )
 
     def test_k_selection_uses_all_calibration_clips_and_pooled_bytes_only(self):
-        config = {'path-rerank': study.definitions('pilot')['path-rerank']}
+        config = {'path-rerank': {name: dict(kind='synthetic') for name in ('k1', 'k4', 'k8')}}
         cal = []
         for p, sizes in [('k1', (1, 1, 100)), ('k4', (20, 20, 20)), ('k8', (20, 20, 20))]:
             cal.extend(
@@ -170,9 +161,6 @@ class ComponentStudyContracts(unittest.TestCase):
         self.assertEqual(result['raw_to_complete_ratio'], 8.0)
         self.assertAlmostEqual(result['rms_percent_D0'], 0.01)
         self.assertAlmostEqual(result['max_over_epsilon'], 0.4)
-        pilot = study.aggregate(rows(), samples(), 'path-rerank', 'k4', 0.0005, pilot=True)
-        self.assertEqual(pilot['raw_bytes'], 240)
-        self.assertIn('pilot only', pilot['observation_scope'])
 
     def test_partial_duplicate_wrong_clip_and_failed_rows_cannot_win(self):
         good = rows()
@@ -296,23 +284,6 @@ class ComponentStudyContracts(unittest.TestCase):
                 self.assertEqual(row['initial_bbox_diagonal'], float(np.hypot.reduce(np.ones(3))))
                 self.assertLess(row['initial_bbox_diagonal'], 2.0)
 
-    def test_frozen_pilot_normalization_cannot_be_replaced_by_window_scale(self):
-        from benchmarks import cloth_mesh
-
-        recipe = json.loads(
-            (study.ROOT / 'docs/demos/cloth/round2/protocol/knot-pilot.json').read_text()
-        )
-        manifest = dict(status='complete', samples=[r['source_sample'] for r in recipe['samples']])
-        first = recipe['samples'][0]
-        checked = dict(
-            shape=first['source_sample']['shape'],
-            initial_bbox_diagonal=first['initial_bbox_diagonal'] * 2,
-            raw_geometry_bytes=100,
-        )
-        with mock.patch.object(cloth_mesh, '_prepared_record', return_value=checked):
-            with self.assertRaisesRegex(ValueError, 'normalization'):
-                study.prepare_samples(manifest, recipe)
-
     def test_packet_bytes_are_checked_before_optional_decoder(self):
         metrics = dict(complete_bytes=3, audit_passed=True, full_coverage=True)
         study.packet_check(b'abc', metrics)
@@ -333,7 +304,7 @@ class ComponentStudyContracts(unittest.TestCase):
             self.assertEqual(p['trial_cpu_upper_bound_seconds'], 90)
             self.assertEqual(p['study_wall_seconds'], 1800)
             self.assertLessEqual(p['concurrent_effective_address_space_bytes'], 2 << 30)
-            self.assertEqual(p['max_work_bytes'], (64 if mode == 'pilot' else 256) << 20)
+            self.assertEqual(p['max_work_bytes'], 256 << 20)
         first = study.limits_for('packing')
         first['trial_wall_seconds'] = 1000
         self.assertEqual(study.limits_for('packing')['trial_wall_seconds'], 90)

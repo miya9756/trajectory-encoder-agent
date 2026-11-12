@@ -1,8 +1,8 @@
 """Bounded, calibration-frozen component studies on the existing cloth split.
 
 Each mode owns a fresh protocol, source snapshot, archive witnesses and costs.
-Packing compares two fixed native layouts. Pilot allocation calibrates a finite
-path budget. SPERR calibrates identity/Morton ordering around a lattice model.
+Packing compares two fixed native layouts. SPERR calibrates identity/Morton
+ordering around a lattice model.
 Models compares legacy/bitplane storage for the two established MDZ predictors.
 These are already-seen development clips, not unseen-data evaluations.
 """
@@ -14,19 +14,17 @@ import importlib
 import importlib.metadata
 import json
 import math
-import os
 from pathlib import Path
 import time
 import zipfile
 from benchmarks import trajectory_baselines as base
 from trajectory_common import experiment_runtime as runtime
-from trajectory_common.contracts import KNOT_PILOT_CONTRACT, MESH_CONTRACT
+from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
 RATIOS = (0.0001, 0.0005, 0.001)
 CALIBRATION_RATIO = 0.0005
-K_PATHS = (1, 4, 8)
-MODES = ('packing', 'pilot', 'sperr', 'models')
+MODES = ('packing', 'sperr', 'models')
 LIMITS = dict(
     runtime.REFERENCE_LIMITS,
     parent_soft_address_space_bytes=384 << 20,
@@ -34,18 +32,12 @@ LIMITS = dict(
     study_wall_seconds=1800,
     study_disk_cap_bytes=768 << 20,
 )
-PILOT_LIMITS = dict(
-    LIMITS,
-    max_work_bytes=64 << 20,
-    author_child_address_space_bytes=0,
-    concurrent_effective_address_space_bytes=(384 + 768) << 20,
-)
 
 
 def limits_for(mode):
     if mode not in MODES:
         raise ValueError('Unknown component-study mode')
-    return dict(PILOT_LIMITS if mode == 'pilot' else LIMITS)
+    return dict(LIMITS)
 
 
 def definitions(mode):
@@ -56,14 +48,6 @@ def definitions(mode):
             'native-bitplanes': {
                 'auto-bitplanes': dict(kind='packing', storage_layout='auto-bitplanes')
             },
-        }
-    if mode == 'pilot':
-        return {
-            'native-dp': {'dp-mixed': dict(kind='pilot-control', native_profile='dp-mixed')},
-            'native-greedy': {
-                'greedy-mixed': dict(kind='pilot-control', native_profile='greedy-mixed')
-            },
-            'path-rerank': {f'k{k}': dict(kind='pilot-rerank', k_paths=k) for k in K_PATHS},
         }
     if mode == 'sperr':
         return {
@@ -120,17 +104,10 @@ def unchanged(files):
     return all(Path(p).is_file() and runtime.sha(p) == h for p, h in files.items())
 
 
-def prepare_samples(manifest, pilot_recipe=None):
+def prepare_samples(manifest):
     from benchmarks.cloth_mesh import validate_manifest, _prepared_record
 
     validate_manifest(manifest)
-    pilots = {}
-    if pilot_recipe is not None:
-        from benchmarks.round2_knots import validate_recipe
-
-        pilots = {row['sample_id']: row for row in validate_recipe(pilot_recipe)}
-        if set(pilots) != {row['id'] for row in manifest['samples']}:
-            raise ValueError('Pilot and full-field clip identities differ')
     result = []
     for row in manifest['samples']:
         checked = _prepared_record(row)
@@ -141,17 +118,6 @@ def prepare_samples(manifest, pilot_recipe=None):
             initial_bbox_diagonal=checked['initial_bbox_diagonal'],
             raw_geometry_bytes=checked['raw_geometry_bytes'],
         )
-        if pilot_recipe is not None:
-            from benchmarks.round2_knots import pilot_arrays, pilot_identity
-
-            item = pilots[row['id']]
-            if (
-                item['source_sample'] != row
-                or item['initial_bbox_diagonal'] != checked['initial_bbox_diagonal']
-            ):
-                raise ValueError('Frozen pilot source/normalization differs')
-            x, clock, ids = pilot_arrays(item)
-            sample.update(pilot_sample=item, pilot_identity=pilot_identity(x, clock, ids))
         result.append(sample)
     return result
 
@@ -185,7 +151,7 @@ def evaluation_plan(samples, selections):
     ]
 
 
-def aggregate(rows, samples, method, profile, ratio, *, pilot=False):
+def aggregate(rows, samples, method, profile, ratio):
     """Complete-case rates and costs; no partial archive or unknown-cost credit."""
     expected = {s['id']: s for s in samples if s['split'] == 'evaluation'}
     group = [
@@ -209,10 +175,7 @@ def aggregate(rows, samples, method, profile, ratio, *, pilot=False):
             for r in group
         )
     )
-    raw = sum(
-        s['pilot_identity']['raw_bytes'] if pilot else s['raw_geometry_bytes']
-        for s in expected.values()
-    )
+    raw = sum(s['raw_geometry_bytes'] for s in expected.values())
     size = sum(r['complete_bytes'] for r in group) if complete else None
     weights = sum(r['independent_audit']['visible_samples'] for r in group) if complete else 0
     rms = (
@@ -260,9 +223,7 @@ def aggregate(rows, samples, method, profile, ratio, *, pilot=False):
         known_max_individual_process_rss_mib=max(rss) if rss else None,
         unknown_rss_attempts=len(group) - len(rss),
         max_individual_process_rss_mib=max(rss) if rss and len(rss) == len(group) else None,
-        observation_scope='frozen 8-track/64-frame pilot only'
-        if pilot
-        else 'all original full-field float32 vertices and times',
+        observation_scope='all original full-field float32 vertices and times',
     )
 
 
@@ -310,7 +271,7 @@ def audit_record(X, clock, record, epsilon, *, faces=None, ids=None):
             or decoded_ids.shape != ids.shape
             or decoded_ids.tobytes() != ids.tobytes()
         ):
-            raise ValueError('Independent decoder changed original pilot IDs')
+            raise ValueError('Independent decoder changed original track IDs')
     maximum = 0.0
     squared = 0.0
     count = 0
@@ -433,18 +394,9 @@ def worker(path):
             raise ValueError('Worker request differs from frozen component/quality plan')
         config = q['definition']
         kwargs = dict(max_work_bytes=p['max_work_bytes'])
-        if mode == 'pilot':
-            from benchmarks.round2_knots import pilot_arrays, pilot_identity
-
-            x, clock, ids = pilot_arrays(sample['pilot_sample'])
-            faces = None
-            if pilot_identity(x, clock, ids) != sample['pilot_identity']:
-                raise ValueError('Frozen pilot vectors/clock/IDs changed')
-        else:
-            x = np.load(sample['positions_path'], mmap_mode='r', allow_pickle=False)
-            clock = np.load(sample['times_path'], allow_pickle=False)
-            faces = np.load(sample['triangles_path'], allow_pickle=False)
-            ids = None
+        x = np.load(sample['positions_path'], mmap_mode='r', allow_pickle=False)
+        clock = np.load(sample['times_path'], allow_pickle=False)
+        faces = np.load(sample['triangles_path'], allow_pickle=False)
         phase = 'encode-decode-audit'
         if config['kind'] == 'packing':
             from trajectory_agent import mesh
@@ -462,23 +414,6 @@ def worker(path):
             )
             packet_check(blob, metrics)
             decoded = mesh_archive.unpack_mesh(blob, threads=1, **kwargs)
-        elif config['kind'] in ('pilot-control', 'pilot-rerank'):
-            name = (
-                'benchmarks.knot_allocation'
-                if config['kind'] == 'pilot-control'
-                else 'benchmarks.knot_paths'
-            )
-            module = importlib.import_module(name)
-            options = (
-                {'profile': config['native_profile']}
-                if config['kind'] == 'pilot-control'
-                else {'profile': 'entropy-rerank', 'k_paths': config['k_paths']}
-            )
-            blob, metrics = module.encode_candidate(
-                x, clock, ids, q['epsilon'], wall_seconds=86, **kwargs, **options
-            )
-            packet_check(blob, metrics)
-            decoded = module.decode_archive(blob, **kwargs)
         elif config['kind'] in ('sperr-direct', 'sperr-lattice'):
             name = (
                 'trajectory_codec.author.reference_sperr'
@@ -539,7 +474,7 @@ def worker(path):
             )
         else:
             raise ValueError('Unknown frozen component definition')
-        audit = audit_record(x, clock, decoded, q['epsilon'], faces=faces, ids=ids)
+        audit = audit_record(x, clock, decoded, q['epsilon'], faces=faces)
         if source_hashes() != before or not unchanged(q['evidence_sha256']):
             raise ValueError('Source/evidence/decoder changed during trial')
         _prepared_record(sample)
@@ -565,9 +500,7 @@ def worker(path):
             error=str(error),
             elapsed_seconds=time.monotonic() - started,
         )
-    result = runtime.record_worker_result(
-        result, contract_id=KNOT_PILOT_CONTRACT if mode == 'pilot' else MESH_CONTRACT, phase=phase
-    )
+    result = runtime.record_worker_result(result, contract_id=MESH_CONTRACT, phase=phase)
     runtime.dump(folder / 'result.json', result)
     return 0 if result['status'] == 'pass' else 2
 
@@ -584,16 +517,7 @@ def run(args):
     manifest_path = args.data_manifest.resolve(strict=True)
     manifest = json.loads(manifest_path.read_text())
     evidence = {str(manifest_path): runtime.sha(manifest_path)}
-    recipe = None
     author = None
-    if mode == 'pilot':
-        if args.pilot_protocol is None:
-            raise ValueError('Pilot mode requires the original frozen pilot recipe')
-        recipe_path = args.pilot_protocol.resolve(strict=True)
-        recipe = json.loads(recipe_path.read_text())
-        if recipe.get('data_manifest_sha256') != runtime.sha(manifest_path):
-            raise ValueError('Pilot uses another data manifest')
-        evidence[str(recipe_path)] = runtime.sha(recipe_path)
     if mode == 'sperr':
         if args.sperr_binary is None or args.sperr_author is None:
             raise ValueError('SPERR mode requires a pinned binary and author manifest')
@@ -604,7 +528,7 @@ def run(args):
             raise ValueError('Models mode requires a pinned MDZ binary and author manifest')
         author = mdz_author(args.mdz_binary, args.mdz_author)
         evidence.update(author['decoder_files_sha256'])
-    samples = prepare_samples(manifest, recipe)
+    samples = prepare_samples(manifest)
     config = definitions(mode)
     sources = source_hashes()
     snapshot(out / 'measured-source.zip', sources)
@@ -626,11 +550,9 @@ def run(args):
         native_batch_tracks=128,
         selection_rule='all three calibration clips must pass; minimize pooled complete bytes; ties keep declared profile order; freeze before evaluation',
         error_contract='maximum Euclidean error at every declared original float32 observation; exact float64 clock and original identities; no coverage loss',
-        normalization='epsilon=ratio*initial complete-mesh bbox diagonal; no coordinate rescaling or pilot-window normalization',
-        byte_scope='complete pilot packet with clock/IDs only'
-        if mode == 'pilot'
-        else 'complete field archive including clocks, one topology, all predictor/permutation/stream/framing bytes',
-        evidence_scope='existing already-seen three calibration and six evaluation cloth clips; pilot ratios are not whole-field ratios',
+        normalization='epsilon=ratio*initial complete-mesh bbox diagonal; no coordinate rescaling',
+        byte_scope='complete field archive including clocks, one topology, all predictor/permutation/stream/framing bytes',
+        evidence_scope='existing already-seen three calibration and six evaluation cloth clips',
         runtime_versions={
             name: importlib.metadata.version(name)
             for name in ('numpy', 'scipy', 'numba', 'zstandard', 'threadpoolctl')
@@ -660,14 +582,7 @@ def run(args):
             complete_archive_bytes=sum(r.get('complete_bytes') or 0 for r in rows),
         )
         report['aggregates'] = [
-            aggregate(
-                rows,
-                samples,
-                method,
-                selections.get(method, {}).get('profile'),
-                ratio,
-                pilot=mode == 'pilot',
-            )
+            aggregate(rows, samples, method, selections.get(method, {}).get('profile'), ratio)
             for method in config
             for ratio in RATIOS
         ]
@@ -709,7 +624,7 @@ def run(args):
                 root=ROOT,
                 worker_module='benchmarks.component_study',
                 limits=p,
-                contract_id=KNOT_PILOT_CONTRACT if mode == 'pilot' else MESH_CONTRACT,
+                contract_id=MESH_CONTRACT,
             )
         rows.append(row)
         checkpoint()
@@ -746,9 +661,7 @@ def run(args):
             raise ValueError('Final source/evidence identity changed')
         report['status'] = 'complete'
         report['all_evaluation_passed'] = all(
-            aggregate(rows, samples, m, s['profile'], r, pilot=mode == 'pilot')[
-                'comparison_complete'
-            ]
+            aggregate(rows, samples, m, s['profile'], r)['comparison_complete']
             for m, s in selections.items()
             for r in RATIOS
         )
@@ -763,7 +676,6 @@ def main(argv=None):
     parser.add_argument('--worker', type=Path)
     parser.add_argument('--mode', choices=MODES)
     parser.add_argument('--data-manifest', type=Path)
-    parser.add_argument('--pilot-protocol', type=Path)
     parser.add_argument('--sperr-binary', type=Path)
     parser.add_argument('--sperr-author', type=Path)
     parser.add_argument('--output-dir', type=Path)

@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-import resource
 import subprocess
 import sys
 import unittest
@@ -14,7 +13,6 @@ from trajectory_common.contracts import (
     CONTRACTS,
     POINTS_CONTRACT,
     MESH_CONTRACT,
-    KNOT_PILOT_CONTRACT,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -252,10 +250,6 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertEqual(json.loads(json.dumps(detail)), detail)
         self.assertEqual(c.describe_capability('trajectory/delta')['contract_id'], POINTS_CONTRACT)
         self.assertEqual(c.describe_capability('mesh/mesh-graph')['contract_id'], MESH_CONTRACT)
-        pilot = c.describe_capability('pilot/bbsolver')
-        self.assertEqual(pilot['contract_id'], KNOT_PILOT_CONTRACT)
-        self.assertEqual((pilot['limits']['max_tracks'], pilot['limits']['max_frames']), (8, 64))
-        self.assertEqual(pilot['supports']['dtypes'], ['float32'])
 
     def test_author_constants_match_without_running_an_author_encoder(self):
         import importlib
@@ -271,15 +265,6 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertEqual(
                 card['profiles'], list(module.LAYOUTS if name == 'hpez' else module.PROFILES)
             )
-        from benchmarks import bbsolver_reference, knot_allocation
-
-        self.assertEqual(
-            c.describe_capability('pilot/bbsolver')['profiles'], list(bbsolver_reference.PROFILES)
-        )
-        self.assertEqual(
-            c.describe_capability('pilot/native-allocation')['profiles'],
-            list(knot_allocation.PROFILES),
-        )
 
     def test_descriptors_are_fresh_and_unknown_requests_fail(self):
         first = c.describe_capability('trajectory/delta')

@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
+from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
 CATALOGUE_VERSION = 10
@@ -707,109 +707,6 @@ for suffix, variants, role in (
         )
     _CARDS[card['id']] = card
 
-_CARDS['pilot/bbsolver'] = dict(
-    id='pilot/bbsolver',
-    name='bbsolver',
-    kind='encoder-pilot',
-    family='author-key-allocation',
-    scope='pilot',
-    maturity='reference-only',
-    execution_scope='eight-track 64-frame allocation diagnostic',
-    contract_id=KNOT_PILOT_CONTRACT,
-    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
-    selectable_in=[],
-    entrypoint='benchmarks.bbsolver_reference:encode_candidate',
-    decoder=dict(
-        entrypoint='benchmarks.bbsolver_reference:decode_archive',
-        external=True,
-        source_required=False,
-        identity='pinned first-party replay executable calling the unchanged author evaluator',
-    ),
-    author_commit='0a3478593cf16f08a3078c65281afa4acd0780dc',
-    profiles=['dp-hold-linear-bezier'],
-    dependencies=dict(
-        python=['numpy', 'zstandard'],
-        external=['pinned bbsolver executable', 'pinned replay executable and linked libraries'],
-        availability='not-probed',
-    ),
-    limits=dict(
-        max_tracks=8,
-        min_frames=2,
-        max_frames=64,
-        max_dimensions=3,
-        default_max_work_bytes=64 << 20,
-        max_configurable_work_bytes=64 << 20,
-        max_wall_seconds=90,
-        default_wall_seconds=88,
-        threads=1,
-        process_limits_required=True,
-    ),
-    options=dict(
-        required=['binary', 'replay_binary'],
-        optional=['profile', 'author_commit', 'max_work_bytes', 'wall_seconds'],
-    ),
-    objective='author minimum keys conditional on candidate fits; complete JSON/Zstd transport is not a native compression format',
-    input_notes=[
-        'Original uint32 track IDs and exact float64 clock are required',
-        'Stored key times need not span the archived clock: the author evaluator legally clamps',
-        'The fixed profile uses non-spatial ThreeD properties and one solver job',
-        'Inferred fps=1/median(diff(times)) must be at least (frames-1)/2 for the full gap catalogue',
-    ],
-    docs=['docs/cookbook/report.md#evidence', 'benchmarks/author_drivers/bbsolver/README.md'],
-)
-
-_CARDS['pilot/native-allocation'] = dict(
-    id='pilot/native-allocation',
-    name='native allocation diagnostic',
-    kind='encoder-pilot',
-    family='temporal-polynomial',
-    scope='pilot',
-    maturity='experimental',
-    execution_scope='eight-track 64-frame same-grammar allocation diagnostic',
-    contract_id=KNOT_PILOT_CONTRACT,
-    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
-    selectable_in=[],
-    entrypoint='benchmarks.knot_allocation:encode_candidate',
-    decoder=dict(
-        entrypoint='benchmarks.knot_allocation:decode_archive',
-        external=False,
-        source_required=False,
-    ),
-    profiles=[
-        'uniform-linear',
-        'greedy-linear',
-        'dp-linear',
-        'uniform-mixed',
-        'greedy-mixed',
-        'dp-mixed',
-        'dp-count',
-    ],
-    dependencies=dict(
-        python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'
-    ),
-    limits=dict(
-        max_tracks=8,
-        min_frames=1,
-        max_frames=64,
-        max_dimensions=3,
-        default_max_work_bytes=64 << 20,
-        max_configurable_work_bytes=64 << 20,
-        max_wall_seconds=90,
-        default_wall_seconds=88,
-        threads=1,
-        process_limits_required=True,
-    ),
-    options=dict(
-        required=['profile'],
-        optional=['max_work_bytes', 'wall_seconds'],
-        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
-    ),
-    objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
-    input_notes=[
-        'Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'
-    ],
-    docs=['docs/cookbook/report.md#evidence'],
-)
 
 _CARDS['pilot/temporal-refinement'] = dict(
     id='pilot/temporal-refinement',
@@ -891,22 +788,6 @@ _card.update(
     docs=['docs/cookbook/report.md#codec-families'],
 )
 _card['limits']['max_configurable_work_bytes'] = 256 << 20
-_CARDS[_card['id']] = _card
-_card = deepcopy(_CARDS['pilot/native-allocation'])
-_card.update(
-    id='pilot/entropy-paths',
-    name='bounded entropy-aware native paths',
-    entrypoint='benchmarks.knot_paths:encode_candidate',
-    profiles=['entropy-rerank'],
-    objective='bounded K-best additive paths and complete-packet entropy reranking; not entropy-global optimality',
-    options=dict(
-        optional=['profile', 'k_paths', 'max_packet_trials', 'max_work_bytes', 'wall_seconds'],
-        k_paths=dict(default=8, values=[1, 4, 8], maximum=8),
-        max_packet_trials=dict(default=128, maximum=128),
-        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
-    ),
-    docs=['docs/cookbook/report.md#codec-families'],
-)
 _CARDS[_card['id']] = _card
 
 _PROFILE_MAP = {}
