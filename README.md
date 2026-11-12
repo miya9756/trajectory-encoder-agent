@@ -68,4 +68,4 @@ python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --scope mesh
 ```
 
-Selection is deterministic and finite. An external coding agent can use the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md). See [source provenance](SOURCE_PROVENANCE.json) and the cookbook's [references](docs/cookbook/report.html#references) for attribution, dependency requirements and optional CUDA/video recipes.
+The code layout is mapped in [ARCHITECTURE.md](ARCHITECTURE.md). Selection is deterministic and finite. An external coding agent can use the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md). See [source provenance](SOURCE_PROVENANCE.json) and the cookbook's [references](docs/cookbook/report.html#references) for attribution, dependency requirements and optional CUDA/video recipes.

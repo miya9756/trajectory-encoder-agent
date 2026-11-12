@@ -76,8 +76,10 @@ class CookbookReportTests(unittest.TestCase):
         self.assertEqual(tex.count('\\[\n'),self.source.count('```math'))
         for anchor in B.ANCHORS:
             self.assertIn('\\hypertarget{'+anchor+'}',tex)
-        self.assertEqual(tex.count('\\begin{tabular}'),8)
-        self.assertEqual(tex.count('\\begin{minipage}'),8)
+        tables=sum(line.startswith('| --- ') for line in self.source.splitlines())
+        self.assertEqual(tables,9)
+        self.assertEqual(tex.count('\\begin{tabular}'),tables)
+        self.assertEqual(tex.count('\\begin{minipage}'),tables)
         self.assertNotIn('{{table:',tex)
         self.assertIn('\\pdfinfoomitdate=1',tex)
 
