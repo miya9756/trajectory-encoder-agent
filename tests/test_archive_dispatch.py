@@ -314,35 +314,6 @@ class ArchiveDispatchContracts(unittest.TestCase):
                     options=options,
                 )
 
-    def test_product_benchmark_keeps_legacy_unwrapped_controls_by_delegation(self):
-        from benchmarks import growfields_study
-
-        definition = dict(profile='delta', options={})
-        marker = object()
-        with mock.patch.object(
-            observed_archive, 'encode_candidate', return_value=marker
-        ) as encoded:
-            self.assertIs(
-                growfields_study.encode_native(
-                    definition, self.X, self.clock, self.mask, self.ids, self.labels, 0.5
-                ),
-                marker,
-            )
-        self.assertEqual(
-            encoded.call_args.kwargs,
-            dict(
-                method='delta',
-                options={},
-                track_ids=self.ids,
-                organ_labels=self.labels,
-                batch_tracks=128,
-                max_work_bytes=256 << 20,
-            ),
-        )
-        with mock.patch.object(observed_archive, 'decode_archive', return_value=marker) as decoded:
-            self.assertIs(growfields_study.decode_native(b'archive'), marker)
-        decoded.assert_called_once_with(b'archive', max_work_bytes=256 << 20)
-
 
 if __name__ == '__main__':
     unittest.main()

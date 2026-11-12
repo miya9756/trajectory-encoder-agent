@@ -27,8 +27,8 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | `trajectory_common` | Static tables and shared runtime. No numerical imports at module import time. |
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
 | `trajectory_agent` | Selection loops, file workflows, CLIs and the local player. |
-| `benchmarks` | Study runners and evidence generation. The remaining `benchmarks/*_reference.py` (HPEZ, Draco) are benchmark-only adapters. |
-| `scripts` | Report and figure builders, example data, the test runner. |
+| `benchmarks` | One rate-distortion driver: `rd_study` (controller) runs every series through `rd_worker` (one supervised case) and `field_audit`. Also holds the build sources for the pinned author binaries. |
+| `scripts` | Cookbook builder, example data, player and demo builders, the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
 
 ## The router: two static tables

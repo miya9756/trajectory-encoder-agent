@@ -3,7 +3,7 @@
 This versioned public transport retains exact inner packet bytes. Index values
 already carried by the inner codec are checked/cast back to their source dtype;
 the original topology byte hash proves the restoration. Metadata cannot select
-an import path or executable. The legacy MDZ-only envelope remains separate.
+an import path or executable.
 """
 
 from __future__ import annotations
@@ -19,13 +19,6 @@ from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 
 KIND = 'mesh-topology-dtype-envelope-v1'
 EXACT_DTYPE_KINDS = ('hevc-mesh-v1', 'hevc-native-mesh-v1')
-LEGACY_KIND = 'mdz-mesh-dtype-envelope-v1'
-LEGACY_INNER_KINDS = (
-    'mdz-mesh-reference',
-    'mdz-ordered-mesh-reference',
-    'mdz-shared-model-reference',
-    'mdz-ordered-shared-model-reference',
-)
 MAX_HEADER = 64 << 10
 DEFAULT_WORK_BYTES = 256 << 20
 
@@ -50,7 +43,7 @@ def _clock(wall_seconds):
     return time.monotonic() + wall_seconds
 
 
-def _shape(value, *, legacy=False):
+def _shape(value):
     if (
         not isinstance(value, list)
         or len(value) != 3
@@ -58,8 +51,6 @@ def _shape(value, *, legacy=False):
         or not 1 <= value[0] <= 2**32
         or not 1 <= value[1] <= 4096
         or value[2] != 3
-        or legacy
-        and (value[0] > 8192 or value[0] * value[1] > 1_048_576)
     ):
         raise ValueError('Expected a bounded complete mesh shape')
     return tuple(value)
@@ -181,7 +172,7 @@ def _inner(blob, work):
     return metadata, shape, route
 
 
-def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
+def _envelope_identity(metadata, descriptors, payload, *, work):
     import numpy as np
 
     fields = {
@@ -196,21 +187,20 @@ def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
         'inner_kind',
         'inner_sha256',
     }
-    allowed = LEGACY_INNER_KINDS if legacy else INNER_KINDS
     if (
         set(metadata) != fields
         or type(metadata['schema']) is not int
         or metadata['schema'] != 1
-        or metadata['kind'] != (LEGACY_KIND if legacy else KIND)
-        or metadata['dtype'] not in (('<f4',) if legacy else ('<f4', '<f8'))
+        or metadata['kind'] != KIND
+        or metadata['dtype'] not in ('<f4', '<f8')
         or metadata['full_coverage'] is not True
-        or metadata['inner_kind'] not in allowed
+        or metadata['inner_kind'] not in INNER_KINDS
         or not _hex(metadata['topology_sha256'])
         or not _hex(metadata['inner_sha256'])
         or descriptors != {'inner': ((len(payload),), np.dtype('u1'), len(payload))}
     ):
         raise ValueError('Malformed complete mesh topology identity envelope')
-    shape = _shape(metadata['shape'], legacy=legacy)
+    shape = _shape(metadata['shape'])
     dtype = _dtype(metadata['original_topology_dtype'])
     face_shape = metadata['topology_shape']
     if (
@@ -219,8 +209,6 @@ def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
         or any(type(x) is not int for x in face_shape)
         or face_shape[0] < 1
         or face_shape[1] != 3
-        or legacy
-        and face_shape[0] > 16384
     ):
         raise ValueError('Invalid original mesh topology shape')
     if (
@@ -243,11 +231,9 @@ def wrap(blob, triangles, *, max_work_bytes=DEFAULT_WORK_BYTES):
 
     work = work_bytes(max_work_bytes)
     inspected, descriptors, payload, _ = _frame(blob, work)
-    if inspected.get('kind') in (KIND, LEGACY_KIND):
+    if inspected.get('kind') == KIND:
         inspected, descriptors, payload, _ = _frame(blob, work, outer=True)
-        shape, dtype, face_shape = _envelope_identity(
-            inspected, descriptors, payload, work=work, legacy=inspected['kind'] == LEGACY_KIND
-        )
+        shape, dtype, face_shape = _envelope_identity(inspected, descriptors, payload, work=work)
         original = faces(triangles, shape[0], max_work_bytes=work)
         if (
             original.dtype.str != dtype.str
@@ -443,18 +429,6 @@ def decode_mesh(
             threads=threads,
             max_work_bytes=work,
             wall_seconds=deadline - time.monotonic(),
-        )
-    if metadata.get('kind') == LEGACY_KIND:
-        from trajectory_codec.mesh.mesh_dtype_envelope import decode_archive as decode_legacy
-
-        if threads != 1:
-            raise ValueError('Legacy MDZ mesh decoder requires one numerical thread')
-        if binary is None:
-            raise ValueError(
-                'Legacy mesh topology transport requires the trusted MDZ decoder binary'
-            )
-        return decode_legacy(
-            blob, binary=binary, max_work_bytes=work, wall_seconds=deadline - time.monotonic()
         )
     record, _, _ = _decode_inner(blob, binary=binary, work=work, deadline=deadline, threads=threads)
     return record

@@ -254,17 +254,11 @@ raise SystemExit(main(sys.argv[1:]))
     def test_author_constants_match_without_running_an_author_encoder(self):
         import importlib
 
-        for name in ('mdz', 'hrtc', 'hpez', 'pfpl', 'sperr', 'mixpiece', 'draco'):
-            module = importlib.import_module(
-                ('benchmarks.' + name + '_reference')
-                if name in ('hpez', 'draco')
-                else 'trajectory_codec.author.reference_' + name
-            )
+        for name in ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece'):
+            module = importlib.import_module('trajectory_codec.author.reference_' + name)
             card = c.describe_capability('reference/' + name)
             self.assertEqual(card['author_commit'], module.AUTHOR_COMMIT)
-            self.assertEqual(
-                card['profiles'], list(module.LAYOUTS if name == 'hpez' else module.PROFILES)
-            )
+            self.assertEqual(card['profiles'], list(module.PROFILES))
 
     def test_descriptors_are_fresh_and_unknown_requests_fail(self):
         first = c.describe_capability('trajectory/delta')

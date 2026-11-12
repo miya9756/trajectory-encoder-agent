@@ -524,14 +524,12 @@ for policy in _MESH_POLICIES:
 _REFERENCE_DATA = {
     'mdz': ('db2eca3ea8ae526ee1328649a1caf1a691b45873', ['adp-batch10', 'adp-full']),
     'hrtc': ('2281eb34dca09f067ea77b1906cfac15d7b8955c', ['qp10', 'qp25', 'qp50', 'qp75']),
-    'hpez': ('a506cb0b1599f810c6f56e75edfdc418f9fd226f', ['planes-nt', 'planes-tn', 'joint-dnt']),
     'pfpl': ('36f5aaef42744ed78b4d1525b03a7fb2168b363c', ['abs-serial']),
     'sperr': ('9a16ab0ea3af8f4d534634a51d51d65acb9fcb37', ['planes-nt', 'planes-tn']),
     'mixpiece': ('f4e875c346d5986660a05d54a9d167a1cdfe023e', ['flat-nt', 'per-track']),
-    'draco': ('554628821c3448319d7d4ae48db170b8c63e1aaf', ['mesh-id-qbound']),
 }
 for name, (commit, variants) in _REFERENCE_DATA.items():
-    module = REFERENCE_MODULES.get(name, 'benchmarks.' + name + '_reference')
+    module = REFERENCE_MODULES[name]
     card = dict(
         id='reference/' + name,
         name=name,
@@ -564,7 +562,7 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         author_commit=commit,
         profiles=list(variants),
         options=dict(
-            required=['binary', 'layout' if name == 'hpez' else 'profile'],
+            required=['binary', 'profile'],
             common=['author_commit', 'max_work_bytes', 'wall_seconds'],
         ),
         objective='complete archive bytes after fresh original-float32 Euclidean audit',
@@ -590,19 +588,6 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
             'Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact'
         )
         card['limits']['max_configurable_work_bytes'] = 256 << 20
-    if name == 'draco':
-        card['family'] = 'author-static-mesh'
-        card['limits']['max_configurable_work_bytes'] = 256 << 20
-        card['input_notes'] = [
-            'Independent Draco 1.5.9 meshes; Edgebreaker for fully referenced meshes, sequential for meshes with isolated vertices; no temporal coding',
-            'Lossless original uint32 vertex IDs, per-frame connectivity, global original faces and clock all count in storage',
-            'Frozen per-frame range-based quantization formula and at most three upward bit-depth trials; fresh original-float32 Euclidean audit is authoritative',
-            'No source positions or nearest-neighbor matching are used for decoding',
-        ]
-        card['docs'] = [
-            'benchmarks/author_drivers/draco/README.md',
-            'docs/cookbook/report.md#reproduction',
-        ]
     if name == 'mdz':
         card['options']['common'].append('normal_diagnostics')
         card['options']['normal_diagnostics'] = dict(

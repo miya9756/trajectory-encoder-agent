@@ -26,12 +26,6 @@ The historical GrowFields MDZ full-adaptive measurements include an eligible 13-
 
 Superseded guides and human reports were removed from the live documentation. One [historical narrative snapshot](history/narrative-snapshot.zip) preserves all 80 retired baseline files byte-for-byte; its [retirement manifest](history/retirement-manifest.json) records each original path, size, SHA-256 and replacement cookbook section. One older Morton usage guide named by a historical build manifest is preserved separately in a small [prose-variant supplement](history/prose-variants.zip), with its [original Git revision and hash mapping](history/prose-variants.json). Original scientific manifests remain unchanged: recorded report hashes resolve to original snapshot members, and the older guide's hash resolves to the supplement. To restore an old report with its old relative links, extract the baseline snapshot over a separate copy of this repository's preserved evidence tree. These historical pages describe their recorded version, rather than current product instructions.
 
-Verify all archived prose and every preserved baseline document artifact with:
-
-```bash
-python scripts/consolidate_documents.py --verify
-```
-
-This check reads bounded metadata and artifact bytes; it performs no fitting, encoding or decoding. New report builds should use fresh output directories and receive new producer hashes. They do not replace the original witnesses.
+New report builds should use fresh output directories and receive new producer hashes. They do not replace the original witnesses.
 
 The [cookbook consolidation review](development/validation/cookbook-round/summary.json) records the current ownership/decoder refactor, regression checks, exact-byte historical preservation and report QA.

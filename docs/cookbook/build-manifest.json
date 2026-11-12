@@ -3827,7 +3827,7 @@
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
     "docs/cookbook/report.md": "d82e9f0fd5fe91d0292511122fd656cbf489bcde33dbf924475fffda2386aec5",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
-    "pyproject.toml": "10fe8ddb2dc100a3c3a4b3008cd40587c18b213255d40827b9afdb309a4e5d57",
+    "pyproject.toml": "38e549495f2c5a647cc76144571a5fc1e22a7d2d98d2a63f11cf8ef62069961a",
     "scripts/build_cookbook.py": "704f2a2cbf83f69bdb4cc57c0d18be4c3c8f49f6c284bff6b1376aef0e6c7ac3"
   },
   "latex": {
