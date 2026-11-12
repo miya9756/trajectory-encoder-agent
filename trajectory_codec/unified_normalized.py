@@ -20,6 +20,8 @@ import struct
 import time
 import zlib
 
+from trajectory_common.validation import hexadecimal as _hex
+
 MAGIC = b'UNORM01\0'
 PREFIX = struct.Struct('<8sII')
 METHODS = ('normalized-delta', 'normalized-linear', 'normalized-knots4', 'normalized-knots8')
@@ -317,11 +319,7 @@ def _packet(blob, work):
         )
     for name in ('source_sha256', 'metadata_sha256'):
         digest = header[name]
-        if (
-            not isinstance(digest, str)
-            or len(digest) != 64
-            or any(c not in '0123456789abcdef' for c in digest)
-        ):
+        if not _hex(digest):
             raise ValueError('Malformed normalized integrity digest')
     # Allocate the payload slice only after bounded metadata and all numerical
     # and actual packet extents have passed the shared workspace preflight.

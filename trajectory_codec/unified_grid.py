@@ -10,7 +10,6 @@ This is an application adapter for established predictive/video coding ideas.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -19,6 +18,7 @@ import tempfile
 import time
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _digest
 
 METHODS = ('raw', 'time-delta', 'space-delta', 'space-time', 'hevc-lossless', 'hevc-rgb-lossless')
 MAGIC = b'UGRID001'
@@ -41,16 +41,6 @@ _runtime = ReferenceRuntime(
         max_work_bytes=DEFAULT_WORK_BYTES,
     )
 )
-
-
-def _digest(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-def _hex(value):
-    return (
-        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
-    )
 
 
 def _shape(shape):

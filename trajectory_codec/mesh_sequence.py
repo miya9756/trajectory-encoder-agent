@@ -27,6 +27,8 @@ import stat
 import tempfile
 import time
 
+from trajectory_common.validation import bounded_int as _integer
+
 MAGIC = b'MSEQ0001'
 PREFIX = struct.Struct('<8sIQQQQ32s')
 INDEX = struct.Struct('<QQQQ32s')
@@ -54,12 +56,6 @@ class BlockInfo:
     offset: int
     length: int
     sha256: str
-
-
-def _integer(value, low, high, name):
-    if type(value) is not int or not low <= value <= high:
-        raise ValueError(f'{name} must be an integer in [{low},{high}]')
-    return value
 
 
 def _limits(work, total):

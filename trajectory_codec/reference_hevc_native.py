@@ -11,7 +11,6 @@ retain their prior 32-pixel profile. Every nominally lossless stream is verified
 """
 
 from __future__ import annotations
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -21,6 +20,7 @@ import time
 import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 from . import hevc_pixels
 
 OBSERVED_KIND = 'hevc-native-observed-field-v1'
@@ -61,16 +61,6 @@ class ToleranceExceeded(ValueError):
             produced_bytes=None,
             accepted_bytes=None,
         )
-
-
-def _sha(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-def _hex(value):
-    return (
-        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
-    )
 
 
 def _wall(value):

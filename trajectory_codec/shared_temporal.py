@@ -20,6 +20,8 @@ import time
 
 import numpy as np
 
+from trajectory_common.validation import bounded_int as _integer
+
 from . import _temporal_kernels as kernels
 from . import container
 
@@ -35,14 +37,8 @@ MESH_KIND = 'grouped-temporal-mesh'
 _INF = 2**60
 
 
-def _integer(value, name, low, high):
-    if type(value) is not int or not low <= value <= high:
-        raise ValueError(f'{name} must be an integer in [{low},{high}]')
-    return value
-
-
 def _budget(value):
-    return _integer(value, 'max_work_bytes', 1 << 20, MAX_WORK_BYTES)
+    return _integer(value, 1 << 20, MAX_WORK_BYTES, 'max_work_bytes')
 
 
 def _threads(threads):
@@ -96,7 +92,7 @@ def _inputs(X, times, epsilon, group_size, max_work_bytes):
     if not isinstance(X, np.ndarray):
         raise ValueError('Positions must be a float32/float64 ndarray')
     shape, dtype = _identity(list(X.shape), X.dtype)
-    _integer(group_size, 'group_size', 1, MAX_GROUP_SIZE)
+    _integer(group_size, 1, MAX_GROUP_SIZE, 'group_size')
     if _field_workspace(shape, group_size) > budget:
         raise MemoryError('Shared temporal field workspace exceeds max_work_bytes')
     if (
@@ -132,10 +128,10 @@ def _options(
 ):
     if policy not in ('additive', 'entropy'):
         raise ValueError('policy must be additive or entropy')
-    _integer(max_span, 'max_span', 1, 64)
-    _integer(k_paths, 'k_paths', 1, MAX_K_PATHS)
-    _integer(max_candidate_evaluations, 'max_candidate_evaluations', 1, 20_000_000)
-    _integer(max_sample_evaluations, 'max_sample_evaluations', 1, 4_000_000_000)
+    _integer(max_span, 1, 64, 'max_span')
+    _integer(k_paths, 1, MAX_K_PATHS, 'k_paths')
+    _integer(max_candidate_evaluations, 1, 20_000_000, 'max_candidate_evaluations')
+    _integer(max_sample_evaluations, 1, 4_000_000_000, 'max_sample_evaluations')
     if (
         type(quantization_ratio) not in (int, float)
         or not math.isfinite(quantization_ratio)
@@ -571,7 +567,7 @@ def pack_groups(group_blobs, shape, dtype, *, group_size=32, max_work_bytes=MAX_
     """Frame native/shared groups identically; clocks remain inside each group."""
     budget = _budget(max_work_bytes)
     shape, dtype = _identity(list(shape), dtype)
-    _integer(group_size, 'group_size', 1, MAX_GROUP_SIZE)
+    _integer(group_size, 1, MAX_GROUP_SIZE, 'group_size')
     if (
         not isinstance(group_blobs, (tuple, list))
         or len(group_blobs) != (shape[0] + group_size - 1) // group_size
@@ -924,7 +920,7 @@ def _field_meta(blob):
     ):
         raise ValueError('Unsupported grouped temporal field identity')
     shape, dtype = _identity(meta.get('shape'), meta.get('dtype'))
-    group = _integer(meta.get('group_size'), 'group_size', 1, MAX_GROUP_SIZE)
+    group = _integer(meta.get('group_size'), 1, MAX_GROUP_SIZE, 'group_size')
     return info, meta, shape, dtype, group
 
 

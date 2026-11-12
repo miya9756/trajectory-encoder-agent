@@ -18,6 +18,7 @@ import heapq
 import math
 import time
 import numpy as np
+from trajectory_common.validation import bounded_int as _integer
 from . import _temporal_kernels as kernels
 
 MAX_RUN_SAMPLES = 64
@@ -26,12 +27,6 @@ MAX_RUNS = 256
 MAX_FRAMES = 4096
 MAX_K = 16
 MAX_WORK_BYTES = 256 << 20
-
-
-def _integer(value, name, low, high):
-    if type(value) is not int or not low <= value <= high:
-        raise ValueError(name + ' must be an integer in [' + str(low) + ',' + str(high) + ']')
-    return value
 
 
 def _readonly(array):
@@ -88,7 +83,7 @@ class PathCatalogue:
         rs = [0]
         rc = [0]
         for run, rank in zip(self.runs, ranks):
-            _integer(rank, 'path rank', 0, len(run.paths) - 1)
+            _integer(rank, 0, len(run.paths) - 1, 'path rank')
             path = run.paths[rank]
             ends.append(path.ends)
             degrees.append(path.degrees)
@@ -251,10 +246,10 @@ def build_catalogue(
         if time.monotonic() - began >= wall_seconds:
             raise TimeoutError('Temporal path catalogue wall budget exhausted')
 
-    _integer(k_paths, 'k_paths', 1, MAX_K)
-    _integer(max_work_bytes, 'max_work_bytes', 1 << 20, MAX_WORK_BYTES)
-    _integer(max_candidate_evaluations, 'max_candidate_evaluations', 1, 10_000_000)
-    _integer(max_sample_evaluations, 'max_sample_evaluations', 1, 1_000_000_000)
+    _integer(k_paths, 1, MAX_K, 'k_paths')
+    _integer(max_work_bytes, 1 << 20, MAX_WORK_BYTES, 'max_work_bytes')
+    _integer(max_candidate_evaluations, 1, 10_000_000, 'max_candidate_evaluations')
+    _integer(max_sample_evaluations, 1, 1_000_000_000, 'max_sample_evaluations')
     if type(mixed) is not bool:
         raise ValueError('mixed must be boolean')
     if (

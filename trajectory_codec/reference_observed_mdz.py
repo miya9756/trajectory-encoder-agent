@@ -24,7 +24,7 @@ import time
 
 from . import reference_observed as base
 from . import reference_mdz as mdz
-from trajectory_common.reference_transport import hexadecimal
+from trajectory_common.reference_transport import hexadecimal, row_permutation
 from trajectory_common.mdz_policy import FULL_PROFILE, SAFE_PROFILE, LOGICAL_SAFE_PROFILE
 
 LEGACY_KIND = 'observed-mdz-spatial-reference'
@@ -265,16 +265,7 @@ def _inner_packet(
 
 
 def _permutation(value, rows):
-    import numpy as np
-
-    if (
-        not isinstance(value, np.ndarray)
-        or value.dtype != np.dtype('<i4')
-        or value.shape != (rows,)
-        or not np.array_equal(np.sort(value), np.arange(rows))
-    ):
-        raise ValueError('Malformed interval-local row permutation')
-    return value
+    return row_permutation(value, rows, 'Malformed interval-local row permutation')
 
 
 def _unpack(blob, work, *, source_live=0):

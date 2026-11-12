@@ -300,3 +300,65 @@ def finalize(
         audit_seconds=time.monotonic() - start,
     )
     return final, result
+
+
+def encode_public(
+    X,
+    times,
+    triangles,
+    epsilon,
+    *,
+    binary,
+    budget,
+    work,
+    inputs,
+    payload,
+    normal_diagnostics=True,
+    context=None,
+    resolve_binary=None,
+):
+    """Public acceptance shared by author mesh adapters.
+
+    ``inputs`` is the adapter's bounded source validator and ``payload(clock,
+    canonical_faces, payload_work)`` builds its private, unverified packet. The
+    result is returned only after ``finalize`` framed, freshly decoded and
+    audited it against the original positions, clock and face dtype.
+
+    A request-local ``context`` adds its audit counters and execution delta to
+    the metrics. ``resolve_binary`` re-validates the author binary after the
+    payload build and before the fresh decode.
+    """
+    original_faces = capture_faces(
+        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
+    )
+    clock, canonical_faces, *_ = inputs(X, times, original_faces, epsilon, work)
+    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
+    if payload_work < 1 << 20:
+        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
+    before = context.snapshot() if context is not None else None
+    blob, metrics = payload(clock, canonical_faces, payload_work)
+    if resolve_binary is not None:
+        binary, _ = resolve_binary(binary)
+    left, cpu = budget.remaining()
+    blob, metrics = finalize(
+        blob,
+        X,
+        clock,
+        original_faces,
+        epsilon,
+        binary=binary,
+        max_work_bytes=payload_work,
+        wall_seconds=min(left, cpu),
+        normal_diagnostics=normal_diagnostics,
+        metrics=metrics,
+        audit_counter=context.increment if context is not None else None,
+    )
+    budget.remaining()
+    metrics.update(
+        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
+        raw_topology_bytes=int(original_faces.nbytes),
+    )
+    if context is not None:
+        metrics.update(execution_counters=context.delta(before))
+    metrics.update(total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu)
+    return blob, metrics

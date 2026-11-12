@@ -25,6 +25,7 @@ MAX_VERTICES = 8192
 MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
 MAX_FACES = 16384
+from trajectory_common.validation import bounded_int as _integer
 from trajectory_common.mesh_policies import PROFILES, candidate_descriptions
 
 # Public rows stay detached JSON-compatible dictionaries for custom callers.
@@ -53,12 +54,6 @@ class MeshSelectionTimeout(TimeoutError):
     def __init__(self, message, plan):
         super().__init__(message)
         self.plan = plan
-
-
-def _integer(value, low, high, label):
-    if type(value) is not int or not low <= value <= high:
-        raise ValueError(f"{label} must be an integer in [{low},{high}]")
-    return value
 
 
 def _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes):

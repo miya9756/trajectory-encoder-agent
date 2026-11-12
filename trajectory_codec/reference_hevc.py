@@ -14,7 +14,6 @@ The HEVC numerical core remains FFmpeg/libx265. CRF is not a geometry guarantee.
 
 from __future__ import annotations
 
-import hashlib
 import json
 import math
 from pathlib import Path
@@ -24,6 +23,7 @@ import time
 import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _digest
 from . import hevc_pixels
 
 OBSERVED_KIND = 'hevc-observed-field-v1'
@@ -49,16 +49,6 @@ _runtime = ReferenceRuntime(
         little_endian=True,
     )
 )
-
-
-def _digest(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-def _hex(value):
-    return (
-        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
-    )
 
 
 def _wall(value):

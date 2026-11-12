@@ -8,7 +8,6 @@ an import path or executable. The legacy MDZ-only envelope remains separate.
 
 from __future__ import annotations
 
-import hashlib
 import importlib
 import json
 import math
@@ -16,6 +15,7 @@ import time
 import zlib
 
 from trajectory_common.archive_registry import MESH_TOPOLOGY_INNER_KINDS as INNER_KINDS
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 
 KIND = 'mesh-topology-dtype-envelope-v1'
 EXACT_DTYPE_KINDS = ('hevc-mesh-v1', 'hevc-native-mesh-v1')
@@ -28,16 +28,6 @@ LEGACY_INNER_KINDS = (
 )
 MAX_HEADER = 64 << 10
 DEFAULT_WORK_BYTES = 256 << 20
-
-
-def _sha(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-def _hex(value):
-    return (
-        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
-    )
 
 
 def _pairs(pairs):
@@ -425,6 +415,26 @@ def decode_archive(
     combined = dict(decoded_metadata) if isinstance(decoded_metadata, dict) else {}
     combined.update(metadata, archive_bytes=len(blob))
     return MeshRecord(positions, clock, restored, combined)
+
+
+def decode_wrapped(blob, inner_kind, *, binary, max_work_bytes, wall_seconds):
+    """Decode this envelope around one author ``inner_kind``; ``None`` for a bare packet.
+
+    Author adapters call this first, so each public decoder accepts both its
+    native packet and that packet inside the exact-topology transport.
+    """
+    from . import container
+
+    metadata = container.packet_info(blob)['metadata']
+    if isinstance(metadata, dict) and metadata.get('kind') == KIND:
+        return decode_archive(
+            blob,
+            binary=binary,
+            max_work_bytes=max_work_bytes,
+            wall_seconds=wall_seconds,
+            allowed_inner_kinds=(inner_kind,),
+        )
+    return None
 
 
 def decode_mesh(

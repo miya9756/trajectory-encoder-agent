@@ -9,6 +9,8 @@ numerical core. One permutation preserves every original vertex and face ID.
 from __future__ import annotations
 import json, math, time
 from trajectory_codec import reference_mdz as base
+from trajectory_common.reference_transport import row_permutation
+from trajectory_common.validation import hexadecimal as _hex
 
 AUTHOR_COMMIT = base.AUTHOR_COMMIT
 PROFILES = ("morton", "motion")
@@ -18,16 +20,9 @@ KIND = "mdz-ordered-mesh-reference"
 
 
 def _permutation(value, n):
-    import numpy as np
-
-    if (
-        not isinstance(value, np.ndarray)
-        or value.dtype != np.dtype("<i4")
-        or value.shape != (n,)
-        or not np.array_equal(np.sort(value), np.arange(n))
-    ):
-        raise ValueError("Ordered MDZ permutation must name each original vertex exactly once")
-    return value
+    return row_permutation(
+        value, n, "Ordered MDZ permutation must name each original vertex exactly once"
+    )
 
 
 def _unpack(blob, max_work_bytes):
@@ -51,9 +46,7 @@ def _unpack(blob, max_work_bytes):
         or m.get("inner_profile") != "adp-full"
         or m.get("author_commit") != AUTHOR_COMMIT
         or m.get("permutation_direction") != "stored-row-to-original-vertex"
-        or not isinstance(m.get("binary_sha256"), str)
-        or len(m["binary_sha256"]) != 64
-        or any(c not in "0123456789abcdef" for c in m["binary_sha256"])
+        or not _hex(m.get("binary_sha256"))
         or isinstance(m.get("epsilon"), bool)
         or not isinstance(m.get("epsilon"), (int, float))
         or not math.isfinite(m["epsilon"])
@@ -108,17 +101,17 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
-    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    from trajectory_codec import mesh_topology_envelope as topology_transport
 
-    metadata = container.packet_info(blob)['metadata']
-    if isinstance(metadata, dict) and metadata.get('kind') == topology_transport.KIND:
-        return topology_transport.decode_archive(
-            blob,
-            binary=binary,
-            max_work_bytes=max_work_bytes,
-            wall_seconds=wall_seconds,
-            allowed_inner_kinds=('mdz-ordered-mesh-reference',),
-        )
+    wrapped = topology_transport.decode_wrapped(
+        blob,
+        'mdz-ordered-mesh-reference',
+        binary=binary,
+        max_work_bytes=max_work_bytes,
+        wall_seconds=wall_seconds,
+    )
+    if wrapped is not None:
+        return wrapped
     budget = base._Budget(wall_seconds)
     binary, digest = base._binary(binary)
     return _decode(blob, binary, digest, base._work(max_work_bytes), budget)
@@ -258,54 +251,39 @@ def encode_candidate(
     _context=None,
 ):
     """Return only a freshly decoded, original-order source-audited packet."""
+    from trajectory_codec import mesh_identity
     from trajectory_common.reference_encoding import EncodingWork, boolean
 
     boolean(normal_diagnostics, 'normal_diagnostics')
     budget = base._Budget(wall_seconds)
     work = base._work(max_work_bytes)
-    from trajectory_codec import mesh_identity
-
-    original_faces = mesh_identity.capture_faces(
-        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
-    )
-    clock, canonical_faces, *_ = base._inputs(X, times, original_faces, epsilon, work)
-    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
-    if payload_work < 1 << 20:
-        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
     context = _context or EncodingWork((0, 0, 0), 0, work)
-    before = context.snapshot()
-    blob, metrics = _encode_payload(
+
+    def payload(clock, faces, payload_work):
+        return _encode_payload(
+            X,
+            clock,
+            faces,
+            epsilon,
+            binary=binary,
+            profile=profile,
+            author_commit=author_commit,
+            max_work_bytes=payload_work,
+            wall_seconds=budget.remaining()[0],
+            _context=context,
+        )
+
+    return mesh_identity.encode_public(
         X,
-        clock,
-        canonical_faces,
+        times,
+        triangles,
         epsilon,
         binary=binary,
-        profile=profile,
-        author_commit=author_commit,
-        max_work_bytes=payload_work,
-        wall_seconds=budget.remaining()[0],
-        _context=context,
-    )
-    binary, digest = base._binary(binary)
-    left, cpu = budget.remaining()
-    blob, metrics = mesh_identity.finalize(
-        blob,
-        X,
-        clock,
-        original_faces,
-        epsilon,
-        binary=binary,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
+        budget=budget,
+        work=work,
+        inputs=base._inputs,
+        payload=payload,
         normal_diagnostics=normal_diagnostics,
-        metrics=metrics,
-        audit_counter=context.increment,
+        context=context,
+        resolve_binary=base._binary,
     )
-    budget.remaining()
-    metrics.update(
-        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
-        raw_topology_bytes=int(original_faces.nbytes),
-        execution_counters=context.delta(before),
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    return blob, metrics

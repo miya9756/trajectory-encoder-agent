@@ -10,7 +10,6 @@ before numerical imports; the parent owns publication and failure cleanup.
 from __future__ import annotations
 
 import argparse
-import errno
 import hashlib
 import json
 import math

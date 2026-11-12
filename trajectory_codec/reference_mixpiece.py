@@ -7,10 +7,11 @@ and reconstruction. Flat layouts use integer sample indices, not physical time.
 """
 
 from __future__ import annotations
-import hashlib, json, math, struct, tempfile, time
+import json, math, struct, tempfile, time
 from pathlib import Path
-from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
+from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.reference_transport import mesh_identity
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha256_hex
 
 _runtime = ReferenceRuntime(ReferencePolicy('Mix-Piece'))
 _Budget = _runtime.budget
@@ -62,9 +63,7 @@ def _dependencies(binary):
             not isinstance(name, str)
             or Path(name).is_absolute()
             or ".." in Path(name).parts
-            or not isinstance(digest, str)
-            or len(digest) != 64
-            or any(c not in "0123456789abcdef" for c in digest)
+            or not _hex(digest)
         ):
             raise ValueError("Malformed Mix-Piece decoder artifact identity")
         artifact = (parent / name).resolve(strict=True)
@@ -73,7 +72,7 @@ def _dependencies(binary):
         total += artifact.stat().st_size
         if total > 64 << 20:
             raise MemoryError("Mix-Piece decoder artifacts exceed 64 MiB")
-        if hashlib.sha256(artifact.read_bytes()).hexdigest() != digest:
+        if _sha256_hex(artifact.read_bytes()) != digest:
             raise ValueError("Mix-Piece decoder dependency changed")
     return files
 
@@ -150,9 +149,7 @@ def _unpack(blob, max_work_bytes):
         or not isinstance(eps, (int, float))
         or not math.isfinite(eps)
         or eps <= 0
-        or not isinstance(digest, str)
-        or len(digest) != 64
-        or any(c not in "0123456789abcdef" for c in digest)
+        or not _hex(digest)
         or not isinstance(deps, dict)
         or m != _metadata([n, t, 3], m["profile"], eps, digest, deps)
     ):
@@ -205,17 +202,17 @@ def _decode(blob, binary, digest, dependencies, max_work_bytes, budget):
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
-    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    from trajectory_codec import mesh_topology_envelope as topology_transport
 
-    metadata = container.packet_info(blob)['metadata']
-    if isinstance(metadata, dict) and metadata.get('kind') == topology_transport.KIND:
-        return topology_transport.decode_archive(
-            blob,
-            binary=binary,
-            max_work_bytes=max_work_bytes,
-            wall_seconds=wall_seconds,
-            allowed_inner_kinds=('mixpiece-mesh-reference',),
-        )
+    wrapped = topology_transport.decode_wrapped(
+        blob,
+        'mixpiece-mesh-reference',
+        binary=binary,
+        max_work_bytes=max_work_bytes,
+        wall_seconds=wall_seconds,
+    )
+    if wrapped is not None:
+        return wrapped
     budget = _Budget(wall_seconds)
     binary, digest = _binary(binary)
     dependencies = _dependencies(binary)
@@ -235,7 +232,7 @@ def _encode_payload(
     wall_seconds=88,
 ):
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics
+    from trajectory_codec import container
 
     budget = _Budget(wall_seconds)
     max_work_bytes = _budget(max_work_bytes)
@@ -331,43 +328,28 @@ def encode_candidate(
     from trajectory_codec import mesh_identity
 
     budget = _Budget(wall_seconds)
-    work = _budget(max_work_bytes)
-    original_faces = mesh_identity.capture_faces(
-        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
-    )
-    clock, canonical_faces, *_ = _inputs(X, times, original_faces, epsilon, work)
-    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
-    if payload_work < 1 << 20:
-        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
-    left, cpu = budget.remaining()
-    blob, metrics = _encode_payload(
+
+    def payload(clock, faces, work):
+        return _encode_payload(
+            X,
+            clock,
+            faces,
+            epsilon,
+            binary=binary,
+            profile=profile,
+            author_commit=author_commit,
+            max_work_bytes=work,
+            wall_seconds=min(budget.remaining()),
+        )
+
+    return mesh_identity.encode_public(
         X,
-        clock,
-        canonical_faces,
+        times,
+        triangles,
         epsilon,
         binary=binary,
-        profile=profile,
-        author_commit=author_commit,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
+        budget=budget,
+        work=_budget(max_work_bytes),
+        inputs=_inputs,
+        payload=payload,
     )
-    left, cpu = budget.remaining()
-    blob, metrics = mesh_identity.finalize(
-        blob,
-        X,
-        clock,
-        original_faces,
-        epsilon,
-        binary=binary,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
-        normal_diagnostics=True,
-        metrics=metrics,
-    )
-    metrics.update(
-        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
-        raw_topology_bytes=int(original_faces.nbytes),
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    budget.remaining()
-    return blob, metrics

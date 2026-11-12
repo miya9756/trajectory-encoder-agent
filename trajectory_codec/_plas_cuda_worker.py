@@ -8,7 +8,6 @@ discovery. Upstream PLAS remains unmodified and separately installed.
 import hashlib
 import importlib.util
 import json
-import math
 import os
 from pathlib import Path
 import resource

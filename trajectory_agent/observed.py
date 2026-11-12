@@ -19,12 +19,11 @@ import resource
 import time
 from collections.abc import Mapping
 
+from trajectory_common.validation import bounded_int as _integer
 from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
 from trajectory_common.observed_policies import (
-    CANDIDATES,
     PROFILES,
     candidate_description,
-    candidate_descriptions,
 )
 
 DEFAULT_WORK_BYTES = 256 << 20
@@ -72,12 +71,6 @@ class _Source:
     own_workspace_bytes: int
     fingerprint: str
     identity_defaults: dict
-
-
-def _integer(value, low, high, name):
-    if type(value) is not int or not low <= value <= high:
-        raise ValueError(f'{name} must be an integer in [{low},{high}]')
-    return value
 
 
 def _wall(value):

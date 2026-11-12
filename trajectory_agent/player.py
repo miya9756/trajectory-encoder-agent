@@ -23,7 +23,6 @@ import socket
 import struct
 import tempfile
 import threading
-import time
 from urllib.parse import parse_qs, urlsplit
 
 ARCHIVE_MAGIC = b'TRCSTREAM1\n'

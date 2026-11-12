@@ -8,7 +8,7 @@ freshly decoded and audited at every original float32 XYZ sample.
 """
 
 from __future__ import annotations
-import hashlib, json, math, os, resource, subprocess, sys, tempfile, time
+import json, math, sys, tempfile, time
 from pathlib import Path
 
 PROFILES = ("qp10", "qp25", "qp50", "qp75")
@@ -26,6 +26,7 @@ INTEGER_ENCODING = 14
 # Compatibility exports: callers/tests may still patch adapter._run.
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime, sha as _sha
 from trajectory_common.reference_transport import mesh_identity
+from trajectory_common.validation import hexadecimal as _hex
 
 _runtime = ReferenceRuntime(
     ReferencePolicy(
@@ -114,11 +115,7 @@ def _unpack(blob, max_work_bytes):
         raise ValueError('HRTC archived decoder settings differ from fixed profile')
     for key, length in [('binary_sha256', 64), ('author_commit', 40), ('dependency_commit', 40)]:
         value = m.get(key)
-        if (
-            not isinstance(value, str)
-            or len(value) != length
-            or any(c not in '0123456789abcdef' for c in value)
-        ):
+        if not _hex(value, length):
             raise ValueError('Malformed HRTC source or binary identity')
     if set(descriptors) != {'stream', 'times', 'topology'} or descriptors['times'] != (
         (t,),
@@ -175,17 +172,17 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=120):
     """Decode from the complete archived settings and stream, with no source data."""
-    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    from trajectory_codec import mesh_topology_envelope as topology_transport
 
-    metadata = container.packet_info(blob)['metadata']
-    if isinstance(metadata, dict) and metadata.get('kind') == topology_transport.KIND:
-        return topology_transport.decode_archive(
-            blob,
-            binary=binary,
-            max_work_bytes=max_work_bytes,
-            wall_seconds=wall_seconds,
-            allowed_inner_kinds=('hrtc-mesh-reference',),
-        )
+    wrapped = topology_transport.decode_wrapped(
+        blob,
+        'hrtc-mesh-reference',
+        binary=binary,
+        max_work_bytes=max_work_bytes,
+        wall_seconds=wall_seconds,
+    )
+    if wrapped is not None:
+        return wrapped
     budget = _Budget(wall_seconds)
     binary, digest = _binary(binary)
     return _decode(blob, binary, digest, _work(max_work_bytes), budget)
@@ -205,18 +202,14 @@ def _encode_payload(
 ):
     """Run original HRTC numerical core, count complete bytes, freshly audit XYZ."""
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics
+    from trajectory_codec import container
 
     budget = _Budget(wall_seconds)
     work = _work(max_work_bytes)
     clock, faces, bound, own = _inputs(X, times, triangles, epsilon, work)
     epsilon = float(epsilon)
     scalar, settings = _settings(epsilon, profile, bound)
-    if (
-        not isinstance(author_commit, str)
-        or len(author_commit) != 40
-        or any(c not in '0123456789abcdef' for c in author_commit)
-    ):
+    if not _hex(author_commit, 40):
         raise ValueError('Expected pinned 40-hex HRTC author commit')
     binary, digest = _binary(binary)
     metadata = dict(
@@ -327,43 +320,28 @@ def encode_candidate(
     from trajectory_codec import mesh_identity
 
     budget = _Budget(wall_seconds)
-    work = _work(max_work_bytes)
-    original_faces = mesh_identity.capture_faces(
-        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
-    )
-    clock, canonical_faces, *_ = _inputs(X, times, original_faces, epsilon, work)
-    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
-    if payload_work < 1 << 20:
-        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
-    left, cpu = budget.remaining()
-    blob, metrics = _encode_payload(
+
+    def payload(clock, faces, work):
+        return _encode_payload(
+            X,
+            clock,
+            faces,
+            epsilon,
+            binary=binary,
+            profile=profile,
+            author_commit=author_commit,
+            max_work_bytes=work,
+            wall_seconds=min(budget.remaining()),
+        )
+
+    return mesh_identity.encode_public(
         X,
-        clock,
-        canonical_faces,
+        times,
+        triangles,
         epsilon,
         binary=binary,
-        profile=profile,
-        author_commit=author_commit,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
+        budget=budget,
+        work=_work(max_work_bytes),
+        inputs=_inputs,
+        payload=payload,
     )
-    left, cpu = budget.remaining()
-    blob, metrics = mesh_identity.finalize(
-        blob,
-        X,
-        clock,
-        original_faces,
-        epsilon,
-        binary=binary,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
-        normal_diagnostics=True,
-        metrics=metrics,
-    )
-    metrics.update(
-        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
-        raw_topology_bytes=int(original_faces.nbytes),
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    budget.remaining()
-    return blob, metrics

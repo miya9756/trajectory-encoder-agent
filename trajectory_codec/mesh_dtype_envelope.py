@@ -8,11 +8,12 @@ not supported. Decoder binaries remain explicit caller configuration.
 """
 
 from __future__ import annotations
-import hashlib
 import json
 import math
 import time
 import zlib
+
+from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 
 KIND = 'mdz-mesh-dtype-envelope-v1'
 INNER_KINDS = (
@@ -30,16 +31,6 @@ def _work(value):
     if type(value) is not int or not 1 << 20 <= value <= MAX_WORK:
         raise ValueError('Mesh dtype workspace must be 1..256 MiB')
     return value
-
-
-def _sha(value):
-    return hashlib.sha256(value).hexdigest()
-
-
-def _hex(value):
-    return (
-        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
-    )
 
 
 def _pairs(pairs):

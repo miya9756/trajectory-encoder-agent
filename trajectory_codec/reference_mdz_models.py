@@ -11,11 +11,11 @@ decoded and audited against the original float32 mesh.
 
 from __future__ import annotations
 
-import json
 import math
 import time
 
 from trajectory_codec import reference_mdz as mdz
+from trajectory_common.validation import hexadecimal as _hex
 
 # Shared numerical model ownership is independent of the external residual engine.
 from trajectory_codec.motion_model import (
@@ -23,8 +23,6 @@ from trajectory_codec.motion_model import (
     decode_model as _decode_model,
     predict as _predict,
     _compression,
-    _model_metadata,
-    _lowrank_curves,
 )
 
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
@@ -101,9 +99,7 @@ def _unpack(blob, max_work_bytes):
         or not math.isfinite(epsilon)
         or epsilon <= 0
         or epsilon * RESIDUAL_FRACTION <= 0
-        or not isinstance(digest, str)
-        or len(digest) != 64
-        or any(c not in "0123456789abcdef" for c in digest)
+        or not _hex(digest)
         or m != _metadata(shape, m["profile"], epsilon, digest)
     ):
         raise ValueError("Malformed shared-model MDZ method/quality identity")
@@ -172,17 +168,17 @@ def _decode(blob, binary, digest, max_work_bytes, budget, *, source_live_bytes=0
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
-    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    from trajectory_codec import mesh_topology_envelope as topology_transport
 
-    metadata = container.packet_info(blob)['metadata']
-    if isinstance(metadata, dict) and metadata.get('kind') == topology_transport.KIND:
-        return topology_transport.decode_archive(
-            blob,
-            binary=binary,
-            max_work_bytes=max_work_bytes,
-            wall_seconds=wall_seconds,
-            allowed_inner_kinds=('mdz-shared-model-reference',),
-        )
+    wrapped = topology_transport.decode_wrapped(
+        blob,
+        'mdz-shared-model-reference',
+        binary=binary,
+        max_work_bytes=max_work_bytes,
+        wall_seconds=wall_seconds,
+    )
+    if wrapped is not None:
+        return wrapped
     budget = mdz._Budget(wall_seconds)
     binary, digest = mdz._binary(binary)
     return _decode(blob, binary, digest, _work(max_work_bytes), budget)
@@ -363,55 +359,40 @@ def encode_candidate(
     _context=None,
 ):
     """Accept only after fresh complete reconstruction against original XYZ."""
+    from trajectory_codec import mesh_identity
     from trajectory_common.reference_encoding import EncodingWork, boolean
 
     boolean(normal_diagnostics, 'normal_diagnostics')
     budget = mdz._Budget(wall_seconds)
     work = _work(max_work_bytes)
-    from trajectory_codec import mesh_identity
-
-    original_faces = mesh_identity.capture_faces(
-        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
-    )
-    clock, canonical_faces, *_ = mdz._inputs(X, times, original_faces, epsilon, work)
-    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
-    if payload_work < 1 << 20:
-        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
     context = _context or EncodingWork((0, 0, 0), 0, work)
-    before = context.snapshot()
-    blob, metrics = _encode_payload(
+
+    def payload(clock, faces, payload_work):
+        return _encode_payload(
+            X,
+            clock,
+            faces,
+            epsilon,
+            binary=binary,
+            profile=profile,
+            author_commit=author_commit,
+            max_work_bytes=payload_work,
+            wall_seconds=budget.remaining()[0],
+            model_storage=model_storage,
+            _context=context,
+        )
+
+    return mesh_identity.encode_public(
         X,
-        clock,
-        canonical_faces,
+        times,
+        triangles,
         epsilon,
         binary=binary,
-        profile=profile,
-        author_commit=author_commit,
-        max_work_bytes=payload_work,
-        wall_seconds=budget.remaining()[0],
-        model_storage=model_storage,
-        _context=context,
-    )
-    binary, digest = mdz._binary(binary)
-    left, cpu = budget.remaining()
-    blob, metrics = mesh_identity.finalize(
-        blob,
-        X,
-        clock,
-        original_faces,
-        epsilon,
-        binary=binary,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
+        budget=budget,
+        work=work,
+        inputs=mdz._inputs,
+        payload=payload,
         normal_diagnostics=normal_diagnostics,
-        metrics=metrics,
-        audit_counter=context.increment,
+        context=context,
+        resolve_binary=mdz._binary,
     )
-    budget.remaining()
-    metrics.update(
-        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
-        raw_topology_bytes=int(original_faces.nbytes),
-        execution_counters=context.delta(before),
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    return blob, metrics

@@ -9,17 +9,24 @@ import json
 import math
 import time
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.validation import hexadecimal
 
 MAX_STREAM_BYTES = 32 << 20
 _shape = ReferenceRuntime(ReferencePolicy('Reference')).shape
 
 
-def hexadecimal(value, length):
-    return (
-        isinstance(value, str)
-        and len(value) == length
-        and all(c in "0123456789abcdef" for c in value)
-    )
+def row_permutation(value, rows, error):
+    """Require a stored little-endian int32 permutation naming each row exactly once."""
+    import numpy as np
+
+    if (
+        not isinstance(value, np.ndarray)
+        or value.dtype != np.dtype('<i4')
+        or value.shape != (rows,)
+        or not np.array_equal(np.sort(value), np.arange(rows))
+    ):
+        raise ValueError(error)
+    return value
 
 
 def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False, max_faces=16384):

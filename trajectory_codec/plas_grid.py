@@ -21,6 +21,8 @@ import itertools
 import math
 import time
 
+from trajectory_common.validation import bounded_int as _integer
+
 UPSTREAM_URL = 'https://github.com/fraunhoferhhi/PLAS'
 UPSTREAM_COMMIT = '4f1109c94f29a5a6de62bdf8f20cb3ce1ff0e680'
 UPSTREAM_CORE_SHA256 = 'dc9329fe30a09b3caf1b244ab51a87f225b696a46bdbdbc2c675aa111a21fc95'
@@ -34,12 +36,6 @@ RADIUS_UPDATE = 0.95
 IMPROVEMENT_BREAK = 1e-5
 SEED = 741031
 _PERMUTATIONS = tuple(itertools.permutations(range(4)))
-
-
-def _integer(value, lower, upper, name):
-    if type(value) is not int or not lower <= value <= upper:
-        raise ValueError(f'{name} must be an integer in [{lower},{upper}]')
-    return value
 
 
 def workspace_bound(shape, side):

@@ -8,6 +8,8 @@ Every complete archive is replayed and audited at the original float32 samples.
 from __future__ import annotations
 import json, math, time
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.validation import hexadecimal as _hex
+from trajectory_common.reference_transport import row_permutation
 from trajectory_codec import reference_sperr as sperr
 from trajectory_codec import motion_model
 
@@ -63,17 +65,8 @@ def _metadata(shape, epsilon, digest, ordering_profile):
     )
 
 
-def _permutation(a, n):
-    import numpy as np
-
-    if (
-        not isinstance(a, np.ndarray)
-        or a.dtype != np.dtype('<i4')
-        or a.shape != (n,)
-        or not np.array_equal(np.sort(a), np.arange(n))
-    ):
-        raise ValueError('SPERR model permutation must preserve every original vertex')
-    return a
+def _permutation(value, n):
+    return row_permutation(value, n, 'SPERR model permutation must preserve every original vertex')
 
 
 def _unpack(blob, work):
@@ -103,9 +96,7 @@ def _unpack(blob, work):
         or not math.isfinite(eps)
         or eps <= 0
         or eps * RESIDUAL_FRACTION <= 0
-        or not isinstance(digest, str)
-        or len(digest) != 64
-        or any(c not in '0123456789abcdef' for c in digest)
+        or not _hex(digest)
         or m != _metadata(shape, eps, digest, m['ordering_profile'])
     ):
         raise ValueError('Malformed SPERR model identity/quality')
@@ -183,17 +174,17 @@ def _decode(blob, binary, digest, work, budget, source_live_bytes=0):
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
-    from trajectory_codec import container, mesh_topology_envelope as topology_transport
+    from trajectory_codec import mesh_topology_envelope as topology_transport
 
-    metadata = container.packet_info(blob)['metadata']
-    if isinstance(metadata, dict) and metadata.get('kind') == topology_transport.KIND:
-        return topology_transport.decode_archive(
-            blob,
-            binary=binary,
-            max_work_bytes=max_work_bytes,
-            wall_seconds=wall_seconds,
-            allowed_inner_kinds=('sperr-shared-model-reference',),
-        )
+    wrapped = topology_transport.decode_wrapped(
+        blob,
+        'sperr-shared-model-reference',
+        binary=binary,
+        max_work_bytes=max_work_bytes,
+        wall_seconds=wall_seconds,
+    )
+    if wrapped is not None:
+        return wrapped
     budget = _runtime.budget(wall_seconds)
     binary, digest = _runtime.binary(binary)
     return _decode(blob, binary, digest, _work(max_work_bytes), budget)
@@ -213,7 +204,7 @@ def _encode_payload(
     wall_seconds=88,
 ):
     import numpy as np
-    from trajectory_codec import api, container, mesh_metrics, ordering
+    from trajectory_codec import container, ordering
 
     budget = _runtime.budget(wall_seconds)
     work = _work(max_work_bytes)
@@ -336,44 +327,29 @@ def encode_candidate(
     from trajectory_codec import mesh_identity
 
     budget = _runtime.budget(wall_seconds)
-    work = _work(max_work_bytes)
-    original_faces = mesh_identity.capture_faces(
-        triangles, X.shape[0] if getattr(X, 'ndim', 0) == 3 else 0, max_work_bytes=work
-    )
-    clock, canonical_faces, *_ = _runtime.inputs(X, times, original_faces, epsilon, work)
-    payload_work = work - original_faces.nbytes - canonical_faces.nbytes - clock.nbytes
-    if payload_work < 1 << 20:
-        raise MemoryError('Original topology snapshot exhausts public mesh workspace')
-    left, cpu = budget.remaining()
-    blob, metrics = _encode_payload(
+
+    def payload(clock, faces, work):
+        return _encode_payload(
+            X,
+            clock,
+            faces,
+            epsilon,
+            binary=binary,
+            profile=profile,
+            ordering_profile=ordering_profile,
+            author_commit=author_commit,
+            max_work_bytes=work,
+            wall_seconds=min(budget.remaining()),
+        )
+
+    return mesh_identity.encode_public(
         X,
-        clock,
-        canonical_faces,
+        times,
+        triangles,
         epsilon,
         binary=binary,
-        profile=profile,
-        ordering_profile=ordering_profile,
-        author_commit=author_commit,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
+        budget=budget,
+        work=_work(max_work_bytes),
+        inputs=_runtime.inputs,
+        payload=payload,
     )
-    left, cpu = budget.remaining()
-    blob, metrics = mesh_identity.finalize(
-        blob,
-        X,
-        clock,
-        original_faces,
-        epsilon,
-        binary=binary,
-        max_work_bytes=payload_work,
-        wall_seconds=min(left, cpu),
-        normal_diagnostics=True,
-        metrics=metrics,
-    )
-    metrics.update(
-        raw_geometry_bytes=int(X.nbytes + clock.nbytes + original_faces.nbytes),
-        raw_topology_bytes=int(original_faces.nbytes),
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    budget.remaining()
-    return blob, metrics
