@@ -302,6 +302,8 @@ python -m pip install -e .
 python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 \end{Verbatim}
+Installation provides one command, \texttt{\nolinkurl{trajectory}}, and \texttt{\nolinkurl{python -m trajectory_agent}} is the same program. Its subcommands are \texttt{\nolinkurl{capabilities}}, \texttt{\nolinkurl{inspect}}, \texttt{\nolinkurl{select}}, \texttt{\nolinkurl{compress}}, \texttt{\nolinkurl{decode}}, \texttt{\nolinkurl{compact}}, \texttt{\nolinkurl{frame}} and \texttt{\nolinkurl{player}}. \texttt{\nolinkurl{compress}} chooses the workflow from \texttt{\nolinkurl{--scope}} (\texttt{\nolinkurl{trajectory}}, \texttt{\nolinkurl{mesh}}, \texttt{\nolinkurl{mesh-sequence}} or \texttt{\nolinkurl{observed-field}}) or, without it, from the inputs: \texttt{\nolinkurl{--block-frames}} or \texttt{\nolinkurl{--codec}} mean a mesh sequence, \texttt{\nolinkurl{--triangles}} a mesh, identity or author-decoder options an observed field, and anything else a streamed point field. The per-workflow module commands shown below remain available and take the same arguments.
+
 The generic profiles are \texttt{\nolinkurl{quick}}, \texttt{\nolinkurl{balanced}} and \texttt{\nolinkurl{thorough}}; they are finite native policies, not increasing levels of mathematical optimality. Static discovery does not load numerical modules or probe optional binaries. Request a detailed card before loading a narrow experimental or authored workflow.
 
 
@@ -321,7 +323,7 @@ python -m trajectory_agent compress example-data/tracks.npy \
   --epsilon 0.005 --profile balanced -o example.trc \
   --batch-tracks 128 --threads 1 --memory-mib 2048 --work-mib 256 \
   --cpu-seconds 600 --wall-seconds 600 --output-dir runs/compress
-trajectory-codec decode example.trc -o restored.npy \
+trajectory decode example.trc -o restored.npy \
   --threads 1 --memory-mib 2048 --work-mib 256
 \end{Verbatim}
 For selection without full-field compression, use \texttt{\nolinkurl{python -m trajectory_agent select}} with the same positions/time/mask/epsilon. Its usual pilot request is 256 tracks in 128-track tiles, capped at 65,536 track-time slots. Keep \texttt{\nolinkurl{--tile-tracks}} near \texttt{\nolinkurl{--batch-tracks}} where possible. Defaults cap the action at one CPU/thread, 2 GiB process address space, 256 MiB packet work and 600 CPU/wall seconds. Numerical batches are bounded; input-format and workspace preflight can still reject a request.
@@ -373,12 +375,12 @@ python -m trajectory_agent.observed compress tracks.npy \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --objective plain --memory-mib 768 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir observed.run
-trajectory-archive decode observed.run/archive.trc \
+trajectory decode observed.run/archive.trc \
   --decoder mdz=/absolute/path/to/mdz_transport \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --output-dir decoded-observed
 \end{Verbatim}
-\texttt{\nolinkurl{trajectory-field compress}} is the installed equivalent. Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.
+\texttt{\nolinkurl{trajectory compress}} is the installed equivalent (it picks the observed-field workflow from the identity and decoder options, or from \texttt{\nolinkurl{--scope observed-field}}). Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.
 
 Publication creates one fresh directory containing the complete archive, decision and summary only after acceptance and input-identity checks. Decoding uses the registered bounded archive interface. The native streaming file decoder and browser bundle parsers remain separate interfaces.
 
@@ -424,7 +426,7 @@ python -m trajectory_agent.observed compress tracks.npy \
   --plas-python /absolute/path/to/cuda-environment/bin/python \
   --memory-mib 8192 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir video.run
-trajectory-archive decode video.run/archive.trc \
+trajectory decode video.run/archive.trc \
   --decoder hevc=/absolute/path/to/ffmpeg --output-dir decoded-video
 \end{Verbatim}
 Add identity and other optional decoder flags when available. A missing optional engine is recorded; CUDA failure never silently invokes CPU PLAS. The separate \texttt{\nolinkurl{with-video}} profile requests the NumPy/SciPy CPU port and needs no CUDA interpreter. The older native ordering option named \texttt{\nolinkurl{plas}} is a different tile heuristic, not either full-grid implementation.
@@ -441,10 +443,10 @@ The common bounded archive facade reconstructs registered formats without origin
 
 \Needspace{80pt}
 \begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single,framesep=5pt,rulecolor=\color{border}]
-trajectory-archive decode accepted.trc --output-dir decoded-example \
+trajectory decode accepted.trc --output-dir decoded-example \
   --memory-mib 768 --work-mib 256 --disk-mib 128 \
   --cpu-seconds 90 --wall-seconds 90
-trajectory-archive decode hrtc-example.trc --output-dir decoded-hrtc \
+trajectory decode hrtc-example.trc --output-dir decoded-hrtc \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io
 \end{Verbatim}
 \texttt{\nolinkurl{python -m trajectory_agent.archive_cli}} is equivalent. The caller may provide the \texttt{\nolinkurl{mdz}}, \texttt{\nolinkurl{hrtc}}, \texttt{\nolinkurl{pfpl}}, \texttt{\nolinkurl{sperr}}, \texttt{\nolinkurl{mixpiece}} and \texttt{\nolinkurl{hevc}} families once each. The adapter checks executable/dependency identities. Native-only archives need no authored executable. Optional binaries are not bundled simply because their capability cards are listed. The \texttt{\nolinkurl{hevc}} family means a trusted FFmpeg executable; it does not select a GPU decoder.
@@ -460,7 +462,7 @@ record = decode_archive(
     max_work_bytes=256 << 20, wall_seconds=88, threads=1,
 )
 \end{Verbatim}
-The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. In particular, \texttt{\nolinkurl{trajectory-codec decode}} handles a native stream. There is no \texttt{\nolinkurl{python -m trajectory_codec}} entry point to substitute for that command.
+The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. The installed \texttt{\nolinkurl{trajectory decode}} command reads the file magic and sends a native stream, an indexed sequence or a complete archive to its own decoder.
 
 
 \Needspace{89pt}\hypertarget{optional-lossless-compaction}{}
@@ -468,8 +470,8 @@ The in-memory inner record is at most 64 MiB. This route is distinct from native
 
 \Needspace{44pt}
 \begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single,framesep=5pt,rulecolor=\color{border}]
-trajectory-archive compact accepted.trc -o compact.trc
-trajectory-archive decode compact.trc --output-dir decoded-compact
+trajectory compact accepted.trc -o compact.trc
+trajectory decode compact.trc --output-dir decoded-compact
 \end{Verbatim}
 The version-1 \texttt{\nolinkurl{TRCENV01}} envelope preserves every accepted inner byte and checks exact lengths, CRCs, SHA-256 and the bounded Zstd frame. It adds no geometry loss and performs no original-source audit. It always creates an envelope, even when larger. Compare complete input/output lengths. Recursive envelopes, streams and \texttt{\nolinkurl{.mseq}} inputs are excluded. Wrapping a selector's winner does not prove the best compact candidate.
 

@@ -63,7 +63,7 @@ def _decoder(value):
 
 
 def parser():
-    result = argparse.ArgumentParser(description=__doc__)
+    result = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     commands = result.add_subparsers(dest='command', required=True)
     command = commands.add_parser(
         'compress', help='Select and publish a complete bounded observed field'

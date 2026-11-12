@@ -779,7 +779,7 @@ class PlayerHandler(BaseHTTPRequestHandler):
 
 
 def parser():
-    value = argparse.ArgumentParser(description=__doc__)
+    value = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     commands = value.add_subparsers(dest='command', required=True)
     for name in ('serve', 'export'):
         sub = commands.add_parser(name)

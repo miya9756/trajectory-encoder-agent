@@ -12,7 +12,7 @@ from pathlib import Path
 def parser():
     from trajectory_common.capabilities import SCOPES, MATURITIES
 
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     c = sub.add_parser(
         'capabilities', help='Discover static codec contracts without numerical imports'
@@ -406,7 +406,7 @@ def main(argv=None):
                         for k, v in profiles(args.scope).items()
                         if all(m['capability_id'] in {x['id'] for x in cards} for m in v['members'])
                     ],
-                    details_command='trajectory-agent capabilities --describe ID',
+                    details_command='trajectory capabilities --describe ID',
                     meaning='Static declared input compatibility only; dependencies are not probed and runtime validation/audits remain authoritative',
                 )
         except (ValueError, TypeError) as error:
@@ -598,7 +598,7 @@ def main(argv=None):
                 _json(run / 'failure.json', failure)
             except OSError:
                 pass
-        print('trajectory-agent: ' + str(error), file=sys.stderr)
+        print('trajectory: ' + str(error), file=sys.stderr)
         return 2
 
 

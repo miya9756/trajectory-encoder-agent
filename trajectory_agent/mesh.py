@@ -548,7 +548,7 @@ def _load_inputs(paths, budget):
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
     s = sub.add_parser(
         "compress",
@@ -707,7 +707,7 @@ def main(argv=None):
                 _json(run / "failure.json", failure)
             except OSError:
                 pass
-        print("trajectory-mesh: " + str(error), file=sys.stderr)
+        print("trajectory: " + str(error), file=sys.stderr)
         return 2
     finally:
         if alarm_installed:

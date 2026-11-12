@@ -193,6 +193,7 @@ python -m pip install -e .
 python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 </code></pre>
+<p>Installation provides one command, <code>trajectory</code>, and <code>python -m trajectory_agent</code> is the same program. Its subcommands are <code>capabilities</code>, <code>inspect</code>, <code>select</code>, <code>compress</code>, <code>decode</code>, <code>compact</code>, <code>frame</code> and <code>player</code>. <code>compress</code> chooses the workflow from <code>--scope</code> (<code>trajectory</code>, <code>mesh</code>, <code>mesh-sequence</code> or <code>observed-field</code>) or, without it, from the inputs: <code>--block-frames</code> or <code>--codec</code> mean a mesh sequence, <code>--triangles</code> a mesh, identity or author-decoder options an observed field, and anything else a streamed point field. The per-workflow module commands shown below remain available and take the same arguments.</p>
 <p>The generic profiles are <code>quick</code>, <code>balanced</code> and <code>thorough</code>; they are finite native policies, not increasing levels of mathematical optimality. Static discovery does not load numerical modules or probe optional binaries. Request a detailed card before loading a narrow experimental or authored workflow.</p>
 <h3 id="a-complete-small-point-example">A complete small point example</h3>
 <p>The example has moving objects, visibility gaps and nonuniform times. The generator refuses existing outputs. The compressor performs its own selection; an earlier <code>select</code> result is not automatically consumed as an execution plan.</p>
@@ -205,7 +206,7 @@ python -m trajectory_agent compress example-data/tracks.npy \
   --epsilon 0.005 --profile balanced -o example.trc \
   --batch-tracks 128 --threads 1 --memory-mib 2048 --work-mib 256 \
   --cpu-seconds 600 --wall-seconds 600 --output-dir runs/compress
-trajectory-codec decode example.trc -o restored.npy \
+trajectory decode example.trc -o restored.npy \
   --threads 1 --memory-mib 2048 --work-mib 256
 </code></pre>
 <p>For selection without full-field compression, use <code>python -m trajectory_agent select</code> with the same positions/time/mask/epsilon. Its usual pilot request is 256 tracks in 128-track tiles, capped at 65,536 track-time slots. Keep <code>--tile-tracks</code> near <code>--batch-tracks</code> where possible. Defaults cap the action at one CPU/thread, 2 GiB process address space, 256 MiB packet work and 600 CPU/wall seconds. Numerical batches are bounded; input-format and workspace preflight can still reject a request.</p>
@@ -237,12 +238,12 @@ python -m trajectory_agent.observed compress tracks.npy \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --objective plain --memory-mib 768 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir observed.run
-trajectory-archive decode observed.run/archive.trc \
+trajectory decode observed.run/archive.trc \
   --decoder mdz=/absolute/path/to/mdz_transport \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --output-dir decoded-observed
 </code></pre>
-<p><code>trajectory-field compress</code> is the installed equivalent. Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.</p>
+<p><code>trajectory compress</code> is the installed equivalent (it picks the observed-field workflow from the identity and decoder options, or from <code>--scope observed-field</code>). Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.</p>
 <p>Publication creates one fresh directory containing the complete archive, decision and summary only after acceptance and input-identity checks. Decoding uses the registered bounded archive interface. The native streaming file decoder and browser bundle parsers remain separate interfaces.</p>
 <p>The default objective counts each complete plain archive. Explicit <code>--objective compact</code> compares every complete candidate after the same lossless envelope, including all framing. It does not wrap only the plain winner or reuse inner-byte dominance bounds. Stable byte ties keep the earlier configured candidate. Candidate encoding, fresh decoding, full original-source acceptance and the retained incumbent share one workspace and cumulative deadline.</p>
 <p>The portfolio's logical MDZ policy is <code>adp-safe</code>. It selects the existing <code>adp-batch10</code> mode for the whole field when any author-eligible visibility run has 11-18 frames, and otherwise retains <code>adp-full</code>. Exact raw fallback groups are excluded from this decision. Both requested and effective profiles are recorded. This avoids an out-of-range adaptive probe in the pinned author implementation without changing its executable or numerical kernels. Explicit full-mode encoding requests on affected inputs reject before invoking the author program; old recorded archives remain decodable. Spatial archives use an explicit version-2 kind that stores the effective inner profile and policy.</p>
@@ -290,7 +291,7 @@ trajectory-archive decode observed.run/archive.trc \
   --plas-python /absolute/path/to/cuda-environment/bin/python \
   --memory-mib 8192 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir video.run
-trajectory-archive decode video.run/archive.trc \
+trajectory decode video.run/archive.trc \
   --decoder hevc=/absolute/path/to/ffmpeg --output-dir decoded-video
 </code></pre>
 <p>Add identity and other optional decoder flags when available. A missing optional engine is recorded; CUDA failure never silently invokes CPU PLAS. The separate <code>with-video</code> profile requests the NumPy/SciPy CPU port and needs no CUDA interpreter. The older native ordering option named <code>plas</code> is a different tile heuristic, not either full-grid implementation.</p>
@@ -298,10 +299,10 @@ trajectory-archive decode video.run/archive.trc \
 <p>For a complete fully observed fixed-topology mesh, the Python <code>trajectory_codec.video.reference_hevc.encode</code> API accepts <code>triangles=faces</code>, <code>ordering=&quot;plas-cuda&quot;</code> and <code>plas_python=interpreter</code>; omit observed-field IDs and labels. It produces a registered mesh record with exact original topology. Both transports are experimental, bounded complete-field branches, not streaming million-row encoders or browser video players.</p>
 <h2 id="archive-decoding">Recipes: decode, compact and preserve identity</h2>
 <p>The common bounded archive facade reconstructs registered formats without original coordinates. Successful source-free decoding verifies structure and stored identity; it cannot independently certify source distortion. Decoder software is selected through a fixed product whitelist and trusted caller-supplied dependency paths, never through an arbitrary archive-named module or program.</p>
-<pre><code class="language-bash">trajectory-archive decode accepted.trc --output-dir decoded-example \
+<pre><code class="language-bash">trajectory decode accepted.trc --output-dir decoded-example \
   --memory-mib 768 --work-mib 256 --disk-mib 128 \
   --cpu-seconds 90 --wall-seconds 90
-trajectory-archive decode hrtc-example.trc --output-dir decoded-hrtc \
+trajectory decode hrtc-example.trc --output-dir decoded-hrtc \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io
 </code></pre>
 <p><code>python -m trajectory_agent.archive_cli</code> is equivalent. The caller may provide the <code>mdz</code>, <code>hrtc</code>, <code>pfpl</code>, <code>sperr</code>, <code>mixpiece</code> and <code>hevc</code> families once each. The adapter checks executable/dependency identities. Native-only archives need no authored executable. Optional binaries are not bundled simply because their capability cards are listed. The <code>hevc</code> family means a trusted FFmpeg executable; it does not select a GPU decoder.</p>
@@ -312,10 +313,10 @@ record = decode_archive(
     max_work_bytes=256 &lt;&lt; 20, wall_seconds=88, threads=1,
 )
 </code></pre>
-<p>The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. In particular, <code>trajectory-codec decode</code> handles a native stream. There is no <code>python -m trajectory_codec</code> entry point to substitute for that command.</p>
+<p>The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. The installed <code>trajectory decode</code> command reads the file magic and sends a native stream, an indexed sequence or a complete archive to its own decoder.</p>
 <h3 id="optional-lossless-compaction">Optional lossless compaction</h3>
-<pre><code class="language-bash">trajectory-archive compact accepted.trc -o compact.trc
-trajectory-archive decode compact.trc --output-dir decoded-compact
+<pre><code class="language-bash">trajectory compact accepted.trc -o compact.trc
+trajectory decode compact.trc --output-dir decoded-compact
 </code></pre>
 <p>The version-1 <code>TRCENV01</code> envelope preserves every accepted inner byte and checks exact lengths, CRCs, SHA-256 and the bounded Zstd frame. It adds no geometry loss and performs no original-source audit. It always creates an envelope, even when larger. Compare complete input/output lengths. Recursive envelopes, streams and <code>.mseq</code> inputs are excluded. Wrapping a selector's winner does not prove the best compact candidate.</p>
 <p>File actions use fresh supervised workers, one CPU/thread, bounded staging and new-output publication. The default worker address-space cap is 768 MiB, work 256 MiB, disk 256 MiB and CPU/wall 90 seconds. Parent and optional author-child ceilings are separate. Existing outputs and path collisions fail; insufficient resources are recorded rather than silently enlarged.</p>

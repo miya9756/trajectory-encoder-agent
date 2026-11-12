@@ -1,7 +1,7 @@
 """Bounded transactional I/O for the supported in-memory archive decoder.
 
-File streams use ``trajectory-codec decode``; indexed .mseq files use
-``trajectory-mesh-sequence decode``; browser bundles use their web player.
+File streams and indexed .mseq files are decoded by ``trajectory decode``, which
+routes by file magic; browser bundles use their web player.
 This CLI never assumes access to the original source trajectories.
 All numerical work runs in a fresh supervised process with limits installed
 before numerical imports; the parent owns publication and failure cleanup.
@@ -77,7 +77,7 @@ def _decoder(value):
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     commands = p.add_subparsers(dest='command', required=True)
     decode = commands.add_parser('decode', help='Decode one bounded archive to a new directory')
     decode.add_argument('input', type=Path)
@@ -279,12 +279,10 @@ def _worker(request_path):
         )
         if blob.startswith(b'TRCSTREAM1\n'):
             raise ValueError(
-                'File streams use trajectory-codec decode INPUT -o NEW.npy; this command accepts bounded complete archives'
+                'File streams use trajectory decode INPUT -o NEW.npy; this workflow accepts bounded complete archives'
             )
         if blob.startswith(b'MSEQ0001'):
-            raise ValueError(
-                'Indexed mesh sequences use trajectory-mesh-sequence decode INPUT -o NEW.npy'
-            )
+            raise ValueError('Indexed mesh sequences use trajectory decode INPUT -o NEW.npy')
         if blob.startswith((b'TVIEW001', b'BTRJ')):
             raise ValueError('Browser playback bundles use their existing web player')
         wall = request['deadline'] - time.monotonic()

@@ -28,7 +28,7 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
 | `trajectory_agent` | Selection loops, file workflows, CLIs and the local player. |
 | `benchmarks` | One rate-distortion driver: `rd_study` (controller) runs every series through `rd_worker` (one supervised case) and `field_audit`. Also holds the build sources for the pinned author binaries. |
-| `scripts` | Cookbook builder, example data, player and demo builders, the test runner. |
+| `scripts` | Cookbook builder, example data, player and demo builders (including the GrowFields browser bake), the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
 
 ## The router: two static tables
@@ -48,28 +48,44 @@ Native packet methods have one more table, `NATIVE_METHODS` in
 [api.py](trajectory_codec/api.py): method name → backend module and which shared
 budgets its `encode`/`decode` receive.
 
-## The loop: three selectors, one set of rules
+## The loop: one search, three scopes
 
-Each selector measures an ordered finite candidate list. The shared rules are in
-[candidate_search.py](trajectory_agent/candidate_search.py): a failed candidate is
-recorded and never wins, byte ties keep the earlier candidate, failures and
-timeouts carry the plan as evidence, and the source must not change mid-search.
+[candidate_search.py](trajectory_agent/candidate_search.py) `search` is the only
+selection loop. It measures an ordered finite candidate list and keeps the
+smallest passing complete result. Its rules hold for every scope: any exception
+fails only that candidate, a failed candidate is recorded and never wins, byte
+ties keep the earlier candidate, a timeout ends the search only when there is no
+deadline or the deadline has passed, and the rows measured so far always travel
+with a failure as evidence.
 
-| Scope | Selector | Input | Returns |
+[candidates.py](trajectory_agent/candidates.py) `encode(row, field, epsilon, ...)`
+is the only place a catalogue row meets an encoder; `unavailable` says why a row
+cannot run (missing binary, wrong dtype) without running it.
+
+Each scope supplies only how one candidate is measured and how its plan is
+written:
+
+| Scope | Selector | Measures | Returns |
 | --- | --- | --- | --- |
-| `trajectory` (points, streaming) | [selection.py](trajectory_agent/selection.py) `select_encoder` | sampled pilot tiles | a plan; [cli.py](trajectory_agent/cli.py) then streams and audits every batch |
+| `trajectory` (points, streaming) | [selection.py](trajectory_agent/selection.py) `select_encoder` | sampled pilot tiles | a plan; [cli.py](trajectory_agent/cli.py) then streams and audits every batch with the same `audit_packet` check |
 | `mesh` (fully visible, fixed topology) | [mesh.py](trajectory_agent/mesh.py) `select_mesh_encoder` | the complete mesh | archive bytes and plan |
 | `observed-field` (births, retirement, gaps) | [observed.py](trajectory_agent/observed.py) `select_field_encoder` | the complete field | archive bytes and plan |
-| `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks | indexed sequence file |
+| `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
 
-The three plans are different saved formats and are not interchangeable. All
-decoding goes through [archive.py](trajectory_agent/archive.py) `decode_archive`.
+The mesh and observed-field selectors charge the retained incumbent to the
+workspace and freshly decode and audit the winner once more before returning it.
+The three plans are different saved formats and are not interchangeable.
+
+Complete archives decode through [archive.py](trajectory_agent/archive.py)
+`decode_archive`. Three paths have their own readers because their files are not
+single archives: native file streams (`trajectory_codec/cli.py`), indexed mesh
+sequences (`trajectory_codec/mesh/mesh_sequence.py`) and the local player.
 
 ## `trajectory_codec` layout
 
 | Location | Contents | Public shape |
 | --- | --- | --- |
-| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
+| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets and the one header parser: `frame`, `parse`, `describe`, `layout`), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
 | `native/` | Predictive, temporal polynomial, transform, spatial and grouped backends, plus their shared kernels | `encode(X, times, valid, epsilon, method=..., **options) -> (arrays, details)`, `decode(arrays, details, times, valid) -> positions`; called only through `api` |
 | `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
@@ -99,8 +115,9 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card |
 | Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
 | Change which candidates a profile tries | `trajectory_common/catalogue.py` |
-| Change selection behaviour | the scope's selector above; shared rules in `candidate_search.py` |
-| Change a CLI | `trajectory_agent/cli.py`, `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `archive_cli.py` (entry points in `pyproject.toml`) |
+| Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |
+| Change how a candidate is encoded | `trajectory_agent/candidates.py` |
+| Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
 
 ## What not to read by default
 

@@ -134,10 +134,9 @@ def block_codec(codec, *, binary=None):
                     max_work_bytes=max_work_bytes,
                     wall_seconds=wall_seconds,
                 )
-            method = 'greedy-mixed' if codec == 'temporal' else codec
-            options = {'storage_layout': 'auto-bitplanes'} if codec == 'temporal' else {}
+            # ``codec`` is a mesh catalogue label, so it carries its catalogue options.
             return mesh.encode_candidate(
-                X, times, faces, epsilon, method, options, max_work_bytes=max_work_bytes
+                X, times, faces, epsilon, codec, max_work_bytes=max_work_bytes
             )
         if codec == 'mdz-selector':
             from trajectory_codec.author import reference_mdz_pipeline as mdz_pipeline
@@ -492,7 +491,7 @@ def decode_file(
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     for name in ('compress', 'inspect', 'frame', 'decode'):
         s = sub.add_parser(name)
