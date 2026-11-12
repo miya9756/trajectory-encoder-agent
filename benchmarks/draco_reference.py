@@ -13,9 +13,10 @@ from pathlib import Path
 import struct
 import tempfile
 import time
+from trajectory_common.reference_encoding import EncodingWork, accept
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.reference_transport import (
-    finish_mesh_reference as _finish,
+    pack_mesh_reference as _pack,
     mesh_identity,
     hexadecimal,
 )
@@ -286,7 +287,7 @@ def encode_candidate(
         topology='lossless-original-vertex-indices',
         external_decoder_required=True,
     )
-    blob, metrics = _finish(
+    blob, metrics = _pack(
         X,
         clock,
         faces,
@@ -295,12 +296,23 @@ def encode_candidate(
         len(payload),
         own,
         started,
-        binary,
         digest,
         max_work_bytes,
         budget,
-        _decode,
     )
+    metrics = accept(
+        X,
+        clock,
+        faces,
+        epsilon,
+        blob,
+        metrics,
+        lambda packet: _decode(packet, binary, digest, max_work_bytes, budget),
+        max_work_bytes=max_work_bytes,
+        budget=budget,
+        context=EncodingWork((0, 0, 0), 0, max_work_bytes),
+    )
+    metrics.update(total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu)
     metrics.update(
         scalar_error_scope='Draco float32 quantization ladder plus mandatory fresh maximum Euclidean audits',
         prediction_context='independent complete meshes; deterministic Edgebreaker or isolated-vertex sequential mode; original IDs and connectivity repeated per frame',
