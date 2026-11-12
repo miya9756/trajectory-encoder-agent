@@ -9,9 +9,9 @@ from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
 MODULES = {
-    'pfpl': 'benchmarks.pfpl_reference',
-    'sperr': 'benchmarks.sperr_reference',
-    'mixpiece': 'benchmarks.mixpiece_reference',
+    'pfpl': 'trajectory_codec.author.reference_pfpl',
+    'sperr': 'trajectory_codec.author.reference_sperr',
+    'mixpiece': 'trajectory_codec.author.reference_mixpiece',
 }
 LIMITS = dict(
     runtime.REFERENCE_LIMITS,

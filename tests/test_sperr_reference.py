@@ -5,7 +5,7 @@ import math, struct, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import numpy as np
-from benchmarks import sperr_reference as codec
+from trajectory_codec.author import reference_sperr as codec
 from trajectory_codec import container
 
 

@@ -69,9 +69,9 @@ Think of the product as three layers. A numerical backend fits or predicts value
 | `trajectory_codec` | The shared packet API and container, plus four family subpackages: `native` representations, `mesh` archives and identity transports, `author` adapters and compositions, and `video` grid codecs. Source-free reconstruction. |
 | `trajectory_agent` | Inspect/select/compress workflows, supervised CLIs, archive facade, streaming and sequence application. |
 | `trajectory_common` | Static capabilities, fixed decoder route registry, observation/result contracts and bounded runtime helpers. |
-| `benchmarks` | Study plans, measurement boundaries, historical compatibility names and evidence generation. |
+| `benchmarks` | Study plans, measurement boundaries and evidence generation. |
 
-Author implementations and their product adapters live under `trajectory_codec.author.reference_*`; the PLAS and HEVC codecs live under `trajectory_codec.video`. Historical `benchmarks.*` adapter imports are module-identity compatibility aliases; they are not another numerical implementation. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
+Author implementations and their product adapters live under `trajectory_codec.author.reference_*`; the PLAS and HEVC codecs live under `trajectory_codec.video`. Benchmarks import these product modules directly; there is no second implementation or alias. The author numerical core remains credited to its authors. The external transport drivers and build pins remain explicit dependencies.
 
 The current [architecture figure](assets/architecture-overview.svg) shows the encoding and source-free decoding paths. Shared metadata now has one owner for mesh policies, recursive bounded source inventories, immutable study bindings and race-safe disk accounting. Adding a module or moving a helper into a subpackage changes the measured source identity without exhausting the former 66-file mesh limit. Discovery still imports no numerical backend.
 
@@ -719,7 +719,7 @@ This is an interface sketch, not executable plugin registration. Put the module 
 
 ### Add an archive or authored adapter
 
-Put the product implementation in `trajectory_codec`, keeping the author core/pin/driver and transport ownership explicit. Reuse `trajectory_common.reference_runtime` for bounded trusted execution and shared transport helpers for integrity/acceptance. Preserve an engine's narrower dtype, sample and deadline limits. The benchmark package owns measured plans and historical aliases, not another production implementation.
+Put the product implementation in `trajectory_codec`, keeping the author core/pin/driver and transport ownership explicit. Reuse `trajectory_common.reference_runtime` for bounded trusted execution and shared transport helpers for integrity/acceptance. Preserve an engine's narrower dtype, sample and deadline limits. The benchmark package owns measured plans, not another production implementation.
 
 Add a fixed `DecoderRoute` descriptor in `trajectory_common.archive_registry` only after its decoder is valid. The registry's `decoder_route(metadata, scope=...)` recognizes the archive, MDZ-portfolio and mesh-sequence-block scopes. It is stdlib-only and reuses one explicit whitelist; it does not dynamically register arbitrary modules. Capability descriptions in `trajectory_common.capabilities` advertise compatibility and maturity separately. A card does not make a route executable.
 

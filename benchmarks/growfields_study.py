@@ -35,7 +35,7 @@ def definitions():
     for name in ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece'):
         old = unified.definitions()[name]
         result[name] = dict(
-            module='benchmarks.observed_reference', author=name, profile=old['profile']
+            module='trajectory_codec.author.reference_observed', author=name, profile=old['profile']
         )
     return result
 

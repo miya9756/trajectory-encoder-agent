@@ -261,7 +261,11 @@ raise SystemExit(main(sys.argv[1:]))
         import importlib
 
         for name in ('mdz', 'hrtc', 'hpez', 'pfpl', 'sperr', 'mixpiece', 'draco'):
-            module = importlib.import_module('benchmarks.' + name + '_reference')
+            module = importlib.import_module(
+                ('benchmarks.' + name + '_reference')
+                if name in ('hpez', 'draco')
+                else 'trajectory_codec.author.reference_' + name
+            )
             card = c.describe_capability('reference/' + name)
             self.assertEqual(card['author_commit'], module.AUTHOR_COMMIT)
             self.assertEqual(

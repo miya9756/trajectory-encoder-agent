@@ -22,10 +22,6 @@ def _metadata(blob):
     return metadata
 
 
-def _kind(blob):
-    return _metadata(blob)['kind']
-
-
 def decode_archive(blob, *, binary, max_work_bytes=256 << 20, wall_seconds=88):
     """Dispatch only native witnesses and the four complete MDZ mesh modes."""
     from trajectory_codec.mesh import mesh_archive, mesh_topology_envelope

@@ -14,11 +14,11 @@ import weakref
 from unittest.mock import patch
 
 import numpy as np
-from benchmarks import mdz_reference as mdz
-from benchmarks import mdz_models as model
-from benchmarks import mdz_ordered as ordered
-from benchmarks import mdz_ordered_models as combined
-from benchmarks import mdz_pipeline as pipeline
+from trajectory_codec.author import reference_mdz as mdz
+from trajectory_codec.author import reference_mdz_models as model
+from trajectory_codec.author import reference_mdz_ordered as ordered
+from trajectory_codec.author import reference_mdz_ordered_models as combined
+from trajectory_codec.author import reference_mdz_pipeline as pipeline
 from tests.test_mdz_models import fixture
 from tests.test_mdz_reference import TransparentAuthor
 from trajectory_codec import api

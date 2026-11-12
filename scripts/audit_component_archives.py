@@ -287,7 +287,10 @@ def worker(request_path):
             old = mesh_archive.unpack_mesh(old_blob, max_work_bytes=WORK_BYTES, threads=1)
             new = mesh_archive.unpack_mesh(new_blob, max_work_bytes=WORK_BYTES, threads=1)
         else:
-            from benchmarks import mdz_models, mdz_ordered_models
+            from trajectory_codec.author import (
+                reference_mdz_models as mdz_models,
+                reference_mdz_ordered_models as mdz_ordered_models,
+            )
 
             module = mdz_models if pair['family'] == 'lattice' else mdz_ordered_models
 

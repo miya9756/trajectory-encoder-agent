@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
-from benchmarks import mdz_pipeline as pipeline
+from trajectory_codec.author import reference_mdz_pipeline as pipeline
 
 
 class PortfolioContracts(unittest.TestCase):

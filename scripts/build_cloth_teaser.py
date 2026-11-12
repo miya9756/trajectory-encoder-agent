@@ -185,7 +185,7 @@ def worker(request_path):
     os.environ["NUMBA_CACHE_DIR"] = str(Path(q["cache"]) / "numba-cache")
     sys.path.insert(0, q["root"])
     import numpy as np
-    from benchmarks import mdz_pipeline
+    from trajectory_codec.author import reference_mdz_pipeline as mdz_pipeline
     from trajectory_codec import api
     from trajectory_codec.mesh import mesh_metrics
 
@@ -253,10 +253,10 @@ def worker(request_path):
         faces=np.asarray(faces, dtype="<u4"),
     )
     module_paths = [
-        "benchmarks/mdz_pipeline.py",
-        "benchmarks/mdz_ordered_models.py",
-        "benchmarks/mdz_models.py",
-        "benchmarks/mdz_reference.py",
+        "trajectory_codec/author/reference_mdz_pipeline.py",
+        "trajectory_codec/author/reference_mdz_ordered_models.py",
+        "trajectory_codec/author/reference_mdz_models.py",
+        "trajectory_codec/author/reference_mdz.py",
         "benchmarks/hpez_reference.py",
         "trajectory_codec/api.py",
     ]

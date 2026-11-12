@@ -15,7 +15,7 @@ from unittest import mock
 
 import numpy as np
 
-from benchmarks import mdz_models as ref
+from trajectory_codec.author import reference_mdz_models as ref
 from trajectory_codec import api, container
 from trajectory_codec.mesh.mesh_archive import MeshRecord
 

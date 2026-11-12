@@ -66,8 +66,8 @@ def fixture():
     for method in report.METHODS[2:4]:
         methods[method]['options'].update(k_paths=8, max_sample_evaluations=2_000_000_000)
     methods.update(
-        mdz=dict(module='benchmarks.mdz_reference'),
-        **{'selector-four': dict(module='benchmarks.mdz_pipeline')},
+        mdz=dict(module='trajectory_codec.author.reference_mdz'),
+        **{'selector-four': dict(module='trajectory_codec.author.reference_mdz_pipeline')},
     )
     limits = dict(
         one_cpu=True,

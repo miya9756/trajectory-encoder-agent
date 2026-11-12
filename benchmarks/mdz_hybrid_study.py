@@ -12,7 +12,10 @@ from trajectory_common import experiment_runtime as runtime
 from trajectory_common.contracts import MESH_CONTRACT
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULES = {"model": "benchmarks.mdz_models", "ordering": "benchmarks.mdz_ordered"}
+MODULES = {
+    "model": "trajectory_codec.author.reference_mdz_models",
+    "ordering": "trajectory_codec.author.reference_mdz_ordered",
+}
 PROFILES = {
     "model": ("translation", "affine", "lattice", "lowrank4"),
     "ordering": ("morton", "motion"),
@@ -32,10 +35,10 @@ def limits(worker=False):
 def source_hashes():
     result = base.source_hashes()
     for name in (
-        "benchmarks/mdz_models.py",
-        "benchmarks/mdz_ordered.py",
+        "trajectory_codec/author/reference_mdz_models.py",
+        "trajectory_codec/author/reference_mdz_ordered.py",
         "benchmarks/mdz_hybrid_study.py",
-        "benchmarks/mdz_pipeline.py",
+        "trajectory_codec/author/reference_mdz_pipeline.py",
     ):
         result[name] = base.sha(ROOT / name)
     return result
@@ -160,7 +163,7 @@ def run(args):
         raise ValueError("Output must be new or empty")
     out.mkdir(parents=True, exist_ok=True)
     from benchmarks.cloth_mesh import _prepared_record, validate_manifest
-    from benchmarks.mdz_reference import AUTHOR_COMMIT
+    from trajectory_codec.author.reference_mdz import AUTHOR_COMMIT
 
     data = json.loads(args.data_manifest.read_text())
     validate_manifest(data)

@@ -123,23 +123,6 @@ def align_motion(motion, seed, valid):
     )
 
 
-def filled_displacements(X, valid, seed=None):
-    """Finite auxiliary predictor curves, not reconstructed invisible samples."""
-    seed = seeds(X, valid) if seed is None else seed
-    result = np.zeros(X.shape, np.float64)
-    for row in range(len(X)):
-        indices = np.flatnonzero(valid[row])
-        if not len(indices):
-            continue
-        for axis in range(X.shape[2]):
-            result[row, :, axis] = np.interp(
-                np.arange(X.shape[1]),
-                indices,
-                X[row, indices, axis].astype(np.float64) - seed[row, axis],
-            )
-    return result
-
-
 def score(arrays, details):
     """Actual level-3 compressed component proxy; common outer mask/time omitted."""
     return len(container.pack(arrays, details, compression='zstd', level=3))

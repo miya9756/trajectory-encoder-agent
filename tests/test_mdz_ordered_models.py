@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
-from benchmarks import mdz_ordered_models as ref
+from trajectory_codec.author import reference_mdz_ordered_models as ref
 from tests.test_mdz_models import fixture, TransparentMdz
 from trajectory_codec import api, container
 from trajectory_codec.native import ordering

@@ -29,21 +29,13 @@ MODULES = {
 
 
 class ReferenceOwnershipContracts(unittest.TestCase):
-    def test_legacy_imports_are_the_same_module_including_private_patch_points(self):
+    def test_each_adapter_has_one_product_module_and_no_benchmark_alias(self):
         for old, new in MODULES.items():
-            with self.subTest(module=old):
-                legacy = importlib.import_module('benchmarks.' + old)
+            with self.subTest(module=new):
                 product = importlib.import_module('trajectory_codec.author.' + new)
-                self.assertIs(legacy, product)
-                self.assertIs(legacy.encode_candidate, product.encode_candidate)
-                self.assertIs(legacy.decode_archive, product.decode_archive)
-        # Compatibility must preserve monkeypatch identity, not just copy
-        # public callables whose globals still live in another implementation.
-        legacy = importlib.import_module('benchmarks.mdz_reference')
-        product = importlib.import_module('trajectory_codec.author.reference_mdz')
-        marker = object()
-        with patch.object(legacy, '_run', marker):
-            self.assertIs(product._run, marker)
+                self.assertTrue(callable(product.encode_candidate))
+                self.assertTrue(callable(product.decode_archive))
+                self.assertFalse((ROOT / 'benchmarks' / (old + '.py')).exists())
 
     def test_product_reference_imports_need_no_benchmark_package(self):
         code = 'import importlib,sys,json\n'

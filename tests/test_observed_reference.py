@@ -11,7 +11,7 @@ from unittest import mock
 
 import numpy as np
 
-from benchmarks import observed_reference as codec
+from trajectory_codec.author import reference_observed as codec
 from trajectory_codec import container
 
 
@@ -84,7 +84,8 @@ class ObservedReferenceContracts(unittest.TestCase):
             mdz='adp-batch10', hrtc='qp10', pfpl='abs-serial', sperr='planes-tn', mixpiece='flat-nt'
         )
         with mock.patch.object(codec, '_run', side_effect=self.fake_run), mock.patch(
-            'benchmarks.mixpiece_reference._dependencies', return_value={'driver.jar': 'a' * 64}
+            'trajectory_codec.author.reference_mixpiece._dependencies',
+            return_value={'driver.jar': 'a' * 64},
         ):
             return codec.encode_candidate(
                 self.X,
@@ -113,7 +114,7 @@ class ObservedReferenceContracts(unittest.TestCase):
                 self.assertGreater(len(blob), metrics['author_stream_bytes'])
                 self.assertTrue(self.commands)
                 with mock.patch.object(codec, '_run', side_effect=self.fake_run), mock.patch(
-                    'benchmarks.mixpiece_reference._dependencies',
+                    'trajectory_codec.author.reference_mixpiece._dependencies',
                     return_value={'driver.jar': 'a' * 64},
                 ):
                     restored = codec.decode_archive(blob, binary=self.binary)

@@ -6,7 +6,7 @@ from unittest.mock import patch
 import numpy as np
 from trajectory_agent import selection, mesh
 from trajectory_common import capabilities
-from benchmarks import mdz_pipeline
+from trajectory_codec.author import reference_mdz_pipeline as mdz_pipeline
 
 
 class ComponentPolicyTests(unittest.TestCase):

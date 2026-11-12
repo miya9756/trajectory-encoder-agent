@@ -20,10 +20,10 @@ LIMITS = dict(runtime.REFERENCE_LIMITS)
 def source_hashes():
     result = base.source_hashes()
     for name in (
-        "benchmarks/mdz_models.py",
-        "benchmarks/mdz_ordered.py",
-        "benchmarks/mdz_pipeline.py",
-        "benchmarks/mdz_ordered_models.py",
+        "trajectory_codec/author/reference_mdz_models.py",
+        "trajectory_codec/author/reference_mdz_ordered.py",
+        "trajectory_codec/author/reference_mdz_pipeline.py",
+        "trajectory_codec/author/reference_mdz_ordered_models.py",
         "benchmarks/mdz_combined_study.py",
     ):
         result[name] = base.sha(ROOT / name)
@@ -33,7 +33,7 @@ def source_hashes():
 def worker(path):
     runtime.install_limits(True, limits=LIMITS)
     from benchmarks.cloth_mesh import _prepared_record
-    from benchmarks import mdz_ordered_models as codec
+    from trajectory_codec.author import reference_mdz_ordered_models as codec
     import numpy as np
 
     q = json.loads(path.read_text())
@@ -120,7 +120,10 @@ def run(args):
         raise ValueError("Output must be new or empty")
     out.mkdir(parents=True, exist_ok=True)
     from benchmarks.cloth_mesh import _prepared_record, validate_manifest
-    from benchmarks import mdz_reference, mdz_ordered_models
+    from trajectory_codec.author import (
+        reference_mdz as mdz_reference,
+        reference_mdz_ordered_models as mdz_ordered_models,
+    )
 
     data = json.loads(args.data_manifest.read_text())
     validate_manifest(data)
@@ -156,9 +159,9 @@ def run(args):
     # Only orchestration and the new combined mode change. The numerical
     # standalone MDZ/model/ordering adapters must match the earlier study.
     for name in (
-        "benchmarks/mdz_reference.py",
-        "benchmarks/mdz_models.py",
-        "benchmarks/mdz_ordered.py",
+        "trajectory_codec/author/reference_mdz.py",
+        "trajectory_codec/author/reference_mdz_models.py",
+        "trajectory_codec/author/reference_mdz_ordered.py",
     ):
         if base.sha(ROOT / name) != previous["protocol"]["source_sha256"][name]:
             raise ValueError("Earlier algorithm source changed")
@@ -197,7 +200,7 @@ def run(args):
         author_manifest_sha256=base.sha(args.mdz_author),
         **entry,
         profiles={METHOD: [PROFILE]},
-        modules={METHOD: "benchmarks.mdz_ordered_models"},
+        modules={METHOD: "trajectory_codec.author.reference_mdz_ordered_models"},
         inner_mdz_profile="adp-full",
         calibration_epsilon_ratio=0.0005,
         evaluation_epsilon_ratios=list(base.RATIOS),

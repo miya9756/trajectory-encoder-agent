@@ -44,12 +44,22 @@ LIMITS = dict(
 
 def definitions():
     return {
-        'mdz': dict(module='benchmarks.mdz_reference', author='mdz', profile='adp-full'),
-        'hrtc': dict(module='benchmarks.hrtc_reference', author='hrtc', profile='qp25'),
-        'pfpl': dict(module='benchmarks.pfpl_reference', author='pfpl', profile='abs-serial'),
-        'sperr': dict(module='benchmarks.sperr_reference', author='sperr', profile='planes-tn'),
+        'mdz': dict(
+            module='trajectory_codec.author.reference_mdz', author='mdz', profile='adp-full'
+        ),
+        'hrtc': dict(
+            module='trajectory_codec.author.reference_hrtc', author='hrtc', profile='qp25'
+        ),
+        'pfpl': dict(
+            module='trajectory_codec.author.reference_pfpl', author='pfpl', profile='abs-serial'
+        ),
+        'sperr': dict(
+            module='trajectory_codec.author.reference_sperr', author='sperr', profile='planes-tn'
+        ),
         'mixpiece': dict(
-            module='benchmarks.mixpiece_reference', author='mixpiece', profile='flat-nt'
+            module='trajectory_codec.author.reference_mixpiece',
+            author='mixpiece',
+            profile='flat-nt',
         ),
         'native-auto': dict(
             module='trajectory_agent.mesh',
@@ -62,26 +72,28 @@ def definitions():
             options=dict(storage_layout='auto-bitplanes'),
         ),
         'mdz-lattice': dict(
-            module='benchmarks.mdz_models',
+            module='trajectory_codec.author.reference_mdz_models',
             author='mdz',
             profile='lattice',
             options=dict(model_storage='auto-bitplanes'),
         ),
-        'mdz-morton': dict(module='benchmarks.mdz_ordered', author='mdz', profile='morton'),
+        'mdz-morton': dict(
+            module='trajectory_codec.author.reference_mdz_ordered', author='mdz', profile='morton'
+        ),
         'mdz-combined': dict(
-            module='benchmarks.mdz_ordered_models',
+            module='trajectory_codec.author.reference_mdz_ordered_models',
             author='mdz',
             profile='morton-lattice',
             options=dict(model_storage='auto-bitplanes'),
         ),
         'sperr-lattice': dict(
-            module='benchmarks.sperr_models',
+            module='trajectory_codec.author.reference_sperr_models',
             author='sperr',
             profile='lattice',
             options=dict(ordering_profile='morton'),
         ),
         'selector-four': dict(
-            module='benchmarks.mdz_pipeline',
+            module='trajectory_codec.author.reference_mdz_pipeline',
             author='mdz',
             profile='four-members',
             options=dict(
@@ -197,7 +209,7 @@ def encode_call(definition, authors, x, clock, faces, epsilon):
         )
     author = _author(definition, authors)
     common = dict(binary=author['binary'], max_work_bytes=work, wall_seconds=86)
-    if definition['module'] == 'benchmarks.mdz_pipeline':
+    if definition['module'] == 'trajectory_codec.author.reference_mdz_pipeline':
         return module.encode_candidate(x, clock, faces, epsilon, **common, **options)
     return module.encode_candidate(
         x,

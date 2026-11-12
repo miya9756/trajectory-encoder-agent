@@ -299,9 +299,9 @@ def build(args):
         ):
             raise ValueError("Prior resource study uses different data/profile family")
         for name in (
-            "benchmarks/mdz_reference.py",
-            "benchmarks/mdz_ordered.py",
-            "benchmarks/mdz_models.py",
+            "trajectory_codec/author/reference_mdz.py",
+            "trajectory_codec/author/reference_mdz_ordered.py",
+            "trajectory_codec/author/reference_mdz_models.py",
         ):
             if prior["protocol"]["source_sha256"][name] != protocol["source_sha256"][name]:
                 raise ValueError("Prior/current numerical adapter changed")

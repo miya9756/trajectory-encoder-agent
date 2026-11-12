@@ -4,7 +4,7 @@ import hashlib, json, math, struct, tempfile, unittest
 from pathlib import Path
 from unittest.mock import patch
 import numpy as np
-from benchmarks import mixpiece_reference as ref
+from trajectory_codec.author import reference_mixpiece as ref
 from tests.test_mdz_reference import fixture
 from trajectory_codec import container
 from trajectory_codec.mesh.mesh_archive import MeshRecord

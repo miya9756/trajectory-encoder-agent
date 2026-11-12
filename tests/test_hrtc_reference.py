@@ -5,7 +5,7 @@ import math, tempfile, unittest
 from pathlib import Path
 from unittest import mock
 import numpy as np
-from benchmarks import hrtc_reference as hrtc
+from trajectory_codec.author import reference_hrtc as hrtc
 from trajectory_codec import container
 
 

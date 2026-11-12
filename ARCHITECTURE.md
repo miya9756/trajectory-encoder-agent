@@ -27,7 +27,7 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | `trajectory_common` | Static tables and shared runtime. No numerical imports at module import time. |
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
 | `trajectory_agent` | Selection loops, file workflows, CLIs and the local player. |
-| `benchmarks` | Study runners and evidence generation. `benchmarks/*_reference.py` are identity aliases of the product adapters, kept for recorded studies. |
+| `benchmarks` | Study runners and evidence generation. The remaining `benchmarks/*_reference.py` (HPEZ, Draco, BBSolver, SplineOP) are benchmark-only adapters. |
 | `scripts` | Report and figure builders, example data, the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
 

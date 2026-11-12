@@ -151,7 +151,8 @@ def build(args):
         raise ValueError("Authored reference source/binary changed")
     if (
         protocol["profiles"] != {"combined": ["morton-lattice"]}
-        or protocol["modules"] != {"combined": "benchmarks.mdz_ordered_models"}
+        or protocol["modules"]
+        != {"combined": "trajectory_codec.author.reference_mdz_ordered_models"}
         or hybrids["selections"]["model"].get("profile") != "lattice"
         or hybrids["selections"]["ordering"].get("profile") != "morton"
     ):
@@ -163,9 +164,9 @@ def build(args):
     ):
         raise ValueError("MDZ author engine identity differs across studies")
     for name in (
-        "benchmarks/mdz_reference.py",
-        "benchmarks/mdz_models.py",
-        "benchmarks/mdz_ordered.py",
+        "trajectory_codec/author/reference_mdz.py",
+        "trajectory_codec/author/reference_mdz_models.py",
+        "trajectory_codec/author/reference_mdz_ordered.py",
     ):
         if protocol["source_sha256"][name] != hp["source_sha256"][name]:
             raise ValueError("Earlier numerical adapter changed")

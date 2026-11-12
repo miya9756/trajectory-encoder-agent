@@ -395,9 +395,9 @@ class ComponentStudyContracts(unittest.TestCase):
                 ) as importer:
                     self.assertEqual(study.worker(request_path), 0)
                 importer.assert_called_once_with(
-                    'benchmarks.mdz_models'
+                    'trajectory_codec.author.reference_mdz_models'
                     if method.startswith('mdz-')
-                    else 'benchmarks.mdz_ordered_models'
+                    else 'trajectory_codec.author.reference_mdz_ordered_models'
                 )
                 kwargs = module.encode_candidate.call_args.kwargs
                 self.assertEqual(kwargs['profile'], definition['model_profile'])
@@ -409,7 +409,7 @@ class ComponentStudyContracts(unittest.TestCase):
                 self.assertEqual(row['independent_audit']['visible_samples'], 6)
 
     def test_mdz_ready_frozen_author_manifest_pin_and_profiles_are_required(self):
-        from benchmarks import mdz_reference
+        from trajectory_codec.author import reference_mdz as mdz_reference
 
         with tempfile.TemporaryDirectory() as d:
             binary = Path(d) / 'mdz'
@@ -436,7 +436,7 @@ class ComponentStudyContracts(unittest.TestCase):
                     study.mdz_author(binary, manifest)
 
     def test_existing_author_manifest_without_status_is_verified_by_pin_and_digest(self):
-        from benchmarks import sperr_reference
+        from trajectory_codec.author import reference_sperr as sperr_reference
 
         with tempfile.TemporaryDirectory() as d:
             binary = Path(d) / 'sperr2d'

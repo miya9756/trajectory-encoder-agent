@@ -181,18 +181,6 @@ def _inner(blob, work):
     return metadata, shape, route
 
 
-def inner_metadata(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
-    """Return admitted inner identity for fixed registry/dependency resolution."""
-    from trajectory_codec.mesh.mesh_identity import work_bytes
-
-    work = work_bytes(max_work_bytes)
-    metadata, _, _, _ = _frame(blob, work, outer=True)
-    if metadata.get('kind') != KIND or metadata.get('inner_kind') not in INNER_KINDS:
-        raise ValueError('Unsupported mesh topology transport inner kind')
-    # The decoder verifies the inner bytes and every remaining identity field.
-    return dict(kind=metadata['inner_kind'])
-
-
 def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
     import numpy as np
 

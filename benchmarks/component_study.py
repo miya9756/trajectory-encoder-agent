@@ -340,7 +340,7 @@ def audit_record(X, clock, record, epsilon, *, faces=None, ids=None):
 
 
 def sperr_author(binary_path, manifest_path):
-    from benchmarks import sperr_reference
+    from trajectory_codec.author import reference_sperr as sperr_reference
 
     binary = Path(binary_path).resolve(strict=True)
     path = Path(manifest_path).resolve(strict=True)
@@ -366,7 +366,7 @@ def sperr_author(binary_path, manifest_path):
 
 
 def mdz_author(binary_path, manifest_path):
-    from benchmarks import mdz_reference
+    from trajectory_codec.author import reference_mdz as mdz_reference
 
     binary = Path(binary_path).resolve(strict=True)
     path = Path(manifest_path).resolve(strict=True)
@@ -481,9 +481,9 @@ def worker(path):
             decoded = module.decode_archive(blob, **kwargs)
         elif config['kind'] in ('sperr-direct', 'sperr-lattice'):
             name = (
-                'benchmarks.sperr_reference'
+                'trajectory_codec.author.reference_sperr'
                 if config['kind'] == 'sperr-direct'
-                else 'benchmarks.sperr_models'
+                else 'trajectory_codec.author.reference_sperr_models'
             )
             module = importlib.import_module(name)
             author = q['author']
@@ -512,9 +512,9 @@ def worker(path):
             )
         elif config['kind'] in ('mdz-model', 'mdz-combined'):
             name = (
-                'benchmarks.mdz_models'
+                'trajectory_codec.author.reference_mdz_models'
                 if config['kind'] == 'mdz-model'
-                else 'benchmarks.mdz_ordered_models'
+                else 'trajectory_codec.author.reference_mdz_ordered_models'
             )
             module = importlib.import_module(name)
             author = q['author']

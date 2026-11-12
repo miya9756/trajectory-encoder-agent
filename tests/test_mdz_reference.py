@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import numpy as np
-from benchmarks import mdz_reference as ref
+from trajectory_codec.author import reference_mdz as ref
 from trajectory_codec import container
 from trajectory_codec.mesh.mesh_archive import MeshRecord
 

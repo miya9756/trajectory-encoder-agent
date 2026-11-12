@@ -866,8 +866,8 @@ def add_runtime_followup(summary, followup, digest, original):
         != original['protocol']['data_manifest_sha256']
         or followup['protocol']['methods']['mixpiece']['author_commit']
         != original['protocol']['methods']['mixpiece']['author_commit']
-        or followup['protocol']['source_sha256']['benchmarks/mixpiece_reference.py']
-        != original['protocol']['source_sha256']['benchmarks/mixpiece_reference.py']
+        or followup['protocol']['source_sha256']['trajectory_codec/author/reference_mixpiece.py']
+        != original['protocol']['source_sha256']['trajectory_codec/author/reference_mixpiece.py']
     ):
         raise ValueError('Mix-Piece runtime follow-up changed the authored/numerical/data contract')
     before = original['protocol']['methods']['mixpiece']['decoder_files_sha256']

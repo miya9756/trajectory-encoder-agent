@@ -17,7 +17,6 @@ import os
 from pathlib import Path
 import signal
 import sys
-import tempfile
 import time
 
 DEFAULT_WORK_BYTES = 256 << 20
@@ -520,20 +519,6 @@ def _load_inputs(paths, budget):
     finally:
         for reader in readers.values():
             reader.close()
-
-
-def _publish(blob, output):
-    output.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(prefix=output.name + ".", suffix=".partial", dir=output.parent)
-    temporary = Path(name)
-    try:
-        with os.fdopen(fd, "wb") as handle:
-            handle.write(blob)
-            handle.flush()
-            os.fsync(handle.fileno())
-        os.link(temporary, output)
-    finally:
-        temporary.unlink(missing_ok=True)
 
 
 def parser():

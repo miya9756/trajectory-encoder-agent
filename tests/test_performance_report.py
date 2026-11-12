@@ -31,7 +31,10 @@ def fixture():
     report = old_tests.fixture()
     proto = report['protocol']
     definition = dict(
-        module='benchmarks.mdz_pipeline', author='mdz', profile='four-members', options={}
+        module='trajectory_codec.author.reference_mdz_pipeline',
+        author='mdz',
+        profile='four-members',
+        options={},
     )
     proto.update(
         methods={'mdz': {}, reporter.SELECTOR: definition},

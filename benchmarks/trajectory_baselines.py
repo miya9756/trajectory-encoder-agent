@@ -33,8 +33,8 @@ def source_hashes():
         ROOT / 'trajectory_agent/mesh.py',
         ROOT / 'benchmarks/cloth_mesh.py',
         ROOT / 'benchmarks/hpez_reference.py',
-        ROOT / 'benchmarks/mdz_reference.py',
-        ROOT / 'benchmarks/hrtc_reference.py',
+        ROOT / 'trajectory_codec/author/reference_mdz.py',
+        ROOT / 'trajectory_codec/author/reference_hrtc.py',
         Path(__file__).resolve(),
     ]
     return {str(p.relative_to(ROOT)): sha(p) for p in paths}
@@ -96,7 +96,7 @@ def worker(request_path):
         if before != q['source_sha256']:
             raise ValueError('Measured source identity changed')
         _prepared_record(sample)
-        module = importlib.import_module('benchmarks.' + q['method'] + '_reference')
+        module = importlib.import_module('trajectory_codec.author.reference_' + q['method'])
         x = np.load(sample['positions_path'], mmap_mode='r', allow_pickle=False)
         clock = np.load(sample['times_path'], allow_pickle=False)
         faces = np.load(sample['triangles_path'], allow_pickle=False)
@@ -252,7 +252,7 @@ def run(args):
     for method in METHODS:
         binary = getattr(args, method + '_binary').resolve(strict=True)
         author = getattr(args, method + '_author').resolve(strict=True)
-        module = importlib.import_module('benchmarks.' + method + '_reference')
+        module = importlib.import_module('trajectory_codec.author.reference_' + method)
         if tuple(module.PROFILES) != PROFILES[method]:
             raise ValueError('Review the frozen codec profile list')
         manifest = json.loads(author.read_text())

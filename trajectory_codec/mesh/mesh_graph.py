@@ -144,19 +144,6 @@ def _restore(values, order):
     return out
 
 
-def _passed(source, restored, epsilon):
-    for first in range(0, len(source), 128):
-        with np.errstate(over="ignore", invalid="ignore"):
-            e = np.hypot.reduce(
-                source[first : first + 128].astype(np.float64)
-                - restored[first : first + 128].astype(np.float64),
-                axis=2,
-            )
-        if not np.all(np.isfinite(e)) or np.any(e > epsilon):
-            return False
-    return True
-
-
 def encode(
     X, times, triangles, epsilon, *, max_work_bytes=DEFAULT_WORK_BYTES, temporal_orders=(1, 2)
 ):

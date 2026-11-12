@@ -12,8 +12,8 @@ import weakref
 from unittest.mock import Mock, patch
 
 import numpy as np
-from benchmarks import mdz_pipeline as pipeline
-from benchmarks import mdz_reference as mdz
+from trajectory_codec.author import reference_mdz_pipeline as pipeline
+from trajectory_codec.author import reference_mdz as mdz
 from trajectory_codec.mesh.mesh_archive import MeshRecord
 from trajectory_codec.mesh import mesh_topology_envelope, mesh_identity
 from trajectory_common.reference_encoding import DominatedPayload

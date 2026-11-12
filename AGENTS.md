@@ -9,7 +9,7 @@ This is a practical cookbook and bounded compression tool for dense trajectories
 - For compression or selection work, follow the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md).
 - Everything else under `docs/` is recorded evidence. Open it only to check a specific claim.
 
-Ownership: `trajectory_codec` owns representations, author adapters and compositions; `trajectory_agent` owns selection, file workflows and publication; `trajectory_common` owns shared contracts, static discovery, decoder routes and runtime helpers; `benchmarks` owns experiments, and its legacy adapter imports delegate to the product implementation.
+Ownership: `trajectory_codec` owns representations, author adapters and compositions; `trajectory_agent` owns selection, file workflows and publication; `trajectory_common` owns shared contracts, static discovery, decoder routes and runtime helpers; `benchmarks` owns experiments and imports the product adapters directly.
 
 Discover compatible capabilities before importing numerical implementations:
 
