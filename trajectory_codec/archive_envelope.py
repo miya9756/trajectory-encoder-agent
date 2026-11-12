@@ -57,16 +57,13 @@ def _check_inner(view):
         raise ValueError('Recursive compact archive envelopes are not supported')
     if not INNER_PREFIX.size <= len(view) <= MAX_INNER_BYTES:
         raise ValueError('Compact envelopes support bounded complete archives up to 64 MiB')
-    magic, size, checksum = INNER_PREFIX.unpack_from(view)
-    if magic != b'TRCODEC1':
+    if bytes(view[:8]) != b'TRCODEC1':
         raise ValueError(
             'Compact envelopes require one complete TRCODEC1 archive; streams and mesh sequences are excluded'
         )
-    if not 2 <= size <= MAX_HEADER_BYTES or INNER_PREFIX.size + size > len(view):
-        raise ValueError('Invalid inner archive header length')
-    first = INNER_PREFIX.size
-    if zlib.crc32(view[first + size :], zlib.crc32(view[first : first + size])) != checksum:
-        raise ValueError('Inner archive CRC differs')
+    from trajectory_codec import container
+
+    container.frame(view, max_header=MAX_HEADER_BYTES)
 
 
 def _zstd():

@@ -20,7 +20,6 @@ Existing fixed-topology archives/adapters remain unchanged.
 from __future__ import annotations
 
 import importlib
-import json
 import math
 from pathlib import Path
 import sys
@@ -360,60 +359,14 @@ def _restore_group(streams, shape, method, profile, module, parameters, binary, 
 
 def _layout(blob, max_bytes, max_arrays):
     """Bounded descriptor preflight before any decompression or dense allocation."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= max_bytes:
         raise ValueError('Expected bounded complete observed reference packet')
-    info = container.packet_info(blob)
-    _, size, _ = container.PREFIX.unpack_from(blob)
-    h = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
-    rows, raw = h.get('arrays'), h.get('raw_bytes')
-    if (
-        h.get('version') != 1
-        or h.get('compression') not in ('none', 'zstd')
-        or type(raw) is not int
-        or not 0 <= raw <= max_bytes
-        or not isinstance(rows, list)
-        or not 1 <= len(rows) <= max_arrays
-    ):
+    info, descriptors, header = container.layout(blob, max_arrays=max_arrays, max_rank=3)
+    if header['raw_bytes'] > max_bytes:
         raise ValueError('Malformed observed reference packet layout')
-    descriptors = {}
-    offset = 0
-    for row in rows:
-        if not isinstance(row, dict):
-            raise ValueError('Malformed observed reference array descriptor')
-        name, shape = row.get('name'), row.get('shape')
-        if not isinstance(row.get('dtype'), str):
-            raise ValueError('Malformed observed reference array dtype')
-        try:
-            dtype = np.dtype(row.get('dtype'))
-        except (ValueError, TypeError) as error:
-            raise ValueError('Malformed observed reference array dtype') from error
-        if (
-            not isinstance(name, str)
-            or name in descriptors
-            or not isinstance(shape, list)
-            or len(shape) > 3
-            or any(type(v) is not int or v < 0 for v in shape)
-            or dtype.kind not in 'biuf'
-            or dtype.hasobject
-        ):
-            raise ValueError('Malformed observed reference array identity')
-        length = math.prod(shape) * dtype.itemsize
-        if (
-            type(row.get('offset')) is not int
-            or type(row.get('bytes')) is not int
-            or row['offset'] != offset
-            or row['bytes'] != length
-            or offset + length > raw
-        ):
-            raise ValueError('Malformed observed reference array extent')
-        descriptors[name] = (tuple(shape), dtype, length)
-        offset += length
-    if offset != raw:
-        raise ValueError('Observed reference packet has undescribed bytes')
-    return info, descriptors, h['compression']
+    return info, descriptors, header['compression']
 
 
 def _unpack(blob, max_work_bytes):

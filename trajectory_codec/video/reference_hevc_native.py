@@ -11,13 +11,11 @@ retain their prior 32-pixel profile. Every nominally lossless stream is verified
 """
 
 from __future__ import annotations
-import json
 import math
 from pathlib import Path
 import sys
 import tempfile
 import time
-import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
@@ -280,70 +278,16 @@ def _encode_rgb(raw, side, frames, crf, binary, budget, folder):
 
 def _layout(blob, cap, compression):
     """Bound fixed numerical descriptors before any payload decompression."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not container.PREFIX.size <= len(blob) <= cap:
         raise ValueError('Invalid native HEVC packet extent')
-    magic, size, checksum = container.PREFIX.unpack_from(blob)
-    if (
-        magic != container.MAGIC
-        or not 2 <= size <= MAX_HEADER_BYTES
-        or container.PREFIX.size + size > len(blob)
-    ):
-        raise ValueError('Invalid native HEVC header extent')
-    raw = blob[container.PREFIX.size : container.PREFIX.size + size]
-    payload = memoryview(blob)[container.PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(raw)) != checksum:
-        raise ValueError('Native HEVC checksum differs')
-    try:
-        h = json.loads(raw)
-    except (ValueError, RecursionError) as error:
-        raise ValueError('Malformed native HEVC header') from error
-    if (
-        not isinstance(h, dict)
-        or type(h.get('version')) is not int
-        or h['version'] != 1
-        or h.get('compression') != compression
-        or type(h.get('raw_bytes')) is not int
-        or not 0 <= h['raw_bytes'] <= cap
-        or not isinstance(h.get('metadata'), dict)
-        or not isinstance(h.get('arrays'), list)
-        or not 1 <= len(h['arrays']) <= 8
-    ):
+    info, result, h = container.layout(
+        blob, max_arrays=8, max_rank=3, max_header=MAX_HEADER_BYTES, strict=True
+    )
+    if h['compression'] != compression or h['raw_bytes'] > cap:
         raise ValueError('Malformed native HEVC framing')
-    result = {}
-    offset = 0
-    for d in h['arrays']:
-        if (
-            not isinstance(d, dict)
-            or set(d) != {'name', 'shape', 'dtype', 'offset', 'bytes'}
-            or not isinstance(d['name'], str)
-            or d['name'] in result
-            or not isinstance(d['shape'], list)
-            or len(d['shape']) > 3
-            or any(type(x) is not int or x < 0 for x in d['shape'])
-            or not isinstance(d['dtype'], str)
-        ):
-            raise ValueError('Malformed native array identity')
-        try:
-            dtype = np.dtype(d['dtype'])
-        except (ValueError, TypeError) as error:
-            raise ValueError('Invalid native dtype') from error
-        length = math.prod(d['shape']) * dtype.itemsize
-        if (
-            dtype.kind not in 'biuf'
-            or dtype.hasobject
-            or type(d['offset']) is not int
-            or d['offset'] != offset
-            or type(d['bytes']) is not int
-            or d['bytes'] != length
-            or offset + length > h['raw_bytes']
-        ):
-            raise ValueError('Malformed native array extent')
-        result[d['name']] = (tuple(d['shape']), dtype, length)
-        offset += length
-    if offset != h['raw_bytes'] or compression == 'none' and offset != len(payload):
+    if compression == 'none' and h['raw_bytes'] != info['payload_bytes']:
         raise ValueError('Native payload extent differs')
     return h['metadata'], result
 

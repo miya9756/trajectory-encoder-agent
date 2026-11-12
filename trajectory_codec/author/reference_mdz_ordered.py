@@ -28,11 +28,10 @@ def _permutation(value, n):
 def _unpack(blob, max_work_bytes):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or len(blob) > MAX_ARCHIVE_BYTES:
         raise ValueError("Expected a bounded complete ordered MDZ archive")
-    info, descriptors = mesh_archive._layout(blob)
+    info, descriptors = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     _, size, _ = container.PREFIX.unpack_from(blob)
     header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
     m = info["metadata"]

@@ -73,11 +73,10 @@ def _permutation(value, n):
 def _unpack(blob, work):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_ARCHIVE_BYTES:
         raise ValueError('Expected a bounded SPERR model archive')
-    info, desc = mesh_archive._layout(blob)
+    info, desc = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     m = info['metadata']
     _, size, _ = container.PREFIX.unpack_from(blob)
     header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
@@ -117,7 +116,7 @@ def _unpack(blob, work):
     a, _ = container.unpack(blob, max_bytes=info['payload_bytes'])
     model = a['model'].tobytes()
     inner = a['residual'].tobytes()
-    inner_info, _ = mesh_archive._layout(inner)
+    inner_info, _ = container.layout(inner, max_arrays=8, max_rank=3)[:2]
     im = inner_info['metadata']
     if (
         not isinstance(im, dict)

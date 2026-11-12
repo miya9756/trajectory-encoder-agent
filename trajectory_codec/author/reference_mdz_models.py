@@ -78,11 +78,10 @@ def _metadata(shape, profile, epsilon, digest):
 def _unpack(blob, max_work_bytes):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_ARCHIVE_BYTES:
         raise ValueError("Expected a bounded complete shared-model MDZ archive")
-    info, descriptors = mesh_archive._layout(blob)
+    info, descriptors = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     m = info["metadata"]
     if (
         not isinstance(m, dict)
@@ -119,7 +118,7 @@ def _unpack(blob, max_work_bytes):
     # Inspect the complete existing reference packet before an external process
     # is launched. Its own decoder validates the remaining nested settings,
     # clocks, exact topology, checksums and actual transport bytes.
-    inner, _ = mesh_archive._layout(residual)
+    inner, _ = container.layout(residual, max_arrays=8, max_rank=3)[:2]
     im = inner["metadata"]
     if (
         not isinstance(im, dict)

@@ -103,6 +103,21 @@ class MeshSequenceContracts(unittest.TestCase):
         result = sequence.write_sequence(output, blocks, times, faces, **arguments)
         return output, result
 
+    def test_original_triangle_dtype_is_preserved_and_uint32_header_is_unchanged(self):
+        plain, _ = self.write()
+        with sequence.MeshSequenceReader(plain, max_work_bytes=64 << 20) as reader:
+            self.assertNotIn('topology_dtype', reader.metadata)
+            self.assertEqual(reader.triangles.dtype, np.dtype('<u4'))
+        for dtype in ('<i8', '<u2', '<i4'):
+            with self.subTest(dtype=dtype):
+                path, _ = self.write(faces=self.faces.astype(dtype))
+                with sequence.MeshSequenceReader(path, max_work_bytes=64 << 20) as reader:
+                    self.assertEqual(reader.metadata['topology_dtype'], dtype)
+                    self.assertEqual(reader.triangles.dtype, np.dtype(dtype))
+                    np.testing.assert_array_equal(reader.triangles, self.faces)
+                    verified = reader.verify_all(self.callbacks.decode)
+                    self.assertEqual(verified['blocks_verified'], reader.block_count)
+
     def changed(
         self, path, *, metadata=None, index=None, clock=None, topology=None, prefix=None, tail=b''
     ):

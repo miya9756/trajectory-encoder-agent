@@ -127,11 +127,10 @@ def _metadata(shape, profile, epsilon, digest, dependencies):
 def _unpack(blob, max_work_bytes):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected bounded complete Mix-Piece geometry archive")
-    info, d = mesh_archive._layout(blob)
+    info, d = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     _, size, _ = container.PREFIX.unpack_from(blob)
     header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
     m = info["metadata"]

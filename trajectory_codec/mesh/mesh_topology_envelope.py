@@ -9,10 +9,8 @@ an import path or executable.
 from __future__ import annotations
 
 import importlib
-import json
 import math
 import time
-import zlib
 
 from trajectory_common.archive_registry import MESH_TOPOLOGY_INNER_KINDS as INNER_KINDS
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
@@ -72,81 +70,31 @@ def _dtype(value):
 
 def _frame(blob, work, *, outer=False):
     """Admit bounded descriptors and CRC before payload copies/decompression."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not container.PREFIX.size < len(blob):
         raise ValueError('Expected a bounded complete in-memory mesh packet')
-    magic, size, checksum = container.PREFIX.unpack_from(blob)
-    if (
-        magic != container.MAGIC
-        or not 2 <= size <= MAX_HEADER
-        or container.PREFIX.size + size >= len(blob)
-    ):
+    raw, payload = container.frame(blob, max_header=MAX_HEADER, check=False)
+    size = len(raw)
+    if not len(payload):
         raise ValueError('Invalid mesh topology transport frame/header extent')
     if len(blob) * 2 + size * 32 + (1 << 20) > work:
         raise MemoryError('Mesh topology frame parsing exceeds workspace')
-    raw = blob[container.PREFIX.size : container.PREFIX.size + size]
-    payload = memoryview(blob)[container.PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(raw)) != checksum:
-        raise ValueError('Mesh topology transport frame checksum differs')
-    try:
-        header = json.loads(raw, object_pairs_hook=_pairs)
-    except (ValueError, RecursionError) as error:
-        raise ValueError('Malformed mesh topology transport JSON') from error
+    container.frame(blob, max_header=MAX_HEADER)
+    header = container.parse(raw, pairs_hook=_pairs)
     if (
-        not isinstance(header, dict)
-        or set(header) != {'version', 'compression', 'raw_bytes', 'metadata', 'arrays'}
-        or type(header['version']) is not int
-        or header['version'] != 1
-        or header['compression'] not in ('none', 'zstd')
-        or type(header['raw_bytes']) is not int
+        set(header) != {'version', 'compression', 'raw_bytes', 'metadata', 'arrays'}
         or not 0 < header['raw_bytes']
         or header['compression'] == 'none'
         and header['raw_bytes'] != len(payload)
         or outer
         and header['compression'] != 'none'
-        or not isinstance(header['metadata'], dict)
-        or not isinstance(header['arrays'], list)
         or not 1 <= len(header['arrays']) <= 64
     ):
         raise ValueError('Invalid bounded mesh topology transport payload framing')
     if header['raw_bytes'] > work:
         raise MemoryError('Declared mesh topology payload exceeds workspace before decompression')
-    descriptors = {}
-    offset = 0
-    for row in header['arrays']:
-        if (
-            not isinstance(row, dict)
-            or set(row) != {'name', 'shape', 'dtype', 'offset', 'bytes'}
-            or not isinstance(row['name'], str)
-            or not 1 <= len(row['name']) <= 128
-            or row['name'] in descriptors
-            or not isinstance(row['shape'], list)
-            or len(row['shape']) > 4
-            or any(type(x) is not int or x < 0 for x in row['shape'])
-            or not isinstance(row['dtype'], str)
-        ):
-            raise ValueError('Malformed mesh topology transport array descriptor')
-        try:
-            dtype = np.dtype(row['dtype'])
-        except (ValueError, TypeError) as error:
-            raise ValueError('Invalid mesh topology array dtype') from error
-        length = math.prod(row['shape']) * dtype.itemsize
-        if (
-            dtype.kind not in 'biuf'
-            or dtype.hasobject
-            or type(row['offset']) is not int
-            or row['offset'] != offset
-            or type(row['bytes']) is not int
-            or row['bytes'] != length
-            or offset + length > header['raw_bytes']
-        ):
-            raise ValueError('Invalid mesh topology array extent')
-        descriptors[row['name']] = (tuple(row['shape']), dtype, length)
-        offset += length
-    if offset != header['raw_bytes']:
-        raise ValueError('Mesh topology payload has undescribed bytes')
+    descriptors = container.describe(header, max_rank=4, strict=True)
     return header['metadata'], descriptors, payload, size
 
 

@@ -254,7 +254,7 @@ class HevcContracts(unittest.TestCase):
 
         malformed = self.repack(blob, enlarge_header)
         with mock.patch(
-            'trajectory_codec.mesh.mesh_archive._layout',
+            'trajectory_codec.container.layout',
             side_effect=AssertionError('parsed oversized side header'),
         ):
             with self.assertRaisesRegex(ValueError, 'exact-side header'):

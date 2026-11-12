@@ -44,7 +44,7 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         raise ValueError('Observed archives use exactly one numerical thread')
     if not isinstance(blob, bytes) or len(blob) * 4 + (8 << 20) > budget:
         raise MemoryError('Observed native archive copies exceed workspace')
-    info, descriptors = mesh_archive._layout(blob)
+    info, descriptors = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     meta = info['metadata']
     if (
         not isinstance(meta, dict)
@@ -77,7 +77,7 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     ):
         raise MemoryError('Observed native dense output exceeds bounded scope')
     identity_blob = arrays['identity'].tobytes()
-    ii, dd = mesh_archive._layout(identity_blob)
+    ii, dd = container.layout(identity_blob, max_arrays=8, max_rank=3)[:2]
     identity_schema = meta.get('identity_schema', 1)
     if type(identity_schema) is not int or identity_schema not in (1, 2):
         raise ValueError('Unsupported observed identity schema')

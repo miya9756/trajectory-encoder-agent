@@ -5,7 +5,6 @@ No numerical library is imported until a framing/audit operation is invoked.
 """
 
 from __future__ import annotations
-import json
 import math
 import time
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
@@ -33,10 +32,9 @@ def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False,
     """Decode lossless topology and check the exact clock after outer preflight."""
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     topology = arrays['topology'].tobytes()
-    info, descriptors = mesh_archive._layout(topology)
+    info, descriptors = container.layout(topology, max_arrays=8, max_rank=3)[:2]
     metadata = info['metadata']
     valid = (
         (metadata == dict(schema=1, vertices=vertices))
@@ -75,13 +73,10 @@ def unpack_mesh_reference(blob, max_work_bytes, *, kind, method, profiles, valid
     """Shared non-numerical geometry framing for PFPL and SPERR references."""
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or len(blob) > MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected a bounded complete reference geometry archive")
-    info, descriptors = mesh_archive._layout(blob)
-    _, header_size, _ = container.PREFIX.unpack_from(blob)
-    header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + header_size])
+    info, descriptors, header = container.layout(blob, max_arrays=8, max_rank=3)
     m = info["metadata"]
     if (
         header.get("compression") != "none"

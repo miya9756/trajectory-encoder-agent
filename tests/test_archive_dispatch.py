@@ -229,7 +229,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
         blob = container.pack(
             {}, dict(schema=1, kind='unknown', padding='x' * 600000), compression='none'
         )
-        with mock.patch.object(archive.json, 'loads') as parsed:
+        with mock.patch.object(container.json, 'loads') as parsed:
             with self.assertRaises(MemoryError):
                 archive.decode_archive(blob, max_work_bytes=1 << 20)
             parsed.assert_not_called()
