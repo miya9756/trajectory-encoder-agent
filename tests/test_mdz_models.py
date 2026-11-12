@@ -17,7 +17,7 @@ import numpy as np
 
 from trajectory_codec.author import reference_mdz_models as ref
 from trajectory_codec import api, container
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 def fixture():
@@ -340,7 +340,7 @@ class MdzModelContracts(unittest.TestCase):
 
         def shifted(*args, **kwargs):
             d = original(*args, **kwargs)
-            return MeshRecord(d.positions + 0.02, d.times, d.triangles, d.metadata)
+            return Field(d.positions + 0.02, d.times, triangles=d.triangles, metadata=d.metadata)
 
         with mock.patch.object(ref.mdz, "decode_archive", side_effect=shifted):
             with self.assertRaisesRegex(ValueError, "source Euclidean error"):

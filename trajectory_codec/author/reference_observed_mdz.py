@@ -26,12 +26,14 @@ from trajectory_codec.author import reference_observed as base
 from trajectory_codec.author import reference_mdz as mdz
 from trajectory_common.reference_transport import hexadecimal, row_permutation
 from trajectory_common.mdz_policy import FULL_PROFILE, SAFE_PROFILE, LOGICAL_SAFE_PROFILE
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 KIND = 'observed-mdz-spatial-reference-v2'
 PROFILES = ('morton', 'lattice', 'morton-lattice')
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
 ADAPTIVE_POLICY = 'fieldwide-safe-adaptive-mdz-v1'
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_MODELS_BYTES = 8 << 20
 MAX_MODEL_RAW_BYTES = 16 << 20
@@ -426,13 +428,13 @@ def _decode(blob, binary, digest, work, budget, *, source_live=0, prepared=None)
     if base._runtime.binary(binary)[1] != digest:
         raise ValueError('Observed MDZ decoder binary changed during reconstruction')
     budget.remaining()
-    return base.ObservedRecord(
+    return Field(
         positions,
         correction.times,
         correction.valid,
-        correction.track_ids,
-        correction.organ_labels,
-        meta,
+        track_ids=correction.track_ids,
+        labels=correction.labels,
+        metadata=meta,
     )
 
 
@@ -584,12 +586,9 @@ def encode_candidate(
         or not np.array_equal(restored.valid, mask)
         or restored.track_ids.dtype != ids.dtype
         or restored.track_ids.tobytes() != ids.tobytes()
-        or (labels is None) != (restored.organ_labels is None)
+        or (labels is None) != (restored.labels is None)
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or restored.organ_labels.tobytes() != labels.tobytes()
-        )
+        and (restored.labels.dtype != labels.dtype or restored.labels.tobytes() != labels.tobytes())
         or not np.all(np.isnan(restored.positions[~mask]))
     ):
         raise ValueError('Observed MDZ changed original clock/visibility/row identity')

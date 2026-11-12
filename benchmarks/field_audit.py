@@ -17,7 +17,7 @@ def record_hash(record):
     total = hashlib.sha256()
     fields = {}
     for name in ('positions', 'times', 'valid', 'track_ids', 'organ_labels', 'triangles'):
-        value = getattr(record, name, None)
+        value = getattr(record, 'labels' if name == 'organ_labels' else name, None)
         total.update(name.encode())
         if value is None:
             total.update(b'none')
@@ -111,9 +111,7 @@ def full_audit(values, record, case, epsilon, *, max_work_bytes=256 << 20):
             organ_labels=values['organ_labels'],
         )
     elif case['record_scope'] == 'mesh':
-        if any(
-            getattr(record, k, None) is not None for k in ('valid', 'track_ids', 'organ_labels')
-        ):
+        if any(getattr(record, k, None) is not None for k in ('valid', 'track_ids', 'labels')):
             raise ValueError('Mesh record invented observed-field attributes')
         from trajectory_codec.mesh.mesh_identity import audit_record
 

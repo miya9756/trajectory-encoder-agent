@@ -191,9 +191,9 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
                 with self.assertRaises(MemoryError):
                     codec.decode_archive(forged)
                 decoded.assert_not_called()
-        self.assertEqual(mesh_identity.work_bytes(9 << 30), 9 << 30)
+        self.assertEqual(mesh_identity.work_bytes(8 << 30), 8 << 30)
         with self.assertRaises(ValueError):
-            mesh_identity.work_bytes(2**63)
+            mesh_identity.work_bytes(9 << 30)
 
     def test_structural_audit_preserves_typed_source_clock_and_all_observations(self):
         record = self.record(triangles=self.faces.copy())

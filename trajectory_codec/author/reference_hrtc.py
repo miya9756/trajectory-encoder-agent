@@ -10,10 +10,11 @@ freshly decoded and audited at every original float32 XYZ sample.
 from __future__ import annotations
 import json, math, sys, tempfile, time
 from pathlib import Path
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 PROFILES = ("qp10", "qp25", "qp50", "qp75")
 QP_RATIOS = {"qp10": 0.1, "qp25": 0.25, "qp50": 0.5, "qp75": 0.75}
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 64 << 20
 MAX_ARCHIVE_BYTES = MAX_STREAM_BYTES + (2 << 20)
 MAX_TRANSIENT_BYTES = 192 << 20
@@ -142,7 +143,7 @@ def _unpack(blob, max_work_bytes):
 
 def _decode(blob, binary, digest, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     if sys.byteorder != 'little':
         raise ValueError('Pinned HRTC binary I/O requires little endian')
@@ -168,7 +169,7 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
             raise ValueError('HRTC source-dtype cast became nonfinite')
     if _sha(binary) != digest:
         raise ValueError('HRTC decoder binary changed during fresh decode')
-    return MeshRecord(positions, arrays['times'].copy(), faces.copy(), m)
+    return Field(positions, arrays['times'].copy(), triangles=faces.copy(), metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=120):

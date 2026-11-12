@@ -123,8 +123,8 @@ class ObservedReferenceContracts(unittest.TestCase):
                 np.testing.assert_array_equal(restored.valid, self.valid)
                 np.testing.assert_array_equal(restored.times, self.times)
                 np.testing.assert_array_equal(restored.track_ids, self.ids)
-                np.testing.assert_array_equal(restored.organ_labels, self.labels)
-                self.assertEqual(restored.organ_labels.dtype, self.labels.dtype)
+                np.testing.assert_array_equal(restored.labels, self.labels)
+                self.assertEqual(restored.labels.dtype, self.labels.dtype)
 
     def test_visibility_ownership_omissions_duplicates_and_hidden_fills_reject_before_author(self):
         blob, _ = self.encode()

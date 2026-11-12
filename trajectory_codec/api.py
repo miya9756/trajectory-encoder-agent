@@ -10,6 +10,8 @@ import numpy as np
 
 from trajectory_codec.native import baselines
 from trajectory_codec import container
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 BASELINES = baselines.METHODS
 TEMPORAL = (
@@ -36,7 +38,6 @@ METHODS = (
     + GROUPED
     + ('auto-spatiotemporal', 'auto-grouped')
 )
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 @dataclass(frozen=True)
@@ -96,16 +97,6 @@ def native_method(method):
 def _has(method, flag):
     entry = NATIVE_METHODS.get(method) if isinstance(method, str) else None
     return entry is not None and getattr(entry, flag)
-
-
-@dataclass(frozen=True)
-class TrajectoryRecord:
-    positions: np.ndarray
-    times: np.ndarray
-    valid: np.ndarray
-    metadata: dict
-    retained_tracks: np.ndarray | None = None
-    source_valid: np.ndarray | None = None
 
 
 def _shape(shape):
@@ -696,4 +687,6 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         if method == 'coverage-subset'
         else None
     )
-    return TrajectoryRecord(positions, times, valid, meta, retained, source_valid)
+    return Field(
+        positions, times, valid, metadata=meta, retained_tracks=retained, source_valid=source_valid
+    )

@@ -14,8 +14,9 @@ import numpy as np
 
 from trajectory_codec import container
 from trajectory_codec.native import grouped_sparse, hybrid_common, ordering, temporal
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 _TILE = 256
 
 

@@ -43,8 +43,8 @@ class ObservedIdentityContracts(unittest.TestCase):
         r = decode_archive(blob)
         self.assertEqual(r.track_ids.dtype, self.ids.dtype)
         self.assertEqual(r.track_ids.tobytes(), self.ids.tobytes())
-        self.assertEqual(r.organ_labels.dtype, self.labels.dtype)
-        self.assertEqual(r.organ_labels.tobytes(), self.labels.tobytes())
+        self.assertEqual(r.labels.dtype, self.labels.dtype)
+        self.assertEqual(r.labels.tobytes(), self.labels.tobytes())
         self.assertEqual(r.times.tobytes(), self.clock.tobytes())
         self.assertEqual(r.valid.tobytes(), self.mask.tobytes())
         self.assertTrue(np.isnan(r.positions[~self.mask]).all())
@@ -52,7 +52,7 @@ class ObservedIdentityContracts(unittest.TestCase):
 
     def test_absent_labels_remain_absent_and_all_invisible_rows_retained(self):
         r = decode_archive(self.encode())
-        self.assertIsNone(r.organ_labels)
+        self.assertIsNone(r.labels)
         self.assertEqual(r.positions.shape, self.x.shape)
         self.assertFalse(r.valid[3].any())
         self.assertTrue(np.isnan(r.positions[3]).all())

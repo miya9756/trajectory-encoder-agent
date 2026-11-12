@@ -28,6 +28,7 @@ import tempfile
 import time
 
 from trajectory_common.validation import bounded_int as _integer
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 MAGIC = b'MSEQ0001'
 PREFIX = struct.Struct('<8sIQQQQ32s')
@@ -42,7 +43,7 @@ MAX_BLOCK_SAMPLES = 1_048_576
 MAX_BLOCK_BYTES = 64 << 20
 MAX_INDEX_BYTES = MAX_BLOCKS * INDEX.size
 MAX_TOPOLOGY_BYTES = 1 << 20
-DEFAULT_WORK_BYTES = 256 << 20
+
 DEFAULT_TOTAL_BYTES = 768 << 20
 MAX_TOTAL_BYTES = (MAX_BLOCK_BYTES * MAX_BLOCKS) + (16 << 20)
 _AUDIT_RESERVE = 32 << 20
@@ -300,7 +301,7 @@ def write_sequence(
     time. Callbacks receive ``max_work_bytes`` and remaining ``wall_seconds``;
     encoder arguments are ``(X, times, triangles, epsilon)`` and its result is
     ``(complete_bytes, metrics)``. Decoder arguments are ``(complete_bytes,)``
-    and its result is a MeshRecord. Metrics never bypass fresh acceptance.
+    and its result is a mesh Field. Metrics never bypass fresh acceptance.
     Callback-owned scratch storage/child processes must obey the caller's caps.
     """
     import numpy as np

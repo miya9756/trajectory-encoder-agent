@@ -39,8 +39,7 @@ FIELDS = (
     ('times', 'times.npy'),
     ('valid', 'valid.npy'),
     ('track_ids', 'track_ids.npy'),
-    ('original_track_ids', 'original_track_ids.npy'),
-    ('organ_labels', 'organ_labels.npy'),
+    ('labels', 'organ_labels.npy'),
     ('triangles', 'triangles.npy'),
     ('retained_tracks', 'retained_tracks.npy'),
     ('source_valid', 'source_valid.npy'),
@@ -308,7 +307,9 @@ def _worker(request_path):
             for attr, filename in FIELDS:
                 value = getattr(record, attr, None)
                 if value is not None:
-                    fields[attr] = _array(stage / filename, value, disk)
+                    fields[filename[:-4] if attr == 'labels' else attr] = _array(
+                        stage / filename, value, disk
+                    )
             if not {'positions', 'times'}.issubset(fields):
                 raise ValueError('Decoder did not return positions and timestamps')
             metadata = dict(

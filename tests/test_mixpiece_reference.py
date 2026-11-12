@@ -7,7 +7,7 @@ import numpy as np
 from trajectory_codec.author import reference_mixpiece as ref
 from tests.test_mdz_reference import fixture
 from trajectory_codec import container
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 class TransparentMix:
@@ -206,7 +206,7 @@ class MixPieceContracts(unittest.TestCase):
 
         def shifted(*a, **kw):
             r = original(*a, **kw)
-            return MeshRecord(r.positions + 0.01, r.times, r.triangles, r.metadata)
+            return Field(r.positions + 0.01, r.times, triangles=r.triangles, metadata=r.metadata)
 
         with patch.object(ref, "_decode", side_effect=shifted):
             with self.assertRaisesRegex(ValueError, "source Euclidean error"):

@@ -8,31 +8,17 @@ remains the streaming route for larger trajectory collections.
 
 from __future__ import annotations
 import argparse
-from dataclasses import dataclass
 import json
 import math
 import os
 from pathlib import Path
 import struct
 import tempfile
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAGIC = b'TRCSTREAM1\n'
 U64 = struct.Struct('<Q')
-DEFAULT_WORK_BYTES = 256 << 20
-
-
-@dataclass(frozen=True)
-class MeshRecord:
-    positions: object
-    times: object
-    triangles: object
-    metadata: dict
-
-
-def _budget(value):
-    if type(value) is not int or value < 1 << 20:
-        raise ValueError('Mesh workspace must be at least 1 MiB')
-    return value
 
 
 def _layout(blob):
@@ -172,7 +158,7 @@ def native_archive(packets, shape, dtype, batch_tracks=128, *, max_work_bytes=DE
     from trajectory_codec.api import _shape
     import numpy as np
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     shape = _shape(list(shape))
     if (
         shape[2] != 3
@@ -205,7 +191,7 @@ def pack_mesh(native, triangles, *, max_work_bytes=DEFAULT_WORK_BYTES):
     import numpy as np
     from trajectory_codec import container
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     h, shape, dtype, _ = _header(native, budget)
     from trajectory_codec.mesh.mesh_identity import capture_faces
 
@@ -242,7 +228,7 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     import numpy as np
     from trajectory_codec import api, container
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     if type(threads) is not int or not 1 <= threads <= 8:
         raise ValueError('Mesh decoder threads must be in [1,8]')
     if len(blob) * 4 + (2 << 20) > budget:
@@ -266,7 +252,7 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         from trajectory_codec.mesh import mesh_graph
 
         d = mesh_graph.decode(blob, max_work_bytes=budget)
-        return MeshRecord(d.positions, d.times, d.triangles, d.metadata)
+        return Field(d.positions, d.times, triangles=d.triangles, metadata=d.metadata)
     shape, dtype = _identity(meta)
     info, layout = _layout(blob)
     if set(layout) != {'topology', 'trajectories'} or any(
@@ -363,7 +349,12 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         packets += 1
     if row != shape[0]:
         raise ValueError('Mesh packets do not cover every original vertex')
-    return MeshRecord(result, times, triangles, dict(m, packets=packets, archive_bytes=len(blob)))
+    return Field(
+        result,
+        times,
+        triangles=triangles,
+        metadata=dict(m, packets=packets, archive_bytes=len(blob)),
+    )
 
 
 def _publish_arrays(outputs):
@@ -414,7 +405,7 @@ def main():
     import numpy as np
 
     try:
-        budget = _budget(args.work_mib << 20)
+        budget = work_bytes(args.work_mib << 20)
         if args.output.exists():
             raise ValueError('Output must be new')
         if args.input.stat().st_size > budget // 4:

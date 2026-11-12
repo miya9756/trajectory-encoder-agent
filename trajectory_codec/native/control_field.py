@@ -16,9 +16,9 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 
 from trajectory_codec.native import hybrid_common as common, temporal
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 METHOD = "control-field"
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 def _shape(value):

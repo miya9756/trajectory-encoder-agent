@@ -12,12 +12,13 @@ from trajectory_common.validation import hexadecimal as _hex
 from trajectory_common.reference_transport import row_permutation
 from trajectory_codec.author import reference_sperr as sperr
 from trajectory_codec.native import motion_model
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 AUTHOR_COMMIT = sperr.AUTHOR_COMMIT
 PROFILES = ('lattice',)
 ORDERINGS = ('none', 'morton')
 KIND = 'sperr-shared-model-reference'
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 40 << 20
 RESIDUAL_FRACTION = 0.999
 RESIDUAL_PROFILE = 'planes-tn'
@@ -135,7 +136,7 @@ def _unpack(blob, work):
 
 def _decode(blob, binary, digest, work, budget, source_live_bytes=0):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     m, inner, arrays, features, order = _unpack(blob, work)
     if m['binary_sha256'] != digest:
@@ -171,7 +172,7 @@ def _decode(blob, binary, digest, work, budget, source_live_bytes=0):
     if _runtime.binary(binary)[1] != digest:
         raise ValueError('SPERR binary changed during model decode')
     budget.remaining()
-    return MeshRecord(result, correction.times, faces, m)
+    return Field(result, correction.times, triangles=faces, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):

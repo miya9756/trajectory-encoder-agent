@@ -32,8 +32,9 @@ from trajectory_common.observed_policies import (
     PROFILES,
     candidate_description,
 )
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_TRACKS = 8192
 MAX_FRAMES = 4096
@@ -141,7 +142,7 @@ def source_fingerprints():
 def _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes):
     import numpy as np
 
-    _integer(max_work_bytes, 1 << 20, DEFAULT_WORK_BYTES, 'max_work_bytes')
+    work_bytes(max_work_bytes)
     if (
         not isinstance(X, np.ndarray)
         or X.ndim != 3
@@ -255,7 +256,7 @@ def audit_record(X, times, valid, record, epsilon, *, track_ids, organ_labels=No
     clock = getattr(record, 'times', None)
     mask = getattr(record, 'valid', None)
     ids = getattr(record, 'track_ids', None)
-    labels = getattr(record, 'organ_labels', None)
+    labels = getattr(record, 'labels', None)
     if (
         not isinstance(y, np.ndarray)
         or y.shape != X.shape

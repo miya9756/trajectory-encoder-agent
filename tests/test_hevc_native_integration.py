@@ -12,8 +12,7 @@ from unittest import mock
 import numpy as np
 from trajectory_agent import archive, observed
 from trajectory_codec import container
-from trajectory_codec.observed_archive import ObservedRecord
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 from trajectory_common import archive_registry as routes, capabilities, observed_policies
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -46,7 +45,14 @@ class NativeHEVCIntegration(unittest.TestCase):
         times = np.array([-0.0, 0.2, 2.0], np.float64)
         ids = np.array([2**63 + 3, 5], np.uint64)
         labels = np.array([-1, 3], np.int16)
-        record = ObservedRecord(x.copy(), times.copy(), mask.copy(), ids.copy(), labels.copy(), {})
+        record = Field(
+            x.copy(),
+            times.copy(),
+            mask.copy(),
+            track_ids=ids.copy(),
+            labels=labels.copy(),
+            metadata={},
+        )
         blob = container.pack(
             {}, dict(schema=1, kind=KINDS[0][0], binary='/not/trusted'), compression='none'
         )
@@ -69,7 +75,7 @@ class NativeHEVCIntegration(unittest.TestCase):
         x = np.zeros((3, 2, 3), np.float64)
         times = np.array([0.0, 0.5])
         faces = np.array([[0, 1, 2]], np.uint16)
-        record = MeshRecord(x, times, faces, {})
+        record = Field(x, times, triangles=faces, metadata={})
         blob = container.pack({}, dict(schema=1, kind=KINDS[1][0]), compression='none')
         with mock.patch.object(
             archive.importlib,
@@ -77,12 +83,12 @@ class NativeHEVCIntegration(unittest.TestCase):
             return_value=SimpleNamespace(decode_archive=lambda *args, **kwargs: record),
         ):
             got = archive.decode_archive(blob, decoder_binaries={'hevc': '/trusted/ffmpeg'})
-        self.assertIsInstance(got, MeshRecord)
+        self.assertIsInstance(got, Field)
         self.assertEqual(got.triangles.dtype, faces.dtype)
         self.assertEqual(got.triangles.tobytes(), faces.tobytes())
-        self.assertFalse(hasattr(got, 'track_ids'))
-        self.assertFalse(hasattr(got, 'valid'))
-        self.assertFalse(hasattr(got, 'organ_labels'))
+        self.assertIsNone(got.track_ids)
+        self.assertIsNone(got.valid)
+        self.assertIsNone(got.labels)
 
     def test_missing_dependency_fails_before_import_and_legacy_author_route_stays_closed(self):
         for kind, _ in KINDS:

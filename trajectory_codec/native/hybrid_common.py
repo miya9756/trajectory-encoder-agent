@@ -12,8 +12,9 @@ import numpy as np
 
 from trajectory_codec.native import baselines, temporal
 from trajectory_codec import container
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 RESIDUAL_METHODS = ('delta', 'delta2', 'greedy-mixed', 'dp-mixed', 'grouped-sparse')
 
 

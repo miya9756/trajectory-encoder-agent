@@ -9,26 +9,9 @@ sidepacket preserves absent labels and other signed/unsigned integer dtypes.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import math
-
-DEFAULT_WORK_BYTES = 256 << 20
-
-
-@dataclass(frozen=True)
-class ObservedRecord:
-    positions: object
-    times: object
-    valid: object
-    track_ids: object
-    organ_labels: object
-    metadata: dict
-
-
-def _budget(value):
-    if type(value) is not int or not 1 << 20 <= value <= DEFAULT_WORK_BYTES:
-        raise ValueError('Observed archive workspace must be from 1 to 256 MiB')
-    return value
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 
 def _identity(track_ids, organ_labels, tracks):
@@ -56,7 +39,7 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     from trajectory_codec import api, container
     from trajectory_codec.mesh import mesh_archive
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     if type(threads) is not int or threads != 1:
         raise ValueError('Observed archives use exactly one numerical thread')
     if not isinstance(blob, bytes) or len(blob) * 4 + (8 << 20) > budget:
@@ -183,8 +166,13 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         or packets != (shape[0] + header['batch_tracks'] - 1) // header['batch_tracks']
     ):
         raise ValueError('Observed native packet partition differs')
-    return ObservedRecord(
-        positions, clock, valid, identity['track_ids'], identity.get('organ_labels'), meta
+    return Field(
+        positions,
+        clock,
+        valid,
+        track_ids=identity['track_ids'],
+        labels=identity.get('organ_labels'),
+        metadata=meta,
     )
 
 
@@ -207,7 +195,7 @@ def encode_candidate(
     from trajectory_codec import api, container
     from trajectory_codec.mesh import mesh_archive
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     if type(threads) is not int or threads != 1:
         raise ValueError('Observed archives use exactly one numerical thread')
     if type(batch_tracks) is not int or not 1 <= batch_tracks <= 4096:
@@ -300,12 +288,12 @@ def encode_candidate(
         or not np.array_equal(restored.valid, mask)
         or restored.track_ids.dtype != track_ids.dtype
         or restored.track_ids.tobytes() != track_ids.tobytes()
-        or ((restored.organ_labels is None) != (organ_labels is None))
+        or ((restored.labels is None) != (organ_labels is None))
         or (
             organ_labels is not None
             and (
-                restored.organ_labels.dtype != organ_labels.dtype
-                or restored.organ_labels.tobytes() != organ_labels.tobytes()
+                restored.labels.dtype != organ_labels.dtype
+                or restored.labels.tobytes() != organ_labels.tobytes()
             )
         )
     ):

@@ -9,7 +9,7 @@ from trajectory_codec.author import reference_mdz_ordered_models as ref
 from tests.test_mdz_models import fixture, TransparentMdz
 from trajectory_codec import api, container
 from trajectory_codec.native import ordering
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 class OrderedModelMdzContracts(unittest.TestCase):
@@ -196,8 +196,11 @@ class OrderedModelMdzContracts(unittest.TestCase):
 
         def shifted(*args, **kwargs):
             record = original(*args, **kwargs)
-            return MeshRecord(
-                record.positions + 0.02, record.times, record.triangles, record.metadata
+            return Field(
+                record.positions + 0.02,
+                record.times,
+                triangles=record.triangles,
+                metadata=record.metadata,
             )
 
         with patch.object(ref, "_decode", side_effect=shifted):

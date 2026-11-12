@@ -69,14 +69,16 @@ decoding goes through [archive.py](trajectory_agent/archive.py) `decode_archive`
 
 | Location | Contents | Public shape |
 | --- | --- | --- |
-| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> TrajectoryRecord` |
+| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
 | `native/` | Predictive, temporal polynomial, transform, spatial and grouped backends, plus their shared kernels | `encode(X, times, valid, epsilon, method=..., **options) -> (arrays, details)`, `decode(arrays, details, times, valid) -> positions`; called only through `api` |
-| `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> MeshRecord`; `mesh_identity.finalize` is the public mesh acceptance |
-| `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> record` |
+| `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
+| `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
 | `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
 
-Records differ by scope: `TrajectoryRecord` (points), `MeshRecord` (mesh),
-`ObservedRecord` (observed field with track ids and labels).
+Every decoder returns one record, [`Field`](trajectory_codec/field.py): positions and
+times, plus the optional members the archive carries (`valid`, `triangles`,
+`track_ids`, `labels`, and the two coverage members). `Field.scope` is `points`,
+`mesh` or `observed`. A decoder never invents a member the archive does not hold.
 
 ## `trajectory_common` layout
 
@@ -84,6 +86,7 @@ Records differ by scope: `TrajectoryRecord` (points), `MeshRecord` (mesh),
 | --- | --- |
 | `archive_registry`, `capabilities`, `contracts`, `*_policies` | The static tables above and the observation contracts |
 | `validation` | Hex identity, SHA-256 and bounded-integer checks |
+| `budget` | The one workspace default and bounds (`work_bytes`), and `Budget` (workspace, wall deadline, threads) |
 | `reference_runtime`, `reference_exec`, `reference_transport`, `reference_encoding` | Bounded launch of author binaries, shared mesh framing, acceptance and work reuse |
 | `experiment_runtime`, `study_runtime` | Process limits and provenance helpers for supervised workers and studies |
 | `source_inventory` | Recursive source fingerprints recorded with every measurement |

@@ -48,7 +48,7 @@ class ObservedSelectionTests(unittest.TestCase):
         self.assertEqual(len(plan['candidates']), 1)
         self.assertGreater(len(snapshots), 1)
         record = decode_archive(blob)
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         self.assertEqual(record.track_ids.dtype, self.ids.dtype)
         np.testing.assert_array_equal(record.track_ids, self.ids)
 
@@ -61,7 +61,7 @@ class ObservedSelectionTests(unittest.TestCase):
         self.assertEqual(record.positions.dtype, np.float64)
         self.assertFalse(record.valid.any())
         self.assertTrue(np.isnan(record.positions).all())
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         np.testing.assert_array_equal(record.track_ids, np.arange(2, dtype=np.uint32))
         self.assertEqual(plan['selected']['independent_audit']['visible_samples'], 0)
 

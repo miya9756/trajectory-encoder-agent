@@ -15,6 +15,7 @@ from trajectory_common.reference_transport import (
     pack_mesh_reference as _pack,
     unpack_mesh_reference as _unpack_common,
 )
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 _runtime = ReferenceRuntime(ReferencePolicy("PFPL"))
 _Budget = _runtime.budget
@@ -26,7 +27,7 @@ _run = _runtime.run
 
 AUTHOR_COMMIT = "36f5aaef42744ed78b4d1525b03a7fb2168b363c"
 PROFILES = ("abs-serial",)
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 32 << 20
 METHOD = "PFPL authored f32 ABS serial core with safe native-file transport"
 
@@ -76,7 +77,7 @@ def _native(payload, expected, tolerance):
 
 def _decode(blob, binary, digest, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     arrays, m, faces = _unpack_common(
         blob,
@@ -108,7 +109,7 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
             target.unlink()
     if _binary(binary)[1] != digest:
         raise ValueError("PFPL binary changed during decoding")
-    return MeshRecord(result, arrays["times"].copy(), faces.copy(), m)
+    return Field(result, arrays["times"].copy(), triangles=faces.copy(), metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):

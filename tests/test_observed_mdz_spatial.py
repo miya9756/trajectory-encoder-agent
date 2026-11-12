@@ -82,8 +82,8 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 self.assertEqual(record.times.tobytes(), self.times.tobytes())
                 self.assertEqual(record.track_ids.dtype, self.ids.dtype)
                 self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
-                self.assertEqual(record.organ_labels.dtype, self.labels.dtype)
-                self.assertEqual(record.organ_labels.tobytes(), self.labels.tobytes())
+                self.assertEqual(record.labels.dtype, self.labels.dtype)
+                self.assertEqual(record.labels.tobytes(), self.labels.tobytes())
                 np.testing.assert_array_equal(record.valid, self.valid)
                 self.assertEqual(metrics['complete_bytes'], len(blob))
                 self.assertTrue(metrics['audit_passed'])
@@ -142,7 +142,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 self.X, self.times, self.valid, 0.001, binary=self.binary, profile='lattice'
             )
             record = codec.decode_archive(blob, binary=self.binary)
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         np.testing.assert_array_equal(record.track_ids, np.arange(len(self.X), dtype=np.uint32))
 
     def test_shared_budget_spans_model_encode_and_fresh_decode(self):

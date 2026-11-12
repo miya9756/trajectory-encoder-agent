@@ -16,11 +16,11 @@ import zlib
 
 from trajectory_common.archive_registry import MESH_TOPOLOGY_INNER_KINDS as INNER_KINDS
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 KIND = 'mesh-topology-dtype-envelope-v1'
 EXACT_DTYPE_KINDS = ('hevc-mesh-v1', 'hevc-native-mesh-v1')
 MAX_HEADER = 64 << 10
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 def _pairs(pairs):
@@ -316,7 +316,7 @@ def decode_archive(
 ):
     """Restore exact topology without source arrays, sorting or model fitting."""
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
     from trajectory_codec.mesh.mesh_identity import faces, work_bytes
 
     if type(threads) is not int or not 1 <= threads <= 8:
@@ -388,7 +388,7 @@ def decode_archive(
     decoded_metadata = getattr(record, 'metadata', {})
     combined = dict(decoded_metadata) if isinstance(decoded_metadata, dict) else {}
     combined.update(metadata, archive_bytes=len(blob))
-    return MeshRecord(positions, clock, restored, combined)
+    return Field(positions, clock, triangles=restored, metadata=combined)
 
 
 def decode_wrapped(blob, inner_kind, *, binary, max_work_bytes, wall_seconds):

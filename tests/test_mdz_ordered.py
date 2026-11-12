@@ -9,7 +9,7 @@ from trajectory_codec.author import reference_mdz_ordered as ref
 from tests.test_mdz_reference import TransparentAuthor, fixture
 from trajectory_codec import container
 from trajectory_codec.native import ordering
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 class OrderedMdzContracts(unittest.TestCase):
@@ -144,7 +144,7 @@ class OrderedMdzContracts(unittest.TestCase):
 
         def shifted(*args, **kwargs):
             d = original(*args, **kwargs)
-            return MeshRecord(d.positions + 0.01, d.times, d.triangles, d.metadata)
+            return Field(d.positions + 0.01, d.times, triangles=d.triangles, metadata=d.metadata)
 
         with patch.object(ref, "_decode", side_effect=shifted):
             with self.assertRaisesRegex(ValueError, "source Euclidean error"):

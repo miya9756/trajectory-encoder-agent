@@ -109,8 +109,8 @@ class NativeHevcContracts(unittest.TestCase):
         self.assertEqual(record.times.tobytes(), self.clock.tobytes())
         self.assertEqual(record.track_ids.dtype, self.ids.dtype)
         self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
-        self.assertEqual(record.organ_labels.dtype, self.labels.dtype)
-        self.assertEqual(record.organ_labels.tobytes(), self.labels.tobytes())
+        self.assertEqual(record.labels.dtype, self.labels.dtype)
+        self.assertEqual(record.labels.tobytes(), self.labels.tobytes())
         self.assertEqual(record.valid.tobytes(), self.mask.tobytes())
         self.assertTrue(np.isnan(record.positions[~self.mask]).all())
         for row in range(len(self.X)):
@@ -199,7 +199,7 @@ class NativeHevcContracts(unittest.TestCase):
         self.assertEqual(record.positions.dtype, np.float64)
         self.assertEqual(record.triangles.dtype, faces.dtype)
         self.assertEqual(record.triangles.tobytes(), faces.tobytes())
-        self.assertFalse(hasattr(record, 'valid'))
+        self.assertIsNone(record.valid)
         self.assertEqual(metrics['bit_depth'], 10)
 
     def test_all_hidden_omits_video_without_fabricating_labels(self):
@@ -215,7 +215,7 @@ class NativeHevcContracts(unittest.TestCase):
         record = self.decode(blob)
         self.assertEqual(metrics['coded_planes'], 0)
         self.assertEqual(metrics['max_error'], 0.0)
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         self.assertTrue(np.isnan(record.positions).all())
 
     def test_source_free_decode_calls_neither_quantizer_sorter_nor_input_validation(self):

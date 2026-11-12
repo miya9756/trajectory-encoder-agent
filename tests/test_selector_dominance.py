@@ -14,7 +14,7 @@ from unittest.mock import Mock, patch
 import numpy as np
 from trajectory_codec.author import reference_mdz_pipeline as pipeline
 from trajectory_codec.author import reference_mdz as mdz
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 from trajectory_codec.mesh import mesh_topology_envelope, mesh_identity
 from trajectory_common.reference_encoding import DominatedPayload
 
@@ -65,7 +65,7 @@ class ExactSelectorDominance(unittest.TestCase):
                 faces = faces[:, [0, 2, 1]].copy()
             elif corrupt == 'dtype':
                 positions = positions.astype(np.float64)
-            return MeshRecord(positions, clock, faces, {})
+            return Field(positions, clock, triangles=faces, metadata={})
 
         return types.SimpleNamespace(
             test_label=label,

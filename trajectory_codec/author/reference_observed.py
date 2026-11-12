@@ -19,7 +19,6 @@ Existing fixed-topology archives/adapters remain unchanged.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import importlib
 import json
 import math
@@ -32,8 +31,10 @@ from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntim
 from trajectory_common.reference_transport import hexadecimal
 from trajectory_common.archive_registry import REFERENCE_MODULES
 from trajectory_common.mdz_policy import effective_profile, unsafe_full_probe
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 64 << 20
 MAX_ARCHIVE_BYTES = MAX_STREAM_BYTES + (4 << 20)
 MAX_IDENTITY_BYTES = 2 << 20
@@ -52,16 +53,6 @@ _runtime = ReferenceRuntime(
     )
 )
 _run = _runtime.run
-
-
-@dataclass(frozen=True)
-class ObservedRecord:
-    positions: object
-    times: object
-    valid: object
-    track_ids: object
-    organ_labels: object
-    metadata: dict
 
 
 def _method(method, profile):
@@ -614,13 +605,13 @@ def _decode(blob, binary, digest, dependencies, max_work_bytes, budget, *, prepa
     if m['method'] == 'mixpiece' and module._dependencies(binary) != dependencies:
         raise ValueError('Mix-Piece decoder dependencies changed during decoding')
     budget.remaining()
-    return ObservedRecord(
+    return Field(
         result,
         identity['times'].copy(),
         identity['valid'].copy(),
-        identity['track_ids'].copy(),
-        None if 'organ_labels' not in identity else identity['organ_labels'].copy(),
-        m,
+        track_ids=identity['track_ids'].copy(),
+        labels=None if 'organ_labels' not in identity else identity['organ_labels'].copy(),
+        metadata=m,
     )
 
 
@@ -734,12 +725,9 @@ def encode_candidate(
         or not np.array_equal(restored.valid, mask)
         or restored.track_ids.dtype != ids.dtype
         or not np.array_equal(restored.track_ids, ids)
-        or (labels is None) != (restored.organ_labels is None)
+        or (labels is None) != (restored.labels is None)
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or not np.array_equal(restored.organ_labels, labels)
-        )
+        and (restored.labels.dtype != labels.dtype or not np.array_equal(restored.labels, labels))
         or not np.all(np.isnan(restored.positions[~mask]))
     ):
         raise ValueError('Observed reference changed original identity/visibility')

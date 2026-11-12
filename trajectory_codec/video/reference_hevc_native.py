@@ -22,6 +22,7 @@ import zlib
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 from trajectory_codec.video import hevc_pixels
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 OBSERVED_KIND = 'hevc-native-observed-field-v1'
 MESH_KIND = 'hevc-native-mesh-v1'
@@ -30,7 +31,7 @@ VIDEO_PROFILE_8 = hevc_pixels.NATIVE_GRAY8
 VIDEO_PROFILE_8_RGB = hevc_pixels.NATIVE_RGB8
 QUANTIZER = 'first-observed-seed-axis-minmax-native-v1'
 CRFS = hevc_pixels.CRFS
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_SIDE_BYTES = 8 << 20
 MAX_HEADER_BYTES = 64 << 10
@@ -350,8 +351,7 @@ def _layout(blob, cap, compression):
 def _decode(blob, binary, digest, work, budget):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.observed_archive import ObservedRecord
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     m, outer = _layout(blob, MAX_ARCHIVE_BYTES, 'none')
     fields = {
@@ -565,8 +565,8 @@ def _decode(blob, binary, digest, work, budget):
         if len(live):
             output[row, live[0]] = anchors[row]
     if faces is not None:
-        return MeshRecord(output, clock, faces, m)
-    return ObservedRecord(output, clock, mask, ids, labels, m)
+        return Field(output, clock, triangles=faces, metadata=m)
+    return Field(output, clock, mask, track_ids=ids, labels=labels, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=178):
@@ -771,12 +771,9 @@ def encode(
         restored.valid.tobytes() != mask.tobytes()
         or restored.track_ids.dtype != ids.dtype
         or restored.track_ids.tobytes() != ids.tobytes()
-        or (restored.organ_labels is None) != (labels is None)
+        or (restored.labels is None) != (labels is None)
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or restored.organ_labels.tobytes() != labels.tobytes()
-        )
+        and (restored.labels.dtype != labels.dtype or restored.labels.tobytes() != labels.tobytes())
     ):
         raise ValueError('Original identities/labels/visibility changed')
     maximum = normalized_squares = scale = 0.0

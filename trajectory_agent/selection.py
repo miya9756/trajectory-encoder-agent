@@ -23,13 +23,13 @@ import time
 import numpy as np
 
 from .candidate_search import SearchFailure, implementation_fingerprints
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAX_PILOT_TRACKS = 512
 MAX_TILE_TRACKS = 256
 MAX_PILOT_SAMPLES = 262144
 MAX_FRAMES = 4096
 MAX_CANDIDATES = 12
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 class SelectionFailure(SearchFailure):
@@ -98,7 +98,7 @@ def _prepare(X, times, valid, pilot_tracks, tile_tracks, max_pilot_samples, max_
     shape = _shape(X.shape)
     if X.dtype not in (np.dtype('float32'), np.dtype('float64')):
         raise ValueError('positions must be float32 or float64')
-    max_work_bytes = _integer(max_work_bytes, 'max_work_bytes', 1 << 20, 8 << 30)
+    max_work_bytes = work_bytes(max_work_bytes)
     tiles = track_tiles(
         shape,
         pilot_tracks=pilot_tracks,
@@ -679,7 +679,7 @@ def select_encoder(
     """
     from trajectory_codec.search import SearchSession, SearchLimitExceeded
 
-    session_work = _integer(max_work_bytes, 'max_work_bytes', 1 << 20, 8 << 30)
+    session_work = work_bytes(max_work_bytes)
     session = SearchSession(
         max_work_bytes=session_work,
         cache_bytes=search_cache_bytes,

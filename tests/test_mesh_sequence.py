@@ -14,7 +14,7 @@ import zlib
 import numpy as np
 from trajectory_codec import api, container
 from trajectory_codec.mesh import mesh_archive, mesh_sequence as sequence
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 def fixture(dtype=np.float32, frames=10):
@@ -269,7 +269,7 @@ class MeshSequenceContracts(unittest.TestCase):
     def test_fresh_original_source_audit_cannot_be_bypassed_by_metrics(self):
         def shifted(packet, **options):
             r = self.callbacks.decode(packet, **options)
-            return MeshRecord(r.positions + 0.01, r.times, r.triangles, r.metadata)
+            return Field(r.positions + 0.01, r.times, triangles=r.triangles, metadata=r.metadata)
 
         output = self.path()
         with self.assertRaisesRegex(ValueError, 'source-position audit'):
@@ -344,7 +344,7 @@ class MeshSequenceContracts(unittest.TestCase):
                     x = x[:-1]
                 else:
                     x[0, 0, 0] = np.nan
-                return MeshRecord(x, t, f, r.metadata)
+                return Field(x, t, triangles=f, metadata=r.metadata)
 
             with self.subTest(kind=kind), sequence.MeshSequenceReader(
                 path, max_work_bytes=64 << 20

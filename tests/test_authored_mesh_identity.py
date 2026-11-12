@@ -209,12 +209,12 @@ class AuthoredMeshIdentity(unittest.TestCase):
 
     def test_failed_public_position_audit_is_counted_before_failure(self):
         from trajectory_codec.author import reference_mdz as mdz
-        from trajectory_codec.mesh.mesh_archive import MeshRecord
+        from trajectory_codec.field import Field
         from trajectory_common.reference_encoding import EncodingWork
 
         source, clock, faces = mdz_fixture()
         context = EncodingWork((0, 0, 0), 0, 256 << 20)
-        bad = MeshRecord(source + 0.5, clock.copy(), faces.copy(), {})
+        bad = Field(source + 0.5, clock.copy(), triangles=faces.copy(), metadata={})
         with tempfile.TemporaryDirectory() as folder:
             binary = Path(folder) / 'test-mdz'
             binary.write_bytes(b'test-only')

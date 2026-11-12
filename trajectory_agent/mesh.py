@@ -18,8 +18,9 @@ from pathlib import Path
 import signal
 import sys
 import time
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_VERTICES = 8192
 MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
@@ -80,7 +81,7 @@ def _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes):
     ):
         raise ValueError("Mesh triangles must be a bounded nonempty integer (faces,3) ndarray")
     _integer(batch_tracks, 1, 256, "batch_tracks")
-    _integer(max_work_bytes, 1 << 20, 8 << 30, "max_work_bytes")
+    work_bytes(max_work_bytes)
     if (
         isinstance(epsilon, bool)
         or not isinstance(epsilon, (int, float, np.number))

@@ -15,6 +15,7 @@ import numpy as np
 
 from trajectory_agent import mesh
 from trajectory_codec.mesh import mesh_archive
+from trajectory_codec.field import Field
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,7 +86,7 @@ class MeshCandidateContracts(unittest.TestCase):
 
         def shifted(blob, **kwargs):
             d = decode(blob, **kwargs)
-            return mesh_archive.MeshRecord(d.positions + 0.02, d.times, d.triangles, d.metadata)
+            return Field(d.positions + 0.02, d.times, triangles=d.triangles, metadata=d.metadata)
 
         with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh", side_effect=shifted):
             with self.assertRaisesRegex(ValueError, "exceeds epsilon"):
@@ -93,7 +94,7 @@ class MeshCandidateContracts(unittest.TestCase):
 
         def changed_clock(blob, **kwargs):
             d = decode(blob, **kwargs)
-            return mesh_archive.MeshRecord(d.positions, d.times + 1, d.triangles, d.metadata)
+            return Field(d.positions, d.times + 1, triangles=d.triangles, metadata=d.metadata)
 
         with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh", side_effect=changed_clock):
             with self.assertRaisesRegex(ValueError, "timestamps"):

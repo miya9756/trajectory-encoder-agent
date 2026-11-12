@@ -11,22 +11,14 @@ import hashlib
 import json
 import math
 import time
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAX_VERTICES = 1 << 32
 MAX_FRAMES = 4096
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 class MeshSourceError(ValueError):
     """A well-formed final packet exceeds its source distortion ceiling."""
-
-
-def work_bytes(value):
-    if type(value) is not int or not 1 << 20 <= value <= 2**63 - 1:
-        raise ValueError(
-            'Mesh identity workspace must be an explicit integer in 1 MiB..2**63-1 bytes'
-        )
-    return value
 
 
 def faces(value, vertices, *, max_work_bytes=DEFAULT_WORK_BYTES):

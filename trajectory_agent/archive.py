@@ -26,8 +26,9 @@ from trajectory_common.archive_registry import (
     AUTHOR_FAMILIES,
     decoder_route,
 )
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 _PREFIX = struct.Struct('<8sII')
 _FAMILIES = AUTHOR_FAMILIES
@@ -81,8 +82,7 @@ def decode_archive(
     function returns the original decoder's typed record and does not invent
     IDs, visibility, topology or claims of an original-source error re-audit.
     """
-    if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= DEFAULT_WORK_BYTES:
-        raise ValueError('Archive workspace must be from 1 to 256 MiB')
+    work_bytes(max_work_bytes)
     if type(threads) is not int or threads != 1:
         raise ValueError('Common archive decoding uses exactly one numerical thread')
     if (

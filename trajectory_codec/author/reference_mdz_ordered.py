@@ -88,7 +88,7 @@ def _unpack(blob, max_work_bytes):
 
 def _decode(blob, binary, digest, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     order, inner, m = _unpack(blob, max_work_bytes)
     if digest != m["binary_sha256"]:
@@ -98,7 +98,7 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
     result[order] = decoded.positions
     faces = np.ascontiguousarray(order[decoded.triangles], dtype="<u4")
     budget.remaining()
-    return MeshRecord(result, decoded.times.copy(), faces, m)
+    return Field(result, decoded.times.copy(), triangles=faces, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):

@@ -9,6 +9,7 @@ from __future__ import annotations
 import math, struct, tempfile, time
 from pathlib import Path
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 _runtime = ReferenceRuntime(ReferencePolicy('SPERR'))
 _Budget = _runtime.budget
@@ -25,7 +26,7 @@ from trajectory_common.reference_transport import (
 
 AUTHOR_COMMIT = "9a16ab0ea3af8f4d534634a51d51d65acb9fcb37"
 PROFILES = ("planes-nt", "planes-tn")
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 32 << 20
 METHOD = "SPERR official 2D CPU CLI, absolute pointwise error"
 
@@ -57,7 +58,7 @@ def _native(payload, dims):
 
 def _decode(blob, binary, digest, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     arrays, m, faces = _unpack_common(
         blob,
@@ -90,7 +91,7 @@ def _decode(blob, binary, digest, max_work_bytes, budget):
             target.unlink()
     if _binary(binary)[1] != digest:
         raise ValueError("SPERR binary changed during decoding")
-    return MeshRecord(result, arrays["times"].copy(), faces.copy(), m)
+    return Field(result, arrays["times"].copy(), triangles=faces.copy(), metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
