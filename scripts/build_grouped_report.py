@@ -4,6 +4,7 @@
 This script performs no compression experiments. Run only after all four input
 JSON files are final. Resource limits are set before numerical/plotting imports.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -18,8 +19,14 @@ import os
 from pathlib import Path
 import resource
 
-for _name in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS',
-              'BLIS_NUM_THREADS', 'NUMEXPR_NUM_THREADS', 'NUMBA_NUM_THREADS'):
+for _name in (
+    'OPENBLAS_NUM_THREADS',
+    'OMP_NUM_THREADS',
+    'MKL_NUM_THREADS',
+    'BLIS_NUM_THREADS',
+    'NUMEXPR_NUM_THREADS',
+    'NUMBA_NUM_THREADS',
+):
     os.environ[_name] = '1'
 if hasattr(os, 'sched_getaffinity'):
     _allowed = sorted(os.sched_getaffinity(0))
@@ -29,30 +36,64 @@ resource.setrlimit(resource.RLIMIT_CPU, (60, 65))
 
 SCRIPT = Path(__file__).resolve()
 ROOT = SCRIPT.parent.parent if SCRIPT.parent.name == 'scripts' else SCRIPT.parents[2]
-os.environ.setdefault('MPLCONFIGDIR', str(Path(os.environ.get('TMPDIR','/tmp'))/'fit-outline-grouped-report-mpl'))
-_cache_root = Path(os.environ.get('TMPDIR','/tmp'))/'fit-outline-grouped-report-cache'
-_cache_root.mkdir(parents=True,exist_ok=True)
+os.environ.setdefault(
+    'MPLCONFIGDIR', str(Path(os.environ.get('TMPDIR', '/tmp')) / 'fit-outline-grouped-report-mpl')
+)
+_cache_root = Path(os.environ.get('TMPDIR', '/tmp')) / 'fit-outline-grouped-report-cache'
+_cache_root.mkdir(parents=True, exist_ok=True)
 os.environ.setdefault('XDG_CACHE_HOME', str(_cache_root))
 
 import numpy as np
 import matplotlib
+
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 from matplotlib.ticker import FuncFormatter
 
 DATASETS = ('kubric', 'adt', 'pstudio', 'drivetrack')
 DATASET_NAMES = {'kubric': 'Kubric', 'adt': 'ADT', 'pstudio': 'PStudio', 'drivetrack': 'DriveTrack'}
-LABELS = {'delta': 'Dense delta', 'sparse': 'Temporal sparse', 'sparse-layout': 'Sparse + layout auto',
-          'grouped-motion': 'Knot groups + motion', 'grouped-plas': 'Knot groups + PLAS-inspired',
-          'rigid-motion': 'Shared rigid + motion', 'rigid-plas': 'Shared rigid + PLAS-inspired',
-          'old-auto': 'Previous Auto', 'new-auto': 'New Auto', 'drop5-plas': 'PLAS-inspired + drop ≤5%'}
-COLORS = {'old-auto': '#8996a3', 'new-auto': '#007f76', 'delta': '#476b9a',
-          'sparse-layout': '#9c6a9f', 'grouped-plas': '#d39332', 'rigid-plas': '#007f76'}
-ABLATION = ('delta', 'sparse', 'sparse-layout', 'grouped-motion', 'grouped-plas', 'rigid-motion', 'rigid-plas')
+LABELS = {
+    'delta': 'Dense delta',
+    'sparse': 'Temporal sparse',
+    'sparse-layout': 'Sparse + layout auto',
+    'grouped-motion': 'Knot groups + motion',
+    'grouped-plas': 'Knot groups + PLAS-inspired',
+    'rigid-motion': 'Shared rigid + motion',
+    'rigid-plas': 'Shared rigid + PLAS-inspired',
+    'old-auto': 'Previous Auto',
+    'new-auto': 'New Auto',
+    'drop5-plas': 'PLAS-inspired + drop ≤5%',
+}
+COLORS = {
+    'old-auto': '#8996a3',
+    'new-auto': '#007f76',
+    'delta': '#476b9a',
+    'sparse-layout': '#9c6a9f',
+    'grouped-plas': '#d39332',
+    'rigid-plas': '#007f76',
+}
+ABLATION = (
+    'delta',
+    'sparse',
+    'sparse-layout',
+    'grouped-motion',
+    'grouped-plas',
+    'rigid-motion',
+    'rigid-plas',
+)
 QUALITY = ('delta', 'old-auto', 'new-auto', 'grouped-plas', 'drop5-plas')
-SYNTHETICS = ('synthetic-rigid', 'synthetic-three-rigid-groups',
-              'synthetic-rigid-plus-sparse-deformation', 'synthetic-independent-noise')
-SYNTHETIC_NAMES = ('One rigid\nobject', 'Three rigid\nobjects', 'Rigid + sparse\ndeformation', 'Independent\nnoise')
+SYNTHETICS = (
+    'synthetic-rigid',
+    'synthetic-three-rigid-groups',
+    'synthetic-rigid-plus-sparse-deformation',
+    'synthetic-independent-noise',
+)
+SYNTHETIC_NAMES = (
+    'One rigid\nobject',
+    'Three rigid\nobjects',
+    'Rigid + sparse\ndeformation',
+    'Independent\nnoise',
+)
 
 
 def digest(path):
@@ -64,9 +105,11 @@ def number(value, digits=3):
 
 
 def load_evidence(directory, checkout):
-    reports = {name: json.loads((directory/(name+'.json')).read_text())
-               for name in ('synthetic', 'calibration', 'heldout')}
-    tests = json.loads((directory/'tests.json').read_text())
+    reports = {
+        name: json.loads((directory / (name + '.json')).read_text())
+        for name in ('synthetic', 'calibration', 'heldout')
+    }
+    tests = json.loads((directory / 'tests.json').read_text())
     source_hashes = None
     manifest_hash = None
     benchmark_hash = None
@@ -76,7 +119,10 @@ def load_evidence(directory, checkout):
         assert report['single_timed_pass'] is True
         assert report['code_unchanged'] is True
         config = report['frozen_config']
-        assert hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest() == report['frozen_config_sha256']
+        assert (
+            hashlib.sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
+            == report['frozen_config_sha256']
+        )
         assert config['code_sha256'] == report['code_end_sha256']
         assert config['batch_tracks'] == 128
         assert config['split'] == phase
@@ -99,44 +145,66 @@ def load_evidence(directory, checkout):
         for row in report['rows']:
             assert row['label'] in labels
             assert row['passed'] is True
-            assert row['packets'] == math.ceil(row['shape'][0]/128)
+            assert row['packets'] == math.ceil(row['shape'][0] / 128)
             assert 0 <= row['max_error'] <= row['epsilon']
-            assert 0 <= row['rms_error'] <= row['max_error']+1e-14
+            assert 0 <= row['rms_error'] <= row['max_error'] + 1e-14
             assert row['encoded_bytes'] > 0
             assert row['encode_seconds'] > 0 and row['decode_seconds'] > 0
             assert 0 <= row['retained_visible_samples'] <= row['source_visible_samples']
             assert 0 <= row['retained_nonempty_tracks'] <= row['source_nonempty_tracks']
-            assert math.isclose(row['sample_coverage'], row['retained_visible_samples']/max(1,row['source_visible_samples']))
-            assert math.isclose(row['track_coverage'], row['retained_nonempty_tracks']/max(1,row['source_nonempty_tracks']))
+            assert math.isclose(
+                row['sample_coverage'],
+                row['retained_visible_samples'] / max(1, row['source_visible_samples']),
+            )
+            assert math.isclose(
+                row['track_coverage'],
+                row['retained_nonempty_tracks'] / max(1, row['source_nonempty_tracks']),
+            )
             if row['label'] != 'drop5-plas':
                 assert row['full_coverage'] is True
                 assert row['source_visible_samples'] == row['retained_visible_samples']
                 assert row['source_nonempty_tracks'] == row['retained_nonempty_tracks']
             else:
-                assert row['options']['drop_fraction'] == .05
-                assert row['retained_nonempty_tracks'] >= .95*row['source_nonempty_tracks']-1e-10
+                assert row['options']['drop_fraction'] == 0.05
+                assert (
+                    row['retained_nonempty_tracks'] >= 0.95 * row['source_nonempty_tracks'] - 1e-10
+                )
             by_case.setdefault(row['case'], []).append(row)
         assert by_case
         for case, rows in by_case.items():
             assert sorted(r['label'] for r in rows) == sorted(labels), f'incomplete case {case}'
             reference = rows[0]
             for row in rows:
-                for key in ('shape', 'units', 'epsilon', 'source_visible_samples', 'source_nonempty_tracks', 'dataset', 'packets'):
-                    assert row[key] == reference[key], f'{phase}/{case} source contract differs: {key}'
+                for key in (
+                    'shape',
+                    'units',
+                    'epsilon',
+                    'source_visible_samples',
+                    'source_nonempty_tracks',
+                    'dataset',
+                    'packets',
+                ):
+                    assert (
+                        row[key] == reference[key]
+                    ), f'{phase}/{case} source contract differs: {key}'
                 if row['label'] == 'new-auto':
                     old = next(r for r in rows if r['label'] == 'old-auto')
-                    assert row['encoded_bytes'] <= old['encoded_bytes'], 'complete-packet witness failed'
+                    assert (
+                        row['encoded_bytes'] <= old['encoded_bytes']
+                    ), 'complete-packet witness failed'
                 if row['label'] == 'drop5-plas':
                     strict = next(r for r in rows if r['label'] == 'grouped-plas')
-                    assert row['encoded_bytes'] <= strict['encoded_bytes'], 'coverage complete-packet witness failed'
+                    assert (
+                        row['encoded_bytes'] <= strict['encoded_bytes']
+                    ), 'coverage complete-packet witness failed'
         assert len(by_case) == (4 if phase == 'synthetic' else 6 if phase == 'calibration' else 12)
         if phase != 'synthetic':
             assert {r['dataset'] for r in report['rows']} == set(DATASETS)
         else:
             assert set(by_case) == set(SYNTHETICS)
     for filename, expected in source_hashes.items():
-        assert digest(checkout/filename) == expected, f'frozen source changed: {filename}'
-    assert digest(checkout/'benchmarks/trajectory_grouped.py') == benchmark_hash
+        assert digest(checkout / filename) == expected, f'frozen source changed: {filename}'
+    assert digest(checkout / 'benchmarks/trajectory_grouped.py') == benchmark_hash
     if 'phases' in tests:
         assert all(p['passed'] is True for p in tests['phases'])
         count = sum(p['tests'] for p in tests['phases'])
@@ -164,17 +232,28 @@ def aggregate(rows):
     encoded = sum(r['encoded_bytes'] for r in rows)
     seconds = sum(r['encode_seconds'] for r in rows)
     decode = sum(r['decode_seconds'] for r in rows)
-    rms = math.sqrt(sum(r['squared_error_sum'] for r in rows)/max(1,kept))
-    return dict(clips=len(rows), units=next(iter(units)), epsilon=eps,
-                encoded_bytes=encoded, encode_seconds=seconds, decode_seconds=decode,
-                encode_ms_per_1000_visible=seconds*1e6/max(1,source),
-                decode_ms_per_1000_retained=decode*1e6/max(1,kept),
-                source_visible_samples=source, retained_visible_samples=kept,
-                source_nonempty_tracks=source_tracks, retained_nonempty_tracks=kept_tracks,
-                track_coverage=kept_tracks/max(1,source_tracks), sample_coverage=kept/max(1,source),
-                rms_error=rms, max_error=max(r['max_error'] for r in rows),
-                normalized_rms=rms/eps, normalized_max=max(r['max_error'] for r in rows)/eps,
-                full_coverage=all(r['full_coverage'] for r in rows))
+    rms = math.sqrt(sum(r['squared_error_sum'] for r in rows) / max(1, kept))
+    return dict(
+        clips=len(rows),
+        units=next(iter(units)),
+        epsilon=eps,
+        encoded_bytes=encoded,
+        encode_seconds=seconds,
+        decode_seconds=decode,
+        encode_ms_per_1000_visible=seconds * 1e6 / max(1, source),
+        decode_ms_per_1000_retained=decode * 1e6 / max(1, kept),
+        source_visible_samples=source,
+        retained_visible_samples=kept,
+        source_nonempty_tracks=source_tracks,
+        retained_nonempty_tracks=kept_tracks,
+        track_coverage=kept_tracks / max(1, source_tracks),
+        sample_coverage=kept / max(1, source),
+        rms_error=rms,
+        max_error=max(r['max_error'] for r in rows),
+        normalized_rms=rms / eps,
+        normalized_max=max(r['max_error'] for r in rows) / eps,
+        full_coverage=all(r['full_coverage'] for r in rows),
+    )
 
 
 def aggregates(reports):
@@ -186,151 +265,384 @@ def aggregates(reports):
         for key in keys:
             result[phase][key] = {}
             for label in labels:
-                rows = [r for r in report['rows'] if r['label'] == label
-                        and r['case' if phase == 'synthetic' else 'dataset'] == key]
+                rows = [
+                    r
+                    for r in report['rows']
+                    if r['label'] == label
+                    and r['case' if phase == 'synthetic' else 'dataset'] == key
+                ]
                 result[phase][key][label] = aggregate(rows)
     return result
 
 
 def make_figure(data, path):
-    plt.rcParams.update({'font.family':'DejaVu Sans', 'font.size':10.5,
-                         'axes.labelsize':10.5, 'axes.titlesize':13,
-                         'axes.spines.top':False, 'axes.spines.right':False,
-                         'savefig.facecolor':'white', 'svg.fonttype':'none',
-                         'svg.hashsalt':'fit-outline-grouped-v1'})
-    fig, axes = plt.subplots(2,2,figsize=(14.8,10.6))
-    fig.subplots_adjust(left=.075,right=.925,top=.87,bottom=.205,wspace=.30,hspace=.53)
-    fig.suptitle('Grouped spatiotemporal compression: gains and costs',x=.075,y=.977,ha='left',fontsize=21,fontweight='bold')
-    fig.text(.075,.934,'Frozen re-evaluation · complete packets · 128-track batches · one CPU worker / BLAS thread',fontsize=11.4,color='#4b5763')
+    plt.rcParams.update(
+        {
+            'font.family': 'DejaVu Sans',
+            'font.size': 10.5,
+            'axes.labelsize': 10.5,
+            'axes.titlesize': 13,
+            'axes.spines.top': False,
+            'axes.spines.right': False,
+            'savefig.facecolor': 'white',
+            'svg.fonttype': 'none',
+            'svg.hashsalt': 'fit-outline-grouped-v1',
+        }
+    )
+    fig, axes = plt.subplots(2, 2, figsize=(14.8, 10.6))
+    fig.subplots_adjust(left=0.075, right=0.925, top=0.87, bottom=0.205, wspace=0.30, hspace=0.53)
+    fig.suptitle(
+        'Grouped spatiotemporal compression: gains and costs',
+        x=0.075,
+        y=0.977,
+        ha='left',
+        fontsize=21,
+        fontweight='bold',
+    )
+    fig.text(
+        0.075,
+        0.934,
+        'Frozen re-evaluation · complete packets · 128-track batches · one CPU worker / BLAS thread',
+        fontsize=11.4,
+        color='#4b5763',
+    )
     held = data['heldout']
-    names = [DATASET_NAMES[d]+'\n'+('0.5 px' if d == 'kubric' else '1 cm') for d in DATASETS]
+    names = [DATASET_NAMES[d] + '\n' + ('0.5 px' if d == 'kubric' else '1 cm') for d in DATASETS]
     x = np.arange(len(DATASETS))
-    ax = axes[0,0]
-    ratios = [held[d]['new-auto']['encoded_bytes']/held[d]['old-auto']['encoded_bytes'] for d in DATASETS]
-    bars = ax.bar(x,ratios,color=COLORS['new-auto'],width=.58)
-    ax.axhline(1,color='#64707b',lw=1.2,ls='--',zorder=0)
-    ax.set(title='A  Strict storage: New Auto / Previous Auto',ylabel='Complete packet byte ratio (lower is better)',xticks=x,xticklabels=names)
-    ax.set_title(ax.get_title(),pad=30)
-    ax.set_ylim(0,1.19)
-    for bar,value in zip(bars,ratios):
-        ax.text(bar.get_x()+bar.get_width()/2,value+.032,f'{value:.3f}×\n{(1-value)*100:.1f}% saved',ha='center',va='bottom',fontsize=10.5)
-    ax.text(.01,1.045,'Same original samples and error bound; no tracks dropped.',transform=ax.transAxes,fontsize=9.8,color='#4b5763')
-    ax.yaxis.grid(True,alpha=.18);ax.set_axisbelow(True)
-    ax = axes[0,1]
-    width=.33
-    for offset,label in ((-.5,'old-auto'),(.5,'new-auto')):
-        values=[held[d][label]['encode_ms_per_1000_visible'] for d in DATASETS]
-        bars=ax.bar(x+offset*width,values,width,color=COLORS[label],label=LABELS[label])
-        for bar,value in zip(bars,values):
-            ax.annotate(f'{value:.2f}',(bar.get_x()+bar.get_width()/2,value),xytext=(0,4),textcoords='offset points',ha='center',va='bottom',fontsize=9)
+    ax = axes[0, 0]
+    ratios = [
+        held[d]['new-auto']['encoded_bytes'] / held[d]['old-auto']['encoded_bytes']
+        for d in DATASETS
+    ]
+    bars = ax.bar(x, ratios, color=COLORS['new-auto'], width=0.58)
+    ax.axhline(1, color='#64707b', lw=1.2, ls='--', zorder=0)
+    ax.set(
+        title='A  Strict storage: New Auto / Previous Auto',
+        ylabel='Complete packet byte ratio (lower is better)',
+        xticks=x,
+        xticklabels=names,
+    )
+    ax.set_title(ax.get_title(), pad=30)
+    ax.set_ylim(0, 1.19)
+    for bar, value in zip(bars, ratios):
+        ax.text(
+            bar.get_x() + bar.get_width() / 2,
+            value + 0.032,
+            f'{value:.3f}×\n{(1-value)*100:.1f}% saved',
+            ha='center',
+            va='bottom',
+            fontsize=10.5,
+        )
+    ax.text(
+        0.01,
+        1.045,
+        'Same original samples and error bound; no tracks dropped.',
+        transform=ax.transAxes,
+        fontsize=9.8,
+        color='#4b5763',
+    )
+    ax.yaxis.grid(True, alpha=0.18)
+    ax.set_axisbelow(True)
+    ax = axes[0, 1]
+    width = 0.33
+    for offset, label in ((-0.5, 'old-auto'), (0.5, 'new-auto')):
+        values = [held[d][label]['encode_ms_per_1000_visible'] for d in DATASETS]
+        bars = ax.bar(x + offset * width, values, width, color=COLORS[label], label=LABELS[label])
+        for bar, value in zip(bars, values):
+            ax.annotate(
+                f'{value:.2f}',
+                (bar.get_x() + bar.get_width() / 2, value),
+                xytext=(0, 4),
+                textcoords='offset points',
+                ha='center',
+                va='bottom',
+                fontsize=9,
+            )
     ax.set_yscale('log')
-    ax.set(title='B  Encoding cost at the same strict budgets',ylabel='ms per 1,000 source-visible positions (log)',xticks=x,xticklabels=names)
-    ax.set_title(ax.get_title(),pad=30)
-    ax.text(.01,1.045,'Configured candidate search and internal checks are included.',transform=ax.transAxes,fontsize=9.6,color='#4b5763')
-    ax.margins(y=.25);ax.legend(frameon=False,loc='upper left',fontsize=9.8)
-    ax.yaxis.grid(True,which='both',alpha=.18);ax.set_axisbelow(True)
-    ax = axes[1,0]
-    chosen=('delta','sparse-layout','grouped-plas','rigid-plas')
-    width=.19
-    for i,label in enumerate(chosen):
-        values=[data['synthetic'][case][label]['encoded_bytes']/1024 for case in SYNTHETICS]
-        ax.bar(x+(i-1.5)*width,values,width,color=COLORS[label],label=LABELS[label])
+    ax.set(
+        title='B  Encoding cost at the same strict budgets',
+        ylabel='ms per 1,000 source-visible positions (log)',
+        xticks=x,
+        xticklabels=names,
+    )
+    ax.set_title(ax.get_title(), pad=30)
+    ax.text(
+        0.01,
+        1.045,
+        'Configured candidate search and internal checks are included.',
+        transform=ax.transAxes,
+        fontsize=9.6,
+        color='#4b5763',
+    )
+    ax.margins(y=0.25)
+    ax.legend(frameon=False, loc='upper left', fontsize=9.8)
+    ax.yaxis.grid(True, which='both', alpha=0.18)
+    ax.set_axisbelow(True)
+    ax = axes[1, 0]
+    chosen = ('delta', 'sparse-layout', 'grouped-plas', 'rigid-plas')
+    width = 0.19
+    for i, label in enumerate(chosen):
+        values = [data['synthetic'][case][label]['encoded_bytes'] / 1024 for case in SYNTHETICS]
+        ax.bar(x + (i - 1.5) * width, values, width, color=COLORS[label], label=LABELS[label])
     ax.set_yscale('log')
-    ax.set(title='C  Controlled coherence and failure cases',ylabel='Actual packet KiB (log; lower is better)',xticks=x,xticklabels=SYNTHETIC_NAMES)
-    ax.set_title(ax.get_title(),pad=30)
-    ax.text(.01,1.045,'128 tracks × 80 frames; ε = 0.005 synthetic units.',transform=ax.transAxes,fontsize=9.8,color='#4b5763')
-    ax.legend(frameon=False,fontsize=8.8,ncol=2,loc='upper center',bbox_to_anchor=(.5,-.22))
-    ax.yaxis.grid(True,which='both',alpha=.18);ax.set_axisbelow(True)
-    ax = axes[1,1]
-    ratios=[held[d]['drop5-plas']['encoded_bytes']/held[d]['grouped-plas']['encoded_bytes'] for d in DATASETS]
-    bars=ax.bar(x,ratios,width=.5,color='#d39332',label='Bytes / strict PLAS-inspired')
-    ax.axhline(1,color='#64707b',lw=1.1,ls='--')
-    ax.set(title='D  Optional coverage loss: bytes and retained data',ylabel='Packet byte ratio vs strict PLAS-inspired',xticks=x,xticklabels=names)
-    ax.set_title(ax.get_title(),pad=30)
-    ax.text(.01,1.045,'Position tolerance applies only to retained observations.',transform=ax.transAxes,fontsize=9.7,color='#4b5763')
-    ax.set_ylim(0,max(1.18,max(ratios)*1.19))
-    for bar,value in zip(bars,ratios):
-        ax.annotate(f'{value:.3f}×',(bar.get_x()+bar.get_width()/2,value),xytext=(0,4),textcoords='offset points',ha='center',fontsize=9.5)
-    right=ax.twinx();right.spines['right'].set_visible(True)
-    tracks=[held[d]['drop5-plas']['track_coverage']*100 for d in DATASETS]
-    samples=[held[d]['drop5-plas']['sample_coverage']*100 for d in DATASETS]
-    right.plot(x,tracks,'o-',color='#334e68',lw=1.6,label='Nonempty tracks retained')
-    right.plot(x,samples,'s--',color='#b04e42',lw=1.6,label='Visible samples retained')
-    right.set(ylabel='Retained source coverage (%)',ylim=(max(0,min(tracks+samples)-2),101))
-    for i,(track,sample) in enumerate(zip(tracks,samples)):
-        right.annotate(f'{track:.1f} / {sample:.1f}%',(i,min(track,sample)),xytext=(0,-16),textcoords='offset points',ha='center',fontsize=8.9,color='#263746')
-    handles,labels=ax.get_legend_handles_labels();h,l=right.get_legend_handles_labels()
-    ax.legend(handles+h,labels+l,frameon=False,fontsize=8.7,loc='upper center',bbox_to_anchor=(.5,-.22),ncol=1)
-    ax.yaxis.grid(True,alpha=.18);ax.set_axisbelow(True)
-    fig.text(.075,.076,'A–B: compare within each dataset; pixel and meter errors are never pooled. C: all synthetic cases, including independent noise.',fontsize=10,color='#394956')
-    fig.text(.075,.051,'D: ≤5% of nonempty tracks may be removed per batch; sample loss can differ. Error is certified only on retained original samples.',fontsize=10,color='#394956')
-    fig.text(.075,.026,'Storage includes headers, permutations and nested models. Timings are one exploratory pass, with configured search/checks; no confidence intervals.',fontsize=10,color='#394956')
-    fig.savefig(path.with_suffix('.png'),dpi=210,metadata={'Title':'Grouped spatiotemporal compression comparison','Description':'Frozen full-packet comparison; independent panel scales, no composite score.'})
-    fig.savefig(path.with_suffix('.svg'),metadata={'Title':'Grouped spatiotemporal compression comparison','Creator':'Fit Outline evidence report builder','Date':None})
+    ax.set(
+        title='C  Controlled coherence and failure cases',
+        ylabel='Actual packet KiB (log; lower is better)',
+        xticks=x,
+        xticklabels=SYNTHETIC_NAMES,
+    )
+    ax.set_title(ax.get_title(), pad=30)
+    ax.text(
+        0.01,
+        1.045,
+        '128 tracks × 80 frames; ε = 0.005 synthetic units.',
+        transform=ax.transAxes,
+        fontsize=9.8,
+        color='#4b5763',
+    )
+    ax.legend(frameon=False, fontsize=8.8, ncol=2, loc='upper center', bbox_to_anchor=(0.5, -0.22))
+    ax.yaxis.grid(True, which='both', alpha=0.18)
+    ax.set_axisbelow(True)
+    ax = axes[1, 1]
+    ratios = [
+        held[d]['drop5-plas']['encoded_bytes'] / held[d]['grouped-plas']['encoded_bytes']
+        for d in DATASETS
+    ]
+    bars = ax.bar(x, ratios, width=0.5, color='#d39332', label='Bytes / strict PLAS-inspired')
+    ax.axhline(1, color='#64707b', lw=1.1, ls='--')
+    ax.set(
+        title='D  Optional coverage loss: bytes and retained data',
+        ylabel='Packet byte ratio vs strict PLAS-inspired',
+        xticks=x,
+        xticklabels=names,
+    )
+    ax.set_title(ax.get_title(), pad=30)
+    ax.text(
+        0.01,
+        1.045,
+        'Position tolerance applies only to retained observations.',
+        transform=ax.transAxes,
+        fontsize=9.7,
+        color='#4b5763',
+    )
+    ax.set_ylim(0, max(1.18, max(ratios) * 1.19))
+    for bar, value in zip(bars, ratios):
+        ax.annotate(
+            f'{value:.3f}×',
+            (bar.get_x() + bar.get_width() / 2, value),
+            xytext=(0, 4),
+            textcoords='offset points',
+            ha='center',
+            fontsize=9.5,
+        )
+    right = ax.twinx()
+    right.spines['right'].set_visible(True)
+    tracks = [held[d]['drop5-plas']['track_coverage'] * 100 for d in DATASETS]
+    samples = [held[d]['drop5-plas']['sample_coverage'] * 100 for d in DATASETS]
+    right.plot(x, tracks, 'o-', color='#334e68', lw=1.6, label='Nonempty tracks retained')
+    right.plot(x, samples, 's--', color='#b04e42', lw=1.6, label='Visible samples retained')
+    right.set(ylabel='Retained source coverage (%)', ylim=(max(0, min(tracks + samples) - 2), 101))
+    for i, (track, sample) in enumerate(zip(tracks, samples)):
+        right.annotate(
+            f'{track:.1f} / {sample:.1f}%',
+            (i, min(track, sample)),
+            xytext=(0, -16),
+            textcoords='offset points',
+            ha='center',
+            fontsize=8.9,
+            color='#263746',
+        )
+    handles, labels = ax.get_legend_handles_labels()
+    h, l = right.get_legend_handles_labels()
+    ax.legend(
+        handles + h,
+        labels + l,
+        frameon=False,
+        fontsize=8.7,
+        loc='upper center',
+        bbox_to_anchor=(0.5, -0.22),
+        ncol=1,
+    )
+    ax.yaxis.grid(True, alpha=0.18)
+    ax.set_axisbelow(True)
+    fig.text(
+        0.075,
+        0.076,
+        'A–B: compare within each dataset; pixel and meter errors are never pooled. C: all synthetic cases, including independent noise.',
+        fontsize=10,
+        color='#394956',
+    )
+    fig.text(
+        0.075,
+        0.051,
+        'D: ≤5% of nonempty tracks may be removed per batch; sample loss can differ. Error is certified only on retained original samples.',
+        fontsize=10,
+        color='#394956',
+    )
+    fig.text(
+        0.075,
+        0.026,
+        'Storage includes headers, permutations and nested models. Timings are one exploratory pass, with configured search/checks; no confidence intervals.',
+        fontsize=10,
+        color='#394956',
+    )
+    fig.savefig(
+        path.with_suffix('.png'),
+        dpi=210,
+        metadata={
+            'Title': 'Grouped spatiotemporal compression comparison',
+            'Description': 'Frozen full-packet comparison; independent panel scales, no composite score.',
+        },
+    )
+    fig.savefig(
+        path.with_suffix('.svg'),
+        metadata={
+            'Title': 'Grouped spatiotemporal compression comparison',
+            'Creator': 'Fit Outline evidence report builder',
+            'Date': None,
+        },
+    )
     plt.close(fig)
 
 
 def table(headers, rows, classes=''):
-    return ('<div class="table-wrap"><table class="'+classes+'"><thead><tr>'
-            + ''.join('<th>'+html.escape(str(h))+'</th>' for h in headers)
-            + '</tr></thead><tbody>'
-            + ''.join('<tr>'+''.join('<td>'+str(cell)+'</td>' for cell in row)+'</tr>' for row in rows)
-            + '</tbody></table></div>')
+    return (
+        '<div class="table-wrap"><table class="'
+        + classes
+        + '"><thead><tr>'
+        + ''.join('<th>' + html.escape(str(h)) + '</th>' for h in headers)
+        + '</tr></thead><tbody>'
+        + ''.join(
+            '<tr>' + ''.join('<td>' + str(cell) + '</td>' for cell in row) + '</tr>' for row in rows
+        )
+        + '</tbody></table></div>'
+    )
 
 
 def result_table(data, phase):
     labels = QUALITY if phase == 'heldout' else ABLATION
-    rows=[]
+    rows = []
     for dataset in DATASETS:
         for label in labels:
-            a=data[phase][dataset][label]
-            rows.append((DATASET_NAMES[dataset], html.escape(LABELS[label]), number(a['encoded_bytes']/1024,1),
-                         number(a['encode_ms_per_1000_visible'],2),number(a['decode_ms_per_1000_retained'],2),
-                         f"{a['normalized_rms']:.3f} / {a['normalized_max']:.3f}",
-                         f"{a['track_coverage']*100:.2f}% / {a['sample_coverage']*100:.2f}%"))
-    return table(('Dataset','Codec','Packet KiB','Encode ms / 1k source','Decode ms / 1k retained',
-                  'RMS / ε | max / ε','Track | sample coverage'),rows)
+            a = data[phase][dataset][label]
+            rows.append(
+                (
+                    DATASET_NAMES[dataset],
+                    html.escape(LABELS[label]),
+                    number(a['encoded_bytes'] / 1024, 1),
+                    number(a['encode_ms_per_1000_visible'], 2),
+                    number(a['decode_ms_per_1000_retained'], 2),
+                    f"{a['normalized_rms']:.3f} / {a['normalized_max']:.3f}",
+                    f"{a['track_coverage']*100:.2f}% / {a['sample_coverage']*100:.2f}%",
+                )
+            )
+    return table(
+        (
+            'Dataset',
+            'Codec',
+            'Packet KiB',
+            'Encode ms / 1k source',
+            'Decode ms / 1k retained',
+            'RMS / ε | max / ε',
+            'Track | sample coverage',
+        ),
+        rows,
+    )
 
 
-def make_html(data, reports, tests_count, skipped_tests, png, input_hashes, source_hashes, manifest_hash, model_cap):
-    held=data['heldout']; summary=[]
+def make_html(
+    data,
+    reports,
+    tests_count,
+    skipped_tests,
+    png,
+    input_hashes,
+    source_hashes,
+    manifest_hash,
+    model_cap,
+):
+    held = data['heldout']
+    summary = []
     for dataset in DATASETS:
-        old=held[dataset]['old-auto'];new=held[dataset]['new-auto']
-        saving=100*(1-new['encoded_bytes']/old['encoded_bytes'])
-        cost=new['encode_seconds']/old['encode_seconds']
-        summary.append(f"<li><b>{DATASET_NAMES[dataset]}</b>: {saving:.2f}% fewer bytes; {cost:.2f}× encoding time versus Previous Auto.</li>")
-    strict_rows=[r for report in reports.values() for r in report['rows'] if r['label']!='drop5-plas']
-    drop_rows=[r for r in reports['heldout']['rows'] if r['label']=='drop5-plas']
-    max_strict=max(r['max_error']/r['epsilon'] for r in strict_rows)
-    max_drop=max(r['max_error']/r['epsilon'] for r in drop_rows)
-    source_table=[]
+        old = held[dataset]['old-auto']
+        new = held[dataset]['new-auto']
+        saving = 100 * (1 - new['encoded_bytes'] / old['encoded_bytes'])
+        cost = new['encode_seconds'] / old['encode_seconds']
+        summary.append(
+            f"<li><b>{DATASET_NAMES[dataset]}</b>: {saving:.2f}% fewer bytes; {cost:.2f}× encoding time versus Previous Auto.</li>"
+        )
+    strict_rows = [
+        r for report in reports.values() for r in report['rows'] if r['label'] != 'drop5-plas'
+    ]
+    drop_rows = [r for r in reports['heldout']['rows'] if r['label'] == 'drop5-plas']
+    max_strict = max(r['max_error'] / r['epsilon'] for r in strict_rows)
+    max_drop = max(r['max_error'] / r['epsilon'] for r in drop_rows)
+    source_table = []
     for dataset in DATASETS:
-        rows=[r for r in reports['heldout']['rows'] if r['dataset']==dataset and r['label']=='old-auto']
-        source_table.append((DATASET_NAMES[dataset],len(rows),sum(r['shape'][0] for r in rows),
-                             sum(r['source_nonempty_tracks'] for r in rows),sum(r['source_visible_samples'] for r in rows),
-                             '0.5 pixel' if dataset=='kubric' else '0.01 meter'))
-    resources=[]
-    for phase in ('synthetic','calibration','heldout'):
-        r=reports[phase];controls=r['resource_controls']
-        resources.append((phase,number(r['process_peak_rss_bytes']/(1<<20),1),
-                          number(r['total_wall_seconds'],2),number(r['total_cpu_seconds'],2),
-                          ', '.join(map(str,controls['affinity'])),controls['hard_address_space_bytes']//(1<<20)))
-    synthetic=[]
+        rows = [
+            r
+            for r in reports['heldout']['rows']
+            if r['dataset'] == dataset and r['label'] == 'old-auto'
+        ]
+        source_table.append(
+            (
+                DATASET_NAMES[dataset],
+                len(rows),
+                sum(r['shape'][0] for r in rows),
+                sum(r['source_nonempty_tracks'] for r in rows),
+                sum(r['source_visible_samples'] for r in rows),
+                '0.5 pixel' if dataset == 'kubric' else '0.01 meter',
+            )
+        )
+    resources = []
+    for phase in ('synthetic', 'calibration', 'heldout'):
+        r = reports[phase]
+        controls = r['resource_controls']
+        resources.append(
+            (
+                phase,
+                number(r['process_peak_rss_bytes'] / (1 << 20), 1),
+                number(r['total_wall_seconds'], 2),
+                number(r['total_cpu_seconds'], 2),
+                ', '.join(map(str, controls['affinity'])),
+                controls['hard_address_space_bytes'] // (1 << 20),
+            )
+        )
+    synthetic = []
     for case in SYNTHETICS:
         for label in ABLATION:
-            a=data['synthetic'][case][label]
-            synthetic.append((case.removeprefix('synthetic-'),html.escape(LABELS[label]),number(a['encoded_bytes']/1024,2),
-                              number(a['encode_ms_per_1000_visible'],2),f"{a['normalized_rms']:.3f} / {a['normalized_max']:.3f}"))
-    image_data=base64.b64encode(png.read_bytes()).decode()
-    links=' · '.join(f'<a href="trajectory-grouped-benchmark/{name}.json">{name}.json</a>' for name in ('synthetic','calibration','heldout','tests'))
-    hash_rows=[(html.escape(name),'<code>'+value+'</code>') for name,value in input_hashes.items()]
-    status_rows=[]
+            a = data['synthetic'][case][label]
+            synthetic.append(
+                (
+                    case.removeprefix('synthetic-'),
+                    html.escape(LABELS[label]),
+                    number(a['encoded_bytes'] / 1024, 2),
+                    number(a['encode_ms_per_1000_visible'], 2),
+                    f"{a['normalized_rms']:.3f} / {a['normalized_max']:.3f}",
+                )
+            )
+    image_data = base64.b64encode(png.read_bytes()).decode()
+    links = ' · '.join(
+        f'<a href="trajectory-grouped-benchmark/{name}.json">{name}.json</a>'
+        for name in ('synthetic', 'calibration', 'heldout', 'tests')
+    )
+    hash_rows = [
+        (html.escape(name), '<code>' + value + '</code>') for name, value in input_hashes.items()
+    ]
+    status_rows = []
     for dataset in DATASETS:
-        a=held[dataset]['drop5-plas'];b=held[dataset]['grouped-plas']
-        ratio=a['encoded_bytes']/b['encoded_bytes']
-        status_rows.append((DATASET_NAMES[dataset],f'{ratio:.4f}×',
-                            f"{a['track_coverage']*100:.3f}%",f"{a['sample_coverage']*100:.3f}%",
-                            'smaller packet' if ratio<1 else 'strict witness retained'))
+        a = held[dataset]['drop5-plas']
+        b = held[dataset]['grouped-plas']
+        ratio = a['encoded_bytes'] / b['encoded_bytes']
+        status_rows.append(
+            (
+                DATASET_NAMES[dataset],
+                f'{ratio:.4f}×',
+                f"{a['track_coverage']*100:.3f}%",
+                f"{a['sample_coverage']*100:.3f}%",
+                'smaller packet' if ratio < 1 else 'strict witness retained',
+            )
+        )
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grouped spatiotemporal compression — methods and frozen evaluation</title>
@@ -457,49 +769,113 @@ python fit_trajectories.py decode subset.trc -o reconstructed.npy \\
 
 
 def main():
-    parser=argparse.ArgumentParser(description=__doc__)
-    default_evidence = (ROOT/'docs/trajectory-grouped-benchmark'
-                        if (ROOT/'docs/trajectory-grouped-benchmark').is_dir()
-                        else ROOT/'outputs/trajectory-grouped-benchmark')
-    default_checkout = ROOT if (ROOT/'trajectory_codec').is_dir() else ROOT/'work/trajectory-grouped/checkout'
-    parser.add_argument('--evidence-dir',type=Path,default=default_evidence)
-    parser.add_argument('--output-dir',type=Path,default=ROOT/'outputs')
-    parser.add_argument('--checkout',type=Path,default=default_checkout)
-    args=parser.parse_args()
+    parser = argparse.ArgumentParser(description=__doc__)
+    default_evidence = (
+        ROOT / 'docs/trajectory-grouped-benchmark'
+        if (ROOT / 'docs/trajectory-grouped-benchmark').is_dir()
+        else ROOT / 'outputs/trajectory-grouped-benchmark'
+    )
+    default_checkout = (
+        ROOT if (ROOT / 'trajectory_codec').is_dir() else ROOT / 'work/trajectory-grouped/checkout'
+    )
+    parser.add_argument('--evidence-dir', type=Path, default=default_evidence)
+    parser.add_argument('--output-dir', type=Path, default=ROOT / 'outputs')
+    parser.add_argument('--checkout', type=Path, default=default_checkout)
+    args = parser.parse_args()
     assert args.evidence_dir.is_dir(), 'final benchmark evidence directory is missing'
-    args.output_dir.mkdir(parents=True,exist_ok=True)
-    names=('synthetic.json','calibration.json','heldout.json','tests.json')
-    input_hashes={name:digest(args.evidence_dir/name) for name in names}
-    reports,tests,count,source_hashes,manifest_hash=load_evidence(args.evidence_dir,args.checkout)
-    data=aggregates(reports)
-    source=ast.parse((args.checkout/'trajectory_codec/rigid_groups.py').read_text())
-    caps=[ast.literal_eval(node.value) for node in source.body if isinstance(node,ast.Assign)
-          and any(isinstance(target,ast.Name) and target.id=='_MAX_MODEL_TRIALS' for target in node.targets)]
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    names = ('synthetic.json', 'calibration.json', 'heldout.json', 'tests.json')
+    input_hashes = {name: digest(args.evidence_dir / name) for name in names}
+    reports, tests, count, source_hashes, manifest_hash = load_evidence(
+        args.evidence_dir, args.checkout
+    )
+    data = aggregates(reports)
+    source = ast.parse((args.checkout / 'trajectory_codec/rigid_groups.py').read_text())
+    caps = [
+        ast.literal_eval(node.value)
+        for node in source.body
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == '_MAX_MODEL_TRIALS'
+            for target in node.targets
+        )
+    ]
     assert caps == [21], 'report bound requires final invariant-proposal implementation'
-    assert 'bounded-distance-cliques' in (args.checkout/'trajectory_codec/rigid_groups.py').read_text()
-    stem=args.output_dir/'trajectory-grouped-comparison'
-    make_figure(data,stem)
-    csv_rows=[]
-    for phase,groups in data.items():
-        for key,labels in groups.items():
-            for label,values in labels.items():
-                csv_rows.append(dict(phase=phase,dataset_or_case=key,label=label,**values))
-    csv_path=args.output_dir/'trajectory-grouped-aggregates.csv'
-    with csv_path.open('w',newline='') as handle:
-        writer=csv.DictWriter(handle,fieldnames=list(csv_rows[0]));writer.writeheader();writer.writerows(csv_rows)
-    report_path=args.output_dir/'trajectory-grouped-improvement-report.html'
-    skipped = tests.get('skipped', sum(p.get('skipped',0) for p in tests.get('phases',[])))
-    report_path.write_text(make_html(data,reports,count,skipped,stem.with_suffix('.png'),input_hashes,source_hashes,manifest_hash,caps[0]))
-    assert input_hashes == {name:digest(args.evidence_dir/name) for name in names}, 'evidence changed while rendering'
-    provenance=dict(schema=1,input_sha256=input_hashes,source_sha256=source_hashes,
-                    prepared_manifest_sha256=manifest_hash,tests=count,aggregates=data,
-                    generated_files={path.name:digest(path) for path in (stem.with_suffix('.png'),stem.with_suffix('.svg'),csv_path,report_path)},
-                    rendering_limits=dict(cpu_affinity=sorted(os.sched_getaffinity(0)) if hasattr(os,'sched_getaffinity') else None,blas_threads=1,address_space_bytes=1<<30,cpu_seconds=60),
-                    method_notes=dict(plas='bounded CPU heuristic, not upstream PLAS',coverage_error_scope='retained-original-samples',
-                                      holdout='previous frozen holdout re-evaluation, not newly unseen data'))
-    (args.output_dir/'trajectory-grouped-improvement-report.provenance.json').write_text(json.dumps(provenance,indent=2,allow_nan=False)+'\n')
-    print(json.dumps(dict(report=str(report_path),figure=str(stem.with_suffix('.png')),tests=count,strict_rows=sum(r['label']!='drop5-plas' for p in reports.values() for r in p['rows']))))
+    assert (
+        'bounded-distance-cliques'
+        in (args.checkout / 'trajectory_codec/rigid_groups.py').read_text()
+    )
+    stem = args.output_dir / 'trajectory-grouped-comparison'
+    make_figure(data, stem)
+    csv_rows = []
+    for phase, groups in data.items():
+        for key, labels in groups.items():
+            for label, values in labels.items():
+                csv_rows.append(dict(phase=phase, dataset_or_case=key, label=label, **values))
+    csv_path = args.output_dir / 'trajectory-grouped-aggregates.csv'
+    with csv_path.open('w', newline='') as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(csv_rows[0]))
+        writer.writeheader()
+        writer.writerows(csv_rows)
+    report_path = args.output_dir / 'trajectory-grouped-improvement-report.html'
+    skipped = tests.get('skipped', sum(p.get('skipped', 0) for p in tests.get('phases', [])))
+    report_path.write_text(
+        make_html(
+            data,
+            reports,
+            count,
+            skipped,
+            stem.with_suffix('.png'),
+            input_hashes,
+            source_hashes,
+            manifest_hash,
+            caps[0],
+        )
+    )
+    assert input_hashes == {
+        name: digest(args.evidence_dir / name) for name in names
+    }, 'evidence changed while rendering'
+    provenance = dict(
+        schema=1,
+        input_sha256=input_hashes,
+        source_sha256=source_hashes,
+        prepared_manifest_sha256=manifest_hash,
+        tests=count,
+        aggregates=data,
+        generated_files={
+            path.name: digest(path)
+            for path in (stem.with_suffix('.png'), stem.with_suffix('.svg'), csv_path, report_path)
+        },
+        rendering_limits=dict(
+            cpu_affinity=sorted(os.sched_getaffinity(0))
+            if hasattr(os, 'sched_getaffinity')
+            else None,
+            blas_threads=1,
+            address_space_bytes=1 << 30,
+            cpu_seconds=60,
+        ),
+        method_notes=dict(
+            plas='bounded CPU heuristic, not upstream PLAS',
+            coverage_error_scope='retained-original-samples',
+            holdout='previous frozen holdout re-evaluation, not newly unseen data',
+        ),
+    )
+    (args.output_dir / 'trajectory-grouped-improvement-report.provenance.json').write_text(
+        json.dumps(provenance, indent=2, allow_nan=False) + '\n'
+    )
+    print(
+        json.dumps(
+            dict(
+                report=str(report_path),
+                figure=str(stem.with_suffix('.png')),
+                tests=count,
+                strict_rows=sum(
+                    r['label'] != 'drop5-plas' for p in reports.values() for r in p['rows']
+                ),
+            )
+        )
+    )
 
 
-if __name__=='__main__':
+if __name__ == '__main__':
     main()

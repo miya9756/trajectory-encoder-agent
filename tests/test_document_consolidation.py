@@ -1,4 +1,5 @@
 """Exact-byte historical documentation migration; standard library only."""
+
 import hashlib
 import importlib.util
 import json
@@ -8,8 +9,10 @@ import unittest
 import zipfile
 
 
-SPEC = importlib.util.spec_from_file_location('document_consolidation',
-    Path(__file__).resolve().parents[1] / 'scripts/consolidate_documents.py')
+SPEC = importlib.util.spec_from_file_location(
+    'document_consolidation',
+    Path(__file__).resolve().parents[1] / 'scripts/consolidate_documents.py',
+)
 DOCS = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(DOCS)
 
@@ -17,7 +20,8 @@ SPEC.loader.exec_module(DOCS)
 class DocumentConsolidationContracts(unittest.TestCase):
     def fixture(self, directory):
         source, project = Path(directory) / 'source', Path(directory) / 'product'
-        source.mkdir(); project.mkdir()
+        source.mkdir()
+        project.mkdir()
         files = {
             'docs/guides/archive-decoding.md': b'old recipe\n',
             'docs/benchmarks/example/report.html': b'<p>old exact report</p>\n',
@@ -36,8 +40,14 @@ class DocumentConsolidationContracts(unittest.TestCase):
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_bytes(blob)
         baseline = Path(directory) / 'baseline.json'
-        baseline.write_text(json.dumps(dict(head='a' * 40,
-            files={name: hashlib.sha256(blob).hexdigest() for name, blob in files.items()})))
+        baseline.write_text(
+            json.dumps(
+                dict(
+                    head='a' * 40,
+                    files={name: hashlib.sha256(blob).hexdigest() for name, blob in files.items()},
+                )
+            )
+        )
         return source, project, baseline, files
 
     def test_exact_snapshot_and_unchanged_evidence_then_detect_tampering(self):
@@ -70,11 +80,17 @@ class DocumentConsolidationContracts(unittest.TestCase):
             self.assertFalse((project / DOCS.ZIP_NAME).exists())
 
     def test_scope_keeps_citations_figures_and_raw_validation(self):
-        for path in ('docs/cookbook/report.md', 'docs/assets/figure.pdf',
-                     'docs/codec-guide/figures/03-temporal.pdf',
-                     'docs/benchmarks/knot-allocation/allocation-results.pdf',
-                     'docs/x/evidence/report.html', 'docs/development/validation/x/README.md',
-                     'docs/x/LICENSE.md', 'docs/x/attribution.md', 'docs/x/references.bib'):
+        for path in (
+            'docs/cookbook/report.md',
+            'docs/assets/figure.pdf',
+            'docs/codec-guide/figures/03-temporal.pdf',
+            'docs/benchmarks/knot-allocation/allocation-results.pdf',
+            'docs/x/evidence/report.html',
+            'docs/development/validation/x/README.md',
+            'docs/x/LICENSE.md',
+            'docs/x/attribution.md',
+            'docs/x/references.bib',
+        ):
             self.assertFalse(DOCS.retired(path), path)
         self.assertTrue(DOCS.retired('docs/research/shared-temporal-knots.md'))
         self.assertTrue(DOCS.retired('docs/codec-guide/codec-guide.pdf'))

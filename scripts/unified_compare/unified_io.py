@@ -4,6 +4,7 @@ The integer RGB samples are the primary recompression source. Physical offsets
 can be recovered using the original per-frame JSONs; no physical cross-GOP row
 identity or observation clock is inferred from the video container.
 """
+
 from __future__ import annotations
 
 import ast
@@ -39,7 +40,11 @@ def safe_relative(root, name):
     if not isinstance(name, str) or '\\' in name or '\0' in name:
         raise ValueError('Expected a literal relative POSIX path')
     relative = PurePosixPath(name)
-    if relative.is_absolute() or not relative.parts or any(p in ('.', '..') for p in relative.parts):
+    if (
+        relative.is_absolute()
+        or not relative.parts
+        or any(p in ('.', '..') for p in relative.parts)
+    ):
         raise ValueError('Unsafe relative path')
     root = Path(root).resolve(strict=True)
     result = root
@@ -76,7 +81,11 @@ def dump_json(path, value):
 
 def _npy_header(stream):
     prefix = stream.read(8)
-    if len(prefix) != 8 or prefix[:6] != b'\x93NUMPY' or prefix[6:] not in (b'\x01\x00', b'\x02\x00', b'\x03\x00'):
+    if (
+        len(prefix) != 8
+        or prefix[:6] != b'\x93NUMPY'
+        or prefix[6:] not in (b'\x01\x00', b'\x02\x00', b'\x03\x00')
+    ):
         raise ValueError('Unsupported NPY header')
     length_bytes = 2 if prefix[6] == 1 else 4
     encoded = stream.read(length_bytes)
@@ -89,10 +98,14 @@ def _npy_header(stream):
     if len(raw) != length:
         raise ValueError('Truncated NPY header')
     header = ast.literal_eval(raw.decode('utf8' if prefix[6] == 3 else 'latin1').strip())
-    if (not isinstance(header, dict) or set(header) != {'descr', 'fortran_order', 'shape'}
-            or not isinstance(header['descr'], str) or header['fortran_order'] is not False
-            or not isinstance(header['shape'], tuple)
-            or any(type(x) is not int or x < 0 for x in header['shape'])):
+    if (
+        not isinstance(header, dict)
+        or set(header) != {'descr', 'fortran_order', 'shape'}
+        or not isinstance(header['descr'], str)
+        or header['fortran_order'] is not False
+        or not isinstance(header['shape'], tuple)
+        or any(type(x) is not int or x < 0 for x in header['shape'])
+    ):
         raise ValueError('Malformed C-order numerical NPY header')
     return header, 8 + length_bytes + length
 
@@ -105,23 +118,39 @@ def _npz_member(archive, name, *, scalar=False):
     with archive.open(member) as stream:
         header, offset = _npy_header(stream)
         sizes = {'<f2': 2, '<f4': 4, '<i8': 8}
-        if header['descr'] in sizes and info.file_size - offset != math.prod(header['shape']) * sizes[header['descr']]:
+        if (
+            header['descr'] in sizes
+            and info.file_size - offset != math.prod(header['shape']) * sizes[header['descr']]
+        ):
             raise ValueError('Canonical NPY payload extent differs from descriptor')
         if scalar:
-            if header != {'descr': '<i8', 'fortran_order': False, 'shape': ()} or info.file_size - offset != 8:
+            if (
+                header != {'descr': '<i8', 'fortran_order': False, 'shape': ()}
+                or info.file_size - offset != 8
+            ):
                 raise ValueError('Expected an exact int64 split scalar')
             return struct.unpack('<q', stream.read(8))[0]
     return header
 
 
 def validate_meta(meta, rows):
-    if (not isinstance(meta, dict) or set(meta) != {'shape', 'dtype', 'mins', 'maxs'}
-            or meta['shape'] != [rows, 3] or any(type(v) is not int for v in meta['shape'])
-            or meta['dtype'] != 'float32'):
+    if (
+        not isinstance(meta, dict)
+        or set(meta) != {'shape', 'dtype', 'mins', 'maxs'}
+        or meta['shape'] != [rows, 3]
+        or any(type(v) is not int for v in meta['shape'])
+        or meta['dtype'] != 'float32'
+    ):
         raise ValueError('XYZ side metadata changed row count, channels or source dtype')
     for key in ('mins', 'maxs'):
-        if (not isinstance(meta[key], list) or len(meta[key]) != 3
-                or any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in meta[key])):
+        if (
+            not isinstance(meta[key], list)
+            or len(meta[key]) != 3
+            or any(
+                isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v)
+                for v in meta[key]
+            )
+        ):
             raise ValueError('XYZ min/max must be three finite numbers')
     if any(a > b for a, b in zip(meta['mins'], meta['maxs'])):
         raise ValueError('XYZ minimum exceeds maximum')
@@ -160,8 +189,12 @@ def _file_inventory(source):
 
 def inspect_source(source, *, step_size=30, overlap_frames=5):
     """Hash every source file and interpret only bounded scalar/header metadata."""
-    if (type(step_size) is not int or not 2 <= step_size <= MAX_FRAMES + 1
-            or type(overlap_frames) is not int or not 0 <= overlap_frames < step_size):
+    if (
+        type(step_size) is not int
+        or not 2 <= step_size <= MAX_FRAMES + 1
+        or type(overlap_frames) is not int
+        or not 0 <= overlap_frames < step_size
+    ):
         raise ValueError('Invalid explicit GOP step/overlap')
     source = Path(source).resolve(strict=True)
     if not source.is_dir():
@@ -186,10 +219,16 @@ def inspect_source(source, *, step_size=30, overlap_frames=5):
         raise ValueError('XYZ GOP IDs must be contiguous from0, at most64')
     gops = []
     with zipfile.ZipFile(canonical) as archive:
-        if len(archive.infolist()) > 4096 or sum(i.file_size for i in archive.infolist()) > MAX_WORK_BYTES:
+        if (
+            len(archive.infolist()) > 4096
+            or sum(i.file_size for i in archive.infolist()) > MAX_WORK_BYTES
+        ):
             raise MemoryError('Canonical NPZ inventory exceeds limits')
-        canonical_gids = sorted(int(m.group(1)) for name in archive.namelist()
-            if (m := re.fullmatch(r'gop_(\d+)_position\.npy', name)))
+        canonical_gids = sorted(
+            int(m.group(1))
+            for name in archive.namelist()
+            if (m := re.fullmatch(r'gop_(\d+)_position\.npy', name))
+        )
         if canonical_gids != gids:
             raise ValueError('Canonical NPZ and XYZ movie GOP inventories differ')
         for gid in gids:
@@ -210,8 +249,13 @@ def inspect_source(source, *, step_size=30, overlap_frames=5):
                     raise MemoryError('One XYZ side JSON exceeds4KiB')
                 metas.append(json.loads(path.read_text()))
             shape = metas[0].get('shape') if isinstance(metas[0], dict) else None
-            if (not isinstance(shape, list) or len(shape) != 2 or shape[1] != 3
-                    or type(shape[0]) is not int or not 1 <= shape[0] <= MAX_ROWS):
+            if (
+                not isinstance(shape, list)
+                or len(shape) != 2
+                or shape[1] != 3
+                or type(shape[0]) is not int
+                or not 1 <= shape[0] <= MAX_ROWS
+            ):
                 raise ValueError('Invalid XYZ row/channel shape')
             rows = shape[0]
             side = math.isqrt(rows)
@@ -221,8 +265,12 @@ def inspect_source(source, *, step_size=30, overlap_frames=5):
                 validate_meta(meta, rows)
             position_name = f'gop_{gid}_position'
             position = _npz_member(archive, position_name)
-            if (position['descr'] not in ('<f2', '<f4') or len(position['shape']) != 2
-                    or position['shape'][1] != 3 or position['shape'][0] < rows):
+            if (
+                position['descr'] not in ('<f2', '<f4')
+                or len(position['shape']) != 2
+                or position['shape'][1] != 3
+                or position['shape'][0] < rows
+            ):
                 raise ValueError('Malformed original canonical position descriptor')
             split_name = f'gop_{gid}_' + ('static_idx' if gid == 0 else 'dynamic_idx')
             split = _npz_member(archive, split_name, scalar=True)
@@ -230,21 +278,49 @@ def inspect_source(source, *, step_size=30, overlap_frames=5):
             if expected != rows:
                 raise ValueError('Motion row count conflicts with canonical dynamic split')
             start = gid * (step_size - overlap_frames)
-            gops.append(dict(gop_id=gid, rows=rows, frames=len(paths), codes_shape=[rows, len(paths), 3],
-                code_dtype='|u1', real_dynamic_rows=rows, means_mkv=videos[gid], meta_files=paths, metas=metas,
-                frame_indices=[start + i for i in local], local_frame_indices=local, keyframe_index=start,
-                canonical_npz=NPZ_NAME, canonical_position_member=position_name,
-                npz_position_shape=list(position['shape']), npz_position_dtype=position['descr'],
-                video_shape=[side, side, 3], source_mkv_sha256=indexed[videos[gid]]['sha256'],
-                row_identity='GOP-local stored row index; no cross-GOP dynamic identity map'))
+            gops.append(
+                dict(
+                    gop_id=gid,
+                    rows=rows,
+                    frames=len(paths),
+                    codes_shape=[rows, len(paths), 3],
+                    code_dtype='|u1',
+                    real_dynamic_rows=rows,
+                    means_mkv=videos[gid],
+                    meta_files=paths,
+                    metas=metas,
+                    frame_indices=[start + i for i in local],
+                    local_frame_indices=local,
+                    keyframe_index=start,
+                    canonical_npz=NPZ_NAME,
+                    canonical_position_member=position_name,
+                    npz_position_shape=list(position['shape']),
+                    npz_position_dtype=position['descr'],
+                    video_shape=[side, side, 3],
+                    source_mkv_sha256=indexed[videos[gid]]['sha256'],
+                    row_identity='GOP-local stored row index; no cross-GOP dynamic identity map',
+                )
+            )
     means = sum(indexed[g['means_mkv']]['bytes'] for g in gops)
     side_bytes = sum(indexed[n]['bytes'] for g in gops for n in g['meta_files'])
-    return dict(schema=1, source_root=str(source), files=files, gops=gops, total_bytes=total,
-        means_mkv_bytes=means, xyz_meta_bytes=side_bytes, unchanged_bytes=total - means,
-        motion_payload_bytes=means + side_bytes, unchanged_except_motion_payload_bytes=total - means - side_bytes,
-        clock=dict(basis='Caller-declared exporter GOP convention; physical sampling clock not recorded',
-                   step_size=step_size, overlap_frames=overlap_frames),
-        source_fidelity='Recompression reference is decoded existing HEVC codes, not pre-HEVC training states')
+    return dict(
+        schema=1,
+        source_root=str(source),
+        files=files,
+        gops=gops,
+        total_bytes=total,
+        means_mkv_bytes=means,
+        xyz_meta_bytes=side_bytes,
+        unchanged_bytes=total - means,
+        motion_payload_bytes=means + side_bytes,
+        unchanged_except_motion_payload_bytes=total - means - side_bytes,
+        clock=dict(
+            basis='Caller-declared exporter GOP convention; physical sampling clock not recorded',
+            step_size=step_size,
+            overlap_frames=overlap_frames,
+        ),
+        source_fidelity='Recompression reference is decoded existing HEVC codes, not pre-HEVC training states',
+    )
 
 
 def verify_source(inventory):
@@ -257,14 +333,20 @@ def verify_source(inventory):
 
 def read_code_array(path, *, max_work_bytes=MAX_WORK_BYTES):
     import numpy as np
+
     path = Path(path)
     if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= MAX_WORK_BYTES:
         raise ValueError('Workspace must be1..256MiB')
     with path.open('rb') as stream:
         header, offset = _npy_header(stream)
     shape = header['shape']
-    if (header['descr'] != '|u1' or len(shape) != 3 or shape[2] != 3
-            or not 1 <= shape[0] <= MAX_ROWS or not 1 <= shape[1] <= MAX_FRAMES):
+    if (
+        header['descr'] != '|u1'
+        or len(shape) != 3
+        or shape[2] != 3
+        or not 1 <= shape[0] <= MAX_ROWS
+        or not 1 <= shape[1] <= MAX_FRAMES
+    ):
         raise ValueError('Expected a bounded C-order uint8(N,T,3) code array')
     size = math.prod(shape)
     if offset + size != path.stat().st_size or 2 * size + (16 << 20) > max_work_bytes:
@@ -278,6 +360,7 @@ def read_code_array(path, *, max_work_bytes=MAX_WORK_BYTES):
 def dequantize_rgb(codes, metas, *, max_work_bytes=MAX_WORK_BYTES):
     """Exact legacy upper-byte dequantization, with per-frame float32 stages."""
     import numpy as np
+
     if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= MAX_WORK_BYTES:
         raise ValueError('Workspace must be1..256MiB')
     one = isinstance(metas, dict)
@@ -286,7 +369,12 @@ def dequantize_rgb(codes, metas, *, max_work_bytes=MAX_WORK_BYTES):
             raise ValueError('One metadata record requires a two-dimensional RGB matrix')
         codes = codes[:, None, :]
         metas = [metas]
-    if not isinstance(codes, np.ndarray) or codes.dtype != np.uint8 or codes.ndim != 3 or codes.shape[2] != 3:
+    if (
+        not isinstance(codes, np.ndarray)
+        or codes.dtype != np.uint8
+        or codes.ndim != 3
+        or codes.shape[2] != 3
+    ):
         raise ValueError('Expected uint8 RGB code trajectories')
     rows, frames, _ = codes.shape
     if not isinstance(metas, (list, tuple)) or len(metas) != frames:
@@ -297,7 +385,7 @@ def dequantize_rgb(codes, metas, *, max_work_bytes=MAX_WORK_BYTES):
     for j, meta in enumerate(metas):
         validate_meta(meta, rows)
         upper = codes[:, j, :].astype(np.uint16) << 8
-        normalized = (upper.astype(np.float64) / 65535.).astype(np.float32)
+        normalized = (upper.astype(np.float64) / 65535.0).astype(np.float32)
         low = np.asarray(meta['mins'], dtype=np.float32)
         high = np.asarray(meta['maxs'], dtype=np.float32)
         result[:, j, :] = normalized * (high - low) + low
@@ -309,6 +397,7 @@ def dequantize_rgb(codes, metas, *, max_work_bytes=MAX_WORK_BYTES):
 def load_canonical_xyz(npz_path, gop_id, rows, *, max_work_bytes=MAX_WORK_BYTES):
     """Read only the GOP-local dynamic canonical rows; no shared statics copied."""
     import numpy as np
+
     if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= MAX_WORK_BYTES:
         raise ValueError('Workspace must be1..256MiB')
     if type(gop_id) is not int or gop_id < 0 or type(rows) is not int or not 1 <= rows <= MAX_ROWS:
@@ -316,8 +405,12 @@ def load_canonical_xyz(npz_path, gop_id, rows, *, max_work_bytes=MAX_WORK_BYTES)
     name = f'gop_{gop_id}_position'
     with zipfile.ZipFile(npz_path) as archive:
         header = _npz_member(archive, name)
-        if (header['descr'] not in ('<f2', '<f4') or len(header['shape']) != 2
-                or header['shape'][1] != 3 or header['shape'][0] < rows):
+        if (
+            header['descr'] not in ('<f2', '<f4')
+            or len(header['shape']) != 2
+            or header['shape'][1] != 3
+            or header['shape'][0] < rows
+        ):
             raise ValueError('Malformed canonical position array')
         if header['shape'][0] * 3 * 12 + (16 << 20) > max_work_bytes:
             raise MemoryError('Canonical array exceeds workspace')
@@ -328,13 +421,31 @@ def load_canonical_xyz(npz_path, gop_id, rows, *, max_work_bytes=MAX_WORK_BYTES)
     return result
 
 
-def decode_gop(spec, source, output_dir, *, ffmpeg, ffprobe=None, max_work_bytes=MAX_WORK_BYTES, wall_seconds=300):
+def decode_gop(
+    spec,
+    source,
+    output_dir,
+    *,
+    ffmpeg,
+    ffprobe=None,
+    max_work_bytes=MAX_WORK_BYTES,
+    wall_seconds=300,
+):
     """Decode once into a fresh row-major code cache, bounded by shared runtime."""
     import numpy as np
     from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
-    runtime = ReferenceRuntime(ReferencePolicy('Unified MKV decode', cpu_seconds=300,
-        child_address_space_bytes=768 << 20, max_stream_bytes=32 << 20,
-        max_transient_bytes=40 << 20, max_binary_bytes=128 << 20, max_work_bytes=MAX_WORK_BYTES))
+
+    runtime = ReferenceRuntime(
+        ReferencePolicy(
+            'Unified MKV decode',
+            cpu_seconds=300,
+            child_address_space_bytes=768 << 20,
+            max_stream_bytes=32 << 20,
+            max_transient_bytes=40 << 20,
+            max_binary_bytes=128 << 20,
+            max_work_bytes=MAX_WORK_BYTES,
+        )
+    )
     work = runtime.work(max_work_bytes)
     budget = runtime.budget(wall_seconds)
     binary, binary_sha = runtime.binary(ffmpeg)
@@ -360,41 +471,101 @@ def decode_gop(spec, source, output_dir, *, ffmpeg, ffprobe=None, max_work_bytes
         probe_path = temporary / 'probe.json'
         # Older FFprobe releases write JSON only to stdout. Redirect by literal
         # argv in the already resource-limited child, then exec the trusted probe.
-        capture_stdout = ('import os,sys;f=os.open(sys.argv[1],os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);'
-                          'os.dup2(f,1);os.close(f);os.execv(sys.argv[2],sys.argv[2:])')
-        runtime.run([sys.executable, '-S', '-c', capture_stdout, probe_path, probe_binary,
-            '-v', 'error', '-select_streams', 'v', '-show_entries',
-            'stream=codec_name,width,height,pix_fmt,avg_frame_rate,bits_per_raw_sample', '-of', 'json',
-            video], temporary, budget, 64 << 10)
+        capture_stdout = (
+            'import os,sys;f=os.open(sys.argv[1],os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);'
+            'os.dup2(f,1);os.close(f);os.execv(sys.argv[2],sys.argv[2:])'
+        )
+        runtime.run(
+            [
+                sys.executable,
+                '-S',
+                '-c',
+                capture_stdout,
+                probe_path,
+                probe_binary,
+                '-v',
+                'error',
+                '-select_streams',
+                'v',
+                '-show_entries',
+                'stream=codec_name,width,height,pix_fmt,avg_frame_rate,bits_per_raw_sample',
+                '-of',
+                'json',
+                video,
+            ],
+            temporary,
+            budget,
+            64 << 10,
+        )
         if not probe_path.is_file() or not 0 < probe_path.stat().st_size <= 4096:
             raise ValueError('Video probe did not return bounded metadata')
         streams = json.loads(probe_path.read_text()).get('streams')
-        if (not isinstance(streams, list) or len(streams) != 1 or streams[0].get('width') != side
-                or streams[0].get('height') != side
-                or streams[0].get('pix_fmt') not in ('gbrp', 'rgb24', 'bgr24', 'bgr0', 'rgb0',
-                                                   'yuv444p', 'yuv420p', 'yuv422p')):
+        if (
+            not isinstance(streams, list)
+            or len(streams) != 1
+            or streams[0].get('width') != side
+            or streams[0].get('height') != side
+            or streams[0].get('pix_fmt')
+            not in ('gbrp', 'rgb24', 'bgr24', 'bgr0', 'rgb0', 'yuv444p', 'yuv420p', 'yuv422p')
+        ):
             raise ValueError('Original movie grid/sample depth differs from RGB8 metadata')
         if str(streams[0].get('bits_per_raw_sample', '0')) not in ('0', '8'):
             raise ValueError('Higher-depth source cannot be narrowed to RGB8')
-        command = [binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-            '-filter_threads', '1', '-filter_complex_threads', '1', '-i', video,
-            '-map', '0:v:0', '-an', '-sn', '-dn', '-frames:v', str(frames + 1),
-            '-pix_fmt', 'rgb24', '-vsync', '0', '-f', 'rawvideo', '-y', raw]
+        command = [
+            binary,
+            '-nostdin',
+            '-hide_banner',
+            '-loglevel',
+            'error',
+            '-threads',
+            '1',
+            '-filter_threads',
+            '1',
+            '-filter_complex_threads',
+            '1',
+            '-i',
+            video,
+            '-map',
+            '0:v:0',
+            '-an',
+            '-sn',
+            '-dn',
+            '-frames:v',
+            str(frames + 1),
+            '-pix_fmt',
+            'rgb24',
+            '-vsync',
+            '0',
+            '-f',
+            'rawvideo',
+            '-y',
+            raw,
+        ]
         elapsed = runtime.run(command, temporary, budget, raw_bytes + rows * 3)
         if not raw.is_file() or raw.stat().st_size != raw_bytes:
             raise ValueError('Decoded RGB frame count/grid differs from original metadata')
         rgb = raw.read_bytes()
-        codes = np.frombuffer(rgb, dtype=np.uint8).reshape(frames, rows, 3).transpose(1, 0, 2).copy()
+        codes = (
+            np.frombuffer(rgb, dtype=np.uint8).reshape(frames, rows, 3).transpose(1, 0, 2).copy()
+        )
         np.save(target / 'code.npy', codes, allow_pickle=False)
         clock = np.asarray(spec['frame_indices'], dtype=np.float64)
         if clock.shape != (frames,) or not np.all(clock[1:] > clock[:-1]):
             raise ValueError('Invalid original frame-index clock')
         np.save(target / 'times.npy', clock, allow_pickle=False)
     budget.remaining()
-    return dict(gop_id=spec['gop_id'], code_file_sha256=sha256(target / 'code.npy'),
+    return dict(
+        gop_id=spec['gop_id'],
+        code_file_sha256=sha256(target / 'code.npy'),
         code_payload_sha256=hashlib.sha256(codes.tobytes()).hexdigest(),
         code_file_bytes=(target / 'code.npy').stat().st_size,
         times_file_sha256=sha256(target / 'times.npy'),
-        decoded_frame_major_rgb_sha256=hashlib.sha256(rgb).hexdigest(), decoded_rgb_bytes=raw_bytes,
-        ffmpeg_sha256=binary_sha, decode_seconds=elapsed, commands=budget.commands,
-        ffprobe_sha256=probe_sha, video_metadata=streams[0], child_limits=budget.child_limits)
+        decoded_frame_major_rgb_sha256=hashlib.sha256(rgb).hexdigest(),
+        decoded_rgb_bytes=raw_bytes,
+        ffmpeg_sha256=binary_sha,
+        decode_seconds=elapsed,
+        commands=budget.commands,
+        ffprobe_sha256=probe_sha,
+        video_metadata=streams[0],
+        child_limits=budget.child_limits,
+    )

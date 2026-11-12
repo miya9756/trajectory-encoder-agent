@@ -6,6 +6,7 @@ their original repository paths.  Old output manifests are deliberately kept:
 their hashes resolve to either the live file or this exact-byte snapshot.
 This program uses the standard library only and never opens trajectory arrays.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -60,9 +61,15 @@ def retired(relative):
         return True
     if not relative.startswith('docs/') or relative in KEEP_FILES or relative in KEEP_FIGURES:
         return False
-    if any(part in {'cookbook', 'history', 'assets', 'figures', 'evidence', 'validation'} for part in p.parts):
+    if any(
+        part in {'cookbook', 'history', 'assets', 'figures', 'evidence', 'validation'}
+        for part in p.parts
+    ):
         return False
-    if any(word in p.name.lower() for word in ('attribution', 'license', 'copying', 'notice', 'references')):
+    if any(
+        word in p.name.lower()
+        for word in ('attribution', 'license', 'copying', 'notice', 'references')
+    ):
         return False
     return p.suffix.lower() in {'.md', '.html', '.tex', '.pdf'}
 
@@ -78,7 +85,11 @@ def replacement(relative):
         anchor = 'mesh-sequences'
     elif 'trajectory-player' in relative or '/growfields/' in relative:
         anchor = 'playback'
-    elif '/research/' in relative or 'temporal-refinement' in relative or 'shared-temporal-knots' in relative:
+    elif (
+        '/research/' in relative
+        or 'temporal-refinement' in relative
+        or 'shared-temporal-knots' in relative
+    ):
         anchor = 'temporal-allocation'
     elif 'extending-codecs' in relative:
         anchor = 'extension'
@@ -128,35 +139,57 @@ def plan(project_root, source_root, baseline_path):
     total = sum(item['bytes'] for item in removed.values())
     if not removed or len(removed) > MAX_RETIRED_FILES or total > MAX_TOTAL_BYTES:
         raise ValueError('Empty/oversized narrative snapshot')
-    return dict(schema=1, source_commit=baseline['head'],
+    return dict(
+        schema=1,
+        source_commit=baseline['head'],
         baseline_manifest_sha256=digest(baseline_path),
         purpose='Superseded human reports and guides; exact original bytes, not regenerated measurements.',
         current_documentation='docs/cookbook/report.md',
-        policy=dict(retired_suffixes=['.md', '.html', '.tex', '.pdf'],
+        policy=dict(
+            retired_suffixes=['.md', '.html', '.tex', '.pdf'],
             preserved='Raw records, source snapshots, CSV/JSON, images and figures, evidence/validation trees, attribution/license notices and bibliographies.',
-            historical_manifests='Unchanged; retired output paths resolve by original path and SHA-256 in this snapshot.'),
-        limits=dict(one_cpu=True, address_space_bytes=256 << 20,
-            max_files=MAX_FILES, max_retired_files=MAX_RETIRED_FILES,
-            max_file_bytes=MAX_FILE_BYTES, max_snapshot_uncompressed_bytes=MAX_TOTAL_BYTES),
-        retired=removed, preserved_document_files=preserved)
+            historical_manifests='Unchanged; retired output paths resolve by original path and SHA-256 in this snapshot.',
+        ),
+        limits=dict(
+            one_cpu=True,
+            address_space_bytes=256 << 20,
+            max_files=MAX_FILES,
+            max_retired_files=MAX_RETIRED_FILES,
+            max_file_bytes=MAX_FILE_BYTES,
+            max_snapshot_uncompressed_bytes=MAX_TOTAL_BYTES,
+        ),
+        retired=removed,
+        preserved_document_files=preserved,
+    )
 
 
 def _validate_archive(project_root, manifest):
     archive_path = safe_path(project_root, ZIP_NAME)
-    if _record(project_root, ZIP_NAME, limit=MAX_TOTAL_BYTES) != {k: manifest['archive'][k] for k in ('bytes', 'sha256')}:
+    if _record(project_root, ZIP_NAME, limit=MAX_TOTAL_BYTES) != {
+        k: manifest['archive'][k] for k in ('bytes', 'sha256')
+    }:
         raise ValueError('Narrative archive identity differs')
     expected = manifest['retired']
     with zipfile.ZipFile(archive_path) as archive:
         infos = archive.infolist()
         names = [i.filename for i in infos]
-        if len(infos) > MAX_RETIRED_FILES or len(names) != len(set(names)) or set(names) != set(expected):
+        if (
+            len(infos) > MAX_RETIRED_FILES
+            or len(names) != len(set(names))
+            or set(names) != set(expected)
+        ):
             raise ValueError('Narrative archive membership differs')
         if sum(i.file_size for i in infos) > MAX_TOTAL_BYTES:
             raise ValueError('Narrative archive expansion cap exceeded')
         for info in infos:
             safe_path(project_root, info.filename)
             mode = info.external_attr >> 16
-            if info.is_dir() or info.flag_bits & 1 or stat.S_ISLNK(mode) or info.file_size > MAX_FILE_BYTES:
+            if (
+                info.is_dir()
+                or info.flag_bits & 1
+                or stat.S_ISLNK(mode)
+                or info.file_size > MAX_FILE_BYTES
+            ):
                 raise ValueError('Unsafe narrative archive member')
             record = expected[info.filename]
             checksum = hashlib.sha256()
@@ -176,10 +209,13 @@ def verify(project_root):
     if manifest_path.stat().st_size > 4 << 20:
         raise ValueError('Oversized retirement manifest')
     manifest = json.loads(manifest_path.read_text())
-    if (manifest.get('schema') != 1 or not isinstance(manifest.get('retired'), dict)
-            or not isinstance(manifest.get('preserved_document_files'), dict)
-            or not 0 < len(manifest['retired']) <= MAX_RETIRED_FILES
-            or len(manifest['retired']) + len(manifest['preserved_document_files']) > MAX_FILES):
+    if (
+        manifest.get('schema') != 1
+        or not isinstance(manifest.get('retired'), dict)
+        or not isinstance(manifest.get('preserved_document_files'), dict)
+        or not 0 < len(manifest['retired']) <= MAX_RETIRED_FILES
+        or len(manifest['retired']) + len(manifest['preserved_document_files']) > MAX_FILES
+    ):
         raise ValueError('Invalid retirement manifest')
     _validate_archive(project_root, manifest)
     for relative in manifest['retired']:
@@ -188,13 +224,17 @@ def verify(project_root):
     for relative, expected in manifest['preserved_document_files'].items():
         if _record(project_root, relative) != expected:
             raise ValueError('Preserved evidence changed: ' + relative)
-    return dict(status='pass', retired_files=len(manifest['retired']),
+    return dict(
+        status='pass',
+        retired_files=len(manifest['retired']),
         preserved_document_files=len(manifest['preserved_document_files']),
         archived_original_bytes=sum(i['bytes'] for i in manifest['retired'].values()),
         archive_sha256=manifest['archive']['sha256'],
         retirement_manifest_sha256=digest(manifest_path),
-        original_measured_files_unchanged=True, source_arrays_opened=False,
-        encoders_or_decoders_run=False)
+        original_measured_files_unchanged=True,
+        source_arrays_opened=False,
+        encoders_or_decoders_run=False,
+    )
 
 
 def consolidate(project_root, source_root, baseline_path):
@@ -208,16 +248,22 @@ def consolidate(project_root, source_root, baseline_path):
     os.close(handle)
     temporary = Path(temporary)
     try:
-        with zipfile.ZipFile(temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6) as archive:
+        with zipfile.ZipFile(
+            temporary, 'w', compression=zipfile.ZIP_DEFLATED, compresslevel=6
+        ) as archive:
             for relative in manifest['retired']:
                 info = zipfile.ZipInfo(relative, (1980, 1, 1, 0, 0, 0))
                 info.compress_type = zipfile.ZIP_DEFLATED
                 info.external_attr = (stat.S_IFREG | 0o644) << 16
-                with safe_path(source_root, relative).open('rb') as source, archive.open(info, 'w') as target:
+                with safe_path(source_root, relative).open('rb') as source, archive.open(
+                    info, 'w'
+                ) as target:
                     for chunk in iter(lambda: source.read(128 << 10), b''):
                         target.write(chunk)
         temporary.rename(project_root / ZIP_NAME)
-        manifest['archive'] = dict(path=ZIP_NAME, **_record(project_root, ZIP_NAME, limit=MAX_TOTAL_BYTES))
+        manifest['archive'] = dict(
+            path=ZIP_NAME, **_record(project_root, ZIP_NAME, limit=MAX_TOTAL_BYTES)
+        )
         _validate_archive(project_root, manifest)
         # Refuse concurrent edits before deleting even though original snapshots
         # have already been independently checked against the frozen baseline.

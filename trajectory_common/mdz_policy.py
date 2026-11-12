@@ -5,6 +5,7 @@ samples. Selecting its existing batch10 profile avoids that probe without
 changing the executable or codec. Eligibility and visibility grouping belong to
 the caller; this module receives only lengths of groups sent to the author.
 """
+
 from __future__ import annotations
 from numbers import Integral
 

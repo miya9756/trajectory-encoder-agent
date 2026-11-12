@@ -1,4 +1,5 @@
 """Metadata-only source membership, extent and shared-builder regressions."""
+
 import hashlib
 from pathlib import Path
 import shutil
@@ -38,7 +39,10 @@ class SourceInventoryTests(unittest.TestCase):
         self.assertEqual(len(before), 143)
         self.assertEqual(set(after) - set(before), {'trajectory_codec/future/backend/helper.py'})
         self.assertEqual(list(after), sorted(after))
-        self.assertEqual(after['trajectory_codec/future/backend/helper.py'], hashlib.sha256(b'VALUE=2\n').hexdigest())
+        self.assertEqual(
+            after['trajectory_codec/future/backend/helper.py'],
+            hashlib.sha256(b'VALUE=2\n').hexdigest(),
+        )
 
     def test_snapshot_rejects_added_removed_and_changed_nested_modules(self):
         frozen = self.root.parent / 'frozen'
@@ -55,10 +59,12 @@ class SourceInventoryTests(unittest.TestCase):
             inventory.verify_source_snapshot(self.root, frozen, expected)
 
     def test_per_file_total_file_count_and_depth_limits(self):
-        for limits in (inventory.SourceInventoryLimits(max_file_bytes=1),
-                       inventory.SourceInventoryLimits(max_total_bytes=10),
-                       inventory.SourceInventoryLimits(max_files=2),
-                       inventory.SourceInventoryLimits(max_entries=2)):
+        for limits in (
+            inventory.SourceInventoryLimits(max_file_bytes=1),
+            inventory.SourceInventoryLimits(max_total_bytes=10),
+            inventory.SourceInventoryLimits(max_files=2),
+            inventory.SourceInventoryLimits(max_entries=2),
+        ):
             with self.subTest(limits=limits), self.assertRaises(MemoryError):
                 inventory.source_fingerprints(self.root, limits=limits)
         deep = self.root / 'trajectory_agent' / 'a' / 'b'
@@ -78,10 +84,14 @@ class SourceInventoryTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'symlink'):
             inventory.source_paths(self.root)
         link.unlink()
+
         def broken(*args, **kwargs):
             kwargs['onerror'](PermissionError('source unreadable'))
             yield from ()
-        with mock.patch.object(inventory.os, 'walk', side_effect=broken), self.assertRaises(PermissionError):
+
+        with mock.patch.object(inventory.os, 'walk', side_effect=broken), self.assertRaises(
+            PermissionError
+        ):
             inventory.source_paths(self.root)
 
     def test_explicit_study_modules_and_assets_are_part_of_identity(self):
@@ -89,7 +99,9 @@ class SourceInventoryTests(unittest.TestCase):
         (self.root / 'benchmarks' / 'case.py').write_text('CASE=1\n')
         (self.root / 'LICENSES').mkdir()
         (self.root / 'LICENSES' / 'notice.txt').write_text('notice')
-        result = inventory.source_fingerprints(self.root, files=('benchmarks/case.py',), asset_directories=('LICENSES',))
+        result = inventory.source_fingerprints(
+            self.root, files=('benchmarks/case.py',), asset_directories=('LICENSES',)
+        )
         self.assertIn('benchmarks/case.py', result)
         self.assertIn('LICENSES/notice.txt', result)
 
@@ -98,16 +110,27 @@ class SourceInventoryTests(unittest.TestCase):
         expected = inventory.source_fingerprints(self.root)
         module = SimpleNamespace(__file__=str(path))
         with mock.patch.dict(sys.modules, {'inventory_fixture.module': module}):
-            receipt = inventory.imported_source_receipt(self.root, expected, prefixes=('inventory_fixture',))
+            receipt = inventory.imported_source_receipt(
+                self.root, expected, prefixes=('inventory_fixture',)
+            )
             self.assertEqual(receipt, {'inventory_fixture.module': 'trajectory_codec/__init__.py'})
             path.write_text('changed')
             with self.assertRaisesRegex(ValueError, 'identity differs'):
-                inventory.imported_source_receipt(self.root, expected, prefixes=('inventory_fixture',))
+                inventory.imported_source_receipt(
+                    self.root, expected, prefixes=('inventory_fixture',)
+                )
 
     def test_agent_fingerprint_builders_delegate_to_one_recursive_inventory(self):
         from trajectory_agent import mesh, observed, selection
-        with mock.patch.object(inventory, 'source_fingerprints', return_value={'shared': 'pin'}) as shared:
-            for builder in (mesh._source_fingerprints, observed.source_fingerprints, selection._source_fingerprints):
+
+        with mock.patch.object(
+            inventory, 'source_fingerprints', return_value={'shared': 'pin'}
+        ) as shared:
+            for builder in (
+                mesh._source_fingerprints,
+                observed.source_fingerprints,
+                selection._source_fingerprints,
+            ):
                 self.assertEqual(builder(), {'shared': 'pin'})
             self.assertEqual(shared.call_count, 3)
             roots = {call.args[0] for call in shared.call_args_list}

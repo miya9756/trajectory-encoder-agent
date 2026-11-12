@@ -3,6 +3,7 @@
 No data are downloaded.  Real inputs remain under the user's local dataset roots;
 only source identities and measurements belong in a redistributable report.
 """
+
 from __future__ import annotations
 
 import argparse
@@ -80,9 +81,10 @@ def build_selection(roots: Mapping[str, Path] | None = None) -> dict:
         selection[dataset] = {
             "inventory_count": len(paths),
             "calibration": [p.name for p in paths[:ncal]],
-            "heldout": [p.name for p in paths[ncal:ncal + nheld]],
-            "million": [p.name for p in paths[ncal + nheld:ncal + nheld + 512]]
-            if dataset == "kubric" else [],
+            "heldout": [p.name for p in paths[ncal : ncal + nheld]],
+            "million": [p.name for p in paths[ncal + nheld : ncal + nheld + 512]]
+            if dataset == "kubric"
+            else [],
         }
     return {"split_rule": SPLIT_RULE, "datasets": selection}
 
@@ -153,7 +155,9 @@ def _numeric_case(path: Path, dataset: str, split: str, *, hash_source: bool = T
         "coordinate_contract": channel_contract,
         "time_units": "frame_index",
         "visibility_policy": "all source-visible coordinates retained; invisible coordinates not part of distortion contract",
-        "tracks": int(X.shape[0]), "frames": int(X.shape[1]), "dimensions": int(X.shape[2]),
+        "tracks": int(X.shape[0]),
+        "frames": int(X.shape[1]),
+        "dimensions": int(X.shape[2]),
         "valid_samples": count_valid,
         "total_samples": int(valid.size),
         "valid_fraction": float(valid.mean()),
@@ -163,27 +167,61 @@ def _numeric_case(path: Path, dataset: str, split: str, *, hash_source: bool = T
         "visible_mask_sha256": hashlib.sha256(np.ascontiguousarray(valid).tobytes()).hexdigest(),
         "reference_positions_sha256": hashlib.sha256(X.tobytes()).hexdigest(),
     }
-    return Case(f"{dataset}-{path.stem}", X, np.arange(X.shape[1], dtype=np.float64),
-                valid, units, tolerances, dataset, split, metadata)
+    return Case(
+        f"{dataset}-{path.stem}",
+        X,
+        np.arange(X.shape[1], dtype=np.float64),
+        valid,
+        units,
+        tolerances,
+        dataset,
+        split,
+        metadata,
+    )
 
 
 def save_case(case: Case, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
-    meta = {"name": case.name, "units": case.units, "tolerances": case.tolerances,
-            "dataset": case.dataset, "split": case.split, "metadata": case.metadata}
-    np.savez(destination, X=case.X, times=case.times, valid=case.valid,
-             metadata=np.frombuffer(_canonical_json(meta), dtype=np.uint8))
+    meta = {
+        "name": case.name,
+        "units": case.units,
+        "tolerances": case.tolerances,
+        "dataset": case.dataset,
+        "split": case.split,
+        "metadata": case.metadata,
+    }
+    np.savez(
+        destination,
+        X=case.X,
+        times=case.times,
+        valid=case.valid,
+        metadata=np.frombuffer(_canonical_json(meta), dtype=np.uint8),
+    )
 
 
 def read_case(path: Path) -> Case:
     with np.load(path, allow_pickle=False) as archive:
         meta = json.loads(archive["metadata"].tobytes())
-        result = Case(meta["name"], archive["X"], archive["times"], archive["valid"],
-                      meta["units"], tuple(meta["tolerances"]), meta["dataset"],
-                      meta["split"], meta["metadata"])
+        result = Case(
+            meta["name"],
+            archive["X"],
+            archive["times"],
+            archive["valid"],
+            meta["units"],
+            tuple(meta["tolerances"]),
+            meta["dataset"],
+            meta["split"],
+            meta["metadata"],
+        )
     for key, actual in (
-        ("reference_positions_sha256", hashlib.sha256(np.ascontiguousarray(result.X).tobytes()).hexdigest()),
-        ("visible_mask_sha256", hashlib.sha256(np.ascontiguousarray(result.valid).tobytes()).hexdigest()),
+        (
+            "reference_positions_sha256",
+            hashlib.sha256(np.ascontiguousarray(result.X).tobytes()).hexdigest(),
+        ),
+        (
+            "visible_mask_sha256",
+            hashlib.sha256(np.ascontiguousarray(result.valid).tobytes()).hexdigest(),
+        ),
     ):
         if key in result.metadata and result.metadata[key] != actual:
             raise ValueError(f"Prepared numeric data changed: {path}: {key}")
@@ -198,8 +236,9 @@ def load_cases(data_dir: Path | str, split: str = "heldout") -> Iterator[Case]:
             yield read_case(Path(data_dir) / record["prepared_file"])
 
 
-def iter_million(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
-                 verify_hash: bool = True) -> Iterator[Case]:
+def iter_million(
+    data_dir: Path | str, roots: Mapping[str, Path] | None = None, verify_hash: bool = True
+) -> Iterator[Case]:
     """512 distinct clips = 1,048,576 real tracks, streamed one clip at a time."""
     roots = DEFAULT_ROOTS if roots is None else roots
     manifest = json.loads((Path(data_dir) / "manifest.json").read_text())
@@ -213,8 +252,12 @@ def iter_million(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
         yield case
 
 
-def prepare(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
-            *, include_million_hashes: bool = True) -> dict:
+def prepare(
+    data_dir: Path | str,
+    roots: Mapping[str, Path] | None = None,
+    *,
+    include_million_hashes: bool = True,
+) -> dict:
     roots = DEFAULT_ROOTS if roots is None else roots
     data_dir = Path(data_dir)
     selected = freeze_selection(data_dir / "selection-frozen.json", roots)
@@ -223,17 +266,27 @@ def prepare(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
     for dataset, root in roots.items():
         suffix = "*.npy" if dataset == "kubric" else "*.npz"
         names = sorted(p.name for p in Path(root).glob(suffix))
-        inventory[dataset] = {"direct_file_count": len(names),
-                              "sorted_filenames_sha256": hashlib.sha256("\n".join(names).encode()).hexdigest(),
-                              "nested_directories_excluded": True}
+        inventory[dataset] = {
+            "direct_file_count": len(names),
+            "sorted_filenames_sha256": hashlib.sha256("\n".join(names).encode()).hexdigest(),
+            "nested_directories_excluded": True,
+        }
         for split in ("calibration", "heldout"):
             for filename in selected["datasets"][dataset][split]:
                 case = _numeric_case(Path(root) / filename, dataset, split)
                 prepared = Path(split) / f"{case.name}.npz"
                 save_case(case, data_dir / prepared)
-                records.append({"name": case.name, "dataset": dataset, "split": split,
-                                "units": case.units, "tolerances": case.tolerances,
-                                "prepared_file": str(prepared), **case.metadata})
+                records.append(
+                    {
+                        "name": case.name,
+                        "dataset": dataset,
+                        "split": split,
+                        "units": case.units,
+                        "tolerances": case.tolerances,
+                        "prepared_file": str(prepared),
+                        **case.metadata,
+                    }
+                )
     million_records = []
     if include_million_hashes:
         for filename in selected["datasets"]["kubric"]["million"]:
@@ -242,10 +295,16 @@ def prepare(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
             a = np.load(path, mmap_mode="r", allow_pickle=False)
             if a.shape != (2048, 24, 3) or a.dtype != np.float32:
                 raise ValueError(f"Unexpected million-scale shape/dtype: {path}")
-            million_records.append({"source_filename": filename,
-                                    "source_sha256": sha256_file(path),
-                                    "source_bytes": path.stat().st_size,
-                                    "tracks": 2048, "frames": 24, "dimensions": 2})
+            million_records.append(
+                {
+                    "source_filename": filename,
+                    "source_sha256": sha256_file(path),
+                    "source_bytes": path.stat().st_size,
+                    "tracks": 2048,
+                    "frames": 24,
+                    "dimensions": 2,
+                }
+            )
     manifest = {
         "version": 1,
         "selection_frozen_sha256": sha256_file(data_dir / "selection-frozen.json"),
@@ -254,11 +313,14 @@ def prepare(data_dir: Path | str, roots: Mapping[str, Path] | None = None,
         "case_order": "dataset order kubric,adt,pstudio,drivetrack; within split filename-SHA rank",
         "reference_policy": "all tracks, all frames; float32 coordinates; source visibility preserved exactly; distortion only source-visible finite samples; frame-index times",
         "cases": records,
-        "million_scale": {"dataset": "kubric", "source_uri": SOURCES["kubric"],
-                          "selection_disjoint_from_quality_clips": True,
-                          "clip_count": len(million_records),
-                          "tracks": sum(r["tracks"] for r in million_records),
-                          "sources": million_records},
+        "million_scale": {
+            "dataset": "kubric",
+            "source_uri": SOURCES["kubric"],
+            "selection_disjoint_from_quality_clips": True,
+            "clip_count": len(million_records),
+            "tracks": sum(r["tracks"] for r in million_records),
+            "sources": million_records,
+        },
         "redistribution": "Do not distribute prepared real-case NPZ files; only code, identities, and aggregate results",
     }
     (data_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -278,34 +340,47 @@ def synthetic_cases(seed: int = 20261101, tracks: int = 64, frames: int = 96) ->
     phase = rng.uniform(0, 2 * np.pi, (tracks, 1, 3))
     stop_progress = np.minimum(t / 0.3, 1) + np.maximum((t - 0.65) / 0.35, 0)
     corner = origin + velocity * np.minimum(t, 0.5) + acceleration * np.maximum(t - 0.5, 0)
-    coherent_motion = np.concatenate((0.3 * np.sin(2*np.pi*t), 0.2*np.cos(2*np.pi*t), 0.4*t), axis=-1)
+    coherent_motion = np.concatenate(
+        (0.3 * np.sin(2 * np.pi * t), 0.2 * np.cos(2 * np.pi * t), 0.4 * t), axis=-1
+    )
     values = {
         "stationary": np.broadcast_to(origin, (tracks, frames, 3)).copy(),
         "linear": origin + velocity * t,
-        "quadratic": origin + velocity * t + acceleration * t*t,
-        "cubic": origin + velocity*t + acceleration*t*t + jerk*t*t*t,
-        "smooth_oscillation": origin + 0.15*np.sin(2*np.pi*t + phase) + velocity*t,
-        "stops": origin + velocity*stop_progress,
+        "quadratic": origin + velocity * t + acceleration * t * t,
+        "cubic": origin + velocity * t + acceleration * t * t + jerk * t * t * t,
+        "smooth_oscillation": origin + 0.15 * np.sin(2 * np.pi * t + phase) + velocity * t,
+        "stops": origin + velocity * stop_progress,
         "corner": corner,
-        "noisy_smooth": origin + velocity*t + 0.003*rng.normal(size=(tracks, frames, 3)),
+        "noisy_smooth": origin + velocity * t + 0.003 * rng.normal(size=(tracks, frames, 3)),
         "random_walk": origin + np.cumsum(rng.normal(0, 0.02, (tracks, frames, 3)), axis=1),
-        "coherent_field": origin + coherent_motion + 0.001*rng.normal(size=(tracks, frames, 3)),
-        "visibility_gaps": origin + velocity*t + 0.1*np.sin(4*np.pi*t + phase),
+        "coherent_field": origin + coherent_motion + 0.001 * rng.normal(size=(tracks, frames, 3)),
+        "visibility_gaps": origin + velocity * t + 0.1 * np.sin(4 * np.pi * t + phase),
     }
     for name, positions in values.items():
         valid = np.ones((tracks, frames), dtype=bool)
         if name == "visibility_gaps":
-            valid[:, frames//4:frames//2] = False
-            valid[:, 3*frames//4:7*frames//8] = False
+            valid[:, frames // 4 : frames // 2] = False
+            valid[:, 3 * frames // 4 : 7 * frames // 8] = False
             valid[0] = False
             if tracks > 1:
                 valid[1] = False
-                valid[1, frames//2] = True
-        yield Case(f"synthetic-{name}", np.ascontiguousarray(positions, dtype=np.float32),
-                   times.copy(), valid, "units",
-                   (0.001, 0.01, 0.05), "synthetic", "synthetic",
-                   {"generator_seed": seed, "generator_case": name,
-                    "time_units": "irregular synthetic time", "not_real_data_headline": True})
+                valid[1, frames // 2] = True
+        yield Case(
+            f"synthetic-{name}",
+            np.ascontiguousarray(positions, dtype=np.float32),
+            times.copy(),
+            valid,
+            "units",
+            (0.001, 0.01, 0.05),
+            "synthetic",
+            "synthetic",
+            {
+                "generator_seed": seed,
+                "generator_case": name,
+                "time_units": "irregular synthetic time",
+                "not_real_data_headline": True,
+            },
+        )
 
 
 def main() -> None:
@@ -317,10 +392,17 @@ def main() -> None:
     args = parser.parse_args()
     roots = {dataset: getattr(args, f"{dataset}_root") for dataset in DEFAULT_ROOTS}
     manifest = prepare(args.data_dir, roots, include_million_hashes=not args.skip_million_hashes)
-    print(json.dumps({"quality_cases": len(manifest["cases"]),
-                      "million_clips": manifest["million_scale"]["clip_count"],
-                      "million_tracks": manifest["million_scale"]["tracks"],
-                      "manifest": str(args.data_dir / "manifest.json")}, indent=2))
+    print(
+        json.dumps(
+            {
+                "quality_cases": len(manifest["cases"]),
+                "million_clips": manifest["million_scale"]["clip_count"],
+                "million_tracks": manifest["million_scale"]["tracks"],
+                "manifest": str(args.data_dir / "manifest.json"),
+            },
+            indent=2,
+        )
+    )
 
 
 if __name__ == "__main__":

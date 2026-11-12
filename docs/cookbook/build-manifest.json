@@ -3825,10 +3825,10 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "a8bbc4d25f96eefd5820eac0a7640bbd11677087a7a2923f933fc27774ecc848",
+    "docs/cookbook/report.md": "d82e9f0fd5fe91d0292511122fd656cbf489bcde33dbf924475fffda2386aec5",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "10fe8ddb2dc100a3c3a4b3008cd40587c18b213255d40827b9afdb309a4e5d57",
-    "scripts/build_cookbook.py": "dadfd188163dc6682dc56823c734f00814da1f7a09c2599f8504ed800770e9b7"
+    "scripts/build_cookbook.py": "704f2a2cbf83f69bdb4cc57c0d18be4c3c8f49f6c284bff6b1376aef0e6c7ac3"
   },
   "latex": {
     "overfull_boxes": [],
@@ -3931,9 +3931,9 @@
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "83dae29c2198e2a937587ba779cf62d024f3c8085382a2e10bf23619a24138f1",
-    "report.pdf": "c5b221def014a844e45dc82e446f0fdbfd07be98d7ef85c2ccbf6efe279528dd",
-    "report.tex": "030c878f9d5466793d4cae7b8c3534e0fb31ead1681ec79d6db8193f5439ce46"
+    "report.html": "3d201296ad0f794cb01ded045d5459d9a0a796e8cd9e88fb976794bebf4ba715",
+    "report.pdf": "52795e3a0d3c972afd9b949e40e4e355f84e5dd728ac638642cc45ca824667a8",
+    "report.tex": "e5b60f993e9dd319dff0fd192e721ea5035d50458f4d8e8d7b6cdf3bfa8ec315"
   },
   "rate_decoding_point_counts": {
     "cloth/hrtc": 5,

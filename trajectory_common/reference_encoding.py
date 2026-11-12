@@ -4,6 +4,7 @@ Payload builders are private and explicitly unverified. A public encoder must
 freshly decode its complete packet and pass ``accept`` before it can win.
 Normal diagnostics are descriptive and may be deferred to a portfolio winner.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -22,6 +23,7 @@ def validate_byte_limit(value):
 
 class DominatedPayload(Exception):
     """Unverified work stopped by a monotone complete-packet byte bound."""
+
     def __init__(self, lower_bound, byte_limit, stage):
         if type(lower_bound) is not int or lower_bound < 0:
             raise ValueError('Byte lower bound must be a nonnegative Python int')
@@ -40,8 +42,9 @@ class DominatedPayload(Exception):
         """Translate a nested certificate into its uncompressed outer domain."""
         if type(prefix) is not int or prefix < 0:
             raise ValueError('Mandatory prefix bytes must be a nonnegative Python int')
-        return DominatedPayload(self.lower_bound + prefix, self.byte_limit + prefix,
-                                stage + ' / ' + self.stage)
+        return DominatedPayload(
+            self.lower_bound + prefix, self.byte_limit + prefix, stage + ' / ' + self.stage
+        )
 
 
 def boolean(value, name):
@@ -52,10 +55,11 @@ def boolean(value, name):
 
 def fingerprint(array):
     import numpy as np
+
     value = hashlib.sha256()
     value.update(json.dumps([list(array.shape), array.dtype.str], separators=(',', ':')).encode())
     for first in range(0, len(array), 128):
-        value.update(np.ascontiguousarray(array[first:first+128]).tobytes())
+        value.update(np.ascontiguousarray(array[first : first + 128]).tobytes())
     return value.hexdigest()
 
 
@@ -70,11 +74,16 @@ class EncodingWork:
     not a claim that every attempted child process reached its numerical core.
     Source/normal counters count the actual audit function invocations.
     """
+
     def __init__(self, shape, faces, max_work_bytes, *, reuse=False, ordering=False):
         boolean(reuse, 'reuse_work')
         n, t, d = shape
-        estimate = (n*t*d*4 + faces*12 + n*8 if ordering else 0) + faces*24 + (64 << 10)
-        self.reserved_bytes = min(MAX_CACHE_BYTES, estimate) if reuse and estimate <= min(MAX_CACHE_BYTES, max_work_bytes-(1 << 20)) else 0
+        estimate = (n * t * d * 4 + faces * 12 + n * 8 if ordering else 0) + faces * 24 + (64 << 10)
+        self.reserved_bytes = (
+            min(MAX_CACHE_BYTES, estimate)
+            if reuse and estimate <= min(MAX_CACHE_BYTES, max_work_bytes - (1 << 20))
+            else 0
+        )
         self.enabled = bool(reuse and self.reserved_bytes)
         self.requested = reuse
         self.work_bytes = max_work_bytes
@@ -82,11 +91,22 @@ class EncodingWork:
         self.topology_entries = {}
         self.live_bytes = 0
         self.events = []
-        self.counters = {name: 0 for name in (
-            'payload_builds', 'author_encode_streams', 'source_position_audits',
-            'normal_diagnostic_audits', 'order_executions', 'order_cache_hits',
-            'topology_executions', 'topology_cache_hits', 'cache_peak_bytes',
-            'cache_reservation_fallbacks', 'byte_bound_stops')}
+        self.counters = {
+            name: 0
+            for name in (
+                'payload_builds',
+                'author_encode_streams',
+                'source_position_audits',
+                'normal_diagnostic_audits',
+                'order_executions',
+                'order_cache_hits',
+                'topology_executions',
+                'topology_cache_hits',
+                'cache_peak_bytes',
+                'cache_reservation_fallbacks',
+                'byte_bound_stops',
+            )
+        }
 
     def check_bound(self, lower_bound, byte_limit, stage):
         validate_byte_limit(byte_limit)
@@ -105,8 +125,10 @@ class EncodingWork:
         return dict(self.counters)
 
     def delta(self, before):
-        return {key: (value if key == 'cache_peak_bytes' else value-before.get(key, 0))
-                for key, value in self.counters.items()}
+        return {
+            key: (value if key == 'cache_peak_bytes' else value - before.get(key, 0))
+            for key, value in self.counters.items()
+        }
 
     def member_work(self):
         return self.work_bytes - (self.reserved_bytes if self.enabled else 0)
@@ -131,12 +153,15 @@ class EncodingWork:
 
     def topology(self, faces, vertices):
         from trajectory_codec import container
+
         key = (vertices, fingerprint(faces)) if self.enabled else None
         if key is not None and key in self.topology_entries:
             self.increment('topology_cache_hits')
             return self.topology_entries[key]
         self.increment('topology_executions')
-        packet = container.pack({'triangles': faces}, dict(schema=1, vertices=vertices), compression='zstd')
+        packet = container.pack(
+            {'triangles': faces}, dict(schema=1, vertices=vertices), compression='zstd'
+        )
         if self.enabled:
             # Two domains suffice: original and the one cached permutation.
             if len(self.topology_entries) >= 2:
@@ -147,8 +172,13 @@ class EncodingWork:
 
     def ordered(self, X, clock, faces, profile, max_work_bytes):
         import numpy as np
-        from trajectory_codec import ordering
-        key = (profile, fingerprint(X), fingerprint(clock), fingerprint(faces)) if self.enabled else None
+        from trajectory_codec.native import ordering
+
+        key = (
+            (profile, fingerprint(X), fingerprint(clock), fingerprint(faces))
+            if self.enabled
+            else None
+        )
         if key is not None and self.order_entry is not None and self.order_entry[0] == key:
             self.increment('order_cache_hits')
             return self.order_entry[1]
@@ -177,44 +207,76 @@ class EncodingWork:
 
 
 def normal_metrics(X, restored, clock, faces, epsilon, max_work_bytes, context):
-    from trajectory_codec import mesh_metrics
+    from trajectory_codec.mesh import mesh_metrics
+
     context.increment('normal_diagnostic_audits')
-    result = mesh_metrics.compare_mesh(X, restored.positions, faces, times=clock,
-                                      max_work_bytes=max_work_bytes)
+    result = mesh_metrics.compare_mesh(
+        X, restored.positions, faces, times=clock, max_work_bytes=max_work_bytes
+    )
     if result['max_error'] > epsilon:
         raise ValueError('Independent reference mesh audit failed')
     return result
 
 
-def accept(X, times, triangles, epsilon, blob, metrics, decode, *,
-           max_work_bytes, budget, context, normal_diagnostics=True,
-           error_message='Fresh Euclidean error'):
+def accept(
+    X,
+    times,
+    triangles,
+    epsilon,
+    blob,
+    metrics,
+    decode,
+    *,
+    max_work_bytes,
+    budget,
+    context,
+    normal_diagnostics=True,
+    error_message='Fresh Euclidean error',
+):
     """Fresh complete decode and mandatory original-source acceptance."""
     import numpy as np
     from trajectory_codec import api
+
     boolean(normal_diagnostics, 'normal_diagnostics')
     clock = np.ascontiguousarray(times, dtype='<f8')
     faces = np.ascontiguousarray(triangles, dtype='<u4')
     started = time.monotonic()
     restored = decode(blob)
-    decode_seconds = time.monotonic()-started
+    decode_seconds = time.monotonic() - started
     started = time.monotonic()
-    if (restored.positions.shape != X.shape or restored.positions.dtype != X.dtype
-            or restored.times.dtype != clock.dtype or restored.times.shape != clock.shape
-            or restored.times.tobytes() != clock.tobytes()
-            or restored.triangles.dtype != faces.dtype or restored.triangles.shape != faces.shape
-            or not np.array_equal(restored.triangles, faces)):
+    if (
+        restored.positions.shape != X.shape
+        or restored.positions.dtype != X.dtype
+        or restored.times.dtype != clock.dtype
+        or restored.times.shape != clock.shape
+        or restored.times.tobytes() != clock.tobytes()
+        or restored.triangles.dtype != faces.dtype
+        or restored.triangles.shape != faces.shape
+        or not np.array_equal(restored.triangles, faces)
+    ):
         raise ValueError('Complete reference archive changed original mesh/source identities')
     context.increment('source_position_audits')
     quality = api.audit(X, restored.positions, np.ones(X.shape[:2], bool), float(epsilon))
     if not quality['passed']:
         raise ValueError(f"{error_message} {quality['max_error']} exceeds epsilon {epsilon}")
-    normals = normal_metrics(X, restored, clock, faces, epsilon, max_work_bytes, context) if normal_diagnostics else None
-    result = dict(metrics, complete_bytes=len(blob), full_coverage=True, audit_passed=True,
-        audit_status='fresh-complete-source-audit', max_error=quality['max_error'],
-        rms_error=quality['rms_error'], decode_seconds=decode_seconds,
-        audit_seconds=time.monotonic()-started, normal_metrics=normals,
-        normal_diagnostics_performed=normal_diagnostics)
+    normals = (
+        normal_metrics(X, restored, clock, faces, epsilon, max_work_bytes, context)
+        if normal_diagnostics
+        else None
+    )
+    result = dict(
+        metrics,
+        complete_bytes=len(blob),
+        full_coverage=True,
+        audit_passed=True,
+        audit_status='fresh-complete-source-audit',
+        max_error=quality['max_error'],
+        rms_error=quality['rms_error'],
+        decode_seconds=decode_seconds,
+        audit_seconds=time.monotonic() - started,
+        normal_metrics=normals,
+        normal_diagnostics_performed=normal_diagnostics,
+    )
     if normals is not None:
         result.update({key: value for key, value in normals.items() if key.startswith('normal_')})
     budget.remaining()

@@ -1,4 +1,5 @@
 """Subprocess contracts for selection, full-stream audits and safe publication."""
+
 import hashlib
 import json
 import os
@@ -41,30 +42,68 @@ class AgentCLIContracts(unittest.TestCase):
         self.path = Path(self.temporary.name)
 
     def run_child(self, arguments, *, script=None, expected=0):
-        env = dict(os.environ, PYTHONPATH=str(ROOT), PYTHONDONTWRITEBYTECODE='1',
-                   OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1', MKL_NUM_THREADS='1',
-                   BLIS_NUM_THREADS='1', NUMEXPR_NUM_THREADS='1', NUMBA_NUM_THREADS='1',
-                   NUMBA_CACHE_DIR=self.cache)
-        command = [sys.executable, '-c', script] if script else [sys.executable, '-m', 'trajectory_agent']
-        result = subprocess.run(command + list(map(str, arguments)), cwd=ROOT, env=env,
-                                text=True, capture_output=True, timeout=55, preexec_fn=_child_limits)
+        env = dict(
+            os.environ,
+            PYTHONPATH=str(ROOT),
+            PYTHONDONTWRITEBYTECODE='1',
+            OPENBLAS_NUM_THREADS='1',
+            OMP_NUM_THREADS='1',
+            MKL_NUM_THREADS='1',
+            BLIS_NUM_THREADS='1',
+            NUMEXPR_NUM_THREADS='1',
+            NUMBA_NUM_THREADS='1',
+            NUMBA_CACHE_DIR=self.cache,
+        )
+        command = (
+            [sys.executable, '-c', script] if script else [sys.executable, '-m', 'trajectory_agent']
+        )
+        result = subprocess.run(
+            command + list(map(str, arguments)),
+            cwd=ROOT,
+            env=env,
+            text=True,
+            capture_output=True,
+            timeout=55,
+            preexec_fn=_child_limits,
+        )
         if expected is not None:
             self.assertEqual(result.returncode, expected, result.stderr + '\n' + result.stdout)
         return result
 
     def cli(self, command, source, *arguments, script=None, expected=0):
-        return self.run_child([
-            command, source, '--pilot-tracks', 8, '--tile-tracks', 4,
-            '--max-pilot-samples', 128, '--threads', 1, '--memory-mib', 2048,
-            '--work-mib', 256, '--cpu-seconds', 60, '--wall-seconds', 45,
-            *arguments,
-        ], script=script, expected=expected)
+        return self.run_child(
+            [
+                command,
+                source,
+                '--pilot-tracks',
+                8,
+                '--tile-tracks',
+                4,
+                '--max-pilot-samples',
+                128,
+                '--threads',
+                1,
+                '--memory-mib',
+                2048,
+                '--work-mib',
+                256,
+                '--cpu-seconds',
+                60,
+                '--wall-seconds',
+                45,
+                *arguments,
+            ],
+            script=script,
+            expected=expected,
+        )
 
     def fixture(self, tracks=12, frames=10, dims=3, *, all_invalid=False):
         rng = np.random.default_rng(37)
-        times = np.cumsum(rng.uniform(.1, .7, frames)).astype('float64')
+        times = np.cumsum(rng.uniform(0.1, 0.7, frames)).astype('float64')
         seed = rng.normal(size=(tracks, dims))
-        x = (seed[:, None] + np.sin(times * .2)[None, :, None] * np.arange(1., dims + 1.)).astype('float32')
+        x = (
+            seed[:, None] + np.sin(times * 0.2)[None, :, None] * np.arange(1.0, dims + 1.0)
+        ).astype('float32')
         valid = np.ones((tracks, frames), bool)
         valid[0, 2:5] = False
         if tracks >= 8:
@@ -72,8 +111,14 @@ class AgentCLIContracts(unittest.TestCase):
         if all_invalid:
             valid[:] = False
         x[~valid] = np.nan
-        source, stamp, mask = self.path / '<source>.npy', self.path / 'times.npy', self.path / 'valid.npy'
-        np.save(source, x); np.save(stamp, times); np.save(mask, valid)
+        source, stamp, mask = (
+            self.path / '<source>.npy',
+            self.path / 'times.npy',
+            self.path / 'valid.npy',
+        )
+        np.save(source, x)
+        np.save(stamp, times)
+        np.save(mask, valid)
         return source, stamp, mask, x, times, valid
 
     def digest(self, path):
@@ -82,6 +127,7 @@ class AgentCLIContracts(unittest.TestCase):
     def read_archive(self, path):
         from trajectory_codec import api
         from trajectory_codec.cli import ARCHIVE_MAGIC, U64
+
         records = []
         with Path(path).open('rb') as handle:
             self.assertEqual(handle.read(len(ARCHIVE_MAGIC)), ARCHIVE_MAGIC)
@@ -120,8 +166,20 @@ print(json.dumps(dict(summary=summary,plan=plan)))
     def test_inspect_needs_no_epsilon_and_reports_fingerprinted_tiles(self):
         source, times, mask, _, t, v = self.fixture(tracks=13, frames=9)
         run = self.path / 'inspect'
-        self.cli('inspect', source, '--times', times, '--valid', mask, '--output-dir', run,
-                 '--pilot-tracks', 6, '--tile-tracks', 3)
+        self.cli(
+            'inspect',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '--pilot-tracks',
+            6,
+            '--tile-tracks',
+            3,
+        )
         result = json.loads((run / 'inspect.json').read_text())
         self.assertEqual(result['pilot_source_tiles'], [[0, 3], [10, 13]])
         self.assertEqual(result['input_shape'], [13, 9, 3])
@@ -142,30 +200,65 @@ print(json.dumps(dict(summary=summary,plan=plan)))
     def test_select_saves_passing_complete_packet_evidence(self):
         source, times, mask, _, _, _ = self.fixture()
         run = self.path / 'selection'
-        self.cli('select', source, '--times', times, '--valid', mask, '--output-dir', run,
-                 '--epsilon', .02, '--profile', 'quick')
+        self.cli(
+            'select',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+        )
         plan = json.loads((run / 'decision.json').read_text())
         evidence = json.loads((run / 'evidence.json').read_text())
         self.assertEqual(plan['candidates'], evidence)
         passing = [row for row in evidence if row['passed']]
         self.assertTrue(passing)
-        self.assertEqual(plan['selected']['complete_packet_bytes'], min(row['complete_packet_bytes'] for row in passing))
+        self.assertEqual(
+            plan['selected']['complete_packet_bytes'],
+            min(row['complete_packet_bytes'] for row in passing),
+        )
         self.assertTrue(plan['requires_full_field_audit'])
         self.assertTrue(plan['selected']['full_coverage'])
         for row in passing:
-            self.assertLessEqual(row['max_error'], .02)
+            self.assertLessEqual(row['max_error'], 0.02)
             self.assertTrue(all(tile['passed'] for tile in row['tiles']))
         self.assertIn('Pilot evidence only', (run / 'report.html').read_text())
         self.cli('select', source, '--output-dir', self.path / 'missing-epsilon', expected=2)
 
     def test_compress_fresh_full_stream_roundtrip_with_all_invalid_batch(self):
         from trajectory_codec import api
+
         source, times, mask, x, t, v = self.fixture()
         before = {p: self.digest(p) for p in (source, times, mask)}
         run, output = self.path / 'compression', self.path / 'field.trc'
-        self.cli('compress', source, '--times', times, '--valid', mask, '--output-dir', run,
-                 '-o', output, '--epsilon', .02, '--profile', 'quick', '--batch-tracks', 4,
-                 '--pilot-tracks', 4, '--tile-tracks', 4)
+        self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '-o',
+            output,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--batch-tracks',
+            4,
+            '--pilot-tracks',
+            4,
+            '--tile-tracks',
+            4,
+        )
         header, records = self.read_archive(output)
         self.assertEqual(header['shape'], list(x.shape))
         self.assertEqual(header['batch_tracks'], 4)
@@ -176,7 +269,7 @@ print(json.dumps(dict(summary=summary,plan=plan)))
             np.testing.assert_array_equal(record.times, t)
             self.assertEqual(record.positions.dtype, x.dtype)
         self.assertTrue(np.isnan(y[~v]).all())
-        self.assertTrue(api.audit(x, y, v, .02)['passed'])
+        self.assertTrue(api.audit(x, y, v, 0.02)['passed'])
         summary = json.loads((run / 'summary.json').read_text())
         self.assertEqual(summary['packets'], 3)
         self.assertEqual(sum(summary['selected_codecs'].values()), 3)
@@ -184,8 +277,8 @@ print(json.dumps(dict(summary=summary,plan=plan)))
         self.assertEqual(summary['retained_visible_samples'], int(v.sum()))
         self.assertTrue(summary['all_retained_audits_passed'])
         self.assertTrue(summary['full_coverage'])
-        self.assertEqual(summary['track_coverage'], 1.)
-        self.assertEqual(summary['sample_coverage'], 1.)
+        self.assertEqual(summary['track_coverage'], 1.0)
+        self.assertEqual(summary['sample_coverage'], 1.0)
         self.assertEqual(summary['bytes'], output.stat().st_size)
         self.assertIn('Full-field audit passed', (run / 'report.html').read_text())
         self.assertEqual(before, {p: self.digest(p) for p in before})
@@ -193,14 +286,31 @@ print(json.dumps(dict(summary=summary,plan=plan)))
     def test_all_invalid_field_accepts_explicit_drop_budget_without_loss(self):
         source, times, mask, _, _, _ = self.fixture(tracks=4, frames=6, dims=2, all_invalid=True)
         run, output = self.path / 'empty-run', self.path / 'empty.trc'
-        self.cli('compress', source, '--times', times, '--valid', mask, '--output-dir', run,
-                 '-o', output, '--epsilon', .02, '--profile', 'quick', '--drop-fraction', .25,
-                 '--batch-tracks', 2)
+        self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '-o',
+            output,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--drop-fraction',
+            0.25,
+            '--batch-tracks',
+            2,
+        )
         summary = json.loads((run / 'summary.json').read_text())
         self.assertEqual(summary['source_visible_samples'], 0)
         self.assertTrue(summary['full_coverage'])
-        self.assertEqual(summary['track_coverage'], 1.)
-        self.assertEqual(summary['sample_coverage'], 1.)
+        self.assertEqual(summary['track_coverage'], 1.0)
+        self.assertEqual(summary['sample_coverage'], 1.0)
         _, records = self.read_archive(output)
         self.assertTrue(all(np.isnan(record.positions).all() for record in records))
 
@@ -208,12 +318,34 @@ print(json.dumps(dict(summary=summary,plan=plan)))
         source, times, mask, x, _, v = self.fixture()
         # A four-track center pilot sees only4:8; the bad visible point is in
         # the final stream batch. A successful pilot must not certify this.
-        x[10, 3, 0] = np.nan; v[10, 3] = True
-        np.save(source, x); np.save(mask, v)
+        x[10, 3, 0] = np.nan
+        v[10, 3] = True
+        np.save(source, x)
+        np.save(mask, v)
         run, output = self.path / 'bad-run', self.path / 'bad.trc'
-        self.cli('compress', source, '--times', times, '--valid', mask, '--output-dir', run,
-                 '-o', output, '--epsilon', .02, '--profile', 'quick', '--batch-tracks', 4,
-                 '--pilot-tracks', 4, '--tile-tracks', 4, expected=2)
+        self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '-o',
+            output,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--batch-tracks',
+            4,
+            '--pilot-tracks',
+            4,
+            '--tile-tracks',
+            4,
+            expected=2,
+        )
         self.assertFalse(output.exists())
         self.assertFalse(list(self.path.glob('bad.trc.*.partial')))
         self.assertEqual(json.loads((run / 'failure.json').read_text())['status'], 'failed')
@@ -221,13 +353,35 @@ print(json.dumps(dict(summary=summary,plan=plan)))
     def test_sources_existing_outputs_and_run_directories_are_protected(self):
         source, times, mask, _, _, _ = self.fixture()
         before = {p: self.digest(p) for p in (source, times, mask)}
-        existing = self.path / 'existing.trc'; existing.write_bytes(b'keep archive')
-        self.cli('compress', source, '-o', existing, '--epsilon', .02,
-                 '--output-dir', self.path / 'unused-run', expected=2)
+        existing = self.path / 'existing.trc'
+        existing.write_bytes(b'keep archive')
+        self.cli(
+            'compress',
+            source,
+            '-o',
+            existing,
+            '--epsilon',
+            0.02,
+            '--output-dir',
+            self.path / 'unused-run',
+            expected=2,
+        )
         self.assertEqual(existing.read_bytes(), b'keep archive')
-        self.cli('compress', source, '-o', source, '--epsilon', .02,
-                 '--output-dir', self.path / 'input-overlap', expected=2)
-        occupied = self.path / 'occupied'; occupied.mkdir(); sentinel = occupied / 'keep.txt'; sentinel.write_text('keep')
+        self.cli(
+            'compress',
+            source,
+            '-o',
+            source,
+            '--epsilon',
+            0.02,
+            '--output-dir',
+            self.path / 'input-overlap',
+            expected=2,
+        )
+        occupied = self.path / 'occupied'
+        occupied.mkdir()
+        sentinel = occupied / 'keep.txt'
+        sentinel.write_text('keep')
         self.cli('inspect', source, '--output-dir', occupied, expected=2)
         self.assertEqual(sorted(p.name for p in occupied.iterdir()), ['keep.txt'])
         self.cli('inspect', source, '--output-dir', self.path, expected=2)
@@ -236,34 +390,83 @@ print(json.dumps(dict(summary=summary,plan=plan)))
 
     def test_archive_cannot_collide_with_generated_artifacts(self):
         source, _, _, _, _, _ = self.fixture()
-        for name in ('decision.json', 'report.html', 'summary.json', 'evidence.json', 'failure.json'):
+        for name in (
+            'decision.json',
+            'report.html',
+            'summary.json',
+            'evidence.json',
+            'failure.json',
+        ):
             with self.subTest(name=name):
                 run = self.path / name.replace('.', '-')
                 output = run / name
-                self.cli('compress', source, '-o', output, '--output-dir', run, '--epsilon', .02, expected=2)
+                self.cli(
+                    'compress',
+                    source,
+                    '-o',
+                    output,
+                    '--output-dir',
+                    run,
+                    '--epsilon',
+                    0.02,
+                    expected=2,
+                )
                 self.assertFalse(output.exists())
         run = self.path / 'same-run-and-output'
-        self.cli('compress', source, '-o', run, '--output-dir', run, '--epsilon', .02, expected=2)
+        self.cli('compress', source, '-o', run, '--output-dir', run, '--epsilon', 0.02, expected=2)
         self.assertFalse(run.exists())
 
     def test_invalid_limits_and_workspace_fail_without_publishing(self):
         source, _, _, _, _, _ = self.fixture()
-        bad = [('--wall-seconds', '0'), ('--wall-seconds', 'nan'), ('--cpu-seconds', '0'),
-               ('--memory-mib', '128'), ('--work-mib', '4096'), ('--epsilon', '0'),
-               ('--drop-fraction', 'nan'), ('--batch-tracks', '0'), ('--pilot-tracks', '513'),
-               ('--max-pilot-samples', '262145')]
+        bad = [
+            ('--wall-seconds', '0'),
+            ('--wall-seconds', 'nan'),
+            ('--cpu-seconds', '0'),
+            ('--memory-mib', '128'),
+            ('--work-mib', '4096'),
+            ('--epsilon', '0'),
+            ('--drop-fraction', 'nan'),
+            ('--batch-tracks', '0'),
+            ('--pilot-tracks', '513'),
+            ('--max-pilot-samples', '262145'),
+        ]
         for index, option in enumerate(bad):
             with self.subTest(option=option):
                 output = self.path / f'bad-{index}.trc'
-                self.cli('compress', source, '-o', output, '--epsilon', .02, *option,
-                         '--output-dir', self.path / f'bad-{index}-run', expected=2)
+                self.cli(
+                    'compress',
+                    source,
+                    '-o',
+                    output,
+                    '--epsilon',
+                    0.02,
+                    *option,
+                    '--output-dir',
+                    self.path / f'bad-{index}-run',
+                    expected=2,
+                )
                 self.assertFalse(output.exists())
         run, output = self.path / 'memory-run', self.path / 'memory.trc'
-        result = self.cli('compress', source, '-o', output, '--epsilon', .02, '--profile', 'quick',
-                          '--work-mib', 1, '--output-dir', run, expected=2)
+        result = self.cli(
+            'compress',
+            source,
+            '-o',
+            output,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--work-mib',
+            1,
+            '--output-dir',
+            run,
+            expected=2,
+        )
         self.assertIn('workspace', result.stderr.lower())
         self.assertFalse(output.exists())
-        self.assertEqual(json.loads((run / 'failure.json').read_text())['error_type'], 'MemoryError')
+        self.assertEqual(
+            json.loads((run / 'failure.json').read_text())['error_type'], 'MemoryError'
+        )
 
     def test_candidate_wall_signal_is_not_swallowed_as_a_failed_trial(self):
         source, times, mask, _, _, _ = self.fixture(tracks=4, frames=6)
@@ -284,11 +487,29 @@ def encode(*args,**kwargs):
 api.encode=encode
 raise SystemExit(cli.main(sys.argv[1:]))
 """
-        result = self.cli('compress', source, '--times', times, '--valid', mask, '-o', output,
-                          '--output-dir', run, '--epsilon', .02, '--profile', 'quick', script=script, expected=2)
+        result = self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '-o',
+            output,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            script=script,
+            expected=2,
+        )
         self.assertIn('wall deadline', result.stderr.lower())
         self.assertFalse(output.exists())
-        self.assertEqual(json.loads((run / 'failure.json').read_text())['error_type'], 'TimeoutError')
+        self.assertEqual(
+            json.loads((run / 'failure.json').read_text())['error_type'], 'TimeoutError'
+        )
 
     def test_fingerprinted_times_are_the_times_used_in_report(self):
         source, times, mask, _, _, _ = self.fixture(tracks=4, frames=6)
@@ -306,7 +527,9 @@ def fingerprint(path):
 cli._file_id=fingerprint
 raise SystemExit(cli.main(sys.argv[1:]))
 """
-        self.cli('inspect', source, '--times', times, '--valid', mask, '--output-dir', run, script=script)
+        self.cli(
+            'inspect', source, '--times', times, '--valid', mask, '--output-dir', run, script=script
+        )
         data = json.loads((run / 'inspect.json').read_text())
         latest = np.load(times)
         self.assertEqual(data['summary']['timestamp_range'], [latest[0], latest[-1]])
@@ -326,18 +549,38 @@ def publish(source,destination,*args,**kwargs):
 cli.os.link=publish
 raise SystemExit(cli.main(sys.argv[1:]))
 """
-        self.cli('compress', source, '--times', times, '--valid', mask, '-o', output,
-                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick', script=script, expected=2)
+        self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '-o',
+            output,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            script=script,
+            expected=2,
+        )
         self.assertEqual(output.read_bytes(), b'other writer')
         self.assertFalse(list(self.path.glob('race.trc.*.partial')))
-        self.assertEqual(json.loads((run / 'failure.json').read_text())['error_type'], 'FileExistsError')
+        self.assertEqual(
+            json.loads((run / 'failure.json').read_text())['error_type'], 'FileExistsError'
+        )
 
     def test_retargeted_input_symlink_cannot_change_fingerprinted_source(self):
         from trajectory_codec import api
+
         source, times, mask, x, _, valid = self.fixture(tracks=4, frames=6)
         alternate = self.path / 'alternate.npy'
-        np.save(alternate, x + np.float32(25.))
-        link = self.path / 'positions-link.npy'; link.symlink_to(source)
+        np.save(alternate, x + np.float32(25.0))
+        link = self.path / 'positions-link.npy'
+        link.symlink_to(source)
         run, output = self.path / 'symlink-run', self.path / 'symlink.trc'
         script = """
 import sys
@@ -356,13 +599,28 @@ def fingerprint(path):
 cli._file_id=fingerprint
 raise SystemExit(cli.main(sys.argv[1:]))
 """
-        result = self.cli('compress', link, '--times', times, '--valid', mask, '-o', output,
-                          '--output-dir', run, '--epsilon', .02, '--profile', 'quick',
-                          script=script, expected=None)
+        result = self.cli(
+            'compress',
+            link,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '-o',
+            output,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            script=script,
+            expected=None,
+        )
         if result.returncode == 0:
             _, records = self.read_archive(output)
             restored = np.concatenate([record.positions for record in records])
-            self.assertTrue(api.audit(x, restored, valid, .02)['passed'])
+            self.assertTrue(api.audit(x, restored, valid, 0.02)['passed'])
             plan = json.loads((run / 'decision.json').read_text())
             self.assertEqual(plan['source_files']['positions']['sha256'], self.digest(source))
         else:
@@ -391,8 +649,24 @@ def reader(path):
 codec_cli.NpyReader=reader
 raise SystemExit(cli.main(sys.argv[1:]))
 """
-        self.cli('compress', source, '--times', times, '--valid', mask, '-o', output,
-                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick', script=script, expected=2)
+        self.cli(
+            'compress',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '-o',
+            output,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            script=script,
+            expected=2,
+        )
         self.assertFalse(output.exists())
         self.assertFalse(list(self.path.glob('reader.trc.*.partial')))
         failure = json.loads((run / 'failure.json').read_text())
@@ -401,9 +675,23 @@ raise SystemExit(cli.main(sys.argv[1:]))
     def test_pilot_leaf_budget_is_visible_and_cannot_publish_partial_selection(self):
         source, times, mask, *_ = self.fixture()
         run = self.path / 'limited-search.run'
-        self.cli('select', source, '--times', times, '--valid', mask,
-                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick',
-                 '--search-max-leaf-trials', 1, expected=2)
+        self.cli(
+            'select',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--search-max-leaf-trials',
+            1,
+            expected=2,
+        )
         failure = json.loads((run / 'failure.json').read_text())
         self.assertEqual(failure['error_type'], 'SearchLimitExceeded')
         plan = failure['plan']
@@ -416,9 +704,24 @@ raise SystemExit(cli.main(sys.argv[1:]))
     def test_pilot_cache_and_ledger_bounds_are_forwarded(self):
         source, times, mask, *_ = self.fixture()
         run = self.path / 'uncached-search.run'
-        self.cli('select', source, '--times', times, '--valid', mask,
-                 '--output-dir', run, '--epsilon', .02, '--profile', 'quick',
-                 '--search-cache-mib', 0, '--search-max-nodes', 0)
+        self.cli(
+            'select',
+            source,
+            '--times',
+            times,
+            '--valid',
+            mask,
+            '--output-dir',
+            run,
+            '--epsilon',
+            0.02,
+            '--profile',
+            'quick',
+            '--search-cache-mib',
+            0,
+            '--search-max-nodes',
+            0,
+        )
         plan = json.loads((run / 'decision.json').read_text())
         self.assertIsNotNone(plan['selected'])
         self.assertEqual(plan['search']['cache_cap_bytes'], 0)

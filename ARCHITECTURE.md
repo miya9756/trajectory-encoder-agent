@@ -1,0 +1,108 @@
+# Architecture map
+
+Read this first to find where something lives. Rules for changing the code are in
+[AGENTS.md](AGENTS.md); usage, methods and measurements are in the
+[cookbook](docs/cookbook/report.md).
+
+## What the system does
+
+It compresses dense trajectories `X[tracks, frames, xyz]` under a maximum Euclidean
+error `epsilon`. An encoder is chosen by measurement: a finite list of candidates is
+encoded, each result is freshly decoded and audited against the original
+observations, and the smallest complete passing archive wins. Decoding needs only
+the archive (and, for author codecs, a trusted decoder binary).
+
+```
+source arrays ─► selector (trajectory_agent) ─► candidate encoders (trajectory_codec)
+                      │                               │
+                      │   fresh decode + audit  ◄─────┘
+                      ▼
+                 archive bytes ─► decoder registry (trajectory_common) ─► typed record
+```
+
+## Packages
+
+| Package | Role |
+| --- | --- |
+| `trajectory_common` | Static tables and shared runtime. No numerical imports at module import time. |
+| `trajectory_codec` | Representations, packet formats and source-free decoders. |
+| `trajectory_agent` | Selection loops, file workflows, CLIs and the local player. |
+| `benchmarks` | Study runners and evidence generation. The remaining `benchmarks/*_reference.py` (HPEZ, Draco, BBSolver, SplineOP) are benchmark-only adapters. |
+| `scripts` | Report and figure builders, example data, the test runner. |
+| `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
+
+## The router: two static tables
+
+Both are plain data in `trajectory_common` and import no codec.
+
+- **Decode:** [archive_registry.py](trajectory_common/archive_registry.py). An archive
+  names a format `kind`; `decoder_route(metadata, scope=...)` maps it to one product
+  decoder. Archive bytes never choose a module or executable.
+- **Describe:** [capabilities.py](trajectory_common/capabilities.py). Capability cards
+  say what each method accepts, its options, entry point and dependencies. A card
+  does not make a route executable. Candidate lists per scope live in
+  [mesh_policies.py](trajectory_common/mesh_policies.py) and
+  [observed_policies.py](trajectory_common/observed_policies.py).
+
+Native packet methods have one more table, `NATIVE_METHODS` in
+[api.py](trajectory_codec/api.py): method name → backend module and which shared
+budgets its `encode`/`decode` receive.
+
+## The loop: three selectors, one set of rules
+
+Each selector measures an ordered finite candidate list. The shared rules are in
+[candidate_search.py](trajectory_agent/candidate_search.py): a failed candidate is
+recorded and never wins, byte ties keep the earlier candidate, failures and
+timeouts carry the plan as evidence, and the source must not change mid-search.
+
+| Scope | Selector | Input | Returns |
+| --- | --- | --- | --- |
+| `trajectory` (points, streaming) | [selection.py](trajectory_agent/selection.py) `select_encoder` | sampled pilot tiles | a plan; [cli.py](trajectory_agent/cli.py) then streams and audits every batch |
+| `mesh` (fully visible, fixed topology) | [mesh.py](trajectory_agent/mesh.py) `select_mesh_encoder` | the complete mesh | archive bytes and plan |
+| `observed-field` (births, retirement, gaps) | [observed.py](trajectory_agent/observed.py) `select_field_encoder` | the complete field | archive bytes and plan |
+| `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks | indexed sequence file |
+
+The three plans are different saved formats and are not interchangeable. All
+decoding goes through [archive.py](trajectory_agent/archive.py) `decode_archive`.
+
+## `trajectory_codec` layout
+
+| Location | Contents | Public shape |
+| --- | --- | --- |
+| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> TrajectoryRecord` |
+| `native/` | Predictive, temporal polynomial, transform, spatial and grouped backends, plus their shared kernels | `encode(X, times, valid, epsilon, method=..., **options) -> (arrays, details)`, `decode(arrays, details, times, valid) -> positions`; called only through `api` |
+| `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> MeshRecord`; `mesh_identity.finalize` is the public mesh acceptance |
+| `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> record` |
+| `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
+
+Records differ by scope: `TrajectoryRecord` (points), `MeshRecord` (mesh),
+`ObservedRecord` (observed field with track ids and labels).
+
+## `trajectory_common` layout
+
+| Module | Purpose |
+| --- | --- |
+| `archive_registry`, `capabilities`, `contracts`, `*_policies` | The static tables above and the observation contracts |
+| `validation` | Hex identity, SHA-256 and bounded-integer checks |
+| `reference_runtime`, `reference_exec`, `reference_transport`, `reference_encoding` | Bounded launch of author binaries, shared mesh framing, acceptance and work reuse |
+| `experiment_runtime`, `study_runtime` | Process limits and provenance helpers for supervised workers and studies |
+| `source_inventory` | Recursive source fingerprints recorded with every measurement |
+| `npy_io`, `publication` | Bounded NPY reading and atomic output publication |
+
+## Where to change things
+
+| Task | Start here |
+| --- | --- |
+| Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card |
+| Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
+| Change which candidates a profile tries | `trajectory_common/mesh_policies.py` or `observed_policies.py` |
+| Change selection behaviour | the scope's selector above; shared rules in `candidate_search.py` |
+| Change a CLI | `trajectory_agent/cli.py`, `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `archive_cli.py` (entry points in `pyproject.toml`) |
+
+## What not to read by default
+
+`docs/` is about 190 MB, almost all recorded evidence. Read
+[docs/cookbook/report.md](docs/cookbook/report.md) for current guidance and
+[docs/evidence.md](docs/evidence.md) for the index. Open anything under
+`docs/benchmarks`, `docs/demos`, `docs/development`, `docs/history` and the
+`*-benchmark` folders only to check a specific recorded claim; never edit them.

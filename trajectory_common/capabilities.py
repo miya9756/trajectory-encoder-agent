@@ -7,6 +7,7 @@ control whether an actual encode succeeds. Detailed descriptions are loaded
 only when requested. Profiles describe current aliases; they do not add methods
 to the generic or mesh selectors.
 """
+
 from __future__ import annotations
 
 from copy import deepcopy
@@ -22,11 +23,37 @@ TOPOLOGY = ('none', 'fixed-triangles', 'changing')
 
 # Keep parity with the public native API, checked without running an encoder.
 PUBLIC_TRAJECTORY_METHODS = (
-    'raw', 'raw-zstd', 'raw-shuffle-zstd', 'quantized', 'delta', 'delta2', 'field-predict',
-    'rdp-linear', 'greedy-linear', 'greedy-mixed', 'split-cubic', 'dp-linear', 'dp-mixed', 'dp-count',
-    'dct', 'pca', 'zfp', 'zfp-delta', 'delta2-shuffle', 'adaptive-delta', 'auto-predict',
-    'zfp-auto', 'zfp-delta-auto', 'spatial-anchors', 'spatial-basis', 'affine-field', 'control-field',
-    'grouped-sparse', 'rigid-groups', 'auto-spatiotemporal', 'auto-grouped',
+    'raw',
+    'raw-zstd',
+    'raw-shuffle-zstd',
+    'quantized',
+    'delta',
+    'delta2',
+    'field-predict',
+    'rdp-linear',
+    'greedy-linear',
+    'greedy-mixed',
+    'split-cubic',
+    'dp-linear',
+    'dp-mixed',
+    'dp-count',
+    'dct',
+    'pca',
+    'zfp',
+    'zfp-delta',
+    'delta2-shuffle',
+    'adaptive-delta',
+    'auto-predict',
+    'zfp-auto',
+    'zfp-delta-auto',
+    'spatial-anchors',
+    'spatial-basis',
+    'affine-field',
+    'control-field',
+    'grouped-sparse',
+    'rigid-groups',
+    'auto-spatiotemporal',
+    'auto-grouped',
 )
 LIBRARY_ONLY_METHODS = ('dp-mixed-lp', 'spatial-anchors-blend')
 
@@ -34,114 +61,237 @@ _GENERIC_OPTIONS = {
     'threads': {'type': 'integer', 'default': 1, 'minimum': 1, 'maximum': 8},
     'max_work_bytes': {'type': 'integer', 'default': 256 << 20, 'minimum': 1 << 20},
     'verify': {'type': 'boolean', 'default': True},
-    'drop_fraction': {'type': 'number', 'default': 0.0, 'minimum': 0.0, 'maximum': 0.25,
-                      'requires': 'Explicit permission for whole-track removal; audit retained samples separately'},
+    'drop_fraction': {
+        'type': 'number',
+        'default': 0.0,
+        'minimum': 0.0,
+        'maximum': 0.25,
+        'requires': 'Explicit permission for whole-track removal; audit retained samples separately',
+    },
 }
 _TEMPORAL_OPTIONS = {
     'max_span': {'type': 'integer', 'default': 64, 'minimum': 1},
     'chunk_tracks': {'type': 'integer', 'default': 4096, 'minimum': 1, 'maximum': 4096},
-    'quantization_ratio': {'type': 'number', 'default': 1.0, 'exclusive_minimum': 0.0, 'maximum': 1.0,
-                           'note': 'Native API default; direct temporal backend default is 0.5'},
+    'quantization_ratio': {
+        'type': 'number',
+        'default': 1.0,
+        'exclusive_minimum': 0.0,
+        'maximum': 1.0,
+        'note': 'Native API default; direct temporal backend default is 0.5',
+    },
     'max_candidate_evaluations': {'type': 'integer', 'default': 20_000_000, 'minimum': 1},
     'max_sample_evaluations': {'type': 'integer', 'default': 1_000_000_000, 'minimum': 1},
     'max_run_samples': {'type': 'integer', 'default': 4096, 'minimum': 1},
-    'storage_layout': {'type': 'enum', 'default': 'absolute',
-                       'values': ['absolute', 'auto', 'absolute-shuffle', 'delta', 'delta-shuffle', 'auto-bitplanes',
-                                  'zigzag-bitplanes', 'delta-zigzag-bitplanes'],
-                       'experimental_values': ['auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes']},
+    'storage_layout': {
+        'type': 'enum',
+        'default': 'absolute',
+        'values': [
+            'absolute',
+            'auto',
+            'absolute-shuffle',
+            'delta',
+            'delta-shuffle',
+            'auto-bitplanes',
+            'zigzag-bitplanes',
+            'delta-zigzag-bitplanes',
+        ],
+        'experimental_values': ['auto-bitplanes', 'zigzag-bitplanes', 'delta-zigzag-bitplanes'],
+    },
 }
-_MESH_LIMITS = {'max_tracks': 8192, 'max_frames': 4096, 'max_position_samples': 1_048_576,
-                'max_faces': 16384, 'default_max_work_bytes': 256 << 20,
-                'workspace_preflight_required': True, 'process_limits_required': True}
-_GENERIC_LIMITS = {
-    'default_max_work_bytes': 256 << 20, 'workspace_preflight_required': True,
+_MESH_LIMITS = {
+    'max_tracks': 8192,
+    'max_frames': 4096,
+    'max_position_samples': 1_048_576,
+    'max_faces': 16384,
+    'default_max_work_bytes': 256 << 20,
+    'workspace_preflight_required': True,
     'process_limits_required': True,
-    'streaming_cli': {'max_frames': 4096, 'default_batch_tracks': 128,
-                      'default_memory_mib': 2048, 'default_cpu_seconds': 600,
-                      'default_wall_seconds': 600, 'default_threads': 1},
-    'selector': {'max_pilot_tracks': 512, 'max_tile_tracks': 256,
-                 'max_pilot_samples': 262144, 'default_max_pilot_samples': 65536,
-                 'max_candidates': 12, 'candidate_count_scope': 'outer profiles; backend/model/layout subtrials are separate',
-                 'search_cache_default_bytes': 'min(8 MiB, max_work_bytes/8)',
-                 'search_default_max_nodes': 256, 'search_max_leaf_trials': None,
-                 'search_leaf_scope': 'executed codec API leaves; cache hits excluded; backend subtrials excluded'},
+}
+_GENERIC_LIMITS = {
+    'default_max_work_bytes': 256 << 20,
+    'workspace_preflight_required': True,
+    'process_limits_required': True,
+    'streaming_cli': {
+        'max_frames': 4096,
+        'default_batch_tracks': 128,
+        'default_memory_mib': 2048,
+        'default_cpu_seconds': 600,
+        'default_wall_seconds': 600,
+        'default_threads': 1,
+    },
+    'selector': {
+        'max_pilot_tracks': 512,
+        'max_tile_tracks': 256,
+        'max_pilot_samples': 262144,
+        'default_max_pilot_samples': 65536,
+        'max_candidates': 12,
+        'candidate_count_scope': 'outer profiles; backend/model/layout subtrials are separate',
+        'search_cache_default_bytes': 'min(8 MiB, max_work_bytes/8)',
+        'search_default_max_nodes': 256,
+        'search_max_leaf_trials': None,
+        'search_leaf_scope': 'executed codec API leaves; cache hits excluded; backend subtrials excluded',
+    },
     'note': 'No universal per-library-call shape bound; workspace and backend limits remain authoritative',
 }
 
 
 def _native_info(method):
     if method in PUBLIC_TRAJECTORY_METHODS[:7]:
-        return 'predictive', 'trajectory_codec.baselines', {}
+        return 'predictive', 'trajectory_codec.native.baselines', {}
     if method in PUBLIC_TRAJECTORY_METHODS[7:14]:
-        return 'temporal-polynomial', 'trajectory_codec.temporal', deepcopy(_TEMPORAL_OPTIONS)
+        return (
+            'temporal-polynomial',
+            'trajectory_codec.native.temporal',
+            deepcopy(_TEMPORAL_OPTIONS),
+        )
     if method in ('dct', 'pca', 'zfp', 'zfp-delta'):
         opts = {'max_prefix_trials': {'default': 256}} if method == 'dct' else {}
         if method == 'pca':
             opts = {'block_size': {'default': 256}, 'ranks': {'default': [0, 1, 2, 4, 8]}}
-        return 'transform', 'trajectory_codec.transforms', opts
+        return 'transform', 'trajectory_codec.native.transforms', opts
     if method in ('delta2-shuffle', 'adaptive-delta', 'auto-predict'):
-        return 'predictive', 'trajectory_codec.predictive_extra', {}
+        return 'predictive', 'trajectory_codec.native.predictive_extra', {}
     if method in ('zfp-auto', 'zfp-delta-auto'):
-        return 'transform', 'trajectory_codec.zfp_tuned', {}
+        return 'transform', 'trajectory_codec.native.zfp_tuned', {}
     if method in ('spatial-anchors', 'spatial-anchors-blend'):
-        return 'shared-motion', 'trajectory_codec.spatial_anchors', {
-            'block_size': {'default': 128, 'maximum': 256},
-            'anchor_counts': {'default': [1, 2, 4]}, 'selectors': {'default': ['motion', 'spatial']},
-            'blend': {'default': None}, 'seed_quantization_ratio': {'default': 1.0},
-            'include_seed_only': {'default': True}, 'residual_methods': {'default': ['delta', 'greedy-mixed']},
-        }
+        return (
+            'shared-motion',
+            'trajectory_codec.native.spatial_anchors',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'anchor_counts': {'default': [1, 2, 4]},
+                'selectors': {'default': ['motion', 'spatial']},
+                'blend': {'default': None},
+                'seed_quantization_ratio': {'default': 1.0},
+                'include_seed_only': {'default': True},
+                'residual_methods': {'default': ['delta', 'greedy-mixed']},
+            },
+        )
     if method == 'spatial-basis':
-        return 'shared-motion', 'trajectory_codec.spatial_basis', {
-            'block_size': {'default': 128, 'maximum': 256}, 'ranks': {'default': [1, 2, 4]},
-            'weight_modes': {'default': ['int16']}, 'model_error_factors': {'default': [0.5]},
-            'basis_method': {'default': 'greedy-mixed'}, 'residual_methods': {'default': ['delta', 'greedy-mixed']},
-            'seed_quantization_ratio': {'default': 1.0},
-        }
+        return (
+            'shared-motion',
+            'trajectory_codec.native.spatial_basis',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'ranks': {'default': [1, 2, 4]},
+                'weight_modes': {'default': ['int16']},
+                'model_error_factors': {'default': [0.5]},
+                'basis_method': {'default': 'greedy-mixed'},
+                'residual_methods': {'default': ['delta', 'greedy-mixed']},
+                'seed_quantization_ratio': {'default': 1.0},
+            },
+        )
     if method == 'affine-field':
-        return 'shared-motion', 'trajectory_codec.affine_field', {
-            'block_size': {'default': 128, 'maximum': 256}, 'degrees': {'default': [0, 1]},
-            'model_factor': {'default': 0.5}, 'seed_quantization_ratio': {'default': 1.0},
-            'residual_methods': {'default': ['delta', 'greedy-mixed']},
-        }
+        return (
+            'shared-motion',
+            'trajectory_codec.native.affine_field',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'degrees': {'default': [0, 1]},
+                'model_factor': {'default': 0.5},
+                'seed_quantization_ratio': {'default': 1.0},
+                'residual_methods': {'default': ['delta', 'greedy-mixed']},
+            },
+        )
     if method == 'control-field':
-        return 'shared-motion', 'trajectory_codec.control_field', {
-            'block_size': {'default': 128, 'maximum': 256}, 'model_factor': {'default': 0.5},
-            'seed_quantization_ratio': {'default': 1.0},
-            'residual_methods': {'default': ['delta', 'greedy-mixed']},
-        }
+        return (
+            'shared-motion',
+            'trajectory_codec.native.control_field',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'model_factor': {'default': 0.5},
+                'seed_quantization_ratio': {'default': 1.0},
+                'residual_methods': {'default': ['delta', 'greedy-mixed']},
+            },
+        )
     if method == 'grouped-sparse':
-        return 'ordered-temporal', 'trajectory_codec.grouped_sparse', {
-            'temporal_method': {'default': 'greedy-mixed', 'values': ['greedy-mixed', 'dp-mixed', 'greedy-linear']},
-            'ordering_mode': {'default': 'motion', 'values': ['morton', 'motion', 'plas']},
-            'plas_passes': {'default': 4, 'maximum': 16},
-            'storage_layout': {'default': 'absolute', 'values': ['absolute', 'auto', 'absolute-shuffle',
-                'delta', 'delta-shuffle', 'spatial-delta', 'spatial-delta-shuffle',
-                'auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes'],
-                'experimental_values': ['auto-bitplanes','zigzag-bitplanes','delta-zigzag-bitplanes']},
-        }
+        return (
+            'ordered-temporal',
+            'trajectory_codec.native.grouped_sparse',
+            {
+                'temporal_method': {
+                    'default': 'greedy-mixed',
+                    'values': ['greedy-mixed', 'dp-mixed', 'greedy-linear'],
+                },
+                'ordering_mode': {'default': 'motion', 'values': ['morton', 'motion', 'plas']},
+                'plas_passes': {'default': 4, 'maximum': 16},
+                'storage_layout': {
+                    'default': 'absolute',
+                    'values': [
+                        'absolute',
+                        'auto',
+                        'absolute-shuffle',
+                        'delta',
+                        'delta-shuffle',
+                        'spatial-delta',
+                        'spatial-delta-shuffle',
+                        'auto-bitplanes',
+                        'zigzag-bitplanes',
+                        'delta-zigzag-bitplanes',
+                    ],
+                    'experimental_values': [
+                        'auto-bitplanes',
+                        'zigzag-bitplanes',
+                        'delta-zigzag-bitplanes',
+                    ],
+                },
+            },
+        )
     if method == 'rigid-groups':
-        return 'shared-motion', 'trajectory_codec.rigid_groups', {
-            'block_size': {'default': 128, 'maximum': 256}, 'group_counts': {'default': [1, 2, 4]},
-            'modes': {'default': ['translation', 'rigid']}, 'ordering': {'default': 'motion'},
-            'model_storage': {'default': 'auto'}, 'model_factor': {'default': 0.1},
-            'seed_quantization_ratio': {'default': 1.0},
-            'residual_methods': {'default': ['delta', 'grouped-sparse']},
-        }
+        return (
+            'shared-motion',
+            'trajectory_codec.native.rigid_groups',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'group_counts': {'default': [1, 2, 4]},
+                'modes': {'default': ['translation', 'rigid']},
+                'ordering': {'default': 'motion'},
+                'model_storage': {'default': 'auto'},
+                'model_factor': {'default': 0.1},
+                'seed_quantization_ratio': {'default': 1.0},
+                'residual_methods': {'default': ['delta', 'grouped-sparse']},
+            },
+        )
     if method in ('auto-spatiotemporal', 'auto-grouped'):
-        return 'portfolio', 'trajectory_codec.api', (
-            {'max_trials': {'type': 'integer', 'default': 6, 'minimum': 1, 'maximum': 6}}
-            if method == 'auto-grouped' else
-            {'candidates': {'default': ['delta', 'field-predict', 'greedy-mixed', 'spatial-anchors', 'affine-field', 'spatial-basis']},
-             'candidate_options': {'note': 'Options keyed by each selected child method; bounded by backend'}})
+        return (
+            'portfolio',
+            'trajectory_codec.api',
+            (
+                {'max_trials': {'type': 'integer', 'default': 6, 'minimum': 1, 'maximum': 6}}
+                if method == 'auto-grouped'
+                else {
+                    'candidates': {
+                        'default': [
+                            'delta',
+                            'field-predict',
+                            'greedy-mixed',
+                            'spatial-anchors',
+                            'affine-field',
+                            'spatial-basis',
+                        ]
+                    },
+                    'candidate_options': {
+                        'note': 'Options keyed by each selected child method; bounded by backend'
+                    },
+                }
+            ),
+        )
     if method == 'dp-mixed-lp':
-        return 'temporal-polynomial', 'trajectory_codec.temporal_lp', {
-            'lp_strategy': {'default': 'scan', 'values': ['scan', 'incumbent'],
-                            'note': 'Incumbent prioritizes positive one-edge storage opportunities; it may miss cooperating arcs'},
-            'lp_candidate_budget': {'default': 256, 'minimum': 0, 'maximum': 2000},
-            'lp_solver_call_budget': {'default': 768, 'minimum': 0, 'maximum': 6000},
-            'lp_time_limit': {'default': 0.1, 'exclusive_minimum': 0.0, 'maximum': 1.0},
-            'lp_wall_time': {'default': 10.0, 'exclusive_minimum': 0.0, 'maximum': 30.0},
-        }
+        return (
+            'temporal-polynomial',
+            'trajectory_codec.native.temporal_lp',
+            {
+                'lp_strategy': {
+                    'default': 'scan',
+                    'values': ['scan', 'incumbent'],
+                    'note': 'Incumbent prioritizes positive one-edge storage opportunities; it may miss cooperating arcs',
+                },
+                'lp_candidate_budget': {'default': 256, 'minimum': 0, 'maximum': 2000},
+                'lp_solver_call_budget': {'default': 768, 'minimum': 0, 'maximum': 6000},
+                'lp_time_limit': {'default': 0.1, 'exclusive_minimum': 0.0, 'maximum': 1.0},
+                'lp_wall_time': {'default': 10.0, 'exclusive_minimum': 0.0, 'maximum': 30.0},
+            },
+        )
     raise ValueError('Unknown native capability: ' + method)
 
 
@@ -149,102 +299,226 @@ def _native_card(method):
     family, backend, options = _native_info(method)
     experimental = method in LIBRARY_ONLY_METHODS or method == 'control-field'
     optional = ['zfpy'] if method.startswith('zfp') else []
-    card = dict(id='trajectory/' + method, name=method, kind='encoder', family=family,
-        scope='trajectory', maturity='experimental' if experimental else 'production',
+    card = dict(
+        id='trajectory/' + method,
+        name=method,
+        kind='encoder',
+        family=family,
+        scope='trajectory',
+        maturity='experimental' if experimental else 'production',
         execution_scope='bounded-packet; streaming workflow batches original tracks',
         contract_id=POINTS_CONTRACT,
-        supports=dict(dimensions=[2, 3], dtypes=['float32', 'float64'],
-                      visibility=['complete', 'gaps'], topology=['none']),
+        supports=dict(
+            dimensions=[2, 3],
+            dtypes=['float32', 'float64'],
+            visibility=['complete', 'gaps'],
+            topology=['none'],
+        ),
         selectable_in=['trajectory-explicit'] if method in PUBLIC_TRAJECTORY_METHODS else [],
-        input_notes=['Shared finite strictly increasing float64 clock; source float32/64 positions',
-                     'Coordinate packet preserves visibility and original row order; it does not store faces'],
+        input_notes=[
+            'Shared finite strictly increasing float64 clock; source float32/64 positions',
+            'Coordinate packet preserves visibility and original row order; it does not store faces',
+        ],
         limits=deepcopy(_GENERIC_LIMITS),
-        dependencies=dict(python=['numpy', 'numba', 'zstandard', 'threadpoolctl'], optional=optional,
-                          availability='not-probed'),
-        decoder=dict(entrypoint='trajectory_codec.api:decode', external=False, source_required=False),
-        entrypoint='trajectory_codec.api:encode', backend=backend, method=method,
+        dependencies=dict(
+            python=['numpy', 'numba', 'zstandard', 'threadpoolctl'],
+            optional=optional,
+            availability='not-probed',
+        ),
+        decoder=dict(
+            entrypoint='trajectory_codec.api:decode', external=False, source_required=False
+        ),
+        entrypoint='trajectory_codec.api:encode',
+        backend=backend,
+        method=method,
         objective='source-sample maximum-error constraint; backend search objectives may use payload proxies',
-        options=dict(common=deepcopy(_GENERIC_OPTIONS), method=options,
-                     authority=backend + ':encode', note='Descriptive metadata, not an option validator'),
-        docs=['docs/cookbook/report.md#selection', 'docs/cookbook/report.md#codec-families'])
+        options=dict(
+            common=deepcopy(_GENERIC_OPTIONS),
+            method=options,
+            authority=backend + ':encode',
+            note='Descriptive metadata, not an option validator',
+        ),
+        docs=['docs/cookbook/report.md#selection', 'docs/cookbook/report.md#codec-families'],
+    )
     if method in LIBRARY_ONLY_METHODS:
-        card['execution_scope'] = 'library-only bounded packet; excluded from generic selector and CLI method choices'
-        card['options']['common']['drop_fraction'] = {'default': 0.0, 'maximum': 0.0, 'note': 'Coverage wrapper accepts public METHODS only'}
-    if method in ('dct', 'pca', 'zfp', 'zfp-delta', 'zfp-auto', 'zfp-delta-auto', 'spatial-basis', 'dp-mixed-lp'):
+        card['execution_scope'] = (
+            'library-only bounded packet; excluded from generic selector and CLI method choices'
+        )
+        card['options']['common']['drop_fraction'] = {
+            'default': 0.0,
+            'maximum': 0.0,
+            'note': 'Coverage wrapper accepts public METHODS only',
+        }
+    if method in (
+        'dct',
+        'pca',
+        'zfp',
+        'zfp-delta',
+        'zfp-auto',
+        'zfp-delta-auto',
+        'spatial-basis',
+        'dp-mixed-lp',
+    ):
         card['dependencies']['python'].append('scipy')
     if method in ('auto-predict', 'zfp-auto', 'zfp-delta-auto'):
-        card['objective'] = 'bounded Zstd3 component-packet proxy, excluding common clock/visibility bytes; final audit remains required'
+        card['objective'] = (
+            'bounded Zstd3 component-packet proxy, excluding common clock/visibility bytes; final audit remains required'
+        )
     if method in ('auto-spatiotemporal', 'auto-grouped'):
-        card['objective'] = 'smallest passing complete packet among the configured finite child candidates'
+        card['objective'] = (
+            'smallest passing complete packet among the configured finite child candidates'
+        )
     if method.startswith('raw'):
         card['error_mode'] = 'lossless observed source coordinates'
     if method in PUBLIC_TRAJECTORY_METHODS[7:14]:
-        card['limits']['backend'] = {'default_max_run_samples': 4096,
-            'default_max_candidate_evaluations': 20_000_000, 'default_max_sample_evaluations': 1_000_000_000}
-        card['objective'] = ('minimum segment count, then additive bytes in the finite fitted catalogue'
-            if method == 'dp-count' else 'minimum additive pre-entropy bytes in the finite fitted catalogue'
-            if method.startswith('dp-') else 'heuristic polynomial fitting under the sample-error constraint')
+        card['limits']['backend'] = {
+            'default_max_run_samples': 4096,
+            'default_max_candidate_evaluations': 20_000_000,
+            'default_max_sample_evaluations': 1_000_000_000,
+        }
+        card['objective'] = (
+            'minimum segment count, then additive bytes in the finite fitted catalogue'
+            if method == 'dp-count'
+            else 'minimum additive pre-entropy bytes in the finite fitted catalogue'
+            if method.startswith('dp-')
+            else 'heuristic polynomial fitting under the sample-error constraint'
+        )
     if method == 'dp-mixed-lp':
-        card['limits']['backend'] = {'max_tracks': 8, 'max_frames': 64, 'max_dimensions': 3, 'threads': 1}
+        card['limits']['backend'] = {
+            'max_tracks': 8,
+            'max_frames': 64,
+            'max_dimensions': 3,
+            'threads': 1,
+        }
         card['options']['common']['threads']['maximum'] = 1
-        card['options']['method'] = dict(deepcopy({k:v for k,v in _TEMPORAL_OPTIONS.items() if k!='storage_layout'}), **card['options']['method'])
-        card['objective'] = 'finite byte-DP catalogue with audited coordinate-minimax LP proposals; research pilot'
+        card['options']['method'] = dict(
+            deepcopy({k: v for k, v in _TEMPORAL_OPTIONS.items() if k != 'storage_layout'}),
+            **card['options']['method'],
+        )
+        card['objective'] = (
+            'finite byte-DP catalogue with audited coordinate-minimax LP proposals; research pilot'
+        )
     if method == 'spatial-anchors-blend':
-        card['options']['method']['blend'] = {'default': True, 'note': 'This backend alias always evaluates blended anchors'}
+        card['options']['method']['blend'] = {
+            'default': True,
+            'note': 'This backend alias always evaluates blended anchors',
+        }
     if method == 'auto-grouped':
-        card['search'] = dict(kind='composite', default_children=[
-            dict(id='trajectory/auto-spatiotemporal', options={}),
-            dict(id='trajectory/greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
-            dict(id='trajectory/grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'}),
-            dict(id='trajectory/rigid-groups', options={'ordering': 'motion'}),
-            dict(id='trajectory/rigid-groups', options={'ordering': 'plas'})])
+        card['search'] = dict(
+            kind='composite',
+            default_children=[
+                dict(id='trajectory/auto-spatiotemporal', options={}),
+                dict(id='trajectory/greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
+                dict(
+                    id='trajectory/grouped-sparse',
+                    options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'},
+                ),
+                dict(
+                    id='trajectory/grouped-sparse',
+                    options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'},
+                ),
+                dict(id='trajectory/rigid-groups', options={'ordering': 'motion'}),
+                dict(id='trajectory/rigid-groups', options={'ordering': 'plas'}),
+            ],
+        )
     elif method == 'auto-spatiotemporal':
-        card['search'] = dict(kind='composite', default_children=[
-            dict(id='trajectory/' + name, options={'anchor_counts': [1], 'selectors': ['motion'], 'blend': False}
-                 if name == 'spatial-anchors' else {})
-            for name in options['candidates']['default']])
+        card['search'] = dict(
+            kind='composite',
+            default_children=[
+                dict(
+                    id='trajectory/' + name,
+                    options={'anchor_counts': [1], 'selectors': ['motion'], 'blend': False}
+                    if name == 'spatial-anchors'
+                    else {},
+                )
+                for name in options['candidates']['default']
+            ],
+        )
     else:
-        card['search'] = dict(kind='backend', note='May contain bounded layout/model/kernel trials; not a guaranteed single numerical attempt')
+        card['search'] = dict(
+            kind='backend',
+            note='May contain bounded layout/model/kernel trials; not a guaranteed single numerical attempt',
+        )
     return card
 
 
 _GENERIC_BASE = [
     dict(label='delta', method='delta', options={}),
     dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-    dict(label='grouped-motion', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'}),
+    dict(
+        label='grouped-motion',
+        method='grouped-sparse',
+        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'},
+    ),
 ]
-_GENERIC_SHARED = [dict(label='affine', method='affine-field', options={}),
-                   dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'})]
+_GENERIC_SHARED = [
+    dict(label='affine', method='affine-field', options={}),
+    dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'}),
+]
 _GENERIC_THOROUGH = [
-    dict(label='grouped-plas', method='grouped-sparse', options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'}),
+    dict(
+        label='grouped-plas',
+        method='grouped-sparse',
+        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'},
+    ),
     dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
     dict(label='old-auto', method='auto-spatiotemporal', options={}),
     dict(label='new-auto', method='auto-grouped', options={}),
 ]
-from .mesh_policies import PROFILES as _MESH_PROFILE_LABELS, candidate_descriptions as _mesh_candidates
+from .mesh_policies import (
+    PROFILES as _MESH_PROFILE_LABELS,
+    candidate_descriptions as _mesh_candidates,
+)
+
 _MESH_POLICIES = _mesh_candidates()
 
-_CARDS = {card['id']: card for card in map(_native_card, PUBLIC_TRAJECTORY_METHODS + LIBRARY_ONLY_METHODS)}
+_CARDS = {
+    card['id']: card for card in map(_native_card, PUBLIC_TRAJECTORY_METHODS + LIBRARY_ONLY_METHODS)
+}
 for policy in _MESH_POLICIES:
     method = policy['method']
-    card = dict(id='mesh/' + policy['label'], name=policy['label'], kind='encoder-preset',
+    card = dict(
+        id='mesh/' + policy['label'],
+        name=policy['label'],
+        kind='encoder-preset',
         family='mesh-graph' if method == 'mesh-graph' else _CARDS['trajectory/' + method]['family'],
-        scope='mesh', maturity='experimental' if method == 'control-field' else 'production',
+        scope='mesh',
+        maturity='experimental' if method == 'control-field' else 'production',
         execution_scope='complete bounded mesh; native point presets use streamed track packets inside the wrapper',
         contract_id=MESH_CONTRACT,
-        supports=dict(dimensions=[3], dtypes=['float32', 'float64'], visibility=['complete'], topology=['fixed-triangles']),
-        selectable_in=['mesh-explicit'], entrypoint='trajectory_agent.mesh:encode_candidate',
-        method=method, preset_options=deepcopy(policy['options']), limits=deepcopy(_MESH_LIMITS),
-        dependencies=(deepcopy(_CARDS['trajectory/' + method]['dependencies']) if method != 'mesh-graph' else
-                      dict(python=['numpy', 'zstandard'], optional=[], availability='not-probed')),
-        decoder=dict(entrypoint='trajectory_codec.mesh_archive:unpack_mesh', external=False, source_required=False),
+        supports=dict(
+            dimensions=[3],
+            dtypes=['float32', 'float64'],
+            visibility=['complete'],
+            topology=['fixed-triangles'],
+        ),
+        selectable_in=['mesh-explicit'],
+        entrypoint='trajectory_agent.mesh:encode_candidate',
+        method=method,
+        preset_options=deepcopy(policy['options']),
+        limits=deepcopy(_MESH_LIMITS),
+        dependencies=(
+            deepcopy(_CARDS['trajectory/' + method]['dependencies'])
+            if method != 'mesh-graph'
+            else dict(python=['numpy', 'zstandard'], optional=[], availability='not-probed')
+        ),
+        decoder=dict(
+            entrypoint='trajectory_codec.mesh.mesh_archive:unpack_mesh',
+            external=False,
+            source_required=False,
+        ),
         objective='smallest complete source-audited mesh archive among configured policies',
-        options=dict(common={'batch_tracks': {'default': 128, 'maximum': 256},
-                             'max_work_bytes': {'default': 256 << 20}},
-                     method=deepcopy(_CARDS['trajectory/' + method]['options']['method'])
-                         if method != 'mesh-graph' else {'temporal_orders': {'default': [1, 2]}}),
-        docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#codec-families'])
+        options=dict(
+            common={
+                'batch_tracks': {'default': 128, 'maximum': 256},
+                'max_work_bytes': {'default': 256 << 20},
+            },
+            method=deepcopy(_CARDS['trajectory/' + method]['options']['method'])
+            if method != 'mesh-graph'
+            else {'temporal_orders': {'default': [1, 2]}},
+        ),
+        docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#codec-families'],
+    )
     _CARDS[card['id']] = card
 
 _REFERENCE_DATA = {
@@ -258,27 +532,63 @@ _REFERENCE_DATA = {
 }
 for name, (commit, variants) in _REFERENCE_DATA.items():
     module = REFERENCE_MODULES.get(name, 'benchmarks.' + name + '_reference')
-    card = dict(id='reference/' + name, name=name, kind='encoder-reference', family='author-' + name,
-        scope='reference', maturity='reference-only', execution_scope='complete bounded float32 XYZ mesh',
+    card = dict(
+        id='reference/' + name,
+        name=name,
+        kind='encoder-reference',
+        family='author-' + name,
+        scope='reference',
+        maturity='reference-only',
+        execution_scope='complete bounded float32 XYZ mesh',
         contract_id=MESH_CONTRACT,
-        supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['fixed-triangles']),
-        selectable_in=[], entrypoint=module + ':encode_candidate', limits=deepcopy(_MESH_LIMITS),
-        dependencies=dict(python=['numpy', 'zstandard'], external=['pinned author executable'], availability='not-probed'),
-        decoder=dict(entrypoint=module + ':decode_archive', external=True, source_required=False,
-                     identity='exact decoder binary SHA256; additional dependencies where recorded'),
-        author_commit=commit, profiles=list(variants),
-        options=dict(required=['binary', 'layout' if name == 'hpez' else 'profile'],
-                     common=['author_commit', 'max_work_bytes', 'wall_seconds']),
+        supports=dict(
+            dimensions=[3],
+            dtypes=['float32'],
+            visibility=['complete'],
+            topology=['fixed-triangles'],
+        ),
+        selectable_in=[],
+        entrypoint=module + ':encode_candidate',
+        limits=deepcopy(_MESH_LIMITS),
+        dependencies=dict(
+            python=['numpy', 'zstandard'],
+            external=['pinned author executable'],
+            availability='not-probed',
+        ),
+        decoder=dict(
+            entrypoint=module + ':decode_archive',
+            external=True,
+            source_required=False,
+            identity='exact decoder binary SHA256; additional dependencies where recorded',
+        ),
+        author_commit=commit,
+        profiles=list(variants),
+        options=dict(
+            required=['binary', 'layout' if name == 'hpez' else 'profile'],
+            common=['author_commit', 'max_work_bytes', 'wall_seconds'],
+        ),
         objective='complete archive bytes after fresh original-float32 Euclidean audit',
-        input_notes=['All original times and static faces are counted losslessly',
-                     'Scalar native tolerance is at most epsilon/sqrt(3); the final vector audit is authoritative',
-                     'Preflight compatibility is not a guarantee that an author runtime accepts every degenerate shape'],
-        docs=['docs/cookbook/report.md#evidence' if name in ('pfpl', 'sperr', 'mixpiece') else
-              'docs/cookbook/report.md#references'])
+        input_notes=[
+            'All original times and static faces are counted losslessly',
+            'Scalar native tolerance is at most epsilon/sqrt(3); the final vector audit is authoritative',
+            'Preflight compatibility is not a guarantee that an author runtime accepts every degenerate shape',
+        ],
+        docs=[
+            'docs/cookbook/report.md#evidence'
+            if name in ('pfpl', 'sperr', 'mixpiece')
+            else 'docs/cookbook/report.md#references'
+        ],
+    )
     if name == 'mixpiece':
-        card['dependencies']['external'] = ['pinned launcher, author/transport JARs, Java runtime and JNI shared library']
-        card['dependencies']['measured_platform'] = 'Linux x86-64, Java 11; rebuilds require a new decoder identity'
-        card['input_notes'].append('Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact')
+        card['dependencies']['external'] = [
+            'pinned launcher, author/transport JARs, Java runtime and JNI shared library'
+        ]
+        card['dependencies']['measured_platform'] = (
+            'Linux x86-64, Java 11; rebuilds require a new decoder identity'
+        )
+        card['input_notes'].append(
+            'Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact'
+        )
         card['limits']['max_configurable_work_bytes'] = 256 << 20
     if name == 'draco':
         card['family'] = 'author-static-mesh'
@@ -287,351 +597,802 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
             'Independent Draco 1.5.9 meshes; Edgebreaker for fully referenced meshes, sequential for meshes with isolated vertices; no temporal coding',
             'Lossless original uint32 vertex IDs, per-frame connectivity, global original faces and clock all count in storage',
             'Frozen per-frame range-based quantization formula and at most three upward bit-depth trials; fresh original-float32 Euclidean audit is authoritative',
-            'No source positions or nearest-neighbor matching are used for decoding']
-        card['docs'] = ['benchmarks/author_drivers/draco/README.md', 'docs/cookbook/report.md#reproduction']
+            'No source positions or nearest-neighbor matching are used for decoding',
+        ]
+        card['docs'] = [
+            'benchmarks/author_drivers/draco/README.md',
+            'docs/cookbook/report.md#reproduction',
+        ]
     if name == 'mdz':
         card['options']['common'].append('normal_diagnostics')
-        card['options']['normal_diagnostics'] = dict(default=True, type='bool',
-            note='Optional normal diagnostics on the complete decoded mesh; original-source position acceptance is always mandatory')
+        card['options']['normal_diagnostics'] = dict(
+            default=True,
+            type='bool',
+            note='Optional normal diagnostics on the complete decoded mesh; original-source position acceptance is always mandatory',
+        )
     _CARDS[card['id']] = card
 
 for suffix, variants, role in (
-    ('mdz-models', ['translation', 'affine', 'lattice', 'lowrank4'], 'first-party predictors with authored MDZ residual coding'),
+    (
+        'mdz-models',
+        ['translation', 'affine', 'lattice', 'lowrank4'],
+        'first-party predictors with authored MDZ residual coding',
+    ),
     ('mdz-ordered', ['morton', 'motion'], 'first-party ordering around authored MDZ'),
     ('mdz-ordered-models', ['morton-lattice'], 'first-party ordered predictor around authored MDZ'),
-    ('mdz-portfolio', [], 'finite comparison of direct MDZ, optional hybrids and an audited native witness'),
+    (
+        'mdz-portfolio',
+        [],
+        'finite comparison of direct MDZ, optional hybrids and an audited native witness',
+    ),
 ):
     card = deepcopy(_CARDS['reference/mdz'])
-    module = 'trajectory_codec.reference_' + suffix.replace('-', '_')
-    if suffix == 'mdz-portfolio': module = 'trajectory_codec.reference_mdz_pipeline'
-    card.update(id='reference/' + suffix, name=suffix, kind='experimental-composition',
-                maturity='experimental', family='mdz-composition', entrypoint=module + ':encode_candidate',
-                profiles=variants, objective=role, decoder=dict(entrypoint=module + ':decode_archive', external=True,
-                    source_required=False, identity='pinned MDZ decoder; stored native witness uses its native decoder'),
-                docs=['docs/cookbook/report.md#recipes', 'docs/demos/cloth/mdz-hybrids/attribution.md'])
-    card['limits']['max_configurable_work_bytes'] = 256 << 20
-    card['options'] = (dict(required=['binary'], optional=['model_profile', 'ordering_profile', 'combined_profile', 'native_witness', 'model_storage',
-                                                         'max_work_bytes', 'wall_seconds', 'normal_diagnostics', 'reuse_work', 'prune_dominated']) if suffix == 'mdz-portfolio' else
-                       dict(required=['binary', 'profile'], optional=['author_commit', 'max_work_bytes', 'wall_seconds', 'normal_diagnostics'] +
-                            (['model_storage'] if suffix in ('mdz-models','mdz-ordered-models') else [])))
-    if suffix in ('mdz-models','mdz-ordered-models','mdz-portfolio'):
-        card['options']['model_storage'] = dict(
-            default='auto-bitplanes' if suffix=='mdz-portfolio' else 'legacy',
-            values=['legacy','auto-bitplanes'],
-            note='Lossless shared-model packing; all decoded predictor coefficients are unchanged')
-    card['options']['normal_diagnostics'] = dict(default=True, type='bool',
-        note='Normals describe the final decoded source geometry; every candidate still receives fresh complete source-position acceptance')
-    card['validation'] = dict(position_acceptance='mandatory fresh complete decode and original-source audit',
-        intermediate_payloads='Private unverified composition parts cannot be selected as accepted archives',
-        normal_diagnostics='When enabled, once on the complete public result; the portfolio defers these diagnostics until selecting its winner')
+    module = 'trajectory_codec.author.reference_' + suffix.replace('-', '_')
     if suffix == 'mdz-portfolio':
-        card['options']['normal_diagnostics']['note'] = 'Normals describe the final decoded source geometry; every potential winner receives fresh complete source-position acceptance'
-        card['options']['prune_dominated'] = dict(default=True, type='bool',
-            note='Exact incumbent byte bounds stop unverified branches that cannot beat an already audited winner; ties retain the earlier candidate. No sampled quality prediction or profile removal.')
-        card['validation']['dominated_payloads'] = 'Unverified and ineligible to win; ledger records mandatory byte lower bound and accepted incumbent, not passing distortion or partial winning bytes'
-        card['options']['reuse_work'] = dict(default=True, type='bool',
+        module = 'trajectory_codec.author.reference_mdz_pipeline'
+    card.update(
+        id='reference/' + suffix,
+        name=suffix,
+        kind='experimental-composition',
+        maturity='experimental',
+        family='mdz-composition',
+        entrypoint=module + ':encode_candidate',
+        profiles=variants,
+        objective=role,
+        decoder=dict(
+            entrypoint=module + ':decode_archive',
+            external=True,
+            source_required=False,
+            identity='pinned MDZ decoder; stored native witness uses its native decoder',
+        ),
+        docs=['docs/cookbook/report.md#recipes', 'docs/demos/cloth/mdz-hybrids/attribution.md'],
+    )
+    card['limits']['max_configurable_work_bytes'] = 256 << 20
+    card['options'] = (
+        dict(
+            required=['binary'],
+            optional=[
+                'model_profile',
+                'ordering_profile',
+                'combined_profile',
+                'native_witness',
+                'model_storage',
+                'max_work_bytes',
+                'wall_seconds',
+                'normal_diagnostics',
+                'reuse_work',
+                'prune_dominated',
+            ],
+        )
+        if suffix == 'mdz-portfolio'
+        else dict(
+            required=['binary', 'profile'],
+            optional=['author_commit', 'max_work_bytes', 'wall_seconds', 'normal_diagnostics']
+            + (['model_storage'] if suffix in ('mdz-models', 'mdz-ordered-models') else []),
+        )
+    )
+    if suffix in ('mdz-models', 'mdz-ordered-models', 'mdz-portfolio'):
+        card['options']['model_storage'] = dict(
+            default='auto-bitplanes' if suffix == 'mdz-portfolio' else 'legacy',
+            values=['legacy', 'auto-bitplanes'],
+            note='Lossless shared-model packing; all decoded predictor coefficients are unchanged',
+        )
+    card['options']['normal_diagnostics'] = dict(
+        default=True,
+        type='bool',
+        note='Normals describe the final decoded source geometry; every candidate still receives fresh complete source-position acceptance',
+    )
+    card['validation'] = dict(
+        position_acceptance='mandatory fresh complete decode and original-source audit',
+        intermediate_payloads='Private unverified composition parts cannot be selected as accepted archives',
+        normal_diagnostics='When enabled, once on the complete public result; the portfolio defers these diagnostics until selecting its winner',
+    )
+    if suffix == 'mdz-portfolio':
+        card['options']['normal_diagnostics']['note'] = (
+            'Normals describe the final decoded source geometry; every potential winner receives fresh complete source-position acceptance'
+        )
+        card['options']['prune_dominated'] = dict(
+            default=True,
+            type='bool',
+            note='Exact incumbent byte bounds stop unverified branches that cannot beat an already audited winner; ties retain the earlier candidate. No sampled quality prediction or profile removal.',
+        )
+        card['validation']['dominated_payloads'] = (
+            'Unverified and ineligible to win; ledger records mandatory byte lower bound and accepted incumbent, not passing distortion or partial winning bytes'
+        )
+        card['options']['reuse_work'] = dict(
+            default=True,
+            type='bool',
             maximum_cache_bytes=32 << 20,
-            note='Bounded request-local exact ordering/input/topology reuse, charged against max_work_bytes; no cross-request cache or reordered-model approximation')
+            note='Bounded request-local exact ordering/input/topology reuse, charged against max_work_bytes; no cross-request cache or reordered-model approximation',
+        )
     _CARDS[card['id']] = card
 
 _CARDS['pilot/bbsolver'] = dict(
-    id='pilot/bbsolver', name='bbsolver', kind='encoder-pilot', family='author-key-allocation',
-    scope='pilot', maturity='reference-only', execution_scope='eight-track 64-frame allocation diagnostic',
+    id='pilot/bbsolver',
+    name='bbsolver',
+    kind='encoder-pilot',
+    family='author-key-allocation',
+    scope='pilot',
+    maturity='reference-only',
+    execution_scope='eight-track 64-frame allocation diagnostic',
     contract_id=KNOT_PILOT_CONTRACT,
-    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']), selectable_in=[],
+    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
+    selectable_in=[],
     entrypoint='benchmarks.bbsolver_reference:encode_candidate',
-    decoder=dict(entrypoint='benchmarks.bbsolver_reference:decode_archive', external=True, source_required=False,
-                 identity='pinned first-party replay executable calling the unchanged author evaluator'),
-    author_commit='0a3478593cf16f08a3078c65281afa4acd0780dc', profiles=['dp-hold-linear-bezier'],
-    dependencies=dict(python=['numpy', 'zstandard'], external=['pinned bbsolver executable', 'pinned replay executable and linked libraries'], availability='not-probed'),
-    limits=dict(max_tracks=8, min_frames=2, max_frames=64, max_dimensions=3,
-                default_max_work_bytes=64 << 20, max_configurable_work_bytes=64 << 20,
-                max_wall_seconds=90, default_wall_seconds=88, threads=1, process_limits_required=True),
-    options=dict(required=['binary', 'replay_binary'], optional=['profile', 'author_commit', 'max_work_bytes', 'wall_seconds']),
+    decoder=dict(
+        entrypoint='benchmarks.bbsolver_reference:decode_archive',
+        external=True,
+        source_required=False,
+        identity='pinned first-party replay executable calling the unchanged author evaluator',
+    ),
+    author_commit='0a3478593cf16f08a3078c65281afa4acd0780dc',
+    profiles=['dp-hold-linear-bezier'],
+    dependencies=dict(
+        python=['numpy', 'zstandard'],
+        external=['pinned bbsolver executable', 'pinned replay executable and linked libraries'],
+        availability='not-probed',
+    ),
+    limits=dict(
+        max_tracks=8,
+        min_frames=2,
+        max_frames=64,
+        max_dimensions=3,
+        default_max_work_bytes=64 << 20,
+        max_configurable_work_bytes=64 << 20,
+        max_wall_seconds=90,
+        default_wall_seconds=88,
+        threads=1,
+        process_limits_required=True,
+    ),
+    options=dict(
+        required=['binary', 'replay_binary'],
+        optional=['profile', 'author_commit', 'max_work_bytes', 'wall_seconds'],
+    ),
     objective='author minimum keys conditional on candidate fits; complete JSON/Zstd transport is not a native compression format',
-    input_notes=['Original uint32 track IDs and exact float64 clock are required',
-                 'Stored key times need not span the archived clock: the author evaluator legally clamps',
-                 'The fixed profile uses non-spatial ThreeD properties and one solver job',
-                 'Inferred fps=1/median(diff(times)) must be at least (frames-1)/2 for the full gap catalogue'],
-    docs=['docs/cookbook/report.md#evidence', 'benchmarks/author_drivers/bbsolver/README.md'])
+    input_notes=[
+        'Original uint32 track IDs and exact float64 clock are required',
+        'Stored key times need not span the archived clock: the author evaluator legally clamps',
+        'The fixed profile uses non-spatial ThreeD properties and one solver job',
+        'Inferred fps=1/median(diff(times)) must be at least (frames-1)/2 for the full gap catalogue',
+    ],
+    docs=['docs/cookbook/report.md#evidence', 'benchmarks/author_drivers/bbsolver/README.md'],
+)
 
 _CARDS['pilot/native-allocation'] = dict(
-    id='pilot/native-allocation', name='native allocation diagnostic', kind='encoder-pilot',
-    family='temporal-polynomial', scope='pilot', maturity='experimental',
+    id='pilot/native-allocation',
+    name='native allocation diagnostic',
+    kind='encoder-pilot',
+    family='temporal-polynomial',
+    scope='pilot',
+    maturity='experimental',
     execution_scope='eight-track 64-frame same-grammar allocation diagnostic',
     contract_id=KNOT_PILOT_CONTRACT,
     supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
-    selectable_in=[], entrypoint='benchmarks.knot_allocation:encode_candidate',
-    decoder=dict(entrypoint='benchmarks.knot_allocation:decode_archive', external=False, source_required=False),
-    profiles=['uniform-linear', 'greedy-linear', 'dp-linear', 'uniform-mixed', 'greedy-mixed', 'dp-mixed', 'dp-count'],
-    dependencies=dict(python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'),
-    limits=dict(max_tracks=8, min_frames=1, max_frames=64, max_dimensions=3,
-                default_max_work_bytes=64 << 20, max_configurable_work_bytes=64 << 20,
-                max_wall_seconds=90, default_wall_seconds=88, threads=1, process_limits_required=True),
-    options=dict(required=['profile'], optional=['max_work_bytes', 'wall_seconds'],
-                 fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'}),
+    selectable_in=[],
+    entrypoint='benchmarks.knot_allocation:encode_candidate',
+    decoder=dict(
+        entrypoint='benchmarks.knot_allocation:decode_archive',
+        external=False,
+        source_required=False,
+    ),
+    profiles=[
+        'uniform-linear',
+        'greedy-linear',
+        'dp-linear',
+        'uniform-mixed',
+        'greedy-mixed',
+        'dp-mixed',
+        'dp-count',
+    ],
+    dependencies=dict(
+        python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'
+    ),
+    limits=dict(
+        max_tracks=8,
+        min_frames=1,
+        max_frames=64,
+        max_dimensions=3,
+        default_max_work_bytes=64 << 20,
+        max_configurable_work_bytes=64 << 20,
+        max_wall_seconds=90,
+        default_wall_seconds=88,
+        threads=1,
+        process_limits_required=True,
+    ),
+    options=dict(
+        required=['profile'],
+        optional=['max_work_bytes', 'wall_seconds'],
+        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
+    ),
     objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
-    input_notes=['Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'],
-    docs=['docs/cookbook/report.md#evidence'])
+    input_notes=[
+        'Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'
+    ],
+    docs=['docs/cookbook/report.md#evidence'],
+)
 
 _CARDS['pilot/temporal-refinement'] = dict(
-    id='pilot/temporal-refinement', name='bounded temporal packet refinement',
-    kind='encoder-pilot', family='temporal-polynomial', scope='pilot', maturity='experimental',
+    id='pilot/temporal-refinement',
+    name='bounded temporal packet refinement',
+    kind='encoder-pilot',
+    family='temporal-polynomial',
+    scope='pilot',
+    maturity='experimental',
     execution_scope='explicit small-window library recipe; excluded from streaming defaults',
     contract_id=POINTS_CONTRACT,
-    supports=dict(dimensions=[2,3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
-    selectable_in=[], entrypoint='trajectory_codec.temporal_refinement:encode',
-    decoder=dict(entrypoint='trajectory_codec.api:decode',external=False,source_required=False),
-    dependencies=dict(python=['numpy','scipy','numba','zstandard','threadpoolctl'],external=[],availability='not-probed'),
-    limits=dict(max_tracks=8,max_frames=64,max_dimensions=3,threads=1,
-                default_max_work_bytes=64<<20,max_configurable_work_bytes=64<<20,
-                default_wall_seconds=88,max_wall_seconds=90,process_limits_required=True),
-    options=dict(lp_strategy={'default':'scan','values':['scan','incumbent']},
-                 lp_candidate_budget={'default':256,'minimum':0,'maximum':2000},
-                 lp_solver_call_budget={'default':768,'minimum':0,'maximum':6000},
-                 lp_time_limit={'default':.1,'maximum':1.},lp_wall_time={'default':10.,'maximum':30.},
-                 quantization_ratio={'default':.5,'exclusive_minimum':0.,'maximum':1.}),
+    supports=dict(
+        dimensions=[2, 3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete', 'gaps'],
+        topology=['none'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.native.temporal_refinement:encode',
+    decoder=dict(entrypoint='trajectory_codec.api:decode', external=False, source_required=False),
+    dependencies=dict(
+        python=['numpy', 'scipy', 'numba', 'zstandard', 'threadpoolctl'],
+        external=[],
+        availability='not-probed',
+    ),
+    limits=dict(
+        max_tracks=8,
+        max_frames=64,
+        max_dimensions=3,
+        threads=1,
+        default_max_work_bytes=64 << 20,
+        max_configurable_work_bytes=64 << 20,
+        default_wall_seconds=88,
+        max_wall_seconds=90,
+        process_limits_required=True,
+    ),
+    options=dict(
+        lp_strategy={'default': 'scan', 'values': ['scan', 'incumbent']},
+        lp_candidate_budget={'default': 256, 'minimum': 0, 'maximum': 2000},
+        lp_solver_call_budget={'default': 768, 'minimum': 0, 'maximum': 6000},
+        lp_time_limit={'default': 0.1, 'maximum': 1.0},
+        lp_wall_time={'default': 10.0, 'maximum': 30.0},
+        quantization_ratio={'default': 0.5, 'exclusive_minimum': 0.0, 'maximum': 1.0},
+    ),
     objective='Compare accepted LS and bounded LP-union complete packets under identical native point framing; ties retain LS',
     output='(native point packet, separate bounded search evidence); existing native decoder format',
-    input_notes=['All original observed samples, canonical float64 timestamps and visibility remain in scope',
-                 'Row identity is original input array order; explicit global IDs require a separate identity transport',
-                 'LP search cost is charged even when the complete LS packet wins; no entropy-global or coefficient-completeness claim'],
-    docs=['docs/cookbook/report.md#temporal-allocation','docs/cookbook/report.md#temporal-allocation'])
+    input_notes=[
+        'All original observed samples, canonical float64 timestamps and visibility remain in scope',
+        'Row identity is original input array order; explicit global IDs require a separate identity transport',
+        'LP search cost is charged even when the complete LS packet wins; no entropy-global or coefficient-completeness claim',
+    ],
+    docs=[
+        'docs/cookbook/report.md#temporal-allocation',
+        'docs/cookbook/report.md#temporal-allocation',
+    ],
+)
 
 # Newly measured components stay explicit; existing generic/mesh profiles are unchanged.
-_card=deepcopy(_CARDS['reference/sperr'])
-_card.update(id='reference/sperr-models',name='sperr-models',kind='experimental-composition',
-    maturity='experimental',family='shared-motion-correction',profiles=['lattice'],
-    entrypoint='trajectory_codec.reference_sperr_models:encode_candidate',
-    decoder=dict(entrypoint='trajectory_codec.reference_sperr_models:decode_archive',external=True,source_required=False,
-                 identity='exact pinned SPERR decoder binary SHA256'),
+_card = deepcopy(_CARDS['reference/sperr'])
+_card.update(
+    id='reference/sperr-models',
+    name='sperr-models',
+    kind='experimental-composition',
+    maturity='experimental',
+    family='shared-motion-correction',
+    profiles=['lattice'],
+    entrypoint='trajectory_codec.author.reference_sperr_models:encode_candidate',
+    decoder=dict(
+        entrypoint='trajectory_codec.author.reference_sperr_models:decode_archive',
+        external=True,
+        source_required=False,
+        identity='exact pinned SPERR decoder binary SHA256',
+    ),
     objective='first-party decoded lattice prediction plus authored SPERR correction; optional lossless Morton order',
-    options=dict(required=['binary'],optional=['profile','ordering_profile','author_commit','max_work_bytes','wall_seconds'],
-                 ordering_profile=['none','morton']),docs=['docs/cookbook/report.md#codec-families'])
-_card['limits']['max_configurable_work_bytes']=256<<20
-_CARDS[_card['id']]=_card
-_card=deepcopy(_CARDS['pilot/native-allocation'])
-_card.update(id='pilot/entropy-paths',name='bounded entropy-aware native paths',
-    entrypoint='benchmarks.knot_paths:encode_candidate',profiles=['entropy-rerank'],
+    options=dict(
+        required=['binary'],
+        optional=['profile', 'ordering_profile', 'author_commit', 'max_work_bytes', 'wall_seconds'],
+        ordering_profile=['none', 'morton'],
+    ),
+    docs=['docs/cookbook/report.md#codec-families'],
+)
+_card['limits']['max_configurable_work_bytes'] = 256 << 20
+_CARDS[_card['id']] = _card
+_card = deepcopy(_CARDS['pilot/native-allocation'])
+_card.update(
+    id='pilot/entropy-paths',
+    name='bounded entropy-aware native paths',
+    entrypoint='benchmarks.knot_paths:encode_candidate',
+    profiles=['entropy-rerank'],
     objective='bounded K-best additive paths and complete-packet entropy reranking; not entropy-global optimality',
-    options=dict(optional=['profile','k_paths','max_packet_trials','max_work_bytes','wall_seconds'],
-                 k_paths=dict(default=8,values=[1,4,8],maximum=8),max_packet_trials=dict(default=128,maximum=128),
-                 fixed={'quantization_ratio':.5,'storage_layout':'absolute','entropy':'Zstd level 3'}),
-    docs=['docs/cookbook/report.md#codec-families'])
-_CARDS[_card['id']]=_card
+    options=dict(
+        optional=['profile', 'k_paths', 'max_packet_trials', 'max_work_bytes', 'wall_seconds'],
+        k_paths=dict(default=8, values=[1, 4, 8], maximum=8),
+        max_packet_trials=dict(default=128, maximum=128),
+        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
+    ),
+    docs=['docs/cookbook/report.md#codec-families'],
+)
+_CARDS[_card['id']] = _card
 
 _PROFILE_MAP = {}
 for name in ('quick', 'balanced', 'thorough'):
-    members = deepcopy(_GENERIC_BASE + (_GENERIC_SHARED if name != 'quick' else []) +
-                       (_GENERIC_THOROUGH if name == 'thorough' else []))
-    for member in members: member['capability_id'] = 'trajectory/' + member['method']
-    _PROFILE_MAP['trajectory/' + name] = dict(id='trajectory/' + name, kind='profile', scope='trajectory',
-        legacy_alias=name, contract_id=POINTS_CONTRACT, selector='trajectory_agent.selection:select_encoder',
-        members=members, candidate_count=len(members),
-        ordering=('Base order shown; field displacement coherence >=0.75 moves shared models immediately after delta; membership unchanged'
-                  if name != 'quick' else 'Recorded base order; field coherence does not change this profile'),
+    members = deepcopy(
+        _GENERIC_BASE
+        + (_GENERIC_SHARED if name != 'quick' else [])
+        + (_GENERIC_THOROUGH if name == 'thorough' else [])
+    )
+    for member in members:
+        member['capability_id'] = 'trajectory/' + member['method']
+    _PROFILE_MAP['trajectory/' + name] = dict(
+        id='trajectory/' + name,
+        kind='profile',
+        scope='trajectory',
+        legacy_alias=name,
+        contract_id=POINTS_CONTRACT,
+        selector='trajectory_agent.selection:select_encoder',
+        members=members,
+        candidate_count=len(members),
+        ordering=(
+            'Base order shown; field displacement coherence >=0.75 moves shared models immediately after delta; membership unchanged'
+            if name != 'quick'
+            else 'Recorded base order; field coherence does not change this profile'
+        ),
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
-        docs=['docs/cookbook/report.md#selection'])
+        docs=['docs/cookbook/report.md#selection'],
+    )
     labels = _MESH_PROFILE_LABELS[name]
-    members = [dict(deepcopy(p), capability_id='mesh/' + p['label']) for label in labels for p in _MESH_POLICIES if p['label'] == label]
-    _PROFILE_MAP['mesh/' + name] = dict(id='mesh/' + name, kind='profile', scope='mesh', legacy_alias=name,
-        contract_id=MESH_CONTRACT, selector='trajectory_agent.mesh:select_mesh_encoder',
-        members=members, candidate_count=len(members), ordering='Recorded policy order; stable ties',
+    members = [
+        dict(deepcopy(p), capability_id='mesh/' + p['label'])
+        for label in labels
+        for p in _MESH_POLICIES
+        if p['label'] == label
+    ]
+    _PROFILE_MAP['mesh/' + name] = dict(
+        id='mesh/' + name,
+        kind='profile',
+        scope='mesh',
+        legacy_alias=name,
+        contract_id=MESH_CONTRACT,
+        selector='trajectory_agent.mesh:select_mesh_encoder',
+        members=members,
+        candidate_count=len(members),
+        ordering='Recorded policy order; stable ties',
         note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
-        docs=['docs/cookbook/report.md#recipes'])
+        docs=['docs/cookbook/report.md#recipes'],
+    )
 
 _CARDS['mesh-sequence/indexed'] = dict(
-    id='mesh-sequence/indexed', name='indexed', kind='file-workflow',
-    family='time-blocked-mesh', scope='mesh-sequence', maturity='experimental',
-    contract_id=MESH_CONTRACT, execution_scope='All original fixed-topology mesh frames in independent indexed temporal blocks',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']),
-    selectable_in=[],entrypoint='trajectory_agent.mesh_sequence:compress_file',
-    decoder=dict(entrypoint='trajectory_codec.mesh_sequence:MeshSequenceReader',
+    id='mesh-sequence/indexed',
+    name='indexed',
+    kind='file-workflow',
+    family='time-blocked-mesh',
+    scope='mesh-sequence',
+    maturity='experimental',
+    contract_id=MESH_CONTRACT,
+    execution_scope='All original fixed-topology mesh frames in independent indexed temporal blocks',
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete'],
+        topology=['fixed-triangles'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_agent.mesh_sequence:compress_file',
+    decoder=dict(
+        entrypoint='trajectory_codec.mesh.mesh_sequence:MeshSequenceReader',
         block_dispatch='trajectory_agent.mesh_sequence:decode_mesh_block',
-        external=False,external_payload_policies=['mdz','mdz-joint','mdz-selector','pfpl'],source_required=False),
-    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ or PFPL binary for selected reference policy'],availability='not-probed'),
-    limits=dict(process_limits_required=True,workspace_preflight_required=True,
-        max_vertices=8192,max_faces=16384,max_frames=1048576,max_blocks=16384,
-        max_block_frames=4096,max_block_vertex_frames=1048576,
-        max_block_packet_bytes=64<<20,max_work_bytes=256<<20,
-        default_total_archive_bytes=768<<20,global_clock_bytes_at_most=8<<20),
+        external=False,
+        external_payload_policies=['mdz', 'mdz-joint', 'mdz-selector', 'pfpl'],
+        source_required=False,
+    ),
+    dependencies=dict(
+        python=['numpy', 'zstandard'],
+        optional=['pinned MDZ or PFPL binary for selected reference policy'],
+        availability='not-probed',
+    ),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_vertices=8192,
+        max_faces=16384,
+        max_frames=1048576,
+        max_blocks=16384,
+        max_block_frames=4096,
+        max_block_vertex_frames=1048576,
+        max_block_packet_bytes=64 << 20,
+        max_work_bytes=256 << 20,
+        default_total_archive_bytes=768 << 20,
+        global_clock_bytes_at_most=8 << 20,
+    ),
     objective='Existing complete source-audited block policies; blocking adds no geometry-loss stage',
-    options=dict(codec=dict(default='temporal',values=['temporal','delta','mesh-graph','mesh-balanced','mdz','mdz-joint','mdz-selector','pfpl']),
-        block_frames=dict(default=64),epsilon='Absolute source-unit Euclidean ceiling, constant across every block',
-        author_dtype='Original float32 required for MDZ/PFPL; native policies also accept float64'),
-    input_notes=['C-order NPY windows are read row-by-row, without a whole-file mapping',
+    options=dict(
+        codec=dict(
+            default='temporal',
+            values=[
+                'temporal',
+                'delta',
+                'mesh-graph',
+                'mesh-balanced',
+                'mdz',
+                'mdz-joint',
+                'mdz-selector',
+                'pfpl',
+            ],
+        ),
+        block_frames=dict(default=64),
+        epsilon='Absolute source-unit Euclidean ceiling, constant across every block',
+        author_dtype='Original float32 required for MDZ/PFPL; native policies also accept float64',
+    ),
+    input_notes=[
+        'C-order NPY windows are read row-by-row, without a whole-file mapping',
         'Nonoverlapping original frame ownership, exact clocks and lossless topology',
         'Fresh decoded original-source audits before atomic publication',
         'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
-        'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion'],
-    docs=['docs/cookbook/report.md#mesh-sequences'])
+        'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion',
+    ],
+    docs=['docs/cookbook/report.md#mesh-sequences'],
+)
 
 _CARDS['pilot/shared-temporal-knots'] = dict(
-    id='pilot/shared-temporal-knots', name='shared temporal knots',
-    kind='encoder-experiment', family='shared-temporal-polynomial',
-    scope='pilot', maturity='experimental', contract_id=POINTS_CONTRACT,
+    id='pilot/shared-temporal-knots',
+    name='shared temporal knots',
+    kind='encoder-experiment',
+    family='shared-temporal-polynomial',
+    scope='pilot',
+    maturity='experimental',
+    contract_id=POINTS_CONTRACT,
     execution_scope='Complete bounded fully observed XYZ fields; fixed original-row groups',
-    supports=dict(dimensions=[3], dtypes=['float32','float64'], visibility=['complete'],
-                  topology=['none','fixed-triangles']),
-    selectable_in=[], entrypoint='trajectory_codec.shared_temporal:encode',
-    decoder=dict(entrypoint='trajectory_codec.shared_temporal:decode', external=False, source_required=False),
-    mesh_framing=dict(encoder='trajectory_codec.shared_temporal:pack_mesh',
-                      decoder='trajectory_codec.shared_temporal:decode_mesh'),
-    dependencies=dict(python=['numpy','numba','zstandard'], external=[], availability='not-probed'),
-    limits=dict(max_tracks=8192, max_frames=512, max_group_size=32, max_k_paths=8,
-                default_max_work_bytes=256<<20, max_configurable_work_bytes=256<<20,
-                max_wall_seconds=90, threads=1, workspace_preflight_required=True,
-                process_limits_required=True),
-    options=dict(policy=dict(default='entropy', values=['additive','entropy']),
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete'],
+        topology=['none', 'fixed-triangles'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.native.shared_temporal:encode',
+    decoder=dict(
+        entrypoint='trajectory_codec.native.shared_temporal:decode',
+        external=False,
+        source_required=False,
+    ),
+    mesh_framing=dict(
+        encoder='trajectory_codec.native.shared_temporal:pack_mesh',
+        decoder='trajectory_codec.native.shared_temporal:decode_mesh',
+    ),
+    dependencies=dict(
+        python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'
+    ),
+    limits=dict(
+        max_tracks=8192,
+        max_frames=512,
+        max_group_size=32,
+        max_k_paths=8,
+        default_max_work_bytes=256 << 20,
+        max_configurable_work_bytes=256 << 20,
+        max_wall_seconds=90,
+        threads=1,
+        workspace_preflight_required=True,
+        process_limits_required=True,
+    ),
+    options=dict(
+        policy=dict(default='entropy', values=['additive', 'entropy']),
         group_size=dict(default=32, minimum=1, maximum=32),
         max_span=dict(default=16, minimum=1, maximum=64),
-        quantization_ratio=dict(default=.5, exclusive_minimum=0., maximum=1.),
+        quantization_ratio=dict(default=0.5, exclusive_minimum=0.0, maximum=1.0),
         k_paths=dict(default=8, minimum=1, maximum=8),
         max_candidate_evaluations=dict(default=20000000, maximum=20000000),
         max_sample_evaluations=dict(default=1000000000, maximum=4000000000),
-        wall_seconds=dict(default=88., maximum=90.)),
+        wall_seconds=dict(default=88.0, maximum=90.0),
+    ),
     objective='Shared-boundary additive-byte K-best paths followed by bounded complete-group-packet reranking; retain the complete additive witness',
-    input_notes=['Experimental candidate helpers; freshly decode and source-audit before accepting an archive',
+    input_notes=[
+        'Experimental candidate helpers; freshly decode and source-audit before accepting an archive',
         'All original XYZ samples and canonical float64 clocks; fully observed finite inputs only',
         'Original row identity is implicit and preserved; mesh framing additionally preserves lossless faces',
-        'No global entropy-byte optimum, joint coefficient optimum or default selector promotion'],
-    docs=['docs/cookbook/report.md#temporal-allocation'])
+        'No global entropy-byte optimum, joint coefficient optimum or default selector promotion',
+    ],
+    docs=['docs/cookbook/report.md#temporal-allocation'],
+)
 
 # One static policy source serves both discovery and observed-field execution.
-from .observed_policies import PROFILES as OBSERVED_PROFILES, candidate_descriptions as observed_candidates
+from .observed_policies import (
+    PROFILES as OBSERVED_PROFILES,
+    candidate_descriptions as observed_candidates,
+)
 
 _CARDS['observed-field/portfolio'] = dict(
-    id='observed-field/portfolio', name='visibility-aware field portfolio', kind='field-selector',
-    family='observed-native-and-author-portfolio', scope='observed-field', maturity='experimental',
-    contract_id=POINTS_CONTRACT, execution_scope='Complete bounded XYZ field including births, retirement and multiple visibility runs',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
-    selectable_in=[], entrypoint='trajectory_agent.observed:select_field_encoder',
-    decoder=dict(entrypoint='trajectory_agent.archive:decode_archive',external=False,source_required=False,
-                 optional_author_families=['mdz','hrtc','hevc'],identity='Exact dependency identities from the selected archive'),
-    dependencies=dict(python=['numpy','zstandard'],optional=['pinned MDZ/HRTC executable or FFmpeg with libx265',
-        'Explicit PLAS CUDA backend: trusted external Python with CUDA PyTorch and upstream PLAS'],availability='not-probed'),
-    profiles=list(OBSERVED_PROFILES),profile_members={name:list(labels) for name,labels in OBSERVED_PROFILES.items()},
+    id='observed-field/portfolio',
+    name='visibility-aware field portfolio',
+    kind='field-selector',
+    family='observed-native-and-author-portfolio',
+    scope='observed-field',
+    maturity='experimental',
+    contract_id=POINTS_CONTRACT,
+    execution_scope='Complete bounded XYZ field including births, retirement and multiple visibility runs',
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete', 'gaps'],
+        topology=['none'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_agent.observed:select_field_encoder',
+    decoder=dict(
+        entrypoint='trajectory_agent.archive:decode_archive',
+        external=False,
+        source_required=False,
+        optional_author_families=['mdz', 'hrtc', 'hevc'],
+        identity='Exact dependency identities from the selected archive',
+    ),
+    dependencies=dict(
+        python=['numpy', 'zstandard'],
+        optional=[
+            'pinned MDZ/HRTC executable or FFmpeg with libx265',
+            'Explicit PLAS CUDA backend: trusted external Python with CUDA PyTorch and upstream PLAS',
+        ],
+        availability='not-probed',
+    ),
+    profiles=list(OBSERVED_PROFILES),
+    profile_members={name: list(labels) for name, labels in OBSERVED_PROFILES.items()},
     candidate_descriptions=observed_candidates(),
-    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
-                max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
-                max_candidates=12,default_wall_seconds=120,default_process_memory_mib=768,
-                optional_cuda_helper_address_space_bytes=8<<30,cuda_memory_bytes=512<<20),
-    options=dict(profile=dict(default='balanced',values=list(OBSERVED_PROFILES)),
-                 objective=dict(default='plain',values=['plain','compact']),batch_tracks=dict(default=128),
-                 strict_coverage=True,decoder_binaries='Trusted explicit mdz/hrtc/hevc paths; hevc is FFmpeg with libx265; missing/incompatible candidates are recorded',
-                 plas_python='Trusted caller Python for plas-hevc-cuda only; decoder never uses this path'),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_tracks=8192,
+        max_frames=4096,
+        max_track_time_slots=1048576,
+        max_work_bytes=256 << 20,
+        max_archive_bytes=64 << 20,
+        max_candidates=12,
+        default_wall_seconds=120,
+        default_process_memory_mib=768,
+        optional_cuda_helper_address_space_bytes=8 << 30,
+        cuda_memory_bytes=512 << 20,
+    ),
+    options=dict(
+        profile=dict(default='balanced', values=list(OBSERVED_PROFILES)),
+        objective=dict(default='plain', values=['plain', 'compact']),
+        batch_tracks=dict(default=128),
+        strict_coverage=True,
+        decoder_binaries='Trusted explicit mdz/hrtc/hevc paths; hevc is FFmpeg with libx265; missing/incompatible candidates are recorded',
+        plas_python='Trusted caller Python for plas-hevc-cuda only; decoder never uses this path',
+    ),
     objective='Smallest freshly source-audited complete available candidate; compact mode ranks every full envelope',
-    input_notes=['Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
+    input_notes=[
+        'Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
         'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
         'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
         'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
         'CUDA helper requires an explicitly declared >=8192 MiB hard address-space cap and uses a 512 MiB GPU allocation cap; default 768 MiB CPU caps remain unchanged',
         'No gaps are filled, no observations removed, and no mesh faces fabricated',
         'Whole-field bounded selection is distinct from the generic native streaming pilot',
-        'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win'],
-    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#data-contract'])
+        'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win',
+    ],
+    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#data-contract'],
+)
 
 _CARDS['reference/mdz-observed-spatial'] = dict(
-    id='reference/mdz-observed-spatial',name='observed MDZ spatial compositions',kind='experimental-composition',
-    family='observed-shared-motion-correction',scope='reference',maturity='experimental',contract_id=POINTS_CONTRACT,
-    supports=dict(dimensions=[3],dtypes=['float32'],visibility=['complete','gaps'],topology=['none']),
-    selectable_in=[],entrypoint='trajectory_codec.reference_observed_mdz:encode_candidate',
-    decoder=dict(entrypoint='trajectory_codec.reference_observed_mdz:decode_archive',external=True,source_required=False,
-                 identity='Exact pinned MDZ executable identity'),
-    dependencies=dict(python=['numpy','zstandard'],external=['pinned MDZ executable'],availability='not-probed'),
-    profiles=['morton','lattice','morton-lattice'],
-    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_work_bytes=256<<20,
-                max_groups=512,max_routes=65536,max_archive_bytes=64<<20,effective_wall_seconds=88),
-    options=dict(required=['binary','profile'],optional=['track_ids','organ_labels','model_storage','max_work_bytes','wall_seconds']),
+    id='reference/mdz-observed-spatial',
+    name='observed MDZ spatial compositions',
+    kind='experimental-composition',
+    family='observed-shared-motion-correction',
+    scope='reference',
+    maturity='experimental',
+    contract_id=POINTS_CONTRACT,
+    supports=dict(
+        dimensions=[3], dtypes=['float32'], visibility=['complete', 'gaps'], topology=['none']
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.author.reference_observed_mdz:encode_candidate',
+    decoder=dict(
+        entrypoint='trajectory_codec.author.reference_observed_mdz:decode_archive',
+        external=True,
+        source_required=False,
+        identity='Exact pinned MDZ executable identity',
+    ),
+    dependencies=dict(
+        python=['numpy', 'zstandard'], external=['pinned MDZ executable'], availability='not-probed'
+    ),
+    profiles=['morton', 'lattice', 'morton-lattice'],
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_work_bytes=256 << 20,
+        max_groups=512,
+        max_routes=65536,
+        max_archive_bytes=64 << 20,
+        effective_wall_seconds=88,
+    ),
+    options=dict(
+        required=['binary', 'profile'],
+        optional=['track_ids', 'organ_labels', 'model_storage', 'max_work_bytes', 'wall_seconds'],
+    ),
     objective='Group-local reversible ordering and decoded lattice prediction with authored MDZ corrections',
-    input_notes=['Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
-                 'Exact small-group fallbacks and all route/model/order/identity bytes count',
-                 'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
-                 'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory'],
-    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#references'])
+    input_notes=[
+        'Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
+        'Exact small-group fallbacks and all route/model/order/identity bytes count',
+        'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
+        'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',
+    ],
+    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#references'],
+)
 
 _CARDS['reference/hevc'] = dict(
-    id='reference/hevc',name='PLAS + HEVC',kind='experimental-composition',
-    family='hevc-quantized-attribute-transport',scope='reference',maturity='experimental',
+    id='reference/hevc',
+    name='PLAS + HEVC',
+    kind='experimental-composition',
+    family='hevc-quantized-attribute-transport',
+    scope='reference',
+    maturity='experimental',
     contract_id=POINTS_CONTRACT,
     execution_scope='Complete bounded XYZ observed field including births, retirement and gaps',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],
-                  topology=['none']),
-    selectable_in=[],entrypoint='trajectory_codec.reference_hevc:encode',
-    decoder=dict(entrypoint='trajectory_codec.reference_hevc:decode_archive',external=True,source_required=False,
-                 identity='Exact pinned FFmpeg binary SHA256; archive bytes never select executable paths'),
-    dependencies=dict(python=['numpy','scipy','zstandard'],external=['caller-provided FFmpeg with libx265 and HEVC decoding'],
-                      optional=['plas-cuda: trusted external Python with CUDA PyTorch and upstream PLAS'],availability='not-probed'),
-    profiles=['plas-cpu','plas-cuda'],
-    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
-                max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
-                max_decoder_binary_bytes=128<<20,effective_wall_seconds=88,threads=1,
-                cuda_helper_address_space_bytes=8<<30,cuda_memory_bytes=512<<20,
-                max_plas_python_binary_bytes=64<<20),
-    options=dict(required=['binary'],optional=['track_ids','organ_labels','max_work_bytes','wall_seconds','plas_python'],
-                 ordering=dict(default='plas-cpu',values=['plas-cpu','plas-cuda'])),
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete', 'gaps'],
+        topology=['none'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.video.reference_hevc:encode',
+    decoder=dict(
+        entrypoint='trajectory_codec.video.reference_hevc:decode_archive',
+        external=True,
+        source_required=False,
+        identity='Exact pinned FFmpeg binary SHA256; archive bytes never select executable paths',
+    ),
+    dependencies=dict(
+        python=['numpy', 'scipy', 'zstandard'],
+        external=['caller-provided FFmpeg with libx265 and HEVC decoding'],
+        optional=['plas-cuda: trusted external Python with CUDA PyTorch and upstream PLAS'],
+        availability='not-probed',
+    ),
+    profiles=['plas-cpu', 'plas-cuda'],
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_tracks=8192,
+        max_frames=4096,
+        max_track_time_slots=1048576,
+        max_work_bytes=256 << 20,
+        max_archive_bytes=64 << 20,
+        max_decoder_binary_bytes=128 << 20,
+        effective_wall_seconds=88,
+        threads=1,
+        cuda_helper_address_space_bytes=8 << 30,
+        cuda_memory_bytes=512 << 20,
+        max_plas_python_binary_bytes=64 << 20,
+    ),
+    options=dict(
+        required=['binary'],
+        optional=['track_ids', 'organ_labels', 'max_work_bytes', 'wall_seconds', 'plas_python'],
+        ordering=dict(default='plas-cpu', values=['plas-cpu', 'plas-cuda']),
+    ),
     objective='Full source-dtype Euclidean error audit after quantization, PLAS grid packing, lossless HEVC and inverse reconstruction',
-    input_notes=['PLAS CPU algorithm adaptation is separately attributed; not a benchmark of the upstream GPU implementation',
+    input_notes=[
+        'PLAS CPU algorithm adaptation is separately attributed; not a benchmark of the upstream GPU implementation',
         'plas-cuda explicitly uses upstream PLAS in a caller-provided CUDA Python runtime; dependencies are not probed during discovery and no CPU fallback is allowed',
         'CUDA helper needs an explicitly declared >=8192 MiB hard process cap, keeps a 512 MiB GPU cap, and shares the encoder deadline; CPU defaults remain unchanged',
         'Every trajectory remains present; padding, grid mapping, anchors, quantization metadata, visibility, identities and topology count',
         'HEVC carries integer code planes losslessly; actual decoded-plane equality and final source acceptance remain mandatory',
         'Temporal polynomial knot fitting is not part of this dense video candidate',
         'Source-free decoding reconstructs original rows, clock and source dtype; it does not repeat an original-source error audit',
-        'Existing generic/native/mesh and observed quick/balanced/thorough defaults do not automatically run HEVC'],
-    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#extension'])
+        'Existing generic/native/mesh and observed quick/balanced/thorough defaults do not automatically run HEVC',
+    ],
+    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+)
 
 _CARDS['reference/hevc-mesh'] = deepcopy(_CARDS['reference/hevc'])
 _CARDS['reference/hevc-mesh'].update(
-    id='reference/hevc-mesh',name='PLAS + HEVC mesh',contract_id=MESH_CONTRACT,
+    id='reference/hevc-mesh',
+    name='PLAS + HEVC mesh',
+    contract_id=MESH_CONTRACT,
     execution_scope='Complete bounded fully observed XYZ mesh with exact original triangles',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']),
-    options=dict(required=['binary','triangles'],optional=['max_work_bytes','wall_seconds','plas_python'],
-                 ordering=dict(default='plas-cpu',values=['plas-cpu','plas-cuda'])))
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete'],
+        topology=['fixed-triangles'],
+    ),
+    options=dict(
+        required=['binary', 'triangles'],
+        optional=['max_work_bytes', 'wall_seconds', 'plas_python'],
+        ordering=dict(default='plas-cpu', values=['plas-cpu', 'plas-cuda']),
+    ),
+)
 
 _CARDS['reference/hevc-native'] = dict(
-    id='reference/hevc-native',name='PLAS + native8/10/12 HEVC experiment',kind='experimental-composition',
-    family='hevc-native-geometry-transport',scope='reference',maturity='experimental',contract_id=POINTS_CONTRACT,
+    id='reference/hevc-native',
+    name='PLAS + native8/10/12 HEVC experiment',
+    kind='experimental-composition',
+    family='hevc-native-geometry-transport',
+    scope='reference',
+    maturity='experimental',
+    contract_id=POINTS_CONTRACT,
     execution_scope='Complete bounded XYZ observed field; explicit CRF/lossless experiment outside selector profiles',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete','gaps'],topology=['none']),
-    selectable_in=[],entrypoint='trajectory_codec.reference_hevc_native:encode',
-    decoder=dict(entrypoint='trajectory_codec.reference_hevc_native:decode_archive',external=True,source_required=False,
-                 identity='Exact FFmpeg executable SHA256 used by encoding; decoder uses no PLAS/Torch/GPU/source arrays'),
-    dependencies=dict(python=['numpy','scipy','zstandard'],
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete', 'gaps'],
+        topology=['none'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.video.reference_hevc_native:encode',
+    decoder=dict(
+        entrypoint='trajectory_codec.video.reference_hevc_native:decode_archive',
+        external=True,
+        source_required=False,
+        identity='Exact FFmpeg executable SHA256 used by encoding; decoder uses no PLAS/Torch/GPU/source arrays',
+    ),
+    dependencies=dict(
+        python=['numpy', 'scipy', 'zstandard'],
         external=['Trusted FFmpeg with gray8/10/12 or RGB8 libx265 encoding and HEVC decoding'],
-        optional=['plas-cuda: trusted external Python with CUDA PyTorch, Kornia and pinned upstream PLAS'],availability='not-probed'),
-    profiles=['lossless','crf0','crf8','crf16','crf24','crf32'],
-    limits=dict(process_limits_required=True,workspace_preflight_required=True,max_tracks=8192,max_frames=4096,
-        max_track_time_slots=1048576,max_work_bytes=256<<20,max_archive_bytes=64<<20,
-        max_decoder_binary_bytes=128<<20,effective_wall_seconds=178,threads=1,
-        cuda_helper_address_space_bytes=8<<30,cuda_torch_allocator_bytes=512<<20),
-    options=dict(required=['binary'],optional=['track_ids','organ_labels','plas_python','max_work_bytes','wall_seconds'],
-        ordering=dict(default='plas-cuda',values=['plas-cpu','plas-cuda']),bit_depth=dict(default=12,values=[8,10,12]),
-        sample_layout=dict(default='gray',values=['gray','rgb'],constraint='RGB requires bit_depth=8'),
-        crf=dict(default=None,values=[None,0,8,16,24,32],meaning='None means actual x265 lossless; CRF0 is a separate lossy control')),
+        optional=[
+            'plas-cuda: trusted external Python with CUDA PyTorch, Kornia and pinned upstream PLAS'
+        ],
+        availability='not-probed',
+    ),
+    profiles=['lossless', 'crf0', 'crf8', 'crf16', 'crf24', 'crf32'],
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_tracks=8192,
+        max_frames=4096,
+        max_track_time_slots=1048576,
+        max_work_bytes=256 << 20,
+        max_archive_bytes=64 << 20,
+        max_decoder_binary_bytes=128 << 20,
+        effective_wall_seconds=178,
+        threads=1,
+        cuda_helper_address_space_bytes=8 << 30,
+        cuda_torch_allocator_bytes=512 << 20,
+    ),
+    options=dict(
+        required=['binary'],
+        optional=['track_ids', 'organ_labels', 'plas_python', 'max_work_bytes', 'wall_seconds'],
+        ordering=dict(default='plas-cuda', values=['plas-cpu', 'plas-cuda']),
+        bit_depth=dict(default=12, values=[8, 10, 12]),
+        sample_layout=dict(
+            default='gray', values=['gray', 'rgb'], constraint='RGB requires bit_depth=8'
+        ),
+        crf=dict(
+            default=None,
+            values=[None, 0, 8, 16, 24, 32],
+            meaning='None means actual x265 lossless; CRF0 is a separate lossy control',
+        ),
+    ),
     objective='Measure complete rate and actual RMS/max distortion for explicitly configured native-depth HEVC; fresh original-source hard-ceiling acceptance',
-    input_notes=['Fixed anchor-relative axis bounds and native8/10/12 geometry samples are separate from lossless byte-plane HEVC',
+    input_notes=[
+        'Fixed anchor-relative axis bounds and native8/10/12 geometry samples are separate from lossless byte-plane HEVC',
         'Native8 supports separate gray planes or one RGB/gbrp stream; explicit profiles preserve legacy native10/12 decoding',
         'Lossless video preserves quantized integer geometry; CRF controls are lossy and may exceed epsilon, in which case accepted bytes are null',
         'Original rows, clock, visibility, identity dtypes, optional label absence, anchors, grid mapping and side metadata all remain charged',
         'PLAS CUDA never falls back to CPU; its 512MiB cap covers only the PyTorch caching allocator, excluding driver/context and other allocators',
         'Parent codec workspace is 256 MiB; optional external CUDA Python has separately declared 8 GiB hard address space',
-        'No CRF setting is promoted into existing observed, mesh or generic selector profiles'],
-    docs=['docs/cookbook/report.md#observed-field','docs/cookbook/report.md#extension'])
+        'No CRF setting is promoted into existing observed, mesh or generic selector profiles',
+    ],
+    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+)
 
 _CARDS['reference/hevc-native-mesh'] = deepcopy(_CARDS['reference/hevc-native'])
 _CARDS['reference/hevc-native-mesh'].update(
-    id='reference/hevc-native-mesh',name='PLAS + native8/10/12 HEVC mesh experiment',contract_id=MESH_CONTRACT,
+    id='reference/hevc-native-mesh',
+    name='PLAS + native8/10/12 HEVC mesh experiment',
+    contract_id=MESH_CONTRACT,
     execution_scope='Complete bounded fully observed fixed-topology XYZ mesh; standalone experimental encoder',
-    supports=dict(dimensions=[3],dtypes=['float32','float64'],visibility=['complete'],topology=['fixed-triangles']))
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32', 'float64'],
+        visibility=['complete'],
+        topology=['fixed-triangles'],
+    ),
+)
 _CARDS['reference/hevc-native-mesh']['options']['required'].append('triangles')
 
 # Field selection is an explicit new scope; existing trajectory/mesh defaults
 # remain unchanged. Advertise each component's availability in that scope.
 for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:
-    _component = ('trajectory/' + _member['method'] if _member['engine'] == 'native' else
-                  'reference/mdz-observed-spatial' if _member['engine'] == 'mdz-spatial' else
-                  'reference/' + _member['family'])
+    _component = (
+        'trajectory/' + _member['method']
+        if _member['engine'] == 'native'
+        else 'reference/mdz-observed-spatial'
+        if _member['engine'] == 'mdz-spatial'
+        else 'reference/' + _member['family']
+    )
     _member['capability_id'] = _component
     if 'observed-field/portfolio' not in _CARDS[_component]['selectable_in']:
         _CARDS[_component]['selectable_in'].append('observed-field/portfolio')
@@ -641,9 +1402,13 @@ CAPABILITY_IDS = tuple(_CARDS)
 
 
 def _validate_filters(scope, maturity, dimensions, dtype, visibility, topology):
-    for value, choices, label in ((scope, SCOPES, 'scope'), (maturity, MATURITIES, 'maturity'),
-                                   (dtype, ('float32', 'float64'), 'dtype'),
-                                   (visibility, VISIBILITY, 'visibility'), (topology, TOPOLOGY, 'topology')):
+    for value, choices, label in (
+        (scope, SCOPES, 'scope'),
+        (maturity, MATURITIES, 'maturity'),
+        (dtype, ('float32', 'float64'), 'dtype'),
+        (visibility, VISIBILITY, 'visibility'),
+        (topology, TOPOLOGY, 'topology'),
+    ):
         if value is not None and value not in choices:
             raise ValueError('Unknown ' + label + ': ' + str(value))
     if dimensions is not None and (type(dimensions) is not int or dimensions not in (2, 3)):
@@ -651,29 +1416,53 @@ def _validate_filters(scope, maturity, dimensions, dtype, visibility, topology):
 
 
 def _compatible(card, *, scope, maturity, dimensions, dtype, visibility, topology):
-    return ((scope is None or card['scope'] == scope) and (maturity is None or card['maturity'] == maturity)
-            and (dimensions is None or dimensions in card['supports']['dimensions'])
-            and (dtype is None or dtype in card['supports']['dtypes'])
-            and (visibility is None or visibility in card['supports']['visibility'])
-            and (topology is None or topology in card['supports']['topology']))
+    return (
+        (scope is None or card['scope'] == scope)
+        and (maturity is None or card['maturity'] == maturity)
+        and (dimensions is None or dimensions in card['supports']['dimensions'])
+        and (dtype is None or dtype in card['supports']['dtypes'])
+        and (visibility is None or visibility in card['supports']['visibility'])
+        and (topology is None or topology in card['supports']['topology'])
+    )
 
 
-def list_capabilities(*, scope=None, maturity=None, dimensions=None, dtype=None, visibility=None, topology=None):
+def list_capabilities(
+    *, scope=None, maturity=None, dimensions=None, dtype=None, visibility=None, topology=None
+):
     """Return compact fresh cards; absent dependencies and data are not probed."""
-    filters = dict(scope=scope, maturity=maturity, dimensions=dimensions, dtype=dtype, visibility=visibility, topology=topology)
+    filters = dict(
+        scope=scope,
+        maturity=maturity,
+        dimensions=dimensions,
+        dtype=dtype,
+        visibility=visibility,
+        topology=topology,
+    )
     _validate_filters(**filters)
-    return [deepcopy({k: card[k] for k in ('id', 'family', 'scope', 'maturity', 'contract_id', 'supports')})
-            for card in _CARDS.values() if _compatible(card, **filters)]
+    return [
+        deepcopy(
+            {k: card[k] for k in ('id', 'family', 'scope', 'maturity', 'contract_id', 'supports')}
+        )
+        for card in _CARDS.values()
+        if _compatible(card, **filters)
+    ]
 
 
 def describe_capability(identifier):
     """Return a detailed fresh encoder or scoped profile description."""
-    if not isinstance(identifier, str) or identifier not in _CARDS and identifier not in _PROFILE_MAP:
+    if (
+        not isinstance(identifier, str)
+        or identifier not in _CARDS
+        and identifier not in _PROFILE_MAP
+    ):
         raise ValueError('Unknown capability or scoped profile ID: ' + str(identifier))
     result = deepcopy(_CARDS.get(identifier, _PROFILE_MAP.get(identifier)))
     if identifier in _CARDS:
-        result['default_profiles'] = [key for key, p in _PROFILE_MAP.items()
-                                      if any(m['capability_id'] == identifier for m in p['members'])]
+        result['default_profiles'] = [
+            key
+            for key, p in _PROFILE_MAP.items()
+            if any(m['capability_id'] == identifier for m in p['members'])
+        ]
     result['catalogue_version'] = CATALOGUE_VERSION
     return result
 
@@ -682,4 +1471,8 @@ def profiles(scope=None):
     """Return current scoped profile aliases, without changing selector defaults."""
     if scope is not None and scope not in SCOPES:
         raise ValueError('Unknown scope: ' + str(scope))
-    return {key: deepcopy(value) for key, value in _PROFILE_MAP.items() if scope is None or value['scope'] == scope}
+    return {
+        key: deepcopy(value)
+        for key, value in _PROFILE_MAP.items()
+        if scope is None or value['scope'] == scope
+    }

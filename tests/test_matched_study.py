@@ -1,4 +1,5 @@
 """Matched scope and counterbalanced order, without numerical codec jobs."""
+
 import copy
 import itertools
 import unittest
@@ -7,17 +8,37 @@ from benchmarks import matched_study as study, unified
 
 
 def samples():
-    return [dict(id='dev', split='calibration')] + [dict(id=str(i), split='evaluation') for i in range(6)]
+    return [dict(id='dev', split='calibration')] + [
+        dict(id=str(i), split='evaluation') for i in range(6)
+    ]
 
 
 def reference():
     methods = unified.definitions()
-    p = dict(samples=samples(), methods=methods, methods_config_sha256='a' * 64,
-        repeats=3, ratios=list(unified.RATIOS), limits=study.LIMITS, diagnostic_subset=False)
-    rows = [dict(sample_id=s['id'], epsilon_ratio=r, method=m, status='pass')
-            for s, r, m in study.balanced_plan(samples(), methods)]
-    return dict(status='complete', all_cases_passed=True, source_unchanged=True, evidence_unchanged=True,
-        expected_cases=216, finished_cases=216, rows=rows, protocol=p, protocol_sha256=study.runtime.identity(p))
+    p = dict(
+        samples=samples(),
+        methods=methods,
+        methods_config_sha256='a' * 64,
+        repeats=3,
+        ratios=list(unified.RATIOS),
+        limits=study.LIMITS,
+        diagnostic_subset=False,
+    )
+    rows = [
+        dict(sample_id=s['id'], epsilon_ratio=r, method=m, status='pass')
+        for s, r, m in study.balanced_plan(samples(), methods)
+    ]
+    return dict(
+        status='complete',
+        all_cases_passed=True,
+        source_unchanged=True,
+        evidence_unchanged=True,
+        expected_cases=216,
+        finished_cases=216,
+        rows=rows,
+        protocol=p,
+        protocol_sha256=study.runtime.identity(p),
+    )
 
 
 class MatchedScopeContracts(unittest.TestCase):
@@ -38,7 +59,11 @@ class MatchedScopeContracts(unittest.TestCase):
                 self.assertEqual(sum(order.index(method) for order in orders), 33)
 
     def test_missing_duplicate_or_non_evaluation_fields_fail_before_jobs(self):
-        for value in (samples()[:-1], samples() + [samples()[-1]], samples()[:-1] + [samples()[-2]]):
+        for value in (
+            samples()[:-1],
+            samples() + [samples()[-1]],
+            samples()[:-1] + [samples()[-2]],
+        ):
             with self.subTest(value=value), self.assertRaises(ValueError):
                 study.balanced_plan(value, unified.definitions())
 
@@ -50,13 +75,19 @@ class MatchedScopeContracts(unittest.TestCase):
         for target in ('bounds', 'profile', 'case', 'config', 'diagnostic'):
             changed = copy.deepcopy(report)
             sha = 'a' * 64
-            if target == 'bounds': changed['protocol']['ratios'] = [.0005]
-            if target == 'profile': changed['protocol']['methods']['mdz']['profile'] = 'retuned'
-            if target == 'case': changed['rows'][0] = copy.deepcopy(changed['rows'][1])
-            if target == 'config': sha = 'b' * 64
-            if target == 'diagnostic': changed['protocol']['diagnostic_subset'] = True
+            if target == 'bounds':
+                changed['protocol']['ratios'] = [0.0005]
+            if target == 'profile':
+                changed['protocol']['methods']['mdz']['profile'] = 'retuned'
+            if target == 'case':
+                changed['rows'][0] = copy.deepcopy(changed['rows'][1])
+            if target == 'config':
+                sha = 'b' * 64
+            if target == 'diagnostic':
+                changed['protocol']['diagnostic_subset'] = True
             changed['protocol_sha256'] = study.runtime.identity(changed['protocol'])
-            with self.subTest(target=target), self.assertRaises(ValueError): study.check_reference(changed, sha)
+            with self.subTest(target=target), self.assertRaises(ValueError):
+                study.check_reference(changed, sha)
 
 
 if __name__ == '__main__':

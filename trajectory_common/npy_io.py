@@ -3,6 +3,7 @@
 Metadata imports remain numerical-runtime free. Callers install process limits
 before constructing a reader and retain one reader for an action's lifetime.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -27,6 +28,7 @@ class NpyReader:
 
     def __init__(self, path):
         import numpy as np
+
         self.path = Path(path)
         fd = os.open(self.path, os.O_RDONLY | getattr(os, 'O_NONBLOCK', 0))
         try:
@@ -69,6 +71,7 @@ class NpyReader:
 
     def read(self, count):
         import numpy as np
+
         count = _count(count, 'count')
         if count > self.remaining:
             raise ValueError('Input read exceeds declared shape')
@@ -81,6 +84,7 @@ class NpyReader:
     def fingerprint(self, *, deadline=None):
         """Stream a complete file hash through a fixed 1 MiB buffer."""
         import time
+
         self.unchanged()
         digest = hashlib.sha256()
         position = self.handle.tell()
@@ -96,8 +100,13 @@ class NpyReader:
         finally:
             self.handle.seek(position)
         self.unchanged()
-        return dict(path=str(self.path.resolve()), bytes=self._stat[2],
-                    sha256=digest.hexdigest(), shape=list(self.shape), dtype=self.dtype.str)
+        return dict(
+            path=str(self.path.resolve()),
+            bytes=self._stat[2],
+            sha256=digest.hexdigest(),
+            shape=list(self.shape),
+            dtype=self.dtype.str,
+        )
 
     def close(self):
         self.handle.close()
@@ -120,14 +129,22 @@ class NpyPositionSource(NpyReader):
     def __init__(self, path):
         super().__init__(path)
         import numpy as np
-        if (len(self.shape) != 3 or self.shape[2] != 3 or min(self.shape) < 1
-                or self.dtype not in (np.dtype('float32'), np.dtype('float64'))):
+
+        if (
+            len(self.shape) != 3
+            or self.shape[2] != 3
+            or min(self.shape) < 1
+            or self.dtype not in (np.dtype('float32'), np.dtype('float64'))
+        ):
             self.close()
-            raise ValueError('Positions must be a native float32/64 (vertices, frames, 3) NPY array')
+            raise ValueError(
+                'Positions must be a native float32/64 (vertices, frames, 3) NPY array'
+            )
 
     def read_frames(self, start, stop, *, max_work_bytes, deadline=None):
         import numpy as np
         import time
+
         start, stop = _count(start, 'start'), _count(stop, 'stop')
         n, t, d = self.shape
         if not 0 <= start < stop <= t:
