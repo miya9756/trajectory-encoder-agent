@@ -13,7 +13,7 @@ import numpy as np
 from trajectory_agent import archive, observed
 from trajectory_codec import container
 from trajectory_codec.field import Field
-from trajectory_common import archive_registry as routes, capabilities, observed_policies
+from trajectory_common import archive_registry as routes, capabilities, catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 KINDS = (('hevc-native-observed-field-v1', 'observed'), ('hevc-native-mesh-v1', 'mesh'))
@@ -118,7 +118,7 @@ class NativeHEVCIntegration(unittest.TestCase):
             self.assertEqual(card['default_profiles'], [])
             self.assertTrue(card['decoder']['external'])
             self.assertFalse(card['decoder']['source_required'])
-        labels = {row['label'] for row in observed_policies.candidate_descriptions()}
+        labels = {row['label'] for row in catalogue.candidates('observed-field')}
         self.assertFalse(any('native12' in label or 'crf' in label for label in labels))
 
     def test_metadata_index_and_route_discovery_never_import_a_numerical_backend(self):

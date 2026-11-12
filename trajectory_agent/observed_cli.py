@@ -16,7 +16,9 @@ import tempfile
 import time
 
 from trajectory_common import experiment_runtime as runtime
-from trajectory_common.observed_policies import PROFILES
+from trajectory_common import catalogue
+
+PROFILES = catalogue.PROFILES['observed-field']
 from trajectory_common.publication import publish_directory
 
 MAX_FILE_BYTES = 64 << 20

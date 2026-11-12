@@ -40,9 +40,9 @@ Both are plain data in `trajectory_common` and import no codec.
   decoder. Archive bytes never choose a module or executable.
 - **Describe:** [capabilities.py](trajectory_common/capabilities.py). Capability cards
   say what each method accepts, its options, entry point and dependencies. A card
-  does not make a route executable. Candidate lists per scope live in
-  [mesh_policies.py](trajectory_common/mesh_policies.py) and
-  [observed_policies.py](trajectory_common/observed_policies.py).
+  does not make a route executable. The candidates and profiles of every scope
+  live in one table, [catalogue.py](trajectory_common/catalogue.py); the cards and
+  the selectors both read it.
 
 Native packet methods have one more table, `NATIVE_METHODS` in
 [api.py](trajectory_codec/api.py): method name → backend module and which shared
@@ -98,7 +98,7 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | --- | --- |
 | Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card |
 | Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
-| Change which candidates a profile tries | `trajectory_common/mesh_policies.py` or `observed_policies.py` |
+| Change which candidates a profile tries | `trajectory_common/catalogue.py` |
 | Change selection behaviour | the scope's selector above; shared rules in `candidate_search.py` |
 | Change a CLI | `trajectory_agent/cli.py`, `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `archive_cli.py` (entry points in `pyproject.toml`) |
 

@@ -13,7 +13,7 @@ from trajectory_common import source_inventory, study_runtime as runtime
 
 class StudyRuntimeTests(unittest.TestCase):
     def test_import_does_not_load_numerical_or_author_backends(self):
-        code = "import sys;import trajectory_common.study_runtime,trajectory_common.source_inventory,trajectory_common.mesh_policies;assert not any(x in sys.modules for x in ('numpy','scipy','numba','torch','trajectory_codec'))"
+        code = "import sys;import trajectory_common.study_runtime,trajectory_common.source_inventory,trajectory_common.catalogue;assert not any(x in sys.modules for x in ('numpy','scipy','numba','torch','trajectory_codec'))"
         subprocess.run([sys.executable, '-c', code], check=True, capture_output=True, timeout=5)
 
     def test_cleanup_race_tolerated_but_permission_links_and_extent_not_ignored(self):

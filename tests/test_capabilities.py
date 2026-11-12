@@ -62,7 +62,12 @@ raise SystemExit(main(sys.argv[1:]))
         self.assertTrue(detailed['decoder']['external'])
 
     def test_observed_portfolio_reuses_static_policies_and_declares_visibility(self):
-        from trajectory_common.observed_policies import PROFILES, candidate_descriptions
+        from trajectory_common import catalogue
+
+        PROFILES = catalogue.PROFILES['observed-field']
+
+        def candidate_descriptions():
+            return catalogue.candidates('observed-field')
 
         result = self.discovery('--scope', 'observed-field', '--visibility', 'gaps')
         self.assertEqual([x['id'] for x in result['capabilities']], ['observed-field/portfolio'])

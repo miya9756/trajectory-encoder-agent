@@ -442,35 +442,15 @@ def _native_card(method):
     return card
 
 
-_GENERIC_BASE = [
-    dict(label='delta', method='delta', options={}),
-    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-    dict(
-        label='grouped-motion',
-        method='grouped-sparse',
-        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'},
-    ),
-]
-_GENERIC_SHARED = [
-    dict(label='affine', method='affine-field', options={}),
-    dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'}),
-]
-_GENERIC_THOROUGH = [
-    dict(
-        label='grouped-plas',
-        method='grouped-sparse',
-        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'},
-    ),
-    dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
-    dict(label='old-auto', method='auto-spatiotemporal', options={}),
-    dict(label='new-auto', method='auto-grouped', options={}),
-]
-from .mesh_policies import (
-    PROFILES as _MESH_PROFILE_LABELS,
-    candidate_descriptions as _mesh_candidates,
-)
+from . import catalogue
 
-_MESH_POLICIES = _mesh_candidates()
+
+def _plain(rows):
+    """Catalogue rows as the public label/method/options triples."""
+    return [dict(label=r['label'], method=r['method'], options=r['options']) for r in rows]
+
+
+_MESH_POLICIES = _plain(catalogue.candidates('mesh'))
 
 _CARDS = {
     card['id']: card for card in map(_native_card, PUBLIC_TRAJECTORY_METHODS + LIBRARY_ONLY_METHODS)
@@ -777,11 +757,7 @@ _CARDS[_card['id']] = _card
 
 _PROFILE_MAP = {}
 for name in ('quick', 'balanced', 'thorough'):
-    members = deepcopy(
-        _GENERIC_BASE
-        + (_GENERIC_SHARED if name != 'quick' else [])
-        + (_GENERIC_THOROUGH if name == 'thorough' else [])
-    )
+    members = _plain(catalogue.profile('trajectory', name))
     for member in members:
         member['capability_id'] = 'trajectory/' + member['method']
     _PROFILE_MAP['trajectory/' + name] = dict(
@@ -801,12 +777,8 @@ for name in ('quick', 'balanced', 'thorough'):
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
         docs=['docs/cookbook/report.md#selection'],
     )
-    labels = _MESH_PROFILE_LABELS[name]
     members = [
-        dict(deepcopy(p), capability_id='mesh/' + p['label'])
-        for label in labels
-        for p in _MESH_POLICIES
-        if p['label'] == label
+        dict(p, capability_id='mesh/' + p['label']) for p in _plain(catalogue.profile('mesh', name))
     ]
     _PROFILE_MAP['mesh/' + name] = dict(
         id='mesh/' + name,
@@ -956,10 +928,7 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
 )
 
 # One static policy source serves both discovery and observed-field execution.
-from .observed_policies import (
-    PROFILES as OBSERVED_PROFILES,
-    candidate_descriptions as observed_candidates,
-)
+OBSERVED_PROFILES = catalogue.PROFILES['observed-field']
 
 _CARDS['observed-field/portfolio'] = dict(
     id='observed-field/portfolio',
@@ -995,7 +964,7 @@ _CARDS['observed-field/portfolio'] = dict(
     ),
     profiles=list(OBSERVED_PROFILES),
     profile_members={name: list(labels) for name, labels in OBSERVED_PROFILES.items()},
-    candidate_descriptions=observed_candidates(),
+    candidate_descriptions=catalogue.candidates('observed-field'),
     limits=dict(
         process_limits_required=True,
         workspace_preflight_required=True,
