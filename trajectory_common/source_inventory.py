@@ -5,6 +5,7 @@ exclude ``__pycache__`` and may explicitly include non-code assets or individual
 study modules. Limits apply before hashing; callers retain the returned names
 and hashes in each new measurement rather than rewriting historical guards.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -43,8 +44,9 @@ def _relative(value):
     return path
 
 
-def source_paths(root, *, packages=PRODUCT_PACKAGES, files=(), asset_directories=(),
-                 limits=DEFAULT_SOURCE_LIMITS):
+def source_paths(
+    root, *, packages=PRODUCT_PACKAGES, files=(), asset_directories=(), limits=DEFAULT_SOURCE_LIMITS
+):
     """Return sorted relative-name/path pairs after bounded extent admission.
 
     Packages contribute recursive ``*.py`` modules. Asset directories contribute
@@ -94,8 +96,9 @@ def source_paths(root, *, packages=PRODUCT_PACKAGES, files=(), asset_directories
             directory = locate(name)
             if not directory.is_dir():
                 raise ValueError('Source package/asset directory is missing: ' + name)
-            for folder, directories, filenames in os.walk(directory, topdown=True,
-                    followlinks=False, onerror=walk_error):
+            for folder, directories, filenames in os.walk(
+                directory, topdown=True, followlinks=False, onerror=walk_error
+            ):
                 if len(Path(folder).relative_to(directory).parts) > limits.max_depth:
                     raise MemoryError('Source directory depth exceeds cap')
                 entries += len(directories) + len(filenames)
@@ -135,7 +138,11 @@ def source_fingerprints(root, **options):
                 digest.update(block)
         result[name] = digest.hexdigest()
         after = path.stat()
-        if (before.st_size, before.st_mtime_ns, before.st_ino) != (after.st_size, after.st_mtime_ns, after.st_ino):
+        if (before.st_size, before.st_mtime_ns, before.st_ino) != (
+            after.st_size,
+            after.st_mtime_ns,
+            after.st_ino,
+        ):
             raise ValueError('Source changed while fingerprinting: ' + name)
     return result
 

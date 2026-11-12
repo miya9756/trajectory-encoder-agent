@@ -7,6 +7,7 @@ not perform nearest-neighbour matching, collision detection or self-intersection
 certification. Normal percentiles are exact pooled sample percentiles, excluding
 faces whose normal is undefined in either sequence.
 """
+
 from __future__ import annotations
 
 import math
@@ -17,8 +18,11 @@ DEFAULT_WORK_BYTES = 256 << 20
 
 
 def _integer(value, low, high, name):
-    if (not isinstance(value, (int, np.integer)) or isinstance(value, (bool, np.bool_))
-            or not low <= int(value) <= high):
+    if (
+        not isinstance(value, (int, np.integer))
+        or isinstance(value, (bool, np.bool_))
+        or not low <= int(value) <= high
+    ):
         raise ValueError(f"{name} must be an integer in [{low},{high}]")
     return int(value)
 
@@ -27,18 +31,27 @@ def _inputs(reference, decoded, triangles, times, max_work_bytes, frame_batch):
     # Refuse implicit whole-field list/object conversion. All shape and budget
     # checks precede finite masks, gather arrays and the exact-quantile buffer.
     for name, array in (("reference", reference), ("decoded", decoded)):
-        if (not isinstance(array, np.ndarray) or array.ndim != 3
-                or any(int(n) < 1 for n in array.shape) or array.shape[2] != 3
-                or array.dtype.kind != "f" or array.dtype.itemsize not in (4, 8)):
+        if (
+            not isinstance(array, np.ndarray)
+            or array.ndim != 3
+            or any(int(n) < 1 for n in array.shape)
+            or array.shape[2] != 3
+            or array.dtype.kind != "f"
+            or array.dtype.itemsize not in (4, 8)
+        ):
             raise ValueError(f"{name} must be a nonempty float32/float64 (vertices,frames,3) array")
     if reference.shape != decoded.shape:
         raise ValueError("Reference and decoded position shapes differ")
     n, t, _ = reference.shape
     if t > 4096:
         raise ValueError("Mesh audit accepts at most 4096 frames per call")
-    if (not isinstance(triangles, np.ndarray) or triangles.ndim != 2
-            or triangles.shape[1] != 3 or len(triangles) < 1
-            or triangles.dtype.kind not in "iu"):
+    if (
+        not isinstance(triangles, np.ndarray)
+        or triangles.ndim != 2
+        or triangles.shape[1] != 3
+        or len(triangles) < 1
+        or triangles.dtype.kind not in "iu"
+    ):
         raise ValueError("triangles must be a nonempty integer (faces,3) array")
     budget = _integer(max_work_bytes, 1 << 20, 1 << 40, "max_work_bytes")
     requested = _integer(frame_batch, 1, 256, "frame_batch")
@@ -49,7 +62,9 @@ def _inputs(reference, decoded, triangles, times, max_work_bytes, frame_batch):
     persistent = f * t * 16 + f * 16 + t * 16 + (1 << 20)
     per_frame = n * 160 + f * 640
     if persistent + per_frame > budget:
-        raise MemoryError("Mesh audit including exact normal percentile exceeds workspace budget; use a smaller clip")
+        raise MemoryError(
+            "Mesh audit including exact normal percentile exceeds workspace budget; use a smaller clip"
+        )
     effective = min(t, requested, (budget - persistent) // per_frame)
     estimated = persistent + effective * per_frame
     if int(triangles.min()) < 0 or int(triangles.max()) >= n:
@@ -61,8 +76,11 @@ def _inputs(reference, decoded, triangles, times, max_work_bytes, frame_batch):
             clock = np.asarray(times, dtype=np.float64)
         except (ValueError, TypeError, OverflowError) as error:
             raise ValueError("Invalid mesh timestamps") from error
-        if (clock.shape != (t,) or not np.all(np.isfinite(clock))
-                or not np.all(clock[1:] > clock[:-1])):
+        if (
+            clock.shape != (t,)
+            or not np.all(np.isfinite(clock))
+            or not np.all(clock[1:] > clock[:-1])
+        ):
             raise ValueError("Mesh timestamps must be finite and strictly increasing")
     return clock, budget, requested, int(effective), int(estimated)
 
@@ -81,13 +99,13 @@ def _normal_vectors(positions, triangles):
     _finite(cross, "Triangle edge/cross-product arithmetic exceeds finite float64 range")
     _finite(double_area, "Triangle area exceeds finite float64 range")
     normals = np.zeros_like(cross)
-    np.divide(cross, double_area[..., None], out=normals,
-              where=double_area[..., None] > 0)
+    np.divide(cross, double_area[..., None], out=normals, where=double_area[..., None] > 0)
     return normals, double_area
 
 
-def compare_mesh(reference, decoded, triangles, *, times=None,
-                 max_work_bytes=DEFAULT_WORK_BYTES, frame_batch=8):
+def compare_mesh(
+    reference, decoded, triangles, *, times=None, max_work_bytes=DEFAULT_WORK_BYTES, frame_batch=8
+):
     """Audit full-visibility, fixed-connectivity mesh positions and face normals.
 
     ``reference`` and ``decoded`` have shape (N,T,3); ``triangles`` is (F,3).
@@ -108,7 +126,8 @@ def compare_mesh(reference, decoded, triangles, *, times=None,
     budget. Returned values are finite JSON-compatible Python scalars.
     """
     clock, budget, requested, batch, estimated = _inputs(
-        reference, decoded, triangles, times, max_work_bytes, frame_batch)
+        reference, decoded, triangles, times, max_work_bytes, frame_batch
+    )
     n, t, _ = reference.shape
     f = len(triangles)
     angle_values = np.empty(f * t, dtype=np.float64)
@@ -136,9 +155,9 @@ def compare_mesh(reference, decoded, triangles, *, times=None,
         if vertex_scale:
             vertex_sumsq += float(np.sum((error / vertex_scale) ** 2, dtype=np.float64))
         with np.errstate(over="ignore", invalid="ignore"):
-            bary_delta = (delta[triangles[:, 0]] / 3
-                          + delta[triangles[:, 1]] / 3
-                          + delta[triangles[:, 2]] / 3)
+            bary_delta = (
+                delta[triangles[:, 0]] / 3 + delta[triangles[:, 1]] / 3 + delta[triangles[:, 2]] / 3
+            )
             bary_error = np.hypot.reduce(bary_delta, axis=-1)
         _finite(bary_error, "Barycenter-error arithmetic exceeds finite float64 range")
         barycenter_max = max(barycenter_max, float(bary_error.max()))
@@ -160,7 +179,7 @@ def compare_mesh(reference, decoded, triangles, *, times=None,
         angles = np.degrees(np.arctan2(cross_norm[good], dot[good]))
         _finite(angles, "Normal-angle arithmetic is nonfinite")
         count = len(angles)
-        angle_values[angle_count:angle_count + count] = angles
+        angle_values[angle_count : angle_count + count] = angles
         angle_count += count
         normal_max = max(normal_max, float(angles.max()))
         weights = source_area[good]  # Twice-area has the same normalized weights.
@@ -173,17 +192,31 @@ def compare_mesh(reference, decoded, triangles, *, times=None,
         normalized = weights / area_scale
         scaled_area_sum += float(np.sum(normalized, dtype=np.float64))
         scaled_angle_area_sum += float(np.sum(normalized * angles, dtype=np.float64))
-    normal_p95 = float(np.percentile(angle_values[:angle_count], 95, overwrite_input=True)) if angle_count else 0.0
+    normal_p95 = (
+        float(np.percentile(angle_values[:angle_count], 95, overwrite_input=True))
+        if angle_count
+        else 0.0
+    )
     rms = vertex_scale * math.sqrt(min(1.0, vertex_sumsq / (n * t))) if vertex_scale else 0.0
     result = dict(
-        schema=1, vertices=int(n), frames=int(t), faces=int(f), vertex_samples=int(n * t),
-        reference_dtype=reference.dtype.str, decoded_dtype=decoded.dtype.str,
-        max_error=float(vertex_max), rms_error=float(rms),
+        schema=1,
+        vertices=int(n),
+        frames=int(t),
+        faces=int(f),
+        vertex_samples=int(n * t),
+        reference_dtype=reference.dtype.str,
+        decoded_dtype=decoded.dtype.str,
+        max_error=float(vertex_max),
+        rms_error=float(rms),
         triangle_barycenter_max_error=float(barycenter_max),
         corresponding_surface_position_upper_bound=float(vertex_max),
-        normal_metrics_defined=bool(angle_count), normal_samples=int(angle_count),
-        normal_mean_area_weighted_degrees=float(scaled_angle_area_sum / scaled_area_sum) if scaled_area_sum else 0.0,
-        normal_p95_degrees=normal_p95, normal_max_degrees=float(normal_max),
+        normal_metrics_defined=bool(angle_count),
+        normal_samples=int(angle_count),
+        normal_mean_area_weighted_degrees=float(scaled_angle_area_sum / scaled_area_sum)
+        if scaled_area_sum
+        else 0.0,
+        normal_p95_degrees=normal_p95,
+        normal_max_degrees=float(normal_max),
         normal_flip_count=int(normal_flips),
         normal_flip_fraction=float(normal_flips / angle_count) if angle_count else 0.0,
         source_degenerate_face_samples=int(source_degenerate_samples),
@@ -192,8 +225,10 @@ def compare_mesh(reference, decoded, triangles, *, times=None,
         decoded_degenerate_faces=int(np.count_nonzero(decoded_degenerate)),
         normal_skipped_face_samples=int(f * t - angle_count),
         time_range=[float(clock[0]), float(clock[-1])],
-        requested_frame_batch=int(requested), effective_frame_batch=int(batch),
-        estimated_work_bytes=int(estimated), max_work_bytes=int(budget),
+        requested_frame_batch=int(requested),
+        effective_frame_batch=int(batch),
+        estimated_work_bytes=int(estimated),
+        max_work_bytes=int(budget),
         error_scope="supplied corresponding vertices at original sample times; full visibility",
         normal_scope="pooled jointly nondegenerate face-time samples; mean weighted by reference area, p95/max unweighted",
         surface_bound_scope="identical piecewise-linear triangle connectivity and retained vertex identities at sampled times",

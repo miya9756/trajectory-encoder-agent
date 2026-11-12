@@ -14,6 +14,7 @@ rounded model coefficients and interpolated auxiliary reference positions do
 not consume an assumed error allowance: the final source-dtype sample audit
 is the certificate.  Visibility and original track order are never changed.
 """
+
 from __future__ import annotations
 
 import math
@@ -42,24 +43,38 @@ def _blob(arrays, name):
 
 
 def _checked(X, times, valid, epsilon, threads, max_work_bytes, block_size):
-    X = np.asarray(X); valid = np.asarray(valid); times = np.asarray(times, np.float64)
+    X = np.asarray(X)
+    valid = np.asarray(valid)
+    times = np.asarray(times, np.float64)
     required = c.guard(X.shape, max_work_bytes, multiplier=208)
     if type(threads) is not int or not 1 <= threads <= 8:
         raise ValueError('Rigid groups requires 1 to 8 threads')
     if type(block_size) is not int or not 1 <= block_size <= 256:
         raise ValueError('Rigid groups requires 1 to 256 tracks per tile')
-    if (required + ((len(X) + block_size - 1) // block_size) * 32768
-            + _pair_workspace(min(len(X), block_size), X.shape[2]) > max_work_bytes):
+    if (
+        required
+        + ((len(X) + block_size - 1) // block_size) * 32768
+        + _pair_workspace(min(len(X), block_size), X.shape[2])
+        > max_work_bytes
+    ):
         raise MemoryError('Rigid group packet headers/copies exceed workspace budget')
-    if (X.dtype not in (np.dtype('float32'), np.dtype('float64')) or valid.dtype != bool
-            or valid.shape != X.shape[:2] or times.shape != (X.shape[1],)
-            or not np.all(np.isfinite(times)) or np.any(times[1:] <= times[:-1])
-            or not math.isfinite(float(epsilon)) or epsilon <= 0):
+    if (
+        X.dtype not in (np.dtype('float32'), np.dtype('float64'))
+        or valid.dtype != bool
+        or valid.shape != X.shape[:2]
+        or times.shape != (X.shape[1],)
+        or not np.all(np.isfinite(times))
+        or np.any(times[1:] <= times[:-1])
+        or not math.isfinite(float(epsilon))
+        or epsilon <= 0
+    ):
         raise ValueError('Invalid rigid group input')
     if X.shape[1] > 4096:
         raise ValueError('Rigid groups accepts at most 4096 frames per packet')
     for first in range(0, len(X), block_size):
-        if not np.all(np.isfinite(X[first:first + block_size][valid[first:first + block_size]])):
+        if not np.all(
+            np.isfinite(X[first : first + block_size][valid[first : first + block_size]])
+        ):
             raise ValueError('Visible rigid group positions must be finite')
     return X, times, valid
 
@@ -69,7 +84,7 @@ def _filled_positions(X, times, valid):
     filled = np.zeros(X.shape, np.float64)
     # Normalize interpolation values before arithmetic, including extreme finite
     # coordinates.  Use normalized timestamps to avoid overflowing time spans.
-    tscale = max(float(np.max(np.abs(times))), 1.)
+    tscale = max(float(np.max(np.abs(times))), 1.0)
     t = times / tscale
     for row in range(len(X)):
         ids = np.flatnonzero(valid[row])
@@ -77,7 +92,7 @@ def _filled_positions(X, times, valid):
             continue
         for axis in range(X.shape[2]):
             values = X[row, ids, axis].astype(np.float64)
-            scale = max(float(np.max(np.abs(values))), 1.)
+            scale = max(float(np.max(np.abs(values))), 1.0)
             filled[row, :, axis] = np.interp(t, t[ids], values / scale) * scale
     return filled
 
@@ -85,7 +100,7 @@ def _filled_positions(X, times, valid):
 def _descriptors(filled, reference):
     """O(B T D) auxiliary data and O(B K) distances, never global N by N."""
     sample = np.unique(np.linspace(0, filled.shape[1] - 1, min(5, filled.shape[1]), dtype=int))
-    scale = np.maximum(np.max(np.abs(filled), axis=(0, 1)), 1.)
+    scale = np.maximum(np.max(np.abs(filled), axis=(0, 1)), 1.0)
     normalized = filled / scale
     seed = normalized[:, reference]
     motion = normalized[:, sample] - seed[:, None]
@@ -93,7 +108,7 @@ def _descriptors(filled, reference):
     features -= features.mean(axis=0)
     # Normalize each descriptor coordinate, without an unbounded distance matrix.
     features /= np.maximum(np.max(np.abs(features), axis=0), 1e-12)
-    features[:, :filled.shape[2]] *= .25
+    features[:, : filled.shape[2]] *= 0.25
     return features
 
 
@@ -134,7 +149,8 @@ def _groups(features, nonempty, count):
 
 def _partition_key(labels):
     """Group renaming is not a different partition proposal."""
-    mapping = {}; canonical = np.empty_like(labels)
+    mapping = {}
+    canonical = np.empty_like(labels)
     for index, label in enumerate(labels):
         canonical[index] = mapping.setdefault(int(label), len(mapping))
     return canonical.tobytes()
@@ -155,13 +171,14 @@ def _distance_groups(X, valid, epsilon, features):
         return None
     probes = np.unique(np.linspace(0, T - 1, min(T, 8), dtype=int))
     required = max(2, (2 * len(probes) + 2) // 3)
-    scale = max(float(np.max(np.abs(X[valid]))), 1.)
+    scale = max(float(np.max(np.abs(X[valid]))), 1.0)
     # Normalize BEFORE subtracting extreme coordinates.  Float32 source
     # rounding is already part of epsilon; only float64 arithmetic roundoff is
     # added here explicitly.  The ratio clamp also handles enormous epsilon.
     roundoff = 64 * np.finfo(np.float64).eps
     tolerance = 4 * min(float(epsilon) / scale, 2 * math.sqrt(D)) + roundoff
-    low = np.full((B, B), np.inf); high = np.full((B, B), -np.inf)
+    low = np.full((B, B), np.inf)
+    high = np.full((B, B), -np.inf)
     counts = np.zeros((B, B), np.uint8)
     for frame in probes:
         ids = np.flatnonzero(valid[:, frame])
@@ -178,7 +195,9 @@ def _distance_groups(X, valid, epsilon, features):
     np.subtract(high, low, out=spread, where=enough)
     compatible = enough & (spread <= tolerance)
     np.fill_diagonal(compatible, False)
-    available = nonempty.copy(); labels = np.full(B, -1, np.int16); sizes = []
+    available = nonempty.copy()
+    labels = np.full(B, -1, np.int16)
+    sizes = []
     for group in range(4):
         degree = np.count_nonzero(compatible & available[None], axis=1)
         degree[~available] = -1
@@ -201,7 +220,9 @@ def _distance_groups(X, valid, epsilon, features):
             candidates[chosen] = False
         if len(members) < max(D, 2):
             break
-        labels[members] = group; available[members] = False; sizes.append(len(members))
+        labels[members] = group
+        available[members] = False
+        sizes.append(len(members))
         if not np.any(available):
             break
     if len(sizes) < 2:
@@ -213,11 +234,21 @@ def _distance_groups(X, valid, epsilon, features):
     if len(unmatched):
         distance = np.sum((features[unmatched, None] - centers[None]) ** 2, axis=2)
         labels[unmatched] = np.argmin(distance, axis=1)
-    return labels.astype(np.uint8), len(sizes), dict(
-        probes=probes.tolist(), required_common_probes=required,
-        coordinate_scale=scale, epsilon_multiplier=4., relative_tolerance=tolerance,
-        float64_roundoff_allowance=roundoff, clique_sizes=sizes,
-        unmatched_tracks=int(np.count_nonzero(available)), method='bounded-distance-cliques')
+    return (
+        labels.astype(np.uint8),
+        len(sizes),
+        dict(
+            probes=probes.tolist(),
+            required_common_probes=required,
+            coordinate_scale=scale,
+            epsilon_multiplier=4.0,
+            relative_tolerance=tolerance,
+            float64_roundoff_allowance=roundoff,
+            clique_sizes=sizes,
+            unmatched_tracks=int(np.count_nonzero(available)),
+            method='bounded-distance-cliques',
+        ),
+    )
 
 
 def _fit_motion(X, valid, seed, labels, count, rotation):
@@ -231,7 +262,7 @@ def _fit_motion(X, valid, seed, labels, count, rotation):
             if not len(ids):
                 continue
             a, b = seed[ids], X[ids, frame].astype(np.float64)
-            magnitude = max(float(np.max(np.abs(a))), float(np.max(np.abs(b))), 1.)
+            magnitude = max(float(np.max(np.abs(a))), float(np.max(np.abs(b))), 1.0)
             a, b = a / magnitude, b / magnitude
             ac, bc = a.mean(axis=0), b.mean(axis=0)
             R = np.eye(D)
@@ -268,8 +299,9 @@ def _parameter_guard(shape, count, width, max_work_bytes):
         raise MemoryError('Rigid temporal parameters exceed workspace budget')
 
 
-def _temporal_model(motion, seed, labels, count, shape, times, epsilon,
-                    mode, threads, max_work_bytes, model_factor):
+def _temporal_model(
+    motion, seed, labels, count, shape, times, epsilon, mode, threads, max_work_bytes, model_factor
+):
     width = shape[2] if mode == 'translation' else shape[2] ** 2 + shape[2]
     try:
         _parameter_guard(shape, count, width, max_work_bytes)
@@ -282,46 +314,71 @@ def _temporal_model(motion, seed, labels, count, shape, times, epsilon,
     if mode == 'rigid':
         for group in range(count):
             norms = np.hypot.reduce(seed[labels == group], axis=1)
-            radii[group] = max(float(np.max(norms, initial=0.)), float(epsilon))
+            radii[group] = max(float(np.max(norms, initial=0.0)), float(epsilon))
         if not np.all(np.isfinite(radii)) or np.any(radii <= 0):
             return None
         with np.errstate(over='ignore', invalid='ignore'):
             rotations = motion['rotation'].astype(np.float64) * radii[:, None, None, None]
-        curves = np.concatenate((rotations.reshape(count, shape[1], -1),
-                                 motion['translation'].astype(np.float64)), axis=2)
+        curves = np.concatenate(
+            (rotations.reshape(count, shape[1], -1), motion['translation'].astype(np.float64)),
+            axis=2,
+        )
     else:
         curves = motion['translation'].astype(np.float64)
     if not np.all(np.isfinite(curves)):
         return None
     try:
-        pa, pd = temporal.encode(curves, times, np.ones((count, shape[1]), bool), parameter_epsilon,
-                                 method='greedy-mixed', threads=threads, max_work_bytes=max_work_bytes,
-                                 quantization_ratio=1., max_span=64)
+        pa, pd = temporal.encode(
+            curves,
+            times,
+            np.ones((count, shape[1]), bool),
+            parameter_epsilon,
+            method='greedy-mixed',
+            threads=threads,
+            max_work_bytes=max_work_bytes,
+            quantization_ratio=1.0,
+            max_span=64,
+        )
     except (ValueError, MemoryError, OverflowError, FloatingPointError):
         return None
-    return dict(parameter_blob=np.frombuffer(c.serialize_component(pa, pd), np.uint8),
-                model_radii=radii), dict(model_storage='temporal', parameter_width=width,
-                                         parameter_epsilon=parameter_epsilon, model_factor=model_factor,
-                                         rotation_projection='proper-svd' if mode == 'rigid' else 'none')
+    return dict(
+        parameter_blob=np.frombuffer(c.serialize_component(pa, pd), np.uint8), model_radii=radii
+    ), dict(
+        model_storage='temporal',
+        parameter_width=width,
+        parameter_epsilon=parameter_epsilon,
+        model_factor=model_factor,
+        rotation_projection='proper-svd' if mode == 'rigid' else 'none',
+    )
 
 
 def _decoded_motion(arrays, details, times, shape, count, max_work_bytes):
-    mode = details['mode']; D = shape[2]
+    mode = details['mode']
+    D = shape[2]
     storage = details.get('model_storage', 'dense')
     if storage == 'dense':
         return np.asarray(arrays.get('translation')), np.asarray(arrays.get('rotation'))
     if storage != 'temporal':
         raise ValueError('Unknown rigid model storage')
-    width = D if mode == 'translation' else D ** 2 + D
+    width = D if mode == 'translation' else D**2 + D
     radius = np.asarray(arrays.get('model_radii'))
     factor, error = details.get('model_factor'), details.get('parameter_epsilon')
-    if (details.get('parameter_width') != width or type(details.get('parameter_width')) is not int
-            or not isinstance(factor, (int, float)) or isinstance(factor, bool) or not 0 < factor <= 1
-            or not isinstance(error, (int, float)) or isinstance(error, bool)
-            or not math.isfinite(float(error)) or error <= 0
-            or radius.shape != (count,) or radius.dtype != np.dtype('float64')
-            or not np.all(np.isfinite(radius)) or np.any(radius <= 0)
-            or details.get('rotation_projection') != ('proper-svd' if mode == 'rigid' else 'none')):
+    if (
+        details.get('parameter_width') != width
+        or type(details.get('parameter_width')) is not int
+        or not isinstance(factor, (int, float))
+        or isinstance(factor, bool)
+        or not 0 < factor <= 1
+        or not isinstance(error, (int, float))
+        or isinstance(error, bool)
+        or not math.isfinite(float(error))
+        or error <= 0
+        or radius.shape != (count,)
+        or radius.dtype != np.dtype('float64')
+        or not np.all(np.isfinite(radius))
+        or np.any(radius <= 0)
+        or details.get('rotation_projection') != ('proper-svd' if mode == 'rigid' else 'none')
+    ):
         raise ValueError('Invalid compressed rigid parameter metadata')
     _parameter_guard(shape, count, width, max_work_bytes)
     pa, pd = c.deserialize_component(_blob(arrays, 'parameter_blob'), max_work_bytes)
@@ -329,19 +386,24 @@ def _decoded_motion(arrays, details, times, shape, count, max_work_bytes):
         raise ValueError('Compressed rigid parameter dimensions differ')
     if pd.get('format') == 'polynomial-runs':
         q = pd.get('q')
-        if (not isinstance(q, (int, float)) or isinstance(q, bool)
-                or not math.isfinite(float(q)) or q <= 0):
+        if (
+            not isinstance(q, (int, float))
+            or isinstance(q, bool)
+            or not math.isfinite(float(q))
+            or q <= 0
+        ):
             raise ValueError('Invalid compressed rigid parameter quantization')
-    curves = temporal.decode(pa, pd, times, np.ones((count, shape[1]), bool),
-                             threads=1, max_work_bytes=max_work_bytes)
+    curves = temporal.decode(
+        pa, pd, times, np.ones((count, shape[1]), bool), threads=1, max_work_bytes=max_work_bytes
+    )
     if not np.all(np.isfinite(curves)):
         raise ValueError('Nonfinite compressed rigid parameters')
     if mode == 'translation':
         return curves, None
     translation = curves[:, :, -D:]
     with np.errstate(over='ignore', invalid='ignore', divide='ignore'):
-        R = curves[:, :, :D * D].reshape(count, shape[1], D, D) / radius[:, None, None, None]
-    if not np.all(np.isfinite(R)) or np.any(np.abs(R) > 2.):
+        R = curves[:, :, : D * D].reshape(count, shape[1], D, D) / radius[:, None, None, None]
+    if not np.all(np.isfinite(R)) or np.any(np.abs(R) > 2.0):
         raise ValueError('Decoded rotation parameters exceed normalized range')
     # Projection is part of the decoder, BEFORE residual construction.  The
     # parameter epsilon is a search heuristic, never a position-error theorem.
@@ -359,10 +421,14 @@ def _decoded_motion(arrays, details, times, shape, count, max_work_bytes):
 
 def _model_predict(arrays, details, times, valid, max_work_bytes):
     shape = details.get('shape')
-    if (details.get('v') != 1 or details.get('model') != _MODEL
-            or not isinstance(shape, list) or len(shape) != 3
-            or any(type(n) is not int or n < 1 for n in shape)
-            or shape[2] not in (2, 3)):
+    if (
+        details.get('v') != 1
+        or details.get('model') != _MODEL
+        or not isinstance(shape, list)
+        or len(shape) != 3
+        or any(type(n) is not int or n < 1 for n in shape)
+        or shape[2] not in (2, 3)
+    ):
         raise ValueError('Invalid rigid group model dimensions')
     if valid.shape != tuple(shape[:2]):
         raise ValueError('Rigid group visibility dimensions differ')
@@ -377,24 +443,34 @@ def _model_predict(arrays, details, times, valid, max_work_bytes):
         raise ValueError('Invalid rigid group model mode')
     count = details.get('groups')
     labels = np.asarray(arrays.get('labels'))
-    if (type(count) is not int or not 1 <= count <= 4 or labels.dtype != np.uint8
-            or labels.shape != (shape[0],) or np.any(labels >= count)):
+    if (
+        type(count) is not int
+        or not 1 <= count <= 4
+        or labels.dtype != np.uint8
+        or labels.shape != (shape[0],)
+        or np.any(labels >= count)
+    ):
         raise ValueError('Invalid rigid group assignments')
     translation, R = _decoded_motion(arrays, details, times, shape, count, max_work_bytes)
-    if (translation.shape != (count, shape[1], shape[2])
-            or translation.dtype not in (np.dtype('float32'), np.dtype('float64'))
-            or not np.all(np.isfinite(translation))):
+    if (
+        translation.shape != (count, shape[1], shape[2])
+        or translation.dtype not in (np.dtype('float32'), np.dtype('float64'))
+        or not np.all(np.isfinite(translation))
+    ):
         raise ValueError('Invalid rigid group translations')
     if mode == 'rigid':
-        if (R.shape != (count, shape[1], shape[2], shape[2])
-                or R.dtype not in (np.dtype('float32'), np.dtype('float64'))
-                or not np.all(np.isfinite(R))):
+        if (
+            R.shape != (count, shape[1], shape[2], shape[2])
+            or R.dtype not in (np.dtype('float32'), np.dtype('float64'))
+            or not np.all(np.isfinite(R))
+        ):
             raise ValueError('Invalid rigid group rotations')
         with threadpool_limits(limits=1):
             product = np.matmul(R.swapaxes(-1, -2).astype(np.float64), R.astype(np.float64))
             determinants = np.linalg.det(R.astype(np.float64))
-        if (np.max(np.abs(product - np.eye(shape[2])), initial=0) > 2e-5
-                or np.any(np.abs(determinants - 1.) > 2e-5)):
+        if np.max(np.abs(product - np.eye(shape[2])), initial=0) > 2e-5 or np.any(
+            np.abs(determinants - 1.0) > 2e-5
+        ):
             raise ValueError('Rigid matrices must be proper rotations')
         with np.errstate(over='ignore', invalid='ignore'):
             predictor = np.einsum('mtab,mb->mta', R[labels].astype(np.float64), seed, optimize=True)
@@ -419,29 +495,60 @@ def _candidate(X, times, valid, epsilon, arrays, details, threads, budget, resid
         predictor = _model_predict(a, d, times, valid, budget)
     except (ValueError, FloatingPointError, OverflowError):
         return None
-    ra, rd = c.encode_residual(X, predictor, times, valid, epsilon, threads=threads,
-                              max_work_bytes=budget, methods=residual_methods)
-    decoded = c.decode_residual(ra, rd, predictor, times, valid, threads=threads, max_work_bytes=budget)
+    ra, rd = c.encode_residual(
+        X,
+        predictor,
+        times,
+        valid,
+        epsilon,
+        threads=threads,
+        max_work_bytes=budget,
+        methods=residual_methods,
+    )
+    decoded = c.decode_residual(
+        ra, rd, predictor, times, valid, threads=threads, max_work_bytes=budget
+    )
     if not _audit(X, decoded, valid, epsilon):
         return None
     a['residual_blob'] = np.frombuffer(c.serialize_component(ra, rd), np.uint8)
-    d.update(active_tracks=rd['active_tracks'], zero_tracks=rd['zero_tracks'], residual_mode=rd['mode'])
+    d.update(
+        active_tracks=rd['active_tracks'], zero_tracks=rd['zero_tracks'], residual_mode=rd['mode']
+    )
     return a, d
 
 
-def encode(X, times, valid, epsilon, method='rigid-groups', *, threads=1,
-           max_work_bytes=256 << 20, block_size=128, group_counts=(1, 2, 4),
-           modes=('translation', 'rigid'), seed_quantization_ratio=1.,
-           residual_methods=('delta', 'grouped-sparse'), order=None, ordering='motion',
-           model_storage='auto', model_factor=.1, **options):
+def encode(
+    X,
+    times,
+    valid,
+    epsilon,
+    method='rigid-groups',
+    *,
+    threads=1,
+    max_work_bytes=256 << 20,
+    block_size=128,
+    group_counts=(1, 2, 4),
+    modes=('translation', 'rigid'),
+    seed_quantization_ratio=1.0,
+    residual_methods=('delta', 'grouped-sparse'),
+    order=None,
+    ordering='motion',
+    model_storage='auto',
+    model_factor=0.1,
+    **options,
+):
     if options:
         raise TypeError('Unknown rigid group options: ' + ','.join(sorted(options)))
     if method not in METHODS:
         raise ValueError('Unknown rigid group method')
     X, times, valid = _checked(X, times, valid, epsilon, threads, max_work_bytes, block_size)
-    group_counts = tuple(dict.fromkeys(group_counts)); modes = tuple(dict.fromkeys(modes))
-    if (not group_counts or len(group_counts) > 4
-            or any(type(k) is not int or not 1 <= k <= 4 for k in group_counts)):
+    group_counts = tuple(dict.fromkeys(group_counts))
+    modes = tuple(dict.fromkeys(modes))
+    if (
+        not group_counts
+        or len(group_counts) > 4
+        or any(type(k) is not int or not 1 <= k <= 4 for k in group_counts)
+    ):
         raise ValueError('Rigid group counts must contain one to four values in [1,4]')
     if not modes or len(modes) > 2 or any(mode not in ('translation', 'rigid') for mode in modes):
         raise ValueError('Rigid group modes must be translation and/or rigid')
@@ -449,43 +556,73 @@ def encode(X, times, valid, epsilon, method='rigid-groups', *, threads=1,
         raise ValueError('Rigid group ordering must be morton, motion or plas')
     if model_storage not in ('auto', 'dense', 'temporal'):
         raise ValueError('Rigid model storage must be auto, dense or temporal')
-    if (not isinstance(model_factor, (int, float)) or isinstance(model_factor, bool)
-            or not math.isfinite(float(model_factor)) or not 0 < model_factor <= 1):
+    if (
+        not isinstance(model_factor, (int, float))
+        or isinstance(model_factor, bool)
+        or not math.isfinite(float(model_factor))
+        or not 0 < model_factor <= 1
+    ):
         raise ValueError('Rigid parameter error factor must be in (0,1]')
     if order is None:
-        order, order_stats = track_order.order(X, times, valid, mode=ordering,
-                                               tile_size=block_size, max_work_bytes=max_work_bytes)
+        order, order_stats = track_order.order(
+            X, times, valid, mode=ordering, tile_size=block_size, max_work_bytes=max_work_bytes
+        )
     else:
         order = np.asarray(order)
-        if (order.dtype.kind not in 'iu' or order.shape != (len(X),)
-                or not np.array_equal(np.sort(order), np.arange(len(X)))):
+        if (
+            order.dtype.kind not in 'iu'
+            or order.shape != (len(X),)
+            or not np.array_equal(np.sort(order), np.arange(len(X)))
+        ):
             raise ValueError('Rigid group order must be a track permutation')
         order_stats = dict(mode='external', tracks=len(X), kept_tracks=len(X), dropped_tracks=0)
     storage_trials = 2 if model_storage == 'auto' else 1
     trial_cap = min(_MAX_MODEL_TRIALS, 1 + (len(group_counts) + 1) * len(modes) * storage_trials)
-    blocks = []; histogram = {}; storage_histogram = {}; grouping_histogram = {}; active = zero = trials = 0
+    blocks = []
+    histogram = {}
+    storage_histogram = {}
+    grouping_histogram = {}
+    active = zero = trials = 0
     with threadpool_limits(limits=1):
         for first in range(0, len(X), block_size):
-            ids = order[first:first + block_size]; source, mask = X[ids], valid[ids]
+            ids = order[first : first + block_size]
+            source, mask = X[ids], valid[ids]
             filled = _filled_positions(source, times, mask)
             reference = int(np.argmax(mask.sum(axis=0)))
             reference_positions = filled[:, reference].astype(X.dtype)
-            sa, sd, seed = c.encode_seeds(reference_positions[:, None],
-                                         np.ones((len(ids), 1), bool), epsilon, seed_quantization_ratio)
+            sa, sd, seed = c.encode_seeds(
+                reference_positions[:, None],
+                np.ones((len(ids), 1), bool),
+                epsilon,
+                seed_quantization_ratio,
+            )
             seed_blob = np.frombuffer(c.serialize_component(sa, sd), np.uint8)
             base = dict(v=1, model=_MODEL, shape=list(source.shape), reference_frame=reference)
             arrays = dict(seed_blob=seed_blob)
-            candidate = _candidate(source, times, mask, epsilon, arrays,
-                                   dict(base, mode='seed', model_storage='dense', grouping='seed'),
-                                   threads, max_work_bytes, residual_methods)
+            candidate = _candidate(
+                source,
+                times,
+                mask,
+                epsilon,
+                arrays,
+                dict(base, mode='seed', model_storage='dense', grouping='seed'),
+                threads,
+                max_work_bytes,
+                residual_methods,
+            )
             if candidate is None:
                 raise ValueError('Could not construct audited rigid seed fallback')
-            a, d = candidate; best = (c.score(a, d), a, d); trials += 1; block_trials = 1
+            a, d = candidate
+            best = (c.score(a, d), a, d)
+            trials += 1
+            block_trials = 1
             features = _descriptors(filled, reference)
             proposals = []
             for requested_count in group_counts:
                 labels, count = _groups(features, mask.any(axis=1), requested_count)
-                proposals.append((labels, count, 'descriptor', dict(requested_groups=requested_count)))
+                proposals.append(
+                    (labels, count, 'descriptor', dict(requested_groups=requested_count))
+                )
             invariant = _distance_groups(source, mask, float(epsilon), features)
             if invariant is not None:
                 labels, count, record = invariant
@@ -506,8 +643,19 @@ def encode(X, times, valid, epsilon, method='rigid-groups', *, threads=1,
                     if model_storage in ('auto', 'dense'):
                         storage_candidates.append((motion, dict(model_storage='dense')))
                     if model_storage in ('auto', 'temporal'):
-                        compressed = _temporal_model(motion, seed, labels, count, source.shape, times,
-                                                      epsilon, mode, threads, max_work_bytes, float(model_factor))
+                        compressed = _temporal_model(
+                            motion,
+                            seed,
+                            labels,
+                            count,
+                            source.shape,
+                            times,
+                            epsilon,
+                            mode,
+                            threads,
+                            max_work_bytes,
+                            float(model_factor),
+                        )
                         if compressed is not None:
                             storage_candidates.append(compressed)
                     for stored_arrays, storage_details in storage_candidates:
@@ -515,13 +663,30 @@ def encode(X, times, valid, epsilon, method='rigid-groups', *, threads=1,
                             break
                         block_trials += 1
                         model_arrays = dict(seed_blob=seed_blob, labels=labels, **stored_arrays)
-                        model_details = dict(base, mode=mode, groups=count, grouping=grouping,
-                                             grouping_details=group_details, **storage_details)
-                        candidate = _candidate(source, times, mask, epsilon, model_arrays, model_details,
-                                               threads, max_work_bytes, residual_methods)
+                        model_details = dict(
+                            base,
+                            mode=mode,
+                            groups=count,
+                            grouping=grouping,
+                            grouping_details=group_details,
+                            **storage_details,
+                        )
+                        candidate = _candidate(
+                            source,
+                            times,
+                            mask,
+                            epsilon,
+                            model_arrays,
+                            model_details,
+                            threads,
+                            max_work_bytes,
+                            residual_methods,
+                        )
                         if candidate is None:
                             continue
-                        a, d = candidate; cost = c.score(a, d); trials += 1
+                        a, d = candidate
+                        cost = c.score(a, d)
+                        trials += 1
                         if cost < best[0]:
                             best = (cost, a, d)
             _, a, d = best
@@ -532,39 +697,69 @@ def encode(X, times, valid, epsilon, method='rigid-groups', *, threads=1,
             storage_histogram[storage_key] = storage_histogram.get(storage_key, 0) + 1
             grouping_key = d.get('grouping', 'seed')
             grouping_histogram[grouping_key] = grouping_histogram.get(grouping_key, 0) + 1
-            active += d['active_tracks']; zero += d['zero_tracks']
-    return c.pack_blocks(blocks, order, X.shape, method, block_size=block_size,
-                         stats=dict(selected=histogram, trials=trials,
-                                    active_tracks=active, zero_tracks=zero, ordering=order_stats,
-                                    selected_storage=storage_histogram, selected_grouping=grouping_histogram,
-                                    max_model_trials_per_block=trial_cap))
+            active += d['active_tracks']
+            zero += d['zero_tracks']
+    return c.pack_blocks(
+        blocks,
+        order,
+        X.shape,
+        method,
+        block_size=block_size,
+        stats=dict(
+            selected=histogram,
+            trials=trials,
+            active_tracks=active,
+            zero_tracks=zero,
+            ordering=order_stats,
+            selected_storage=storage_histogram,
+            selected_grouping=grouping_histogram,
+            max_model_trials_per_block=trial_cap,
+        ),
+    )
 
 
 def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20):
     if details.get('method') not in METHODS:
         raise ValueError('Unknown rigid group stream')
     shape = details.get('shape')
-    if (not isinstance(shape, list) or len(shape) != 3
-            or any(type(n) is not int or n < 1 for n in shape)
-            or shape[2] not in (2, 3) or shape[1] > 4096):
+    if (
+        not isinstance(shape, list)
+        or len(shape) != 3
+        or any(type(n) is not int or n < 1 for n in shape)
+        or shape[2] not in (2, 3)
+        or shape[1] > 4096
+    ):
         raise ValueError('Invalid rigid group packet dimensions')
     required = c.guard(shape, max_work_bytes, multiplier=208)
     block_size = details.get('block_size')
     if type(block_size) is not int or not 1 <= block_size <= 256:
         raise ValueError('Invalid rigid group block size')
-    if (required + ((shape[0] + block_size - 1) // block_size) * 32768
-            + _pair_workspace(min(shape[0], block_size), shape[2]) > max_work_bytes):
+    if (
+        required
+        + ((shape[0] + block_size - 1) // block_size) * 32768
+        + _pair_workspace(min(shape[0], block_size), shape[2])
+        > max_work_bytes
+    ):
         raise MemoryError('Rigid group packet headers/copies exceed workspace budget')
-    times = np.asarray(times, np.float64); valid = np.asarray(valid)
-    if (type(threads) is not int or not 1 <= threads <= 8 or valid.dtype != bool
-            or valid.shape != tuple(shape[:2]) or times.shape != (shape[1],)
-            or not np.all(np.isfinite(times)) or np.any(times[1:] <= times[:-1])):
+    times = np.asarray(times, np.float64)
+    valid = np.asarray(valid)
+    if (
+        type(threads) is not int
+        or not 1 <= threads <= 8
+        or valid.dtype != bool
+        or valid.shape != tuple(shape[:2])
+        or times.shape != (shape[1],)
+        or not np.all(np.isfinite(times))
+        or np.any(times[1:] <= times[:-1])
+    ):
         raise ValueError('Invalid rigid group decode input')
     order, blocks = c.unpack_blocks(arrays, details, max_work_bytes)
     result = np.full(tuple(shape), np.nan, np.float64)
     with threadpool_limits(limits=1):
         for index, blob in enumerate(blocks):
-            first = index * block_size; ids = order[first:first + block_size]; mask = valid[ids]
+            first = index * block_size
+            ids = order[first : first + block_size]
+            mask = valid[ids]
             a, d = c.deserialize_component(blob, max_work_bytes)
             if d.get('shape') != [len(ids), shape[1], shape[2]]:
                 raise ValueError('Rigid group tile dimensions differ')
@@ -572,6 +767,7 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
             ra, rd = c.deserialize_component(_blob(a, 'residual_blob'), max_work_bytes)
             if rd.get('shape') != d['shape']:
                 raise ValueError('Rigid group residual dimensions differ')
-            result[ids] = c.decode_residual(ra, rd, predictor, times, mask,
-                                           threads=threads, max_work_bytes=max_work_bytes)
+            result[ids] = c.decode_residual(
+                ra, rd, predictor, times, mask, threads=threads, max_work_bytes=max_work_bytes
+            )
     return result

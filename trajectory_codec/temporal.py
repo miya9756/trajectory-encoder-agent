@@ -9,6 +9,7 @@ The guarantee is Euclidean position error at original sample times, after
 casting the decoder output to the source dtype.  No geometric reparameterizing
 or bridging of visibility gaps is performed.
 """
+
 from __future__ import annotations
 
 import math
@@ -53,8 +54,8 @@ def _validate_finite_tiles(X, valid):
     # validate its finite-coordinate contract.
     for track in range(0, X.shape[0], 64):
         for frame in range(0, X.shape[1], 256):
-            block = X[track:track + 64, frame:frame + 256]
-            mask = valid[track:track + 64, frame:frame + 256]
+            block = X[track : track + 64, frame : frame + 256]
+            mask = valid[track : track + 64, frame : frame + 256]
             if not np.all(np.isfinite(block[mask])):
                 raise ValueError("valid positions must be finite")
 
@@ -74,8 +75,11 @@ def _threads(threads):
         raise ValueError("threads must be an integer in [1, 8]")
     if kernels.NUMBA_AVAILABLE:
         import numba
+
         if threads > numba.config.NUMBA_NUM_THREADS:
-            raise ValueError(f"threads exceeds Numba's configured maximum {numba.config.NUMBA_NUM_THREADS}")
+            raise ValueError(
+                f"threads exceeds Numba's configured maximum {numba.config.NUMBA_NUM_THREADS}"
+            )
         numba.set_num_threads(int(threads))
     elif threads != 1:
         raise ValueError("multiple threads require Numba")
@@ -83,14 +87,30 @@ def _threads(threads):
 
 def _raw_fallback(X, valid, reason):
     return {"raw_coordinates": np.ascontiguousarray(X[valid])}, {
-        "v": 1, "shape": list(X.shape), "format": "raw-fallback", "reason": reason,
+        "v": 1,
+        "shape": list(X.shape),
+        "format": "raw-fallback",
+        "reason": reason,
     }
 
 
-def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
-           threads=1, chunk_tracks=4096, quantization_ratio=0.5,
-           max_work_bytes=256 * 1024**2, max_candidate_evaluations=20_000_000,
-           max_sample_evaluations=1_000_000_000, max_run_samples=4096, **options):
+def encode(
+    X,
+    times,
+    valid,
+    epsilon,
+    method="dp-mixed",
+    *,
+    max_span=64,
+    threads=1,
+    chunk_tracks=4096,
+    quantization_ratio=0.5,
+    max_work_bytes=256 * 1024**2,
+    max_candidate_evaluations=20_000_000,
+    max_sample_evaluations=1_000_000_000,
+    max_run_samples=4096,
+    **options,
+):
     """Encode independent valid runs using quantized polynomial spans.
 
     The candidate family includes every interval up to ``max_span`` steps,
@@ -123,7 +143,9 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
     if any(not isinstance(v, (int, np.integer)) or v <= 0 for v in limits):
         raise ValueError("resource limits must be positive integers")
     if frames > max_run_samples:
-        raise ValueError("frame count exceeds max_run_samples; use temporal blocks with an explicit boundary policy")
+        raise ValueError(
+            "frame count exceeds max_run_samples; use temporal blocks with an explicit boundary policy"
+        )
     if frames <= 64:
         candidates = frames * max(0, frames - 1) // 2
         samples = frames * max(0, frames - 1) * (frames + 1) // 6 + candidates
@@ -133,7 +155,9 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
         candidates = frames * (steps + long_steps + 1)
         samples = frames * steps * (steps + 1) // 2 + 3 * frames * frames
     if tracks * candidates > max_candidate_evaluations or tracks * samples > max_sample_evaluations:
-        raise ValueError("candidate/sample work exceeds resource limits; use fewer tracks per outer batch")
+        raise ValueError(
+            "candidate/sample work exceeds resource limits; use fewer tracks per outer batch"
+        )
     # int64 temporary controls dominate output storage even when serialized as
     # int32.  The extra copy covers concatenation/casting and input-mask gathers.
     output_bound = tracks * (frames * (5 + 3 * dimensions * 8 + 16) + dimensions * 8) + 16
@@ -141,7 +165,9 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
     thread_workspace = threads * frames * (40 * dimensions + 64)
     remaining = int(max_work_bytes) - 2 * output_bound - thread_workspace - 1024**2
     if remaining < per_track_bytes and tracks:
-        raise ValueError("temporal array workspace exceeds max_work_bytes; use fewer tracks per outer batch")
+        raise ValueError(
+            "temporal array workspace exceeds max_work_bytes; use fewer tracks per outer batch"
+        )
     chunk_tracks = min(int(chunk_tracks), max(1, remaining // per_track_bytes))
     _validate_finite_tiles(X, valid)
     q = float(epsilon) * float(quantization_ratio) / math.sqrt(dimensions)
@@ -154,8 +180,8 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
         origin = np.zeros(dimensions, np.float64)
     maximum = 0.0
     for start in range(0, tracks, chunk_tracks):
-        block = X[start:start + chunk_tracks]
-        mask = valid[start:start + chunk_tracks]
+        block = X[start : start + chunk_tracks]
+        mask = valid[start : start + chunk_tracks]
         with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
             scaled = (block[mask].astype(np.float64) - origin) / q
         if not np.all(np.isfinite(scaled)):
@@ -175,8 +201,8 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
     total_segments = 0
     total_controls = 0
     for start in range(0, tracks, chunk_tracks):
-        block = np.ascontiguousarray(X[start:start + chunk_tracks], dtype=np.float64)
-        mask = np.ascontiguousarray(valid[start:start + chunk_tracks])
+        block = np.ascontiguousarray(X[start : start + chunk_tracks], dtype=np.float64)
+        mask = np.ascontiguousarray(valid[start : start + chunk_tracks])
         clean = np.where(mask[..., None], block, origin)
         with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
             endpoints = np.rint((clean - origin) / q).astype(np.int64)
@@ -185,8 +211,19 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
         if np.any(errors[mask] > epsilon) or not np.all(np.isfinite(errors[mask])):
             return _raw_fallback(X, valid, "canonical-endpoint-rounding-exceeds-budget")
         result = kernels.encode_chunk(
-            block, times, mask, endpoints, origin, q, qmax, X.dtype == np.float32,
-            float(epsilon), METHODS[method], int(max_span), integer_dtype.itemsize)
+            block,
+            times,
+            mask,
+            endpoints,
+            origin,
+            q,
+            qmax,
+            X.dtype == np.float32,
+            float(epsilon),
+            METHODS[method],
+            int(max_span),
+            integer_dtype.itemsize,
+        )
         (ends, degrees, controls, rs, rc, nr, ns, nc, failures) = result
         if np.any(failures):
             return _raw_fallback(X, valid, "no-admissible-quantized-partition")
@@ -201,16 +238,27 @@ def encode(X, times, valid, epsilon, method="dp-mixed", *, max_span=64,
     arrays = {
         "ends": np.concatenate(output_ends) if output_ends else np.empty(0, np.int32),
         "degrees": np.concatenate(output_degrees) if output_degrees else np.empty(0, np.uint8),
-        "controls": (np.concatenate(output_controls).astype(integer_dtype)
-                     if output_controls else np.empty((0, dimensions), integer_dtype)),
+        "controls": (
+            np.concatenate(output_controls).astype(integer_dtype)
+            if output_controls
+            else np.empty((0, dimensions), integer_dtype)
+        ),
         "run_segments": np.concatenate(run_segments),
         "run_controls": np.concatenate(run_controls),
     }
     details = {
-        "v": 1, "shape": [tracks, frames, dimensions], "q": q,
-        "origin": origin.tolist(), "method": method, "max_span": int(max_span),
-        "format": "polynomial-runs", "objective": "span-count" if method == "dp-count" else
-        "pre-entropy-bytes" if method.startswith("dp-") else "greedy-or-split",
+        "v": 1,
+        "shape": [tracks, frames, dimensions],
+        "q": q,
+        "origin": origin.tolist(),
+        "method": method,
+        "max_span": int(max_span),
+        "format": "polynomial-runs",
+        "objective": "span-count"
+        if method == "dp-count"
+        else "pre-entropy-bytes"
+        if method.startswith("dp-")
+        else "greedy-or-split",
     }
     return arrays, details
 
@@ -219,9 +267,12 @@ def _decode_validate(arrays, details, times, valid):
     if details.get("v") != 1:
         raise ValueError("unsupported temporal format version")
     shape = details.get("shape")
-    if (not isinstance(shape, (list, tuple)) or len(shape) != 3 or
-            any(not isinstance(v, (int, np.integer)) or v < 0 for v in shape) or
-            not 1 <= shape[2] <= 16):
+    if (
+        not isinstance(shape, (list, tuple))
+        or len(shape) != 3
+        or any(not isinstance(v, (int, np.integer)) or v < 0 for v in shape)
+        or not 1 <= shape[2] <= 16
+    ):
         raise ValueError("invalid temporal dimensions")
     shape = tuple(shape)
     times = np.asarray(times, dtype=np.float64)
@@ -240,6 +291,7 @@ def decode(arrays, details, times, valid, *, max_work_bytes=256 * 1024**2, threa
     """
     if 'storage_layout' in details:
         from . import temporal_layout
+
         arrays, details = temporal_layout.restore(arrays, details, valid, max_work_bytes)
     shape, times, valid = _decode_validate(arrays, details, times, valid)
     _threads(threads)
@@ -248,10 +300,15 @@ def decode(arrays, details, times, valid, *, max_work_bytes=256 * 1024**2, threa
     result_bytes = math.prod(shape) * 8
     mask_workspace = math.prod(shape[:2]) * 80 + shape[0] * 16
     if 2 * result_bytes + mask_workspace + 1024**2 > max_work_bytes:
-        raise ValueError("temporal decode array workspace exceeds max_work_bytes; decode smaller outer batches")
+        raise ValueError(
+            "temporal decode array workspace exceeds max_work_bytes; decode smaller outer batches"
+        )
     if details.get("format") == "raw-fallback":
         coordinates = np.asarray(arrays.get("raw_coordinates"))
-        if coordinates.shape != (int(np.count_nonzero(valid)), shape[2]) or coordinates.dtype.kind != "f":
+        if (
+            coordinates.shape != (int(np.count_nonzero(valid)), shape[2])
+            or coordinates.dtype.kind != "f"
+        ):
             raise ValueError("invalid raw fallback payload")
         if not np.all(np.isfinite(coordinates)):
             raise ValueError("nonfinite raw fallback coordinates")
@@ -270,25 +327,55 @@ def decode(arrays, details, times, valid, *, max_work_bytes=256 * 1024**2, threa
     if any(name not in arrays for name in names):
         raise ValueError("missing temporal payload array")
     ends, degrees, controls, rs, rc = (np.asarray(arrays[name]) for name in names)
-    if (ends.ndim != 1 or ends.dtype != np.dtype("int32") or
-            degrees.shape != ends.shape or degrees.dtype != np.dtype("uint8") or
-            np.any(degrees > 3)):
+    if (
+        ends.ndim != 1
+        or ends.dtype != np.dtype("int32")
+        or degrees.shape != ends.shape
+        or degrees.dtype != np.dtype("uint8")
+        or np.any(degrees > 3)
+    ):
         raise ValueError("invalid temporal segment array")
-    if controls.ndim != 2 or controls.shape[1] != shape[2] or controls.dtype not in (np.dtype("int32"), np.dtype("int64")):
+    if (
+        controls.ndim != 2
+        or controls.shape[1] != shape[2]
+        or controls.dtype not in (np.dtype("int32"), np.dtype("int64"))
+    ):
         raise ValueError("invalid temporal controls")
     track, starts, stops = _runs(valid)
     runs = len(track)
-    if (rs.shape != (runs + 1,) or rc.shape != (runs + 1,) or
-            rs.dtype != np.dtype("int64") or rc.dtype != np.dtype("int64") or
-            rs[0] != 0 or rc[0] != 0 or rs[-1] != len(ends) or rc[-1] != len(controls) or
-            np.any(rs < 0) or np.any(rs > len(ends)) or
-            np.any(rc < 0) or np.any(rc > len(controls)) or
-            np.any(np.diff(rs) < 0) or np.any(np.diff(rc) < 1)):
+    if (
+        rs.shape != (runs + 1,)
+        or rc.shape != (runs + 1,)
+        or rs.dtype != np.dtype("int64")
+        or rc.dtype != np.dtype("int64")
+        or rs[0] != 0
+        or rc[0] != 0
+        or rs[-1] != len(ends)
+        or rc[-1] != len(controls)
+        or np.any(rs < 0)
+        or np.any(rs > len(ends))
+        or np.any(rc < 0)
+        or np.any(rc > len(controls))
+        or np.any(np.diff(rs) < 0)
+        or np.any(np.diff(rc) < 1)
+    ):
         raise ValueError("invalid temporal run offsets")
     if np.any(kernels.valid_run_arrays(ends, degrees, rs, rc, starts, stops)):
         raise ValueError("temporal segment/control records do not partition valid runs")
-    result = kernels.decode_runs(ends, degrees, controls.astype(np.int64, copy=False), rs, rc,
-                                 track, starts, stops, times, origin, float(q), *shape)
+    result = kernels.decode_runs(
+        ends,
+        degrees,
+        controls.astype(np.int64, copy=False),
+        rs,
+        rc,
+        track,
+        starts,
+        stops,
+        times,
+        origin,
+        float(q),
+        *shape,
+    )
     if not np.all(np.isfinite(result[valid])):
         raise ValueError("nonfinite reconstructed temporal coordinates")
     return result

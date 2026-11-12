@@ -17,6 +17,7 @@ https://doi.org/10.1109/IPDPS64566.2025.00083; author revision
 36f5aaef42744ed78b4d1525b03a7fb2168b363c). They do not copy PFPL code or
 implement its quantizer, unsigned-difference stage or zero-elimination coder.
 """
+
 from __future__ import annotations
 
 import math
@@ -24,8 +25,7 @@ import math
 import numpy as np
 
 _KEY = "storage_layout"
-_NAMES = ("absolute-shuffle", "delta", "delta-shuffle",
-          "spatial-delta", "spatial-delta-shuffle")
+_NAMES = ("absolute-shuffle", "delta", "delta-shuffle", "spatial-delta", "spatial-delta-shuffle")
 _I32 = np.iinfo(np.int32)
 _I64 = np.iinfo(np.int64)
 _DTYPES = {"<i4": np.dtype("<i4"), "<i8": np.dtype("<i8")}
@@ -42,25 +42,43 @@ def _base(details, valid):
     if not isinstance(details, dict) or type(details.get("v")) is not int or details["v"] != 1:
         raise ValueError("unsupported temporal layout payload version")
     shape = details.get("shape")
-    if (not isinstance(shape, (list, tuple)) or len(shape) != 3
-            or any(not _integer(n) or n < 0 for n in shape)
-            or not 1 <= shape[2] <= 16 or shape[1] > _I32.max):
+    if (
+        not isinstance(shape, (list, tuple))
+        or len(shape) != 3
+        or any(not _integer(n) or n < 0 for n in shape)
+        or not 1 <= shape[2] <= 16
+        or shape[1] > _I32.max
+    ):
         raise ValueError("invalid temporal layout dimensions")
-    if (not isinstance(valid, np.ndarray) or valid.dtype != np.bool_
-            or valid.shape != tuple(shape[:2])):
+    if (
+        not isinstance(valid, np.ndarray)
+        or valid.dtype != np.bool_
+        or valid.shape != tuple(shape[:2])
+    ):
         raise ValueError("invalid temporal layout visibility mask")
     if details.get("format") not in ("polynomial-runs", "raw-fallback"):
         raise ValueError("unknown temporal layout payload format")
     if details["format"] == "polynomial-runs":
         q = details.get("q")
-        if (not isinstance(q, (int, float)) or isinstance(q, bool)
-                or q <= 0 or q > np.finfo(np.float64).max or not math.isfinite(q)):
+        if (
+            not isinstance(q, (int, float))
+            or isinstance(q, bool)
+            or q <= 0
+            or q > np.finfo(np.float64).max
+            or not math.isfinite(q)
+        ):
             raise ValueError("invalid temporal layout quantization step")
         origin = details.get("origin")
-        if (not isinstance(origin, (list, tuple, np.ndarray)) or len(origin) != shape[2]
-                or any(not isinstance(v, (int, float, np.integer, np.floating))
-                       or abs(v) > np.finfo(np.float64).max or not np.isfinite(v)
-                       for v in origin)):
+        if (
+            not isinstance(origin, (list, tuple, np.ndarray))
+            or len(origin) != shape[2]
+            or any(
+                not isinstance(v, (int, float, np.integer, np.floating))
+                or abs(v) > np.finfo(np.float64).max
+                or not np.isfinite(v)
+                for v in origin
+            )
+        ):
             raise ValueError("invalid temporal layout coordinate origin")
     return tuple(int(n) for n in shape)
 
@@ -105,12 +123,24 @@ def _partition(arrays, shape, valid, control_rows, spans=False):
     degrees = _array(arrays, "degrees")
     rs = _array(arrays, "run_segments")
     rc = _array(arrays, "run_controls")
-    if (ends.ndim != 1 or ends.dtype != np.dtype("int32")
-            or degrees.shape != ends.shape or degrees.dtype != np.dtype("uint8")):
+    if (
+        ends.ndim != 1
+        or ends.dtype != np.dtype("int32")
+        or degrees.shape != ends.shape
+        or degrees.dtype != np.dtype("uint8")
+    ):
         raise ValueError("invalid temporal layout segment arrays")
-    if (rs.ndim != 1 or not len(rs) or rc.shape != rs.shape
-            or rs.dtype != np.dtype("int64") or rc.dtype != np.dtype("int64")
-            or rs[0] != 0 or rc[0] != 0 or rs[-1] != len(ends) or rc[-1] != control_rows):
+    if (
+        rs.ndim != 1
+        or not len(rs)
+        or rc.shape != rs.shape
+        or rs.dtype != np.dtype("int64")
+        or rc.dtype != np.dtype("int64")
+        or rs[0] != 0
+        or rc[0] != 0
+        or rs[-1] != len(ends)
+        or rc[-1] != control_rows
+    ):
         raise ValueError("invalid temporal layout run offsets")
     # Python integer comparisons avoid np.diff wrapping on malicious offsets.
     previous_s = previous_c = 0
@@ -146,12 +176,14 @@ def _raw(arrays, details, valid, shape, max_work_bytes):
     if _KEY in details:
         raise ValueError("raw temporal fallback cannot have a storage layout")
     a = _array(arrays, "raw_coordinates")
-    if (a.dtype not in (np.dtype("float32"), np.dtype("float64"))
-            or a.shape != (int(np.count_nonzero(valid)), shape[2])):
+    if a.dtype not in (np.dtype("float32"), np.dtype("float64")) or a.shape != (
+        int(np.count_nonzero(valid)),
+        shape[2],
+    ):
         raise ValueError("invalid raw temporal fallback coordinates")
     _budget(max_work_bytes, shape, 0, 0)
     for lo in range(0, len(a), _BLOCK):
-        if not np.all(np.isfinite(a[lo:lo + _BLOCK])):
+        if not np.all(np.isfinite(a[lo : lo + _BLOCK])):
             raise ValueError("nonfinite raw temporal fallback coordinates")
 
 
@@ -166,8 +198,11 @@ def _ordinary(arrays, details, valid, max_work_bytes):
         raise ValueError("temporal layout candidates require ordinary controls")
     c = _array(arrays, "controls")
     e = _array(arrays, "ends")
-    if (c.ndim != 2 or c.shape[1] != shape[2]
-            or c.dtype not in (np.dtype("int32"), np.dtype("int64"))):
+    if (
+        c.ndim != 2
+        or c.shape[1] != shape[2]
+        or c.dtype not in (np.dtype("int32"), np.dtype("int64"))
+    ):
         raise ValueError("invalid ordinary temporal layout controls")
     _budget(max_work_bytes, shape, len(c), e.size)
     _partition(arrays, shape, valid, len(c))
@@ -180,9 +215,13 @@ def _shuffle(controls):
 
 
 def _descriptor(name, original, stored):
-    return dict(v=1, name=name, controls_dtype=original.dtype.newbyteorder("<").str,
-                stored_dtype=stored.dtype.newbyteorder("<").str,
-                controls_shape=list(original.shape))
+    return dict(
+        v=1,
+        name=name,
+        controls_dtype=original.dtype.newbyteorder("<").str,
+        stored_dtype=stored.dtype.newbyteorder("<").str,
+        controls_shape=list(original.shape),
+    )
 
 
 def _difference_controls(controls, offsets):
@@ -192,7 +231,7 @@ def _difference_controls(controls, offsets):
         for start in range(lo + 1, hi, _BLOCK):
             stop = min(hi, start + _BLOCK)
             current = controls[start:stop].astype(np.int64, copy=False)
-            previous = controls[start - 1:stop - 1].astype(np.int64, copy=False)
+            previous = controls[start - 1 : stop - 1].astype(np.int64, copy=False)
             diff = np.subtract(current, previous, dtype=np.int64)
             # Signed subtraction overflow: operands have opposite signs and
             # the modular result has a different sign from the minuend.
@@ -218,19 +257,22 @@ def _spatial_difference(controls, offsets):
     return result
 
 
-
 def _bitplane_size(values, dtype):
     """Full blocks need no padding; only the final <=7 values are padded."""
     return ((values + 7) // 8) * dtype.itemsize * 8
 
 
 def _bitplane_descriptor(name, original, stored):
-    return dict(v=2, name=name,
-                controls_dtype=original.dtype.newbyteorder("<").str,
-                stored_dtype=stored.dtype.newbyteorder("<").str,
-                controls_shape=list(original.shape),
-                block_values=_BITPLANE_BLOCK_VALUES, bitorder="little",
-                padding="zero-to-eight-values")
+    return dict(
+        v=2,
+        name=name,
+        controls_dtype=original.dtype.newbyteorder("<").str,
+        stored_dtype=stored.dtype.newbyteorder("<").str,
+        controls_shape=list(original.shape),
+        block_values=_BITPLANE_BLOCK_VALUES,
+        bitorder="little",
+        padding="zero-to-eight-values",
+    )
 
 
 def _bitplanes(controls):
@@ -247,13 +289,14 @@ def _bitplanes(controls):
     result = np.empty(_bitplane_size(flat.size, dtype), np.uint8)
     at = 0
     for first in range(0, flat.size, _BITPLANE_BLOCK_VALUES):
-        block = flat[first:first + _BITPLANE_BLOCK_VALUES]
+        block = flat[first : first + _BITPLANE_BLOCK_VALUES]
         # Right-shifting signed negatives provides the all-ones sign mask.
         words = (block.view(unsigned) << 1) ^ (block >> (width - 1)).view(unsigned)
-        bits = np.unpackbits(words.view(np.uint8).reshape(-1, dtype.itemsize),
-                             axis=1, bitorder="little")
+        bits = np.unpackbits(
+            words.view(np.uint8).reshape(-1, dtype.itemsize), axis=1, bitorder="little"
+        )
         packed = np.packbits(bits.T, axis=1, bitorder="little").reshape(-1)
-        result[at:at + packed.size] = packed
+        result[at : at + packed.size] = packed
         at += packed.size
     return result
 
@@ -270,7 +313,7 @@ def _unbitplanes(stored, cshape, dtype):
     for first in range(0, count, _BITPLANE_BLOCK_VALUES):
         length = min(_BITPLANE_BLOCK_VALUES, count - first)
         plane_bytes = (length + 7) // 8
-        block = stored[at:at + width * plane_bytes].reshape(width, plane_bytes)
+        block = stored[at : at + width * plane_bytes].reshape(width, plane_bytes)
         remainder = length % 8
         if remainder and np.any(block[:, -1] & np.uint8(255 ^ ((1 << remainder) - 1))):
             raise ValueError("nonzero bit-plane temporal tail padding")
@@ -280,7 +323,7 @@ def _unbitplanes(stored, cshape, dtype):
         # Unsigned modular arithmetic implements -(words & 1) without signed
         # overflow, including the full-width odd UINT64_MAX word.
         sign = np.zeros_like(words) - (words & 1)
-        result[first:first + length] = ((words >> 1) ^ sign).view(dtype)
+        result[first : first + length] = ((words >> 1) ^ sign).view(dtype)
         at += width * plane_bytes
     return result.reshape(cshape)
 
@@ -289,14 +332,13 @@ def _check_cumsum(increments, summed):
     """Reject signed prefix overflow before any wrapped value is used."""
     for start in range(1, len(increments), _BLOCK):
         stop = min(len(increments), start + _BLOCK)
-        previous, current = summed[start - 1:stop - 1], summed[start:stop]
+        previous, current = summed[start - 1 : stop - 1], summed[start:stop]
         values = increments[start:stop].astype(np.int64, copy=False)
         if np.any(((previous ^ current) & (values ^ current)) < 0):
             raise ValueError("temporal delta cumulative sum overflows int64")
 
 
-def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20,
-                      include_bitplanes=False):
+def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20, include_bitplanes=False):
     """Yield validated, reversible alternatives in deterministic tie order.
 
     The original payload is returned unchanged first, so callers can retain
@@ -315,37 +357,62 @@ def layout_candidates(arrays, details, valid, *, max_work_bytes=256 << 20,
         return
     controls = arrays["controls"]
     shuffled = dict(arrays, controls=_shuffle(controls))
-    yield "absolute-shuffle", shuffled, dict(details, **{
-        _KEY: _descriptor("absolute-shuffle", controls, controls)})
+    yield (
+        "absolute-shuffle",
+        shuffled,
+        dict(details, **{_KEY: _descriptor("absolute-shuffle", controls, controls)}),
+    )
     delta = _difference_controls(controls, arrays["run_controls"])
     if delta is None:
         if include_bitplanes:
-            yield "zigzag-bitplanes", dict(arrays, controls=_bitplanes(controls)), dict(details, **{
-                _KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)})
+            yield (
+                "zigzag-bitplanes",
+                dict(arrays, controls=_bitplanes(controls)),
+                dict(
+                    details, **{_KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)}
+                ),
+            )
         return
     spans = arrays["ends"].copy()
     for r, (start, _) in enumerate(_runs(valid)):
         lo, hi = int(arrays["run_segments"][r]), int(arrays["run_segments"][r + 1])
         if hi > lo:
             spans[lo] = int(arrays["ends"][lo]) - start
-            spans[lo + 1:hi] = np.diff(arrays["ends"][lo:hi])
+            spans[lo + 1 : hi] = np.diff(arrays["ends"][lo:hi])
     difference = dict(arrays, controls=delta, ends=spans)
     yield "delta", difference, dict(details, **{_KEY: _descriptor("delta", controls, delta)})
-    yield "delta-shuffle", dict(difference, controls=_shuffle(delta)), dict(details, **{
-        _KEY: _descriptor("delta-shuffle", controls, delta)})
+    yield (
+        "delta-shuffle",
+        dict(difference, controls=_shuffle(delta)),
+        dict(details, **{_KEY: _descriptor("delta-shuffle", controls, delta)}),
+    )
     if details.get("track_ordered") is True:
         spatial = _spatial_difference(delta, arrays["run_controls"])
         if spatial is not None:
             spatial_arrays = dict(difference, controls=spatial)
-            yield "spatial-delta", spatial_arrays, dict(details, **{
-                _KEY: _descriptor("spatial-delta", controls, spatial)})
-            yield "spatial-delta-shuffle", dict(spatial_arrays, controls=_shuffle(spatial)), dict(details, **{
-                _KEY: _descriptor("spatial-delta-shuffle", controls, spatial)})
+            yield (
+                "spatial-delta",
+                spatial_arrays,
+                dict(details, **{_KEY: _descriptor("spatial-delta", controls, spatial)}),
+            )
+            yield (
+                "spatial-delta-shuffle",
+                dict(spatial_arrays, controls=_shuffle(spatial)),
+                dict(details, **{_KEY: _descriptor("spatial-delta-shuffle", controls, spatial)}),
+            )
     if include_bitplanes:
-        yield "zigzag-bitplanes", dict(arrays, controls=_bitplanes(controls)), dict(details, **{
-            _KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)})
-        yield "delta-zigzag-bitplanes", dict(difference, controls=_bitplanes(delta)), dict(details, **{
-            _KEY: _bitplane_descriptor("delta-zigzag-bitplanes", controls, delta)})
+        yield (
+            "zigzag-bitplanes",
+            dict(arrays, controls=_bitplanes(controls)),
+            dict(details, **{_KEY: _bitplane_descriptor("zigzag-bitplanes", controls, controls)}),
+        )
+        yield (
+            "delta-zigzag-bitplanes",
+            dict(difference, controls=_bitplanes(delta)),
+            dict(
+                details, **{_KEY: _bitplane_descriptor("delta-zigzag-bitplanes", controls, delta)}
+            ),
+        )
 
 
 def restore(arrays, details, valid, max_work_bytes=256 << 20):
@@ -368,19 +435,32 @@ def restore(arrays, details, valid, max_work_bytes=256 << 20):
     bitplanes = isinstance(spec, dict) and spec.get("name") in _BITPLANE_NAMES
     if bitplanes:
         keys |= {"block_values", "bitorder", "padding"}
-    if (not isinstance(spec, dict) or set(spec) != keys or type(spec["v"]) is not int
-            or spec["v"] != (2 if bitplanes else 1)
-            or spec["name"] not in (_BITPLANE_NAMES if bitplanes else _NAMES)
-            or not isinstance(spec["controls_dtype"], str) or spec["controls_dtype"] not in _DTYPES
-            or not isinstance(spec["stored_dtype"], str) or spec["stored_dtype"] not in _DTYPES):
+    if (
+        not isinstance(spec, dict)
+        or set(spec) != keys
+        or type(spec["v"]) is not int
+        or spec["v"] != (2 if bitplanes else 1)
+        or spec["name"] not in (_BITPLANE_NAMES if bitplanes else _NAMES)
+        or not isinstance(spec["controls_dtype"], str)
+        or spec["controls_dtype"] not in _DTYPES
+        or not isinstance(spec["stored_dtype"], str)
+        or spec["stored_dtype"] not in _DTYPES
+    ):
         raise ValueError("invalid temporal storage layout descriptor")
-    if bitplanes and (type(spec["block_values"]) is not int
-            or spec["block_values"] != _BITPLANE_BLOCK_VALUES
-            or spec["bitorder"] != "little" or spec["padding"] != "zero-to-eight-values"):
+    if bitplanes and (
+        type(spec["block_values"]) is not int
+        or spec["block_values"] != _BITPLANE_BLOCK_VALUES
+        or spec["bitorder"] != "little"
+        or spec["padding"] != "zero-to-eight-values"
+    ):
         raise ValueError("invalid bit-plane temporal packing descriptor")
     cshape = spec["controls_shape"]
-    if (not isinstance(cshape, (list, tuple)) or len(cshape) != 2
-            or any(not _integer(v) or v < 0 for v in cshape) or cshape[1] != shape[2]):
+    if (
+        not isinstance(cshape, (list, tuple))
+        or len(cshape) != 2
+        or any(not _integer(v) or v < 0 for v in cshape)
+        or cshape[1] != shape[2]
+    ):
         raise ValueError("invalid temporal storage layout control dimensions")
     cshape = tuple(int(v) for v in cshape)
     original_dtype = _DTYPES[spec["controls_dtype"]]
@@ -396,7 +476,11 @@ def restore(arrays, details, valid, max_work_bytes=256 << 20):
     ends = _array(arrays, "ends")
     _budget(max_work_bytes, shape, cshape[0], ends.size)
     if bitplanes:
-        if stored.dtype != np.uint8 or stored.ndim != 1 or stored.size != _bitplane_size(math.prod(cshape), stored_dtype):
+        if (
+            stored.dtype != np.uint8
+            or stored.ndim != 1
+            or stored.size != _bitplane_size(math.prod(cshape), stored_dtype)
+        ):
             raise ValueError("invalid bit-plane temporal control bytes")
     elif name.endswith("shuffle"):
         if stored.dtype != np.uint8 or stored.shape != (stored_dtype.itemsize, math.prod(cshape)):

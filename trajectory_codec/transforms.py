@@ -4,6 +4,7 @@ Every reconstruction parameter is in the returned arrays.  The original visibili
 mask and exact timestamps belong to the common container.  Guarantees here concern
 positions at original sample times, not motion between samples.
 """
+
 from __future__ import annotations
 
 import importlib
@@ -24,7 +25,9 @@ def _budget(max_work_bytes):
 
 def _guard(required, limit, operation):
     if required > limit:
-        raise MemoryError(f'{operation} estimated scratch/output workspace {required} bytes exceeds max_work_bytes={limit}; stream smaller track chunks or reduce block_size')
+        raise MemoryError(
+            f'{operation} estimated scratch/output workspace {required} bytes exceeds max_work_bytes={limit}; stream smaller track chunks or reduce block_size'
+        )
 
 
 def _runs(valid):
@@ -56,7 +59,9 @@ def _checked_inputs(X, times, valid, epsilon):
 
 def _ok(source, decoded, dtype, epsilon, valid=None):
     with np.errstate(over='ignore', invalid='ignore'):
-        difference = np.asarray(decoded).astype(dtype).astype(np.float64) - np.asarray(source, dtype=np.float64)
+        difference = np.asarray(decoded).astype(dtype).astype(np.float64) - np.asarray(
+            source, dtype=np.float64
+        )
         if valid is not None:
             difference = difference[valid]
         # hypot avoids overflow on large coordinates and small residuals.
@@ -78,7 +83,9 @@ def _common_details(X, method):
     return {"method": method, "shape": list(X.shape), "dtype": X.dtype.str, "version": 1}
 
 
-def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=DEFAULT_MAX_WORK_BYTES):
+def _dct_encode(
+    X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=DEFAULT_MAX_WORK_BYTES
+):
     """Prefix selection is exhaustive through 256, then powers of two plus full.
 
     DCT is in sample-index space.  Actual times remain in the common header and
@@ -109,19 +116,32 @@ def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=
         basis_bytes = n * n * 8 if n <= max_prefix_trials else 0
         per_track_bytes = n * D * 96 + n * 32 + 4096
         _guard(persistent_estimate + basis_bytes + per_track_bytes, max_work_bytes, 'DCT transform')
-        group_size = max(1, min(1_000_000 // max(1, n * D), (max_work_bytes - persistent_estimate - basis_bytes) // per_track_bytes))
+        group_size = max(
+            1,
+            min(
+                1_000_000 // max(1, n * D),
+                (max_work_bytes - persistent_estimate - basis_bytes) // per_track_bytes,
+            ),
+        )
         for offset in range(0, len(group), group_size):
-            ids = group[offset:offset + group_size]
-            samples = np.asarray(X[tracks[ids, None], starts[ids, None] + np.arange(n)], dtype=np.float64)
+            ids = group[offset : offset + group_size]
+            samples = np.asarray(
+                X[tracks[ids, None], starts[ids, None] + np.arange(n)], dtype=np.float64
+            )
             anchor = np.asarray(anchors[ids], dtype=np.float64)
             endpoint = np.asarray(endpoints[ids], dtype=np.float64)
             if n == 1:
                 fraction = np.zeros((len(ids), 1))
             else:
                 local_times = times[starts[ids, None] + np.arange(n)]
-                fraction = (local_times - local_times[:, :1]) / (local_times[:, -1:] - local_times[:, :1])
+                fraction = (local_times - local_times[:, :1]) / (
+                    local_times[:, -1:] - local_times[:, :1]
+                )
             with np.errstate(over='ignore', invalid='ignore'):
-                base = anchor[:, None, :] * (1 - fraction[..., None]) + endpoint[:, None, :] * fraction[..., None]
+                base = (
+                    anchor[:, None, :] * (1 - fraction[..., None])
+                    + endpoint[:, None, :] * fraction[..., None]
+                )
                 relative = samples - base
             step = epsilon * quantization_factor / math.sqrt(D * n)
             coefficients = dct(relative, type=2, norm='ortho', axis=1)
@@ -134,10 +154,14 @@ def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=
             if n <= max_prefix_trials:
                 candidates = list(range(n + 1))
             else:
-                candidates = sorted(set([0, 1, n] + [2**k for k in range(1, n.bit_length()) if 2**k < n]))
+                candidates = sorted(
+                    set([0, 1, n] + [2**k for k in range(1, n.bit_length()) if 2**k < n])
+                )
             # Explicit matrix is the orthonormal inverse-DCT basis. Incremental
             # prefix evaluation avoids repeatedly transforming the same samples.
-            basis = idct(np.eye(n), type=2, norm='ortho', axis=0) if n <= max_prefix_trials else None
+            basis = (
+                idct(np.eye(n), type=2, norm='ortho', axis=0) if n <= max_prefix_trials else None
+            )
             predicted = base.copy()
             unresolved = np.ones(len(ids), dtype=bool)
             chosen = np.full(len(ids), n, dtype=np.uint32)
@@ -145,14 +169,21 @@ def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=
             for k in candidates:
                 if k > previous:
                     if basis is not None:
-                        predicted += np.einsum('tk,bkd->btd', basis[:, previous:k], quantized[:, previous:k].astype(np.float64) * step, optimize=True)
+                        predicted += np.einsum(
+                            'tk,bkd->btd',
+                            basis[:, previous:k],
+                            quantized[:, previous:k].astype(np.float64) * step,
+                            optimize=True,
+                        )
                     else:
                         full = np.zeros_like(coefficients)
                         full[:, :k] = quantized[:, :k].astype(np.float64) * step
                         predicted = idct(full, type=2, norm='ortho', axis=1) + base
                 previous = k
                 with np.errstate(over='ignore', invalid='ignore'):
-                    error = np.hypot.reduce(predicted.astype(X.dtype).astype(np.float64) - samples, axis=2).max(axis=1)
+                    error = np.hypot.reduce(
+                        predicted.astype(X.dtype).astype(np.float64) - samples, axis=2
+                    ).max(axis=1)
                 accepted = unresolved & np.isfinite(error) & (error <= epsilon)
                 chosen[accepted] = k
                 unresolved[accepted] = False
@@ -172,7 +203,10 @@ def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=
                     # if arithmetic or final dtype still fails, preserve raw data.
                     k = n
                     encoded = quantized[local].copy()
-                    decoded = idct(encoded.astype(np.float64) * step, type=2, norm='ortho', axis=0) + base[local]
+                    decoded = (
+                        idct(encoded.astype(np.float64) * step, type=2, norm='ortho', axis=0)
+                        + base[local]
+                    )
                 if not _ok(samples[local], decoded, X.dtype, epsilon):
                     raw_mode[rid] = 1
                     raw_streams[rid] = samples[local].astype(X.dtype).ravel()
@@ -184,14 +218,26 @@ def _dct_encode(X, times, valid, epsilon, max_prefix_trials=256, max_work_bytes=
         'endpoints': endpoints,
         'prefixes': prefixes,
         'raw_mode': raw_mode,
-        'coefficients': np.concatenate([x for x in streams if x is not None]) if any(x is not None for x in streams) else np.empty(0, dtype=np.int64),
-        'raw_values': np.concatenate([x for x in raw_streams if x is not None]) if any(x is not None for x in raw_streams) else np.empty(0, dtype=X.dtype),
+        'coefficients': np.concatenate([x for x in streams if x is not None])
+        if any(x is not None for x in streams)
+        else np.empty(0, dtype=np.int64),
+        'raw_values': np.concatenate([x for x in raw_streams if x is not None])
+        if any(x is not None for x in raw_streams)
+        else np.empty(0, dtype=X.dtype),
     }
     details = _common_details(X, 'dct')
-    details.update({'epsilon': float(epsilon), 'q_factor': quantization_factor,
-                    'prefix_trials_limit': int(max_prefix_trials), 'prefix_trials': int(trials),
-                    'max_work_bytes': max_work_bytes,
-                    'raw_runs': int(raw_mode.sum()), 'trend': 'time-linear-endpoints', 'invalid_fill': 'separate-valid-runs'})
+    details.update(
+        {
+            'epsilon': float(epsilon),
+            'q_factor': quantization_factor,
+            'prefix_trials_limit': int(max_prefix_trials),
+            'prefix_trials': int(trials),
+            'max_work_bytes': max_work_bytes,
+            'raw_runs': int(raw_mode.sum()),
+            'trend': 'time-linear-endpoints',
+            'invalid_fill': 'separate-valid-runs',
+        }
+    )
     return arrays, details
 
 
@@ -208,9 +254,18 @@ def _dct_decode(arrays, details, times, valid):
     modes = np.asarray(arrays['raw_mode'])
     coefficients = np.asarray(arrays['coefficients'])
     raw = np.asarray(arrays['raw_values'])
-    if anchors.shape != (count, D) or endpoints.shape != (count, D) or prefixes.shape != (count,) or modes.shape != (count,):
+    if (
+        anchors.shape != (count, D)
+        or endpoints.shape != (count, D)
+        or prefixes.shape != (count,)
+        or modes.shape != (count,)
+    ):
         raise ValueError('Malformed DCT run descriptors')
-    if np.any((modes != 0) & (modes != 1)) or not np.all(np.isfinite(anchors)) or not np.all(np.isfinite(endpoints)):
+    if (
+        np.any((modes != 0) & (modes != 1))
+        or not np.all(np.isfinite(anchors))
+        or not np.all(np.isfinite(endpoints))
+    ):
         raise ValueError('Malformed DCT mode or anchor')
     output = np.full(shape, np.nan, dtype=np.float64)
     coefficient_offset = 0
@@ -224,7 +279,7 @@ def _dct_decode(arrays, details, times, valid):
             size = n * D
             if raw_offset + size > raw.size or k != 0:
                 raise ValueError('Malformed raw DCT run')
-            output[track, start:end] = raw[raw_offset:raw_offset + size].reshape(n, D)
+            output[track, start:end] = raw[raw_offset : raw_offset + size].reshape(n, D)
             raw_offset += size
         else:
             size = k * D
@@ -232,10 +287,19 @@ def _dct_decode(arrays, details, times, valid):
                 raise ValueError('Truncated DCT coefficients')
             step = float(details['epsilon']) * float(details['q_factor']) / math.sqrt(D * n)
             full = np.zeros((n, D), dtype=np.float64)
-            full[:k] = coefficients[coefficient_offset:coefficient_offset + size].reshape(k, D) * step
+            full[:k] = (
+                coefficients[coefficient_offset : coefficient_offset + size].reshape(k, D) * step
+            )
             coefficient_offset += size
-            fraction = np.zeros(n) if n == 1 else (times[start:end] - times[start]) / (times[end - 1] - times[start])
-            base = anchors[rid].astype(np.float64) * (1 - fraction[:, None]) + endpoints[rid].astype(np.float64) * fraction[:, None]
+            fraction = (
+                np.zeros(n)
+                if n == 1
+                else (times[start:end] - times[start]) / (times[end - 1] - times[start])
+            )
+            base = (
+                anchors[rid].astype(np.float64) * (1 - fraction[:, None])
+                + endpoints[rid].astype(np.float64) * fraction[:, None]
+            )
             output[track, start:end] = idct(full, type=2, norm='ortho', axis=0) + base
     if coefficient_offset != coefficients.size or raw_offset != raw.size:
         raise ValueError('Unexpected DCT payload tail')
@@ -249,13 +313,16 @@ def _compressed_size(*arrays):
     # This is a payload proxy, not a claim of globally minimal final-file bytes.
     try:
         import zstandard
+
         compressor = zstandard.ZstdCompressor(level=3)
         return len(compressor.compress(b''.join(np.ascontiguousarray(x).tobytes() for x in arrays)))
     except ImportError:
         return sum(np.asarray(x).nbytes for x in arrays)
 
 
-def _pca_encode(X, valid, epsilon, block_size=256, ranks=(0, 1, 2, 4, 8), max_work_bytes=DEFAULT_MAX_WORK_BYTES):
+def _pca_encode(
+    X, valid, epsilon, block_size=256, ranks=(0, 1, 2, 4, 8), max_work_bytes=DEFAULT_MAX_WORK_BYTES
+):
     M, T, D = X.shape
     max_work_bytes = _budget(max_work_bytes)
     if not isinstance(block_size, int) or not 1 <= block_size <= 4096:
@@ -291,7 +358,9 @@ def _pca_encode(X, valid, epsilon, block_size=256, ranks=(0, 1, 2, 4, 8), max_wo
         mask = valid[start:end]
         source = np.asarray(X[start:end], dtype=np.float64)
         with np.errstate(over='ignore', invalid='ignore'):
-            centered = np.where(mask[..., None], source - anchors[start:end, None, :], 0).reshape(B, T * D)
+            centered = np.where(mask[..., None], source - anchors[start:end, None, :], 0).reshape(
+                B, T * D
+            )
         available = [r for r in ranks if r <= min(B, T * D)] if quantization_available else []
         best = None
         if np.all(np.isfinite(centered)):
@@ -308,12 +377,16 @@ def _pca_encode(X, valid, epsilon, block_size=256, ranks=(0, 1, 2, 4, 8), max_wo
                     with np.errstate(over='ignore', invalid='ignore'):
                         left = (U[:, :rank] * singular[:rank]).astype(np.float32)
                         right = V[:rank].astype(np.float32)
-                        predictor = np.asarray(left, dtype=np.float64) @ np.asarray(right, dtype=np.float64)
+                        predictor = np.asarray(left, dtype=np.float64) @ np.asarray(
+                            right, dtype=np.float64
+                        )
                     factors = np.concatenate((left.ravel(), right.ravel()))
                 else:
                     predictor = np.zeros_like(centered)
                     factors = np.empty(0, dtype=np.float32)
-                predictor = predictor.reshape(B, T, D) + np.asarray(anchors[start:end, None, :], dtype=np.float64)
+                predictor = predictor.reshape(B, T, D) + np.asarray(
+                    anchors[start:end, None, :], dtype=np.float64
+                )
                 residual = _quantize((source - predictor)[mask], step)
                 if residual is None:
                     continue
@@ -343,16 +416,25 @@ def _pca_encode(X, valid, epsilon, block_size=256, ranks=(0, 1, 2, 4, 8), max_wo
         'anchors': anchors,
         'ranks': np.asarray(modes, dtype=np.uint8),
         'factors': np.concatenate(factor_parts) if factor_parts else np.empty(0, dtype=np.float32),
-        'residuals': np.concatenate(residual_parts) if residual_parts else np.empty(0, dtype=np.int64),
+        'residuals': np.concatenate(residual_parts)
+        if residual_parts
+        else np.empty(0, dtype=np.int64),
         'raw_values': np.concatenate(raw_parts) if raw_parts else np.empty(0, dtype=X.dtype),
     }
     details = _common_details(X, 'pca')
-    details.update({'block_size': int(block_size), 'ranks_tried': list(ranks), 'rank_trials': trials,
-                    'q': float(step) if quantization_available else 1.0, 'selected_ranks': selected_histogram,
-                    'quantization_disabled': not quantization_available,
-                    'max_work_bytes': max_work_bytes,
-                    'invalid_fill': 'zero-centered-for-spatial-prediction',
-                    'selection': 'zstd3-payload-proxy-including-raw'})
+    details.update(
+        {
+            'block_size': int(block_size),
+            'ranks_tried': list(ranks),
+            'rank_trials': trials,
+            'q': float(step) if quantization_available else 1.0,
+            'selected_ranks': selected_histogram,
+            'quantization_disabled': not quantization_available,
+            'max_work_bytes': max_work_bytes,
+            'invalid_fill': 'zero-centered-for-spatial-prediction',
+            'selection': 'zstd3-payload-proxy-including-raw',
+        }
+    )
     return arrays, details
 
 
@@ -382,7 +464,7 @@ def _pca_decode(arrays, details, times, valid):
         if rank == 255:
             if raw_offset + size > raw.size:
                 raise ValueError('Truncated raw PCA block')
-            output[start:end][mask] = raw[raw_offset:raw_offset + size].reshape(-1, D)
+            output[start:end][mask] = raw[raw_offset : raw_offset + size].reshape(-1, D)
             raw_offset += size
             continue
         if rank > min(B, T * D):
@@ -390,16 +472,18 @@ def _pca_decode(arrays, details, times, valid):
         factor_size = rank * (B + T * D)
         if factor_offset + factor_size > factors.size or residual_offset + size > residuals.size:
             raise ValueError('Truncated PCA payload')
-        block_factors = factors[factor_offset:factor_offset + factor_size]
+        block_factors = factors[factor_offset : factor_offset + factor_size]
         factor_offset += factor_size
         if rank:
-            left = block_factors[:B * rank].reshape(B, rank).astype(np.float64)
-            right = block_factors[B * rank:].reshape(rank, T * D).astype(np.float64)
+            left = block_factors[: B * rank].reshape(B, rank).astype(np.float64)
+            right = block_factors[B * rank :].reshape(rank, T * D).astype(np.float64)
             predictor = (left @ right).reshape(B, T, D)
         else:
             predictor = np.zeros((B, T, D), dtype=np.float64)
         predictor += np.asarray(anchors[start:end, None, :], dtype=np.float64)
-        predictor[mask] += residuals[residual_offset:residual_offset + size].reshape(-1, D) * float(details['q'])
+        predictor[mask] += residuals[residual_offset : residual_offset + size].reshape(
+            -1, D
+        ) * float(details['q'])
         residual_offset += size
         output[start:end][mask] = predictor[mask]
     if (factor_offset, residual_offset, raw_offset) != (factors.size, residuals.size, raw.size):
@@ -413,7 +497,9 @@ def _zfpy():
     try:
         return importlib.import_module('zfpy')
     except ImportError as exc:
-        raise ImportError('ZFP methods require optional zfpy; run python -m pip install zfpy or add its isolated installation to PYTHONPATH') from exc
+        raise ImportError(
+            'ZFP methods require optional zfpy; run python -m pip install zfpy or add its isolated installation to PYTHONPATH'
+        ) from exc
 
 
 def _zfp_version(zfpy):
@@ -436,11 +522,15 @@ def _zfp_encode(X, valid, epsilon, delta=False, max_work_bytes=DEFAULT_MAX_WORK_
             if len(indices):
                 anchors[track] = X[track, indices[0]]
     with np.errstate(over='ignore', invalid='ignore'):
-        transformed = np.where(valid[..., None], np.asarray(X, dtype=np.float64) - anchors[:, None, :], 0) if delta else np.where(valid[..., None], X, 0)
+        transformed = (
+            np.where(valid[..., None], np.asarray(X, dtype=np.float64) - anchors[:, None, :], 0)
+            if delta
+            else np.where(valid[..., None], X, 0)
+        )
     # Delta subtraction intentionally uses float64 to avoid an additional float32
     # rounding before ZFP. Its bytes and slower throughput are included honestly.
     transformed = np.ascontiguousarray(transformed)
-    tolerance = epsilon * .8 / math.sqrt(D)
+    tolerance = epsilon * 0.8 / math.sqrt(D)
     encoded = None
     trials = 0
     if np.all(np.isfinite(transformed)):
@@ -448,19 +538,27 @@ def _zfp_encode(X, valid, epsilon, delta=False, max_work_bytes=DEFAULT_MAX_WORK_
             trials += 1
             try:
                 blob = zfpy.compress_numpy(transformed, tolerance=tolerance)
-                restored = np.asarray(zfpy.decompress_numpy(blob), dtype=np.float64) + anchors[:, None, :]
+                restored = (
+                    np.asarray(zfpy.decompress_numpy(blob), dtype=np.float64) + anchors[:, None, :]
+                )
             except (ValueError, RuntimeError, OverflowError):
                 break
             if _ok(X, restored, X.dtype, epsilon, valid):
                 encoded = np.frombuffer(blob, dtype=np.uint8).copy()
                 break
-            tolerance *= .5
+            tolerance *= 0.5
     method = 'zfp-delta' if delta else 'zfp'
     details = _common_details(X, method)
-    details.update({'zfp_tolerance': float(tolerance), 'attempts': trials,
-                    'zfpy_version': _zfp_version(zfpy),
-                    'invalid_fill': 'zero-centered' if delta else 'zero', 'raw': encoded is None,
-                    'max_work_bytes': max_work_bytes})
+    details.update(
+        {
+            'zfp_tolerance': float(tolerance),
+            'attempts': trials,
+            'zfpy_version': _zfp_version(zfpy),
+            'invalid_fill': 'zero-centered' if delta else 'zero',
+            'raw': encoded is None,
+            'max_work_bytes': max_work_bytes,
+        }
+    )
     if encoded is None:
         return {'raw_values': X[valid].ravel().copy()}, details
     arrays = {'payload': encoded}
@@ -490,9 +588,16 @@ def _zfp_decode(arrays, details, times, valid):
             # The native decoder allocates from its own embedded dimensions.
             # Validate those before allowing any reconstruction allocation.
             embedded_shape = (int(header['nz']), int(header['ny']), int(header['nx']))
-            expected_dtype = np.dtype('float64') if details['method'] == 'zfp-delta' else np.dtype(details['dtype'])
-            if (int(header['nw']) != 0 or embedded_shape != shape
-                    or np.dtype(header['type']) != expected_dtype):
+            expected_dtype = (
+                np.dtype('float64')
+                if details['method'] == 'zfp-delta'
+                else np.dtype(details['dtype'])
+            )
+            if (
+                int(header['nw']) != 0
+                or embedded_shape != shape
+                or np.dtype(header['type']) != expected_dtype
+            ):
                 raise ValueError('ZFP embedded dimensions or dtype differ from outer packet')
             output = np.asarray(zfpy.decompress_numpy(encoded), dtype=np.float64)
         except Exception as exc:

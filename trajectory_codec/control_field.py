@@ -8,6 +8,7 @@ Virtual control displacement curves are fitted by visibility-weighted least
 squares and temporally compressed. Corrections are formed only after decoding
 the serialized predictor. A seed-only witness competes with the lattice.
 """
+
 from __future__ import annotations
 
 import math
@@ -21,9 +22,13 @@ DEFAULT_WORK_BYTES = 256 << 20
 
 
 def _shape(value):
-    if (not isinstance(value, (tuple, list)) or len(value) != 3
-            or any(type(n) is not int or n < 1 for n in value)
-            or value[2] not in (2, 3) or value[1] > 4096):
+    if (
+        not isinstance(value, (tuple, list))
+        or len(value) != 3
+        or any(type(n) is not int or n < 1 for n in value)
+        or value[2] not in (2, 3)
+        or value[1] > 4096
+    ):
         raise ValueError("control-field requires positive (M,T,2or3), T<=4096")
     return tuple(value)
 
@@ -46,9 +51,13 @@ def _guard(shape, budget, block_size):
 def _time_mask(times, valid, shape):
     times = np.asarray(times, np.float64)
     valid = np.asarray(valid)
-    if (times.shape != (shape[1],) or not np.all(np.isfinite(times))
-            or np.any(np.diff(times) <= 0) or valid.dtype != np.dtype(bool)
-            or valid.shape != shape[:2]):
+    if (
+        times.shape != (shape[1],)
+        or not np.all(np.isfinite(times))
+        or np.any(np.diff(times) <= 0)
+        or valid.dtype != np.dtype(bool)
+        or valid.shape != shape[:2]
+    ):
         raise ValueError("control-field timestamps or visibility are invalid")
     return times, valid
 
@@ -56,12 +65,12 @@ def _time_mask(times, valid, shape):
 def _normalization(seed):
     # Normalize before subtraction, so finite extreme seeds cannot overflow a
     # high-minus-low range calculation. Bounds are serialized float64 values.
-    magnitude = np.maximum(np.max(np.abs(seed), axis=0), 1.)
+    magnitude = np.maximum(np.max(np.abs(seed), axis=0), 1.0)
     scaled = seed / magnitude
     low = scaled.min(axis=0)
     raw_span = scaled.max(axis=0) - low
     axes = np.flatnonzero(raw_span > 0).tolist()
-    span = np.where(raw_span > 0, raw_span, 1.)
+    span = np.where(raw_span > 0, raw_span, 1.0)
     return magnitude, low, span, axes
 
 
@@ -73,10 +82,12 @@ def _weights(seed, magnitude, low, span, active_axes):
     if np.any(magnitude < 1) or np.any(span <= 0):
         raise ValueError("Malformed control lattice scales")
     expected = _normalization(seed)
-    if (not isinstance(active_axes, list)
-            or any(type(k) is not int for k in active_axes)
-            or active_axes != expected[3]
-            or not all(np.array_equal(a, b) for a, b in zip((magnitude, low, span), expected[:3]))):
+    if (
+        not isinstance(active_axes, list)
+        or any(type(k) is not int for k in active_axes)
+        or active_axes != expected[3]
+        or not all(np.array_equal(a, b) for a, b in zip((magnitude, low, span), expected[:3]))
+    ):
         raise ValueError("Control lattice axes/bounds differ from decoded seeds")
     with np.errstate(over="ignore", invalid="ignore", divide="ignore"):
         u = (seed / magnitude - low) / span
@@ -92,7 +103,7 @@ def _weights(seed, magnitude, low, span, active_axes):
 
 def _fit_controls(X, valid, seed, weights):
     with np.errstate(over="ignore", invalid="ignore"):
-        displacement = np.where(valid[..., None], X.astype(np.float64) - seed[:, None], 0.)
+        displacement = np.where(valid[..., None], X.astype(np.float64) - seed[:, None], 0.0)
     if not np.all(np.isfinite(displacement)):
         return None
     visibility = valid.astype(np.float64)
@@ -132,17 +143,22 @@ def _model_predict(arrays, details, times, valid, threads, budget):
         return np.broadcast_to(seed[:, None, :], shape).copy()
     if mode != "lattice":
         raise ValueError("Unknown control lattice dimensions")
-    weights = _weights(seed, np.asarray(arrays.get("magnitude")),
-                       np.asarray(arrays.get("low")), np.asarray(arrays.get("span")),
-                       details.get("active_axes"))
+    weights = _weights(
+        seed,
+        np.asarray(arrays.get("magnitude")),
+        np.asarray(arrays.get("low")),
+        np.asarray(arrays.get("span")),
+        details.get("active_axes"),
+    )
     K = weights.shape[1]
     if details.get("controls") != K:
         raise ValueError("Control count differs from active lattice axes")
     ca, cd = common.deserialize_component(_blob(arrays, "control_blob"), budget)
     if cd.get("shape") != [K, shape[1], shape[2]]:
         raise ValueError("Control-curve dimensions differ from lattice")
-    curves = temporal.decode(ca, cd, times, np.ones((K, shape[1]), bool),
-                             threads=threads, max_work_bytes=budget)
+    curves = temporal.decode(
+        ca, cd, times, np.ones((K, shape[1]), bool), threads=threads, max_work_bytes=budget
+    )
     with threadpool_limits(limits=1), np.errstate(over="ignore", invalid="ignore"):
         motion = np.einsum("mk,ktd->mtd", weights, curves, optimize=True)
         predictor = common.align_motion(motion, seed, valid)
@@ -154,29 +170,43 @@ def _model_predict(arrays, details, times, valid, threads, budget):
 def _decode_block(arrays, details, times, valid, threads, budget):
     predictor = _model_predict(arrays, details, times, valid, threads, budget)
     ra, rd = common.deserialize_component(_blob(arrays, "residual_blob"), budget)
-    return common.decode_residual(ra, rd, predictor, times, valid,
-                                  threads=threads, max_work_bytes=budget)
+    return common.decode_residual(
+        ra, rd, predictor, times, valid, threads=threads, max_work_bytes=budget
+    )
 
 
 def _audit(X, restored, valid, epsilon):
     with np.errstate(over="ignore", invalid="ignore"):
-        error = np.hypot.reduce(np.asarray(restored, dtype=X.dtype)[valid].astype(np.float64)
-                               - X[valid].astype(np.float64), axis=1)
+        error = np.hypot.reduce(
+            np.asarray(restored, dtype=X.dtype)[valid].astype(np.float64)
+            - X[valid].astype(np.float64),
+            axis=1,
+        )
     return bool(np.all(np.isfinite(error)) and np.all(error <= epsilon))
 
 
-def _candidate(X, times, valid, epsilon, model_arrays, model_details,
-               threads, budget, residual_methods):
+def _candidate(
+    X, times, valid, epsilon, model_arrays, model_details, threads, budget, residual_methods
+):
     # Re-read the saved model before residual construction; no unquantized
     # controls or different feature normalization may leak into the predictor.
     model = common.serialize_component(model_arrays, model_details)
     arrays, details = common.deserialize_component(model, budget)
     predictor = _model_predict(arrays, details, times, valid, threads, budget)
-    ra, rd = common.encode_residual(X, predictor, times, valid, epsilon,
-        threads=threads, max_work_bytes=budget, methods=residual_methods)
+    ra, rd = common.encode_residual(
+        X,
+        predictor,
+        times,
+        valid,
+        epsilon,
+        threads=threads,
+        max_work_bytes=budget,
+        methods=residual_methods,
+    )
     arrays["residual_blob"] = np.frombuffer(common.serialize_component(ra, rd), np.uint8)
-    details.update(active_tracks=rd["active_tracks"], zero_tracks=rd["zero_tracks"],
-                   residual_mode=rd["mode"])
+    details.update(
+        active_tracks=rd["active_tracks"], zero_tracks=rd["zero_tracks"], residual_mode=rd["mode"]
+    )
     serialized = common.serialize_component(arrays, details)
     a, d = common.deserialize_component(serialized, budget)
     if not _audit(X, _decode_block(a, d, times, valid, threads, budget), valid, epsilon):
@@ -186,10 +216,21 @@ def _candidate(X, times, valid, epsilon, model_arrays, model_details,
     return common.score(a, d), serialized, d
 
 
-def encode(X, times, valid, epsilon, method=METHOD, *, threads=1,
-           max_work_bytes=DEFAULT_WORK_BYTES, block_size=128,
-           model_factor=.5, seed_quantization_ratio=1.,
-           residual_methods=("delta", "greedy-mixed"), **options):
+def encode(
+    X,
+    times,
+    valid,
+    epsilon,
+    method=METHOD,
+    *,
+    threads=1,
+    max_work_bytes=DEFAULT_WORK_BYTES,
+    block_size=128,
+    model_factor=0.5,
+    seed_quantization_ratio=1.0,
+    residual_methods=("delta", "greedy-mixed"),
+    **options,
+):
     if options:
         raise TypeError("Unknown control-field options: " + ",".join(sorted(options)))
     if method != METHOD:
@@ -198,51 +239,109 @@ def encode(X, times, valid, epsilon, method=METHOD, *, threads=1,
     _guard(shape, max_work_bytes, block_size)
     if type(threads) is not int or not 1 <= threads <= 8:
         raise ValueError("control-field threads must be in [1,8]")
-    if (isinstance(model_factor, (bool, np.bool_)) or not isinstance(model_factor, (int, float))
-            or not math.isfinite(model_factor) or not 0 < model_factor <= 1):
+    if (
+        isinstance(model_factor, (bool, np.bool_))
+        or not isinstance(model_factor, (int, float))
+        or not math.isfinite(model_factor)
+        or not 0 < model_factor <= 1
+    ):
         raise ValueError("control-field model_factor must be in (0,1]")
-    if (not isinstance(seed_quantization_ratio, (int, float))
-            or not math.isfinite(seed_quantization_ratio) or not 0 <= seed_quantization_ratio <= 1.8):
+    if (
+        not isinstance(seed_quantization_ratio, (int, float))
+        or not math.isfinite(seed_quantization_ratio)
+        or not 0 <= seed_quantization_ratio <= 1.8
+    ):
         raise ValueError("Invalid control-field seed quantization ratio")
     if not math.isfinite(float(epsilon)) or epsilon <= 0:
         raise ValueError("epsilon must be finite and positive")
     X = np.asarray(X)
     times, valid = _time_mask(times, valid, shape)
-    if X.dtype not in (np.dtype("float32"), np.dtype("float64")) or not np.all(np.isfinite(X[valid])):
+    if X.dtype not in (np.dtype("float32"), np.dtype("float64")) or not np.all(
+        np.isfinite(X[valid])
+    ):
         raise ValueError("control-field requires finite visible float32/64 coordinates")
     order = common.spatial_order(X, valid)
     blocks = []
-    stats = dict(selected={"seed": 0, "lattice": 0}, model_trials=0,
-                 model_failures=0, active_tracks=0, zero_tracks=0,
-                 shared_control_curves=0, max_control_curves=1 << shape[2])
+    stats = dict(
+        selected={"seed": 0, "lattice": 0},
+        model_trials=0,
+        model_failures=0,
+        active_tracks=0,
+        zero_tracks=0,
+        shared_control_curves=0,
+        max_control_curves=1 << shape[2],
+    )
     for first in range(0, len(X), block_size):
-        ids = order[first:first + block_size]
+        ids = order[first : first + block_size]
         source, mask = X[ids], valid[ids]
         sa, sd, seed = common.encode_seeds(source, mask, epsilon, seed_quantization_ratio)
         seed_blob = np.frombuffer(common.serialize_component(sa, sd), np.uint8)
         model_arrays = dict(seed_blob=seed_blob)
-        model_details = dict(v=1, model="bbox-lattice-motion", shape=list(source.shape),
-                             mode="seed", controls=0, active_axes=[])
-        best = _candidate(source, times, mask, epsilon, model_arrays, model_details,
-                          threads, max_work_bytes, residual_methods)
+        model_details = dict(
+            v=1,
+            model="bbox-lattice-motion",
+            shape=list(source.shape),
+            mode="seed",
+            controls=0,
+            active_axes=[],
+        )
+        best = _candidate(
+            source,
+            times,
+            mask,
+            epsilon,
+            model_arrays,
+            model_details,
+            threads,
+            max_work_bytes,
+            residual_methods,
+        )
         stats["model_trials"] += 1
         magnitude, low, span, axes = _normalization(seed)
         weights = _weights(seed, magnitude, low, span, axes)
         controls = _fit_controls(source, mask, seed, weights)
         if controls is not None:
             try:
-                ca, cd = temporal.encode(controls, times, np.ones(controls.shape[:2], bool),
-                    float(epsilon) * model_factor, method="greedy-mixed", threads=threads,
-                    max_work_bytes=max_work_bytes, quantization_ratio=1.)
-                model_arrays = dict(seed_blob=seed_blob, magnitude=magnitude, low=low, span=span,
-                                    control_blob=np.frombuffer(common.serialize_component(ca, cd), np.uint8))
-                model_details = dict(v=1, model="bbox-lattice-motion", shape=list(source.shape),
-                    mode="lattice", controls=weights.shape[1], active_axes=axes,
-                    model_factor=float(model_factor))
-                candidate = _candidate(source, times, mask, epsilon, model_arrays, model_details,
-                                       threads, max_work_bytes, residual_methods)
+                ca, cd = temporal.encode(
+                    controls,
+                    times,
+                    np.ones(controls.shape[:2], bool),
+                    float(epsilon) * model_factor,
+                    method="greedy-mixed",
+                    threads=threads,
+                    max_work_bytes=max_work_bytes,
+                    quantization_ratio=1.0,
+                )
+                model_arrays = dict(
+                    seed_blob=seed_blob,
+                    magnitude=magnitude,
+                    low=low,
+                    span=span,
+                    control_blob=np.frombuffer(common.serialize_component(ca, cd), np.uint8),
+                )
+                model_details = dict(
+                    v=1,
+                    model="bbox-lattice-motion",
+                    shape=list(source.shape),
+                    mode="lattice",
+                    controls=weights.shape[1],
+                    active_axes=axes,
+                    model_factor=float(model_factor),
+                )
+                candidate = _candidate(
+                    source,
+                    times,
+                    mask,
+                    epsilon,
+                    model_arrays,
+                    model_details,
+                    threads,
+                    max_work_bytes,
+                    residual_methods,
+                )
                 stats["model_trials"] += 1
-                if candidate[0] < best[0]: best = candidate
+                if candidate[0] < best[0]:
+                    best = candidate
             except (ValueError, MemoryError, FloatingPointError, OverflowError):
                 stats["model_failures"] += 1
         else:
@@ -267,7 +366,7 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=DEFAULT_W
     order, blocks = common.unpack_blocks(arrays, details, max_work_bytes)
     result = np.full(shape, np.nan, np.float64)
     for i, blob in enumerate(blocks):
-        ids = order[i * details["block_size"]:(i + 1) * details["block_size"]]
+        ids = order[i * details["block_size"] : (i + 1) * details["block_size"]]
         a, d = common.deserialize_component(blob, max_work_bytes)
         if d.get("shape") != [len(ids), shape[1], shape[2]]:
             raise ValueError("Control block dimensions differ from field")

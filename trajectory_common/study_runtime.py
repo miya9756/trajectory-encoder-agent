@@ -4,6 +4,7 @@ Dataset plans, codec policies, record types and numerical acceptance stay with
 the study. This module imports only the standard library and shared metadata
 infrastructure. Immutable old snapshots keep their original implementations.
 """
+
 from __future__ import annotations
 
 import importlib.metadata
@@ -17,8 +18,15 @@ import sys
 from .experiment_runtime import sha
 from .source_inventory import verify_source_snapshot
 
-THREADS = ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMBA_NUM_THREADS',
-           'NUMEXPR_NUM_THREADS', 'OMP_THREAD_LIMIT', 'BLIS_NUM_THREADS')
+THREADS = (
+    'OPENBLAS_NUM_THREADS',
+    'OMP_NUM_THREADS',
+    'MKL_NUM_THREADS',
+    'NUMBA_NUM_THREADS',
+    'NUMEXPR_NUM_THREADS',
+    'OMP_THREAD_LIMIT',
+    'BLIS_NUM_THREADS',
+)
 MAX_JSON = 16 << 20
 
 
@@ -53,7 +61,11 @@ def pin(path):
 def verify_files(records):
     for record in records:
         path = Path(record['path'])
-        if not path.is_file() or path.stat().st_size != record['bytes'] or sha(path) != record['sha256']:
+        if (
+            not path.is_file()
+            or path.stat().st_size != record['bytes']
+            or sha(path) != record['sha256']
+        ):
             raise ValueError('Pinned file changed: ' + str(path))
 
 
@@ -74,7 +86,9 @@ def disk_inventory(root, *, max_entries=12000, max_depth=32):
         if not isinstance(error, FileNotFoundError):
             raise error
 
-    for folder, directories, files in os.walk(root, topdown=True, followlinks=False, onerror=vanished):
+    for folder, directories, files in os.walk(
+        root, topdown=True, followlinks=False, onerror=vanished
+    ):
         if len(Path(folder).relative_to(root).parts) > max_depth:
             raise MemoryError('Study directory depth exceeds cap')
         count += len(directories) + len(files)
@@ -91,22 +105,27 @@ def disk_inventory(root, *, max_entries=12000, max_depth=32):
                     raise ValueError('Study paths require regular files or directories')
             except FileNotFoundError:
                 pass
-    return dict(bytes=total,entries=count)
+    return dict(bytes=total, entries=count)
 
 
 def disk_bytes(root, *, max_entries=12000, max_depth=32):
     """Preserve the original byte-count API and identical walk/error policy."""
-    return disk_inventory(root,max_entries=max_entries,max_depth=max_depth)['bytes']
+    return disk_inventory(root, max_entries=max_entries, max_depth=max_depth)['bytes']
 
 
 def environment():
     packages = {}
     for name in ('numpy', 'scipy', 'numba', 'zstandard', 'threadpoolctl'):
         distribution = importlib.metadata.distribution(name)
-        packages[name] = dict(version=distribution.version,
-            metadata=pin(Path(distribution._path) / 'METADATA'))
-    return dict(python=sys.version, executable=pin(sys.executable), platform=platform.platform(),
-                distributions=packages)
+        packages[name] = dict(
+            version=distribution.version, metadata=pin(Path(distribution._path) / 'METADATA')
+        )
+    return dict(
+        python=sys.version,
+        executable=pin(sys.executable),
+        platform=platform.platform(),
+        distributions=packages,
+    )
 
 
 def verify_study_binding(protocol, root, *, protocol_sha256, source_options):
@@ -119,8 +138,12 @@ def verify_study_binding(protocol, root, *, protocol_sha256, source_options):
     root = Path(root)
     if sha(root / 'protocol.json') != protocol_sha256:
         raise ValueError('Initially pinned protocol identity changed')
-    for name, key in (('manifest.json', 'manifest_sha256'), ('measured-source.zip', 'source_zip_sha256')):
+    for name, key in (
+        ('manifest.json', 'manifest_sha256'),
+        ('measured-source.zip', 'source_zip_sha256'),
+    ):
         if sha(root / name) != protocol[key]:
             raise ValueError('Frozen study metadata/source snapshot changed')
-    verify_source_snapshot(protocol['original_product'], root / 'runtime',
-                           protocol['source_sha256'], **source_options)
+    verify_source_snapshot(
+        protocol['original_product'], root / 'runtime', protocol['source_sha256'], **source_options
+    )

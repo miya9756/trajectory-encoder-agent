@@ -7,6 +7,7 @@ actual lossless HEVC mode. Fresh complete decoding and byte equality are
 mandatory for acceptance.
 This is an application adapter for established predictive/video coding ideas.
 """
+
 from __future__ import annotations
 
 import hashlib
@@ -29,10 +30,17 @@ DEFAULT_WORK_BYTES = 256 << 20
 U32 = struct.Struct('<I')
 AXES = {'raw': (), 'time-delta': (0,), 'space-delta': (2, 3), 'space-time': (0, 2, 3)}
 VIDEO_PARAMETERS = 'lossless=1:pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
-_runtime = ReferenceRuntime(ReferencePolicy(
-    'Exact unified grid', cpu_seconds=120, child_address_space_bytes=768 << 20,
-    max_binary_bytes=128 << 20, max_stream_bytes=32 << 20,
-    max_transient_bytes=96 << 20, max_work_bytes=DEFAULT_WORK_BYTES))
+_runtime = ReferenceRuntime(
+    ReferencePolicy(
+        'Exact unified grid',
+        cpu_seconds=120,
+        child_address_space_bytes=768 << 20,
+        max_binary_bytes=128 << 20,
+        max_stream_bytes=32 << 20,
+        max_transient_bytes=96 << 20,
+        max_work_bytes=DEFAULT_WORK_BYTES,
+    )
+)
 
 
 def _digest(value):
@@ -40,18 +48,28 @@ def _digest(value):
 
 
 def _hex(value):
-    return isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
+    return (
+        isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value)
+    )
 
 
 def _shape(shape):
-    if (not isinstance(shape, (list, tuple)) or len(shape) != 3
-            or any(type(n) is not int for n in shape)):
+    if (
+        not isinstance(shape, (list, tuple))
+        or len(shape) != 3
+        or any(type(n) is not int for n in shape)
+    ):
         raise ValueError('Expected an explicit uint8 (rows, frames, 3) shape')
     rows, frames, channels = shape
     side = math.isqrt(max(0, rows))
     raw = rows * frames * channels
-    if (not 1 <= side <= 512 or side * side != rows or not 1 <= frames <= 64
-            or channels != 3 or not 0 < raw <= MAX_RAW):
+    if (
+        not 1 <= side <= 512
+        or side * side != rows
+        or not 1 <= frames <= 64
+        or channels != 3
+        or not 0 < raw <= MAX_RAW
+    ):
         raise ValueError('Exact grid shape must be square, at most 512x512/64 frames/16 MiB')
     return rows, frames, side, raw
 
@@ -69,8 +87,12 @@ def _work(shape, work, blob_bytes=0):
 
 
 def _clock(wall_seconds):
-    if (isinstance(wall_seconds, bool) or not isinstance(wall_seconds, (int, float))
-            or not math.isfinite(wall_seconds) or not 0 < wall_seconds <= 120):
+    if (
+        isinstance(wall_seconds, bool)
+        or not isinstance(wall_seconds, (int, float))
+        or not math.isfinite(wall_seconds)
+        or not 0 < wall_seconds <= 120
+    ):
         raise ValueError('Exact grid wall deadline must be finite and in (0, 120]')
     return _runtime.budget(float(wall_seconds))
 
@@ -88,6 +110,7 @@ def _transform(planes, axes):
 
 def _inverse(planes, axes):
     import numpy as np
+
     result = planes.copy()
     for axis in reversed(axes):
         result = np.cumsum(result, axis=axis, dtype=np.uint32).astype(np.uint8)
@@ -95,12 +118,20 @@ def _inverse(planes, axes):
 
 
 def _pack(method, shape, code_hash, streams, raw_descriptions, binary_hash=None):
-    header = dict(schema=1, kind=KIND, method=method, shape=list(shape), dtype='|u1',
-        layout='time-channel-row-col', code_sha256=code_hash,
+    header = dict(
+        schema=1,
+        kind=KIND,
+        method=method,
+        shape=list(shape),
+        dtype='|u1',
+        layout='time-channel-row-col',
+        code_sha256=code_hash,
         ffmpeg_sha256=binary_hash,
-        streams=[dict(bytes=len(blob), sha256=_digest(blob), raw_bytes=raw_bytes,
-                      raw_sha256=raw_hash)
-                 for blob, (raw_bytes, raw_hash) in zip(streams, raw_descriptions)])
+        streams=[
+            dict(bytes=len(blob), sha256=_digest(blob), raw_bytes=raw_bytes, raw_sha256=raw_hash)
+            for blob, (raw_bytes, raw_hash) in zip(streams, raw_descriptions)
+        ],
+    )
     encoded = json.dumps(header, sort_keys=True, separators=(',', ':'), allow_nan=False).encode()
     if not 0 < len(encoded) <= MAX_HEADER:
         raise MemoryError('Exact grid metadata exceeds 64 KiB')
@@ -111,39 +142,69 @@ def _pack(method, shape, code_hash, streams, raw_descriptions, binary_hash=None)
 
 
 def _unpack(blob, max_work_bytes):
-    if not isinstance(blob, bytes) or not len(MAGIC) + 4 < len(blob) <= MAX_BLOB or not blob.startswith(MAGIC):
+    if (
+        not isinstance(blob, bytes)
+        or not len(MAGIC) + 4 < len(blob) <= MAX_BLOB
+        or not blob.startswith(MAGIC)
+    ):
         raise ValueError('Invalid exact-grid packet magic or extent')
     size = U32.unpack_from(blob, len(MAGIC))[0]
     start = len(MAGIC) + 4
     if not 0 < size <= MAX_HEADER or start + size >= len(blob):
         raise ValueError('Invalid exact-grid header extent')
-    header = json.loads(blob[start:start + size])
-    wanted = {'schema', 'kind', 'method', 'shape', 'dtype', 'layout', 'code_sha256', 'ffmpeg_sha256', 'streams'}
-    if (not isinstance(header, dict) or set(header) != wanted or type(header['schema']) is not int
-            or header['schema'] != 1 or header['kind'] != KIND or header['method'] not in METHODS
-            or header['dtype'] != '|u1' or header['layout'] != 'time-channel-row-col'
-            or not _hex(header['code_sha256'])):
+    header = json.loads(blob[start : start + size])
+    wanted = {
+        'schema',
+        'kind',
+        'method',
+        'shape',
+        'dtype',
+        'layout',
+        'code_sha256',
+        'ffmpeg_sha256',
+        'streams',
+    }
+    if (
+        not isinstance(header, dict)
+        or set(header) != wanted
+        or type(header['schema']) is not int
+        or header['schema'] != 1
+        or header['kind'] != KIND
+        or header['method'] not in METHODS
+        or header['dtype'] != '|u1'
+        or header['layout'] != 'time-channel-row-col'
+        or not _hex(header['code_sha256'])
+    ):
         raise ValueError('Unsupported exact-grid packet policy')
     rows, frames, side, raw = _shape(header['shape'])
     _work(header['shape'], max_work_bytes, len(blob))
     video = header['method'] in ('hevc-lossless', 'hevc-rgb-lossless')
     rgb_video = header['method'] == 'hevc-rgb-lossless'
-    if ((video and not _hex(header['ffmpeg_sha256']))
-            or (not video and header['ffmpeg_sha256'] is not None)
-            or not isinstance(header['streams'], list) or len(header['streams']) != (3 if video and not rgb_video else 1)):
+    if (
+        (video and not _hex(header['ffmpeg_sha256']))
+        or (not video and header['ffmpeg_sha256'] is not None)
+        or not isinstance(header['streams'], list)
+        or len(header['streams']) != (3 if video and not rgb_video else 1)
+    ):
         raise ValueError('Invalid exact-grid stream count or dependency identity')
     padded = max(16, 16 * ((side + 15) // 16))
     expected = frames * padded * padded * (3 if rgb_video else 1) if video else raw
     cursor = start + size
     payloads = []
     for entry in header['streams']:
-        if (not isinstance(entry, dict) or set(entry) != {'bytes', 'sha256', 'raw_bytes', 'raw_sha256'}
-                or type(entry['bytes']) is not int or not 0 < entry['bytes'] <= 32 << 20
-                or type(entry['raw_bytes']) is not int or entry['raw_bytes'] != expected
-                or not _hex(entry['sha256']) or not _hex(entry['raw_sha256'])
-                or cursor + entry['bytes'] > len(blob)):
+        if (
+            not isinstance(entry, dict)
+            or set(entry) != {'bytes', 'sha256', 'raw_bytes', 'raw_sha256'}
+            or type(entry['bytes']) is not int
+            or not 0 < entry['bytes'] <= 32 << 20
+            or type(entry['raw_bytes']) is not int
+            or entry['raw_bytes'] != expected
+            or not _hex(entry['sha256'])
+            or not _hex(entry['raw_sha256'])
+            or cursor + entry['bytes'] > len(blob)
+        ):
             raise ValueError('Invalid exact-grid stream index')
-        stream = blob[cursor:cursor + entry['bytes']]
+        stream = blob[cursor : cursor + entry['bytes']]
         if _digest(stream) != entry['sha256']:
             raise ValueError('Exact-grid stored stream checksum differs')
         payloads.append(stream)
@@ -154,16 +215,49 @@ def _unpack(blob, max_work_bytes):
 
 
 def _video_decode(stream, side, frames, binary, budget, directory, channels=1):
-    stream_path, raw_path = directory/'stream.hevc', directory/'decoded.raw'
+    stream_path, raw_path = directory / 'stream.hevc', directory / 'decoded.raw'
     stream_path.write_bytes(stream)
-    _runtime.run([binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-        '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'hevc', '-i', stream_path,
-        '-map', '0:v:0', '-an', '-sn', '-dn', '-frames:v', str(frames + 1),
-        # A mismatched source shape requests an impossible crop and fails;
-        # there is no scale/resample fallback or equal-byte-count ambiguity.
-        '-vf', "crop=w='if(eq(iw,"+str(side)+")*eq(ih,"+str(side)+"),iw,2147483647)':h=ih",
-        '-pix_fmt', 'rgb24' if channels == 3 else 'gray', '-vsync', '0', '-f', 'rawvideo', '-y', raw_path],
-        directory, budget, (frames + 1) * side * side * channels)
+    _runtime.run(
+        [
+            binary,
+            '-nostdin',
+            '-hide_banner',
+            '-loglevel',
+            'error',
+            '-threads',
+            '1',
+            '-filter_threads',
+            '1',
+            '-filter_complex_threads',
+            '1',
+            '-f',
+            'hevc',
+            '-i',
+            stream_path,
+            '-map',
+            '0:v:0',
+            '-an',
+            '-sn',
+            '-dn',
+            '-frames:v',
+            str(frames + 1),
+            # A mismatched source shape requests an impossible crop and fails;
+            # there is no scale/resample fallback or equal-byte-count ambiguity.
+            '-vf',
+            "crop=w='if(eq(iw," + str(side) + ")*eq(ih," + str(side) + "),iw,2147483647)':h=ih",
+            '-pix_fmt',
+            'rgb24' if channels == 3 else 'gray',
+            '-vsync',
+            '0',
+            '-f',
+            'rawvideo',
+            '-y',
+            raw_path,
+        ],
+        directory,
+        budget,
+        (frames + 1) * side * side * channels,
+    )
     expected = frames * side * side * channels
     if not raw_path.is_file() or raw_path.stat().st_size != expected:
         raise ValueError('HEVC changed the declared grid dimensions or frame count')
@@ -173,6 +267,7 @@ def _video_decode(stream, side, frames, binary, budget, directory, channels=1):
 def _decode(blob, *, ffmpeg, max_work_bytes, budget):
     import numpy as np
     import zstandard as zstd
+
     header, streams = _unpack(blob, max_work_bytes)
     rows, frames, side, raw_size = _shape(header['shape'])
     method = header['method']
@@ -185,7 +280,9 @@ def _decode(blob, *, ffmpeg, max_work_bytes, budget):
         padded = max(16, 16 * ((side + 15) // 16))
         if method == 'hevc-rgb-lossless':
             with tempfile.TemporaryDirectory(prefix='unified-grid-decode-') as tmp:
-                raw = _video_decode(streams[0], padded, frames, binary, budget, Path(tmp), channels=3)
+                raw = _video_decode(
+                    streams[0], padded, frames, binary, budget, Path(tmp), channels=3
+                )
             if _digest(raw) != header['streams'][0]['raw_sha256']:
                 raise ValueError('Lossless RGB HEVC changed exact image bytes')
             image = np.frombuffer(raw, np.uint8).reshape(frames, padded, padded, 3)
@@ -208,7 +305,9 @@ def _decode(blob, *, ffmpeg, max_work_bytes, budget):
         params = zstd.get_frame_parameters(stream)
         if params.content_size != raw_size or params.window_size > min(MAX_RAW, max_work_bytes):
             raise ValueError('Exact-grid Zstd window or decompressed extent differs')
-        raw = zstd.ZstdDecompressor().decompress(stream, max_output_size=raw_size, allow_extra_data=False)
+        raw = zstd.ZstdDecompressor().decompress(
+            stream, max_output_size=raw_size, allow_extra_data=False
+        )
         if len(raw) != raw_size or _digest(raw) != header['streams'][0]['raw_sha256']:
             raise ValueError('Exact-grid predictive bytes differ')
         planes = _inverse(np.frombuffer(raw, np.uint8).reshape(frames, 3, side, side), AXES[method])
@@ -228,6 +327,7 @@ def encode(codes, *, method, ffmpeg=None, max_work_bytes=DEFAULT_WORK_BYTES, wal
     """Encode one full square GOP grid and freshly audit every restored byte."""
     import numpy as np
     import zstandard as zstd
+
     budget = _clock(wall_seconds)
     started = time.monotonic()
     if method not in METHODS:
@@ -255,14 +355,49 @@ def encode(codes, *, method, ffmpeg=None, max_work_bytes=DEFAULT_WORK_BYTES, wal
             raw = image.tobytes()
             with tempfile.TemporaryDirectory(prefix='unified-grid-encode-') as tmp:
                 directory = Path(tmp)
-                source, output = directory/'input.raw', directory/'stream.hevc'
+                source, output = directory / 'input.raw', directory / 'stream.hevc'
                 source.write_bytes(raw)
-                _runtime.run([binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-                    '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'rawvideo', '-pix_fmt', 'rgb24' if rgb_video else 'gray',
-                    '-video_size', str(padded)+'x'+str(padded), '-framerate', '30', '-i', source,
-                    '-an', '-c:v', 'libx265', '-preset', 'medium', '-pix_fmt', 'gbrp' if rgb_video else 'gray',
-                    '-x265-params', VIDEO_PARAMETERS+':ctu='+str(min(32, padded)),
-                    '-f', 'hevc', '-y', output], directory, budget, 32 << 20)
+                _runtime.run(
+                    [
+                        binary,
+                        '-nostdin',
+                        '-hide_banner',
+                        '-loglevel',
+                        'error',
+                        '-threads',
+                        '1',
+                        '-filter_threads',
+                        '1',
+                        '-filter_complex_threads',
+                        '1',
+                        '-f',
+                        'rawvideo',
+                        '-pix_fmt',
+                        'rgb24' if rgb_video else 'gray',
+                        '-video_size',
+                        str(padded) + 'x' + str(padded),
+                        '-framerate',
+                        '30',
+                        '-i',
+                        source,
+                        '-an',
+                        '-c:v',
+                        'libx265',
+                        '-preset',
+                        'medium',
+                        '-pix_fmt',
+                        'gbrp' if rgb_video else 'gray',
+                        '-x265-params',
+                        VIDEO_PARAMETERS + ':ctu=' + str(min(32, padded)),
+                        '-f',
+                        'hevc',
+                        '-y',
+                        output,
+                    ],
+                    directory,
+                    budget,
+                    32 << 20,
+                )
                 if not output.is_file() or not 0 < output.stat().st_size <= 32 << 20:
                     raise ValueError('HEVC returned an empty or oversized exact-grid stream')
                 streams.append(output.read_bytes())
@@ -270,14 +405,33 @@ def encode(codes, *, method, ffmpeg=None, max_work_bytes=DEFAULT_WORK_BYTES, wal
     else:
         transformed = _transform(planes, AXES[method])
         raw = transformed.tobytes()
-        streams = [zstd.ZstdCompressor(level=9, threads=0, write_content_size=True, write_checksum=True).compress(raw)]
+        streams = [
+            zstd.ZstdCompressor(
+                level=9, threads=0, write_content_size=True, write_checksum=True
+            ).compress(raw)
+        ]
         descriptions = [(len(raw), _digest(raw))]
     blob = _pack(method, codes.shape, _digest(codes.tobytes()), streams, descriptions, binary_hash)
     _work(list(codes.shape), max_work_bytes, len(blob))
     rebuilt = _decode(blob, ffmpeg=ffmpeg, max_work_bytes=max_work_bytes, budget=budget)
-    if rebuilt.dtype != codes.dtype or rebuilt.shape != codes.shape or rebuilt.tobytes() != codes.tobytes():
+    if (
+        rebuilt.dtype != codes.dtype
+        or rebuilt.shape != codes.shape
+        or rebuilt.tobytes() != codes.tobytes()
+    ):
         raise ValueError('Exact-grid fresh source audit failed')
-    return blob, dict(method=method, complete_bytes=len(blob), additional_code_error=0,
-        exact_rgb_bytes=True, original_row_order=True, rows=rows, frames=frames, grid_side=side,
-        workspace_bytes=workspace, verified_encode_seconds=time.monotonic()-started,
-        binary_sha256=binary_hash, commands=budget.commands, child_limits=budget.child_limits)
+    return blob, dict(
+        method=method,
+        complete_bytes=len(blob),
+        additional_code_error=0,
+        exact_rgb_bytes=True,
+        original_row_order=True,
+        rows=rows,
+        frames=frames,
+        grid_side=side,
+        workspace_bytes=workspace,
+        verified_encode_seconds=time.monotonic() - started,
+        binary_sha256=binary_hash,
+        commands=budget.commands,
+        child_limits=budget.child_limits,
+    )

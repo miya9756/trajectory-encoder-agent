@@ -6,6 +6,7 @@ streams use the CTU16 compatibility policy; legacy native10/12 use CTU32.
 Lossless means exact pixel recovery, not lossless geometry. The caller supplies
 its ReferenceRuntime so its CPU, deadline, child memory and disk caps apply.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -37,8 +38,9 @@ def profile(name, bit_depth):
     if type(bit_depth) is not int:
         raise ValueError('HEVC profile bit depth must be an integer')
     if name in (BYTEPLANES_V3, BYTEPLANES_V4) and bit_depth == 8:
-        return PixelProfile(name, 8, 'gray', 'gray', 'gray', '|u1', 1,
-                            32 if name == BYTEPLANES_V3 else 16, True)
+        return PixelProfile(
+            name, 8, 'gray', 'gray', 'gray', '|u1', 1, 32 if name == BYTEPLANES_V3 else 16, True
+        )
     if name == NATIVE_GRAY8 and bit_depth == 8:
         return PixelProfile(name, 8, 'gray', 'gray', 'gray', '|u1', 1, 16)
     if name == NATIVE_RGB8 and bit_depth == 8:
@@ -75,8 +77,13 @@ def verify_executable_identity(runtime, executable, expected_digest):
 def _extent(spec, side, frames):
     if not isinstance(spec, PixelProfile) or profile(spec.name, spec.bit_depth) != spec:
         raise ValueError('Unsupported HEVC pixel profile descriptor')
-    if (type(side) is not int or not 16 <= side <= 128 or side % 16
-            or type(frames) is not int or not 1 <= frames <= 4096):
+    if (
+        type(side) is not int
+        or not 16 <= side <= 128
+        or side % 16
+        or type(frames) is not int
+        or not 1 <= frames <= 4096
+    ):
         raise ValueError('HEVC requires bounded aligned square pictures and frame count')
     return spec.bytes_per_pixel * side * side * frames
 
@@ -84,6 +91,7 @@ def _extent(spec, side, frames):
 def _validate_samples(raw, spec):
     if spec.bit_depth > 8:
         import numpy as np
+
         if np.any(np.frombuffer(raw, dtype=spec.wire_dtype) > ((1 << spec.bit_depth) - 1)):
             raise ValueError('Decoded HEVC sample exceeds declared bit depth')
 
@@ -92,11 +100,43 @@ def decode(runtime, stream, raw, side, frames, spec, binary, budget):
     """Decode one elementary stream and require its exact wire-byte extent."""
     expected = _extent(spec, side, frames)
     stream, raw = Path(stream), Path(raw)
-    runtime.run([binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-        '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'hevc', '-i', stream,
-        '-map', '0:v:0', '-an', '-sn', '-dn', '-frames:v', str(frames + 1),
-        '-pix_fmt', spec.raw_pixel_format, '-vsync', '0', '-f', 'rawvideo', '-y', raw],
-        raw.parent, budget, expected + spec.bytes_per_pixel * side * side)
+    runtime.run(
+        [
+            binary,
+            '-nostdin',
+            '-hide_banner',
+            '-loglevel',
+            'error',
+            '-threads',
+            '1',
+            '-filter_threads',
+            '1',
+            '-filter_complex_threads',
+            '1',
+            '-f',
+            'hevc',
+            '-i',
+            stream,
+            '-map',
+            '0:v:0',
+            '-an',
+            '-sn',
+            '-dn',
+            '-frames:v',
+            str(frames + 1),
+            '-pix_fmt',
+            spec.raw_pixel_format,
+            '-vsync',
+            '0',
+            '-f',
+            'rawvideo',
+            '-y',
+            raw,
+        ],
+        raw.parent,
+        budget,
+        expected + spec.bytes_per_pixel * side * side,
+    )
     if not raw.is_file() or raw.stat().st_size != expected:
         raise ValueError('HEVC decoded frame/sample extent differs')
 
@@ -110,15 +150,51 @@ def encode(runtime, raw, side, frames, spec, crf, binary, budget, folder):
         raise ValueError('Unsupported HEVC quality for pixel profile')
     _validate_samples(raw, spec)
     folder = Path(folder)
-    source, stream, rebuilt_path = folder/'input.raw', folder/'stream.hevc', folder/'decoded.raw'
+    source, stream, rebuilt_path = (
+        folder / 'input.raw',
+        folder / 'stream.hevc',
+        folder / 'decoded.raw',
+    )
     source.write_bytes(raw)
-    params = ('lossless=' + str(int(crf is None)) + ':ctu=' + str(min(spec.coding_tree_unit_size, side))
-              + ':pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error')
-    command = [binary, '-nostdin', '-hide_banner', '-loglevel', 'error', '-threads', '1',
-        '-filter_threads', '1', '-filter_complex_threads', '1', '-f', 'rawvideo',
-        '-pix_fmt', spec.raw_pixel_format, '-video_size', str(side)+'x'+str(side),
-        '-framerate', '30', '-i', source, '-an', '-c:v', 'libx265', '-preset', 'medium',
-        '-pix_fmt', spec.coded_pixel_format, '-x265-params', params]
+    params = (
+        'lossless='
+        + str(int(crf is None))
+        + ':ctu='
+        + str(min(spec.coding_tree_unit_size, side))
+        + ':pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'
+    )
+    command = [
+        binary,
+        '-nostdin',
+        '-hide_banner',
+        '-loglevel',
+        'error',
+        '-threads',
+        '1',
+        '-filter_threads',
+        '1',
+        '-filter_complex_threads',
+        '1',
+        '-f',
+        'rawvideo',
+        '-pix_fmt',
+        spec.raw_pixel_format,
+        '-video_size',
+        str(side) + 'x' + str(side),
+        '-framerate',
+        '30',
+        '-i',
+        source,
+        '-an',
+        '-c:v',
+        'libx265',
+        '-preset',
+        'medium',
+        '-pix_fmt',
+        spec.coded_pixel_format,
+        '-x265-params',
+        params,
+    ]
     if crf is not None:
         command += ['-crf', str(crf)]
     command += ['-f', 'hevc', '-y', stream]

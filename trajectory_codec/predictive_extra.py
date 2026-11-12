@@ -1,4 +1,5 @@
 """Bounded predictive layout/order ablations with the shared audited quantizer."""
+
 from __future__ import annotations
 
 import numpy as np
@@ -16,7 +17,9 @@ def _guard(X, valid, max_work_bytes, multiplier=96):
         raise ValueError('Expected (tracks,frames,2 or3) positions and matching validity')
     required = int(np.prod(shape)) * multiplier + shape[0] * shape[1] * 16 + (1 << 20)
     if required > max_work_bytes:
-        raise MemoryError(f'Predictive workspace estimate {required} exceeds max_work_bytes={max_work_bytes}; stream smaller chunks')
+        raise MemoryError(
+            f'Predictive workspace estimate {required} exceeds max_work_bytes={max_work_bytes}; stream smaller chunks'
+        )
 
 
 def _shuffle_encode(X, times, valid, epsilon):
@@ -57,7 +60,7 @@ def _adaptive_encode(X, times, valid, epsilon):
         # Frozen magnitude proxy: a signed integer code length approximated by
         # log2(1+abs(v)). This is NOT a claim about final Zstd file optimality.
         sample_cost = np.log2(1 + np.abs(residual.astype(np.float64))).sum(axis=1)
-        prefix = np.r_[0., np.cumsum(sample_cost)]
+        prefix = np.r_[0.0, np.cumsum(sample_cost)]
         costs.append(prefix[offsets[1:]] - prefix[offsets[:-1]])
     modes = np.argmin(np.stack(costs, axis=1), axis=1).astype(np.uint8)
     sample_modes = np.repeat(modes, counts)
@@ -75,9 +78,15 @@ def _adaptive_decode(arrays, details, times, valid):
     M, T, D = map(int, details['shape'])
     values = np.asarray(arrays['values'])
     modes = np.asarray(arrays['modes'])
-    if (modes.shape != (M,) or modes.dtype.kind not in 'iu' or np.any(modes > 2)
-            or values.shape != (int(valid.sum()), D) or values.dtype.kind != 'i'
-            or not np.isfinite(details['q']) or details['q'] <= 0):
+    if (
+        modes.shape != (M,)
+        or modes.dtype.kind not in 'iu'
+        or np.any(modes > 2)
+        or values.shape != (int(valid.sum()), D)
+        or values.dtype.kind != 'i'
+        or not np.isfinite(details['q'])
+        or details['q'] <= 0
+    ):
         raise ValueError('Malformed adaptive predictor payload')
     counts, _ = baselines._starts(valid)
     sample_modes = np.repeat(modes, counts)
@@ -108,7 +117,15 @@ def _single_decode(arrays, details, times, valid):
     return baselines.decode(arrays, details, times, valid)
 
 
-def encode(X, times, valid, epsilon, method='adaptive-delta', max_work_bytes=DEFAULT_MAX_WORK_BYTES, **options):
+def encode(
+    X,
+    times,
+    valid,
+    epsilon,
+    method='adaptive-delta',
+    max_work_bytes=DEFAULT_MAX_WORK_BYTES,
+    **options,
+):
     if options:
         raise TypeError(f'Unexpected predictor options {sorted(options)}')
     _guard(X, valid, max_work_bytes, multiplier=128 if method == 'auto-predict' else 96)
@@ -116,8 +133,15 @@ def encode(X, times, valid, epsilon, method='adaptive-delta', max_work_bytes=DEF
         return _single_encode(X, times, valid, epsilon, method)
     if method != 'auto-predict':
         raise ValueError(f'Unknown predictive ablation {method!r}')
-    candidates = ('quantized', 'delta', 'delta2', 'delta2-shuffle', 'adaptive-delta',
-                  'field-predict', 'raw-shuffle-zstd')
+    candidates = (
+        'quantized',
+        'delta',
+        'delta2',
+        'delta2-shuffle',
+        'adaptive-delta',
+        'field-predict',
+        'raw-shuffle-zstd',
+    )
     best = None
     for index, candidate in enumerate(candidates):
         arrays, details = _single_encode(X, times, valid, epsilon, candidate)
@@ -127,9 +151,14 @@ def encode(X, times, valid, epsilon, method='adaptive-delta', max_work_bytes=DEF
         if best is None or score < best[0]:
             best = (score, arrays, details)
     _, arrays, selected = best
-    details = dict(method='auto-predict', shape=list(X.shape), dtype=X.dtype.str,
-                   selected=selected, trials=len(candidates),
-                   selection='zstd3-packet-proxy-excluding-common-time-and-validity')
+    details = dict(
+        method='auto-predict',
+        shape=list(X.shape),
+        dtype=X.dtype.str,
+        selected=selected,
+        trials=len(candidates),
+        selection='zstd3-packet-proxy-excluding-common-time-and-validity',
+    )
     return arrays, details
 
 
@@ -139,7 +168,9 @@ def decode(arrays, details, times, valid):
         selected = details['selected']
         if selected.get('method') not in baselines.METHODS + ('delta2-shuffle', 'adaptive-delta'):
             raise ValueError('Invalid automatic predictor mode')
-        if selected.get('shape') != details.get('shape') or selected.get('dtype') != details.get('dtype'):
+        if selected.get('shape') != details.get('shape') or selected.get('dtype') != details.get(
+            'dtype'
+        ):
             raise ValueError('Automatic predictor identity mismatch')
         return _single_decode(arrays, selected, times, valid)
     if method in ('delta2-shuffle', 'adaptive-delta'):

@@ -5,6 +5,7 @@ times.  The finite family is intervals of at most ``max_span`` sample steps,
 doubled longer steps, and intervals ending at the end of the current valid run.
 Runs containing at most 64 samples always use every interval.
 """
+
 from __future__ import annotations
 
 import math
@@ -12,13 +13,17 @@ import numpy as np
 
 try:
     from numba import njit, prange
+
     NUMBA_AVAILABLE = True
 except ImportError:  # The portable path is useful for inspecting a saved codec.
     NUMBA_AVAILABLE = False
+
     def njit(*args, **kwargs):
         def wrap(function):
             return function
+
         return wrap
+
     prange = range
 
 
@@ -30,12 +35,15 @@ def _prediction(qc, degree, u, d, q, origin):
         value = ((1.0 - u) * qc[0, d] + u * qc[1, d]) * q
     elif degree == 2:
         v = 1.0 - u
-        value = (v * v * qc[0, d] + 2.0 * v * u * qc[1, d]
-                 + u * u * qc[2, d]) * q
+        value = (v * v * qc[0, d] + 2.0 * v * u * qc[1, d] + u * u * qc[2, d]) * q
     else:
         v = 1.0 - u
-        value = (v * v * v * qc[0, d] + 3.0 * v * v * u * qc[1, d]
-                 + 3.0 * v * u * u * qc[2, d] + u * u * u * qc[3, d]) * q
+        value = (
+            v * v * v * qc[0, d]
+            + 3.0 * v * v * u * qc[1, d]
+            + 3.0 * v * u * u * qc[2, d]
+            + u * u * u * qc[3, d]
+        ) * q
     return value + origin[d]
 
 
@@ -103,8 +111,7 @@ def _controls(x, times, endpoints, origin, q, qmax, a, b, degree, qc):
         ab += ba * bc
         bb += bc * bc
         for d in range(dimensions):
-            residual = x[k, d] - origin[d] - q * (
-                left * endpoints[a, d] + right * endpoints[b, d])
+            residual = x[k, d] - origin[d] - q * (left * endpoints[a, d] + right * endpoints[b, d])
             right_a[d] += ba * residual
             right_b[d] += bc * residual
     if degree == 2:
@@ -120,12 +127,14 @@ def _controls(x, times, endpoints, origin, q, qmax, a, b, degree, qc):
         if determinant <= 1.0e-14 * aa * bb:
             return False
         for d in range(dimensions):
-            first = np.rint(((right_a[d] * bb - right_b[d] * ab)
-                             / determinant) / q)
-            second = np.rint(((right_b[d] * aa - right_a[d] * ab)
-                              / determinant) / q)
-            if (not math.isfinite(first) or not math.isfinite(second)
-                    or abs(first) > qmax or abs(second) > qmax):
+            first = np.rint(((right_a[d] * bb - right_b[d] * ab) / determinant) / q)
+            second = np.rint(((right_b[d] * aa - right_a[d] * ab) / determinant) / q)
+            if (
+                not math.isfinite(first)
+                or not math.isfinite(second)
+                or abs(first) > qmax
+                or abs(second) > qmax
+            ):
                 return False
             qc[1, d] = np.int64(first)
             qc[2, d] = np.int64(second)
@@ -133,16 +142,13 @@ def _controls(x, times, endpoints, origin, q, qmax, a, b, degree, qc):
 
 
 @njit(cache=True)
-def _best_candidate(x, times, endpoints, origin, q, qmax, cast32,
-                    epsilon, a, b, mixed, qc, best):
+def _best_candidate(x, times, endpoints, origin, q, qmax, cast32, epsilon, a, b, mixed, qc, best):
     """Lowest degree accepted candidate; -1 means none is admissible."""
     max_degree = 3 if mixed else 1
     for degree in range(max_degree + 1):
-        if not _controls(x, times, endpoints, origin, q, qmax,
-                         a, b, degree, qc):
+        if not _controls(x, times, endpoints, origin, q, qmax, a, b, degree, qc):
             continue
-        error, _ = _error(x, times, a, b, qc, degree, q, origin,
-                          cast32, epsilon, True)
+        error, _ = _error(x, times, a, b, qc, degree, q, origin, cast32, epsilon, True)
         if math.isfinite(error) and error <= epsilon * epsilon:
             for k in range(degree + 1):
                 for d in range(x.shape[1]):
@@ -183,9 +189,26 @@ def _candidate_starts(end, run_length, max_span):
 
 
 @njit(cache=True)
-def _dp_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
-            start, stop, method, max_span, qbytes,
-            out_ends, out_degrees, out_controls, segment_at, control_at):
+def _dp_run(
+    x,
+    times,
+    endpoints,
+    origin,
+    q,
+    qmax,
+    cast32,
+    epsilon,
+    start,
+    stop,
+    method,
+    max_span,
+    qbytes,
+    out_ends,
+    out_degrees,
+    out_controls,
+    segment_at,
+    control_at,
+):
     n = stop - start
     dimensions = x.shape[1]
     cost = np.full(n, np.int64(2**60), np.int64)
@@ -208,25 +231,41 @@ def _dp_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
             minimum_bytes = cost[local_a] + 5 + minimum_degree * dimensions * qbytes
             minimum_count = count[local_a] + 1
             if method == 2:
-                if (minimum_count > count[local_b] or
-                        (minimum_count == count[local_b] and minimum_bytes >= cost[local_b])):
+                if minimum_count > count[local_b] or (
+                    minimum_count == count[local_b] and minimum_bytes >= cost[local_b]
+                ):
                     continue
-            elif (minimum_bytes > cost[local_b] or
-                    (minimum_bytes == cost[local_b] and minimum_count >= count[local_b])):
+            elif minimum_bytes > cost[local_b] or (
+                minimum_bytes == cost[local_b] and minimum_count >= count[local_b]
+            ):
                 continue
-            degree = _best_candidate(x, times, endpoints, origin, q, qmax,
-                                     cast32, epsilon, a, b, method != 0,
-                                     temporary, best_controls)
+            degree = _best_candidate(
+                x,
+                times,
+                endpoints,
+                origin,
+                q,
+                qmax,
+                cast32,
+                epsilon,
+                a,
+                b,
+                method != 0,
+                temporary,
+                best_controls,
+            )
             if degree < 0:
                 continue
             bytes_new = cost[local_a] + 5 + degree * dimensions * qbytes
             count_new = count[local_a] + 1
             if method == 2:  # First minimize span count, then bytes.
-                improves = (count_new < count[local_b] or
-                            (count_new == count[local_b] and bytes_new < cost[local_b]))
+                improves = count_new < count[local_b] or (
+                    count_new == count[local_b] and bytes_new < cost[local_b]
+                )
             else:
-                improves = (bytes_new < cost[local_b] or
-                            (bytes_new == cost[local_b] and count_new < count[local_b]))
+                improves = bytes_new < cost[local_b] or (
+                    bytes_new == cost[local_b] and count_new < count[local_b]
+                )
             if improves:
                 cost[local_b] = bytes_new
                 count[local_b] = count_new
@@ -259,9 +298,25 @@ def _dp_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
 
 
 @njit(cache=True)
-def _greedy_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
-                start, stop, mixed, max_span,
-                out_ends, out_degrees, out_controls, segment_at, control_at):
+def _greedy_run(
+    x,
+    times,
+    endpoints,
+    origin,
+    q,
+    qmax,
+    cast32,
+    epsilon,
+    start,
+    stop,
+    mixed,
+    max_span,
+    out_ends,
+    out_degrees,
+    out_controls,
+    segment_at,
+    control_at,
+):
     temporary = np.zeros((4, x.shape[1]), np.int64)
     controls = np.zeros((4, x.shape[1]), np.int64)
     saved = np.zeros((4, x.shape[1]), np.int64)
@@ -275,9 +330,21 @@ def _greedy_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
         for b in range(stop - 1, a, -1):
             if not _in_family(b - a, stop - start, stop - 1 - a, max_span):
                 continue
-            degree = _best_candidate(x, times, endpoints, origin, q, qmax,
-                                     cast32, epsilon, a, b, mixed,
-                                     temporary, controls)
+            degree = _best_candidate(
+                x,
+                times,
+                endpoints,
+                origin,
+                q,
+                qmax,
+                cast32,
+                epsilon,
+                a,
+                b,
+                mixed,
+                temporary,
+                controls,
+            )
             if degree >= 0:
                 farthest = b
                 chosen = degree
@@ -299,9 +366,24 @@ def _greedy_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
 
 
 @njit(cache=True)
-def _split_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
-               start, stop, mixed,
-               out_ends, out_degrees, out_controls, segment_at, control_at):
+def _split_run(
+    x,
+    times,
+    endpoints,
+    origin,
+    q,
+    qmax,
+    cast32,
+    epsilon,
+    start,
+    stop,
+    mixed,
+    out_ends,
+    out_degrees,
+    out_controls,
+    segment_at,
+    control_at,
+):
     """Worst decoded-error splitting, with a balanced numerical fallback."""
     n = stop - start
     stack_a = np.empty(n, np.int64)
@@ -314,9 +396,9 @@ def _split_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
     while size:
         size -= 1
         a, b = stack_a[size], stack_b[size]
-        degree = _best_candidate(x, times, endpoints, origin, q, qmax,
-                                 cast32, epsilon, a, b, mixed,
-                                 temporary, controls)
+        degree = _best_candidate(
+            x, times, endpoints, origin, q, qmax, cast32, epsilon, a, b, mixed, temporary, controls
+        )
         if degree >= 0:
             out_ends[segment_at] = b
             out_degrees[segment_at] = degree
@@ -330,12 +412,12 @@ def _split_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
             return -1, -1
         # RDP tests the linear interpolant; cubic splitting tests its cubic LS fit.
         trial_degree = 3 if mixed and b - a >= 3 else 1
-        okay = _controls(x, times, endpoints, origin, q, qmax,
-                         a, b, trial_degree, temporary)
+        okay = _controls(x, times, endpoints, origin, q, qmax, a, b, trial_degree, temporary)
         worst = (a + b) // 2
         if okay:
-            _, proposed = _error(x, times, a, b, temporary, trial_degree,
-                                  q, origin, cast32, epsilon, False)
+            _, proposed = _error(
+                x, times, a, b, temporary, trial_degree, q, origin, cast32, epsilon, False
+            )
             if a < proposed < b:
                 worst = proposed
         # LIFO right before left emits spans in chronological order.
@@ -346,8 +428,9 @@ def _split_run(x, times, endpoints, origin, q, qmax, cast32, epsilon,
 
 
 @njit(cache=True, parallel=True)
-def encode_chunk(x, times, valid, endpoints, origin, q, qmax, cast32,
-                 epsilon, method, max_span, qbytes):
+def encode_chunk(
+    x, times, valid, endpoints, origin, q, qmax, cast32, epsilon, method, max_span, qbytes
+):
     tracks, frames, dimensions = x.shape
     ends = np.zeros((tracks, frames), np.int32)
     degrees = np.zeros((tracks, frames), np.uint8)
@@ -378,19 +461,64 @@ def encode_chunk(x, times, valid, endpoints, origin, q, qmax, cast32,
             if stop - start > 1:
                 if method <= 2:
                     segment_at, control_at = _dp_run(
-                        x[track], times, endpoints[track], origin, q, qmax,
-                        cast32, epsilon, start, stop, method, max_span, qbytes,
-                        ends[track], degrees[track], controls[track], segment_at, control_at)
+                        x[track],
+                        times,
+                        endpoints[track],
+                        origin,
+                        q,
+                        qmax,
+                        cast32,
+                        epsilon,
+                        start,
+                        stop,
+                        method,
+                        max_span,
+                        qbytes,
+                        ends[track],
+                        degrees[track],
+                        controls[track],
+                        segment_at,
+                        control_at,
+                    )
                 elif method <= 4:
                     segment_at, control_at = _greedy_run(
-                        x[track], times, endpoints[track], origin, q, qmax,
-                        cast32, epsilon, start, stop, method == 4, max_span,
-                        ends[track], degrees[track], controls[track], segment_at, control_at)
+                        x[track],
+                        times,
+                        endpoints[track],
+                        origin,
+                        q,
+                        qmax,
+                        cast32,
+                        epsilon,
+                        start,
+                        stop,
+                        method == 4,
+                        max_span,
+                        ends[track],
+                        degrees[track],
+                        controls[track],
+                        segment_at,
+                        control_at,
+                    )
                 else:
                     segment_at, control_at = _split_run(
-                        x[track], times, endpoints[track], origin, q, qmax,
-                        cast32, epsilon, start, stop, method == 6,
-                        ends[track], degrees[track], controls[track], segment_at, control_at)
+                        x[track],
+                        times,
+                        endpoints[track],
+                        origin,
+                        q,
+                        qmax,
+                        cast32,
+                        epsilon,
+                        start,
+                        stop,
+                        method == 6,
+                        ends[track],
+                        degrees[track],
+                        controls[track],
+                        segment_at,
+                        control_at,
+                    )
                 if segment_at < 0:
                     failures[track] = 1
                     break
@@ -401,14 +529,36 @@ def encode_chunk(x, times, valid, endpoints, origin, q, qmax, cast32,
         run_counts[track] = runs
         segment_counts[track] = segment_at
         control_counts[track] = control_at
-    return (ends, degrees, controls, run_segment_starts, run_control_starts,
-            run_counts, segment_counts, control_counts, failures)
+    return (
+        ends,
+        degrees,
+        controls,
+        run_segment_starts,
+        run_control_starts,
+        run_counts,
+        segment_counts,
+        control_counts,
+        failures,
+    )
 
 
 @njit(cache=True, parallel=True)
-def decode_runs(ends, degrees, controls, run_segments, run_controls,
-                run_tracks, run_starts, run_stops, times, origin, q,
-                tracks, frames, dimensions):
+def decode_runs(
+    ends,
+    degrees,
+    controls,
+    run_segments,
+    run_controls,
+    run_tracks,
+    run_starts,
+    run_stops,
+    times,
+    origin,
+    q,
+    tracks,
+    frames,
+    dimensions,
+):
     result = np.full((tracks, frames, dimensions), np.nan, np.float64)
     for run in prange(len(run_tracks)):
         track = run_tracks[run]

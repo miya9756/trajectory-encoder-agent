@@ -16,6 +16,7 @@ MDZ: Zhao et al., ICDE 2022, DOI 10.1109/ICDE53745.2022.00007. The author
 predictor/quantizer/coder is unchanged. Group-local order/model compositions and
 complete framing are this project's existing first-party mechanisms.
 """
+
 from __future__ import annotations
 
 import math
@@ -45,18 +46,24 @@ def _options(profile, work, wall, storage=None):
         raise ValueError('Expected a frozen observed MDZ spatial profile')
     base._runtime.work(work)
     effective_wall = _wall(wall)
-    if storage is not None and (not isinstance(storage, str) or storage not in ('legacy', 'auto-bitplanes')):
+    if storage is not None and (
+        not isinstance(storage, str) or storage not in ('legacy', 'auto-bitplanes')
+    ):
         raise ValueError('Unknown lossless lattice model storage policy')
     return effective_wall
 
 
 def _wall(value):
-    if (isinstance(value,bool) or not isinstance(value,(int,float))
-            or not math.isfinite(value) or value <= 0):
+    if (
+        isinstance(value, bool)
+        or not isinstance(value, (int, float))
+        or not math.isfinite(value)
+        or value <= 0
+    ):
         raise ValueError('Observed MDZ spatial wall_seconds must be finite and positive')
     # A facade may pass its larger whole-action allowance. Never enlarge the
     # spatial codec's own88-second candidate cap to match that outer deadline.
-    return min(float(value),88.)
+    return min(float(value), 88.0)
 
 
 def _reserve(shape, packet_bytes=0, model_raw=0, source_live=0):
@@ -64,14 +71,21 @@ def _reserve(shape, packet_bytes=0, model_raw=0, source_live=0):
     # reversible model-layout scratch coexist with the base transport. The
     # caller's retained incumbent is reserved by its own enclosing selector.
     n, t, _ = base._runtime.shape(list(shape))
-    return n*t*48 + model_raw*16 + packet_bytes*3 + source_live + base.MAX_ROUTES*8 + (8 << 20)
+    return (
+        n * t * 48
+        + model_raw * 16
+        + packet_bytes * 3
+        + source_live
+        + base.MAX_ROUTES * 8
+        + (8 << 20)
+    )
 
 
 def _guard(shape, work, packet_bytes=0, model_raw=0, source_live=0):
     if model_raw > MAX_MODEL_RAW_BYTES:
         raise MemoryError('Observed MDZ total decoded model extent exceeds cap')
     reserve = _reserve(shape, packet_bytes, model_raw, source_live)
-    nested = work-reserve
+    nested = work - reserve
     if nested < 1 << 20:
         raise MemoryError('Observed MDZ wrapper exhausts nested workspace')
     base._workspace(shape, 0, nested)
@@ -80,10 +94,10 @@ def _guard(shape, work, packet_bytes=0, model_raw=0, source_live=0):
 
 def _residual_epsilon(epsilon, reserve, modeled):
     if not modeled:
-        if reserve != 0.:
+        if reserve != 0.0:
             raise ValueError('An ordering-only archive cannot reserve model error')
         return epsilon
-    value = min(epsilon*.999, math.nextafter(epsilon-reserve, 0.))
+    value = min(epsilon * 0.999, math.nextafter(epsilon - reserve, 0.0))
     if not math.isfinite(value) or value <= 0:
         raise ValueError('Float32 predictor/correction formation exhausts error budget')
     return value
@@ -99,46 +113,86 @@ def _formation_reserve(X, predictor, residual, epsilon):
     """
     import numpy as np
     from . import hybrid_common
+
     valid = np.ones(X.shape[:2], bool)
     with np.errstate(over='ignore', invalid='ignore'):
         summed = predictor + residual.astype(np.float64)
-        delta = np.hypot.reduce(X.astype(np.float64)-summed, axis=2)
+        delta = np.hypot.reduce(X.astype(np.float64) - summed, axis=2)
     cast_errors = hybrid_common._cast_errors(X, summed, valid)
     if not np.all(np.isfinite(delta)) or not np.all(np.isfinite(cast_errors)):
         raise ValueError('Nonfinite float32 model/correction formation')
-    formation = float(np.max(delta, initial=0.))
-    peak_source = float(np.max(np.abs(X.astype(np.float64)), initial=0.))
-    bound = math.nextafter(peak_source+epsilon+formation, math.inf)
+    formation = float(np.max(delta, initial=0.0))
+    peak_source = float(np.max(np.abs(X.astype(np.float64)), initial=0.0))
+    bound = math.nextafter(peak_source + epsilon + formation, math.inf)
     with np.errstate(over='ignore', invalid='ignore'):
         upper = np.nextafter(np.float32(bound), np.float32(np.inf))
         spacing = float(np.spacing(upper))
-    arithmetic = 8*np.finfo(np.float64).eps*math.sqrt(3)*(peak_source + epsilon
-        + float(np.max(np.abs(predictor), initial=0.))
-        + float(np.max(np.abs(residual.astype(np.float64)), initial=0.)))
-    reserve = math.nextafter(formation+math.sqrt(3)*spacing+arithmetic, math.inf)
+    arithmetic = (
+        8
+        * np.finfo(np.float64).eps
+        * math.sqrt(3)
+        * (
+            peak_source
+            + epsilon
+            + float(np.max(np.abs(predictor), initial=0.0))
+            + float(np.max(np.abs(residual.astype(np.float64)), initial=0.0))
+        )
+    )
+    reserve = math.nextafter(formation + math.sqrt(3) * spacing + arithmetic, math.inf)
     if not math.isfinite(reserve) or reserve >= epsilon:
         raise ValueError('Float32 predictor/correction formation exhausts error budget')
     return reserve
 
 
 def _legacy_metadata(shape, profile, epsilon, residual_epsilon, reserve, digest):
-    return dict(schema=1, kind=LEGACY_KIND, shape=list(shape), dtype='<f4', profile=profile,
-        epsilon=epsilon, residual_epsilon=residual_epsilon, formation_reserve=reserve,
-        reserve_rule=RESERVE_RULE, author_commit=AUTHOR_COMMIT, binary_sha256=digest,
-        residual_profile=FULL_PROFILE, full_coverage=True, external_decoder_required=True,
+    return dict(
+        schema=1,
+        kind=LEGACY_KIND,
+        shape=list(shape),
+        dtype='<f4',
+        profile=profile,
+        epsilon=epsilon,
+        residual_epsilon=residual_epsilon,
+        formation_reserve=reserve,
+        reserve_rule=RESERVE_RULE,
+        author_commit=AUTHOR_COMMIT,
+        binary_sha256=digest,
+        residual_profile=FULL_PROFILE,
+        full_coverage=True,
+        external_decoder_required=True,
         transport='group-local-spatial+observed-reference-v1',
-        permutation_direction=ORDER_DIRECTION, small_group_fallback=base.EXACT_FALLBACK)
+        permutation_direction=ORDER_DIRECTION,
+        small_group_fallback=base.EXACT_FALLBACK,
+    )
 
 
 def _metadata(shape, profile, epsilon, residual_epsilon, reserve, digest, inner_profile):
-    m=_legacy_metadata(shape,profile,epsilon,residual_epsilon,reserve,digest)
+    m = _legacy_metadata(shape, profile, epsilon, residual_epsilon, reserve, digest)
     m.pop('residual_profile')
-    m.update(kind=KIND,transport='group-local-spatial+observed-reference-v2',
-        adaptive_policy=ADAPTIVE_POLICY,inner_profile=inner_profile)
+    m.update(
+        kind=KIND,
+        transport='group-local-spatial+observed-reference-v2',
+        adaptive_policy=ADAPTIVE_POLICY,
+        inner_profile=inner_profile,
+    )
     return m
 
 
-def _inner_packet(residual, clock, mask, ids, labels, groups, routes, epsilon, binary, digest, work, budget, inner_profile):
+def _inner_packet(
+    residual,
+    clock,
+    mask,
+    ids,
+    labels,
+    groups,
+    routes,
+    epsilon,
+    binary,
+    digest,
+    work,
+    budget,
+    inner_profile,
+):
     """Assemble the EXISTING observed transport using its unchanged helpers.
 
     The same Budget instance is passed to every author command and final decode;
@@ -146,48 +200,79 @@ def _inner_packet(residual, clock, mask, ids, labels, groups, routes, epsilon, b
     """
     import numpy as np
     from . import container
+
     side = dict(times=clock, valid=mask, track_ids=ids, routes=routes)
     if labels is not None:
         side['organ_labels'] = labels
-    identity = container.pack(side, dict(schema=1, kind='observed-reference-identity'), compression='zstd')
+    identity = container.pack(
+        side, dict(schema=1, kind='observed-reference-identity'), compression='zstd'
+    )
     if len(identity) > base.MAX_IDENTITY_BYTES:
         raise MemoryError('Exact observed identity side information exceeds cap')
     arrays = dict(identity=np.frombuffer(identity, np.uint8))
     stream_bytes = raw_samples = 0
     module = base._method('mdz', inner_profile)
-    base._guard_mdz_profile('mdz',inner_profile,groups)
+    base._guard_mdz_profile('mdz', inner_profile, groups)
     for index, group in enumerate(groups):
         budget.remaining()
-        rows = routes[group['route_start']:group['route_start']+group['rows']]
-        part = np.ascontiguousarray(residual[rows, group['start']:group['stop']], dtype='<f4')
+        rows = routes[group['route_start'] : group['route_start'] + group['rows']]
+        part = np.ascontiguousarray(residual[rows, group['start'] : group['stop']], dtype='<f4')
         if group['storage'] == 'raw':
             arrays[f'g{index:04d}_raw'] = part
             group['parameters'] = {}
-            raw_samples += group['rows']*(group['stop']-group['start'])
+            raw_samples += group['rows'] * (group['stop'] - group['start'])
         else:
-            streams, parameters = base._native_group(part, 'mdz', inner_profile, epsilon,
-                module, binary, budget, base.MAX_STREAM_BYTES-stream_bytes)
+            streams, parameters = base._native_group(
+                part,
+                'mdz',
+                inner_profile,
+                epsilon,
+                module,
+                binary,
+                budget,
+                base.MAX_STREAM_BYTES - stream_bytes,
+            )
             group['parameters'] = parameters
             for axis, payload in enumerate(streams):
                 arrays[f'g{index:04d}_s{axis}'] = np.frombuffer(payload, np.uint8)
                 stream_bytes += len(payload)
         base._workspace(residual.shape, sum(a.nbytes for a in arrays.values()), work)
-    metadata = dict(schema=1, kind='observed-author-reference', dtype='<f4', shape=list(residual.shape),
-        full_coverage=True, transport='equal-contiguous-visibility-runs-v1', method='mdz',
-        profile=inner_profile, epsilon=epsilon, author_commit=AUTHOR_COMMIT,
-        binary_sha256=digest, external_decoder_required=True, groups=groups,
-        small_group_fallback=base.EXACT_FALLBACK)
+    metadata = dict(
+        schema=1,
+        kind='observed-author-reference',
+        dtype='<f4',
+        shape=list(residual.shape),
+        full_coverage=True,
+        transport='equal-contiguous-visibility-runs-v1',
+        method='mdz',
+        profile=inner_profile,
+        epsilon=epsilon,
+        author_commit=AUTHOR_COMMIT,
+        binary_sha256=digest,
+        external_decoder_required=True,
+        groups=groups,
+        small_group_fallback=base.EXACT_FALLBACK,
+    )
     blob = container.pack(arrays, metadata, compression='none')
     if len(blob) > MAX_ARCHIVE_BYTES:
         raise MemoryError('Observed MDZ inner packet exceeds complete archive cap')
-    return blob, dict(author_stream_bytes=stream_bytes, exact_fallback_observations=raw_samples,
-                     exact_fallback_coordinate_bytes=raw_samples*12, identity_packet_bytes=len(identity))
+    return blob, dict(
+        author_stream_bytes=stream_bytes,
+        exact_fallback_observations=raw_samples,
+        exact_fallback_coordinate_bytes=raw_samples * 12,
+        identity_packet_bytes=len(identity),
+    )
 
 
 def _permutation(value, rows):
     import numpy as np
-    if (not isinstance(value, np.ndarray) or value.dtype != np.dtype('<i4')
-            or value.shape != (rows,) or not np.array_equal(np.sort(value), np.arange(rows))):
+
+    if (
+        not isinstance(value, np.ndarray)
+        or value.dtype != np.dtype('<i4')
+        or value.shape != (rows,)
+        or not np.array_equal(np.sort(value), np.arange(rows))
+    ):
         raise ValueError('Malformed interval-local row permutation')
     return value
 
@@ -195,32 +280,54 @@ def _permutation(value, rows):
 def _unpack(blob, work, *, source_live=0):
     import numpy as np
     from . import container, motion_model
-    info, descriptors, compression = base._layout(blob, MAX_ARCHIVE_BYTES, base.MAX_GROUPS+2)
+
+    info, descriptors, compression = base._layout(blob, MAX_ARCHIVE_BYTES, base.MAX_GROUPS + 2)
     meta = info['metadata']
     # The requested spatial operation is unused on an all-exact field. Preserve
     # the direct witness bytes, and accept only that narrow base-format fallback.
     if isinstance(meta, dict) and meta.get('kind') == 'observed-author-reference':
         prepared = base._unpack(blob, work)
-        if (meta.get('method') != 'mdz' or meta.get('profile') != FULL_PROFILE
-                or any(g['storage'] != 'raw' for g in meta['groups'])):
+        if (
+            meta.get('method') != 'mdz'
+            or meta.get('profile') != FULL_PROFILE
+            or any(g['storage'] != 'raw' for g in meta['groups'])
+        ):
             raise ValueError('Only all-exact direct packets are spatial fallbacks')
         return dict(direct=True, prepared=prepared, metadata=meta)
     if not isinstance(meta, dict) or type(meta.get('schema')) is not int or meta.get('schema') != 1:
         raise ValueError('Malformed observed MDZ spatial archive identity')
     shape = base._runtime.shape(meta.get('shape'))
-    profile, epsilon, reserve = meta.get('profile'), meta.get('epsilon'), meta.get('formation_reserve')
-    if (profile not in PROFILES or compression != 'none'
-            or isinstance(epsilon, bool) or not isinstance(epsilon, (int, float)) or not math.isfinite(epsilon) or epsilon <= 0
-            or isinstance(reserve, bool) or not isinstance(reserve, (int, float)) or not math.isfinite(reserve) or not 0 <= reserve < epsilon
-            or not hexadecimal(meta.get('binary_sha256'), 64)):
+    profile, epsilon, reserve = (
+        meta.get('profile'),
+        meta.get('epsilon'),
+        meta.get('formation_reserve'),
+    )
+    if (
+        profile not in PROFILES
+        or compression != 'none'
+        or isinstance(epsilon, bool)
+        or not isinstance(epsilon, (int, float))
+        or not math.isfinite(epsilon)
+        or epsilon <= 0
+        or isinstance(reserve, bool)
+        or not isinstance(reserve, (int, float))
+        or not math.isfinite(reserve)
+        or not 0 <= reserve < epsilon
+        or not hexadecimal(meta.get('binary_sha256'), 64)
+    ):
         raise ValueError('Unsupported observed MDZ spatial method/quality identity')
     residual_epsilon = _residual_epsilon(epsilon, reserve, 'lattice' in profile)
-    legacy=meta.get('kind')==LEGACY_KIND
-    inner_profile=FULL_PROFILE if legacy else meta.get('inner_profile')
-    if inner_profile not in (FULL_PROFILE,SAFE_PROFILE):
+    legacy = meta.get('kind') == LEGACY_KIND
+    inner_profile = FULL_PROFILE if legacy else meta.get('inner_profile')
+    if inner_profile not in (FULL_PROFILE, SAFE_PROFILE):
         raise ValueError('Unsupported observed MDZ physical inner profile')
-    expected_metadata=(_legacy_metadata(shape,profile,epsilon,residual_epsilon,reserve,meta['binary_sha256'])
-        if legacy else _metadata(shape,profile,epsilon,residual_epsilon,reserve,meta['binary_sha256'],inner_profile))
+    expected_metadata = (
+        _legacy_metadata(shape, profile, epsilon, residual_epsilon, reserve, meta['binary_sha256'])
+        if legacy
+        else _metadata(
+            shape, profile, epsilon, residual_epsilon, reserve, meta['binary_sha256'], inner_profile
+        )
+    )
     if meta != expected_metadata:
         raise ValueError('Changed observed MDZ spatial profile/quality identity')
     if info['uncompressed_payload_bytes'] != info['payload_bytes']:
@@ -228,7 +335,13 @@ def _unpack(blob, work, *, source_live=0):
     if 'inner' not in descriptors:
         raise ValueError('Missing observed MDZ residual field')
     for name, (dims, dtype, extent) in descriptors.items():
-        cap = MAX_ARCHIVE_BYTES if name == 'inner' else MAX_ORDER_BYTES if name == 'orders' else motion_model.MAX_MODEL_BYTES
+        cap = (
+            MAX_ARCHIVE_BYTES
+            if name == 'inner'
+            else MAX_ORDER_BYTES
+            if name == 'orders'
+            else motion_model.MAX_MODEL_BYTES
+        )
         if len(dims) != 1 or dtype != np.uint8 or not 0 < extent <= cap:
             raise ValueError('Malformed observed MDZ bounded byte component')
     nested = _guard(shape, work, len(blob), source_live=source_live)
@@ -236,11 +349,16 @@ def _unpack(blob, work, *, source_live=0):
     inner = arrays['inner'].tobytes()
     prepared = base._unpack(inner, nested)
     _, im, identity, _ = prepared
-    if (im['method'] != 'mdz' or im['profile'] != inner_profile or im['shape'] != list(shape)
-            or im['epsilon'] != residual_epsilon or im['author_commit'] != AUTHOR_COMMIT
-            or im['binary_sha256'] != meta['binary_sha256']):
+    if (
+        im['method'] != 'mdz'
+        or im['profile'] != inner_profile
+        or im['shape'] != list(shape)
+        or im['epsilon'] != residual_epsilon
+        or im['author_commit'] != AUTHOR_COMMIT
+        or im['binary_sha256'] != meta['binary_sha256']
+    ):
         raise ValueError('Observed MDZ residual identity differs from wrapper')
-    if not legacy and inner_profile!=base.safe_mdz_profile(identity['valid']):
+    if not legacy and inner_profile != base.safe_mdz_profile(identity['valid']):
         raise ValueError('Observed MDZ inner profile differs from canonical safe field policy')
     eligible = [(i, g) for i, g in enumerate(im['groups']) if g['storage'] == 'author']
     if not eligible:
@@ -254,45 +372,61 @@ def _unpack(blob, work, *, source_live=0):
         packed = arrays['orders'].tobytes()
         oi, od, _ = base._layout(packed, MAX_ORDER_BYTES, 1)
         count = len(identity['routes'])
-        if (oi['metadata'] != dict(schema=1, kind='observed-mdz-interval-orders', direction=ORDER_DIRECTION)
-                or od != {'permutation':((count,),np.dtype('<i4'),count*4)}):
+        if oi['metadata'] != dict(
+            schema=1, kind='observed-mdz-interval-orders', direction=ORDER_DIRECTION
+        ) or od != {'permutation': ((count,), np.dtype('<i4'), count * 4)}:
             raise ValueError('Malformed interval-local ordering extent')
-        order = container.unpack(packed, max_bytes=count*4)[0]['permutation']
+        order = container.unpack(packed, max_bytes=count * 4)[0]['permutation']
         for g in im['groups']:
-            start = g['route_start']; part = _permutation(order[start:start+g['rows']],g['rows'])
-            if g['storage'] == 'raw' and not np.array_equal(part,np.arange(g['rows'])):
+            start = g['route_start']
+            part = _permutation(order[start : start + g['rows']], g['rows'])
+            if g['storage'] == 'raw' and not np.array_equal(part, np.arange(g['rows'])):
                 raise ValueError('Exact fallback rows cannot be reordered')
-    models = {}; model_bytes = raw_model = 0
+    models = {}
+    model_bytes = raw_model = 0
     if 'lattice' in profile:
         for index, g in eligible:
-            name = f'g{index:04d}_model'; expected.add(name)
+            name = f'g{index:04d}_model'
+            expected.add(name)
             if name not in arrays:
                 raise ValueError('Missing interval-local lattice model')
-            payload = arrays[name].tobytes(); model_bytes += len(payload)
-            group_shape = (g['rows'],g['stop']-g['start'],3)
-            raw_model += motion_model._raw_bound(group_shape,'lattice')
+            payload = arrays[name].tobytes()
+            model_bytes += len(payload)
+            group_shape = (g['rows'], g['stop'] - g['start'], 3)
+            raw_model += motion_model._raw_bound(group_shape, 'lattice')
             if model_bytes > MAX_MODELS_BYTES:
                 raise MemoryError('Observed MDZ complete model bytes exceed cap')
             nested = _guard(shape, work, len(blob), raw_model, source_live)
-            models[index] = motion_model.decode_model(payload,group_shape,'lattice',nested)
+            models[index] = motion_model.decode_model(payload, group_shape, 'lattice', nested)
     if set(arrays) != expected:
         raise ValueError('Unexpected observed MDZ spatial components')
     nested = _guard(shape, work, len(blob), raw_model, source_live)
     # Recheck base live framing against the remaining budget including models.
     base._workspace(shape, container.packet_info(inner)['uncompressed_payload_bytes'], nested)
-    return dict(direct=False,prepared=prepared,metadata=meta,inner=inner,models=models,order=order,nested=nested)
+    return dict(
+        direct=False,
+        prepared=prepared,
+        metadata=meta,
+        inner=inner,
+        models=models,
+        order=order,
+        nested=nested,
+    )
 
 
 def _decode(blob, binary, digest, work, budget, *, source_live=0, prepared=None):
     import numpy as np
     from . import motion_model
+
     state = _unpack(blob, work, source_live=source_live) if prepared is None else prepared
     meta = state['metadata']
     if meta['binary_sha256'] != digest:
         raise ValueError('Observed MDZ spatial decoder binary differs from archived identity')
     if state['direct']:
-        return base._decode(blob,binary,digest,None,work,budget,prepared=state['prepared'])
-    correction = base._decode(state['inner'],binary,digest,None,state['nested'],budget,prepared=state['prepared'])
+        return base._decode(blob, binary, digest, None, work, budget, prepared=state['prepared'])
+    correction = base._decode(
+        state['inner'], binary, digest, None, state['nested'], budget, prepared=state['prepared']
+    )
     positions = correction.positions
     identity = state['prepared'][2]
     for index, group in enumerate(state['prepared'][1]['groups']):
@@ -300,25 +434,31 @@ def _decode(blob, binary, digest, work, budget, *, source_live=0, prepared=None)
         if group['storage'] == 'raw':
             continue
         start, stop = group['start'], group['stop']
-        rows = identity['routes'][group['route_start']:group['route_start']+group['rows']]
-        part = positions[rows,start:stop]
+        rows = identity['routes'][group['route_start'] : group['route_start'] + group['rows']]
+        part = positions[rows, start:stop]
         if index in state['models']:
             arrays, features = state['models'][index]
             predictor = motion_model.predict(arrays, features)
-            with np.errstate(over='ignore',invalid='ignore'):
-                part = (predictor+part.astype(np.float64)).astype(np.float32)
+            with np.errstate(over='ignore', invalid='ignore'):
+                part = (predictor + part.astype(np.float64)).astype(np.float32)
         if not np.all(np.isfinite(part)):
             raise ValueError('Observed MDZ model/correction reconstructed nonfinite samples')
         if state['order'] is None:
-            positions[rows,start:stop] = part
+            positions[rows, start:stop] = part
         else:
-            order = state['order'][group['route_start']:group['route_start']+group['rows']]
-            positions[rows[order],start:stop] = part
+            order = state['order'][group['route_start'] : group['route_start'] + group['rows']]
+            positions[rows[order], start:stop] = part
     if base._runtime.binary(binary)[1] != digest:
         raise ValueError('Observed MDZ decoder binary changed during reconstruction')
     budget.remaining()
-    return base.ObservedRecord(positions,correction.times,correction.valid,correction.track_ids,
-                               correction.organ_labels,meta)
+    return base.ObservedRecord(
+        positions,
+        correction.times,
+        correction.valid,
+        correction.track_ids,
+        correction.organ_labels,
+        meta,
+    )
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
@@ -326,111 +466,218 @@ def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seco
     # Decode does not need the requested encoder profile; archived identity is
     # validated before any external command, through the fixed format route.
     effective_wall = _wall(wall_seconds)
-    work = base._runtime.work(max_work_bytes); budget = base._runtime.budget(effective_wall)
-    prepared = _unpack(blob,work)
-    binary,digest = base._runtime.binary(binary)
-    return _decode(blob,binary,digest,work,budget,prepared=prepared)
+    work = base._runtime.work(max_work_bytes)
+    budget = base._runtime.budget(effective_wall)
+    prepared = _unpack(blob, work)
+    binary, digest = base._runtime.binary(binary)
+    return _decode(blob, binary, digest, work, budget, prepared=prepared)
 
 
-def encode_candidate(X,times,valid,epsilon,*,binary,profile,track_ids=None,organ_labels=None,
-                     max_work_bytes=DEFAULT_WORK_BYTES,wall_seconds=88,model_storage='auto-bitplanes'):
+def encode_candidate(
+    X,
+    times,
+    valid,
+    epsilon,
+    *,
+    binary,
+    profile,
+    track_ids=None,
+    organ_labels=None,
+    max_work_bytes=DEFAULT_WORK_BYTES,
+    wall_seconds=88,
+    model_storage='auto-bitplanes',
+):
     """Encode a finite spatial composition, freshly decode and audit the source."""
     import numpy as np
-    from . import api,container,motion_model,ordering
-    effective_wall = _options(profile,max_work_bytes,wall_seconds,model_storage)
+    from . import api, container, motion_model, ordering
+
+    effective_wall = _options(profile, max_work_bytes, wall_seconds, model_storage)
     budget = base._runtime.budget(effective_wall)
     work = base._runtime.work(max_work_bytes)
-    clock,mask,ids,labels = base._inputs(X,times,valid,epsilon,track_ids,organ_labels,work)
-    groups,routes = base._groups(mask); epsilon=float(epsilon)
-    inner_profile=base.safe_mdz_profile(mask)
-    eligible = any(g['storage']=='author' for g in groups)
-    _guard(X.shape,work,source_live=X.nbytes)
-    binary,digest = base._runtime.binary(binary)
-    began=time.monotonic(); models={}; model_bytes=raw_model=0; reserve=0.
-    residual=np.full(X.shape,np.nan,np.float32)
-    permutation=np.empty(len(routes),dtype='<i4') if eligible and 'morton' in profile else None
-    for index,group in enumerate(groups):
+    clock, mask, ids, labels = base._inputs(X, times, valid, epsilon, track_ids, organ_labels, work)
+    groups, routes = base._groups(mask)
+    epsilon = float(epsilon)
+    inner_profile = base.safe_mdz_profile(mask)
+    eligible = any(g['storage'] == 'author' for g in groups)
+    _guard(X.shape, work, source_live=X.nbytes)
+    binary, digest = base._runtime.binary(binary)
+    began = time.monotonic()
+    models = {}
+    model_bytes = raw_model = 0
+    reserve = 0.0
+    residual = np.full(X.shape, np.nan, np.float32)
+    permutation = np.empty(len(routes), dtype='<i4') if eligible and 'morton' in profile else None
+    for index, group in enumerate(groups):
         budget.remaining()
-        offset=group['route_start'];rows=routes[offset:offset+group['rows']]
-        start,stop=group['start'],group['stop']
-        part=np.ascontiguousarray(X[rows,start:stop],dtype='<f4')
-        if group['storage']=='raw':
-            residual[rows,start:stop]=part
-            if permutation is not None:permutation[offset:offset+group['rows']]=np.arange(group['rows'])
+        offset = group['route_start']
+        rows = routes[offset : offset + group['rows']]
+        start, stop = group['start'], group['stop']
+        part = np.ascontiguousarray(X[rows, start:stop], dtype='<f4')
+        if group['storage'] == 'raw':
+            residual[rows, start:stop] = part
+            if permutation is not None:
+                permutation[offset : offset + group['rows']] = np.arange(group['rows'])
             continue
         if permutation is not None:
-            order,_=ordering.order(part,clock[start:stop],np.ones(part.shape[:2],bool),mode='morton',max_work_bytes=work)
-            order=_permutation(order,group['rows']);permutation[offset:offset+group['rows']]=order
-            part=np.ascontiguousarray(part[order])
+            order, _ = ordering.order(
+                part,
+                clock[start:stop],
+                np.ones(part.shape[:2], bool),
+                mode='morton',
+                max_work_bytes=work,
+            )
+            order = _permutation(order, group['rows'])
+            permutation[offset : offset + group['rows']] = order
+            part = np.ascontiguousarray(part[order])
         if 'lattice' in profile:
-            raw_model+=motion_model._raw_bound(part.shape,'lattice')
-            _guard(X.shape,work,model_bytes,raw_model,X.nbytes)
-            model_work=work-X.nbytes-residual.nbytes-model_bytes*4-(8<<20)
-            payload=motion_model.fit_model(part,'lattice',max_work_bytes=model_work,storage=model_storage)
-            model_bytes+=len(payload)
-            if model_bytes>MAX_MODELS_BYTES:raise MemoryError('Observed MDZ complete model bytes exceed cap')
-            models[f'g{index:04d}_model']=np.frombuffer(payload,np.uint8)
-            arrays,features=motion_model.decode_model(payload,part.shape,'lattice',model_work)
-            predictor=motion_model.predict(arrays,features)
-            with np.errstate(over='ignore',invalid='ignore'):
-                correction=(part.astype(np.float64)-predictor).astype(np.float32)
-            if not np.all(np.isfinite(correction)):raise ValueError('Nonfinite observed MDZ float32 corrections')
-            reserve=max(reserve,_formation_reserve(part,predictor,correction,epsilon))
-            residual[rows,start:stop]=correction
-            del arrays,features,predictor,correction
+            raw_model += motion_model._raw_bound(part.shape, 'lattice')
+            _guard(X.shape, work, model_bytes, raw_model, X.nbytes)
+            model_work = work - X.nbytes - residual.nbytes - model_bytes * 4 - (8 << 20)
+            payload = motion_model.fit_model(
+                part, 'lattice', max_work_bytes=model_work, storage=model_storage
+            )
+            model_bytes += len(payload)
+            if model_bytes > MAX_MODELS_BYTES:
+                raise MemoryError('Observed MDZ complete model bytes exceed cap')
+            models[f'g{index:04d}_model'] = np.frombuffer(payload, np.uint8)
+            arrays, features = motion_model.decode_model(payload, part.shape, 'lattice', model_work)
+            predictor = motion_model.predict(arrays, features)
+            with np.errstate(over='ignore', invalid='ignore'):
+                correction = (part.astype(np.float64) - predictor).astype(np.float32)
+            if not np.all(np.isfinite(correction)):
+                raise ValueError('Nonfinite observed MDZ float32 corrections')
+            reserve = max(reserve, _formation_reserve(part, predictor, correction, epsilon))
+            residual[rows, start:stop] = correction
+            del arrays, features, predictor, correction
         else:
-            residual[rows,start:stop]=part
-    residual_epsilon=_residual_epsilon(epsilon,reserve,eligible and 'lattice' in profile)
-    order_blob=None
+            residual[rows, start:stop] = part
+    residual_epsilon = _residual_epsilon(epsilon, reserve, eligible and 'lattice' in profile)
+    order_blob = None
     if permutation is not None:
-        order_blob=container.pack(dict(permutation=permutation),dict(schema=1,kind='observed-mdz-interval-orders',direction=ORDER_DIRECTION),compression='zstd')
-        if len(order_blob)>MAX_ORDER_BYTES:raise MemoryError('Observed MDZ ordering packet exceeds cap')
-    nested=_guard(X.shape,work,model_bytes+(len(order_blob) if order_blob else 0),raw_model,X.nbytes)
-    inner,counts=_inner_packet(residual,clock,mask,ids,labels,groups,routes,residual_epsilon,binary,digest,nested,budget,inner_profile)
+        order_blob = container.pack(
+            dict(permutation=permutation),
+            dict(schema=1, kind='observed-mdz-interval-orders', direction=ORDER_DIRECTION),
+            compression='zstd',
+        )
+        if len(order_blob) > MAX_ORDER_BYTES:
+            raise MemoryError('Observed MDZ ordering packet exceeds cap')
+    nested = _guard(
+        X.shape, work, model_bytes + (len(order_blob) if order_blob else 0), raw_model, X.nbytes
+    )
+    inner, counts = _inner_packet(
+        residual,
+        clock,
+        mask,
+        ids,
+        labels,
+        groups,
+        routes,
+        residual_epsilon,
+        binary,
+        digest,
+        nested,
+        budget,
+        inner_profile,
+    )
     del residual
     if not eligible:
-        blob=inner
+        blob = inner
     else:
-        arrays=dict(inner=np.frombuffer(inner,np.uint8),**models)
-        if order_blob is not None:arrays['orders']=np.frombuffer(order_blob,np.uint8)
-        blob=container.pack(arrays,_metadata(X.shape,profile,epsilon,residual_epsilon,reserve,digest,inner_profile),compression='none')
-    if len(blob)>MAX_ARCHIVE_BYTES:raise MemoryError('Complete observed MDZ spatial archive exceeds64MiB')
-    if base._runtime.binary(binary)[1]!=digest:raise ValueError('Observed MDZ binary changed during encoding')
-    encode_seconds=time.monotonic()-began
-    began=time.monotonic();restored=_decode(blob,binary,digest,work,budget,source_live=X.nbytes)
-    decode_seconds=time.monotonic()-began;began=time.monotonic()
-    if (restored.positions.shape!=X.shape or restored.positions.dtype!=X.dtype
-            or restored.times.dtype!=clock.dtype or restored.times.tobytes()!=clock.tobytes()
-            or not np.array_equal(restored.valid,mask) or restored.track_ids.dtype!=ids.dtype
-            or restored.track_ids.tobytes()!=ids.tobytes()
-            or (labels is None)!=(restored.organ_labels is None)
-            or labels is not None and (restored.organ_labels.dtype!=labels.dtype or restored.organ_labels.tobytes()!=labels.tobytes())
-            or not np.all(np.isnan(restored.positions[~mask]))):
+        arrays = dict(inner=np.frombuffer(inner, np.uint8), **models)
+        if order_blob is not None:
+            arrays['orders'] = np.frombuffer(order_blob, np.uint8)
+        blob = container.pack(
+            arrays,
+            _metadata(X.shape, profile, epsilon, residual_epsilon, reserve, digest, inner_profile),
+            compression='none',
+        )
+    if len(blob) > MAX_ARCHIVE_BYTES:
+        raise MemoryError('Complete observed MDZ spatial archive exceeds64MiB')
+    if base._runtime.binary(binary)[1] != digest:
+        raise ValueError('Observed MDZ binary changed during encoding')
+    encode_seconds = time.monotonic() - began
+    began = time.monotonic()
+    restored = _decode(blob, binary, digest, work, budget, source_live=X.nbytes)
+    decode_seconds = time.monotonic() - began
+    began = time.monotonic()
+    if (
+        restored.positions.shape != X.shape
+        or restored.positions.dtype != X.dtype
+        or restored.times.dtype != clock.dtype
+        or restored.times.tobytes() != clock.tobytes()
+        or not np.array_equal(restored.valid, mask)
+        or restored.track_ids.dtype != ids.dtype
+        or restored.track_ids.tobytes() != ids.tobytes()
+        or (labels is None) != (restored.organ_labels is None)
+        or labels is not None
+        and (
+            restored.organ_labels.dtype != labels.dtype
+            or restored.organ_labels.tobytes() != labels.tobytes()
+        )
+        or not np.all(np.isnan(restored.positions[~mask]))
+    ):
         raise ValueError('Observed MDZ changed original clock/visibility/row identity')
-    quality=api.audit(X,restored.positions,mask,epsilon)
-    if not quality['passed']:raise ValueError('Observed MDZ fresh original-source float32 Euclidean audit failed')
+    quality = api.audit(X, restored.positions, mask, epsilon)
+    if not quality['passed']:
+        raise ValueError('Observed MDZ fresh original-source float32 Euclidean audit failed')
     budget.remaining()
-    return blob,dict(method='Observed MDZ spatial composition',profile=profile,requested_profile=profile,
+    return blob, dict(
+        method='Observed MDZ spatial composition',
+        profile=profile,
+        requested_profile=profile,
         effective_profile=profile if eligible else 'direct-exact-observed',
         fallback_reason=None if eligible else 'no-author-sized-contiguous-visibility-groups',
-        requested_inner_profile=LOGICAL_SAFE_PROFILE,effective_inner_profile=inner_profile,
+        requested_inner_profile=LOGICAL_SAFE_PROFILE,
+        effective_inner_profile=inner_profile,
         adaptive_policy=ADAPTIVE_POLICY,
-        **counts,complete_bytes=len(blob),inner_packet_bytes=len(inner),model_bytes=model_bytes,
+        **counts,
+        complete_bytes=len(blob),
+        inner_packet_bytes=len(inner),
+        model_bytes=model_bytes,
         order_packet_bytes=len(order_blob) if order_blob else 0,
-        outer_framing_bytes=len(blob)-len(inner)-model_bytes-(len(order_blob) if order_blob else 0),
-        source_shape=list(X.shape),source_dtype=X.dtype.str,visible_samples=int(mask.sum()),
-        raw_coordinate_bytes=int(X.nbytes),full_coverage=True,track_coverage=1.,sample_coverage=1.,
-        audit_passed=True,epsilon=epsilon,residual_epsilon=residual_epsilon,formation_reserve=reserve,
-        max_error=quality['max_error'],rms_error=quality['rms_error'],p99_error=quality['p99_error'],
-        encode_seconds=encode_seconds,decode_seconds=decode_seconds,audit_seconds=time.monotonic()-began,
-        model_storage_requested=model_storage,visibility_groups=len(groups),row_routes=len(routes),
-        author_commit=AUTHOR_COMMIT,binary_sha256=digest,author_core_unchanged=True,
-        author_command_count=len(budget.commands),author_child_limits_verified=all(x['known'] for x in budget.child_limits),
-        total_including_author_child_cpu_seconds=budget.cpu()-budget.start_cpu,
+        outer_framing_bytes=len(blob)
+        - len(inner)
+        - model_bytes
+        - (len(order_blob) if order_blob else 0),
+        source_shape=list(X.shape),
+        source_dtype=X.dtype.str,
+        visible_samples=int(mask.sum()),
+        raw_coordinate_bytes=int(X.nbytes),
+        full_coverage=True,
+        track_coverage=1.0,
+        sample_coverage=1.0,
+        audit_passed=True,
+        epsilon=epsilon,
+        residual_epsilon=residual_epsilon,
+        formation_reserve=reserve,
+        max_error=quality['max_error'],
+        rms_error=quality['rms_error'],
+        p99_error=quality['p99_error'],
+        encode_seconds=encode_seconds,
+        decode_seconds=decode_seconds,
+        audit_seconds=time.monotonic() - began,
+        model_storage_requested=model_storage,
+        visibility_groups=len(groups),
+        row_routes=len(routes),
+        author_commit=AUTHOR_COMMIT,
+        binary_sha256=digest,
+        author_core_unchanged=True,
+        author_command_count=len(budget.commands),
+        author_child_limits_verified=all(x['known'] for x in budget.child_limits),
+        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
         byte_scope='Complete interval models/permutations, observed residual packet, exact clocks/masks/IDs/labels/routing and all framing',
         error_scope='Every original observed float32 XYZ sample after decoded prediction plus correction and source cast; hidden samples NaN',
         prediction_context='Independent original contiguous-visibility groups; group-local stored-to-original route permutations; no imputation or topology',
-        resource_limits=dict(max_work_bytes=work,child_address_space_bytes=768<<20,max_groups=base.MAX_GROUPS,
-            max_routes=base.MAX_ROUTES,max_model_bytes=MAX_MODELS_BYTES,max_model_raw_bytes=MAX_MODEL_RAW_BYTES,
-            max_archive_bytes=MAX_ARCHIVE_BYTES,candidate_cpu_seconds=90,candidate_wall_seconds=effective_wall,
-            requested_wall_seconds=wall_seconds))
+        resource_limits=dict(
+            max_work_bytes=work,
+            child_address_space_bytes=768 << 20,
+            max_groups=base.MAX_GROUPS,
+            max_routes=base.MAX_ROUTES,
+            max_model_bytes=MAX_MODELS_BYTES,
+            max_model_raw_bytes=MAX_MODEL_RAW_BYTES,
+            max_archive_bytes=MAX_ARCHIVE_BYTES,
+            candidate_cpu_seconds=90,
+            candidate_wall_seconds=effective_wall,
+            requested_wall_seconds=wall_seconds,
+        ),
+    )
