@@ -60,6 +60,17 @@ def dump(path, value):
     temporary.replace(path)
 
 
+# Numerical-library thread variables pinned to one before any numerical import.
+THREAD_ENVIRONMENT = (
+    'OPENBLAS_NUM_THREADS',
+    'OMP_NUM_THREADS',
+    'MKL_NUM_THREADS',
+    'NUMBA_NUM_THREADS',
+    'NUMEXPR_NUM_THREADS',
+    'OMP_THREAD_LIMIT',
+)
+
+
 def install_limits(worker=False, *, limits=None, parent_cpu_seconds=180):
     p = DEFAULT_LIMITS if limits is None else limits
     from trajectory_common.reference_runtime import configure_reference_child_limits
@@ -85,14 +96,7 @@ def install_limits(worker=False, *, limits=None, parent_cpu_seconds=180):
     old = resource.getrlimit(resource.RLIMIT_CPU)[1]
     cpu = requested if old == resource.RLIM_INFINITY else min(requested, old)
     resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
-    for name in (
-        'OPENBLAS_NUM_THREADS',
-        'OMP_NUM_THREADS',
-        'MKL_NUM_THREADS',
-        'NUMBA_NUM_THREADS',
-        'NUMEXPR_NUM_THREADS',
-        'OMP_THREAD_LIMIT',
-    ):
+    for name in THREAD_ENVIRONMENT:
         os.environ[name] = '1'
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
 

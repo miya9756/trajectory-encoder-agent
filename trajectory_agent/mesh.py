@@ -26,6 +26,13 @@ MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
 MAX_FACES = 16384
 from trajectory_common.validation import bounded_int as _integer
+from .candidate_search import (
+    Incumbent,
+    SearchFailure,
+    SearchTimeout,
+    failure_fields,
+    implementation_fingerprints,
+)
 from trajectory_common.mesh_policies import PROFILES, candidate_descriptions
 
 # Public rows stay detached JSON-compatible dictionaries for custom callers.
@@ -44,16 +51,12 @@ PROTECTED_OPTIONS = {
 }
 
 
-class MeshSelectionFailure(ValueError):
-    def __init__(self, message, plan):
-        super().__init__(message)
-        self.plan = plan
+class MeshSelectionFailure(SearchFailure):
+    pass
 
 
-class MeshSelectionTimeout(TimeoutError):
-    def __init__(self, message, plan):
-        super().__init__(message)
-        self.plan = plan
+class MeshSelectionTimeout(SearchTimeout):
+    pass
 
 
 def _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes):
@@ -149,7 +152,8 @@ def encode_candidate(
     trajectory packets and the same lossless topology wrapper.
     """
     import numpy as np
-    from trajectory_codec import api, container, mesh_archive, mesh_metrics
+    from trajectory_codec import api, container
+    from trajectory_codec import mesh_archive, mesh_metrics
 
     X, clock, faces, epsilon = _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes)
     from trajectory_codec.mesh_identity import capture_faces, audit_faces
@@ -267,9 +271,7 @@ def encode_candidate(
 
 
 def _source_fingerprints():
-    from trajectory_common.source_inventory import source_fingerprints
-
-    return source_fingerprints(Path(__file__).resolve().parents[1])
+    return implementation_fingerprints()
 
 
 def _identity(X, times, triangles):
@@ -368,8 +370,7 @@ def select_mesh_encoder(
         candidates=[],
         selected=None,
     )
-    best = None
-    best_metrics = None
+    best = Incumbent()
     try:
         for policy in policies:
             if wall_seconds is not None and time.monotonic() - started > wall_seconds:
@@ -390,9 +391,7 @@ def select_mesh_encoder(
                     raise TimeoutError("Whole mesh comparison wall deadline exhausted")
                 row.update(metrics)
                 row.update(label=policy["label"], passed=True, complete_packet_bytes=len(blob))
-                if best is None or len(blob) < len(best):
-                    best = blob
-                    best_metrics = dict(row)
+                best.offer(blob, dict(row))
                 del blob
             except TimeoutError as error:
                 blob = None
@@ -400,8 +399,7 @@ def select_mesh_encoder(
                     passed=False,
                     complete_bytes=None,
                     complete_packet_bytes=None,
-                    error_type=type(error).__name__,
-                    error=str(error)[:2048],
+                    **failure_fields(error),
                 )
                 plan["candidates"].append(row)
                 raise
@@ -418,12 +416,11 @@ def select_mesh_encoder(
                     passed=False,
                     complete_bytes=None,
                     complete_packet_bytes=None,
-                    error_type=type(error).__name__,
-                    error=str(error)[:2048],
+                    **failure_fields(error),
                 )
             plan["candidates"].append(row)
     except TimeoutError as error:
-        best = None
+        best.clear()
         plan.update(status="incomplete", selected=None, elapsed_seconds=time.monotonic() - started)
         raise MeshSelectionTimeout(str(error), plan) from error
     end = _source_fingerprints()
@@ -435,13 +432,13 @@ def select_mesh_encoder(
     if end != fingerprints:
         plan["status"] = "failed"
         raise MeshSelectionFailure("Codec source changed during the full-mesh comparison", plan)
-    if best is None:
+    if not best:
         plan["status"] = "failed"
         raise MeshSelectionFailure(
             "No mesh candidate passed the complete source-sample audit", plan
         )
-    plan.update(status="complete", selected=best_metrics)
-    return best, plan
+    plan.update(status="complete", selected=best.info)
+    return best.blob, plan
 
 
 def _json(path, value):

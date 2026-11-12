@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import importlib
 import math
 
 import numpy as np
 
-from . import baselines, container
+from trajectory_codec import baselines
+from trajectory_codec import container
 
 BASELINES = baselines.METHODS
 TEMPORAL = (
@@ -35,6 +37,63 @@ METHODS = (
     + ('auto-spatiotemporal', 'auto-grouped')
 )
 DEFAULT_WORK_BYTES = 256 << 20
+
+
+@dataclass(frozen=True)
+class NativeMethod:
+    """How the shared packet API calls one native backend module.
+
+    ``module`` owns ``encode(X, times, valid, epsilon, method=..., **options)``
+    returning ``(arrays, details)`` and ``decode(arrays, details, times, valid)``
+    returning positions. The flags say which shared budgets each call receives.
+    """
+
+    module: str
+    encode_work: bool = True  # encode receives max_work_bytes
+    encode_threads: bool = False  # encode receives threads
+    decode_budget: bool = False  # decode receives max_work_bytes and threads
+    quantization_ratio: bool = False  # encode defaults quantization_ratio=1.0
+    storage_layouts: bool = False  # alternative control storage layouts apply
+
+
+def _family(names, module, **flags):
+    return {name: NativeMethod(module, **flags) for name in names}
+
+
+_BUDGETED = dict(encode_threads=True, decode_budget=True)
+# The single table of native packet methods. Composite Auto methods are searches
+# over these and have no backend module of their own.
+NATIVE_METHODS = {
+    **_family(BASELINES, 'baselines', encode_work=False),
+    **_family(EXTRA, 'predictive_extra'),
+    **_family(ZFP_TUNED, 'zfp_tuned'),
+    **_family(TRANSFORMS, 'transforms'),
+    **_family(TEMPORAL, 'temporal', quantization_ratio=True, storage_layouts=True, **_BUDGETED),
+    'dp-mixed-lp': NativeMethod('temporal_lp', quantization_ratio=True, **_BUDGETED),
+    'spatial-anchors': NativeMethod('spatial_anchors', **_BUDGETED),
+    'spatial-anchors-blend': NativeMethod('spatial_anchors', **_BUDGETED),
+    'spatial-basis': NativeMethod('spatial_basis', **_BUDGETED),
+    'affine-field': NativeMethod('affine_field', **_BUDGETED),
+    'control-field': NativeMethod('control_field', **_BUDGETED),
+    'grouped-sparse': NativeMethod('grouped_sparse', storage_layouts=True, **_BUDGETED),
+    'rigid-groups': NativeMethod('rigid_groups', **_BUDGETED),
+    'coverage-subset': NativeMethod('coverage', encode_work=False, decode_budget=True),
+}
+assert set(SPATIOTEMPORAL + GROUPED) <= set(NATIVE_METHODS)
+assert len(NATIVE_METHODS) == len(METHODS) - 2 + 3  # minus two Auto composites, plus library-only
+
+
+def native_method(method):
+    """Return the table entry for ``method`` or raise the public unknown-method error."""
+    entry = NATIVE_METHODS.get(method) if isinstance(method, str) else None
+    if entry is None:
+        raise ValueError('Unknown trajectory method: ' + str(method))
+    return entry
+
+
+def _has(method, flag):
+    entry = NATIVE_METHODS.get(method) if isinstance(method, str) else None
+    return entry is not None and getattr(entry, flag)
 
 
 @dataclass(frozen=True)
@@ -124,57 +183,7 @@ def audit(reference, reconstructed, valid, epsilon):
 
 
 def _backend(method):
-    if method == 'coverage-subset':
-        from . import coverage
-
-        return coverage
-    if method == 'grouped-sparse':
-        from . import grouped_sparse
-
-        return grouped_sparse
-    if method == 'rigid-groups':
-        from . import rigid_groups
-
-        return rigid_groups
-    if method == 'control-field':
-        from . import control_field
-
-        return control_field
-    if method in SPATIOTEMPORAL or method == 'spatial-anchors-blend':
-        if method.startswith('spatial-anchors'):
-            from . import spatial_anchors
-
-            return spatial_anchors
-        if method == 'spatial-basis':
-            from . import spatial_basis
-
-            return spatial_basis
-        from . import affine_field
-
-        return affine_field
-    if method in BASELINES:
-        return baselines
-    if method in EXTRA:
-        from . import predictive_extra
-
-        return predictive_extra
-    if method in ZFP_TUNED:
-        from . import zfp_tuned
-
-        return zfp_tuned
-    if method == 'dp-mixed-lp':
-        from . import temporal_lp
-
-        return temporal_lp
-    if method in TEMPORAL:
-        from . import temporal
-
-        return temporal
-    if method in TRANSFORMS:
-        from . import transforms
-
-        return transforms
-    raise ValueError('Unknown trajectory method: ' + str(method))
+    return importlib.import_module('.' + native_method(method).module, __package__)
 
 
 def _workspace_need(shape, method, options):
@@ -236,7 +245,7 @@ def _effective_search_options(method, options):
             effective.setdefault(name, param.default)
     effective.setdefault('storage_layout', 'absolute')
     effective.setdefault('drop_fraction', 0.0)
-    if method in TEMPORAL or method == 'dp-mixed-lp':
+    if _has(method, 'quantization_ratio'):
         effective.setdefault('quantization_ratio', 1.0)
         if 'quantization_ratio' not in options:
             effective['quantization_ratio'] = 1.0
@@ -262,7 +271,7 @@ def encode(
     path. ``verify=False`` packets enter reuse only after a caller audit accepts
     them; generic selection still freshly decodes/audits every outer candidate.
     """
-    from . import search
+    from trajectory_codec import search
 
     session = search.current_session()
     composite = isinstance(method, str) and method in search.COMPOSITES
@@ -409,7 +418,7 @@ def _encode_impl(
     ):
         raise ValueError('drop_fraction must be finite and in [0,0.25]')
     if drop_fraction:
-        from . import coverage
+        from trajectory_codec import coverage
 
         packet = coverage.encode_subset(
             X,
@@ -544,35 +553,21 @@ def _encode_impl(
         'delta-zigzag-bitplanes',
     ):
         raise ValueError('Unknown temporal storage layout')
-    if storage_layout != 'absolute' and method not in TEMPORAL + ('grouped-sparse',):
+    if storage_layout != 'absolute' and not _has(method, 'storage_layouts'):
         raise ValueError('Storage layouts require a temporal or grouped-sparse codec')
     if storage_layout.startswith('spatial-') and method != 'grouped-sparse':
         raise ValueError('Spatial control prediction requires grouped-sparse ordering')
     from threadpoolctl import threadpool_limits
 
     with threadpool_limits(limits=1):
+        entry = native_method(method)
         kwargs = dict(options)
-        if (
-            method in TRANSFORMS
-            or method in TEMPORAL
-            or method in EXTRA
-            or method in ZFP_TUNED
-            or method in SPATIOTEMPORAL
-            or method in GROUPED
-            or method == 'spatial-anchors-blend'
-            or method == 'dp-mixed-lp'
-        ):
+        if entry.encode_work:
             kwargs['max_work_bytes'] = max_work_bytes
-        if (
-            method in TEMPORAL
-            or method in SPATIOTEMPORAL
-            or method in GROUPED
-            or method == 'spatial-anchors-blend'
-            or method == 'dp-mixed-lp'
-        ):
+        if entry.encode_threads:
             kwargs['threads'] = threads
-            if method in TEMPORAL or method == 'dp-mixed-lp':
-                kwargs.setdefault('quantization_ratio', 1.0)
+        if entry.quantization_ratio:
+            kwargs.setdefault('quantization_ratio', 1.0)
         arrays, details = backend.encode(X, times, valid, float(epsilon), method=method, **kwargs)
     if any(name.startswith('_') for name in arrays):
         raise ValueError('Backend used a reserved array name')
@@ -589,7 +584,7 @@ def _encode_impl(
         arrays, metadata, compression='none' if method == 'raw' else 'zstd', level=3
     )
     if storage_layout != 'absolute':
-        from . import temporal_layout
+        from trajectory_codec import temporal_layout
 
         layout_valid = valid[arrays['track_order']] if details.get('track_ordered') else valid
         automatic = storage_layout in ('auto', 'auto-bitplanes')
@@ -649,7 +644,7 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         need += math.prod(shape) * 256
     if need > max_work_bytes:
         raise MemoryError('Decoded packet exceeds working-memory budget')
-    from .search import current_session
+    from trajectory_codec.search import current_session
 
     session = current_session()
     if session is not None:
@@ -676,10 +671,7 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     with threadpool_limits(limits=1):
         kwargs = (
             dict(max_work_bytes=max_work_bytes, threads=threads)
-            if method in TEMPORAL
-            or method in SPATIOTEMPORAL
-            or method in GROUPED
-            or method in ('coverage-subset', 'spatial-anchors-blend', 'dp-mixed-lp')
+            if _has(method, 'decode_budget')
             else {}
         )
         positions = _backend(method).decode(arrays, meta['details'], times, valid, **kwargs)

@@ -18,10 +18,11 @@ from __future__ import annotations
 import hashlib
 import json
 import math
-from pathlib import Path
 import time
 
 import numpy as np
+
+from .candidate_search import SearchFailure, implementation_fingerprints
 
 MAX_PILOT_TRACKS = 512
 MAX_TILE_TRACKS = 256
@@ -31,19 +32,12 @@ MAX_CANDIDATES = 12
 DEFAULT_WORK_BYTES = 256 << 20
 
 
-class SelectionFailure(ValueError):
+class SelectionFailure(SearchFailure):
     """A failed measured search, preserving reviewable JSON-compatible evidence."""
-
-    def __init__(self, message, plan):
-        super().__init__(message)
-        self.plan = plan
-        self.evidence = plan
 
 
 def _source_fingerprints():
-    from trajectory_common.source_inventory import source_fingerprints
-
-    return source_fingerprints(Path(__file__).resolve().parents[1])
+    return implementation_fingerprints()
 
 
 def _integer(value, name, low, high):

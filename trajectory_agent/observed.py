@@ -20,6 +20,13 @@ import time
 from collections.abc import Mapping
 
 from trajectory_common.validation import bounded_int as _integer
+from .candidate_search import (
+    Incumbent,
+    SearchFailure,
+    SearchTimeout,
+    failure_fields,
+    implementation_fingerprints,
+)
 from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
 from trajectory_common.observed_policies import (
     PROFILES,
@@ -41,18 +48,12 @@ _METADATA_EXPANSION = 128
 _METADATA_WORK = 16 << 20
 
 
-class FieldSelectionFailure(ValueError):
-    def __init__(self, message, plan):
-        super().__init__(message)
-        self.plan = plan
-        self.evidence = plan
+class FieldSelectionFailure(SearchFailure):
+    pass
 
 
-class FieldSelectionTimeout(TimeoutError):
-    def __init__(self, message, plan):
-        super().__init__(message)
-        self.plan = plan
-        self.evidence = plan
+class FieldSelectionTimeout(SearchTimeout):
+    pass
 
 
 class CandidateUnavailable(ValueError):
@@ -134,9 +135,7 @@ def _fingerprint(x, clock, mask, ids, labels):
 
 def source_fingerprints():
     """Bounded recursive implementation inventory for this measured workflow."""
-    from trajectory_common.source_inventory import source_fingerprints as inventory
-
-    return inventory(Path(__file__).resolve().parents[1])
+    return implementation_fingerprints()
 
 
 def _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes):
@@ -743,7 +742,7 @@ def select_field_encoder(
         ),
         elapsed_seconds=0.0,
     )
-    best = None
+    best = Incumbent()
 
     def checkpoint():
         plan['elapsed_seconds'] = time.monotonic() - started
@@ -762,7 +761,7 @@ def select_field_encoder(
                 status='pending',
                 passed=False,
                 complete_bytes=None,
-                retained_incumbent_bytes=len(best[0]) if best else 0,
+                retained_incumbent_bytes=len(best),
             )
             unavailable = _compatible(definition, source, binaries, plas_python)
             if unavailable:
@@ -794,8 +793,7 @@ def select_field_encoder(
                     # until this check; rejection retains only a small failure.
                     _serialized_plan(dict(plan, candidates=plan['candidates'] + [accepted_row]))
                     row = accepted_row
-                    if best is None or len(blob) < len(best[0]):
-                        best = blob, definition['label'], metrics
+                    best.offer(blob, definition['label'])
                     blob = None
                 except Exception as error:
                     accepted_row = None
@@ -805,8 +803,7 @@ def select_field_encoder(
                         if isinstance(error, (MemoryError, TimeoutError))
                         else 'failed',
                         complete_bytes=None,
-                        error_type=type(error).__name__,
-                        error=str(error)[:2048],
+                        **failure_fields(error),
                         attempted_seconds=time.perf_counter() - began,
                         candidate_workspace_bytes=work,
                     )
@@ -820,7 +817,7 @@ def select_field_encoder(
             plan['candidates'].append(row)
             checkpoint()
         _remaining(deadline)
-        if best is None:
+        if not best:
             plan.update(status='failed', error='No complete observed-field candidate passed')
             checkpoint()
             raise FieldSelectionFailure(plan['error'], plan)
@@ -828,7 +825,7 @@ def select_field_encoder(
         # candidates, caller mutations or changed dependencies cannot replace
         # this final complete decode and original-snapshot acceptance.
         final_quality = _audit_candidate(
-            best[0],
+            best.blob,
             source,
             epsilon,
             binaries,
@@ -849,9 +846,9 @@ def select_field_encoder(
         plan.update(
             status='selected',
             selected=dict(
-                label=best[1],
-                complete_bytes=len(best[0]),
-                archive_sha256=hashlib.sha256(best[0]).hexdigest(),
+                label=best.info,
+                complete_bytes=len(best),
+                archive_sha256=hashlib.sha256(best.blob).hexdigest(),
                 objective=objective,
                 independent_audit=final_quality,
             ),
@@ -863,7 +860,7 @@ def select_field_encoder(
             skipped_candidates=sum(r['status'] == 'skipped' for r in plan['candidates']),
         )
         checkpoint()
-        return best[0], plan
+        return best.blob, plan
     except TimeoutError as error:
         plan.update(status='timed-out', selected=None, error=str(error)[:2048])
         try:

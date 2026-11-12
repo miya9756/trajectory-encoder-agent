@@ -215,17 +215,7 @@ def _limits(request, *, worker):
         address_space_bytes=list(resource.getrlimit(resource.RLIMIT_AS)),
         cpu_seconds=list(resource.getrlimit(resource.RLIMIT_CPU)),
         file_bytes=list(resource.getrlimit(resource.RLIMIT_FSIZE)),
-        thread_environment={
-            key: os.environ[key]
-            for key in (
-                'OPENBLAS_NUM_THREADS',
-                'OMP_NUM_THREADS',
-                'MKL_NUM_THREADS',
-                'NUMBA_NUM_THREADS',
-                'NUMEXPR_NUM_THREADS',
-                'OMP_THREAD_LIMIT',
-            )
-        },
+        thread_environment={key: os.environ[key] for key in runtime.THREAD_ENVIRONMENT},
     )
 
 

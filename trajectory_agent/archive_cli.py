@@ -26,6 +26,7 @@ import tempfile
 import time
 
 from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
+from trajectory_common.experiment_runtime import THREAD_ENVIRONMENT
 from trajectory_common.publication import publish_directory as _publish_directory
 
 MAX_INPUT_BYTES = 64 << 20
@@ -156,14 +157,7 @@ def _input(path, *, expected=None, read=False):
 def _limits(request, *, worker):
     allowed = os.sched_getaffinity(0)
     os.sched_setaffinity(0, {min(allowed)})
-    for name in (
-        'OPENBLAS_NUM_THREADS',
-        'OMP_NUM_THREADS',
-        'MKL_NUM_THREADS',
-        'NUMBA_NUM_THREADS',
-        'NUMEXPR_NUM_THREADS',
-        'OMP_THREAD_LIMIT',
-    ):
+    for name in THREAD_ENVIRONMENT:
         os.environ[name] = '1'
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
     memory = request['memory_mib'] << 20
@@ -194,17 +188,7 @@ def _limits(request, *, worker):
         address_space_bytes=list(resource.getrlimit(resource.RLIMIT_AS)),
         cpu_seconds=list(resource.getrlimit(resource.RLIMIT_CPU)),
         file_bytes=list(resource.getrlimit(resource.RLIMIT_FSIZE)),
-        thread_environment={
-            name: os.environ[name]
-            for name in (
-                'OPENBLAS_NUM_THREADS',
-                'OMP_NUM_THREADS',
-                'MKL_NUM_THREADS',
-                'NUMBA_NUM_THREADS',
-                'NUMEXPR_NUM_THREADS',
-                'OMP_THREAD_LIMIT',
-            )
-        },
+        thread_environment={name: os.environ[name] for name in THREAD_ENVIRONMENT},
     )
 
 
