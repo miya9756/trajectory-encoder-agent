@@ -452,7 +452,7 @@ Running four or ten candidates is cheaper than being wrong.
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{generated/rd_rms.pdf}
-\caption{Rate against measured RMS error. Each point is a complete, audited archive (the sum of six for the mesh datasets); lines join measured settings and imply nothing in between. The selector is evaluated at thirteen tolerances, the fixed encoders at the five strict ones. Crosses are video configurations whose \emph{worst} error is large (\cref{sec:video}).}
+\caption{Rate against measured RMS error for the selector and for each baseline run on its own. Each point is a complete, audited archive (the sum of six for the mesh datasets); lines join measured settings and imply nothing in between. The selector is evaluated at thirteen tolerances, the baselines at the five strict ones. Crosses are video configurations whose \emph{worst} error is large (\cref{sec:video}). The compositions and our native encoders are listed in \cref{tab:middle} and plotted in the supplement.}
 \label{fig:rd}
 \end{figure*}
 
@@ -472,7 +472,7 @@ Method & MB & b/p & MB & b/p & MB & b/p\\
 \end{tabular}
 \end{table}
 
-\Cref{fig:rd} plots rate against measured error and \cref{tab:middle} lists every method at the middle tolerance.
+\Cref{fig:rd} plots rate against measured error for the selector and the standalone baselines, and \cref{tab:middle} lists every method at the middle tolerance.
 
 At the middle tolerance the selector needs $4.7$, $5.1$ and $7.5$ bits per position on the three datasets, which is $20\times$, $19\times$ and $13\times$ smaller than the raw positions.
 By construction it is never larger than any of its own candidates.
@@ -485,7 +485,14 @@ The value of selecting is less the last few percent than not having to know in a
 Among the fixed encoders, the MDZ family leads on meshes at every strict tolerance.
 Our native polynomial encoder with bit-plane layout matches plain MDZ on cloth ($4.404$ against $4.403$\,MB) but is $59\%$ larger on DeformingThings4D.
 The same polynomial encoder with its earlier automatic layout is $23\%$ larger than the bit-plane version on cloth: how the integers are laid out for the entropy coder mattered more than how the breakpoints were chosen.
-On GrowFields the native encoder and HRTC trade places: the native archive is $23\%$ smaller at the tightest strict tolerance and HRTC's is $16\%$ smaller at the loosest. The selector's curve in \cref{fig:rd} is the lower of the two at each tolerance.
+On GrowFields the native encoder and HRTC trade places: the native archive is $23\%$ smaller at the tightest strict tolerance and HRTC's is $16\%$ smaller at the loosest. The selector takes the smaller of the two at each tolerance, which is why its curve in \cref{fig:rd} leaves HRTC's at tight tolerances and joins it at loose ones.
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_time.pdf}
+\caption{Rate against time for the methods of \cref{fig:rd}; lower left is better. Top: verified encoding time, which for every method covers encoding, a fresh decode and the audit. Bottom: time of one cold decode. Times are totals over the fields of a dataset, on one CPU core, from one rerun of the study. The selector pays for all of its candidates when encoding and only for the winner when decoding.}
+\label{fig:time}
+\end{figure*}
 
 \subsection{Video coding under a hard bound}
 \label{sec:video}
@@ -540,10 +547,15 @@ That is the case for spending effort on selection first.
 
 \subsection{Cost}
 
-Selection is not free.
+Selection is not free, and \cref{fig:time} shows what it costs.
 The selector encodes, decodes and audits every candidate, so encoding takes roughly the sum of its candidates' times.
-In our published timings at the middle tolerance, the full selection took $10$\,s for GrowFields (ten candidates), $26$\,s for the six cloth fields and $20$\,s for the six DeformingThings4D fields (four candidates each), on one CPU core; in an earlier matched run, plain MDZ alone took $8.6$\,s and $6.9$\,s on the two mesh datasets, so selection cost about $2.6\times$.
-Decoding costs what the winning format costs, since the decoder runs only the winner: $0.4$\,s, $1.6$\,s and $0.7$\,s for the three datasets, including starting the external decoder.
+At the middle tolerance the full selection took $9.6$\,s for GrowFields (ten candidates), $24$\,s for the six cloth fields and $18$\,s for the six DeformingThings4D fields (four candidates each), on one CPU core.
+Plain MDZ alone took $9.0$\,s and $7.1$\,s on the two mesh datasets, so selection cost about $2.6\times$ there; on GrowFields, where a single candidate takes about a second, it cost about ten times one candidate.
+On the mesh datasets the selector still encodes faster than Mix-Piece and than the grid-and-video route.
+
+Decoding costs what the winning format costs, since the decoder runs only the winner: $0.4$\,s, $1.4$\,s and $0.7$\,s for the three datasets, including starting the external decoder.
+That is within a factor of two of plain MDZ ($0.8$\,s and $0.7$\,s on the mesh datasets); the difference on cloth comes from the lattice compositions, which decode more slowly than plain MDZ.
+The steps in the selector's decoding curves are changes of winner, not noise: on GrowFields the native archive decodes in $0.4$\,s and the HRTC archive in $0.1$\,s.
 The system is meant for encode-once data; it is not a real-time encoder.
 
 \subsection{Reproducibility}
@@ -582,7 +594,7 @@ Larger point fields go through the streaming path, where the pilot's choice is n
 We have not measured throughput on very large fields.
 
 \paragraph{Timing.}
-Times are single runs on one core and include process start-up for external programs.
+Times are single runs on one core with Turbo Boost disabled, and include process start-up for external programs.
 They are indicative, not a benchmark of the underlying encoders.
 
 \paragraph{Toward dynamic Gaussians.}

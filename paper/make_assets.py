@@ -1,7 +1,12 @@
-"""Build the paper's figures and tables from the published points.
+"""Build the paper's figures and tables from recorded points.
 
-Reads ``docs/benchmarks/unified-current/points.csv`` only. It runs no encoder
-and loads no source field. Outputs go to ``paper/generated``.
+Sizes and errors come from ``docs/benchmarks/unified-current/points.csv``.
+Times come from ``paper/data/timing_points.csv``, the point file of one rerun
+of the same study (``stage5-v1``, protocol manifest ``aa26587f...``, one core
+of an Intel i9-14900K with Turbo Boost off), which timed every series; the
+published file has encode times for only two. The script checks that the two
+files agree on every archive size. It runs no encoder and loads no source
+field. Outputs go to ``paper/generated``.
 
     python paper/make_assets.py
 """
@@ -10,15 +15,19 @@ from __future__ import annotations
 
 import ast
 import csv
+import hashlib
 from pathlib import Path
 
 import matplotlib
 
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import FormatStrFormatter, LogLocator, NullFormatter
 
 ROOT = Path(__file__).resolve().parents[1]
 POINTS = ROOT / 'docs' / 'benchmarks' / 'unified-current' / 'points.csv'
+TIMING = Path(__file__).resolve().parent / 'data' / 'timing_points.csv'
+TIMING_SHA256 = '8742b39a007f0e73f68432e19f8acc70c95fde02ac5caf46f90c2bffcb6d62b5'
 OUT = Path(__file__).resolve().parent / 'generated'
 
 DATASETS = (('growfields', 'GrowFields'), ('cloth', 'Cloth'), ('dt4d', 'DeformingThings4D'))
@@ -47,6 +56,8 @@ STYLE = {
     'hevc12-lossless': ('12-bit grid + lossless HEVC', '#52616b', 'd'),
     'hevc-byteplanes-v4': ('Byte planes + lossless HEVC', '#1f2d3d', '^'),
 }
+# The main-text figures: the selector and each baseline run on its own.
+MAIN = ('selector', 'mdz', 'hrtc', 'sperr', 'pfpl', 'mixpiece', 'hevc8-gray')
 TABLE_ORDER = (
     'selector',
     'mdz-combined',
@@ -90,6 +101,110 @@ def load():
 
 def series(rows, dataset, name):
     return [r for r in rows if r['dataset'] == dataset and r['series'] == name]
+
+
+def load_timing(rows):
+    """The rerun's points, checked against the published sizes."""
+    assert hashlib.sha256(TIMING.read_bytes()).hexdigest() == TIMING_SHA256
+    with TIMING.open(newline='') as handle:
+        timed = list(csv.DictReader(handle))
+    for row in timed:
+        row['complete_bytes'] = int(row['complete_bytes'])
+        for key in (
+            'rate_bits_per_observed_XYZ',
+            'verified_encode_seconds',
+            'sourcefree_decode_seconds',
+        ):
+            row[key] = float(row[key])
+
+    def sizes(table):
+        return sorted((r['dataset'], r['series'], r['complete_bytes']) for r in table)
+
+    assert sizes(timed) == sizes(rows)
+    return timed
+
+
+def draw(axis, rows, dataset, x_key, keys, handles):
+    for key in keys:
+        label, colour, marker = STYLE[key]
+        points = sorted(series(rows, dataset, key), key=lambda r: r[x_key])
+        if not points:
+            continue
+        if x_key.endswith('_seconds'):
+            points.sort(key=lambda r: -r['rate_bits_per_observed_XYZ'])
+        ours = key == 'selector'
+        cross = marker == 'x'
+        (line,) = axis.plot(
+            [r[x_key] for r in points],
+            [r['rate_bits_per_observed_XYZ'] for r in points],
+            color=colour,
+            marker=marker,
+            markersize=7 if ours else 3.5,
+            linewidth=1.8 if ours else 0.8,
+            linestyle='-' if len(points) > 1 else 'none',
+            markeredgecolor=colour if cross else 'white',
+            markeredgewidth=0.9 if cross else 0.4,
+            zorder=5 if ours else 2,
+        )
+        handles.setdefault(label, line)
+    axis.set_xscale('log')
+    axis.grid(True, linewidth=0.3, alpha=0.5)
+    axis.set_ylim(bottom=0)
+    for side in ('top', 'right'):
+        axis.spines[side].set_visible(False)
+
+
+def legend(fig, handles, ncol, bottom):
+    fig.legend(
+        handles.values(),
+        handles.keys(),
+        loc='lower center',
+        ncol=ncol,
+        frameon=False,
+        fontsize=6.5,
+        columnspacing=1.2,
+        handlelength=1.8,
+    )
+    fig.tight_layout(rect=(0, bottom, 1, 1), w_pad=0.8)
+
+
+def main_figure(rows):
+    """Rate against RMS error: the selector and the standalone baselines."""
+    plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, axes = plt.subplots(1, 3, figsize=(7.1, 2.75))
+    handles = {}
+    for axis, (dataset, title) in zip(axes, DATASETS):
+        draw(axis, rows, dataset, 'rms_percent_D0', MAIN, handles)
+        axis.set_title(title, fontsize=8.5)
+        axis.set_xlabel('RMS error (% of initial diagonal)')
+    axes[0].set_ylabel('bits per observed XYZ')
+    legend(fig, handles, 7, 0.09)
+    fig.savefig(OUT / 'rd_rms.pdf')
+    plt.close(fig)
+
+
+def time_figure(timed):
+    """Rate against encoding time (top) and decoding time (bottom)."""
+    plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, grid = plt.subplots(2, 3, figsize=(7.1, 4.7))
+    handles = {}
+    panels = (
+        ('verified_encode_seconds', 'verified encoding time (s)'),
+        ('sourcefree_decode_seconds', 'decoding time (s)'),
+    )
+    for row, (axes, (x_key, x_label)) in enumerate(zip(grid, panels)):
+        for axis, (dataset, title) in zip(axes, DATASETS):
+            draw(axis, timed, dataset, x_key, MAIN, handles)
+            axis.xaxis.set_major_locator(LogLocator(subs=(1, 2, 5)))
+            axis.xaxis.set_major_formatter(FormatStrFormatter('%g'))
+            axis.xaxis.set_minor_formatter(NullFormatter())
+            if row == 0:
+                axis.set_title(title, fontsize=8.5)
+            axis.set_xlabel(x_label)
+        axes[0].set_ylabel('bits per observed XYZ')
+    legend(fig, handles, 7, 0.05)
+    fig.savefig(OUT / 'rd_time.pdf')
+    plt.close(fig)
 
 
 def figure(rows, x_key, x_label, name):
@@ -224,7 +339,9 @@ def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
     assert len(rows) == 201, len(rows)
-    figure(rows, 'rms_percent_D0', 'RMS error (% of initial diagonal)', 'rd_rms')
+    main_figure(rows)
+    time_figure(load_timing(rows))
+    figure(rows, 'rms_percent_D0', 'RMS error (% of initial diagonal)', 'rd_rms_all')
     figure(rows, 'max_error_percent_D0', 'worst error (% of initial diagonal)', 'rd_max')
     middle_table(rows)
     for dataset, _ in DATASETS:
