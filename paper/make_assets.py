@@ -27,7 +27,7 @@ from matplotlib.ticker import FormatStrFormatter, LogLocator, NullFormatter
 ROOT = Path(__file__).resolve().parents[1]
 POINTS = ROOT / 'docs' / 'benchmarks' / 'unified-current' / 'points.csv'
 TIMING = Path(__file__).resolve().parent / 'data' / 'timing_points.csv'
-TIMING_SHA256 = '8742b39a007f0e73f68432e19f8acc70c95fde02ac5caf46f90c2bffcb6d62b5'
+TIMING_SHA256 = '80e1c75f7dd22a1dbe8b92d1786d13160f576bc6335698c5df01eb3216f58758'
 OUT = Path(__file__).resolve().parent / 'generated'
 
 DATASETS = (('growfields', 'GrowFields'), ('cloth', 'Cloth'), ('dt4d', 'DeformingThings4D'))
