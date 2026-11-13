@@ -1,0 +1,35 @@
+\begin{tikzpicture}[
+  font=\small,
+  box/.style={draw=black!60, rounded corners=2pt, fill=blue!5, align=center, minimum height=1.05cm, inner sep=4pt},
+  once/.style={box, double, double distance=1pt, fill=blue!10},
+  stage/.style={draw=black!50, rounded corners=2pt, fill=white, align=center, minimum height=0.8cm, inner sep=3pt},
+  arr/.style={-{Stealth[length=5pt]}, thick, black!70},
+  note/.style={font=\footnotesize, text=black!70, align=center},
+]
+% encode row
+\node[box] (src) {source arrays\\{\footnotesize positions, times, \dots}};
+\node[once, right=0.55cm of src] (field) {\code{Field}\\{\footnotesize one record}};
+\node[once, right=0.55cm of field] (cat) {catalogue\\{\footnotesize rows + profiles}};
+\node[once, right=0.55cm of cat] (adapt) {adapter\\{\footnotesize runs one row}};
+\node[stage, right=0.9cm of adapt] (enc) {encode};
+\node[stage, right=0.4cm of enc] (dec) {decode\\{\footnotesize from bytes}};
+\node[stage, right=0.4cm of dec] (aud) {audit\\{\footnotesize every point}};
+\node[once, fit=(enc)(dec)(aud), inner sep=7pt, fill=none, label={[note]above:search loop: one trial per candidate}] (loop) {};
+\node[box, right=0.75cm of loop, fill=orange!12] (arc) {archive\\{\footnotesize smallest that passes}};
+\draw[arr] (src) -- (field);
+\draw[arr] (field) -- (cat);
+\draw[arr] (cat) -- (adapt);
+\draw[arr] (adapt) -- (loop);
+\draw[arr] (enc) -- (dec);
+\draw[arr] (dec) -- (aud);
+\draw[arr] (loop) -- (arc);
+\node[note, below=0.12cm of loop] (ev) {every row is kept as evidence: size, error, time, or reason for failing};
+% decode row
+\node[once, below=1.55cm of arc] (reg) {decoder registry\\{\footnotesize format name $\rightarrow$ one decoder}};
+\node[box, left=1.2cm of reg] (run) {decoder\\{\footnotesize native or author program}};
+\node[once, left=1.2cm of run] (out) {\code{Field}\\{\footnotesize same record type}};
+\draw[arr] (arc) -- (reg);
+\draw[arr] (reg) -- (run);
+\draw[arr] (run) -- (out);
+\node[note, left=0.5cm of out] {decoding uses the archive only:\\no source, no refit, no GPU};
+\end{tikzpicture}

@@ -1,0 +1,20 @@
+% Shared by main.tex and supplement.tex.
+\settopmatter{printacmref=false}
+\setcopyright{none}
+\renewcommand\footnotetextcopyrightpermission[1]{}
+\pagestyle{plain}
+\citestyle{acmauthoryear}
+
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc}
+\usepackage[capitalise,noabbrev]{cleveref}
+
+\newcommand{\code}[1]{{\upshape\texttt{\small #1}}}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% \input inside a tabular must be expandable for \bottomrule to follow it.
+\makeatletter
+\newcommand{\tableinput}[1]{\@@input #1 }
+\makeatother

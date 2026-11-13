@@ -1,0 +1,487 @@
+\documentclass[acmtog,nonacm]{acmart}
+\input{preamble}
+
+\begin{document}
+
+\title{Trajectory Encoder Agent: Supplementary Material}
+
+\author{Mingyang Song}
+\affiliation{\institution{\todo{affiliation}}\country{\todo{country}}}
+\author{Claude}
+\affiliation{\institution{Anthropic}\country{USA}}
+\author{GPT}
+\affiliation{\institution{OpenAI}\country{USA}}
+
+\begin{abstract}
+This document gives the implementation details behind each part of the system described in the main paper:
+the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, and the complete result tables.
+File names refer to the accompanying code.
+\end{abstract}
+
+\maketitle
+
+\section{Data Contract in Detail}
+\label{sup:contract}
+
+\paragraph{Arrays.}
+Positions are a C-ordered array of shape $(M,T,D)$ with $D\in\{2,3\}$ in 32- or 64-bit floats.
+Times are $T$ strictly increasing finite 64-bit floats; when the caller gives none, the clock is the frame index, not an assumed frame rate.
+Visibility is a Boolean $(M,T)$ array.
+Visible positions must be finite.
+Invisible positions are absent, not zero, and decode to NaN.
+Triangles are an integer $(F,3)$ array whose number type, shape and bytes are returned unchanged.
+Track identities and labels are integer arrays of any native width; identities must be unique, and when none are given they are defined to be the row indices.
+
+\paragraph{The record.}
+\code{trajectory\_codec/field.py} defines the one record, \code{Field}, with members \code{positions}, \code{times}, \code{valid}, \code{triangles}, \code{track\_ids}, \code{labels}, \code{metadata}, and two members used only when coverage removal was permitted (\code{retained\_tracks}, \code{source\_valid}).
+Its \code{scope} property is \code{mesh} if triangles are present, \code{observed} if identities are present, and \code{points} otherwise.
+
+\paragraph{The audit.}
+After decoding, the reconstruction is cast to the source number type and compared with the source at every visible sample.
+The audit returns the maximum and the RMS Euclidean error and fails if the maximum exceeds $\epsilon$, if any visible reconstruction is not finite, or if clock, mask, identities, labels or triangles differ from the source in any byte.
+For the mesh datasets we set $\epsilon = \rho\,D_0$, where $D_0$ is the diagonal of the first frame's bounding box; this normalizes an experiment and is not a property of the encoder, which always receives an absolute $\epsilon$.
+
+\paragraph{Coverage removal.}
+An optional policy lets an encoder drop a bounded fraction of tracks per batch.
+It is off by default and off in every experiment in the paper.
+When on, track coverage and sample coverage are reported separately, and a subset is accepted only if its complete archive is smaller than the full-coverage result.
+
+\paragraph{Reported error.}
+Across fields we report an observation-weighted RMS in percent of $D_0$,
+\begin{equation}
+D_{\mathrm{RMS}} = 100\,\sqrt{\frac{\sum_i n_i\,(\mathrm{RMS}_i/D_{0,i})^2}{\sum_i n_i}},
+\end{equation}
+and the worst normalized maximum error over the fields.
+
+\section{Catalogue and Profiles}
+\label{sup:catalogue}
+
+\begin{table}
+\caption{The catalogue (\code{trajectory\_common/catalogue.py}). Each profile is a prefix or subset of its scope's rows, in the order shown.}
+\label{tab:catalogue}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Label & Engine & Method and settings\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{trajectory} \emph{(streamed points)}}\\
+delta & native & first differences\\
+temporal & native & greedy polynomial pieces, bit planes\\
+grouped-motion & native & grouped pieces, motion order\\
+affine & native & affine motion + corrections\\
+rigid-motion & native & rigid groups, motion order\\
+grouped-plas & native & grouped pieces, tile-sorted order\\
+rigid-plas & native & rigid groups, tile-sorted order\\
+old-auto, new-auto & native & nested automatic choices\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{mesh}}\\
+lossless & native & raw floats, entropy coded\\
+delta, delta2 & native & first, second differences\\
+temporal & native & greedy polynomial pieces, bit planes\\
+grouped-motion & native & grouped pieces, motion order\\
+affine & native & affine motion + corrections\\
+basis & native & spatial basis\\
+control & native & control lattice\\
+rigid & native & rigid groups\\
+pca & native & low-rank basis\\
+mesh-graph & mesh-graph & prediction along mesh edges\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{observed-field}}\\
+native-delta & native & first differences\\
+native-temporal & native & polynomial pieces, bit planes\\
+native-grouped-motion & native & grouped, motion order\\
+native-grouped-plas & native & grouped, tile-sorted order\\
+native-affine & native & affine motion + corrections\\
+mdz & author & MDZ, guarded profile\\
+mdz-morton & MDZ spatial & Morton order\\
+mdz-lattice & MDZ spatial & lattice model\\
+mdz-morton-lattice & MDZ spatial & both\\
+hrtc & author & HRTC\\
+native-delta2 & native & second differences\\
+native-raw & native & raw floats, entropy coded\\
+plas-hevc & video & grid sorted on the CPU\\
+plas-hevc-cuda & video & grid sorted on the GPU\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:catalogue} lists every row.
+The profiles are:
+\begin{itemize}
+\item \code{trajectory}: \code{quick} is the first 3 rows, \code{balanced} the first 5, \code{thorough} all 9.
+\item \code{mesh}: \code{quick} is delta, temporal, grouped-motion; \code{balanced} adds affine, basis, control and mesh-graph; \code{thorough} is all 11.
+\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row.
+\end{itemize}
+The rows and profiles are exposed read-only.
+The module imports no numerical library, probes no dependency and runs nothing.
+The capability listing (\code{trajectory\_common/capabilities.py}) builds its profile cards from this table.
+
+\paragraph{The adapter.}
+\code{trajectory\_agent/candidates.py} has two functions.
+\code{unavailable(row, field, binaries)} returns a reason when a row cannot run: no program supplied for an author engine, a program that is not a bounded installed executable, 64-bit source positions for an author engine that accepts only 32-bit, or, for the GPU ordering, a missing interpreter or an address-space limit below the 8\,GiB that the GPU libraries need to map.
+\code{encode(row, field, $\epsilon$, \dots)} dispatches on the engine and the field's scope.
+Numerical modules are imported inside the functions, so importing the adapter is free.
+
+\section{The Loop in Each Scope}
+\label{sup:loop}
+
+The loop is \code{search} in \code{trajectory\_agent/candidate\_search.py}.
+It takes the candidates and four callbacks: \code{begin} creates the result row for a candidate (and may mark it skipped), \code{trial} encodes, decodes and audits and returns the archive, \code{failed} writes a failure into the row, and \code{expired} says whether the whole-search deadline has passed.
+An \code{Incumbent} holds the best archive so far and accepts a new one only if it is strictly smaller.
+
+\paragraph{Exact timeout rule.}
+A \code{TimeoutError} raised inside a trial is recorded as that candidate's failure.
+The search then stops if there is no whole-search deadline or if that deadline has passed, and continues otherwise.
+Any other exception is recorded and the search continues, unless the deadline has passed in the meantime, in which case the search stops with a timeout.
+Process interruption and hard kills by the operating system are not caught.
+
+\paragraph{Observed fields (\code{observed.py}).}
+The trial runs one candidate on the complete field, decodes the archive through the public decoder, and audits it.
+With the \code{compact} objective, every candidate is additionally wrapped in a lossless outer envelope and candidates are ranked by the wrapped size; wrapping only the winner of the unwrapped ranking would give a different, and on GrowFields larger, result ($115{,}154$ instead of $114{,}260$ bytes).
+Admission is limited to $8{,}192$ tracks, $4{,}096$ frames and $1{,}048{,}576$ point-frames.
+A progress checkpoint is written after every candidate.
+
+\paragraph{Meshes (\code{mesh.py}).}
+The trial runs one candidate on the complete mesh.
+Native point encoders are applied in batches of tracks and the resulting packets are wrapped, together with the triangles, into one mesh archive.
+After the loop the winner is decoded and audited once more and the identity of the source arrays is rechecked before anything is returned.
+
+\paragraph{Streamed points (\code{selection.py}, \code{cli.py}).}
+The trial runs one candidate on a pilot: by default 256 tracks in tiles of 128, capped at $65{,}536$ point-frames, and ranks the sum of the tile packet sizes.
+When the field's displacements are strongly coherent (a score of at least $0.75$), the shared-motion candidates are moved directly after \code{delta} in the trial order; membership does not change.
+The chosen method then encodes the whole field in batches, and the same audit function checks each batch as it is written.
+The decision file warns when pilot and final batch widths differ, because a model amortized over 128 tracks behaves differently over 32.
+
+\paragraph{Mesh sequences (\code{mesh\_sequence.py}).}
+A long sequence is cut into blocks of frames.
+Each block is an ordinary mesh archive produced by one named candidate or by the mesh selector; an index stores the global clock, the triangles and the block offsets, so a single frame can be read by decoding one block.
+All blocks use the same absolute $\epsilon$.
+
+\paragraph{The nested MDZ selector.}
+\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh.
+It differs from the generic loop in two ways.
+Members share work: the lattice fit and the Morton permutation are computed once and reused, under a bounded cache that is charged to the workspace.
+And a member can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the member's final size, and when that bound already exceeds the incumbent the member is marked \emph{dominated}.
+A dominated member has no size and no error on record and cannot win.
+The bound is valid only for the unwrapped size, so it is not used with the \code{compact} objective.
+This selector produced the mesh results in the paper.
+
+\section{Native Encoders}
+\label{sup:native}
+
+All native encoders share one packet interface (\code{api.py}): \code{encode} returns named integer or float arrays plus a small dictionary of details, and \code{decode} rebuilds positions from exactly those.
+The shared layer adds the clock and mask and performs the audit.
+A table, \code{NATIVE\_METHODS}, maps each method name to its module and states which shared budgets it receives.
+
+\paragraph{Quantization.}
+Lossy native encoders round coordinates to a uniform grid with step $q$ and work on integers.
+Since each of $D$ coordinates is off by at most $q/2$, a step of $q = 2\epsilon/\sqrt{D}$ would spend the whole tolerance on rounding.
+Encoders that also approximate use a fraction of it,
+\begin{equation}
+q = \frac{r\,\epsilon}{\sqrt{D}},
+\end{equation}
+with a recorded ratio $r$ (commonly $0.5$), leaving the rest for the approximation.
+The audit measures the combined effect of approximation, rounding and the final cast.
+
+\paragraph{Differences (\code{delta}, \code{delta2}, \code{raw-zstd}).}
+Quantized positions are replaced by first or second differences along time, the bytes are shuffled so that equal-significance bytes are adjacent, and the result is entropy coded with Zstandard.
+\code{raw-zstd} stores the original floats losslessly and serves as a reference.
+
+\paragraph{Polynomial pieces (\code{greedy-mixed}).}
+Each uninterrupted visible run of a track is approximated by a chain of pieces of degree 0 to 3 in the Bernstein form.
+With $u = (t-t_a)/(t_b-t_a)$, a quadratic piece is $(1-u)^2P_0 + 2(1-u)u\,P_1 + u^2P_2$.
+End points are quantized first and shared by adjacent pieces, so the curve is continuous in position; tangents may change at a breakpoint.
+For a candidate interval the encoder tries degrees in increasing order, fits the inner control points by least squares with the end points fixed, quantizes them, reconstructs at the original times and admits the lowest degree whose maximum error passes.
+The greedy pass extends each piece as far as it is admitted.
+A piece never bridges a visibility gap.
+
+\paragraph{Byte-optimal breakpoints (\code{dp-mixed}).}
+Admitted pieces form a directed acyclic graph on the sample indices.
+A piece of degree $d$ stores a 4-byte end index, one degree byte and $d$ control vectors, so with $w$ bytes per integer coordinate its cost is
+\begin{equation}
+c(a,b) = 5 + d(a,b)\,D\,w ,
+\end{equation}
+and the cheapest chain follows from
+$C(b) = \min_{(a,b)} \bigl[C(a)+c(a,b)\bigr]$.
+In three dimensions with 4-byte integers a line costs 17 bytes, a quadratic 29 and a cubic 41, so one cubic followed by a line (58 bytes) can lose to two lines (34 bytes) even though it reaches as far.
+Runs of up to 64 samples consider every interval; longer runs use short spans, geometrically growing spans and spans that end at the last sample.
+The optimum is exact for the admitted graph and for the additive cost, not for the entropy-coded size.
+A variant keeps the $K$ best chains, serializes each and keeps the one whose compressed size is smallest; another proposes extra control points by linear programming.
+Neither is in a default profile (main paper, Section~6.4).
+
+\paragraph{Layout (\code{auto-bitplanes}).}
+The integers of the control points are stored either as shuffled bytes or as bit planes, whichever compresses smaller for the packet at hand.
+On cloth this choice alone changed the archive by $23\%$.
+
+\paragraph{Grouped pieces (\code{grouped-sparse}).}
+Pieces are fitted once, in the original track order, exactly as above.
+Only the resulting integer records are then reordered, by how many control points a track kept and by its motion (or by a tile sort), so that similar records are adjacent for the entropy coder.
+The inverse permutation is stored and restores every track.
+
+\paragraph{Shared temporal breakpoints (\code{shared-temporal}).}
+A group of $G$ tracks shares one sequence of breakpoints, and each track keeps its own degree and control points.
+A shared piece costs $4 + G + D\,w\sum_g d_g$ bytes.
+This method is available as a library call with its own evidence, and is in no profile (main paper, Section~6.4).
+
+\paragraph{Affine motion (\code{affine-field}).}
+Within a bounded spatial tile, one time-varying translation or affine map describes the common motion.
+Its coefficients are themselves stored as polynomial pieces in time.
+The model is serialized and decoded, and each track stores a correction to the decoded prediction, again as polynomial pieces.
+
+\paragraph{Control lattice (\code{control-field}) and spatial basis (\code{spatial-basis}).}
+Each track is attached by trilinear weights to the corners of a coarse lattice over the first frame's bounding box.
+The corner trajectories are fitted by least squares, stored (themselves compressed in time), decoded, and used to predict every track; corrections are stored.
+The spatial basis instead takes a small block of spatially adjacent tracks, finds a few shared displacement curves by a singular value decomposition, stores the per-track weights and the compressed curves, and corrects against the decoded prediction.
+
+\paragraph{Rigid groups (\code{rigid-groups}).}
+Within a small tile, tracks are clustered into at most four groups, each following a translation or a rigid motion per frame; decoded rotations are projected back to proper rotations before corrections are formed.
+Assignments, motions and corrections all count.
+
+\paragraph{Low rank (\code{pca}).}
+The field is expressed in a few basis trajectories with per-track coefficients plus corrections.
+
+\paragraph{Mesh graph (\code{mesh-graph}).}
+The triangle edges define a spanning forest by breadth-first search.
+Quantized vertex coordinates are stored as differences from their parent in the forest and then as differences along time.
+All integer steps are reversible, so the only loss is the quantization.
+It is the only native encoder that uses the triangles for prediction, and it works on the whole mesh, not on batches of tracks.
+
+\section{Author Encoders and Compositions}
+\label{sup:author}
+
+\paragraph{Bounded execution.}
+Author programs are built from their authors' sources at pinned revisions with small drivers that read and write plain binary arrays.
+\code{trajectory\_common/reference\_runtime.py} launches them with their own address-space cap, one thread, a wall-clock deadline and a private temporary directory.
+The caller must supply the path of each program; none is bundled and none is searched for.
+
+\paragraph{Tolerance conversion.}
+MDZ, SPERR, PFPL and Mix-Piece bound each coordinate.
+The adapter passes a coordinate tolerance of $\epsilon/\sqrt{3}$, rounded down to the next representable number, and audits the vector error afterwards.
+
+\paragraph{Framing.}
+Author output is wrapped in an archive that adds the exact clock, the triangles or the identities and labels, the visibility layout, and the adapter's own parameters.
+Author engines operate on 32-bit positions; a 64-bit source is reported as incompatible and is never narrowed.
+Meshes keep the original integer type and bytes of their triangle array: when an engine needs a canonical copy, a small versioned identity packet restores the original bytes, and each candidate receives this packet \emph{before} sizes are compared.
+
+\paragraph{MDZ and its guarded profile.}
+MDZ chooses adaptively among its predictors by probing a batch of frames.
+In the pinned revision that probe reads out of range when a visibility run has 11 to 18 frames.
+The adapter therefore requests a logical profile, \code{adp-safe}, which uses MDZ's existing 10-frame batch mode when any eligible run has such a length and the full adaptive mode otherwise.
+Requested and effective profiles are both recorded.
+The author's program and numerical kernels are unchanged.
+
+\paragraph{Morton order.}
+First-frame positions are normalized to their bounding box, each axis is binned to 10 bits, the bits are interleaved, and tracks are stably sorted by the resulting key.
+The binning only chooses an order; it does not quantize anything that is stored.
+The permutation is stored as 32-bit integers and counted.
+
+\paragraph{Lattice model.}
+As for the native control lattice: trilinear weights to the corners of a box around the first frame (fewer corners on degenerate axes), corner positions fitted per frame by least squares, the model serialized and decoded, and the residual to the decoded prediction given to MDZ (or SPERR).
+The model's integers use the bit-plane layout when that is smaller.
+
+\paragraph{Observed fields.}
+For fields with births and retirement, tracks are grouped by identical visible interval and each fully observed group is compressed separately; groups too small for an author engine are stored exactly.
+A model is never fitted by filling in unobserved coordinates.
+
+\section{Grid and Video}
+\label{sup:video}
+
+\paragraph{Grid.}
+Each track's first observed position is stored exactly as an anchor and also serves as its sorting key.
+PLAS \cite{morgenstern2024sog} arranges the keys on a square grid so that neighbors are similar.
+We run the authors' GPU implementation at a pinned commit in a separate helper process with a 512\,MiB cap on the framework's allocator; a CPU port exists as a separately labelled candidate and is not bitwise equivalent.
+Padding cells are ghosts, never dropped tracks, and the complete grid-to-track map is stored.
+
+\paragraph{Quantization.}
+Anchors are subtracted and the residual coordinates are rounded with step
+\begin{equation}
+\Delta = \frac{2\,(\epsilon - \text{reserve})}{\sqrt{3}},
+\end{equation}
+so that rounding alone keeps the vector error within $\epsilon$; an exhausted reserve or an integer overflow rejects the candidate.
+
+\paragraph{Byte planes and lossless HEVC.}
+Each integer axis is offset to unsigned values and split into 8-bit planes, constant planes are omitted, and each plane becomes one grayscale video with one image per frame, encoded with lossless HEVC through FFmpeg and libx265.
+Every plane is decoded and compared byte by byte during encoding.
+One compatibility detail is worth recording: with the encoder build we pinned, the nominal lossless mode was not exact at picture boundaries for coding-tree units larger than 32 pixels, and current archives use 16; this is a property of that build, not a compression idea.
+
+\paragraph{Whole-sample variants.}
+Splitting an integer into bytes and coding the bytes lossily makes no sense, because an error of one in the high byte is an error of 256 in the value.
+The lossy experiments therefore map each axis to a single 8-, 10- or 12-bit sample.
+These are the configurations of Table~4 in the main paper.
+They are audited like everything else, and under a hard bound they fail.
+
+\paragraph{Decoding.}
+Decoding needs FFmpeg with the same identity as at encoding time.
+It needs no GPU, no sorter and no source data.
+
+\section{Archive Format and Decoder Registry}
+\label{sup:format}
+
+\paragraph{Packet.}
+\code{trajectory\_codec/container.py} defines the one packet layout:
+an 8-byte magic string, a 4-byte header length, a 4-byte CRC-32 over header and payload, a JSON header of at most 1\,MiB, and the payload.
+The header lists each array by name with its number type, shape, offset and length, the payload compression, the uncompressed length, and a metadata dictionary whose \code{kind} names the format.
+Arrays are stored little-endian in C order and sorted by name.
+
+\paragraph{Parser.}
+Four functions read a packet in stages.
+\code{frame} checks the prefix, the extents and the checksum and returns header bytes and a view of the payload, without parsing or decompressing anything.
+\code{parse} decodes the JSON and checks its framing: version, compression name, uncompressed length, and the presence of the array table and the metadata dictionary (callers that must reject duplicate keys pass a hook for it).
+\code{describe} validates the array descriptors against limits on count, rank and total size.
+\code{layout} does all three.
+None of them imports a numerical library.
+Every archive type in the system, including the wrappers around author output, is read through these functions.
+
+\paragraph{Formats.}
+\begin{itemize}
+\item A \emph{native packet} holds one bounded batch of tracks with its clock and mask.
+\item An \emph{observed-field archive} adds exact identities, labels and visibility framing.
+\item A \emph{mesh archive} adds the triangles around a complete geometry representation.
+\item A \emph{native stream} is an ordered sequence of packets for large point fields.
+\item An \emph{indexed mesh sequence} holds a global index and independent mesh archives per block of frames.
+\end{itemize}
+The first three are single packets and decode through one function, \code{decode\_archive}.
+Streams and sequences have their own readers because they are not single packets.
+
+\paragraph{Registry.}
+\code{trajectory\_common/archive\_registry.py} is a static table of routes.
+A route names a format \code{kind}, the scope it belongs to, the decoder that handles it and, for author formats, the program family it requires.
+\code{decoder\_route(metadata)} returns the route or fails.
+Formats may evolve only by adding a new versioned kind; old kinds keep decoding.
+Nothing in an archive can add a route.
+
+\section{Resource Limits}
+\label{sup:limits}
+
+\begin{table}
+\caption{Default limits. All can be set explicitly; none is raised automatically.}
+\label{tab:limits}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Limit & Default\\
+\midrule
+CPUs, numerical threads & 1, 1\\
+Working memory per action & 256\,MiB (bounds: 1\,MiB to 8\,GiB)\\
+Process address space & 768\,MiB or 2\,GiB, by workflow\\
+Author child process & its own 768\,MiB\\
+GPU helper & 8\,GiB address space, 512\,MiB allocator\\
+Decoded record held in memory & 64\,MiB\\
+Candidates per profile & 12\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:limits} lists the defaults.
+\emph{Working memory} is a declared budget for numerical buffers, framing copies, the output, bounded caches and the incumbent archive; one module (\code{trajectory\_common/budget.py}) defines its default and bounds for the whole code base.
+It is distinct from the \emph{address-space} limit of the process, which is installed before any numerical library is imported and also covers the interpreter and native libraries.
+A deadline inside Python cannot interrupt a native call that is already running, so command-line workflows run the work in a supervised child process whose whole process group is stopped at the deadline.
+Pairwise geometry is computed in small tiles, never as a whole-field matrix.
+When a process is stopped, final resource totals may be unknown; they are then recorded as unknown, not estimated.
+
+\section{Complete Results}
+\label{sup:results}
+
+\begin{table}
+\caption{Cloth, six fields: megabytes at the five strict tolerances; the column is $10^{4}\,\epsilon/D_0$.}
+\label{tab:strict-cloth}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & $1$ & $2$ & $5$ & $7.5$ & $10$\\
+\midrule
+\tableinput{generated/table_strict_cloth}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{DeformingThings4D, six fields: megabytes at the five strict tolerances; the column is $10^{4}\,\epsilon/D_0$.}
+\label{tab:strict-dt4d}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & $1$ & $2$ & $5$ & $7.5$ & $10$\\
+\midrule
+\tableinput{generated/table_strict_dt4d}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{GrowFields: megabytes at the five strict tolerances (data units).}
+\label{tab:strict-growfields}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Method & $0.125$ & $0.25$ & $0.5$ & $1$ & $2$\\
+\midrule
+\tableinput{generated/table_strict_growfields}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{The selector at the eight coarse tolerances: bits per observed position. For meshes the column is $\epsilon/D_0$; GrowFields uses the same fractions of its $D_0$.}
+\label{tab:coarse}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Dataset & $.002$ & $.005$ & $.01$ & $.02$ & $.05$ & $.1$ & $.2$ & $.5$\\
+\midrule
+\tableinput{generated/table_coarse}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_max.pdf}
+\caption{Rate against the \emph{worst} error over all fields of a dataset, for the same points as Figure~2 of the main paper. The lossy video configurations (crosses) move far to the right: their worst error is one to two orders of magnitude above their RMS error.}
+\label{fig:rd-max}
+\end{figure*}
+
+\Cref{tab:strict-cloth,tab:strict-dt4d,tab:strict-growfields} give every strict-tolerance point, \cref{tab:coarse} the selector's coarse points, and \cref{fig:rd-max} the worst-error view of the main paper's rate figure.
+All numbers are generated by the script \code{make\_assets.py} from the published point file (\code{points.csv} of the current study); no number in these tables was typed by hand.
+
+\paragraph{The study driver.}
+\code{benchmarks/rd\_study.py} declares every series (method, datasets, settings and required programs) in one table and runs each case through one worker, \code{rd\_worker.py}, in a fresh supervised process: encode with verification, then a cold decode in another process, then an independent audit (\code{field\_audit.py}) against the source.
+The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
+A dataset point is reported only when all of its fields passed.
+
+\paragraph{Earlier studies.}
+Three results quoted in the main paper come from earlier recorded studies with their own frozen source snapshots, and were not rerun for this paper:
+the breakpoint optimization on cloth windows, the shared-breakpoint experiment on four held-out DeformingThings4D subjects, and the 12-bit video sweep.
+Their data are in the repository's evidence folder, indexed by \code{docs/evidence.md}.
+
+\paragraph{Timing.}
+The times quoted in the main paper are from the published study and from the earlier matched study.
+Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
+Decoding time is one cold source-free decode in a separate process.
+The reruns we made to verify the refactoring ran on a machine with reduced clock speed, and we do not report their times.
+
+\section{Verifying the Refactoring}
+\label{sup:refactor}
+
+The refactoring proceeded in stages, each followed by the complete test suite (96 test modules, each run in its own process under a memory and CPU cap) and, at three points, by the complete study of 1{,}021 cases:
+\begin{enumerate}
+\item removal of experiment code and two decode-only formats that nothing reached;
+\item one \code{Field} record and one definition of the working-memory budget;
+\item one catalogue, one adapter and one search loop;
+\item one packet-header parser;
+\item one command line.
+\end{enumerate}
+The study was run on the code before stage 1, after stage 2 and after stage 5.
+In all three runs every case passed, and all 201 aggregated points equalled the published ones in archive size and in measured RMS and maximum error.
+
+Four behaviours changed deliberately, and none affects those points:
+the mesh selector now treats any error inside a candidate as that candidate's failure instead of aborting; it decodes and audits its winner a second time before returning it; a timeout of an external program within a still-valid deadline fails only that candidate; and mesh sequences whose triangles are not 32-bit unsigned integers store one extra header field and return the original type.
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

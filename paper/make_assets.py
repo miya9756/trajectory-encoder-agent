@@ -1,0 +1,238 @@
+"""Build the paper's figures and tables from the published points.
+
+Reads ``docs/benchmarks/unified-current/points.csv`` only. It runs no encoder
+and loads no source field. Outputs go to ``paper/generated``.
+
+    python paper/make_assets.py
+"""
+
+from __future__ import annotations
+
+import ast
+import csv
+from pathlib import Path
+
+import matplotlib
+
+matplotlib.use('Agg')
+import matplotlib.pyplot as plt
+
+ROOT = Path(__file__).resolve().parents[1]
+POINTS = ROOT / 'docs' / 'benchmarks' / 'unified-current' / 'points.csv'
+OUT = Path(__file__).resolve().parent / 'generated'
+
+DATASETS = (('growfields', 'GrowFields'), ('cloth', 'Cloth'), ('dt4d', 'DeformingThings4D'))
+STRICT = {
+    'growfields': ('0.125', '0.25', '0.5', '1.0', '2.0'),
+    'cloth': ('0.0001', '0.0002', '0.0005', '0.00075', '0.001'),
+    'dt4d': ('0.0001', '0.0002', '0.0005', '0.00075', '0.001'),
+}
+# series -> (label, colour, marker)
+STYLE = {
+    'selector': ('Selector (ours)', '#0b5fa5', '*'),
+    'mdz': ('MDZ', '#1a9850', 'o'),
+    'mdz-morton': ('MDZ + Morton', '#66bd63', 's'),
+    'mdz-lattice': ('MDZ + lattice', '#a6d96a', 'D'),
+    'mdz-combined': ('MDZ + Morton + lattice', '#4d9221', 'P'),
+    'native-temporal': ('Native temporal', '#2a9d8f', 'P'),
+    'native-bitplanes': ('Native temporal, bit planes', '#2a9d8f', 'P'),
+    'native-auto': ('Native automatic', '#8ab6b0', 'X'),
+    'hrtc': ('HRTC', '#d6336c', 'D'),
+    'pfpl': ('PFPL', '#c59a1a', 'v'),
+    'sperr': ('SPERR', '#5b5ea6', '^'),
+    'sperr-lattice': ('SPERR + lattice', '#9a9cd0', '^'),
+    'mixpiece': ('Mix-Piece', '#8c5a4a', '>'),
+    'hevc8-gray': ('8-bit grid + HEVC (gray)', '#e07b00', 'x'),
+    'hevc8-rgb': ('8-bit grid + HEVC (RGB)', '#8046b0', 'x'),
+    'hevc12-lossless': ('12-bit grid + lossless HEVC', '#52616b', 'd'),
+    'hevc-byteplanes-v4': ('Byte planes + lossless HEVC', '#1f2d3d', '^'),
+}
+TABLE_ORDER = (
+    'selector',
+    'mdz-combined',
+    'mdz-morton',
+    'mdz-lattice',
+    'mdz',
+    'native-temporal',
+    'native-bitplanes',
+    'native-auto',
+    'hrtc',
+    'sperr-lattice',
+    'sperr',
+    'pfpl',
+    'mixpiece',
+    'hevc-byteplanes-v4',
+)
+
+
+def load():
+    rows = []
+    with POINTS.open(newline='') as handle:
+        for row in csv.DictReader(handle):
+            setting = row['setting']
+            if setting.startswith('('):
+                kind, value = ast.literal_eval(setting)
+                index = STRICT[row['dataset']][value] if kind == 'strict' else None
+                row['kind'], row['ceiling'] = kind, index
+            elif setting == 'middle':
+                row['kind'], row['ceiling'] = 'strict', STRICT[row['dataset']][2]
+            elif row['series'].startswith('hevc8') or row['series'] == 'hevc12-lossless':
+                row['kind'], row['ceiling'] = 'video', None
+            else:
+                row['kind'], row['ceiling'] = 'strict', setting
+            for key in ('complete_bytes', 'visible_samples'):
+                row[key] = int(row[key])
+            for key in ('rate_bits_per_observed_XYZ', 'rms_percent_D0', 'max_error_percent_D0'):
+                row[key] = float(row[key])
+            rows.append(row)
+    return rows
+
+
+def series(rows, dataset, name):
+    return [r for r in rows if r['dataset'] == dataset and r['series'] == name]
+
+
+def figure(rows, x_key, x_label, name):
+    plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, axes = plt.subplots(1, 3, figsize=(7.1, 3.35))
+    handles = {}
+    for axis, (dataset, title) in zip(axes, DATASETS):
+        for key, (label, colour, marker) in STYLE.items():
+            points = sorted(series(rows, dataset, key), key=lambda r: r[x_key])
+            if not points:
+                continue
+            ours = key == 'selector'
+            cross = marker == 'x'
+            (line,) = axis.plot(
+                [r[x_key] for r in points],
+                [r['rate_bits_per_observed_XYZ'] for r in points],
+                color=colour,
+                marker=marker,
+                markersize=7 if ours else 3.5,
+                linewidth=1.8 if ours else 0.8,
+                linestyle='-' if len(points) > 1 else 'none',
+                markeredgecolor=colour if cross else 'white',
+                markeredgewidth=0.9 if cross else 0.4,
+                zorder=5 if ours else 2,
+            )
+            handles.setdefault(label, line)
+        axis.set_xscale('log')
+        axis.set_title(title, fontsize=8.5)
+        axis.set_xlabel(x_label)
+        axis.grid(True, linewidth=0.3, alpha=0.5)
+        axis.set_ylim(bottom=0)
+        for side in ('top', 'right'):
+            axis.spines[side].set_visible(False)
+    axes[0].set_ylabel('bits per observed XYZ')
+    fig.legend(
+        handles.values(),
+        handles.keys(),
+        loc='lower center',
+        ncol=4,
+        frameon=False,
+        fontsize=6.5,
+        columnspacing=1.2,
+        handlelength=1.8,
+    )
+    fig.tight_layout(rect=(0, 0.25, 1, 1), w_pad=0.8)
+    fig.savefig(OUT / (name + '.pdf'))
+    plt.close(fig)
+
+
+def at(rows, dataset, name, ceiling):
+    for row in series(rows, dataset, name):
+        if row['kind'] == 'strict' and row['ceiling'] == ceiling:
+            return row
+    return None
+
+
+def middle_table(rows):
+    """Every strict-grid series at the middle ceiling, three datasets side by side."""
+    lines = []
+    for key in TABLE_ORDER:
+        cells = []
+        for dataset, _ in DATASETS:
+            row = at(rows, dataset, key, STRICT[dataset][2])
+            if row is None:
+                cells += ['--', '--']
+            else:
+                cells += [
+                    '%.3f' % (row['complete_bytes'] / 1e6),
+                    '%.2f' % row['rate_bits_per_observed_XYZ'],
+                ]
+        label = STYLE[key][0]
+        if key == 'selector':
+            label = r'\textbf{' + label + '}'
+            cells = [r'\textbf{' + c + '}' for c in cells]
+        lines.append(label + ' & ' + ' & '.join(cells) + r' \\')
+        if key == 'selector':
+            lines.append(r'\midrule')
+    (OUT / 'table_middle.tex').write_text('\n'.join(lines) + '\n')
+
+
+def full_table(rows, dataset):
+    """Megabytes at each of the five strict ceilings for one dataset."""
+    lines = []
+    for key in TABLE_ORDER:
+        cells = []
+        for ceiling in STRICT[dataset]:
+            row = at(rows, dataset, key, ceiling)
+            cells.append('--' if row is None else '%.3f' % (row['complete_bytes'] / 1e6))
+        if all(c == '--' for c in cells):
+            continue
+        lines.append(STYLE[key][0] + ' & ' + ' & '.join(cells) + r' \\')
+    (OUT / ('table_strict_%s.tex' % dataset)).write_text('\n'.join(lines) + '\n')
+
+
+def coarse_table(rows):
+    """The selector's eight coarse settings."""
+    lines = []
+    ratios = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
+    for dataset, title in DATASETS:
+        points = [r for r in series(rows, dataset, 'selector') if r['kind'] == 'coarse']
+        points.sort(key=lambda r: -r['complete_bytes'])
+        cells = ['%.2f' % r['rate_bits_per_observed_XYZ'] for r in points]
+        lines.append(title + ' & ' + ' & '.join(cells) + r' \\')
+        assert len(points) == len(ratios)
+    (OUT / 'table_coarse.tex').write_text('\n'.join(lines) + '\n')
+
+
+def video_table(rows):
+    """Eight-bit grid plus HEVC: rate, RMS and worst error per quality setting."""
+    lines = []
+    for dataset, title in DATASETS:
+        points = series(rows, dataset, 'hevc8-gray')
+        points.sort(key=lambda r: -1 if r['setting'] == 'L' else int(r['setting']))
+        for index, row in enumerate(points):
+            name = 'lossless' if row['setting'] == 'L' else 'CRF ' + row['setting']
+            lines.append(
+                '%s & %s & %.2f & %.3f & %.2f \\\\'
+                % (
+                    title if index == 0 else '',
+                    name,
+                    row['rate_bits_per_observed_XYZ'],
+                    row['rms_percent_D0'],
+                    row['max_error_percent_D0'],
+                )
+            )
+        if dataset != DATASETS[-1][0]:
+            lines.append(r'\midrule')
+    (OUT / 'table_video.tex').write_text('\n'.join(lines) + '\n')
+
+
+def main():
+    OUT.mkdir(exist_ok=True)
+    rows = load()
+    assert len(rows) == 201, len(rows)
+    figure(rows, 'rms_percent_D0', 'RMS error (% of initial diagonal)', 'rd_rms')
+    figure(rows, 'max_error_percent_D0', 'worst error (% of initial diagonal)', 'rd_max')
+    middle_table(rows)
+    for dataset, _ in DATASETS:
+        full_table(rows, dataset)
+    coarse_table(rows)
+    video_table(rows)
+    print('wrote', sorted(p.name for p in OUT.iterdir()))
+
+
+if __name__ == '__main__':
+    main()

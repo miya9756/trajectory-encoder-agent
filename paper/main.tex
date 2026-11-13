@@ -1,0 +1,609 @@
+\documentclass[acmtog,nonacm]{acmart}
+\input{preamble}
+
+\begin{document}
+
+\title{Trajectory Encoder Agent: Choosing an Error-Bounded Trajectory Encoder by Measurement}
+
+\author{Mingyang Song}
+\affiliation{\institution{\todo{affiliation}}\country{\todo{country}}}
+\author{Claude}
+\affiliation{\institution{Anthropic}\country{USA}}
+\author{GPT}
+\affiliation{\institution{OpenAI}\country{USA}}
+
+\begin{abstract}
+Dense trajectories, meaning the positions of many points over many frames, appear as animated meshes, tracked points and the moving primitives of dynamic scenes.
+Many good lossy encoders for such data already exist, from scientific compressors to piecewise-polynomial fits and video codecs.
+Which one is smallest depends on the data and on the error tolerance, and we know of no reliable way to predict it.
+We therefore describe a system that does not predict.
+Given a field and a maximum position error, it runs a fixed list of candidate encoders, decodes each result from its stored bytes, checks every original observation against the tolerance, and keeps the smallest complete archive that passes.
+Our contribution is the structure that makes this simple procedure trustworthy and easy to extend:
+one record type for every input, one table of candidates, one adapter, one search loop with explicit failure rules, and one decoder registry in which archive bytes never choose which code runs.
+On thirteen fields from three datasets, the selector changes its choice with the data and the tolerance: across 169 selections, six different encoders win at least five times each.
+At a tolerance of $0.05\%$ of the object size it stores positions in $4.7$ to $7.5$ bits per point per frame, and it is never larger than any fixed encoder we tested at any strict tolerance.
+We also report what did not help: more elaborate breakpoint optimization, shared breakpoints, and lossy video coding under a hard error bound.
+\end{abstract}
+
+\keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{dense trajectory field} stores where each of $M$ points is at each of $T$ times.
+An animated mesh with fixed connectivity is such a field; so is a set of tracked surface points, or the centers of the primitives in a dynamic Gaussian scene \cite{kerbl2023gaussian}.
+Stored as raw 32-bit floats, each position costs 96 bits, and a few thousand points over a few hundred frames already reach tens of megabytes.
+
+There is no shortage of encoders for this kind of data.
+Scientific computing offers error-bounded compressors built for particle simulations \cite{zhao2022mdz,huwald2016hrtc} and for general floating-point arrays \cite{liang2023sz3,li2023sperr,pfpl}.
+The time-series literature offers piecewise-polynomial approximation \cite{cox1971curve,imai1986polygonal,kitsios2024mixpiece,cecchi2025spop}.
+Computer graphics offers animated-mesh compression \cite{lengyel1999compression,alexa2000pca,ibarria2003dynapack,karni2004softbody,maglo2015survey}, and recent work on Gaussian scenes sorts attributes into a grid and hands them to a video codec \cite{morgenstern2024sog}.
+
+This project began as an attempt to add one more encoder to that list: a better way to place the breakpoints of piecewise-polynomial trajectories.
+The measurements did not support it.
+Better breakpoint placement saved a few percent in controlled tests and nothing that survived on complete fields (\cref{sec:negative}).
+What the measurements did show, repeatedly, is that \emph{the choice among existing encoders matters more than refining any one of them}, and that the best choice moves with the data and the tolerance.
+\Cref{tab:choices} gives the short version: over 169 selections on thirteen fields, six different encoders were chosen, none of them in a majority.
+
+So this paper is not about a new encoder.
+It is about a system that takes the existing ones seriously and chooses among them by measurement:
+
+\begin{quote}
+\emph{Run a fixed list of candidates. Decode each result from its stored bytes. Check every original observation against the tolerance. Keep the smallest complete archive that passes.}
+\end{quote}
+
+This procedure is easy to state and surprisingly easy to get wrong.
+In early versions of our own code, three separate selectors each had their own candidate list, their own loop and their own idea of what a failure meant: in one, an error inside a candidate was recorded and the search went on; in another, the same error ended the whole selection.
+The header of an archive was read by about ten separate pieces of code, each with slightly different checks.
+The contribution of this paper is a structure in which those mistakes are hard to make.
+It has five parts, each of which exists exactly once (\cref{sec:design}):
+
+\begin{itemize}
+\item one \textbf{record}, \code{Field}, for every input and every decoded output;
+\item one \textbf{catalogue} of candidates, stored as plain data;
+\item one \textbf{adapter} that runs any catalogue row on any field;
+\item one \textbf{search loop} whose failure and timeout rules are written down;
+\item one \textbf{decoder registry}, so that the bytes of an archive never decide which module or program is executed.
+\end{itemize}
+
+Around these sit a small number of rules that we treat as non-negotiable: sizes count everything the decoder needs; a candidate that fails, times out or is only partly finished can never win; resource limits are explicit and are never raised to rescue a candidate.
+
+We describe the design in the main text and keep it free of heavy mathematics, because the system does not need any.
+Each encoder family is explained by its idea in \cref{sec:encoders}; formats, parameters and implementation details are in the supplementary material.
+\Cref{sec:results} reports the measurements, including the negative ones, and \cref{sec:limits} states plainly what the evidence does and does not support.
+
+\section{Related Work}
+
+\paragraph{Error-bounded scientific compression.}
+SZ3 \cite{liang2023sz3} composes prediction, quantization and entropy coding under a point-wise error bound.
+MDZ \cite{zhao2022mdz} specializes this to molecular dynamics, choosing between spatial and temporal prediction per block; it is the strongest single encoder in our mesh experiments.
+HRTC \cite{huwald2016hrtc} stores each particle track as linear pieces with quantized support points.
+SPERR \cite{li2023sperr} uses wavelets with outlier correction, and PFPL \cite{pfpl} is a fast portable floating-point compressor.
+We use all five through their authors' implementations, pinned to a specific revision, and credit their numerical cores to their authors.
+FAZ \cite{liu2023faz} is closest in spirit to our work: it auto-tunes a modular compressor.
+We differ in that our candidates are whole, unrelated programs, and the selection criterion is the audited size of the complete archive.
+
+\paragraph{Piecewise approximation of curves and time series.}
+Choosing breakpoints for piecewise polynomials is a classical problem \cite{cox1971curve,imai1986polygonal}.
+Mix-Piece \cite{kitsios2024mixpiece} groups linear segments across series to save storage, and SPOP \cite{cecchi2025spop} fits quadratic splines by dynamic programming.
+Our native temporal encoder belongs to this family, and our negative results in \cref{sec:negative} concern it.
+
+\paragraph{Animated meshes.}
+Early work predicts vertex motion from clustered rigid or affine transforms \cite{lengyel1999compression}, from principal components \cite{alexa2000pca,karni2004softbody}, or from space-time neighbors \cite{ibarria2003dynapack}; Maglo et al.\ \cite{maglo2015survey} survey the field.
+Several of our native candidates (affine motion, rigid groups, a low-rank basis) are simple members of these families.
+Most mesh codecs are evaluated on average or perceptual error.
+We instead enforce a hard maximum on every vertex at every frame, which is the guarantee the scientific compressors give.
+
+\paragraph{Grids and video codecs.}
+Self-Organizing Gaussians \cite{morgenstern2024sog} sort the attributes of a Gaussian scene into a smooth 2D grid (PLAS) and compress the grid as images.
+We adapt the idea to positions over time with HEVC \cite{sullivan2012hevc}, and measure where it helps and where a hard error bound defeats it.
+
+\paragraph{Algorithm selection.}
+Choosing an algorithm per input is an old idea \cite{rice1976algorithm}, usually approached by predicting performance from features of the input.
+We take the least clever form on purpose: run the candidates and measure.
+For compression this is affordable, because the decoder runs only the winner and the result can be verified exactly.
+
+\section{The Problem and the Contract}
+\label{sec:contract}
+
+\paragraph{Input.}
+A field is an array $X$ of shape $(M, T, 3)$: $M$ tracks, $T$ shared sample times, three coordinates.
+Optional members describe what else the application knows:
+a visibility mask $V$ of shape $(M,T)$ for points that are born late, retire early or are hidden for a while;
+a triangle list for a mesh;
+integer track identities and labels.
+
+\paragraph{Error.}
+The user gives one number, $\epsilon$, in the units of the data.
+An archive is acceptable only if every observed position is reproduced to within $\epsilon$ in Euclidean distance, after the decoded value has been cast back to the original number type:
+\begin{equation}
+\max_{(i,j)\,:\,V_{ij}=1}\ \bigl\lVert X_{ij}-\widehat{X}_{ij}\bigr\rVert_2 \;\le\; \epsilon .
+\label{eq:bound}
+\end{equation}
+This is a bound on the worst point, not on the average.
+It is also a bound on the vector, which is stricter than bounding each coordinate: three coordinate errors of $0.009$ give a vector error of $0.0156$ and violate $\epsilon=0.01$.
+Encoders that bound coordinates are therefore run with a tightened tolerance and still audited against \cref{eq:bound}.
+
+\paragraph{What must come back unchanged.}
+Times, visibility, identities, labels, triangle indices, the number type and the order of tracks are returned exactly.
+Hidden samples come back as ``not a number''; they are never filled in.
+Dropping tracks or samples is not a compression technique here.
+It is possible only when the caller explicitly allows it, and is then reported separately.
+
+\paragraph{Size.}
+The size of a result is the size of the complete archive: coefficients, but also clocks, masks, identities, triangles, permutations, shared models and headers.
+We report the rate in bits per observed position,
+\begin{equation}
+R = \frac{8\,\sum_i B_i}{\sum_i n_i},
+\end{equation}
+where $B_i$ is the archive size of field $i$ in bytes and $n_i$ its number of observed XYZ positions.
+A method that looks small because its permutation table was not counted is not small.
+
+\paragraph{What is not promised.}
+The bound covers positions at the original sample times.
+It says nothing about velocities, normals, self-intersection or motion between samples.
+And a finite search over a fixed list finds the best candidate on the list, not the best possible encoding.
+
+\section{Design}
+\label{sec:design}
+
+\begin{figure*}
+\centering
+\input{fig_overview}
+\caption{The system. Every input becomes one \code{Field}. A profile names rows of the catalogue; the adapter runs a row; the loop decodes the result from its bytes and audits it against the source, and keeps the smallest archive that passes. Decoding (bottom) needs only the archive: a fixed registry maps the format name stored in the archive to one decoder. Parts drawn with a double border exist exactly once in the code.}
+\label{fig:overview}
+\end{figure*}
+
+\Cref{fig:overview} shows the whole system.
+The guiding idea is that anything two workflows have in common should exist once, and anything that could let a wrong result win should be impossible to express.
+
+\subsection{One record}
+
+Every encoder accepts, and every decoder returns, the same immutable record:
+positions and times, plus whichever optional members the data has (visibility, triangles, identities, labels).
+The record knows its own \emph{scope}: a field with triangles is a mesh, a field with identities is an observed field, anything else is a plain point field.
+
+This sounds trivial.
+Before it existed, the code had five record types with slightly different member names, and converting between them was where identities and number types were most often lost.
+With one record, ``the decoder returned what the encoder was given'' is a single comparison.
+A decoder never invents a member the archive does not hold: a point archive decodes to a field without triangles, not to one with an empty triangle list.
+
+\subsection{One catalogue}
+
+The candidates are rows of a table, written as plain data:
+\begin{quote}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lll@{}}
+label & engine & settings\\
+\midrule
+\code{temporal} & native & polynomial pieces, bit planes\\
+\code{affine} & native & shared affine motion\\
+\code{mdz-morton} & MDZ, spatial & Morton order\\
+\code{hrtc} & author & its quantization profile\\
+\code{plas-hevc} & video & grid sorted on the CPU\\
+\end{tabular}
+\end{quote}
+A \emph{profile} such as \code{quick}, \code{balanced} or \code{thorough} is an ordered list of labels.
+The order is the trial order, and it also breaks ties: of two archives with the same size, the earlier candidate wins, so a run is reproducible.
+A profile has at most twelve members.
+
+The table contains no code and imports none.
+Two consumers read it.
+The selector runs its rows.
+The \emph{capability listing}, which answers ``what could run on my data?'', prints them.
+Because both read the same table, the description of what the system can do and what it actually does cannot drift apart.
+Listing capabilities also loads no numerical library and starts no external program, so it is safe to call before any resource limit is in place.
+
+\subsection{One adapter}
+
+The encoders are a mixed group.
+Some are Python modules in this repository, some are external programs written by other authors, and one needs a GPU.
+Their calling conventions differ.
+A single function, \code{encode(row, field, $\epsilon$)}, hides this: it looks at the row's engine and the field's scope and calls the right encoder in the right way.
+The selectors never import an encoder themselves.
+
+Two details matter.
+First, the adapter only encodes.
+It returns bytes that nobody has checked yet, and says so.
+Second, a companion function reports \emph{why} a row cannot run, without running it: a missing program, an input in 64-bit floats where an external encoder accepts only 32-bit, a GPU helper that was not configured.
+An unavailable candidate is recorded as skipped with its reason.
+It is never replaced by something similar.
+In particular, if the GPU ordering was requested and is unavailable, the CPU version is not substituted, because the two do not produce the same bytes.
+
+\subsection{One search loop}
+\label{sec:loop}
+
+\begin{algorithm}[t]
+\caption{The search loop. Every selector in the system is this loop with a different \textsc{Trial}.}
+\label{alg:search}
+\begin{algorithmic}[1]
+\Require candidates $c_1,\dots,c_k$ in profile order; field $F$; tolerance $\epsilon$
+\State $\mathit{best} \gets \varnothing$;\quad $\mathit{rows} \gets [\,]$
+\For{$c$ in $c_1,\dots,c_k$}
+  \If{$c$ cannot run on $F$}
+    \State append (\textit{skipped}, reason) to $\mathit{rows}$; \textbf{continue}
+  \EndIf
+  \State \textbf{try}
+  \State \quad $b \gets \textsc{Encode}(c, F, \epsilon)$ \Comment{unverified bytes}
+  \State \quad $\widehat{F} \gets \textsc{Decode}(b)$ \Comment{from the bytes alone}
+  \State \quad \textsc{Audit}$(F, \widehat{F}, \epsilon)$ \Comment{every observation, \cref{eq:bound}}
+  \State \quad \textbf{if} $|b| < |\mathit{best}|$ \textbf{then} $\mathit{best} \gets b$ \Comment{ties keep the earlier}
+  \State \quad append (\textit{passed}, $|b|$, measured error) to $\mathit{rows}$
+  \State \textbf{on any error} $e$
+  \State \quad append (\textit{failed}, $e$) to $\mathit{rows}$
+  \State \quad \textbf{if} the whole-search deadline has passed \textbf{then} stop, no winner
+\EndFor
+\State \Return $\mathit{best}$, $\mathit{rows}$
+\end{algorithmic}
+\end{algorithm}
+
+\Cref{alg:search} is the entire selection method.
+The rules it encodes are simple.
+We list them because they are easy to get subtly wrong, and our three earlier loops did not agree on all of them.
+
+\begin{description}
+\item[A candidate wins only after a fresh decode.]
+The archive is decoded from its serialized bytes by the same decoder a user would run, and the result is compared with the source.
+The encoder's own estimate of its error is not trusted.
+\item[Failure is evidence.]
+Any error inside a trial fails that candidate and only that candidate.
+The failure is written into the result with its reason, and the search continues.
+\item[Partial results do not exist.]
+A trial returns a complete archive or raises an error.
+There is no state in which a half-finished candidate has a size that could be compared.
+\item[Timeouts are attributed correctly.]
+An external encoder that exceeds its own allowance fails as a candidate.
+Only when the deadline of the \emph{whole} search has passed does the search stop, and then it reports that it is incomplete and names no winner.
+\item[The evidence always survives.]
+The rows measured so far travel with every outcome, including failures and timeouts.
+\item[The code must hold still.]
+A fingerprint of the source files is taken before and after a search; a run during which the implementation changed is rejected.
+\end{description}
+
+The result of a search is therefore two things: the winning archive, and a table of every candidate with its size, measured error, time, or reason for failing.
+The second is what makes the first believable.
+
+\paragraph{Three scopes, one loop.}
+The system serves three kinds of input, and they differ only in what a trial measures.
+For a \emph{mesh} and for an \emph{observed field} (points with identities, births and retirement), the fields are small enough to try every candidate on the complete data, so the winner is exact for the list.
+For a large \emph{point field} that is processed as a stream, a trial runs on a sample of tracks instead; the loop picks a method, the stream is then encoded in batches with that method, and every batch is decoded and audited as it is written.
+The pilot proposes; it does not certify.
+Long mesh sequences are cut into blocks of frames, each of which is a small mesh problem.
+
+\subsection{Residuals against what the decoder will see}
+
+Several candidates first describe the motion that many points share, and then store each point's correction to it.
+There is one rule for all of them: the shared model is serialized and decoded \emph{first}, and corrections are formed against the decoded model.
+Forming them against the model as it was fitted, at higher precision than it is stored, would leave the decoder with a slightly different prediction than the encoder assumed, and the error bound would silently no longer hold.
+The audit would catch such a mistake, but the rule prevents it.
+
+\subsection{One decoder registry}
+
+An archive begins with a short header that names its format.
+Decoding looks that name up in a fixed table that maps each known format to exactly one decoder in this code base.
+That is the only way a decoder is ever chosen.
+An archive cannot name a module to import or a program to run.
+External decoders are used only when the caller supplies the path to the program, and the adapter checks the program's identity before trusting its output.
+
+All archive formats share one header parser.
+It reads the fixed-size prefix, checks lengths and a checksum before allocating anything, and does this without loading a numerical library, so a file can be identified and rejected cheaply.
+Before the refactoring described in \cref{sec:refactor} there were about ten copies of this parser, each with slightly different checks.
+
+\subsection{Explicit budgets}
+
+Every action runs under stated limits: one CPU and one numerical thread by default, a cap on working memory (256\,MiB by default), a cap on the address space of the process, and a deadline.
+External programs get their own caps.
+The incumbent archive that the loop is holding counts against the working memory like everything else.
+
+Limits are part of the question being asked.
+``The smallest archive that these candidates can produce in two minutes with 256\,MiB'' is a well-defined result.
+If a candidate hits a limit, that is recorded, and the answer stands.
+Limits are never raised automatically so that a favored candidate can finish, because a selection whose budget depends on who is winning is no longer a measurement.
+
+\subsection{One command}
+
+The user-facing surface is one program with a handful of verbs: \code{inspect}, \code{compress}, \code{decode}, and a few more for sequences and playback.
+\code{compress} decides the scope from the inputs it is given (triangles mean a mesh, identities mean an observed field); \code{decode} reads the format name from the file.
+Each run writes into a new directory and refuses to overwrite an old one, so the evidence of an earlier decision is never lost by accident.
+
+\section{The Encoders in Brief}
+\label{sec:encoders}
+
+The catalogue holds two kinds of encoders: \emph{native} ones implemented in this code base, and \emph{author} ones that wrap an existing program.
+We describe the idea of each family here.
+The supplementary material gives the formats and parameters.
+
+\paragraph{Differences in time.}
+Round every coordinate to a grid fine enough for $\epsilon$, then store each value as its difference from the previous frame (\code{delta}) or the difference of differences (\code{delta2}).
+Smooth motion gives small numbers, which a general-purpose entropy coder \cite{collet2021zstd} stores cheaply.
+This is the baseline that every other candidate has to beat.
+
+\paragraph{Polynomial pieces in time.}
+Replace each track by a chain of constant, linear, quadratic or cubic pieces between chosen breakpoints, and store only the breakpoints and control values (\code{temporal}).
+A greedy pass extends each piece as far as the tolerance allows.
+A slowly moving point over a hundred frames may need only a handful of numbers.
+The stored integers are split into bit planes before entropy coding, which matters more than we expected (\cref{sec:results}).
+
+\paragraph{Shared motion.}
+When many points move together, describe the common motion once and store per-point corrections.
+The common motion can be an affine map per small region (\code{affine}), a few rigid groups (\code{rigid}), a coarse lattice of control points that carries the points inside it (\code{control}), or a low-rank basis (\code{basis}, \code{pca}).
+These are small versions of classical animated-mesh ideas \cite{lengyel1999compression,alexa2000pca}.
+All of them pay for the model and for the assignment of points to it, so they can lose as easily as win.
+
+\paragraph{Ordering.}
+Predictors work better when neighbors in the array are neighbors in space.
+A Morton order \cite{morton1966} sorts the tracks along a space-filling curve computed from their first positions.
+The order changes nothing about the values; it costs one stored permutation, which is counted.
+
+\paragraph{Author encoders.}
+MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{pfpl} and Mix-Piece \cite{kitsios2024mixpiece} run as external programs built from their authors' sources at a pinned revision.
+Our adapter converts the vector tolerance to what each program expects, adds the framing a complete archive needs (exact clock, triangles, identities), and audits the result like any other candidate.
+
+\paragraph{Compositions.}
+The strongest candidates on meshes combine the above: reorder the vertices along a Morton curve, or predict them with a lattice, or both, and let MDZ compress what remains.
+The four variants (plain, Morton, lattice, Morton with lattice) compete as ordinary candidates.
+None of the four is best everywhere, which is the subject of \cref{tab:choices}.
+
+\paragraph{Grid and video.}
+Following Self-Organizing Gaussians \cite{morgenstern2024sog}, arrange the tracks on a square grid so that neighbors are similar, write one image per frame, and compress the image sequence with HEVC \cite{sullivan2012hevc}.
+To respect \cref{eq:bound}, the quantization to image samples carries the loss and the video itself is coded losslessly.
+The grid sort is the only part of the system that can use a GPU, and decoding never needs one.
+
+\section{Results}
+\label{sec:results}
+
+\subsection{Setup}
+
+\begin{table}
+\caption{The thirteen fields. $D_0$ is the diagonal of the bounding box in the first frame, in the units of the data.}
+\label{tab:data}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Field & Points & Frames & Triangles & $D_0$\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{GrowFields} (points with births; 236{,}045 observations)}\\
+bake & 2{,}981 & 97 & -- & 101.6\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{Cloth} (six meshes; 5{,}262{,}480 observations)}\\
+garment 23 & 3{,}111 & 240 & 6{,}126 & 1.07\\
+garment 22 & 3{,}616 & 240 & 7{,}126 & 0.94\\
+grasp 437 & 4{,}000 & 240 & 7{,}771 & 1.08\\
+grasp 855 & 4{,}000 & 240 & 7{,}767 & 1.05\\
+collision 759 & 3{,}600 & 240 & 6{,}962 & 1.41\\
+collision 204 & 3{,}600 & 240 & 6{,}962 & 1.41\\
+\midrule
+\multicolumn{5}{@{}l}{\emph{DeformingThings4D} (six meshes; 2{,}532{,}020 observations)}\\
+elephant & 5{,}105 & 67 & 10{,}200 & 8.55\\
+fox & 4{,}689 & 121 & 8{,}694 & 0.57\\
+zebra & 4{,}505 & 60 & 8{,}388 & 3.37\\
+AJ, snatch & 4{,}194 & 164 & 8{,}050 & 1.68\\
+TY, club combo & 2{,}931 & 110 & 5{,}638 & 2.35\\
+Arissa, attack & 4{,}887 & 70 & 8{,}970 & 2.25\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Data.}
+We use thirteen fields from three sources (\cref{tab:data}).
+\emph{Cloth} is six simulated garments with fixed connectivity \todo{source and citation of the cloth simulations}.
+\emph{DeformingThings4D} \cite{li2021dt4d} is six animated animals and humanoids.
+\emph{GrowFields} is one field of 2{,}981 points on a growing plant, with organ labels \todo{one-sentence description and source}; 933 of its points are born after the first frame, in two later groups, so it exercises visibility.
+All positions are 32-bit floats.
+
+\paragraph{Tolerances.}
+For the meshes, $\epsilon$ is a fraction of $D_0$: five \emph{strict} settings from $10^{-4}$ to $10^{-3}$ and eight \emph{coarse} settings from $2\times10^{-3}$ to $0.5$.
+For GrowFields the strict settings are $0.125$ to $2$ data units, a comparable relative range.
+We call $\epsilon = 5\times10^{-4}D_0$ (and $0.5$ units) the \emph{middle} tolerance; it is $0.05\%$ of the object size.
+
+\paragraph{Protocol.}
+One driver runs every case: the selector at all thirteen tolerances, and twelve fixed encoders plus four video configurations at their own settings, $1{,}021$ full-field encode-and-decode cases in total, aggregated into $201$ points (one per dataset, method and setting).
+Each case runs in its own process with one CPU, one thread and fixed memory caps.
+Every reported point passed the audit of \cref{eq:bound} on every observation, unless marked otherwise.
+For meshes, the selector's candidates are the four MDZ compositions; for GrowFields, the ten members of the \code{balanced} observed-field profile.
+
+\subsection{No single encoder wins}
+
+\begin{table}
+\caption{Which candidate the selector chose, over all 169 selections (13 fields $\times$ 13 tolerances). Strict tolerances are the five tightest.}
+\label{tab:choices}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Chosen encoder & Strict & Coarse & All\\
+\midrule
+GrowFields & Native temporal & 3 & 2 & 5\\
+ & HRTC & 2 & 6 & 8\\
+\midrule
+Cloth & MDZ & 0 & 30 & 30\\
+ & MDZ + lattice & 10 & 13 & 23\\
+ & MDZ + Morton + lattice & 12 & 1 & 13\\
+ & MDZ + Morton & 8 & 4 & 12\\
+\midrule
+DeformingThings4D & MDZ & 10 & 31 & 41\\
+ & MDZ + Morton & 20 & 11 & 31\\
+ & MDZ + lattice & 0 & 6 & 6\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:choices} counts the winners.
+Three patterns are visible.
+
+The winner depends on the \emph{dataset}.
+On cloth at strict tolerances, a lattice model is involved in 22 of 30 wins, because a garment moves as a smooth sheet that a coarse lattice predicts well.
+On DeformingThings4D the lattice never wins at a strict tolerance, and Morton ordering does two times out of three: an articulated animal is not one smooth blob, but its neighboring vertices still move alike.
+
+The winner depends on the \emph{tolerance}.
+At coarse tolerances plain MDZ takes over on both mesh datasets (61 of 96).
+When few bits are spent on the residual, a stored permutation or lattice no longer pays for itself.
+On GrowFields, the native polynomial encoder wins at the three tightest strict settings and HRTC at the two loosest.
+
+And the winner depends on the \emph{field}.
+Within cloth at strict tolerances, three different compositions win 12, 10 and 8 times.
+We do not know a rule that predicts these choices from simple statistics of a field.
+Running four or ten candidates is cheaper than being wrong.
+
+\subsection{Size and error}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_rms.pdf}
+\caption{Rate against measured RMS error. Each point is a complete, audited archive (the sum of six for the mesh datasets); lines join measured settings and imply nothing in between. The selector is evaluated at thirteen tolerances, the fixed encoders at the five strict ones. Crosses are video configurations whose \emph{worst} error is large (\cref{sec:video}).}
+\label{fig:rd}
+\end{figure*}
+
+\begin{table}
+\caption{Complete archive size at the middle tolerance ($\epsilon = 5\times10^{-4} D_0$; $0.5$ units for GrowFields): megabytes, and bits per observed position (b/p). Mesh columns sum six fields. Raw 32-bit positions cost 96 b/p. Dashes mark encoders not run on that dataset.}
+\label{tab:middle}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{GrowFields} & \multicolumn{2}{c}{Cloth} & \multicolumn{2}{c}{DT4D}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Method & MB & b/p & MB & b/p & MB & b/p\\
+\midrule
+\tableinput{generated/table_middle}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{fig:rd} plots rate against measured error and \cref{tab:middle} lists every method at the middle tolerance.
+
+At the middle tolerance the selector needs $4.7$, $5.1$ and $7.5$ bits per position on the three datasets, which is $20\times$, $19\times$ and $13\times$ smaller than the raw positions.
+By construction it is never larger than any of its own candidates.
+The interesting comparison is with the best \emph{fixed} choice.
+On cloth, the best single composition for the whole dataset (Morton with lattice) is $4.5\%$ larger than the selector, and plain MDZ is $31\%$ larger.
+On DeformingThings4D the best single composition (Morton) is $2.3\%$ larger and plain MDZ $7.6\%$ larger.
+But the best single composition is a different one on the two datasets, and using cloth's on DeformingThings4D costs $14\%$.
+The value of selecting is less the last few percent than not having to know in advance which row of \cref{tab:middle} applies.
+
+Among the fixed encoders, the MDZ family leads on meshes at every strict tolerance.
+Our native polynomial encoder with bit-plane layout matches plain MDZ on cloth ($4.404$ against $4.403$\,MB) but is $59\%$ larger on DeformingThings4D.
+The same polynomial encoder with its earlier automatic layout is $23\%$ larger than the bit-plane version on cloth: how the integers are laid out for the entropy coder mattered more than how the breakpoints were chosen.
+On GrowFields the native encoder and HRTC trade places: the native archive is $23\%$ smaller at the tightest strict tolerance and HRTC's is $16\%$ smaller at the loosest. The selector's curve in \cref{fig:rd} is the lower of the two at each tolerance.
+
+\subsection{Video coding under a hard bound}
+\label{sec:video}
+
+\begin{table}
+\caption{Eight-bit grid with HEVC (gray planes): rate, RMS error and worst error, both in percent of $D_0$. ``Lossless'' means lossless video on the quantized grid.}
+\label{tab:video}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Video setting & b/p & RMS & Worst\\
+\midrule
+\tableinput{generated/table_video}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The grid-and-video route behaves differently from every other candidate, and \cref{tab:video} shows why.
+With lossless video, the only loss is the quantization to image samples, and the worst error stays close to the RMS error.
+As soon as the video codec is allowed to lose information (any CRF setting, including 0), the average error grows gently but the worst error jumps by an order of magnitude: on cloth, from $0.72\%$ to $7.0\%$ of the object size at CRF~0, and to $215\%$ at CRF~32.
+A video codec spreads its error budget to look good on average, and a few vertices pay for it.
+
+Measured by RMS alone, these configurations look attractive: on cloth, CRF~16 reaches $1.25$ bits per position at $0.81\%$ RMS, slightly below the selector's curve in \cref{fig:rd}.
+Measured by \cref{eq:bound}, they fail.
+In a separate study with 12-bit samples, all 65 lossy cases violated the loosest strict tolerance and only the 13 lossless ones passed.
+Under a hard bound the only video route left is lossless coding of quantized byte planes, and that archive is $42\%$ to $77\%$ larger than the selector's at the middle tolerance (last row of \cref{tab:middle}).
+We keep the route as an optional candidate, because for applications that only care about average error it is a legitimate choice, and because the selector will simply not pick it otherwise.
+
+\subsection{What did not help}
+\label{sec:negative}
+
+We report three ideas that we expected to work and that the measurements did not support.
+
+\paragraph{Optimal breakpoints.}
+Given a set of admissible polynomial pieces, dynamic programming finds the chain with the fewest stored bytes, where the greedy pass only extends each piece as far as it can.
+On six small cloth windows this saved $3.3\%$ ($10{,}301$ against $10{,}651$ bytes).
+A further refinement with linear programming saved five more bytes at about $73$ times the encoding cost.
+On complete fields the gains disappeared behind the entropy coder, whose output size is not the sum of the per-piece costs the optimizer minimizes.
+
+\paragraph{Shared breakpoints.}
+Forcing a group of tracks to share breakpoints removes most of the breakpoint storage.
+On four held-out DeformingThings4D subjects it produced archives of $5.00$\,MB where the selector produced $1.31$\,MB.
+The stated goal, at least $5\%$ smaller than the selector at no more than twice its time, was missed at all three tolerances.
+One difficult track forces extra breakpoints on its whole group.
+
+\paragraph{Lossy video.}
+As described above.
+
+These results are why the paper is about selection.
+On our data, the gap between encoder families (\cref{tab:middle}, a factor of two and more) dwarfs anything we gained by refining one family.
+
+\subsection{Cost}
+
+Selection is not free.
+The selector encodes, decodes and audits every candidate, so encoding takes roughly the sum of its candidates' times.
+In our published timings at the middle tolerance, the full selection took $10$\,s for GrowFields (ten candidates), $26$\,s for the six cloth fields and $20$\,s for the six DeformingThings4D fields (four candidates each), on one CPU core; in an earlier matched run, plain MDZ alone took $8.6$\,s and $6.9$\,s on the two mesh datasets, so selection cost about $2.6\times$.
+Decoding costs what the winning format costs, since the decoder runs only the winner: $0.4$\,s, $1.6$\,s and $0.7$\,s for the three datasets, including starting the external decoder.
+The system is meant for encode-once data; it is not a real-time encoder.
+
+\subsection{Refactoring without changing a byte}
+\label{sec:refactor}
+
+The structure of \cref{sec:design} was reached by refactoring a working but sprawling code base: about $70{,}000$ lines, most of them experiment code that nothing reached any more, were removed; five record types became one, three candidate lists became one catalogue, three loops became one, and about ten header parsers became one.
+A refactoring of a compressor is only safe if the bytes do not move.
+We ran the complete study before the refactoring, after its first stage and after its last.
+All $1{,}021$ cases passed each time, and all $201$ points were identical to the published ones in size and in measured error.
+The driver itself refuses to continue if a source file changes while it runs.
+We mention this because it is the same principle as the selector, applied to ourselves: do not argue that a change is harmless, measure it.
+
+\section{Limitations}
+\label{sec:limits}
+
+\paragraph{The data were known during development.}
+All thirteen fields were used while the system was built.
+The results show that the system works on them, and that the best encoder varies; they are not an estimate of performance on unseen data.
+The only held-out evidence is the four DeformingThings4D subjects of \cref{sec:negative}, where the selector was $4.9\%$ smaller than plain MDZ.
+
+\paragraph{Best on the list, not best possible.}
+The search is finite.
+A better encoder that is not in the catalogue will not be found.
+Adding it is one new row, an adapter case and a decoder route.
+
+\paragraph{One nested selector remains.}
+On meshes, the four MDZ compositions are selected by a loop inside the MDZ adapter, which shares fitted models between its members and stops a member early once it provably cannot beat the incumbent.
+It follows the same rules (fresh decode, full audit, complete bytes, earlier candidate wins ties) but is not yet an instance of \cref{alg:search}.
+The mesh results in this paper come from that loop.
+
+\paragraph{Positions only.}
+The bound covers positions at sample times.
+Normals, velocities and contact are not bounded, and nothing is promised between samples.
+
+\paragraph{Scale.}
+Complete-field selection is limited to moderate sizes (about a million point-frames per field for observed fields).
+Larger point fields go through the streaming path, where the pilot's choice is not guaranteed to be the best for the whole field.
+We have not measured throughput on very large fields.
+
+\paragraph{Timing.}
+Times are single runs on one core and include process start-up for external programs.
+They are indicative, not a benchmark of the underlying encoders.
+
+\paragraph{Toward dynamic Gaussians.}
+The motivating application is the compression of dynamic Gaussian scenes, where positions with births and retirement are one attribute among several.
+We handle that attribute.
+Scales, rotations, opacity and appearance, and evaluation by rendered image quality, are future work.
+
+\section{Conclusion}
+
+We set out to build a better trajectory encoder and ended up building a careful way to choose among existing ones.
+The method is a loop that tries a list and keeps the smallest result that survives an honest check.
+The work was in the structure around it: one record, one catalogue, one adapter, one loop, one registry, and a few rules that keep failed, partial or unverified results from ever looking like winners.
+On the data we tested, that was worth more than any single improvement to an encoder, and it leaves a place to put the next encoder when someone writes it.
+
+\paragraph{Author contributions.}
+Mingyang Song proposed the project, chose the methods to combine and directed the work.
+GPT wrote the original implementation and ran the recorded experiments.
+Claude refactored the system into the structure described here, verified that the results were unchanged, and drafted this text.
+\todo{Check this statement, and note that ACM venues do not currently accept AI systems as authors if this is ever submitted.}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}
