@@ -11,17 +11,16 @@ retain their prior 32-pixel profile. Every nominally lossless stream is verified
 """
 
 from __future__ import annotations
-import json
 import math
 from pathlib import Path
 import sys
 import tempfile
 import time
-import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
 from trajectory_codec.video import hevc_pixels
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 OBSERVED_KIND = 'hevc-native-observed-field-v1'
 MESH_KIND = 'hevc-native-mesh-v1'
@@ -30,7 +29,7 @@ VIDEO_PROFILE_8 = hevc_pixels.NATIVE_GRAY8
 VIDEO_PROFILE_8_RGB = hevc_pixels.NATIVE_RGB8
 QUANTIZER = 'first-observed-seed-axis-minmax-native-v1'
 CRFS = hevc_pixels.CRFS
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_SIDE_BYTES = 8 << 20
 MAX_HEADER_BYTES = 64 << 10
@@ -279,70 +278,16 @@ def _encode_rgb(raw, side, frames, crf, binary, budget, folder):
 
 def _layout(blob, cap, compression):
     """Bound fixed numerical descriptors before any payload decompression."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not container.PREFIX.size <= len(blob) <= cap:
         raise ValueError('Invalid native HEVC packet extent')
-    magic, size, checksum = container.PREFIX.unpack_from(blob)
-    if (
-        magic != container.MAGIC
-        or not 2 <= size <= MAX_HEADER_BYTES
-        or container.PREFIX.size + size > len(blob)
-    ):
-        raise ValueError('Invalid native HEVC header extent')
-    raw = blob[container.PREFIX.size : container.PREFIX.size + size]
-    payload = memoryview(blob)[container.PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(raw)) != checksum:
-        raise ValueError('Native HEVC checksum differs')
-    try:
-        h = json.loads(raw)
-    except (ValueError, RecursionError) as error:
-        raise ValueError('Malformed native HEVC header') from error
-    if (
-        not isinstance(h, dict)
-        or type(h.get('version')) is not int
-        or h['version'] != 1
-        or h.get('compression') != compression
-        or type(h.get('raw_bytes')) is not int
-        or not 0 <= h['raw_bytes'] <= cap
-        or not isinstance(h.get('metadata'), dict)
-        or not isinstance(h.get('arrays'), list)
-        or not 1 <= len(h['arrays']) <= 8
-    ):
+    info, result, h = container.layout(
+        blob, max_arrays=8, max_rank=3, max_header=MAX_HEADER_BYTES, strict=True
+    )
+    if h['compression'] != compression or h['raw_bytes'] > cap:
         raise ValueError('Malformed native HEVC framing')
-    result = {}
-    offset = 0
-    for d in h['arrays']:
-        if (
-            not isinstance(d, dict)
-            or set(d) != {'name', 'shape', 'dtype', 'offset', 'bytes'}
-            or not isinstance(d['name'], str)
-            or d['name'] in result
-            or not isinstance(d['shape'], list)
-            or len(d['shape']) > 3
-            or any(type(x) is not int or x < 0 for x in d['shape'])
-            or not isinstance(d['dtype'], str)
-        ):
-            raise ValueError('Malformed native array identity')
-        try:
-            dtype = np.dtype(d['dtype'])
-        except (ValueError, TypeError) as error:
-            raise ValueError('Invalid native dtype') from error
-        length = math.prod(d['shape']) * dtype.itemsize
-        if (
-            dtype.kind not in 'biuf'
-            or dtype.hasobject
-            or type(d['offset']) is not int
-            or d['offset'] != offset
-            or type(d['bytes']) is not int
-            or d['bytes'] != length
-            or offset + length > h['raw_bytes']
-        ):
-            raise ValueError('Malformed native array extent')
-        result[d['name']] = (tuple(d['shape']), dtype, length)
-        offset += length
-    if offset != h['raw_bytes'] or compression == 'none' and offset != len(payload):
+    if compression == 'none' and h['raw_bytes'] != info['payload_bytes']:
         raise ValueError('Native payload extent differs')
     return h['metadata'], result
 
@@ -350,8 +295,7 @@ def _layout(blob, cap, compression):
 def _decode(blob, binary, digest, work, budget):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.observed_archive import ObservedRecord
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     m, outer = _layout(blob, MAX_ARCHIVE_BYTES, 'none')
     fields = {
@@ -565,8 +509,8 @@ def _decode(blob, binary, digest, work, budget):
         if len(live):
             output[row, live[0]] = anchors[row]
     if faces is not None:
-        return MeshRecord(output, clock, faces, m)
-    return ObservedRecord(output, clock, mask, ids, labels, m)
+        return Field(output, clock, triangles=faces, metadata=m)
+    return Field(output, clock, mask, track_ids=ids, labels=labels, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=178):
@@ -771,12 +715,9 @@ def encode(
         restored.valid.tobytes() != mask.tobytes()
         or restored.track_ids.dtype != ids.dtype
         or restored.track_ids.tobytes() != ids.tobytes()
-        or (restored.organ_labels is None) != (labels is None)
+        or (restored.labels is None) != (labels is None)
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or restored.organ_labels.tobytes() != labels.tobytes()
-        )
+        and (restored.labels.dtype != labels.dtype or restored.labels.tobytes() != labels.tobytes())
     ):
         raise ValueError('Original identities/labels/visibility changed')
     maximum = normalized_squares = scale = 0.0

@@ -24,6 +24,7 @@ import struct
 import tempfile
 import threading
 from urllib.parse import parse_qs, urlsplit
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 ARCHIVE_MAGIC = b'TRCSTREAM1\n'
 PACKET_MAGIC = b'TRCODEC1'
@@ -40,7 +41,7 @@ MAX_POSITIONS = 262144
 MAX_FRAMES = 4096
 MAX_TVIEW_HEADER = 256 << 10
 MAX_TVIEW_BYTES = 8 << 20
-DEFAULT_WORK_BYTES = 256 << 20
+
 DEFAULT_UPLOAD_BYTES = 512 << 20
 STATIC_FILES = {
     'index.html': 'text/html; charset=utf-8',
@@ -778,7 +779,7 @@ class PlayerHandler(BaseHTTPRequestHandler):
 
 
 def parser():
-    value = argparse.ArgumentParser(description=__doc__)
+    value = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     commands = value.add_subparsers(dest='command', required=True)
     for name in ('serve', 'export'):
         sub = commands.add_parser(name)

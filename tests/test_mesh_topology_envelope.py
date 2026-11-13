@@ -70,15 +70,9 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
             inner = inner_packet(kind, triangles_dtype=self.faces.dtype.str)
             self.assertIs(codec.wrap(inner, self.faces), inner)
 
-    def test_existing_new_and_legacy_matching_transports_are_idempotent(self):
-        from trajectory_codec.mesh import mesh_dtype_envelope
-
+    def test_existing_matching_transport_is_idempotent(self):
         blob = codec.wrap(self.inner, self.faces)
         self.assertIs(codec.wrap(blob, self.faces), blob)
-        legacy = mesh_dtype_envelope.wrap(
-            inner_packet(mesh_dtype_envelope.INNER_KINDS[0]), self.faces
-        )
-        self.assertIs(codec.wrap(legacy, self.faces), legacy)
         with self.assertRaisesRegex(ValueError, 'different original'):
             codec.wrap(blob, self.faces.astype('<i8'))
         changed = self.faces.copy()
@@ -197,9 +191,9 @@ class MeshTopologyEnvelopeTests(unittest.TestCase):
                 with self.assertRaises(MemoryError):
                     codec.decode_archive(forged)
                 decoded.assert_not_called()
-        self.assertEqual(mesh_identity.work_bytes(9 << 30), 9 << 30)
+        self.assertEqual(mesh_identity.work_bytes(8 << 30), 8 << 30)
         with self.assertRaises(ValueError):
-            mesh_identity.work_bytes(2**63)
+            mesh_identity.work_bytes(9 << 30)
 
     def test_structural_audit_preserves_typed_source_clock_and_all_observations(self):
         record = self.record(triangles=self.faces.copy())

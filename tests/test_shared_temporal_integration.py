@@ -8,7 +8,7 @@ import numpy as np
 from trajectory_agent.archive import decode_archive
 from trajectory_codec import api, archive_envelope
 from trajectory_codec.native import shared_temporal
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 
 
 class SharedTemporalIntegration(unittest.TestCase):
@@ -29,7 +29,7 @@ class SharedTemporalIntegration(unittest.TestCase):
             field = decode_archive(candidate)
             decoded = decode_archive(mesh)
             enveloped = decode_archive(compact)
-        self.assertIsInstance(decoded, MeshRecord)
+        self.assertIsInstance(decoded, Field)
         self.assertEqual(field.positions.dtype, x.dtype)
         self.assertTrue(np.all(field.valid))
         for record in (field, decoded, enveloped):

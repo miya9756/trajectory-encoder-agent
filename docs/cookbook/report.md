@@ -221,6 +221,8 @@ python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 ```
 
+Installation provides one command, `trajectory`, and `python -m trajectory_agent` is the same program. Its subcommands are `capabilities`, `inspect`, `select`, `compress`, `decode`, `compact`, `frame` and `player`. `compress` chooses the workflow from `--scope` (`trajectory`, `mesh`, `mesh-sequence` or `observed-field`) or, without it, from the inputs: `--block-frames` or `--codec` mean a mesh sequence, `--triangles` a mesh, identity or author-decoder options an observed field, and anything else a streamed point field. The per-workflow module commands shown below remain available and take the same arguments.
+
 The generic profiles are `quick`, `balanced` and `thorough`; they are finite native policies, not increasing levels of mathematical optimality. Static discovery does not load numerical modules or probe optional binaries. Request a detailed card before loading a narrow experimental or authored workflow.
 
 ### A complete small point example
@@ -237,7 +239,7 @@ python -m trajectory_agent compress example-data/tracks.npy \
   --epsilon 0.005 --profile balanced -o example.trc \
   --batch-tracks 128 --threads 1 --memory-mib 2048 --work-mib 256 \
   --cpu-seconds 600 --wall-seconds 600 --output-dir runs/compress
-trajectory-codec decode example.trc -o restored.npy \
+trajectory decode example.trc -o restored.npy \
   --threads 1 --memory-mib 2048 --work-mib 256
 ```
 
@@ -285,13 +287,13 @@ python -m trajectory_agent.observed compress tracks.npy \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --objective plain --memory-mib 768 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir observed.run
-trajectory-archive decode observed.run/archive.trc \
+trajectory decode observed.run/archive.trc \
   --decoder mdz=/absolute/path/to/mdz_transport \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io \
   --output-dir decoded-observed
 ```
 
-`trajectory-field compress` is the installed equivalent. Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.
+`trajectory compress` is the installed equivalent (it picks the observed-field workflow from the identity and decoder options, or from `--scope observed-field`). Omit optional files and decoder flags when absent. Missing IDs are explicitly defined as the original row indices; missing labels remain absent. Supplied native-endian signed/unsigned integer IDs and labels retain their widths and values, including uint64 IDs beyond exact float precision. Duplicate IDs, Boolean/float identity arrays and unsupported byte orders are rejected. The native transport retains its original version-1 identity bytes for uint32 IDs plus uint32 labels; a version-2 identity sidepacket represents absent labels and other integer dtypes.
 
 Publication creates one fresh directory containing the complete archive, decision and summary only after acceptance and input-identity checks. Decoding uses the registered bounded archive interface. The native streaming file decoder and browser bundle parsers remain separate interfaces.
 
@@ -331,7 +333,7 @@ python -m trajectory_agent.observed compress tracks.npy \
   --plas-python /absolute/path/to/cuda-environment/bin/python \
   --memory-mib 8192 --work-mib 256 \
   --cpu-seconds 120 --wall-seconds 120 --output-dir video.run
-trajectory-archive decode video.run/archive.trc \
+trajectory decode video.run/archive.trc \
   --decoder hevc=/absolute/path/to/ffmpeg --output-dir decoded-video
 ```
 
@@ -347,10 +349,10 @@ For a complete fully observed fixed-topology mesh, the Python `trajectory_codec.
 The common bounded archive facade reconstructs registered formats without original coordinates. Successful source-free decoding verifies structure and stored identity; it cannot independently certify source distortion. Decoder software is selected through a fixed product whitelist and trusted caller-supplied dependency paths, never through an arbitrary archive-named module or program.
 
 ```bash
-trajectory-archive decode accepted.trc --output-dir decoded-example \
+trajectory decode accepted.trc --output-dir decoded-example \
   --memory-mib 768 --work-mib 256 --disk-mib 128 \
   --cpu-seconds 90 --wall-seconds 90
-trajectory-archive decode hrtc-example.trc --output-dir decoded-hrtc \
+trajectory decode hrtc-example.trc --output-dir decoded-hrtc \
   --decoder hrtc=/absolute/path/to/hrtc_binary_io
 ```
 
@@ -366,13 +368,13 @@ record = decode_archive(
 )
 ```
 
-The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. In particular, `trajectory-codec decode` handles a native stream. There is no `python -m trajectory_codec` entry point to substitute for that command.
+The in-memory inner record is at most 64 MiB. This route is distinct from native file streams, indexed sequences and browser bundles. The installed `trajectory decode` command reads the file magic and sends a native stream, an indexed sequence or a complete archive to its own decoder.
 
 ### Optional lossless compaction
 
 ```bash
-trajectory-archive compact accepted.trc -o compact.trc
-trajectory-archive decode compact.trc --output-dir decoded-compact
+trajectory compact accepted.trc -o compact.trc
+trajectory decode compact.trc --output-dir decoded-compact
 ```
 
 The version-1 `TRCENV01` envelope preserves every accepted inner byte and checks exact lengths, CRCs, SHA-256 and the bounded Zstd frame. It adds no geometry loss and performs no original-source audit. It always creates an envelope, even when larger. Compare complete input/output lengths. Recursive envelopes, streams and `.mseq` inputs are excluded. Wrapping a selector's winner does not prove the best compact candidate.

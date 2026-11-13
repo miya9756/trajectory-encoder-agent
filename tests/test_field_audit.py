@@ -56,9 +56,11 @@ class FieldAuditContracts(unittest.TestCase):
         v['positions'][1, 0] = np.nan
         v['track_ids'] = np.arange(3, dtype=np.uint32)
         v['organ_labels'] = np.array([-1, 0, 3], np.int32)
-        r = SimpleNamespace(**{k: a.copy() for k, a in v.items()})
+        r = SimpleNamespace(
+            **{'labels' if k == 'organ_labels' else k: a.copy() for k, a in v.items()}
+        )
         self.assertTrue(full_audit(v, r, dict(record_scope='observed'), 0.01)['audit_passed'])
-        r.organ_labels = r.organ_labels.astype(np.int64)
+        r.labels = r.labels.astype(np.int64)
         with self.assertRaises(ValueError):
             full_audit(v, r, dict(record_scope='observed'), 0.01)
 

@@ -5,7 +5,7 @@ from unittest import mock
 import numpy as np
 from trajectory_agent import observed
 from trajectory_agent.archive import decode_archive
-from trajectory_common import observed_policies
+from trajectory_common import catalogue
 
 
 class ObservedSelectionTests(unittest.TestCase):
@@ -48,7 +48,7 @@ class ObservedSelectionTests(unittest.TestCase):
         self.assertEqual(len(plan['candidates']), 1)
         self.assertGreater(len(snapshots), 1)
         record = decode_archive(blob)
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         self.assertEqual(record.track_ids.dtype, self.ids.dtype)
         np.testing.assert_array_equal(record.track_ids, self.ids)
 
@@ -61,7 +61,7 @@ class ObservedSelectionTests(unittest.TestCase):
         self.assertEqual(record.positions.dtype, np.float64)
         self.assertFalse(record.valid.any())
         self.assertTrue(np.isnan(record.positions).all())
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         np.testing.assert_array_equal(record.track_ids, np.arange(2, dtype=np.uint32))
         self.assertEqual(plan['selected']['independent_audit']['visible_samples'], 0)
 
@@ -132,11 +132,11 @@ class ObservedSelectionTests(unittest.TestCase):
 
     def test_static_catalogue_is_immutable_and_description_is_detached(self):
         with self.assertRaises(TypeError):
-            observed_policies.CANDIDATES[0]['label'] = 'other'
-        rows = observed_policies.candidate_descriptions()
+            catalogue.CANDIDATES['observed-field'][0]['label'] = 'other'
+        rows = catalogue.candidates('observed-field')
         rows[0]['options']['new'] = 1
-        self.assertNotIn('new', observed_policies.candidate_descriptions()[0]['options'])
-        self.assertEqual(len(observed_policies.PROFILES['balanced']), 10)
+        self.assertNotIn('new', catalogue.candidates('observed-field')[0]['options'])
+        self.assertEqual(len(catalogue.PROFILES['observed-field']['balanced']), 10)
 
 
 if __name__ == '__main__':

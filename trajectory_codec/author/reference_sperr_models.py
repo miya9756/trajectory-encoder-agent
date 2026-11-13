@@ -12,12 +12,13 @@ from trajectory_common.validation import hexadecimal as _hex
 from trajectory_common.reference_transport import row_permutation
 from trajectory_codec.author import reference_sperr as sperr
 from trajectory_codec.native import motion_model
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 AUTHOR_COMMIT = sperr.AUTHOR_COMMIT
 PROFILES = ('lattice',)
 ORDERINGS = ('none', 'morton')
 KIND = 'sperr-shared-model-reference'
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 40 << 20
 RESIDUAL_FRACTION = 0.999
 RESIDUAL_PROFILE = 'planes-tn'
@@ -72,11 +73,10 @@ def _permutation(value, n):
 def _unpack(blob, work):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_ARCHIVE_BYTES:
         raise ValueError('Expected a bounded SPERR model archive')
-    info, desc = mesh_archive._layout(blob)
+    info, desc = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     m = info['metadata']
     _, size, _ = container.PREFIX.unpack_from(blob)
     header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
@@ -116,7 +116,7 @@ def _unpack(blob, work):
     a, _ = container.unpack(blob, max_bytes=info['payload_bytes'])
     model = a['model'].tobytes()
     inner = a['residual'].tobytes()
-    inner_info, _ = mesh_archive._layout(inner)
+    inner_info, _ = container.layout(inner, max_arrays=8, max_rank=3)[:2]
     im = inner_info['metadata']
     if (
         not isinstance(im, dict)
@@ -135,7 +135,7 @@ def _unpack(blob, work):
 
 def _decode(blob, binary, digest, work, budget, source_live_bytes=0):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     m, inner, arrays, features, order = _unpack(blob, work)
     if m['binary_sha256'] != digest:
@@ -171,7 +171,7 @@ def _decode(blob, binary, digest, work, budget, source_live_bytes=0):
     if _runtime.binary(binary)[1] != digest:
         raise ValueError('SPERR binary changed during model decode')
     budget.remaining()
-    return MeshRecord(result, correction.times, faces, m)
+    return Field(result, correction.times, triangles=faces, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):

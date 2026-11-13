@@ -13,21 +13,20 @@ their process CPU/address-space limits, as the CLI/benchmark workers do.
 from __future__ import annotations
 
 import importlib
-import json
 import math
 from collections.abc import Mapping
 import os
 import struct
 import time
-import zlib
 
 from trajectory_common.archive_registry import (
     AUTHOR_DECODER_KINDS,
     AUTHOR_FAMILIES,
     decoder_route,
 )
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 _PREFIX = struct.Struct('<8sII')
 _FAMILIES = AUTHOR_FAMILIES
@@ -39,32 +38,21 @@ _AUTHOR_KINDS = AUTHOR_DECODER_KINDS
 def _header(blob, available_work):
     if not isinstance(blob, bytes) or not _PREFIX.size <= len(blob) <= MAX_ARCHIVE_BYTES:
         raise ValueError('Expected a bounded complete in-memory archive')
-    magic, size, checksum = _PREFIX.unpack_from(blob)
-    if magic != b'TRCODEC1' or size > 1 << 20 or _PREFIX.size + size > len(blob):
+    from trajectory_codec import container
+
+    try:
+        header_bytes, _ = container.frame(blob, check=False)
+    except ValueError as error:
         raise ValueError(
             'Unsupported archive: file streams, .mseq and browser bundles use separate decoders'
-        )
+        ) from error
+    size = len(header_bytes)
     # JSON containers cost more than their serialized text. Reserve a bounded
     # conservative parsing allowance before creating any header objects.
     if size * 32 + (64 << 10) > available_work:
         raise MemoryError('Archive metadata parsing exceeds remaining workspace')
-    header_bytes = blob[_PREFIX.size : _PREFIX.size + size]
-    payload = memoryview(blob)[_PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(header_bytes)) != checksum:
-        raise ValueError('Archive checksum mismatch')
-    try:
-        header = json.loads(header_bytes)
-    except (ValueError, RecursionError) as error:
-        raise ValueError('Malformed archive metadata') from error
-    if (
-        not isinstance(header, dict)
-        or header.get('version') != 1
-        or header.get('compression') not in ('none', 'zstd')
-        or type(header.get('raw_bytes')) is not int
-        or header['raw_bytes'] < 0
-        or not isinstance(header.get('metadata'), dict)
-    ):
-        raise ValueError('Malformed supported archive framing')
+    container.frame(blob)
+    header = container.parse(header_bytes)
     meta = header['metadata']
     if type(meta.get('schema')) is not int or meta['schema'] != 1:
         raise ValueError('Unsupported archive schema')
@@ -81,8 +69,7 @@ def decode_archive(
     function returns the original decoder's typed record and does not invent
     IDs, visibility, topology or claims of an original-source error re-audit.
     """
-    if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= DEFAULT_WORK_BYTES:
-        raise ValueError('Archive workspace must be from 1 to 256 MiB')
+    work_bytes(max_work_bytes)
     if type(threads) is not int or threads != 1:
         raise ValueError('Common archive decoding uses exactly one numerical thread')
     if (

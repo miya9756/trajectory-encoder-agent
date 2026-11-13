@@ -900,9 +900,9 @@ def decode_group(blob, *, max_work_bytes=MAX_WORK_BYTES, threads=1):
     ).astype(dtype)
     if not np.all(np.isfinite(result)):
         raise ValueError('Nonfinite reconstructed shared coordinates')
-    from trajectory_codec.api import TrajectoryRecord
+    from trajectory_codec.field import Field
 
-    return TrajectoryRecord(result, clock, valid, meta)
+    return Field(result, clock, valid, metadata=meta)
 
 
 def _field_meta(blob):
@@ -978,9 +978,9 @@ def decode(blob, *, max_work_bytes=MAX_WORK_BYTES, threads=1):
         ):
             raise ValueError('Group timestamps do not agree exactly')
         result[start : start + expected[0]] = record.positions
-    from trajectory_codec.api import TrajectoryRecord
+    from trajectory_codec.field import Field
 
-    return TrajectoryRecord(result, times, np.ones(shape[:2], bool), meta)
+    return Field(result, times, np.ones(shape[:2], bool), metadata=meta)
 
 
 def pack_mesh(field_blob, triangles, *, max_work_bytes=MAX_WORK_BYTES):
@@ -1057,7 +1057,8 @@ def decode_mesh(blob, *, max_work_bytes=MAX_WORK_BYTES, threads=1):
     topology, tm = container.unpack(arrays['topology'].tobytes(), max_bytes=remaining // 4)
     if tm != dict(schema=1, vertices=shape[0]) or set(topology) != {'triangles'}:
         raise ValueError('Invalid grouped temporal topology identity')
-    from trajectory_codec.mesh.mesh_archive import _triangles, MeshRecord
+    from trajectory_codec.mesh.mesh_archive import _triangles
+    from trajectory_codec.field import Field
 
     faces = _triangles(topology['triangles'], shape[0], remaining)
-    return MeshRecord(record.positions, record.times, faces, meta)
+    return Field(record.positions, record.times, triangles=faces, metadata=meta)

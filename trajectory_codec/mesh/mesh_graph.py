@@ -11,16 +11,17 @@ Unlike independent 128-track packets this reference uses a whole-field graph.
 from __future__ import annotations
 
 from collections import deque
-from dataclasses import dataclass
 import math
 
 import numpy as np
 
 from trajectory_codec import container
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 METHOD = "mesh-graph"
 KIND = "fixed-topology-mesh-graph"
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_VERTICES = 8192
 MAX_FRAMES = 4096
 MAX_SLOTS = 1_048_576
@@ -29,14 +30,6 @@ MAX_FACES = 131072
 # and up to 4096-step prefix sums. Smaller tolerances can retain the raw witness.
 QUANT_LIMIT = 1 << 43
 DIFFERENCE_LIMIT = 1 << 49
-
-
-@dataclass(frozen=True)
-class GraphRecord:
-    positions: np.ndarray
-    times: np.ndarray
-    triangles: np.ndarray
-    metadata: dict
 
 
 def _shape(value):
@@ -343,4 +336,4 @@ def decode(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
             raise ValueError("Graph reconstruction exceeds finite source dtype")
     else:
         raise ValueError("Unknown graph coordinate mode")
-    return GraphRecord(positions, times, faces, dict(checked, archive_bytes=len(blob)))
+    return Field(positions, times, triangles=faces, metadata=dict(checked, archive_bytes=len(blob)))

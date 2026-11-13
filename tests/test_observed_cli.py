@@ -103,7 +103,7 @@ class ObservedCLITests(unittest.TestCase):
 
             record = decode_archive((target / 'archive.trc').read_bytes())
             np.testing.assert_array_equal(record.track_ids, ids)
-            np.testing.assert_array_equal(record.organ_labels, labels)
+            np.testing.assert_array_equal(record.labels, labels)
             self.assertEqual(record.times.tobytes(), clock.tobytes())
             np.testing.assert_array_equal(record.valid, mask)
             self.assertFalse((folder / 'accepted.failure').exists())

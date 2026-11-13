@@ -16,7 +16,9 @@ import tempfile
 import time
 
 from trajectory_common import experiment_runtime as runtime
-from trajectory_common.observed_policies import PROFILES
+from trajectory_common import catalogue
+
+PROFILES = catalogue.PROFILES['observed-field']
 from trajectory_common.publication import publish_directory
 
 MAX_FILE_BYTES = 64 << 20
@@ -61,7 +63,7 @@ def _decoder(value):
 
 
 def parser():
-    result = argparse.ArgumentParser(description=__doc__)
+    result = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     commands = result.add_subparsers(dest='command', required=True)
     command = commands.add_parser(
         'compress', help='Select and publish a complete bounded observed field'

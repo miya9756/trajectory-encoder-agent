@@ -15,25 +15,33 @@ import json
 import math
 import os
 from pathlib import Path
-import resource
 import time
 from collections.abc import Mapping
 
 from trajectory_common.validation import bounded_int as _integer
 from .candidate_search import (
-    Incumbent,
+    SKIPPED,
+    search,
     SearchFailure,
     SearchTimeout,
     failure_fields,
     implementation_fingerprints,
 )
-from trajectory_common.archive_registry import AUTHOR_FAMILIES, MAX_DECODER_BINARY_BYTES
-from trajectory_common.observed_policies import (
-    PROFILES,
-    candidate_description,
-)
+from trajectory_common.archive_registry import AUTHOR_FAMILIES
+from trajectory_common import catalogue
+from trajectory_codec.field import Field
+from . import candidates
 
-DEFAULT_WORK_BYTES = 256 << 20
+PROFILES = catalogue.PROFILES['observed-field']
+
+
+def candidate_description(label):
+    return catalogue.candidate('observed-field', label)
+
+
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
+
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_TRACKS = 8192
 MAX_FRAMES = 4096
@@ -41,9 +49,6 @@ MAX_SAMPLES = 1_048_576
 MAX_CANDIDATES = 12
 MAX_METRICS_BYTES = 256 << 10
 MAX_PLAN_BYTES = 120 << 10
-MAX_PLAS_PYTHON_BINARY_BYTES = 64 << 20
-CUDA_MEMORY_BYTES = 512 << 20
-CUDA_HELPER_ADDRESS_SPACE_BYTES = 8 << 30
 _METADATA_EXPANSION = 128
 _METADATA_WORK = 16 << 20
 
@@ -141,7 +146,7 @@ def source_fingerprints():
 def _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes):
     import numpy as np
 
-    _integer(max_work_bytes, 1 << 20, DEFAULT_WORK_BYTES, 'max_work_bytes')
+    work_bytes(max_work_bytes)
     if (
         not isinstance(X, np.ndarray)
         or X.ndim != 3
@@ -255,7 +260,7 @@ def audit_record(X, times, valid, record, epsilon, *, track_ids, organ_labels=No
     clock = getattr(record, 'times', None)
     mask = getattr(record, 'valid', None)
     ids = getattr(record, 'track_ids', None)
-    labels = getattr(record, 'organ_labels', None)
+    labels = getattr(record, 'labels', None)
     if (
         not isinstance(y, np.ndarray)
         or y.shape != X.shape
@@ -361,140 +366,32 @@ def _plas_python(value):
     return str(Path(path).absolute())
 
 
-def _compatible(candidate, source, binaries, plas_python=None):
-    if candidate['engine'] == 'native':
-        return None
-    if candidate['engine'] != 'hevc' and source.positions.dtype.str != '<f4':
-        return (
-            'incompatible_dtype',
-            'Optional authored candidates require original float32 positions',
-        )
-    family = candidate['family']
-    if family not in binaries:
-        return ('missing_dependency', 'No explicit caller-provided ' + family + ' decoder binary')
-    try:
-        path = Path(binaries[family]).resolve(strict=True)
-        if (
-            not path.is_file()
-            or not os.access(path, os.X_OK)
-            or not 0 < path.stat().st_size <= MAX_DECODER_BINARY_BYTES[family]
-        ):
-            return (
-                'unavailable_dependency',
-                'Configured author binary is not a bounded installed executable',
-            )
-    except (OSError, ValueError):
-        return ('unavailable_dependency', 'Configured author binary is unavailable')
-    if candidate['engine'] == 'hevc' and candidate['options']['ordering'] == 'plas-cuda':
-        if plas_python is None:
-            return (
-                'missing_dependency',
-                'PLAS CUDA requires explicit caller-provided plas_python with CUDA PyTorch and upstream PLAS; no CPU fallback',
-            )
-        try:
-            path = Path(plas_python).resolve(strict=True)
-            if (
-                not path.is_file()
-                or not os.access(path, os.X_OK)
-                or not 0 < path.stat().st_size <= MAX_PLAS_PYTHON_BINARY_BYTES
-            ):
-                return (
-                    'unavailable_dependency',
-                    'Configured PLAS Python is not a bounded installed executable',
-                )
-        except (OSError, ValueError):
-            return (
-                'unavailable_dependency',
-                'Configured PLAS Python is unavailable; no CPU fallback',
-            )
-        hard = resource.getrlimit(resource.RLIMIT_AS)[1]
-        if hard != resource.RLIM_INFINITY and hard < CUDA_HELPER_ADDRESS_SPACE_BYTES:
-            return (
-                'insufficient_process_memory',
-                'PLAS CUDA helper requires an explicitly declared >=8192 MiB hard address-space cap; CPU defaults remain 768 MiB and no cap is raised automatically',
-            )
-    return None
-
-
-def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall, plas_python=None):
-    options = dict(candidate['options'])
-    common = dict(track_ids=source.track_ids, organ_labels=source.organ_labels, max_work_bytes=work)
-    if candidate['engine'] == 'native':
-        from trajectory_codec import observed_archive
-
-        return observed_archive.encode_candidate(
-            source.positions,
-            source.times,
-            source.valid,
-            epsilon,
-            method=candidate['method'],
-            options=options,
-            batch_tracks=batch_tracks,
-            threads=1,
-            **common,
-        )
-    if candidate['engine'] == 'mdz-spatial':
-        from trajectory_codec.author import reference_observed_mdz
-
-        return reference_observed_mdz.encode_candidate(
-            source.positions,
-            source.times,
-            source.valid,
-            epsilon,
-            binary=binaries['mdz'],
-            profile=candidate['profile'],
-            wall_seconds=min(88.0, wall),
-            **common,
-            **options,
-        )
-    if candidate['engine'] == 'hevc':
-        from trajectory_codec.video import reference_hevc
-
-        if options['ordering'] == 'plas-cuda':
-            options.update(plas_python=plas_python, gpu_memory_bytes=CUDA_MEMORY_BYTES)
-        return reference_hevc.encode(
-            source.positions,
-            source.times,
-            source.valid,
-            epsilon,
-            binary=binaries['hevc'],
-            wall_seconds=min(88.0, wall),
-            threads=1,
-            **common,
-            **options,
-        )
-    from trajectory_codec.author import reference_observed
-
-    profile = candidate['profile']
-    if candidate['family'] == 'mdz':
-        from trajectory_common.mdz_policy import LOGICAL_SAFE_PROFILE, SAFE_PROFILE
-
-        if profile != LOGICAL_SAFE_PROFILE:
-            raise ValueError('Observed selector MDZ requests must use the explicit safety policy')
-        profile = reference_observed.safe_mdz_profile(source.valid)
-    blob, metrics = reference_observed.encode_candidate(
+def _field(source):
+    return Field(
         source.positions,
         source.times,
         source.valid,
-        epsilon,
-        method=candidate['family'],
-        binary=binaries[candidate['family']],
-        profile=profile,
-        wall_seconds=min(88.0, wall),
-        **common,
+        track_ids=source.track_ids,
+        labels=source.organ_labels,
     )
-    if candidate['family'] == 'mdz':
-        metrics = dict(
-            metrics,
-            requested_profile=LOGICAL_SAFE_PROFILE,
-            effective_profile=profile,
-            profile_selection_reason=(
-                'existing batch10 avoids the authored adaptive full-batch probe for an eligible 11..18-frame visibility group'
-                if profile == SAFE_PROFILE
-                else 'all author-eligible visibility groups have safe full-batch probe lengths'
-            ),
-        )
-    return blob, metrics
+
+
+def _compatible(candidate, source, binaries, plas_python=None):
+    return candidates.unavailable(candidate, source, binaries, plas_python)
+
+
+def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall, plas_python=None):
+    return candidates.encode(
+        candidate,
+        _field(source),
+        epsilon,
+        max_work_bytes=work,
+        wall_seconds=wall,
+        binaries=binaries,
+        plas_python=plas_python,
+        batch_tracks=batch_tracks,
+        scope='observed',
+    )
 
 
 def _audit_candidate(blob, source, epsilon, binaries, work, deadline):
@@ -742,9 +639,8 @@ def select_field_encoder(
         ),
         elapsed_seconds=0.0,
     )
-    best = Incumbent()
 
-    def checkpoint():
+    def checkpoint(row=None):
         plan['elapsed_seconds'] = time.monotonic() - started
         raw = _serialized_plan(plan)
         if progress is not None:
@@ -752,70 +648,74 @@ def select_field_encoder(
             # change candidate order, audits, incumbent state or published proof.
             progress(json.loads(raw))
 
+    def begin(definition, best):
+        _remaining(deadline)
+        row = dict(
+            definition,
+            status='pending',
+            passed=False,
+            complete_bytes=None,
+            retained_incumbent_bytes=len(best),
+        )
+        unavailable = _compatible(definition, source, binaries, plas_python)
+        if unavailable:
+            row.update(status=SKIPPED, skip_reason=unavailable[0], error=unavailable[1])
+        else:
+            row['candidate_workspace_bytes'] = (
+                max_work_bytes - source.own_workspace_bytes - len(best)
+            )
+            row['_began'] = time.perf_counter()
+        return row
+
+    def trial(definition, row, best):
+        work = row['candidate_workspace_bytes']
+        if work < 1 << 20:
+            raise MemoryError('Retained incumbent leaves insufficient candidate workspace')
+        blob, metrics = _attempt(
+            definition,
+            source,
+            epsilon,
+            binaries,
+            objective,
+            batch_tracks,
+            work,
+            deadline,
+            plas_python,
+        )
+        began = row.pop('_began')
+        accepted = dict(row, **metrics, status='pass', passed=True)
+        accepted['candidate_workspace_bytes'] = accepted.pop('candidate_workspace_bytes')
+        # Admit diagnostics before retaining them in the whole-plan reserve. A
+        # large new row remains charged to candidate work until this check;
+        # rejection retains only a small failure.
+        row['_began'] = began
+        _serialized_plan(dict(plan, candidates=plan['candidates'] + [accepted]))
+        row.clear()
+        row.update(accepted)
+        return blob, definition['label'], None
+
+    def failed(definition, row, error):
+        work = row.pop('candidate_workspace_bytes')
+        row.update(
+            status='budget_failure' if isinstance(error, (MemoryError, TimeoutError)) else 'failed',
+            complete_bytes=None,
+            **failure_fields(error),
+            attempted_seconds=time.perf_counter() - row.pop('_began'),
+            candidate_workspace_bytes=work,
+        )
+
     checkpoint()
     try:
-        for definition in definitions:
-            _remaining(deadline)
-            row = dict(
-                definition,
-                status='pending',
-                passed=False,
-                complete_bytes=None,
-                retained_incumbent_bytes=len(best),
-            )
-            unavailable = _compatible(definition, source, binaries, plas_python)
-            if unavailable:
-                row.update(status='skipped', skip_reason=unavailable[0], error=unavailable[1])
-            else:
-                work = max_work_bytes - source.own_workspace_bytes - row['retained_incumbent_bytes']
-                began = time.perf_counter()
-                try:
-                    if work < 1 << 20:
-                        raise MemoryError(
-                            'Retained incumbent leaves insufficient candidate workspace'
-                        )
-                    blob, metrics = _attempt(
-                        definition,
-                        source,
-                        epsilon,
-                        binaries,
-                        objective,
-                        batch_tracks,
-                        work,
-                        deadline,
-                        plas_python,
-                    )
-                    accepted_row = dict(
-                        row, **metrics, status='pass', passed=True, candidate_workspace_bytes=work
-                    )
-                    # Admit diagnostics before retaining them in the whole-plan
-                    # reserve. A large new row remains charged to candidate work
-                    # until this check; rejection retains only a small failure.
-                    _serialized_plan(dict(plan, candidates=plan['candidates'] + [accepted_row]))
-                    row = accepted_row
-                    best.offer(blob, definition['label'])
-                    blob = None
-                except Exception as error:
-                    accepted_row = None
-                    metrics = None
-                    row.update(
-                        status='budget_failure'
-                        if isinstance(error, (MemoryError, TimeoutError))
-                        else 'failed',
-                        complete_bytes=None,
-                        **failure_fields(error),
-                        attempted_seconds=time.perf_counter() - began,
-                        candidate_workspace_bytes=work,
-                    )
-                    plan['candidates'].append(row)
-                    checkpoint()
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError(
-                            'Observed-field whole-selection deadline exhausted'
-                        ) from error
-                    continue
-            plan['candidates'].append(row)
-            checkpoint()
+        best = search(
+            definitions,
+            plan['candidates'],
+            begin=begin,
+            trial=trial,
+            failed=failed,
+            expired=lambda: time.monotonic() >= deadline,
+            recorded=checkpoint,
+            deadline_message='Observed-field whole-selection deadline exhausted',
+        )
         _remaining(deadline)
         if not best:
             plan.update(status='failed', error='No complete observed-field candidate passed')

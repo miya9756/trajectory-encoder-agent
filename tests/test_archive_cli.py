@@ -150,9 +150,9 @@ class ArchiveCLIContracts(unittest.TestCase):
             target = self.folder / f'failed{index}'
             failed = self.cli('decode', source, '--output-dir', target, success=False)
             if raw.startswith(b'TRCSTREAM1'):
-                self.assertIn('trajectory-codec decode', failed.stderr)
+                self.assertIn('trajectory decode', failed.stderr)
             elif raw.startswith(b'MSEQ0001'):
-                self.assertIn('trajectory-mesh-sequence decode', failed.stderr)
+                self.assertIn('trajectory decode', failed.stderr)
             self.assertFalse(target.exists())
         target = self.folder / 'budget'
         self.cli('decode', self.source, '--output-dir', target, '--work-mib', '1', success=False)
@@ -275,7 +275,7 @@ class ArchiveCLIContracts(unittest.TestCase):
         self.assertEqual(result.returncode, 0, result.stderr)
         root = Path(__file__).resolve().parents[1]
         self.assertIn(
-            'trajectory-archive = "trajectory_agent.archive_cli:main"',
+            'trajectory = "trajectory_agent.main:main"',
             (root / 'pyproject.toml').read_text(),
         )
 

@@ -28,6 +28,7 @@ import tempfile
 import time
 
 from trajectory_common.validation import bounded_int as _integer
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 MAGIC = b'MSEQ0001'
 PREFIX = struct.Struct('<8sIQQQQ32s')
@@ -42,7 +43,7 @@ MAX_BLOCK_SAMPLES = 1_048_576
 MAX_BLOCK_BYTES = 64 << 20
 MAX_INDEX_BYTES = MAX_BLOCKS * INDEX.size
 MAX_TOPOLOGY_BYTES = 1 << 20
-DEFAULT_WORK_BYTES = 256 << 20
+
 DEFAULT_TOTAL_BYTES = 768 << 20
 MAX_TOTAL_BYTES = (MAX_BLOCK_BYTES * MAX_BLOCKS) + (16 << 20)
 _AUDIT_RESERVE = 32 << 20
@@ -105,7 +106,25 @@ def _shape(shape, dtype, block_frames):
     return n, t, d, count
 
 
-def _metadata(shape, dtype, block_frames, epsilon, faces):
+def _topology_dtype(value):
+    """The original triangle dtype as a little-endian string; indices are stored as u32."""
+    import numpy as np
+
+    try:
+        dtype = np.dtype(value)
+    except (TypeError, ValueError) as error:
+        raise ValueError('Invalid sequence topology dtype') from error
+    if dtype.kind not in 'iu' or dtype.itemsize > 8:
+        raise ValueError('Invalid sequence topology dtype')
+    name = dtype.newbyteorder('<').str if dtype.itemsize > 1 else dtype.str
+    if not isinstance(value, str):
+        return name
+    if value != name:
+        raise ValueError('Sequence topology dtype must be a canonical little-endian name')
+    return name
+
+
+def _metadata(shape, dtype, block_frames, epsilon, faces, topology_dtype='<u4'):
     n, t, d, count = _shape(shape, dtype, block_frames)
     if (
         isinstance(epsilon, bool)
@@ -115,7 +134,10 @@ def _metadata(shape, dtype, block_frames, epsilon, faces):
     ):
         raise ValueError('epsilon must be finite and positive')
     _integer(faces, 1, MAX_FACES, 'faces')
+    # Files whose source triangles were already uint32 keep the original header.
+    extra = {} if topology_dtype == '<u4' else dict(topology_dtype=_topology_dtype(topology_dtype))
     return dict(
+        **extra,
         schema=1,
         kind='time-blocked-fixed-topology-mesh',
         shape=[n, t, d],
@@ -300,7 +322,7 @@ def write_sequence(
     time. Callbacks receive ``max_work_bytes`` and remaining ``wall_seconds``;
     encoder arguments are ``(X, times, triangles, epsilon)`` and its result is
     ``(complete_bytes, metrics)``. Decoder arguments are ``(complete_bytes,)``
-    and its result is a MeshRecord. Metrics never bypass fresh acceptance.
+    and its result is a mesh Field. Metrics never bypass fresh acceptance.
     Callback-owned scratch storage/child processes must obey the caller's caps.
     """
     import numpy as np
@@ -316,7 +338,9 @@ def write_sequence(
         raise ValueError('Invalid sequence source dtype') from error
     n, t, d, count = _shape(shape, dtype, block_frames)
     clock, faces = _clock_faces(times, triangles, n, t, work)
-    metadata = _metadata([n, t, d], dtype, block_frames, epsilon, len(faces))
+    metadata = _metadata(
+        [n, t, d], dtype, block_frames, epsilon, len(faces), _topology_dtype(triangles.dtype)
+    )
     header = _encode_header(metadata)
     from trajectory_codec import container
 
@@ -574,7 +598,10 @@ class MeshSequenceReader:
                     metadata['block_frames'],
                     metadata['epsilon'],
                     metadata['faces'],
+                    metadata.get('topology_dtype', '<u4'),
                 )
+                if metadata.get('topology_dtype') == '<u4':
+                    raise ValueError('Sequence uint32 topology must not name its dtype')
             except (KeyError, TypeError, OverflowError) as error:
                 raise ValueError('Malformed sequence metadata identity') from error
             if metadata != expected:
@@ -598,12 +625,9 @@ class MeshSequenceReader:
                 raise ValueError('Mesh sequence metadata/index checksum mismatch')
             import numpy as np
             from trajectory_codec import container
-            from trajectory_codec.mesh import mesh_archive
 
-            info, descriptors = mesh_archive._layout(topology)
-            _, header_len, _ = container.PREFIX.unpack_from(topology)
-            topology_header = json.loads(
-                topology[container.PREFIX.size : container.PREFIX.size + header_len]
+            info, descriptors, topology_header = container.layout(
+                topology, max_arrays=8, max_rank=3
             )
             topology_meta = info['metadata']
             raw_faces = metadata['faces'] * 12
@@ -694,7 +718,9 @@ class MeshSequenceReader:
 
     @property
     def triangles(self):
-        return self._faces
+        """Original connectivity in its original integer dtype."""
+        dtype = self.metadata.get('topology_dtype', '<u4')
+        return self._faces if dtype == '<u4' else self._faces.astype(dtype)
 
     def block_info(self, block):
         _integer(block, 0, self.block_count - 1, 'block')

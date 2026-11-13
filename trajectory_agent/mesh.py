@@ -18,21 +18,35 @@ from pathlib import Path
 import signal
 import sys
 import time
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_VERTICES = 8192
 MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
 MAX_FACES = 16384
 from trajectory_common.validation import bounded_int as _integer
 from .candidate_search import (
-    Incumbent,
+    search,
     SearchFailure,
     SearchTimeout,
     failure_fields,
     implementation_fingerprints,
 )
-from trajectory_common.mesh_policies import PROFILES, candidate_descriptions
+from trajectory_common import catalogue
+from trajectory_codec.field import Field
+from . import candidates
+
+PROFILES = catalogue.PROFILES['mesh']
+
+
+def candidate_descriptions():
+    """Mesh catalogue rows as label/method/options triples."""
+    return [
+        dict(label=r['label'], method=r['method'], options=r['options'])
+        for r in catalogue.candidates('mesh')
+    ]
+
 
 # Public rows stay detached JSON-compatible dictionaries for custom callers.
 CANDIDATES = candidate_descriptions()
@@ -80,7 +94,7 @@ def _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes):
     ):
         raise ValueError("Mesh triangles must be a bounded nonempty integer (faces,3) ndarray")
     _integer(batch_tracks, 1, 256, "batch_tracks")
-    _integer(max_work_bytes, 1 << 20, 8 << 30, "max_work_bytes")
+    work_bytes(max_work_bytes)
     if (
         isinstance(epsilon, bool)
         or not isinstance(epsilon, (int, float, np.number))
@@ -132,71 +146,13 @@ def _options(value):
     return copy.deepcopy(value)
 
 
-def encode_candidate(
-    X,
-    times,
-    triangles,
-    epsilon,
-    method,
-    options=None,
-    *,
-    batch_tracks=128,
-    max_work_bytes=DEFAULT_WORK_BYTES,
-):
-    """Encode/decode/audit one complete bounded mesh, keeping every vertex.
-
-    Returns ``(complete_mesh_bytes, metrics)``. Encoders are compared using this
-    complete wrapper including faces, timestamps and model/packet metadata.
-    ``mesh-graph`` is already self-contained; other codecs use bounded native
-    trajectory packets and the same lossless topology wrapper.
-    """
+def _accept(blob, X, clock, faces, epsilon, max_work_bytes):
+    """Freshly decode a complete mesh archive and audit every original vertex sample."""
     import numpy as np
-    from trajectory_codec import api, container
+    from trajectory_codec import api
     from trajectory_codec.mesh import mesh_archive, mesh_metrics
+    from trajectory_codec.mesh.mesh_identity import audit_faces
 
-    X, clock, faces, epsilon = _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes)
-    from trajectory_codec.mesh.mesh_identity import capture_faces, audit_faces
-
-    faces = capture_faces(faces, len(X), max_work_bytes=max_work_bytes)
-    opts = _options(options)
-    aliases = {row["label"]: row["method"] for row in candidate_descriptions()}
-    method = aliases.get(method, method)
-    if method not in api.METHODS and method != "mesh-graph":
-        raise ValueError("Unknown mesh codec policy: " + str(method))
-    started = time.monotonic()
-    hist = {}
-    packet_count = 0
-    if method == "mesh-graph":
-        from trajectory_codec.mesh import mesh_graph
-
-        blob = mesh_graph.encode(X, clock, faces, epsilon, max_work_bytes=max_work_bytes, **opts)
-        packet_count = 1
-        hist = {"mesh-graph": 1}
-    else:
-        packets = []
-        for first in range(0, len(X), batch_tracks):
-            chunk = X[first : first + batch_tracks]
-            valid = np.ones(chunk.shape[:2], dtype=bool)
-            packet = api.encode(
-                chunk,
-                clock,
-                valid,
-                epsilon,
-                method,
-                threads=1,
-                max_work_bytes=max_work_bytes,
-                verify=False,
-                **opts,
-            )
-            packets.append(packet)
-            packet_count += 1
-            actual = container.packet_info(packet)["metadata"]["method"]
-            hist[actual] = hist.get(actual, 0) + 1
-        native = mesh_archive.native_archive(
-            packets, X.shape, X.dtype.str, batch_tracks=batch_tracks, max_work_bytes=max_work_bytes
-        )
-        blob = mesh_archive.pack_mesh(native, faces, max_work_bytes=max_work_bytes)
-    encode_seconds = time.monotonic() - started
     started = time.monotonic()
     restored = mesh_archive.unpack_mesh(blob, max_work_bytes=max_work_bytes, threads=1)
     decode_seconds = time.monotonic() - started
@@ -221,7 +177,63 @@ def encode_candidate(
     )
     if normals["max_error"] > epsilon:
         raise ValueError("Independent full-mesh position audit exceeded epsilon")
-    audit_seconds = time.monotonic() - started
+    return quality, normals, decode_seconds, time.monotonic() - started
+
+
+def encode_candidate(
+    X,
+    times,
+    triangles,
+    epsilon,
+    method,
+    options=None,
+    *,
+    batch_tracks=128,
+    max_work_bytes=DEFAULT_WORK_BYTES,
+):
+    """Encode/decode/audit one complete bounded mesh, keeping every vertex.
+
+    Returns ``(complete_mesh_bytes, metrics)``. Encoders are compared using this
+    complete wrapper including faces, timestamps and model/packet metadata.
+    ``mesh-graph`` is already self-contained; other codecs use bounded native
+    trajectory packets and the same lossless topology wrapper.
+    """
+    from trajectory_codec import api
+
+    X, clock, faces, epsilon = _inputs(X, times, triangles, epsilon, batch_tracks, max_work_bytes)
+    from trajectory_codec.mesh.mesh_identity import capture_faces
+
+    faces = capture_faces(faces, len(X), max_work_bytes=max_work_bytes)
+    presets = {row["label"]: row for row in candidate_descriptions()}
+    if method in presets:
+        # A catalogue label means that exact candidate: its method and, unless the
+        # caller gave options, its catalogue options.
+        preset = presets[method]
+        method = preset["method"]
+        if options is None:
+            options = preset["options"]
+    opts = _options(options)
+    if method not in api.METHODS and method != "mesh-graph":
+        raise ValueError("Unknown mesh codec policy: " + str(method))
+    row = dict(
+        label=method,
+        engine="mesh-graph" if method == "mesh-graph" else "native",
+        method=method,
+        options=opts,
+    )
+    started = time.monotonic()
+    blob, encoded = candidates.encode(
+        row,
+        Field(X, clock, triangles=faces),
+        epsilon,
+        max_work_bytes=max_work_bytes,
+        batch_tracks=batch_tracks,
+    )
+    packet_count, hist = encoded["packet_count"], encoded["packet_codecs"]
+    encode_seconds = time.monotonic() - started
+    quality, normals, decode_seconds, audit_seconds = _accept(
+        blob, X, clock, faces, epsilon, max_work_bytes
+    )
     metrics = dict(
         method=method,
         options=opts,
@@ -369,59 +381,70 @@ def select_mesh_encoder(
         candidates=[],
         selected=None,
     )
-    best = Incumbent()
+    deadline = None if wall_seconds is None else started + wall_seconds
+    message = "Whole mesh comparison wall deadline exhausted"
+
+    def expired():
+        return time.monotonic() > deadline
+
+    def begin(policy, best):
+        if deadline is not None and expired():
+            raise TimeoutError(message)
+        return dict(policy)
+
+    def trial(policy, row, best):
+        # The retained incumbent stays allocated while the next candidate runs.
+        work = max_work_bytes - len(best)
+        if work < 1 << 20:
+            raise MemoryError("Retained incumbent leaves insufficient candidate workspace")
+        blob, metrics = encode_candidate(
+            x,
+            clock,
+            faces,
+            epsilon,
+            policy["method"],
+            policy["options"],
+            batch_tracks=batch_tracks,
+            max_work_bytes=work,
+        )
+        if deadline is not None and expired():
+            raise TimeoutError(message)
+        row.update(metrics)
+        row.update(label=policy["label"], passed=True, complete_packet_bytes=len(blob))
+        return blob, dict(row), None
+
+    def failed(policy, row, error):
+        row.update(
+            passed=False, complete_bytes=None, complete_packet_bytes=None, **failure_fields(error)
+        )
+
     try:
-        for policy in policies:
-            if wall_seconds is not None and time.monotonic() - started > wall_seconds:
-                raise TimeoutError("Whole mesh comparison wall deadline exhausted")
-            row = dict(policy)
-            try:
-                blob, metrics = encode_candidate(
-                    x,
-                    clock,
-                    faces,
-                    epsilon,
-                    policy["method"],
-                    policy["options"],
-                    batch_tracks=batch_tracks,
-                    max_work_bytes=max_work_bytes,
-                )
-                if wall_seconds is not None and time.monotonic() - started > wall_seconds:
-                    raise TimeoutError("Whole mesh comparison wall deadline exhausted")
-                row.update(metrics)
-                row.update(label=policy["label"], passed=True, complete_packet_bytes=len(blob))
-                best.offer(blob, dict(row))
-                del blob
-            except TimeoutError as error:
-                blob = None
-                row.update(
-                    passed=False,
-                    complete_bytes=None,
-                    complete_packet_bytes=None,
-                    **failure_fields(error),
-                )
-                plan["candidates"].append(row)
-                raise
-            except (
-                ValueError,
-                TypeError,
-                MemoryError,
-                FloatingPointError,
-                OverflowError,
-                ImportError,
-                NotImplementedError,
-            ) as error:
-                row.update(
-                    passed=False,
-                    complete_bytes=None,
-                    complete_packet_bytes=None,
-                    **failure_fields(error),
-                )
-            plan["candidates"].append(row)
+        best = search(
+            policies,
+            plan["candidates"],
+            begin=begin,
+            trial=trial,
+            failed=failed,
+            expired=None if deadline is None else expired,
+            deadline_message=message,
+        )
+        if best:
+            # Recheck the retained winner after the whole finite search: a fresh
+            # decode and complete audit against the frozen source snapshot.
+            _accept(best.blob, x, clock, faces, epsilon, max_work_bytes)
+            if deadline is not None and expired():
+                raise TimeoutError(message)
     except TimeoutError as error:
-        best.clear()
         plan.update(status="incomplete", selected=None, elapsed_seconds=time.monotonic() - started)
         raise MeshSelectionTimeout(str(error), plan) from error
+    except Exception as error:
+        plan.update(
+            status="failed",
+            selected=None,
+            elapsed_seconds=time.monotonic() - started,
+            **failure_fields(error),
+        )
+        raise MeshSelectionFailure(str(error), plan) from error
     end = _source_fingerprints()
     plan.update(
         source_code_end_sha256=end,
@@ -436,6 +459,9 @@ def select_mesh_encoder(
         raise MeshSelectionFailure(
             "No mesh candidate passed the complete source-sample audit", plan
         )
+    if _identity(x, clock, faces) != plan["source_sha256"]:
+        plan["status"] = "failed"
+        raise MeshSelectionFailure("An encoder changed the frozen original mesh", plan)
     plan.update(status="complete", selected=best.info)
     return best.blob, plan
 
@@ -522,7 +548,7 @@ def _load_inputs(paths, budget):
 
 
 def parser():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     sub = p.add_subparsers(dest="command", required=True)
     s = sub.add_parser(
         "compress",
@@ -681,7 +707,7 @@ def main(argv=None):
                 _json(run / "failure.json", failure)
             except OSError:
                 pass
-        print("trajectory-mesh: " + str(error), file=sys.stderr)
+        print("trajectory: " + str(error), file=sys.stderr)
         return 2
     finally:
         if alarm_installed:

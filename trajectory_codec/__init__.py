@@ -4,7 +4,7 @@ Lazy imports let the command-line launcher establish process limits before
 loading numerical runtimes.
 """
 
-__all__ = ['METHODS', 'TrajectoryRecord', 'audit', 'decode', 'encode', 'workspace_bound']
+__all__ = ['METHODS', 'Field', 'audit', 'decode', 'encode', 'workspace_bound']
 
 
 def __getattr__(name):

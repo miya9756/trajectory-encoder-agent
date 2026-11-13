@@ -19,6 +19,7 @@ import time
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _digest
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 METHODS = ('raw', 'time-delta', 'space-delta', 'space-time', 'hevc-lossless', 'hevc-rgb-lossless')
 MAGIC = b'UGRID001'
@@ -26,7 +27,7 @@ KIND = 'unified-grid-uint8-v1'
 MAX_RAW = 16 << 20
 MAX_BLOB = 64 << 20
 MAX_HEADER = 64 << 10
-DEFAULT_WORK_BYTES = 256 << 20
+
 U32 = struct.Struct('<I')
 AXES = {'raw': (), 'time-delta': (0,), 'space-delta': (2, 3), 'space-time': (0, 2, 3)}
 VIDEO_PARAMETERS = 'lossless=1:pools=none:frame-threads=1:wpp=0:lookahead-threads=1:log-level=error'

@@ -260,7 +260,6 @@ def decode_model(blob, shape, profile, budget):
     import numpy as np
     from trajectory_codec.native import affine_field, control_field
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if profile not in PROFILES:
         raise ValueError('Unknown shared motion profile')
@@ -269,7 +268,7 @@ def decode_model(blob, shape, profile, budget):
         raise ValueError('Shared model decode workspace must be from 1 to 256 MiB')
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_MODEL_BYTES:
         raise ValueError("Expected a bounded shared motion model")
-    info, descriptors = mesh_archive._layout(blob)
+    info, descriptors = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     m = info["metadata"]
     if (
         not isinstance(m, dict)

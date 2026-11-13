@@ -8,6 +8,7 @@ from trajectory_codec.author import reference_sperr_models as ref
 from trajectory_codec import container
 from trajectory_codec.native import motion_model
 from trajectory_codec.mesh import mesh_archive
+from trajectory_codec.field import Field
 
 
 class SharedSPERRTests(unittest.TestCase):
@@ -45,7 +46,7 @@ class SharedSPERRTests(unittest.TestCase):
             self.assertTrue(m['full_coverage'])
 
     def test_final_source_audit_is_required_after_residual_audit(self):
-        bad = mesh_archive.MeshRecord(self.X + 0.1, self.clock, self.faces, {})
+        bad = Field(self.X + 0.1, self.clock, triangles=self.faces, metadata={})
         with mock.patch.object(ref.sperr, '_run', side_effect=self.fake_run), mock.patch.object(
             ref, '_decode', return_value=bad
         ):

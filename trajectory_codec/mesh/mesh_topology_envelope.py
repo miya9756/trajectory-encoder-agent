@@ -3,31 +3,22 @@
 This versioned public transport retains exact inner packet bytes. Index values
 already carried by the inner codec are checked/cast back to their source dtype;
 the original topology byte hash proves the restoration. Metadata cannot select
-an import path or executable. The legacy MDZ-only envelope remains separate.
+an import path or executable.
 """
 
 from __future__ import annotations
 
 import importlib
-import json
 import math
 import time
-import zlib
 
 from trajectory_common.archive_registry import MESH_TOPOLOGY_INNER_KINDS as INNER_KINDS
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 KIND = 'mesh-topology-dtype-envelope-v1'
 EXACT_DTYPE_KINDS = ('hevc-mesh-v1', 'hevc-native-mesh-v1')
-LEGACY_KIND = 'mdz-mesh-dtype-envelope-v1'
-LEGACY_INNER_KINDS = (
-    'mdz-mesh-reference',
-    'mdz-ordered-mesh-reference',
-    'mdz-shared-model-reference',
-    'mdz-ordered-shared-model-reference',
-)
 MAX_HEADER = 64 << 10
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 def _pairs(pairs):
@@ -50,7 +41,7 @@ def _clock(wall_seconds):
     return time.monotonic() + wall_seconds
 
 
-def _shape(value, *, legacy=False):
+def _shape(value):
     if (
         not isinstance(value, list)
         or len(value) != 3
@@ -58,8 +49,6 @@ def _shape(value, *, legacy=False):
         or not 1 <= value[0] <= 2**32
         or not 1 <= value[1] <= 4096
         or value[2] != 3
-        or legacy
-        and (value[0] > 8192 or value[0] * value[1] > 1_048_576)
     ):
         raise ValueError('Expected a bounded complete mesh shape')
     return tuple(value)
@@ -81,81 +70,31 @@ def _dtype(value):
 
 def _frame(blob, work, *, outer=False):
     """Admit bounded descriptors and CRC before payload copies/decompression."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not container.PREFIX.size < len(blob):
         raise ValueError('Expected a bounded complete in-memory mesh packet')
-    magic, size, checksum = container.PREFIX.unpack_from(blob)
-    if (
-        magic != container.MAGIC
-        or not 2 <= size <= MAX_HEADER
-        or container.PREFIX.size + size >= len(blob)
-    ):
+    raw, payload = container.frame(blob, max_header=MAX_HEADER, check=False)
+    size = len(raw)
+    if not len(payload):
         raise ValueError('Invalid mesh topology transport frame/header extent')
     if len(blob) * 2 + size * 32 + (1 << 20) > work:
         raise MemoryError('Mesh topology frame parsing exceeds workspace')
-    raw = blob[container.PREFIX.size : container.PREFIX.size + size]
-    payload = memoryview(blob)[container.PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(raw)) != checksum:
-        raise ValueError('Mesh topology transport frame checksum differs')
-    try:
-        header = json.loads(raw, object_pairs_hook=_pairs)
-    except (ValueError, RecursionError) as error:
-        raise ValueError('Malformed mesh topology transport JSON') from error
+    container.frame(blob, max_header=MAX_HEADER)
+    header = container.parse(raw, pairs_hook=_pairs)
     if (
-        not isinstance(header, dict)
-        or set(header) != {'version', 'compression', 'raw_bytes', 'metadata', 'arrays'}
-        or type(header['version']) is not int
-        or header['version'] != 1
-        or header['compression'] not in ('none', 'zstd')
-        or type(header['raw_bytes']) is not int
+        set(header) != {'version', 'compression', 'raw_bytes', 'metadata', 'arrays'}
         or not 0 < header['raw_bytes']
         or header['compression'] == 'none'
         and header['raw_bytes'] != len(payload)
         or outer
         and header['compression'] != 'none'
-        or not isinstance(header['metadata'], dict)
-        or not isinstance(header['arrays'], list)
         or not 1 <= len(header['arrays']) <= 64
     ):
         raise ValueError('Invalid bounded mesh topology transport payload framing')
     if header['raw_bytes'] > work:
         raise MemoryError('Declared mesh topology payload exceeds workspace before decompression')
-    descriptors = {}
-    offset = 0
-    for row in header['arrays']:
-        if (
-            not isinstance(row, dict)
-            or set(row) != {'name', 'shape', 'dtype', 'offset', 'bytes'}
-            or not isinstance(row['name'], str)
-            or not 1 <= len(row['name']) <= 128
-            or row['name'] in descriptors
-            or not isinstance(row['shape'], list)
-            or len(row['shape']) > 4
-            or any(type(x) is not int or x < 0 for x in row['shape'])
-            or not isinstance(row['dtype'], str)
-        ):
-            raise ValueError('Malformed mesh topology transport array descriptor')
-        try:
-            dtype = np.dtype(row['dtype'])
-        except (ValueError, TypeError) as error:
-            raise ValueError('Invalid mesh topology array dtype') from error
-        length = math.prod(row['shape']) * dtype.itemsize
-        if (
-            dtype.kind not in 'biuf'
-            or dtype.hasobject
-            or type(row['offset']) is not int
-            or row['offset'] != offset
-            or type(row['bytes']) is not int
-            or row['bytes'] != length
-            or offset + length > header['raw_bytes']
-        ):
-            raise ValueError('Invalid mesh topology array extent')
-        descriptors[row['name']] = (tuple(row['shape']), dtype, length)
-        offset += length
-    if offset != header['raw_bytes']:
-        raise ValueError('Mesh topology payload has undescribed bytes')
+    descriptors = container.describe(header, max_rank=4, strict=True)
     return header['metadata'], descriptors, payload, size
 
 
@@ -181,7 +120,7 @@ def _inner(blob, work):
     return metadata, shape, route
 
 
-def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
+def _envelope_identity(metadata, descriptors, payload, *, work):
     import numpy as np
 
     fields = {
@@ -196,21 +135,20 @@ def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
         'inner_kind',
         'inner_sha256',
     }
-    allowed = LEGACY_INNER_KINDS if legacy else INNER_KINDS
     if (
         set(metadata) != fields
         or type(metadata['schema']) is not int
         or metadata['schema'] != 1
-        or metadata['kind'] != (LEGACY_KIND if legacy else KIND)
-        or metadata['dtype'] not in (('<f4',) if legacy else ('<f4', '<f8'))
+        or metadata['kind'] != KIND
+        or metadata['dtype'] not in ('<f4', '<f8')
         or metadata['full_coverage'] is not True
-        or metadata['inner_kind'] not in allowed
+        or metadata['inner_kind'] not in INNER_KINDS
         or not _hex(metadata['topology_sha256'])
         or not _hex(metadata['inner_sha256'])
         or descriptors != {'inner': ((len(payload),), np.dtype('u1'), len(payload))}
     ):
         raise ValueError('Malformed complete mesh topology identity envelope')
-    shape = _shape(metadata['shape'], legacy=legacy)
+    shape = _shape(metadata['shape'])
     dtype = _dtype(metadata['original_topology_dtype'])
     face_shape = metadata['topology_shape']
     if (
@@ -219,8 +157,6 @@ def _envelope_identity(metadata, descriptors, payload, *, work, legacy=False):
         or any(type(x) is not int for x in face_shape)
         or face_shape[0] < 1
         or face_shape[1] != 3
-        or legacy
-        and face_shape[0] > 16384
     ):
         raise ValueError('Invalid original mesh topology shape')
     if (
@@ -243,11 +179,9 @@ def wrap(blob, triangles, *, max_work_bytes=DEFAULT_WORK_BYTES):
 
     work = work_bytes(max_work_bytes)
     inspected, descriptors, payload, _ = _frame(blob, work)
-    if inspected.get('kind') in (KIND, LEGACY_KIND):
+    if inspected.get('kind') == KIND:
         inspected, descriptors, payload, _ = _frame(blob, work, outer=True)
-        shape, dtype, face_shape = _envelope_identity(
-            inspected, descriptors, payload, work=work, legacy=inspected['kind'] == LEGACY_KIND
-        )
+        shape, dtype, face_shape = _envelope_identity(inspected, descriptors, payload, work=work)
         original = faces(triangles, shape[0], max_work_bytes=work)
         if (
             original.dtype.str != dtype.str
@@ -330,7 +264,7 @@ def decode_archive(
 ):
     """Restore exact topology without source arrays, sorting or model fitting."""
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
     from trajectory_codec.mesh.mesh_identity import faces, work_bytes
 
     if type(threads) is not int or not 1 <= threads <= 8:
@@ -402,7 +336,7 @@ def decode_archive(
     decoded_metadata = getattr(record, 'metadata', {})
     combined = dict(decoded_metadata) if isinstance(decoded_metadata, dict) else {}
     combined.update(metadata, archive_bytes=len(blob))
-    return MeshRecord(positions, clock, restored, combined)
+    return Field(positions, clock, triangles=restored, metadata=combined)
 
 
 def decode_wrapped(blob, inner_kind, *, binary, max_work_bytes, wall_seconds):
@@ -443,18 +377,6 @@ def decode_mesh(
             threads=threads,
             max_work_bytes=work,
             wall_seconds=deadline - time.monotonic(),
-        )
-    if metadata.get('kind') == LEGACY_KIND:
-        from trajectory_codec.mesh.mesh_dtype_envelope import decode_archive as decode_legacy
-
-        if threads != 1:
-            raise ValueError('Legacy MDZ mesh decoder requires one numerical thread')
-        if binary is None:
-            raise ValueError(
-                'Legacy mesh topology transport requires the trusted MDZ decoder binary'
-            )
-        return decode_legacy(
-            blob, binary=binary, max_work_bytes=work, wall_seconds=deadline - time.monotonic()
         )
     record, _, _ = _decode_inner(blob, binary=binary, work=work, deadline=deadline, threads=threads)
     return record

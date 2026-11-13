@@ -164,7 +164,7 @@ class CompactEnvelopeContracts(unittest.TestCase):
             with self.subTest(), self.assertRaisesRegex(ValueError, 'Unsupported'):
                 envelope.unpack(blob, max_work_bytes=32 << 20)
         bad_inner = inner()[:-1] + b'!'
-        with self.assertRaisesRegex(ValueError, 'Inner archive CRC'):
+        with self.assertRaisesRegex(ValueError, 'checksum mismatch'):
             envelope.compact(bad_inner, max_work_bytes=32 << 20)
 
     def test_compaction_preflight_and_clear_optional_dependency_error(self):

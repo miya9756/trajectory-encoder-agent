@@ -15,6 +15,7 @@ import numpy as np
 
 from trajectory_agent import mesh
 from trajectory_codec.mesh import mesh_archive
+from trajectory_codec.field import Field
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -85,7 +86,7 @@ class MeshCandidateContracts(unittest.TestCase):
 
         def shifted(blob, **kwargs):
             d = decode(blob, **kwargs)
-            return mesh_archive.MeshRecord(d.positions + 0.02, d.times, d.triangles, d.metadata)
+            return Field(d.positions + 0.02, d.times, triangles=d.triangles, metadata=d.metadata)
 
         with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh", side_effect=shifted):
             with self.assertRaisesRegex(ValueError, "exceeds epsilon"):
@@ -93,7 +94,7 @@ class MeshCandidateContracts(unittest.TestCase):
 
         def changed_clock(blob, **kwargs):
             d = decode(blob, **kwargs)
-            return mesh_archive.MeshRecord(d.positions, d.times + 1, d.triangles, d.metadata)
+            return Field(d.positions, d.times + 1, triangles=d.triangles, metadata=d.metadata)
 
         with patch("trajectory_codec.mesh.mesh_archive.unpack_mesh", side_effect=changed_clock):
             with self.assertRaisesRegex(ValueError, "timestamps"):
@@ -118,8 +119,11 @@ class MeshSelectionContracts(unittest.TestCase):
             )
 
         policies = [dict(label="first", method="raw-zstd"), dict(label="second", method="delta")]
-        with patch.object(mesh, "encode_candidate", side_effect=trial):
+        with patch.object(mesh, "encode_candidate", side_effect=trial), patch.object(
+            mesh, "_accept"
+        ) as recheck:
             blob, plan = mesh.select_mesh_encoder(x, t, f, 0.005, candidates=policies)
+        self.assertEqual(recheck.call_args.args[0], b"same")
         self.assertEqual(blob, b"same")
         self.assertEqual(plan["selected"]["label"], "first")
         self.assertEqual(len(seen), 2)
@@ -144,7 +148,9 @@ class MeshSelectionContracts(unittest.TestCase):
                 audit_passed=True,
             ),
         )
-        with patch.object(mesh, "encode_candidate", side_effect=[MemoryError("budget"), result]):
+        with patch.object(
+            mesh, "encode_candidate", side_effect=[MemoryError("budget"), result]
+        ), patch.object(mesh, "_accept"):
             blob, plan = mesh.select_mesh_encoder(x, t, f, 0.005, candidates=policies)
         self.assertEqual(blob, b"good")
         self.assertFalse(plan["candidates"][0]["passed"])
@@ -177,6 +183,57 @@ class MeshSelectionContracts(unittest.TestCase):
         self.assertEqual(failed.exception.plan["status"], "incomplete")
         self.assertIsNone(failed.exception.plan["selected"])
         self.assertEqual(failed.exception.plan["candidates"][-1]["error_type"], "TimeoutError")
+
+    def test_any_exception_fails_only_that_candidate(self):
+        x, t, f = fixture()
+        policies = [dict(label="broken", method="raw-zstd"), dict(label="good", method="delta")]
+        real = mesh.encode_candidate
+
+        def trial(a, clock, faces, epsilon, method, options, **kwargs):
+            if method == "raw-zstd":
+                raise RuntimeError("backend crashed")
+            return real(a, clock, faces, epsilon, method, options, **kwargs)
+
+        with patch.object(mesh, "encode_candidate", side_effect=trial):
+            blob, plan = mesh.select_mesh_encoder(x, t, f, 0.005, candidates=policies)
+        self.assertEqual(plan["candidates"][0]["error_type"], "RuntimeError")
+        self.assertEqual(plan["selected"]["label"], "good")
+        self.assertEqual(mesh_archive.unpack_mesh(blob).positions.shape, x.shape)
+
+    def test_child_timeout_inside_the_deadline_fails_only_that_candidate(self):
+        x, t, f = fixture()
+        policies = [dict(label="slow", method="raw-zstd"), dict(label="good", method="delta")]
+        real = mesh.encode_candidate
+
+        def trial(a, clock, faces, epsilon, method, options, **kwargs):
+            if method == "raw-zstd":
+                raise TimeoutError("child allowance")
+            return real(a, clock, faces, epsilon, method, options, **kwargs)
+
+        with patch.object(mesh, "encode_candidate", side_effect=trial):
+            _, plan = mesh.select_mesh_encoder(
+                x, t, f, 0.005, candidates=policies, wall_seconds=600
+            )
+        self.assertEqual(plan["candidates"][0]["error_type"], "TimeoutError")
+        self.assertEqual(plan["selected"]["label"], "good")
+
+    def test_winner_is_freshly_decoded_and_audited_again(self):
+        x, t, f = fixture()
+        real = mesh._accept
+        calls = []
+
+        def accept(blob, *args):
+            calls.append(blob)
+            if len(calls) == 2:
+                raise ValueError("winner no longer decodes")
+            return real(blob, *args)
+
+        with patch.object(mesh, "_accept", side_effect=accept):
+            with self.assertRaises(mesh.MeshSelectionFailure) as failure:
+                mesh.select_mesh_encoder(x, t, f, 0.005, candidates=[dict(method="delta")])
+        self.assertEqual(calls[0], calls[1])
+        self.assertEqual(failure.exception.plan["status"], "failed")
+        self.assertIsNone(failure.exception.plan["selected"])
 
 
 class MeshCliContracts(unittest.TestCase):

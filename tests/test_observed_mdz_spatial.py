@@ -82,8 +82,8 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 self.assertEqual(record.times.tobytes(), self.times.tobytes())
                 self.assertEqual(record.track_ids.dtype, self.ids.dtype)
                 self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
-                self.assertEqual(record.organ_labels.dtype, self.labels.dtype)
-                self.assertEqual(record.organ_labels.tobytes(), self.labels.tobytes())
+                self.assertEqual(record.labels.dtype, self.labels.dtype)
+                self.assertEqual(record.labels.tobytes(), self.labels.tobytes())
                 np.testing.assert_array_equal(record.valid, self.valid)
                 self.assertEqual(metrics['complete_bytes'], len(blob))
                 self.assertTrue(metrics['audit_passed'])
@@ -142,7 +142,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 self.X, self.times, self.valid, 0.001, binary=self.binary, profile='lattice'
             )
             record = codec.decode_archive(blob, binary=self.binary)
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         np.testing.assert_array_equal(record.track_ids, np.arange(len(self.X), dtype=np.uint32))
 
     def test_shared_budget_spans_model_encode_and_fresh_decode(self):
@@ -359,9 +359,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 )
             run.assert_not_called()
 
-    def test_legacy_spatial_packet_still_decodes_without_reencoding_or_probe(self):
-        # A freshsafeT48 field yields actualfull inner state. Reframe ONLY the
-        # outer header to the exact legacygrammar to prove its retained path.
+    def test_retired_v1_spatial_kind_is_rejected(self):
         X = np.nan_to_num(self.X, nan=0.0)
         valid = np.ones(X.shape[:2], bool)
         with mock.patch.object(base, '_run', side_effect=self.fake_run):
@@ -369,27 +367,15 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 X, self.times, valid, 0.001, binary=self.binary, profile='morton-lattice'
             )
         arrays, meta = container.unpack(blob)
-        self.assertEqual(meta['inner_profile'], 'adp-full')
-        legacy = codec._legacy_metadata(
-            X.shape,
-            'morton-lattice',
-            meta['epsilon'],
-            meta['residual_epsilon'],
-            meta['formation_reserve'],
-            meta['binary_sha256'],
-        )
-        old_blob = container.pack(arrays, legacy, compression='none')
-        with mock.patch.object(base, '_run', side_effect=self.fake_run), mock.patch.object(
-            codec, 'encode_candidate'
-        ) as encode:
-            current = codec.decode_archive(blob, binary=self.binary)
-            record = codec.decode_archive(old_blob, binary=self.binary)
-            encode.assert_not_called()
-        self.assertEqual(record.metadata['kind'], codec.LEGACY_KIND)
-        np.testing.assert_array_equal(record.positions, current.positions)
-        from trajectory_codec import api
+        retired = dict(meta, kind='observed-mdz-spatial-reference')
+        old_blob = container.pack(arrays, retired, compression='none')
+        with mock.patch.object(base, '_run', side_effect=self.fake_run):
+            with self.assertRaises(ValueError):
+                codec.decode_archive(old_blob, binary=self.binary)
+        from trajectory_agent import archive
 
-        self.assertTrue(api.audit(X, record.positions, valid, 0.001)['passed'])
+        with self.assertRaises(ValueError):
+            archive.decode_archive(old_blob, decoder_binaries=dict(mdz=self.binary))
 
     def test_v2_cannot_claim_full_when_canonical_field_requires_batch10(self):
         blob, _ = self.encode()

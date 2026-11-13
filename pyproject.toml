@@ -13,13 +13,7 @@ dependencies = ["numpy>=1.24", "scipy>=1.11", "numba>=0.59", "zstandard>=0.22", 
 reports = ["matplotlib>=3.6", "markdown-it-py>=3.0"]
 
 [project.scripts]
-trajectory-agent = "trajectory_agent.cli:main"
-trajectory-codec = "trajectory_codec.cli:main"
-trajectory-player = "trajectory_agent.player:main"
-trajectory-mesh = "trajectory_agent.mesh:main"
-trajectory-mesh-sequence = "trajectory_agent.mesh_sequence:main"
-trajectory-archive = "trajectory_agent.archive_cli:main"
-trajectory-field = "trajectory_agent.observed:main"
+trajectory = "trajectory_agent.main:main"
 
 [tool.setuptools]
 license-files = ["LICENSES/PLAS-Apache-2.0.txt", "LICENSES/PLAS-NOTICE.md"]
@@ -28,7 +22,4 @@ license-files = ["LICENSES/PLAS-Apache-2.0.txt", "LICENSES/PLAS-NOTICE.md"]
 include = ["trajectory_agent*", "trajectory_codec*", "trajectory_common*", "benchmarks*"]
 
 [tool.setuptools.package-data]
-"benchmarks.trajectory" = ["*.html", "*.md"]
-"benchmarks.spatiotemporal" = ["*.md"]
-
 "trajectory_agent" = ["web/player/*.html", "web/player/*.css", "web/player/*.js", "web/player/*.tview", "web/growfields/*.html", "web/growfields/*.css", "web/growfields/*.js", "web/growfields/*.btrj", "web/growfields/*.json", "web/mesh/*.html", "web/mesh/*.css", "web/mesh/*.js"]

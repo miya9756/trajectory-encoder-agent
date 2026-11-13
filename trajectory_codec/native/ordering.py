@@ -19,11 +19,12 @@ import math
 import numpy as np
 
 from trajectory_codec.native import baselines
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 MAX_TILE_SIZE = 256
 MAX_PASSES = 16
 DEFAULT_PASSES = 8
-DEFAULT_WORK_BYTES = 256 << 20
+
 DESCRIPTOR_SAMPLES = 4
 _SEED = 741031
 _PERMUTATIONS = np.asarray(list(itertools.permutations(range(4))), dtype=np.intp)

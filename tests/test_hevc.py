@@ -110,8 +110,8 @@ class HevcContracts(unittest.TestCase):
         self.assertEqual(record.valid.tobytes(), self.mask.tobytes())
         self.assertEqual(record.track_ids.dtype, self.ids.dtype)
         self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
-        self.assertEqual(record.organ_labels.dtype, self.labels.dtype)
-        self.assertEqual(record.organ_labels.tobytes(), self.labels.tobytes())
+        self.assertEqual(record.labels.dtype, self.labels.dtype)
+        self.assertEqual(record.labels.tobytes(), self.labels.tobytes())
         self.assertTrue(np.isnan(record.positions[~self.mask]).all())
         error = np.hypot.reduce(
             self.X[self.mask].astype(float) - record.positions[self.mask].astype(float), axis=1
@@ -131,7 +131,7 @@ class HevcContracts(unittest.TestCase):
         self.assertEqual(metrics['coded_planes'], 0)
         self.assertEqual(metrics['max_error'], 0.0)
         self.assertTrue(np.isnan(record.positions).all())
-        self.assertIsNone(record.organ_labels)
+        self.assertIsNone(record.labels)
         self.assertFalse(record.valid.any())
 
     def test_legacy_profile_remains_decode_only_compatible(self):
@@ -174,7 +174,7 @@ class HevcContracts(unittest.TestCase):
         self.assertEqual(record.triangles.dtype, faces.dtype)
         self.assertEqual(record.triangles.tobytes(), faces.tobytes())
         self.assertEqual(record.times.tobytes(), self.times.tobytes())
-        self.assertFalse(hasattr(record, 'track_ids'))
+        self.assertIsNone(record.track_ids)
         self.assertLessEqual(metrics['max_error'], 0.001)
 
     def test_decoder_never_calls_sorter_or_reads_source_arrays(self):
@@ -254,7 +254,7 @@ class HevcContracts(unittest.TestCase):
 
         malformed = self.repack(blob, enlarge_header)
         with mock.patch(
-            'trajectory_codec.mesh.mesh_archive._layout',
+            'trajectory_codec.container.layout',
             side_effect=AssertionError('parsed oversized side header'),
         ):
             with self.assertRaisesRegex(ValueError, 'exact-side header'):

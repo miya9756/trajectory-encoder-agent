@@ -12,6 +12,7 @@ import numpy as np
 from trajectory_agent import archive
 from trajectory_codec import api, container, observed_archive
 from trajectory_codec.mesh import mesh_archive
+from trajectory_codec.field import Field
 
 
 class ArchiveDispatchContracts(unittest.TestCase):
@@ -48,14 +49,14 @@ class ArchiveDispatchContracts(unittest.TestCase):
         np.testing.assert_array_equal(restored.valid, self.mask)
         self.assertTrue(np.isnan(restored.positions[~self.mask]).all())
         self.assertEqual(type(restored), type(original))
-        self.assertFalse(hasattr(restored, 'track_ids'))
+        self.assertIsNone(restored.track_ids)
 
     def test_typed_subset_coverage_fields_are_returned_without_normalization(self):
-        record = api.TrajectoryRecord(
+        record = Field(
             self.X,
             self.clock,
             self.mask,
-            {},
+            metadata={},
             retained_tracks=np.array([True, False, True, True, True, True]),
             source_valid=self.mask,
         )
@@ -70,14 +71,14 @@ class ArchiveDispatchContracts(unittest.TestCase):
     def test_observed_native_preserves_births_gaps_original_ids_and_organs(self):
         blob, metrics = self.observed()
         restored = archive.decode_archive(blob)
-        self.assertIsInstance(restored, observed_archive.ObservedRecord)
+        self.assertIsInstance(restored, Field)
         self.assertEqual(metrics['complete_bytes'], len(blob))
         self.assertTrue(metrics['audit_passed'])
         np.testing.assert_array_equal(restored.positions[self.mask], self.X[self.mask])
         np.testing.assert_array_equal(restored.valid, self.mask)
         np.testing.assert_array_equal(restored.times, self.clock)
         np.testing.assert_array_equal(restored.track_ids, self.ids)
-        np.testing.assert_array_equal(restored.organ_labels, self.labels)
+        np.testing.assert_array_equal(restored.labels, self.labels)
         self.assertTrue(np.isnan(restored.positions[~self.mask]).all())
 
     def test_all_invisible_nonempty_fields_keep_clock_and_zero_rows_reject(self):
@@ -113,7 +114,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
         faces = np.array([[0, 1, 2]], np.uint32)
         blob = mesh_archive.pack_mesh(native, faces)
         restored = archive.decode_archive(blob)
-        self.assertIsInstance(restored, mesh_archive.MeshRecord)
+        self.assertIsInstance(restored, Field)
         np.testing.assert_array_equal(restored.positions, x)
         np.testing.assert_array_equal(restored.times, self.clock)
         np.testing.assert_array_equal(restored.triangles, faces)
@@ -212,7 +213,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
             for options in (
                 dict(threads=2),
                 dict(threads=True),
-                dict(max_work_bytes=512 << 20),
+                dict(max_work_bytes=9 << 30),
                 dict(wall_seconds=0),
                 dict(decoder_binaries={'untrusted': '/tmp/a'}),
             ):
@@ -228,7 +229,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
         blob = container.pack(
             {}, dict(schema=1, kind='unknown', padding='x' * 600000), compression='none'
         )
-        with mock.patch.object(archive.json, 'loads') as parsed:
+        with mock.patch.object(container.json, 'loads') as parsed:
             with self.assertRaises(MemoryError):
                 archive.decode_archive(blob, max_work_bytes=1 << 20)
             parsed.assert_not_called()
@@ -270,7 +271,7 @@ class ArchiveDispatchContracts(unittest.TestCase):
         np.testing.assert_array_equal(restored.positions[self.mask], self.X[self.mask])
         np.testing.assert_array_equal(restored.valid, self.mask)
         np.testing.assert_array_equal(restored.track_ids, self.ids)
-        np.testing.assert_array_equal(restored.organ_labels, self.labels)
+        np.testing.assert_array_equal(restored.labels, self.labels)
 
     def test_observed_preflight_happens_before_finite_masks_and_rejects_coverage_controls(self):
         # A strided view represents an oversized caller-owned field cheaply;
@@ -313,35 +314,6 @@ class ArchiveDispatchContracts(unittest.TestCase):
                     organ_labels=self.labels,
                     options=options,
                 )
-
-    def test_product_benchmark_keeps_legacy_unwrapped_controls_by_delegation(self):
-        from benchmarks import growfields_study
-
-        definition = dict(profile='delta', options={})
-        marker = object()
-        with mock.patch.object(
-            observed_archive, 'encode_candidate', return_value=marker
-        ) as encoded:
-            self.assertIs(
-                growfields_study.encode_native(
-                    definition, self.X, self.clock, self.mask, self.ids, self.labels, 0.5
-                ),
-                marker,
-            )
-        self.assertEqual(
-            encoded.call_args.kwargs,
-            dict(
-                method='delta',
-                options={},
-                track_ids=self.ids,
-                organ_labels=self.labels,
-                batch_tracks=128,
-                max_work_bytes=256 << 20,
-            ),
-        )
-        with mock.patch.object(observed_archive, 'decode_archive', return_value=marker) as decoded:
-            self.assertIs(growfields_study.decode_native(b'archive'), marker)
-        decoded.assert_called_once_with(b'archive', max_work_bytes=256 << 20)
 
 
 if __name__ == '__main__':

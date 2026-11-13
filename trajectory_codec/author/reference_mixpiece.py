@@ -12,6 +12,7 @@ from pathlib import Path
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.reference_transport import mesh_identity
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _sha256_hex
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 _runtime = ReferenceRuntime(ReferencePolicy('Mix-Piece'))
 _Budget = _runtime.budget
@@ -23,7 +24,7 @@ _run = _runtime.run
 
 AUTHOR_COMMIT = "f4e875c346d5986660a05d54a9d167a1cdfe023e"
 PROFILES = ("flat-nt", "per-track")
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 32 << 20
 NATIVE_HEADER = struct.Struct(">8siidBi")
 
@@ -126,11 +127,10 @@ def _metadata(shape, profile, epsilon, digest, dependencies):
 def _unpack(blob, max_work_bytes):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected bounded complete Mix-Piece geometry archive")
-    info, d = mesh_archive._layout(blob)
+    info, d = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     _, size, _ = container.PREFIX.unpack_from(blob)
     header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
     m = info["metadata"]
@@ -174,7 +174,7 @@ def _unpack(blob, max_work_bytes):
 
 def _decode(blob, binary, digest, dependencies, max_work_bytes, budget):
     import numpy as np
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
+    from trajectory_codec.field import Field
 
     a, m, faces = _unpack(blob, max_work_bytes)
     if digest != m["binary_sha256"] or dependencies != m["decoder_files_sha256"]:
@@ -199,7 +199,7 @@ def _decode(blob, binary, digest, dependencies, max_work_bytes, budget):
         raise ValueError("Mix-Piece decoded nonfinite float32 XYZ")
     if _binary(binary)[1] != digest or _dependencies(binary) != dependencies:
         raise ValueError("Mix-Piece decoder artifact changed during decoding")
-    return MeshRecord(result, a["times"].copy(), faces.copy(), m)
+    return Field(result, a["times"].copy(), triangles=faces.copy(), metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):

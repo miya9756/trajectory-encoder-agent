@@ -129,13 +129,6 @@ _ROUTES = (
         mdz_portfolio=True,
     ),
     DecoderRoute(
-        'mdz-mesh-dtype-envelope-v1',
-        'trajectory_codec.mesh.mesh_dtype_envelope',
-        'decode_archive',
-        'mdz',
-        'mesh',
-    ),
-    DecoderRoute(
         'mesh-topology-dtype-envelope-v1',
         'trajectory_codec.mesh.mesh_topology_envelope',
         'decode_archive',
@@ -175,13 +168,6 @@ _ROUTES = (
         'trajectory_codec.author.reference_observed',
         'decode_archive',
         None,
-        'observed',
-    ),
-    DecoderRoute(
-        'observed-mdz-spatial-reference',
-        'trajectory_codec.author.reference_observed_mdz',
-        'decode_archive',
-        'mdz',
         'observed',
     ),
     DecoderRoute(

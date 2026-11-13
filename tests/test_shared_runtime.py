@@ -17,7 +17,7 @@ from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntim
 
 class SharedRuntimeTests(unittest.TestCase):
     def test_imports_do_not_load_numeric_or_author_backends(self):
-        code = "import sys;import trajectory_common.contracts,trajectory_common.reference_runtime,trajectory_common.reference_exec,trajectory_common.reference_transport,trajectory_common.experiment_runtime;assert not any(x in sys.modules for x in ('numpy','numba','benchmarks.hpez_reference','trajectory_codec.author.reference_pfpl'))"
+        code = "import sys;import trajectory_common.contracts,trajectory_common.reference_runtime,trajectory_common.reference_exec,trajectory_common.reference_transport,trajectory_common.experiment_runtime;assert not any(x in sys.modules for x in ('numpy','numba','trajectory_codec.author.reference_mdz','trajectory_codec.author.reference_pfpl'))"
         subprocess.run([sys.executable, '-c', code], check=True, capture_output=True, timeout=5)
 
     def test_reference_policy_retains_actual_child_caps_and_engine_label(self):

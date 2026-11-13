@@ -22,14 +22,17 @@ import time
 
 import numpy as np
 
-from .candidate_search import SearchFailure, implementation_fingerprints
+from . import candidates as candidates_module
+from .candidate_search import SearchFailure, implementation_fingerprints, search
+from trajectory_codec.field import Field
+from trajectory_common import catalogue
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAX_PILOT_TRACKS = 512
 MAX_TILE_TRACKS = 256
 MAX_PILOT_SAMPLES = 262144
 MAX_FRAMES = 4096
 MAX_CANDIDATES = 12
-DEFAULT_WORK_BYTES = 256 << 20
 
 
 class SelectionFailure(SearchFailure):
@@ -98,7 +101,7 @@ def _prepare(X, times, valid, pilot_tracks, tile_tracks, max_pilot_samples, max_
     shape = _shape(X.shape)
     if X.dtype not in (np.dtype('float32'), np.dtype('float64')):
         raise ValueError('positions must be float32 or float64')
-    max_work_bytes = _integer(max_work_bytes, 'max_work_bytes', 1 << 20, 8 << 30)
+    max_work_bytes = work_bytes(max_work_bytes)
     tiles = track_tiles(
         shape,
         pilot_tracks=pilot_tracks,
@@ -240,38 +243,19 @@ def profile_field(
 
 def recommend_candidates(summary, profile='balanced'):
     """Propose a bounded family; recommendations never replace measured audits."""
-    if not isinstance(summary, dict) or profile not in ('quick', 'balanced', 'thorough'):
+    if not isinstance(summary, dict) or profile not in catalogue.PROFILES['trajectory']:
         raise ValueError('profile must be quick, balanced or thorough')
-    candidates = [
-        dict(label='delta', method='delta', options={}),
-        dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-        dict(
-            label='grouped-motion',
-            method='grouped-sparse',
-            options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'},
-        ),
-    ]
-    if profile in ('balanced', 'thorough'):
-        shared = [
-            dict(label='affine', method='affine-field', options={}),
-            dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'}),
-        ]
-        # This changes trial priority only. All recommended candidates are run.
-        if summary.get('net_displacement_coherence', 0.0) >= 0.75:
-            candidates[1:1] = shared
-        else:
-            candidates.extend(shared)
-    if profile == 'thorough':
-        candidates += [
-            dict(
-                label='grouped-plas',
-                method='grouped-sparse',
-                options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'},
-            ),
-            dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
-            dict(label='old-auto', method='auto-spatiotemporal', options={}),
-            dict(label='new-auto', method='auto-grouped', options={}),
-        ]
+    rows = {
+        row['label']: dict(label=row['label'], method=row['method'], options=row['options'])
+        for row in catalogue.profile('trajectory', profile)
+    }
+    shared = [rows.pop(label) for label in ('affine', 'rigid-motion') if label in rows]
+    candidates = list(rows.values())
+    # This changes trial priority only. All recommended candidates are run.
+    if summary.get('net_displacement_coherence', 0.0) >= 0.75:
+        candidates[1:1] = shared
+    else:
+        candidates[3:3] = shared
     return candidates
 
 
@@ -347,6 +331,42 @@ def _candidates(candidates, summary, profile, drop_fraction):
     return result
 
 
+def audit_packet(x, times, v, decoded, epsilon, drop_fraction=0.0):
+    """Check one freshly decoded packet against its source batch.
+
+    Returns ``(kept, expected, measured)``: the retained-track mask, the samples
+    that must be present, and the ``api.audit`` result. Raises if the clock,
+    shape, dtype, coverage or hidden samples changed or the error exceeds
+    ``epsilon``. The pilot and the final stream both use this check.
+    """
+    from trajectory_codec import api
+
+    kept = decoded.retained_tracks
+    kept = np.ones(len(x), bool) if kept is None else np.asarray(kept)
+    if kept.dtype != bool or kept.shape != (len(x),):
+        raise ValueError('decoded retained identities are malformed')
+    expected = v & kept[:, None]
+    nonempty = v.any(axis=1)
+    source_count = int(np.count_nonzero(nonempty))
+    if (
+        int(np.count_nonzero(~kept)) > math.floor(drop_fraction * source_count)
+        or np.any(~kept & ~nonempty)
+        or (not drop_fraction and not np.all(kept))
+        or not np.array_equal(decoded.times, times)
+        or decoded.positions.shape != x.shape
+        or decoded.positions.dtype != x.dtype
+        or not np.array_equal(decoded.valid, expected)
+        or not np.all(np.isnan(decoded.positions[~expected]))
+    ):
+        raise ValueError('decoded timestamps, coverage, shape, dtype or hidden coordinates changed')
+    if decoded.source_valid is not None and not np.array_equal(decoded.source_valid, v):
+        raise ValueError('decoded original visibility differs from pilot source')
+    measured = api.audit(x, decoded.positions, expected, epsilon)
+    if not measured['passed']:
+        raise ValueError('decoded source-sample error exceeds epsilon')
+    return kept, expected, measured
+
+
 def _select_encoder(
     X,
     times=None,
@@ -404,8 +424,12 @@ def _select_encoder(
     proposed = _candidates(candidates, summary, profile, drop_fraction)
     code_start = _source_fingerprints()
     results = []
-    for candidate in proposed:
-        result = dict(
+    state = {}
+
+    def begin(candidate, best):
+        state.clear()
+        state.update(stage=None, squared_error=0.0)
+        return dict(
             candidate,
             passed=True,
             complete_packet_bytes=0,
@@ -425,180 +449,138 @@ def _select_encoder(
             if drop_fraction
             else 'all-original-visible-samples',
         )
-        squared_error = 0.0
-        for first, last, x, v in blocks:
-            stage = None
-            try:
-                options = dict(candidate['options'])
-                if not np.any(v):
-                    options.pop('drop_fraction', None)
-                stage = 'encode'
-                start = time.perf_counter()
-                blob = api.encode(
-                    x,
-                    times,
-                    v,
-                    epsilon,
-                    method=candidate['method'],
-                    threads=threads,
-                    max_work_bytes=limits['codec_max_work_bytes'],
-                    verify=False,
-                    **options,
-                )
-                result['encode_seconds'] += time.perf_counter() - start
-                stage = None
-                result['partial_packet_bytes'] += len(blob)
-                stage = 'decode'
-                start = time.perf_counter()
-                decoded = api.decode(
-                    blob, threads=threads, max_work_bytes=limits['codec_max_work_bytes']
-                )
-                result['decode_seconds'] += time.perf_counter() - start
-                stage = 'audit'
-                start = time.perf_counter()
-                kept = decoded.retained_tracks
-                kept = np.ones(len(x), bool) if kept is None else np.asarray(kept)
-                if kept.dtype != bool or kept.shape != (len(x),):
-                    raise ValueError('decoded retained identities are malformed')
-                expected = v & kept[:, None]
-                nonempty = v.any(axis=1)
-                source_count = int(np.count_nonzero(nonempty))
-                if (
-                    int(np.count_nonzero(~kept)) > math.floor(drop_fraction * source_count)
-                    or np.any(~kept & ~nonempty)
-                    or (not drop_fraction and not np.all(kept))
-                    or not np.array_equal(decoded.times, times)
-                    or decoded.positions.shape != x.shape
-                    or decoded.positions.dtype != x.dtype
-                    or not np.array_equal(decoded.valid, expected)
-                    or not np.all(np.isnan(decoded.positions[~expected]))
-                ):
-                    raise ValueError(
-                        'decoded timestamps, coverage, shape, dtype or hidden coordinates changed'
-                    )
-                if decoded.source_valid is not None and not np.array_equal(decoded.source_valid, v):
-                    raise ValueError('decoded original visibility differs from pilot source')
-                measured = api.audit(x, decoded.positions, expected, epsilon)
-                if not measured['passed']:
-                    raise ValueError('decoded source-sample error exceeds epsilon')
-                result['audit_seconds'] += time.perf_counter() - start
-                from trajectory_codec.search import current_session
 
-                session = current_session()
-                if session is not None:
-                    session.accept_packet(blob)
-                stage = None
-                n = int(measured['visible_samples'])
-                result['retained_visible_samples'] += n
-                result['retained_nonempty_tracks'] += int(np.count_nonzero(expected.any(axis=1)))
-                result['full_coverage'] &= bool(np.all(kept))
-                result['max_error'] = max(result['max_error'], measured['max_error'])
-                squared_error += measured['rms_error'] ** 2 * n
-                result['tiles'].append(
-                    dict(
-                        start=first,
-                        stop=last,
-                        complete_packet_bytes=len(blob),
-                        selected_packet_method=decoded.metadata['method'],
-                        retained_tracks=int(np.count_nonzero(kept & nonempty)),
-                        source_nonempty_tracks=source_count,
-                        retained_visible_samples=n,
-                        source_visible_samples=int(np.count_nonzero(v)),
-                        max_error=measured['max_error'],
-                        passed=True,
-                    )
-                )
-            except TimeoutError as exc:
-                # CLI wall-deadline signals use TimeoutError. It must abort the
-                # run, rather than consume a one-shot timer as a trial failure.
-                if stage is not None:
-                    result[stage + '_seconds'] += time.perf_counter() - start
-                result.update(
-                    passed=False,
-                    complete_packet_bytes=None,
-                    rms_error=None,
-                    track_coverage=None,
-                    sample_coverage=None,
-                    failure=dict(
-                        type=type(exc).__name__,
-                        message=str(exc)[:400],
-                        stage=stage,
-                        tile_start=first,
-                        tile_stop=last,
-                    ),
-                )
-                exc.plan = dict(
-                    schema=1,
-                    status='timed-out',
-                    selected=None,
-                    profile=profile,
-                    epsilon=epsilon,
-                    requested_max_drop_fraction=drop_fraction,
-                    coordinate_units='source coordinate units; caller must supply the physical meaning',
-                    coverage_contract=(
-                        'all original visible samples'
-                        if not drop_fraction
-                        else 'bounded track loss; error on retained original samples'
-                    ),
-                    selection_basis='incomplete pilot search; no encoder was selected',
-                    summary=summary,
-                    limits=dict(limits, threads=threads, max_candidates=MAX_CANDIDATES),
-                    data_identity=dict(
-                        provided=json.loads(serialized_identity),
-                        pilot_fingerprint_sha256=fingerprint,
-                        full_field_content_hash_computed=False,
-                    ),
-                    source_code_sha256=code_start,
-                    source_code_end_sha256=None,
-                    source_code_unchanged=None,
-                    proposed_candidates=proposed,
-                    candidates=results + [result],
-                    requires_full_field_audit=True,
-                    failure=str(exc)[:400],
-                    caveats=[
-                        'The wall deadline interrupted a candidate; partial bytes cannot win.',
-                        'End-of-search source fingerprints were not verified after interruption.',
-                        'Pilot evidence covers sampled whole tracks only, not the full field.',
-                    ],
-                )
-                exc.evidence = exc.plan
-                raise
-            except Exception as exc:
-                # Failure is evidence, never a zero-byte winning result. Process
-                # interruption and hard resource kills still propagate normally.
-                result['passed'] = False
-                if stage is not None:
-                    result[stage + '_seconds'] += time.perf_counter() - start
-                result['failure'] = dict(
-                    type=type(exc).__name__,
-                    message=str(exc)[:400],
-                    stage=stage,
-                    tile_start=first,
-                    tile_stop=last,
-                )
-                break
-        if result['passed']:
-            result['complete_packet_bytes'] = result['partial_packet_bytes']
-            result['rms_error'] = math.sqrt(
-                squared_error / max(1, result['retained_visible_samples'])
+    def measure_tile(candidate, result, first, last, x, v):
+        options = dict(candidate['options'])
+        if not np.any(v):
+            options.pop('drop_fraction', None)
+        state.update(stage='encode', start=time.perf_counter())
+        blob, _ = candidates_module.encode(
+            dict(candidate, engine='native', options=options),
+            Field(x, times, v),
+            epsilon,
+            max_work_bytes=limits['codec_max_work_bytes'],
+            threads=threads,
+            scope='points',
+        )
+        result['encode_seconds'] += time.perf_counter() - state['start']
+        state['stage'] = None
+        result['partial_packet_bytes'] += len(blob)
+        state.update(stage='decode', start=time.perf_counter())
+        decoded = api.decode(blob, threads=threads, max_work_bytes=limits['codec_max_work_bytes'])
+        result['decode_seconds'] += time.perf_counter() - state['start']
+        state.update(stage='audit', start=time.perf_counter())
+        kept, expected, measured = audit_packet(x, times, v, decoded, epsilon, drop_fraction)
+        result['audit_seconds'] += time.perf_counter() - state['start']
+        from trajectory_codec.search import current_session
+
+        session = current_session()
+        if session is not None:
+            session.accept_packet(blob)
+        state['stage'] = None
+        nonempty = v.any(axis=1)
+        n = int(measured['visible_samples'])
+        result['retained_visible_samples'] += n
+        result['retained_nonempty_tracks'] += int(np.count_nonzero(expected.any(axis=1)))
+        result['full_coverage'] &= bool(np.all(kept))
+        result['max_error'] = max(result['max_error'], measured['max_error'])
+        state['squared_error'] += measured['rms_error'] ** 2 * n
+        result['tiles'].append(
+            dict(
+                start=first,
+                stop=last,
+                complete_packet_bytes=len(blob),
+                selected_packet_method=decoded.metadata['method'],
+                retained_tracks=int(np.count_nonzero(kept & nonempty)),
+                source_nonempty_tracks=int(np.count_nonzero(nonempty)),
+                retained_visible_samples=n,
+                source_visible_samples=int(np.count_nonzero(v)),
+                max_error=measured['max_error'],
+                passed=True,
             )
-            result['track_coverage'] = (
-                result['retained_nonempty_tracks'] / result['source_nonempty_tracks']
-                if result['source_nonempty_tracks']
-                else 1.0
+        )
+
+    def trial(candidate, result, best):
+        for first, last, x, v in blocks:
+            state.update(first=first, last=last)
+            measure_tile(candidate, result, first, last, x, v)
+        result['complete_packet_bytes'] = result['partial_packet_bytes']
+        result['rms_error'] = math.sqrt(
+            state['squared_error'] / max(1, result['retained_visible_samples'])
+        )
+        result['track_coverage'] = (
+            result['retained_nonempty_tracks'] / result['source_nonempty_tracks']
+            if result['source_nonempty_tracks']
+            else 1.0
+        )
+        result['sample_coverage'] = (
+            result['retained_visible_samples'] / result['source_visible_samples']
+            if result['source_visible_samples']
+            else 1.0
+        )
+        return None, result, result['complete_packet_bytes']
+
+    def failed(candidate, result, error):
+        # Failure is evidence, never a zero-byte winning result.
+        stage = state['stage']
+        if stage is not None:
+            result[stage + '_seconds'] += time.perf_counter() - state['start']
+        result.update(
+            passed=False,
+            complete_packet_bytes=None,
+            rms_error=None,
+            track_coverage=None,
+            sample_coverage=None,
+            failure=dict(
+                type=type(error).__name__,
+                message=str(error)[:400],
+                stage=stage,
+                tile_start=state.get('first'),
+                tile_stop=state.get('last'),
+            ),
+        )
+        if isinstance(error, TimeoutError):
+            # CLI wall-deadline signals use TimeoutError. It ends the run rather
+            # than consuming a one-shot timer as a trial failure.
+            error.plan = dict(
+                schema=1,
+                status='timed-out',
+                selected=None,
+                profile=profile,
+                epsilon=epsilon,
+                requested_max_drop_fraction=drop_fraction,
+                coordinate_units='source coordinate units; caller must supply the physical meaning',
+                coverage_contract=(
+                    'all original visible samples'
+                    if not drop_fraction
+                    else 'bounded track loss; error on retained original samples'
+                ),
+                selection_basis='incomplete pilot search; no encoder was selected',
+                summary=summary,
+                limits=dict(limits, threads=threads, max_candidates=MAX_CANDIDATES),
+                data_identity=dict(
+                    provided=json.loads(serialized_identity),
+                    pilot_fingerprint_sha256=fingerprint,
+                    full_field_content_hash_computed=False,
+                ),
+                source_code_sha256=code_start,
+                source_code_end_sha256=None,
+                source_code_unchanged=None,
+                proposed_candidates=proposed,
+                candidates=results + [result],
+                requires_full_field_audit=True,
+                failure=str(error)[:400],
+                caveats=[
+                    'The wall deadline interrupted a candidate; partial bytes cannot win.',
+                    'End-of-search source fingerprints were not verified after interruption.',
+                    'Pilot evidence covers sampled whole tracks only, not the full field.',
+                ],
             )
-            result['sample_coverage'] = (
-                result['retained_visible_samples'] / result['source_visible_samples']
-                if result['source_visible_samples']
-                else 1.0
-            )
-        else:
-            result['complete_packet_bytes'] = None
-            result['rms_error'] = result['track_coverage'] = result['sample_coverage'] = None
-        results.append(result)
-    eligible = [r for r in results if r['passed']]
+            error.evidence = error.plan
+
+    best = search(proposed, results, begin=begin, trial=trial, failed=failed)
     code_end = _source_fingerprints()
-    winner = min(eligible, key=lambda r: r['complete_packet_bytes']) if eligible else None
+    winner = best.info if best else None
     plan = dict(
         schema=1,
         status='selected' if winner and code_start == code_end else 'failed',
@@ -679,7 +661,7 @@ def select_encoder(
     """
     from trajectory_codec.search import SearchSession, SearchLimitExceeded
 
-    session_work = _integer(max_work_bytes, 'max_work_bytes', 1 << 20, 8 << 30)
+    session_work = work_bytes(max_work_bytes)
     session = SearchSession(
         max_work_bytes=session_work,
         cache_bytes=search_cache_bytes,

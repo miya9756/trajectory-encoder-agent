@@ -19,9 +19,7 @@ Existing fixed-topology archives/adapters remain unchanged.
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import importlib
-import json
 import math
 from pathlib import Path
 import sys
@@ -32,8 +30,10 @@ from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntim
 from trajectory_common.reference_transport import hexadecimal
 from trajectory_common.archive_registry import REFERENCE_MODULES
 from trajectory_common.mdz_policy import effective_profile, unsafe_full_probe
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_STREAM_BYTES = 64 << 20
 MAX_ARCHIVE_BYTES = MAX_STREAM_BYTES + (4 << 20)
 MAX_IDENTITY_BYTES = 2 << 20
@@ -52,16 +52,6 @@ _runtime = ReferenceRuntime(
     )
 )
 _run = _runtime.run
-
-
-@dataclass(frozen=True)
-class ObservedRecord:
-    positions: object
-    times: object
-    valid: object
-    track_ids: object
-    organ_labels: object
-    metadata: dict
 
 
 def _method(method, profile):
@@ -369,60 +359,14 @@ def _restore_group(streams, shape, method, profile, module, parameters, binary, 
 
 def _layout(blob, max_bytes, max_arrays):
     """Bounded descriptor preflight before any decompression or dense allocation."""
-    import numpy as np
     from trajectory_codec import container
 
     if not isinstance(blob, bytes) or not 0 < len(blob) <= max_bytes:
         raise ValueError('Expected bounded complete observed reference packet')
-    info = container.packet_info(blob)
-    _, size, _ = container.PREFIX.unpack_from(blob)
-    h = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
-    rows, raw = h.get('arrays'), h.get('raw_bytes')
-    if (
-        h.get('version') != 1
-        or h.get('compression') not in ('none', 'zstd')
-        or type(raw) is not int
-        or not 0 <= raw <= max_bytes
-        or not isinstance(rows, list)
-        or not 1 <= len(rows) <= max_arrays
-    ):
+    info, descriptors, header = container.layout(blob, max_arrays=max_arrays, max_rank=3)
+    if header['raw_bytes'] > max_bytes:
         raise ValueError('Malformed observed reference packet layout')
-    descriptors = {}
-    offset = 0
-    for row in rows:
-        if not isinstance(row, dict):
-            raise ValueError('Malformed observed reference array descriptor')
-        name, shape = row.get('name'), row.get('shape')
-        if not isinstance(row.get('dtype'), str):
-            raise ValueError('Malformed observed reference array dtype')
-        try:
-            dtype = np.dtype(row.get('dtype'))
-        except (ValueError, TypeError) as error:
-            raise ValueError('Malformed observed reference array dtype') from error
-        if (
-            not isinstance(name, str)
-            or name in descriptors
-            or not isinstance(shape, list)
-            or len(shape) > 3
-            or any(type(v) is not int or v < 0 for v in shape)
-            or dtype.kind not in 'biuf'
-            or dtype.hasobject
-        ):
-            raise ValueError('Malformed observed reference array identity')
-        length = math.prod(shape) * dtype.itemsize
-        if (
-            type(row.get('offset')) is not int
-            or type(row.get('bytes')) is not int
-            or row['offset'] != offset
-            or row['bytes'] != length
-            or offset + length > raw
-        ):
-            raise ValueError('Malformed observed reference array extent')
-        descriptors[name] = (tuple(shape), dtype, length)
-        offset += length
-    if offset != raw:
-        raise ValueError('Observed reference packet has undescribed bytes')
-    return info, descriptors, h['compression']
+    return info, descriptors, header['compression']
 
 
 def _unpack(blob, max_work_bytes):
@@ -614,13 +558,13 @@ def _decode(blob, binary, digest, dependencies, max_work_bytes, budget, *, prepa
     if m['method'] == 'mixpiece' and module._dependencies(binary) != dependencies:
         raise ValueError('Mix-Piece decoder dependencies changed during decoding')
     budget.remaining()
-    return ObservedRecord(
+    return Field(
         result,
         identity['times'].copy(),
         identity['valid'].copy(),
-        identity['track_ids'].copy(),
-        None if 'organ_labels' not in identity else identity['organ_labels'].copy(),
-        m,
+        track_ids=identity['track_ids'].copy(),
+        labels=None if 'organ_labels' not in identity else identity['organ_labels'].copy(),
+        metadata=m,
     )
 
 
@@ -734,12 +678,9 @@ def encode_candidate(
         or not np.array_equal(restored.valid, mask)
         or restored.track_ids.dtype != ids.dtype
         or not np.array_equal(restored.track_ids, ids)
-        or (labels is None) != (restored.organ_labels is None)
+        or (labels is None) != (restored.labels is None)
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or not np.array_equal(restored.organ_labels, labels)
-        )
+        and (restored.labels.dtype != labels.dtype or not np.array_equal(restored.labels, labels))
         or not np.all(np.isnan(restored.positions[~mask]))
     ):
         raise ValueError('Observed reference changed original identity/visibility')

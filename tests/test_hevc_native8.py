@@ -123,8 +123,8 @@ class Native8Contracts(unittest.TestCase):
         self.assertTrue(np.isnan(record.positions[~self.valid]).all())
         self.assertEqual(record.track_ids.dtype, self.ids.dtype)
         self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
-        self.assertEqual(record.organ_labels.dtype, self.labels.dtype)
-        self.assertEqual(record.organ_labels.tobytes(), self.labels.tobytes())
+        self.assertEqual(record.labels.dtype, self.labels.dtype)
+        self.assertEqual(record.labels.tobytes(), self.labels.tobytes())
         for row in range(len(self.X)):
             live = np.flatnonzero(self.valid[row])
             if len(live):
@@ -344,7 +344,7 @@ class RealNative8Smoke(unittest.TestCase):
                     record = codec.decode_archive(blob, binary=binary)
                     self.assertTrue(metrics['audit_passed'])
                     self.assertEqual(record.track_ids.tobytes(), ids.tobytes())
-                    self.assertEqual(record.organ_labels.tobytes(), labels.tobytes())
+                    self.assertEqual(record.labels.tobytes(), labels.tobytes())
                     self.assertEqual(record.valid.tobytes(), valid.tobytes())
                     self.assertEqual(record.times.tobytes(), times.tobytes())
                     self.assertTrue(np.isnan(record.positions[~valid]).all())

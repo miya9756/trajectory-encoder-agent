@@ -12,7 +12,7 @@ from pathlib import Path
 def parser():
     from trajectory_common.capabilities import SCOPES, MATURITIES
 
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(prog='trajectory', description=__doc__)
     sub = p.add_subparsers(dest='command', required=True)
     c = sub.add_parser(
         'capabilities', help='Discover static codec contracts without numerical imports'
@@ -244,6 +244,7 @@ def _compress(args, run, plan, h, v, times, ids, started):
     import numpy as np
     from trajectory_codec import api, container
     from trajectory_codec.cli import NpyReader, ARCHIVE_MAGIC, U64
+    from .selection import audit_packet
 
     M, T, D = h['shape']
     method = plan['selected']['method']
@@ -315,29 +316,13 @@ def _compress(args, run, plan, h, v, times, ids, started):
                 record = api.decode(
                     packet, threads=args.threads, max_work_bytes=args.work_mib << 20
                 )
-                kept = (
-                    np.ones(count, bool)
-                    if record.retained_tracks is None
-                    else record.retained_tracks
-                )
-                covered = mask & kept[:, None]
-                if (
-                    not np.array_equal(record.times, times)
-                    or not np.array_equal(record.valid, covered)
-                    or record.positions.dtype != x.dtype
-                    or np.any(~np.isnan(record.positions[~covered]))
-                ):
-                    raise ValueError('Final packet identity/mask/dtype/NaN audit failed')
-                dropped = int(np.count_nonzero(mask.any(axis=1) & ~kept))
-                if dropped > math.floor(args.drop_fraction * int(mask.any(axis=1).sum())):
-                    raise ValueError('Final packet exceeds drop budget')
-                if record.source_valid is not None and not np.array_equal(
-                    record.source_valid, mask
-                ):
-                    raise ValueError('Original coverage mask changed')
-                quality = api.audit(x, record.positions, covered, args.epsilon)
-                if not quality['passed']:
-                    raise ValueError('Final packet original-sample audit failed')
+                # The same complete check the pilot applied to its tiles.
+                try:
+                    kept, covered, quality = audit_packet(
+                        x, times, mask, record, args.epsilon, args.drop_fraction
+                    )
+                except ValueError as error:
+                    raise ValueError('Final packet audit failed: ' + str(error)) from error
                 stats['max_error'] = max(stats['max_error'], quality['max_error'])
                 stats['source_visible_samples'] += int(mask.sum())
                 stats['retained_visible_samples'] += int(covered.sum())
@@ -421,7 +406,7 @@ def main(argv=None):
                         for k, v in profiles(args.scope).items()
                         if all(m['capability_id'] in {x['id'] for x in cards} for m in v['members'])
                     ],
-                    details_command='trajectory-agent capabilities --describe ID',
+                    details_command='trajectory capabilities --describe ID',
                     meaning='Static declared input compatibility only; dependencies are not probed and runtime validation/audits remain authoritative',
                 )
         except (ValueError, TypeError) as error:
@@ -613,7 +598,7 @@ def main(argv=None):
                 _json(run / 'failure.json', failure)
             except OSError:
                 pass
-        print('trajectory-agent: ' + str(error), file=sys.stderr)
+        print('trajectory: ' + str(error), file=sys.stderr)
         return 2
 
 

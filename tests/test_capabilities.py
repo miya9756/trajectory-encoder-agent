@@ -4,7 +4,6 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
-import resource
 import subprocess
 import sys
 import unittest
@@ -14,7 +13,6 @@ from trajectory_common.contracts import (
     CONTRACTS,
     POINTS_CONTRACT,
     MESH_CONTRACT,
-    KNOT_PILOT_CONTRACT,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,7 +62,12 @@ raise SystemExit(main(sys.argv[1:]))
         self.assertTrue(detailed['decoder']['external'])
 
     def test_observed_portfolio_reuses_static_policies_and_declares_visibility(self):
-        from trajectory_common.observed_policies import PROFILES, candidate_descriptions
+        from trajectory_common import catalogue
+
+        PROFILES = catalogue.PROFILES['observed-field']
+
+        def candidate_descriptions():
+            return catalogue.candidates('observed-field')
 
         result = self.discovery('--scope', 'observed-field', '--visibility', 'gaps')
         self.assertEqual([x['id'] for x in result['capabilities']], ['observed-field/portfolio'])
@@ -252,34 +255,15 @@ raise SystemExit(main(sys.argv[1:]))
             self.assertEqual(json.loads(json.dumps(detail)), detail)
         self.assertEqual(c.describe_capability('trajectory/delta')['contract_id'], POINTS_CONTRACT)
         self.assertEqual(c.describe_capability('mesh/mesh-graph')['contract_id'], MESH_CONTRACT)
-        pilot = c.describe_capability('pilot/bbsolver')
-        self.assertEqual(pilot['contract_id'], KNOT_PILOT_CONTRACT)
-        self.assertEqual((pilot['limits']['max_tracks'], pilot['limits']['max_frames']), (8, 64))
-        self.assertEqual(pilot['supports']['dtypes'], ['float32'])
 
     def test_author_constants_match_without_running_an_author_encoder(self):
         import importlib
 
-        for name in ('mdz', 'hrtc', 'hpez', 'pfpl', 'sperr', 'mixpiece', 'draco'):
-            module = importlib.import_module(
-                ('benchmarks.' + name + '_reference')
-                if name in ('hpez', 'draco')
-                else 'trajectory_codec.author.reference_' + name
-            )
+        for name in ('mdz', 'hrtc', 'pfpl', 'sperr', 'mixpiece'):
+            module = importlib.import_module('trajectory_codec.author.reference_' + name)
             card = c.describe_capability('reference/' + name)
             self.assertEqual(card['author_commit'], module.AUTHOR_COMMIT)
-            self.assertEqual(
-                card['profiles'], list(module.LAYOUTS if name == 'hpez' else module.PROFILES)
-            )
-        from benchmarks import bbsolver_reference, knot_allocation
-
-        self.assertEqual(
-            c.describe_capability('pilot/bbsolver')['profiles'], list(bbsolver_reference.PROFILES)
-        )
-        self.assertEqual(
-            c.describe_capability('pilot/native-allocation')['profiles'],
-            list(knot_allocation.PROFILES),
-        )
+            self.assertEqual(card['profiles'], list(module.PROFILES))
 
     def test_descriptors_are_fresh_and_unknown_requests_fail(self):
         first = c.describe_capability('trajectory/delta')

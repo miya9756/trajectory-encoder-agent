@@ -59,7 +59,7 @@ class IndependentObservedContracts(unittest.TestCase):
             times=self.times.copy(),
             valid=self.valid.copy(),
             track_ids=self.ids.copy(),
-            organ_labels=self.labels.copy(),
+            labels=self.labels.copy(),
         )
         result.__dict__.update(changes)
         return result
@@ -115,10 +115,10 @@ class IndependentObservedContracts(unittest.TestCase):
             record.track_ids = record.track_ids.astype(np.uint64)
 
         def label_type(record):
-            record.organ_labels = record.organ_labels.astype(np.int32)
+            record.labels = record.labels.astype(np.int32)
 
         def missing_labels(record):
-            record.organ_labels = None
+            record.labels = None
 
         def source_type(record):
             record.positions = record.positions.astype(np.float64)
@@ -153,9 +153,9 @@ class IndependentObservedContracts(unittest.TestCase):
             self.audit(self.record(track_ids=duplicate.copy()), ids=duplicate)
 
     def test_absent_labels_cannot_be_replaced_by_an_invented_zero_category(self):
-        record = self.record(organ_labels=None)
+        record = self.record(labels=None)
         self.assertTrue(self.audit(record, labels=None)['audit_passed'])
-        record.organ_labels = np.zeros(6, np.uint32)
+        record.labels = np.zeros(6, np.uint32)
         with self.assertRaises(ValueError):
             self.audit(record, labels=None)
 

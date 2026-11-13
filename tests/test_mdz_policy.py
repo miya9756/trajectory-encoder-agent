@@ -6,7 +6,7 @@ import unittest
 from unittest import mock
 import numpy as np
 from trajectory_common import mdz_policy
-from trajectory_common.observed_policies import candidate_description
+from trajectory_common import catalogue
 from trajectory_agent import observed
 from trajectory_codec.author import reference_observed
 
@@ -17,7 +17,7 @@ class MdzSafetyPolicyTests(unittest.TestCase):
             [
                 sys.executable,
                 '-c',
-                "import sys;import trajectory_common.mdz_policy,trajectory_common.observed_policies;assert not any(name in sys.modules for name in ('numpy','scipy','numba'))",
+                "import sys;import trajectory_common.mdz_policy,trajectory_common.catalogue;assert not any(name in sys.modules for name in ('numpy','scipy','numba'))",
             ],
             check=True,
             capture_output=True,
@@ -71,7 +71,7 @@ class MdzSafetyPolicyTests(unittest.TestCase):
         self.assertEqual(reference_observed.safe_mdz_profile(np.ones((4, 13), bool)), 'adp-full')
 
     def test_selector_resolves_logical_profile_before_any_author_call(self):
-        definition = candidate_description('mdz')
+        definition = catalogue.candidate('observed-field', 'mdz')
         self.assertEqual(definition['profile'], 'adp-safe')
         for frames, physical in ((13, 'adp-batch10'), (20, 'adp-full')):
             x = np.zeros((8, frames, 3), np.float32)

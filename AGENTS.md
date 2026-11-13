@@ -4,7 +4,7 @@ This is a practical cookbook and bounded compression tool for dense trajectories
 
 ## Find your way
 
-- [ARCHITECTURE.md](ARCHITECTURE.md) is the module map: packages, the two static routing tables, the selectors and where to change things. Read it first.
+- [ARCHITECTURE.md](ARCHITECTURE.md) is the module map: packages, the static tables (decoder registry, capability cards, candidate catalogue), the single search loop and where to change things. Read it first.
 - The [cookbook](docs/cookbook/report.md) is the single current usage and method guide. Start from its [data contract](docs/cookbook/report.md#data-contract); use the [recipes](docs/cookbook/report.md#recipes) for a task and the [extension recipe](docs/cookbook/report.md#extension) before changing a codec or route.
 - For compression or selection work, follow the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md).
 - Everything else under `docs/` is recorded evidence. Open it only to check a specific claim.

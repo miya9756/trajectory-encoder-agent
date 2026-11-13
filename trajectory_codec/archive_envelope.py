@@ -13,6 +13,7 @@ from dataclasses import dataclass
 import hashlib
 import struct
 import zlib
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAGIC = b'TRCENV01'
 VERSION = 1
@@ -23,7 +24,7 @@ INNER_PREFIX = struct.Struct('<8sII')
 MAX_INNER_BYTES = 64 << 20
 MAX_HEADER_BYTES = 1 << 20
 MAX_WINDOW_BYTES = 1 << 20
-DEFAULT_WORK_BYTES = 256 << 20
+
 _CONTEXT_RESERVE = 1 << 20
 
 
@@ -32,12 +33,6 @@ class EnvelopeRecord:
     inner: bytes
     metadata: dict
     workspace_bytes: int
-
-
-def _budget(value):
-    if type(value) is not int or not 1 << 20 <= value <= 8 << 30:
-        raise ValueError('Envelope max_work_bytes must be an integer from 1 MiB to 8 GiB')
-    return value
 
 
 def _view(blob):
@@ -62,16 +57,13 @@ def _check_inner(view):
         raise ValueError('Recursive compact archive envelopes are not supported')
     if not INNER_PREFIX.size <= len(view) <= MAX_INNER_BYTES:
         raise ValueError('Compact envelopes support bounded complete archives up to 64 MiB')
-    magic, size, checksum = INNER_PREFIX.unpack_from(view)
-    if magic != b'TRCODEC1':
+    if bytes(view[:8]) != b'TRCODEC1':
         raise ValueError(
             'Compact envelopes require one complete TRCODEC1 archive; streams and mesh sequences are excluded'
         )
-    if not 2 <= size <= MAX_HEADER_BYTES or INNER_PREFIX.size + size > len(view):
-        raise ValueError('Invalid inner archive header length')
-    first = INNER_PREFIX.size
-    if zlib.crc32(view[first + size :], zlib.crc32(view[first : first + size])) != checksum:
-        raise ValueError('Inner archive CRC differs')
+    from trajectory_codec import container
+
+    container.frame(view, max_header=MAX_HEADER_BYTES)
 
 
 def _zstd():
@@ -96,7 +88,7 @@ def compact(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
     neither audits original positions nor chooses a new numerical representation.
     Applications can compare the complete wrapped and unwrapped sizes separately.
     """
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     view = _view(blob)
     if len(view) > MAX_INNER_BYTES:
         raise MemoryError('Inner archive exceeds the compact envelope size cap')
@@ -149,7 +141,7 @@ def unpack(blob, *, max_work_bytes=DEFAULT_WORK_BYTES):
     charge remains reserved while a caller retains the envelope and inner bytes.
     Geometry decoding receives ``max_work_bytes - workspace_bytes``.
     """
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     view = _view(blob)
     if len(view) < PREFIX.size:
         raise ValueError('Truncated compact archive envelope')

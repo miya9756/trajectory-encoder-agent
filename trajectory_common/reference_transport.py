@@ -5,7 +5,6 @@ No numerical library is imported until a framing/audit operation is invoked.
 """
 
 from __future__ import annotations
-import json
 import math
 import time
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
@@ -33,10 +32,9 @@ def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False,
     """Decode lossless topology and check the exact clock after outer preflight."""
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     topology = arrays['topology'].tobytes()
-    info, descriptors = mesh_archive._layout(topology)
+    info, descriptors = container.layout(topology, max_arrays=8, max_rank=3)[:2]
     metadata = info['metadata']
     valid = (
         (metadata == dict(schema=1, vertices=vertices))
@@ -75,13 +73,10 @@ def unpack_mesh_reference(blob, max_work_bytes, *, kind, method, profiles, valid
     """Shared non-numerical geometry framing for PFPL and SPERR references."""
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh import mesh_archive
 
     if not isinstance(blob, bytes) or len(blob) > MAX_STREAM_BYTES + (2 << 20):
         raise ValueError("Expected a bounded complete reference geometry archive")
-    info, descriptors = mesh_archive._layout(blob)
-    _, header_size, _ = container.PREFIX.unpack_from(blob)
-    header = json.loads(blob[container.PREFIX.size : container.PREFIX.size + header_size])
+    info, descriptors, header = container.layout(blob, max_arrays=8, max_rank=3)
     m = info["metadata"]
     if (
         header.get("compression") != "none"
@@ -174,63 +169,5 @@ def pack_mesh_reference(
         prediction_context='whole scalar planes; original vertex order; layout/profile frozen on calibration',
         total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
     )
-    budget.remaining()
-    return blob, metrics
-
-
-def finish_mesh_reference(
-    X,
-    clock,
-    faces,
-    arrays,
-    metadata,
-    total,
-    own,
-    started,
-    binary,
-    digest,
-    max_work_bytes,
-    budget,
-    decode,
-):
-    """Legacy complete canonical acceptance, retained for adapter compatibility."""
-    import numpy as np
-    from trajectory_codec import api
-    from trajectory_codec.mesh import mesh_metrics
-
-    blob, metrics = pack_mesh_reference(
-        X, clock, faces, arrays, metadata, total, own, started, digest, max_work_bytes, budget
-    )
-    started = time.monotonic()
-    restored = decode(blob, binary, digest, max_work_bytes, budget)
-    decoded = time.monotonic() - started
-    started = time.monotonic()
-    if (
-        restored.positions.dtype != X.dtype
-        or restored.positions.shape != X.shape
-        or not np.array_equal(restored.times, clock)
-        or not np.array_equal(restored.triangles, faces)
-    ):
-        raise ValueError('Reference archive changed mesh/source identities')
-    epsilon = metadata['epsilon']
-    quality = api.audit(X, restored.positions, np.ones(X.shape[:2], bool), epsilon)
-    if not quality['passed']:
-        raise ValueError(f"Fresh Euclidean error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals = mesh_metrics.compare_mesh(
-        X, restored.positions, faces, times=clock, max_work_bytes=max_work_bytes
-    )
-    if normals['max_error'] > epsilon:
-        raise ValueError('Independent reference mesh audit failed')
-    metrics.update(
-        audit_passed=True,
-        audit_status='fresh-complete-source-audit',
-        max_error=quality['max_error'],
-        rms_error=quality['rms_error'],
-        decode_seconds=decoded,
-        audit_seconds=time.monotonic() - started,
-        normal_metrics=normals,
-        total_including_author_child_cpu_seconds=budget.cpu() - budget.start_cpu,
-    )
-    metrics.update({k: v for k, v in normals.items() if k.startswith('normal_')})
     budget.remaining()
     return blob, metrics

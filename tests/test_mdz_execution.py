@@ -24,7 +24,7 @@ from tests.test_mdz_reference import TransparentAuthor
 from trajectory_codec import api
 from trajectory_codec.mesh import mesh_metrics
 from trajectory_codec.native import ordering
-from trajectory_codec.mesh.mesh_archive import MeshRecord
+from trajectory_codec.field import Field
 from trajectory_common.reference_encoding import EncodingWork, MAX_CACHE_BYTES
 
 
@@ -203,7 +203,7 @@ class ReferenceExecutionContracts(unittest.TestCase):
                     faces = faces[::-1].copy()
                 else:
                     positions = positions.astype(np.float64)
-                return MeshRecord(positions, clock, faces, restored.metadata)
+                return Field(positions, clock, triangles=faces, metadata=restored.metadata)
 
             return decode
 

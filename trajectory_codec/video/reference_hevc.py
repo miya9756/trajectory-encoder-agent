@@ -14,21 +14,20 @@ The HEVC numerical core remains FFmpeg/libx265. CRF is not a geometry guarantee.
 
 from __future__ import annotations
 
-import json
 import math
 from pathlib import Path
 import sys
 import tempfile
 import time
-import zlib
 
 from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntime
 from trajectory_common.validation import hexadecimal as _hex, sha256_hex as _digest
 from trajectory_codec.video import hevc_pixels
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 OBSERVED_KIND = 'hevc-observed-field-v1'
 MESH_KIND = 'hevc-mesh-v1'
-DEFAULT_WORK_BYTES = 256 << 20
+
 MAX_ARCHIVE_BYTES = 64 << 20
 MAX_SIDE_BYTES = 8 << 20
 MAX_HEADER_BYTES = 64 << 10
@@ -270,30 +269,12 @@ def _outer(blob, work):
 
     if not isinstance(blob, bytes) or not container.PREFIX.size <= len(blob) <= MAX_ARCHIVE_BYTES:
         raise ValueError('Expected bounded complete HEVC archive bytes')
-    magic, size, checksum = container.PREFIX.unpack_from(blob)
+    header_raw, payload = container.frame(blob, max_header=MAX_HEADER_BYTES)
+    header = container.parse(header_raw)
     if (
-        magic != container.MAGIC
-        or not 2 <= size <= MAX_HEADER_BYTES
-        or container.PREFIX.size + size > len(blob)
-    ):
-        raise ValueError('Invalid HEVC outer header extent')
-    header_raw = blob[container.PREFIX.size : container.PREFIX.size + size]
-    payload = memoryview(blob)[container.PREFIX.size + size :]
-    if zlib.crc32(payload, zlib.crc32(header_raw)) != checksum:
-        raise ValueError('HEVC packet checksum mismatch')
-    try:
-        header = json.loads(header_raw)
-    except (ValueError, RecursionError) as e:
-        raise ValueError('Malformed HEVC header') from e
-    if (
-        not isinstance(header, dict)
-        or header.get('version') != 1
-        or header.get('compression') != 'none'
-        or type(header.get('raw_bytes')) is not int
+        header['compression'] != 'none'
         or header['raw_bytes'] != len(payload)
-        or not isinstance(header.get('arrays'), list)
         or not 1 <= len(header['arrays']) <= 13
-        or not isinstance(header.get('metadata'), dict)
     ):
         raise ValueError('Unsupported HEVC outer framing')
     metadata = header['metadata']
@@ -308,8 +289,7 @@ def _outer(blob, work):
 def _decode(blob, binary, digest, work, budget):
     import numpy as np
     from trajectory_codec import container
-    from trajectory_codec.mesh.mesh_archive import MeshRecord
-    from trajectory_codec.observed_archive import ObservedRecord
+    from trajectory_codec.field import Field
 
     header, m = _outer(blob, work)
     n, t, _ = _shape(m['shape'])
@@ -427,10 +407,9 @@ def _decode(blob, binary, digest, work, budget):
     ):
         raise ValueError('Invalid HEVC exact-side header extent')
     # Validate the bounded sidepacket descriptors before container decompression.
-    from trajectory_codec.mesh import mesh_archive
 
     try:
-        info, dd = mesh_archive._layout(side_blob)
+        info, dd = container.layout(side_blob, max_arrays=8, max_rank=3)[:2]
     except (RecursionError, OverflowError) as error:
         raise ValueError('Malformed bounded HEVC sidepacket') from error
     side_expected = {'anchors', 'times', 'valid', 'grid_to_track', 'qmin'}
@@ -560,8 +539,8 @@ def _decode(blob, binary, digest, work, budget):
         output[first : first + 128][live] = rebuilt[live]
     budget.remaining()
     if triangles is not None:
-        return MeshRecord(output, clock, triangles, m)
-    return ObservedRecord(output, clock, mask, ids, labels, m)
+        return Field(output, clock, triangles=triangles, metadata=m)
+    return Field(output, clock, mask, track_ids=ids, labels=labels, metadata=m)
 
 
 def decode_archive(blob, *, binary, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88):
@@ -731,12 +710,9 @@ def encode(
         restored.valid.tobytes() != mask.tobytes()
         or restored.track_ids.dtype != ids.dtype
         or restored.track_ids.tobytes() != ids.tobytes()
-        or ((restored.organ_labels is None) != (labels is None))
+        or ((restored.labels is None) != (labels is None))
         or labels is not None
-        and (
-            restored.organ_labels.dtype != labels.dtype
-            or restored.organ_labels.tobytes() != labels.tobytes()
-        )
+        and (restored.labels.dtype != labels.dtype or restored.labels.tobytes() != labels.tobytes())
     ):
         raise ValueError('HEVC reconstruction changed original visibility/identities')
     maximum = squared = 0.0

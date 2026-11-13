@@ -13,8 +13,7 @@ from __future__ import annotations
 import math
 
 import numpy as np
-
-DEFAULT_WORK_BYTES = 256 << 20
+from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 
 def _integer(value, low, high, name):

@@ -8,93 +8,17 @@ remains the streaming route for larger trajectory collections.
 
 from __future__ import annotations
 import argparse
-from dataclasses import dataclass
 import json
 import math
 import os
 from pathlib import Path
 import struct
 import tempfile
+from trajectory_codec.field import Field
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 MAGIC = b'TRCSTREAM1\n'
 U64 = struct.Struct('<Q')
-DEFAULT_WORK_BYTES = 256 << 20
-
-
-@dataclass(frozen=True)
-class MeshRecord:
-    positions: object
-    times: object
-    triangles: object
-    metadata: dict
-
-
-def _budget(value):
-    if type(value) is not int or value < 1 << 20:
-        raise ValueError('Mesh workspace must be at least 1 MiB')
-    return value
-
-
-def _layout(blob):
-    """Inspect numerical descriptors before permitting payload decompression."""
-    import numpy as np
-    from trajectory_codec import container
-
-    # packet_info validates framing and the bounded JSON header first.
-    try:
-        info = container.packet_info(blob)
-    except (KeyError, TypeError, AttributeError) as error:
-        raise ValueError('Malformed mesh packet header') from error
-    _, size, _ = container.PREFIX.unpack_from(blob)
-    h = json.loads(blob[container.PREFIX.size : container.PREFIX.size + size])
-    rows = h.get('arrays')
-    raw = h.get('raw_bytes')
-    if (
-        h.get('version') != 1
-        or h.get('compression') not in ('none', 'zstd')
-        or type(raw) is not int
-        or raw < 0
-        or not isinstance(rows, list)
-        or not 1 <= len(rows) <= 8
-    ):
-        raise ValueError('Malformed mesh packet layout')
-    descriptors = {}
-    offset = 0
-    for row in rows:
-        if not isinstance(row, dict):
-            raise ValueError('Malformed mesh array descriptor')
-        name = row.get('name')
-        shape = row.get('shape')
-        value = row.get('dtype')
-        if (
-            not isinstance(name, str)
-            or name in descriptors
-            or not isinstance(value, str)
-            or not isinstance(shape, list)
-            or len(shape) > 3
-            or any(type(n) is not int or n < 0 for n in shape)
-        ):
-            raise ValueError('Malformed mesh array identity')
-        try:
-            dtype = np.dtype(value)
-        except (ValueError, TypeError) as error:
-            raise ValueError('Invalid mesh array dtype') from error
-        length = math.prod(shape) * dtype.itemsize
-        if (
-            dtype.kind not in 'biuf'
-            or dtype.hasobject
-            or type(row.get('offset')) is not int
-            or type(row.get('bytes')) is not int
-            or row['offset'] != offset
-            or row['bytes'] != length
-            or offset + length > raw
-        ):
-            raise ValueError('Malformed mesh array extent')
-        descriptors[name] = (tuple(shape), dtype, length)
-        offset += length
-    if offset != raw:
-        raise ValueError('Mesh payload contains undescribed bytes')
-    return info, descriptors
 
 
 def _identity(m):
@@ -172,7 +96,7 @@ def native_archive(packets, shape, dtype, batch_tracks=128, *, max_work_bytes=DE
     from trajectory_codec.api import _shape
     import numpy as np
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     shape = _shape(list(shape))
     if (
         shape[2] != 3
@@ -205,7 +129,7 @@ def pack_mesh(native, triangles, *, max_work_bytes=DEFAULT_WORK_BYTES):
     import numpy as np
     from trajectory_codec import container
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     h, shape, dtype, _ = _header(native, budget)
     from trajectory_codec.mesh.mesh_identity import capture_faces
 
@@ -242,7 +166,7 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     import numpy as np
     from trajectory_codec import api, container
 
-    budget = _budget(max_work_bytes)
+    budget = work_bytes(max_work_bytes)
     if type(threads) is not int or not 1 <= threads <= 8:
         raise ValueError('Mesh decoder threads must be in [1,8]')
     if len(blob) * 4 + (2 << 20) > budget:
@@ -266,9 +190,9 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         from trajectory_codec.mesh import mesh_graph
 
         d = mesh_graph.decode(blob, max_work_bytes=budget)
-        return MeshRecord(d.positions, d.times, d.triangles, d.metadata)
+        return Field(d.positions, d.times, triangles=d.triangles, metadata=d.metadata)
     shape, dtype = _identity(meta)
-    info, layout = _layout(blob)
+    info, layout = container.layout(blob, max_arrays=8, max_rank=3)[:2]
     if set(layout) != {'topology', 'trajectories'} or any(
         len(s) != 1 or d != np.uint8 for s, d, _ in layout.values()
     ):
@@ -291,7 +215,7 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     if remaining < 1 << 20:
         raise MemoryError('Nested mesh decoding exceeds remaining workspace')
     topology = a['topology'].tobytes()
-    ti, tl = _layout(topology)
+    ti, tl = container.layout(topology, max_arrays=8, max_rank=3)[:2]
     tm = ti.get('metadata')
     if (
         not isinstance(tm, dict)
@@ -363,7 +287,12 @@ def unpack_mesh(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         packets += 1
     if row != shape[0]:
         raise ValueError('Mesh packets do not cover every original vertex')
-    return MeshRecord(result, times, triangles, dict(m, packets=packets, archive_bytes=len(blob)))
+    return Field(
+        result,
+        times,
+        triangles=triangles,
+        metadata=dict(m, packets=packets, archive_bytes=len(blob)),
+    )
 
 
 def _publish_arrays(outputs):
@@ -414,7 +343,7 @@ def main():
     import numpy as np
 
     try:
-        budget = _budget(args.work_mib << 20)
+        budget = work_bytes(args.work_mib << 20)
         if args.output.exists():
             raise ValueError('Output must be new')
         if args.input.stat().st_size > budget // 4:

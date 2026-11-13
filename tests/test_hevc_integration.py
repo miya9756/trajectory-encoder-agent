@@ -18,9 +18,9 @@ from unittest import mock
 
 import numpy as np
 
-from trajectory_agent import archive, archive_cli, observed, observed_cli
+from trajectory_agent import archive, archive_cli, candidates, observed, observed_cli
 from trajectory_codec import container
-from trajectory_common import archive_registry as registry, capabilities, observed_policies
+from trajectory_common import archive_registry as registry, capabilities, catalogue
 
 ROOT = Path(__file__).resolve().parents[1]
 ORIGINAL_BALANCED = (
@@ -40,25 +40,27 @@ ORIGINAL_BALANCED = (
 class HEVCIntegrationContracts(unittest.TestCase):
     def test_original_profiles_keep_exact_members_and_video_is_explicit(self):
         self.assertEqual(
-            observed_policies.PROFILES['quick'], ('native-delta', 'native-temporal', 'mdz', 'hrtc')
+            catalogue.PROFILES['observed-field']['quick'],
+            ('native-delta', 'native-temporal', 'mdz', 'hrtc'),
         )
-        self.assertEqual(observed_policies.PROFILES['balanced'], ORIGINAL_BALANCED)
+        self.assertEqual(catalogue.PROFILES['observed-field']['balanced'], ORIGINAL_BALANCED)
         self.assertEqual(
-            observed_policies.PROFILES['thorough'],
+            catalogue.PROFILES['observed-field']['thorough'],
             ORIGINAL_BALANCED + ('native-delta2', 'native-raw'),
         )
         self.assertEqual(
-            observed_policies.PROFILES['with-video'], ORIGINAL_BALANCED + ('plas-hevc',)
+            catalogue.PROFILES['observed-field']['with-video'], ORIGINAL_BALANCED + ('plas-hevc',)
         )
         self.assertEqual(
-            observed_policies.PROFILES['with-video-cuda'], ORIGINAL_BALANCED + ('plas-hevc-cuda',)
+            catalogue.PROFILES['observed-field']['with-video-cuda'],
+            ORIGINAL_BALANCED + ('plas-hevc-cuda',),
         )
-        row = observed_policies.candidate_description('plas-hevc')
+        row = catalogue.candidate('observed-field', 'plas-hevc')
         self.assertEqual((row['engine'], row['family']), ('hevc', 'hevc'))
         self.assertEqual(row['options'], dict(ordering='plas-cpu'))
         self.assertEqual(row['source_dtypes'], ['float32', 'float64'])
         self.assertEqual(
-            observed_policies.candidate_description('plas-hevc-cuda')['options'],
+            catalogue.candidate('observed-field', 'plas-hevc-cuda')['options'],
             dict(ordering='plas-cuda'),
         )
 
@@ -114,7 +116,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
 
     def test_optional_binary_admission_accounts_for_static_ffmpeg_size(self):
         source = SimpleNamespace(positions=np.zeros((1, 1, 3), np.float64))
-        definition = observed_policies.candidate_description('plas-hevc')
+        definition = catalogue.candidate('observed-field', 'plas-hevc')
         self.assertEqual(observed._compatible(definition, source, {})[0], 'missing_dependency')
         with tempfile.TemporaryDirectory() as value:
             binary = Path(value) / 'ffmpeg'
@@ -125,7 +127,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
             source.positions = source.positions.astype(np.float32)
             self.assertEqual(
                 observed._compatible(
-                    observed_policies.candidate_description('mdz'), source, {'mdz': binary}
+                    catalogue.candidate('observed-field', 'mdz'), source, {'mdz': binary}
                 )[0],
                 'unavailable_dependency',
             )
@@ -167,7 +169,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
             trajectory_codec.video, 'reference_hevc', SimpleNamespace(encode=called), create=True
         ):
             got = observed._encode_inner(
-                observed_policies.candidate_description('plas-hevc'),
+                catalogue.candidate('observed-field', 'plas-hevc'),
                 source,
                 0.01,
                 {'hevc': '/installed/ffmpeg'},
@@ -245,7 +247,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
 
     def test_cuda_dependency_and_process_cap_are_explicit_without_probing_torch(self):
         source = SimpleNamespace(positions=np.ones((1, 2, 3), np.float32))
-        definition = observed_policies.candidate_description('plas-hevc-cuda')
+        definition = catalogue.candidate('observed-field', 'plas-hevc-cuda')
         binaries = {'hevc': sys.executable}
         missing = observed._compatible(definition, source, binaries)
         self.assertEqual(missing[0], 'missing_dependency')
@@ -254,11 +256,13 @@ class HEVCIntegrationContracts(unittest.TestCase):
             observed._compatible(definition, source, binaries, '/missing/python')[0],
             'unavailable_dependency',
         )
-        with mock.patch.object(observed.resource, 'getrlimit', return_value=(768 << 20, 768 << 20)):
+        with mock.patch.object(
+            candidates.resource, 'getrlimit', return_value=(768 << 20, 768 << 20)
+        ):
             limited = observed._compatible(definition, source, binaries, sys.executable)
         self.assertEqual(limited[0], 'insufficient_process_memory')
         self.assertIn('8192', limited[1])
-        with mock.patch.object(observed.resource, 'getrlimit', return_value=(8 << 30, 8 << 30)):
+        with mock.patch.object(candidates.resource, 'getrlimit', return_value=(8 << 30, 8 << 30)):
             self.assertIsNone(observed._compatible(definition, source, binaries, sys.executable))
         for value in (False, b'python', {}, '', 'bad\0path'):
             with self.subTest(value=repr(value)), self.assertRaises(ValueError):
@@ -283,7 +287,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
             trajectory_codec.video, 'reference_hevc', SimpleNamespace(encode=called), create=True
         ):
             observed._encode_inner(
-                observed_policies.candidate_description('plas-hevc-cuda'),
+                catalogue.candidate('observed-field', 'plas-hevc-cuda'),
                 source,
                 0.01,
                 {'hevc': '/trusted/ffmpeg'},
@@ -300,7 +304,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
             trajectory_codec.video, 'reference_hevc', SimpleNamespace(encode=called), create=True
         ):
             observed._encode_inner(
-                observed_policies.candidate_description('plas-hevc'),
+                catalogue.candidate('observed-field', 'plas-hevc'),
                 source,
                 0.01,
                 {'hevc': '/trusted/ffmpeg'},
@@ -315,7 +319,7 @@ class HEVCIntegrationContracts(unittest.TestCase):
     def test_cuda_runtime_failure_has_null_bytes_and_never_retries_cpu(self):
         x = np.ones((1, 2, 3), np.float32)
         with mock.patch.object(
-            observed.resource, 'getrlimit', return_value=(8 << 30, 8 << 30)
+            candidates.resource, 'getrlimit', return_value=(8 << 30, 8 << 30)
         ), mock.patch.object(
             observed, '_encode_inner', side_effect=RuntimeError('CUDA runtime unavailable')
         ) as encode:

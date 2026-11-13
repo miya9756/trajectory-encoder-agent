@@ -12,7 +12,7 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from .contracts import POINTS_CONTRACT, MESH_CONTRACT, KNOT_PILOT_CONTRACT
+from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
 CATALOGUE_VERSION = 10
@@ -442,35 +442,15 @@ def _native_card(method):
     return card
 
 
-_GENERIC_BASE = [
-    dict(label='delta', method='delta', options={}),
-    dict(label='temporal', method='greedy-mixed', options={'storage_layout': 'auto-bitplanes'}),
-    dict(
-        label='grouped-motion',
-        method='grouped-sparse',
-        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'motion'},
-    ),
-]
-_GENERIC_SHARED = [
-    dict(label='affine', method='affine-field', options={}),
-    dict(label='rigid-motion', method='rigid-groups', options={'ordering': 'motion'}),
-]
-_GENERIC_THOROUGH = [
-    dict(
-        label='grouped-plas',
-        method='grouped-sparse',
-        options={'storage_layout': 'auto-bitplanes', 'ordering_mode': 'plas'},
-    ),
-    dict(label='rigid-plas', method='rigid-groups', options={'ordering': 'plas'}),
-    dict(label='old-auto', method='auto-spatiotemporal', options={}),
-    dict(label='new-auto', method='auto-grouped', options={}),
-]
-from .mesh_policies import (
-    PROFILES as _MESH_PROFILE_LABELS,
-    candidate_descriptions as _mesh_candidates,
-)
+from . import catalogue
 
-_MESH_POLICIES = _mesh_candidates()
+
+def _plain(rows):
+    """Catalogue rows as the public label/method/options triples."""
+    return [dict(label=r['label'], method=r['method'], options=r['options']) for r in rows]
+
+
+_MESH_POLICIES = _plain(catalogue.candidates('mesh'))
 
 _CARDS = {
     card['id']: card for card in map(_native_card, PUBLIC_TRAJECTORY_METHODS + LIBRARY_ONLY_METHODS)
@@ -524,14 +504,12 @@ for policy in _MESH_POLICIES:
 _REFERENCE_DATA = {
     'mdz': ('db2eca3ea8ae526ee1328649a1caf1a691b45873', ['adp-batch10', 'adp-full']),
     'hrtc': ('2281eb34dca09f067ea77b1906cfac15d7b8955c', ['qp10', 'qp25', 'qp50', 'qp75']),
-    'hpez': ('a506cb0b1599f810c6f56e75edfdc418f9fd226f', ['planes-nt', 'planes-tn', 'joint-dnt']),
     'pfpl': ('36f5aaef42744ed78b4d1525b03a7fb2168b363c', ['abs-serial']),
     'sperr': ('9a16ab0ea3af8f4d534634a51d51d65acb9fcb37', ['planes-nt', 'planes-tn']),
     'mixpiece': ('f4e875c346d5986660a05d54a9d167a1cdfe023e', ['flat-nt', 'per-track']),
-    'draco': ('554628821c3448319d7d4ae48db170b8c63e1aaf', ['mesh-id-qbound']),
 }
 for name, (commit, variants) in _REFERENCE_DATA.items():
-    module = REFERENCE_MODULES.get(name, 'benchmarks.' + name + '_reference')
+    module = REFERENCE_MODULES[name]
     card = dict(
         id='reference/' + name,
         name=name,
@@ -564,7 +542,7 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         author_commit=commit,
         profiles=list(variants),
         options=dict(
-            required=['binary', 'layout' if name == 'hpez' else 'profile'],
+            required=['binary', 'profile'],
             common=['author_commit', 'max_work_bytes', 'wall_seconds'],
         ),
         objective='complete archive bytes after fresh original-float32 Euclidean audit',
@@ -590,19 +568,6 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
             'Flat profile uses integer sample indices across flattened track-major values; physical clock remains exact'
         )
         card['limits']['max_configurable_work_bytes'] = 256 << 20
-    if name == 'draco':
-        card['family'] = 'author-static-mesh'
-        card['limits']['max_configurable_work_bytes'] = 256 << 20
-        card['input_notes'] = [
-            'Independent Draco 1.5.9 meshes; Edgebreaker for fully referenced meshes, sequential for meshes with isolated vertices; no temporal coding',
-            'Lossless original uint32 vertex IDs, per-frame connectivity, global original faces and clock all count in storage',
-            'Frozen per-frame range-based quantization formula and at most three upward bit-depth trials; fresh original-float32 Euclidean audit is authoritative',
-            'No source positions or nearest-neighbor matching are used for decoding',
-        ]
-        card['docs'] = [
-            'benchmarks/author_drivers/draco/README.md',
-            'docs/cookbook/report.md#reproduction',
-        ]
     if name == 'mdz':
         card['options']['common'].append('normal_diagnostics')
         card['options']['normal_diagnostics'] = dict(
@@ -707,109 +672,6 @@ for suffix, variants, role in (
         )
     _CARDS[card['id']] = card
 
-_CARDS['pilot/bbsolver'] = dict(
-    id='pilot/bbsolver',
-    name='bbsolver',
-    kind='encoder-pilot',
-    family='author-key-allocation',
-    scope='pilot',
-    maturity='reference-only',
-    execution_scope='eight-track 64-frame allocation diagnostic',
-    contract_id=KNOT_PILOT_CONTRACT,
-    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
-    selectable_in=[],
-    entrypoint='benchmarks.bbsolver_reference:encode_candidate',
-    decoder=dict(
-        entrypoint='benchmarks.bbsolver_reference:decode_archive',
-        external=True,
-        source_required=False,
-        identity='pinned first-party replay executable calling the unchanged author evaluator',
-    ),
-    author_commit='0a3478593cf16f08a3078c65281afa4acd0780dc',
-    profiles=['dp-hold-linear-bezier'],
-    dependencies=dict(
-        python=['numpy', 'zstandard'],
-        external=['pinned bbsolver executable', 'pinned replay executable and linked libraries'],
-        availability='not-probed',
-    ),
-    limits=dict(
-        max_tracks=8,
-        min_frames=2,
-        max_frames=64,
-        max_dimensions=3,
-        default_max_work_bytes=64 << 20,
-        max_configurable_work_bytes=64 << 20,
-        max_wall_seconds=90,
-        default_wall_seconds=88,
-        threads=1,
-        process_limits_required=True,
-    ),
-    options=dict(
-        required=['binary', 'replay_binary'],
-        optional=['profile', 'author_commit', 'max_work_bytes', 'wall_seconds'],
-    ),
-    objective='author minimum keys conditional on candidate fits; complete JSON/Zstd transport is not a native compression format',
-    input_notes=[
-        'Original uint32 track IDs and exact float64 clock are required',
-        'Stored key times need not span the archived clock: the author evaluator legally clamps',
-        'The fixed profile uses non-spatial ThreeD properties and one solver job',
-        'Inferred fps=1/median(diff(times)) must be at least (frames-1)/2 for the full gap catalogue',
-    ],
-    docs=['docs/cookbook/report.md#evidence', 'benchmarks/author_drivers/bbsolver/README.md'],
-)
-
-_CARDS['pilot/native-allocation'] = dict(
-    id='pilot/native-allocation',
-    name='native allocation diagnostic',
-    kind='encoder-pilot',
-    family='temporal-polynomial',
-    scope='pilot',
-    maturity='experimental',
-    execution_scope='eight-track 64-frame same-grammar allocation diagnostic',
-    contract_id=KNOT_PILOT_CONTRACT,
-    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
-    selectable_in=[],
-    entrypoint='benchmarks.knot_allocation:encode_candidate',
-    decoder=dict(
-        entrypoint='benchmarks.knot_allocation:decode_archive',
-        external=False,
-        source_required=False,
-    ),
-    profiles=[
-        'uniform-linear',
-        'greedy-linear',
-        'dp-linear',
-        'uniform-mixed',
-        'greedy-mixed',
-        'dp-mixed',
-        'dp-count',
-    ],
-    dependencies=dict(
-        python=['numpy', 'numba', 'zstandard'], external=[], availability='not-probed'
-    ),
-    limits=dict(
-        max_tracks=8,
-        min_frames=1,
-        max_frames=64,
-        max_dimensions=3,
-        default_max_work_bytes=64 << 20,
-        max_configurable_work_bytes=64 << 20,
-        max_wall_seconds=90,
-        default_wall_seconds=88,
-        threads=1,
-        process_limits_required=True,
-    ),
-    options=dict(
-        required=['profile'],
-        optional=['max_work_bytes', 'wall_seconds'],
-        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
-    ),
-    objective='same-grammar uniform/greedy versus additive-byte or count DP; not entropy-global optimization',
-    input_notes=[
-        'Exact original uint32 track IDs and float64 clock are required; not a full mesh codec'
-    ],
-    docs=['docs/cookbook/report.md#evidence'],
-)
 
 _CARDS['pilot/temporal-refinement'] = dict(
     id='pilot/temporal-refinement',
@@ -892,30 +754,10 @@ _card.update(
 )
 _card['limits']['max_configurable_work_bytes'] = 256 << 20
 _CARDS[_card['id']] = _card
-_card = deepcopy(_CARDS['pilot/native-allocation'])
-_card.update(
-    id='pilot/entropy-paths',
-    name='bounded entropy-aware native paths',
-    entrypoint='benchmarks.knot_paths:encode_candidate',
-    profiles=['entropy-rerank'],
-    objective='bounded K-best additive paths and complete-packet entropy reranking; not entropy-global optimality',
-    options=dict(
-        optional=['profile', 'k_paths', 'max_packet_trials', 'max_work_bytes', 'wall_seconds'],
-        k_paths=dict(default=8, values=[1, 4, 8], maximum=8),
-        max_packet_trials=dict(default=128, maximum=128),
-        fixed={'quantization_ratio': 0.5, 'storage_layout': 'absolute', 'entropy': 'Zstd level 3'},
-    ),
-    docs=['docs/cookbook/report.md#codec-families'],
-)
-_CARDS[_card['id']] = _card
 
 _PROFILE_MAP = {}
 for name in ('quick', 'balanced', 'thorough'):
-    members = deepcopy(
-        _GENERIC_BASE
-        + (_GENERIC_SHARED if name != 'quick' else [])
-        + (_GENERIC_THOROUGH if name == 'thorough' else [])
-    )
+    members = _plain(catalogue.profile('trajectory', name))
     for member in members:
         member['capability_id'] = 'trajectory/' + member['method']
     _PROFILE_MAP['trajectory/' + name] = dict(
@@ -935,12 +777,8 @@ for name in ('quick', 'balanced', 'thorough'):
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
         docs=['docs/cookbook/report.md#selection'],
     )
-    labels = _MESH_PROFILE_LABELS[name]
     members = [
-        dict(deepcopy(p), capability_id='mesh/' + p['label'])
-        for label in labels
-        for p in _MESH_POLICIES
-        if p['label'] == label
+        dict(p, capability_id='mesh/' + p['label']) for p in _plain(catalogue.profile('mesh', name))
     ]
     _PROFILE_MAP['mesh/' + name] = dict(
         id='mesh/' + name,
@@ -1090,10 +928,7 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
 )
 
 # One static policy source serves both discovery and observed-field execution.
-from .observed_policies import (
-    PROFILES as OBSERVED_PROFILES,
-    candidate_descriptions as observed_candidates,
-)
+OBSERVED_PROFILES = catalogue.PROFILES['observed-field']
 
 _CARDS['observed-field/portfolio'] = dict(
     id='observed-field/portfolio',
@@ -1129,7 +964,7 @@ _CARDS['observed-field/portfolio'] = dict(
     ),
     profiles=list(OBSERVED_PROFILES),
     profile_members={name: list(labels) for name, labels in OBSERVED_PROFILES.items()},
-    candidate_descriptions=observed_candidates(),
+    candidate_descriptions=catalogue.candidates('observed-field'),
     limits=dict(
         process_limits_required=True,
         workspace_preflight_required=True,
