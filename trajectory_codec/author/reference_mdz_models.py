@@ -2,6 +2,8 @@
 
 Translation/affine and lattice fitting reuse our native affine_field and
 control_field helpers. lowrank4 is our fixed randomized low-rank predictor.
+The basis profiles are rank-k linear bases stored as integers and rebuilt with
+exact integer arithmetic (integer_basis); their precision follows the tolerance.
 These are first-party hybrids, not algorithms attributed to the MDZ paper.
 The unchanged mdz_reference adapter supplies authored adaptive MDZ coding of
 float32 corrections. Exact seeds and lossless float64 models are serialized and
@@ -24,10 +26,11 @@ from trajectory_codec.native.motion_model import (
     predict as _predict,
     _compression,
 )
+from trajectory_codec.native import integer_basis
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
-PROFILES = ("translation", "affine", "lattice", "lowrank4")
+PROFILES = ("translation", "affine", "lattice", "lowrank4") + integer_basis.PROFILES
 
 MAX_MODEL_BYTES = 2 << 20
 MAX_ARCHIVE_BYTES = mdz.MAX_STREAM_BYTES + (6 << 20)
@@ -35,6 +38,19 @@ RESIDUAL_FRACTION = 0.999
 RESIDUAL_PROFILE = "adp-full"
 MODEL_KIND = "mdz-shared-motion-model"
 ARCHIVE_KIND = "mdz-shared-model-reference"
+
+
+def _decode_any(model, shape, profile, max_work_bytes):
+    """Decode either model family; the second value feeds ``_predict_any``."""
+    if profile in integer_basis.PROFILES:
+        return integer_basis.decode_model(model, shape, profile, max_work_bytes)
+    return _decode_model(model, shape, profile, max_work_bytes)
+
+
+def _predict_any(profile, arrays, features):
+    if profile in integer_basis.PROFILES:
+        return integer_basis.predict(arrays, features)
+    return _predict(arrays, features)
 
 
 def _work(value):
@@ -130,7 +146,7 @@ def _unpack(blob, max_work_bytes):
         or im.get("binary_sha256") != digest
     ):
         raise ValueError("Nested MDZ residual identity differs from shared model")
-    model_arrays, features = _decode_model(model, shape, m["profile"], max_work_bytes)
+    model_arrays, features = _decode_any(model, shape, m["profile"], max_work_bytes)
     return m, residual, model_arrays, features
 
 
@@ -152,7 +168,7 @@ def _decode(blob, binary, digest, max_work_bytes, budget, *, source_live_bytes=0
     if correction.positions.shape != shape or correction.positions.dtype != np.float32:
         raise ValueError("MDZ correction changed source shape/dtype")
     _guard(shape, max_work_bytes, faces=len(correction.triangles), packet_bytes=len(blob))
-    predictor = _predict(arrays, features)
+    predictor = _predict_any(m["profile"], arrays, features)
     result = np.empty(shape, dtype=np.float32)
     with np.errstate(over="ignore", invalid="ignore"):
         for first in range(0, shape[0], 128):
@@ -231,16 +247,23 @@ def _encode_payload(
     # Preserve the historical two-argument fitting call for the default path.
     # Opt-in storage changes only reversible float-word layout; corrections
     # still come from the serialized-and-decoded numerical predictor.
-    model = (
-        _fit_model(X, profile)
-        if model_storage == "legacy"
-        else _fit_model(X, profile, storage=model_storage, max_work_bytes=max_work_bytes)
-    )
+    integer = profile in integer_basis.PROFILES
+    if integer:
+        # Integer models have one storage; their precision follows epsilon.
+        model = integer_basis.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
+    elif model_storage == "legacy":
+        model = _fit_model(X, profile)
+    else:
+        model = _fit_model(X, profile, storage=model_storage, max_work_bytes=max_work_bytes)
     context.check_bound(len(model), _max_bytes, 'shared model bytes')
-    arrays, features = _decode_model(model, X.shape, profile, max_work_bytes)
+    arrays, features = _decode_any(model, X.shape, profile, max_work_bytes)
     model_identity = container.packet_info(model)["metadata"]
-    model_layout = model_identity.get("lossless_layout", {}).get("name", "legacy")
-    predictor = _predict(arrays, features)
+    model_layout = (
+        "integer-zstd"
+        if integer
+        else model_identity.get("lossless_layout", {}).get("name", "legacy")
+    )
+    predictor = _predict_any(profile, arrays, features)
     residual = np.empty(X.shape, dtype=np.float32)
     with np.errstate(over="ignore", invalid="ignore"):
         for first in range(0, len(X), 128):
@@ -326,8 +349,8 @@ def _encode_payload(
             residual_epsilon=residual_epsilon,
             residual_fraction=RESIDUAL_FRACTION,
             basis_count=basis_count,
-            coefficient_storage="lossless-f64-zstd",
-            seed_storage="lossless-f32-zstd",
+            coefficient_storage="quantized-i4-zstd" if integer else "lossless-f64-zstd",
+            seed_storage="per-frame-centre-f32-zstd" if integer else "lossless-f32-zstd",
             model_storage_requested=model_storage,
             model_byte_layout=model_layout,
         ),
@@ -335,7 +358,9 @@ def _encode_payload(
         residual_audit_rms_error=None,
         residual_audit_status="deferred-to-complete-source-packet",
         inner_metrics=inner_metrics,
-        predictor_origin="Native affine_field/control_field least-squares helpers; our fixed randomized lowrank4 sketch",
+        predictor_origin="Our integer principal-component base (integer_basis)"
+        if integer
+        else "Native affine_field/control_field least-squares helpers; our fixed randomized lowrank4 sketch",
         residual_engine="Pinned unchanged MDZ author core via the existing self-contained transport",
         byte_scope="Complete lossless shared model, complete MDZ correction packet, all settings, exact times/topology and outer header",
         error_scope="Every original float32 XYZ sample after decoded predictor plus correction and source-dtype cast; explicit failure on audit excess",

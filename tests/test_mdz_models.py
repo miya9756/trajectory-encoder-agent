@@ -92,8 +92,10 @@ class MdzModelContracts(unittest.TestCase):
             )
 
     def test_all_profiles_roundtrip_complete_identity_and_byte_accounting(self):
-        self.assertEqual(ref.PROFILES, ("translation", "affine", "lattice", "lowrank4"))
-        for profile in ref.PROFILES:
+        motion = ("translation", "affine", "lattice", "lowrank4")
+        self.assertEqual(ref.PROFILES, motion + ("basis16", "basis32", "basis64"))
+        # The integer basis profiles have their own module: test_integer_basis.
+        for profile in motion:
             with self.subTest(profile=profile):
                 engine = TransparentMdz()
                 blob, row = self.encode(profile, engine)

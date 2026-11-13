@@ -580,7 +580,7 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
 for suffix, variants, role in (
     (
         'mdz-models',
-        ['translation', 'affine', 'lattice', 'lowrank4'],
+        ['translation', 'affine', 'lattice', 'lowrank4', 'basis16', 'basis32', 'basis64'],
         'first-party predictors with authored MDZ residual coding',
     ),
     ('mdz-ordered', ['morton', 'motion'], 'first-party ordering around authored MDZ'),
@@ -620,6 +620,7 @@ for suffix, variants, role in (
                 'model_profile',
                 'ordering_profile',
                 'combined_profile',
+                'basis_profile',
                 'native_witness',
                 'model_storage',
                 'max_work_bytes',

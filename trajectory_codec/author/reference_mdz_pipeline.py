@@ -96,6 +96,7 @@ def encode_candidate(
     model_profile=None,
     ordering_profile=None,
     combined_profile=None,
+    basis_profile=None,
     native_witness=None,
     model_storage='auto-bitplanes',
     max_work_bytes=256 << 20,
@@ -107,7 +108,9 @@ def encode_candidate(
     """Return the smallest passing complete archive and a finite decision record.
 
     Direct MDZ always competes. Optional model/ordering profiles should be frozen
-    on calibration data. A previously produced native archive may compete after
+    on calibration data. ``basis_profile`` adds an integer linear base with an
+    MDZ residual as one more member; it is off by default, so existing callers
+    measure exactly the members they measured before. A previously produced native archive may compete after
     a fresh full source audit. No extra portfolio wrapper is needed: each mode
     is identified in its existing header. Failures remain in the decision.
     Caller-owned source arrays and an optional caller-owned native witness are
@@ -140,6 +143,7 @@ def encode_candidate(
         ("model", "trajectory_codec.author.reference_mdz_models", model_profile),
         ("ordering", "trajectory_codec.author.reference_mdz_ordered", ordering_profile),
         ("combined", "trajectory_codec.author.reference_mdz_ordered_models", combined_profile),
+        ("basis", "trajectory_codec.author.reference_mdz_models", basis_profile),
     ):
         if profile is not None:
             if profile not in importlib.import_module(module).PROFILES:
@@ -205,7 +209,9 @@ def encode_candidate(
             )
     for label, module, profile in policies:
         attempts = []
-        model_options = {'model_storage': model_storage} if label in ('model', 'combined') else {}
+        model_options = (
+            {'model_storage': model_storage} if label in ('model', 'combined', 'basis') else {}
+        )
         while True:
             wall, cpu = budget.remaining()
             retained_bytes = (

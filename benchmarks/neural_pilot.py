@@ -46,14 +46,21 @@ STRICT = 5e-4
 WORK = 256 << 20
 
 
-def selector(x, clock, triangles, epsilon, binary):
+def selector(x, clock, triangles, epsilon, binary, **extra):
     from benchmarks.rd_study import MESH_SELECTOR_OPTIONS
     from trajectory_agent.archive import decode_archive
     from trajectory_codec.author.reference_mdz_pipeline import encode_candidate
 
     start = time.perf_counter()
     blob, metrics = encode_candidate(
-        x, clock, triangles, epsilon, binary=binary, max_work_bytes=WORK, **MESH_SELECTOR_OPTIONS
+        x,
+        clock,
+        triangles,
+        epsilon,
+        binary=binary,
+        max_work_bytes=WORK,
+        **MESH_SELECTOR_OPTIONS,
+        **extra,
     )
     record = decode_archive(blob, decoder_binaries={'mdz': binary}, max_work_bytes=WORK)
     decoded = np.asarray(record.positions)

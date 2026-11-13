@@ -97,7 +97,7 @@ class MdzModelLayoutContracts(unittest.TestCase):
                 self.assertEqual(other['model_schema'], 1)
 
     def test_direct_all_profiles_keep_exact_float_words_and_residual_packets(self):
-        for profile in direct.PROFILES:
+        for profile in motion_model.PROFILES:  # float layouts; integer bases have one storage
             old, _, old_engine = self.encode(profile=profile, mode='legacy')
             new, row, new_engine = self.encode(profile=profile, mode='auto-bitplanes')
             with self.subTest(profile=profile):
