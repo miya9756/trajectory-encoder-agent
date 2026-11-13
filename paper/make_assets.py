@@ -8,6 +8,12 @@ published file has encode times for only two. The script checks that the two
 files agree on every archive size. It runs no encoder and loads no source
 field. Outputs go to ``paper/generated``.
 
+``paper/data/basis_sweep.csv`` is a separate measurement (``sweep-v1``,
+written by ``benchmarks/basis_sweep.py``): the mesh selector with its four
+published members and again with the integer linear base as a fifth, per field
+and tolerance. It is not part of the published study; the script checks its
+four-member sizes against the study's selector points.
+
     python paper/make_assets.py
 """
 
@@ -28,7 +34,30 @@ ROOT = Path(__file__).resolve().parents[1]
 POINTS = ROOT / 'docs' / 'benchmarks' / 'unified-current' / 'points.csv'
 TIMING = Path(__file__).resolve().parent / 'data' / 'timing_points.csv'
 TIMING_SHA256 = '80e1c75f7dd22a1dbe8b92d1786d13160f576bc6335698c5df01eb3216f58758'
+BASIS = Path(__file__).resolve().parent / 'data' / 'basis_sweep.csv'
+BASIS_SHA256 = '6bee13d24d6a102ab959ce9572d455dab97da3a3aa904bbd21b3dcb690d199c5'
 OUT = Path(__file__).resolve().parent / 'generated'
+MEMBER = {
+    'MDZ': 'MDZ',
+    'ordering': 'Morton',
+    'model': 'lattice',
+    'combined': 'Morton + lattice',
+    'basis': 'linear base',
+}
+FIELD = {
+    'garment_anim_all__sim_00023': 'garment 23',
+    'garment_anim_all__sim_00022': 'garment 22',
+    'grasp_all_case1__sim_00437': 'grasp 437',
+    'grasp_all_case1__sim_00855': 'grasp 855',
+    'collision_all_static_1k__sim_00759': 'collision 759',
+    'collision_all_static_1k__sim_00204': 'collision 204',
+    'elephantLN0_act1': 'elephant',
+    'foxXAT_Lie': 'fox',
+    'zebraBM_eat': 'zebra',
+    'AJ_Snatch': 'AJ, snatch',
+    'TY_OneHandClubCombo': 'TY, club combo',
+    'arissa_Standing1HMagicAttack03': 'Arissa, attack',
+}
 
 DATASETS = (('growfields', 'GrowFields'), ('cloth', 'Cloth'), ('dt4d', 'DeformingThings4D'))
 STRICT = {
@@ -335,6 +364,137 @@ def video_table(rows):
     (OUT / 'table_video.tex').write_text('\n'.join(lines) + '\n')
 
 
+def load_basis(rows):
+    """The fifth-member sweep, checked against the study's selector sizes."""
+    assert hashlib.sha256(BASIS.read_bytes()).hexdigest() == BASIS_SHA256
+    with BASIS.open(newline='') as handle:
+        sweep = list(csv.DictReader(handle))
+    for row in sweep:
+        for key in ('positions', 'bytes'):
+            row[key] = int(row[key])
+        for key in ('seconds', 'worst_over_epsilon', 'rms_over_d0'):
+            row[key] = float(row[key])
+        assert row['worst_over_epsilon'] <= 1
+    assert len(sweep) == 12 * 8 * 2
+    # DeformingThings4D reproduces the study byte for byte. Two cloth fields
+    # got a tolerance one unit in the last place away from the study's (the
+    # sweep recomputed D0), which moves the cloth totals by up to 0.05%.
+    slack = dict(cloth=5e-4, dt4d=0)
+    for dataset, limit in slack.items():
+        published = sorted(r['complete_bytes'] for r in series(rows, dataset, 'selector'))
+        for point in basis_points(sweep, dataset, 'four'):
+            nearest = min(published, key=lambda b: abs(b - point['bytes']))
+            assert abs(nearest - point['bytes']) <= limit * nearest, (dataset, point)
+    return sweep
+
+
+def basis_points(sweep, dataset, members):
+    """Dataset totals per tolerance, tightest first."""
+    points = []
+    group = [r for r in sweep if r['dataset'] == dataset and r['members'] == members]
+    for ratio in sorted({r['ratio'] for r in group}, key=float):
+        part = [r for r in group if r['ratio'] == ratio]
+        count = sum(r['positions'] for r in part)
+        size = sum(r['bytes'] for r in part)
+        mse = sum(r['positions'] * r['rms_over_d0'] ** 2 for r in part) / count
+        points.append(
+            dict(
+                ratio=ratio,
+                bytes=size,
+                rate=8 * size / count,
+                rms=100 * mse**0.5,
+                seconds=sum(r['seconds'] for r in part),
+                wins=sum(r['selected'] == 'basis' for r in part),
+                fields=len(part),
+            )
+        )
+    return points
+
+
+def basis_figure(sweep):
+    """Rate against RMS error with four and with five selector members."""
+    plt.rcParams.update({'font.size': 8, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, axes = plt.subplots(1, 2, figsize=(3.4, 2.35), sharey=True)
+    styles = (
+        ('four', 'Selector, four members', STYLE['selector'][1], '*', 6),
+        ('five', 'Selector with the linear base', '#c1121f', 'o', 4),
+    )
+    handles = {}
+    for axis, (dataset, title) in zip(axes, DATASETS[1:]):
+        for members, label, colour, marker, size in styles:
+            points = basis_points(sweep, dataset, members)
+            (line,) = axis.plot(
+                [p['rms'] for p in points],
+                [p['rate'] for p in points],
+                color=colour,
+                marker=marker,
+                markersize=size,
+                linewidth=1.3,
+                markeredgecolor='white',
+                markeredgewidth=0.4,
+            )
+            handles.setdefault(label, line)
+        axis.set_xscale('log')
+        axis.set_title(title, fontsize=8.5)
+        axis.set_xlabel('RMS error (% of $D_0$)')
+        axis.grid(True, linewidth=0.3, alpha=0.5)
+        for side in ('top', 'right'):
+            axis.spines[side].set_visible(False)
+    axes[0].set_ylim(0, 12.5)
+    axes[0].set_ylabel('bits per observed XYZ')
+    legend(fig, handles, 1, 0.13)
+    fig.savefig(OUT / 'rd_basis.pdf')
+    plt.close(fig)
+
+
+def basis_table(sweep):
+    """Rate with four and five members at each tolerance, both mesh datasets."""
+    lines = []
+    both = [
+        list(zip(basis_points(sweep, d, 'four'), basis_points(sweep, d, 'five')))
+        for d, _ in DATASETS[1:]
+    ]
+    for pairs in zip(*both):
+        cells = ['$%g$' % (float(pairs[0][0]['ratio']) * 1e4)]
+        for four, five in pairs:
+            assert four['ratio'] == five['ratio'] and five['bytes'] <= four['bytes']
+            cells += [
+                '%.2f' % four['rate'],
+                '%.2f' % five['rate'],
+                '$%.0f\\%%$' % (100 * five['bytes'] / four['bytes']),
+                '%d' % five['wins'],
+            ]
+        lines.append(' & '.join(cells) + r' \\')
+    (OUT / 'table_basis.tex').write_text('\n'.join(lines) + '\n')
+
+
+def basis_field_table(sweep):
+    """Every mesh field at the middle tolerance: bytes, winner and time."""
+    lines = []
+    middle = [r for r in sweep if float(r['ratio']) == 5e-4]
+    for index, (dataset, _) in enumerate(DATASETS[1:]):
+        if index:
+            lines.append(r'\midrule')
+        for sample, name in FIELD.items():
+            pair = {r['members']: r for r in middle if r['sample_id'] == sample}
+            if pair['four']['dataset'] != dataset:
+                continue
+            four, five = pair['four'], pair['five']
+            lines.append(
+                '%s & %s & %s & %s & $%.0f\\%%$ & %.1f & %.1f \\\\'
+                % (
+                    name,
+                    format(four['bytes'], ',').replace(',', '{,}'),
+                    format(five['bytes'], ',').replace(',', '{,}'),
+                    MEMBER[five['selected']].replace('Morton', 'M').replace('lattice', 'L'),
+                    100 * five['bytes'] / four['bytes'],
+                    four['seconds'],
+                    five['seconds'],
+                )
+            )
+    (OUT / 'table_basis_fields.tex').write_text('\n'.join(lines) + '\n')
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
@@ -348,6 +508,10 @@ def main():
         full_table(rows, dataset)
     coarse_table(rows)
     video_table(rows)
+    sweep = load_basis(rows)
+    basis_figure(sweep)
+    basis_table(sweep)
+    basis_field_table(sweep)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 

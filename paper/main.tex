@@ -22,7 +22,8 @@ Our contribution is the structure that makes this simple procedure trustworthy a
 one record type for every input, one table of candidates, one adapter, one search loop with explicit failure rules, and one decoder registry in which archive bytes never choose which code runs.
 On thirteen fields from three datasets, the selector changes its choice with the data and the tolerance: across 169 selections, six different encoders win at least five times each.
 At a tolerance of $0.05\%$ of the object size it stores positions in $4.7$ to $7.5$ bits per point per frame, and it is never larger than any fixed encoder we tested at any strict tolerance.
-We also measure three refinements of individual encoders (optimal breakpoints, shared breakpoints, lossy video coding) and find that none pays off under a hard error bound.
+We also measure three refinements of individual encoders (optimal breakpoints, shared breakpoints, lossy video coding) and two learned components (a network as the base, a network that enhances the decoded result) and find that none pays off under a hard error bound.
+Adding one more candidate to the list does: a rank-64 linear base stored as integers, with its residual left to an existing encoder, halves the archives of the animated characters at the same tolerance, from $7.5$ to $3.4$ bits.
 \end{abstract}
 
 \keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
@@ -45,6 +46,7 @@ Our measurements give an uncomfortable answer: it depends.
 The smallest archive comes from a different encoder on different datasets, at different tolerances, and on different fields of the same dataset.
 \Cref{tab:choices} gives the short version: over 169 selections on thirteen fields, six different encoders were chosen, none of them in a majority.
 The differences between encoder families are large, a factor of two and more (\cref{tab:middle}), while refining a single encoder moved its size by a few percent at most (\cref{sec:negative}).
+The largest gain we measured came from adding a candidate: one more composition on the list halved the archives of one dataset (\cref{sec:basis}).
 On this kind of data, \emph{choosing the encoder matters more than improving one}.
 
 This paper presents a system that makes the choice by measurement:
@@ -93,12 +95,17 @@ Our native temporal encoder belongs to this family, and our negative results in 
 \paragraph{Animated meshes.}
 Early work predicts vertex motion from clustered rigid or affine transforms \cite{lengyel1999compression}, from principal components \cite{alexa2000pca,karni2004softbody}, or from space-time neighbors \cite{ibarria2003dynapack}; Maglo et al.\ \cite{maglo2015survey} survey the field.
 Several of our native candidates (affine motion, rigid groups, a low-rank basis) are simple members of these families.
+The linear base of \cref{sec:basis} is the principal-component representation of Alexa and M\"uller \cite{alexa2000pca}, stored so that every machine decodes the same numbers and followed by an error-bounded residual.
 Most mesh codecs are evaluated on average or perceptual error.
 We instead enforce a hard maximum on every vertex at every frame, which is the guarantee the scientific compressors give.
 
 \paragraph{Grids and video codecs.}
 Self-Organizing Gaussians \cite{morgenstern2024sog} sort the attributes of a Gaussian scene into a smooth 2D grid (PLAS) and compress the grid as images.
 We adapt the idea to positions over time with HEVC \cite{sullivan2012hevc}, and measure where it helps and where a hard error bound defeats it.
+
+\paragraph{Learned compression.}
+Neural networks enter error-bounded compression in two ways: as the representation itself, a network that maps coordinates to values, or as an enhancer trained during compression to predict the error of a conventional compressor from its decoded output, as in NeurLZ \cite{jia2024neurlz}.
+We tried both on our data (\cref{sec:negative}).
 
 \paragraph{Algorithm selection.}
 Choosing an algorithm per input is an old idea \cite{rice1976algorithm}, usually approached by predicting performance from features of the input.
@@ -542,8 +549,79 @@ One difficult track forces extra breakpoints on its whole group.
 \paragraph{Lossy video.}
 As described above.
 
+\paragraph{Learned components.}
+We also tried neural networks in the two roles of the related work, as pilots on the twelve mesh fields at the middle tolerance.
+As a \emph{base}, a network is fitted to one field, its weights are stored, and the selector codes the residual to the tolerance.
+A coordinate network of width 128 gave archives $2.0\times$ the selector's size on cloth and $1.35\times$ on DeformingThings4D; a network that outputs 32 shared curves gave $2.0\times$ and $1.20\times$.
+The residual of a smooth base is as expensive as the original signal at this tolerance, and the weights come on top.
+As an \emph{enhancer}, a small convolutional network (about $8{,}300$ weights, $33$\,kB) is trained on each field to predict the error of a looser archive from its decoded positions.
+It lowers the RMS error, on single fields by up to a third at $\epsilon = 0.05\,D_0$, but the selector reaches the same RMS error with fewer bytes by tightening its tolerance: the enhanced archives were $1.10\times$ to $1.23\times$ the selector's size at equal RMS error, and never smaller on any field.
+At the middle tolerance the network removed at most $0.1\%$ of the RMS error.
+The enhancer is our reimplementation from the text of \cite{jia2024neurlz}, on fields of a few megabytes; the published gains are on far larger arrays, over which the weights amortize, and with the weights free ours would be $0$ to $5\%$ smaller than the selector.
+Details are in the supplement.
+
 On our data, the gap between encoder families (\cref{tab:middle}, a factor of two and more) dwarfs anything gained by refining one family.
 That is the case for spending effort on selection first.
+
+\subsection{Adding a candidate: a linear base}
+\label{sec:basis}
+
+\begin{table}
+\caption{The mesh selector with its four members and with the linear base as a fifth: bits per position, the size with five members relative to four, and the number of the six fields on which the base is chosen. The tolerance is $10^{4}\,\epsilon/D_0$. A separate measurement on the fields of \cref{tab:data}, not part of the 201 points.}
+\label{tab:basis}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Cloth} & \multicolumn{4}{c}{DeformingThings4D}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & four & five & rel. & base & four & five & rel. & base\\
+\midrule
+\tableinput{generated/table_basis}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_basis.pdf}
+\caption{Rate against measured RMS error for the mesh selector with four members and with the linear base as a fifth, at the eight tolerances of \cref{tab:basis}. Each point sums six audited archives.}
+\label{fig:basis}
+\end{figure}
+
+The other way to improve a catalogue is to add to it.
+The pilots above had a by-product: among the bases we fitted for comparison, a plain linear one did what the networks did not.
+
+\paragraph{The candidate.}
+Subtract from every vertex the mean position of its frame, and approximate what remains by $64$ curves in time that all vertices share, with one coefficient per vertex and curve: the principal components of the field \cite{alexa2000pca}.
+Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no vertex by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$.
+The decoder multiplies them in integer arithmetic, so the base is the same on every machine to the last bit, which the residual rule of \cref{sec:design} requires.
+MDZ then stores the residual to the decoded base under the tolerance.
+The base alone promises nothing; the bound comes from the residual, and the audit checks the sum.
+The composition competes as a fifth member of the mesh selector.
+
+\paragraph{Result.}
+\Cref{tab:basis,fig:basis} compare the selector with and without the new member.
+On DeformingThings4D the base is chosen on all six fields at every strict tolerance, and the archives shrink to between $41\%$ and $48\%$ of their size; at the middle tolerance from $7.46$ to $3.41$ bits per position ($2.36$ to $1.08$\,MB), with single fields between $32\%$ and $65\%$.
+On cloth it is never chosen at the two tightest tolerances, saves $2$ to $4\%$ at the next three, and $13$ to $30\%$ at loose ones.
+At the same tolerance the archives with the base also have a lower RMS error (\cref{fig:basis}), so the gain at equal RMS error is larger than \cref{tab:basis} shows.
+
+The difference between the datasets has a plain reason.
+The characters of DeformingThings4D are animated by a skeleton, so the motion of several thousand vertices is a combination of the motions of far fewer bones, and a moderate number of shared curves captures most of it.
+A simulated garment has no such structure: at a tight tolerance the residual of its base costs as much as the original, and the base only starts to pay when the tolerance is loose enough that $64$ curves explain most of what is left.
+
+\paragraph{What it shows.}
+This is the paper's argument in one example.
+A different composition was worth a factor of two where it fits, against a few percent for every refinement in \cref{sec:negative}.
+And we did not have to decide where it fits.
+The four earlier members stay on the list and still win on four of six cloth fields at the middle tolerance; a member that is wrong for a field costs encoding time and nothing else.
+The time is real: with five members the selection took $31$\,s instead of $22$\,s on cloth and $24$\,s instead of $17$\,s on DeformingThings4D at the middle tolerance.
+Adding the member took one new module of about $200$ lines, some sixty changed lines in the composition code and one profile name in an existing archive format; the loop, the audit and the decoder registry did not change.
+
+\paragraph{Status.}
+The member is switched off by default and is not part of the study above, whose $201$ points use the four earlier members.
+The rank and the two precisions were chosen on these twelve fields, so \cref{tab:basis} is a result on development data (\cref{sec:limits}).
+The four-member columns reproduce the study's selector: byte for byte on DeformingThings4D, and within $0.05\%$ on cloth, where two fields received a tolerance that differs from the study's in the last binary digit.
 
 \subsection{Cost}
 
@@ -573,6 +651,8 @@ This is also how changes to the system are accepted: a change to the implementat
 All thirteen fields were used while the system was built.
 The results show that the system works on them, and that the best encoder varies; they are not an estimate of performance on unseen data.
 The only held-out evidence is the four DeformingThings4D subjects of \cref{sec:negative}, where the selector was $4.9\%$ smaller than plain MDZ.
+This applies most strongly to the linear base of \cref{sec:basis}: the idea, its rank and its precisions were all found on the twelve mesh fields it is reported on, and it has not been run on any other field.
+Its gain on DeformingThings4D rests on a property of skinned animation and should not be expected of meshes in general, as the cloth columns of \cref{tab:basis} show.
 
 \paragraph{Best on the list, not best possible.}
 The search is finite.
@@ -580,7 +660,7 @@ A better encoder that is not in the catalogue will not be found.
 Adding it is one new row, an adapter case and a decoder route.
 
 \paragraph{One nested selector remains.}
-On meshes, the four MDZ compositions are selected by a loop inside the MDZ adapter, which shares fitted models between its members and stops a member early once it provably cannot beat the incumbent.
+On meshes, the four MDZ compositions (and the linear base, when it is switched on) are selected by a loop inside the MDZ adapter, which shares fitted models between its members and stops a member early once it provably cannot beat the incumbent.
 It follows the same rules (fresh decode, full audit, complete bytes, earlier candidate wins ties) but is not yet an instance of \cref{alg:search}.
 The mesh results in this paper come from that loop.
 
@@ -608,6 +688,7 @@ We presented a system that compresses dense trajectories by choosing among exist
 The method is a loop that tries a list and keeps the smallest result that survives an honest check.
 The work was in the structure around it: one record, one catalogue, one adapter, one loop, one registry, and a few rules that keep failed, partial or unverified results from ever looking like winners.
 On the data we tested, choosing well was worth more than any single improvement to an encoder, and the structure leaves a place to put the next encoder when someone writes it.
+We used that place once ourselves: a linear base added as a fifth candidate halved the archives of the animated characters and left the cloth results at tight tolerances exactly as they were.
 
 \paragraph{Author contributions.}
 Mingyang Song proposed the project, chose the methods to combine and directed the work.

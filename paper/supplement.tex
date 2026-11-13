@@ -14,7 +14,7 @@
 
 \begin{abstract}
 This document gives the implementation details behind each part of the system described in the main paper:
-the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, and the complete result tables.
+the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, the linear base and the learned pilots, and the complete result tables.
 File names refer to the accompanying code.
 \end{abstract}
 
@@ -159,13 +159,13 @@ Each block is an ordinary mesh archive produced by one named candidate or by the
 All blocks use the same absolute $\epsilon$.
 
 \paragraph{The nested MDZ selector.}
-\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh.
+\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and, when the caller names a profile for it, the linear base of \cref{sup:basis} as a fifth member tried last.
 It differs from the generic loop in two ways.
 Members share work: the lattice fit and the Morton permutation are computed once and reused, under a bounded cache that is charged to the workspace.
 And a member can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the member's final size, and when that bound already exceeds the incumbent the member is marked \emph{dominated}.
 A dominated member has no size and no error on record and cannot win.
 The bound is valid only for the unwrapped size, so it is not used with the \code{compact} objective.
-This selector produced the mesh results in the paper.
+This selector produced the mesh results in the paper; the 201 points of the study use its four original members.
 
 \section{Native Encoders}
 \label{sup:native}
@@ -208,7 +208,7 @@ In three dimensions with 4-byte integers a line costs 17 bytes, a quadratic 29 a
 Runs of up to 64 samples consider every interval; longer runs use short spans, geometrically growing spans and spans that end at the last sample.
 The optimum is exact for the admitted graph and for the additive cost, not for the entropy-coded size.
 A variant keeps the $K$ best chains, serializes each and keeps the one whose compressed size is smallest; another proposes extra control points by linear programming.
-Neither is in a default profile (main paper, Section~6.4).
+Neither is in a default profile (main paper, Section~6.5).
 
 \paragraph{Layout (\code{auto-bitplanes}).}
 The integers of the control points are stored either as shuffled bytes or as bit planes, whichever compresses smaller for the packet at hand.
@@ -222,7 +222,7 @@ The inverse permutation is stored and restores every track.
 \paragraph{Shared temporal breakpoints (\code{shared-temporal}).}
 A group of $G$ tracks shares one sequence of breakpoints, and each track keeps its own degree and control points.
 A shared piece costs $4 + G + D\,w\sum_g d_g$ bytes.
-This method is available as a library call with its own evidence, and is in no profile (main paper, Section~6.4).
+This method is available as a library call with its own evidence, and is in no profile (main paper, Section~6.5).
 
 \paragraph{Affine motion (\code{affine-field}).}
 Within a bounded spatial tile, one time-varying translation or affine map describes the common motion.
@@ -380,6 +380,98 @@ A deadline inside Python cannot interrupt a native call that is already running,
 Pairwise geometry is computed in small tiles, never as a whole-field matrix.
 When a process is stopped, final resource totals may be unknown; they are then recorded as unknown, not estimated.
 
+\section{The Linear Base}
+\label{sup:basis}
+
+This section gives the details of the fifth mesh candidate of Section~6.6 of the main paper (\code{native/integer\_basis.py}, composed with MDZ in \code{author/reference\_mdz\_models.py}).
+
+\paragraph{Fit.}
+The field is written as an $M\times 3T$ matrix in 64-bit floats.
+Its column means (one centre per frame and axis) are stored as 32-bit floats and subtracted.
+A singular value decomposition of the centred matrix gives the $k=\min(64, M, 3T)$ leading temporal curves, each a unit vector of length $3T$.
+
+\paragraph{Integers.}
+Curve $j$ is rounded to multiples of $2^{-b_j}$.
+If $r_j$ is the largest coefficient magnitude of that curve over all vertices, rounding one entry by half a unit moves a vertex by at most $r_j\,2^{-b_j}/2$, and
+\begin{equation}
+b_j = \Bigl\lceil \log_2 \frac{r_j}{2\cdot 0.25\,\epsilon} \Bigr\rceil ,\qquad 0\le b_j\le 20,
+\end{equation}
+keeps that under a quarter of $\epsilon$ per coordinate.
+Weak curves therefore get few bits, and a curve that no vertex uses gets none.
+The coefficients are then fitted again, by least squares against the \emph{rounded} curves, and rounded to multiples of $\epsilon$.
+A coefficient beyond $2^{24}$ steps rejects the candidate.
+None of this is a guarantee on the error of the base, and none is needed: the residual carries the bound.
+
+\paragraph{Storage.}
+The curves are stored as differences along time and the coefficients curve by curve; both are mapped to unsigned integers, split into bit planes and compressed with Zstandard.
+Storing the coefficients as plain 32-bit integers instead costs $27\%$ more for them.
+The model packet is limited to 2\,MiB and is counted in the archive like every other part.
+
+\paragraph{Exact decoding.}
+The decoder shifts every curve to the finest precision present, $2^{-b_{\max}}$, and forms the product of coefficients and curves in 64-bit integers.
+With coefficients below $2^{24}$, curve entries at most $2^{20}$ and at most 64 terms, every sum stays below $2^{50}$ and is exact, both as an integer and when converted to a 64-bit float.
+One multiplication by $\epsilon\,2^{-b_{\max}}$ and one addition of the centre follow, each a single correctly rounded IEEE operation.
+The base is thus identical on every conforming machine, with no dependence on the linear-algebra library or its threading; the singular value decomposition, which is not reproducible in this sense, runs only in the encoder.
+On decoding, the stored settings must equal the frozen ones for the profile, and values outside the ranges above reject the archive.
+
+\paragraph{Residual.}
+The encoder serializes the model, decodes it, forms the residual to the decoded base in 64-bit floats and passes it to MDZ as 32-bit floats with a tolerance of $0.999\,\epsilon$; the margin covers the conversions.
+The archive is an instance of the existing shared-model format with a new profile name (\code{basis16}, \code{basis32} or \code{basis64}), so no decoder route was added.
+The selector then decodes the complete archive and audits it like any other member.
+
+\paragraph{Choice of settings.}
+\begin{table}
+\caption{Every mesh field at the middle tolerance: archive bytes with four and with five members, the member chosen among five (M: Morton, L: lattice), the relative size, and the time of selection and one decode in seconds.}
+\label{tab:basis-fields}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+Field & four & five & chosen & rel. & s (4) & s (5)\\
+\midrule
+\tableinput{generated/table_basis_fields}
+\bottomrule
+\end{tabular}
+\end{table}
+Rank and precisions were chosen on the twelve mesh fields at the middle tolerance, in a pilot with a floating-point base.
+Relative to the four-member selector, DeformingThings4D came to $0.91$, $0.68$, $0.56$ and $0.66$ of its size at ranks 16, 32, 64 and 128 with a coefficient step of $\epsilon$, and to $0.78$ and $0.71$ at rank 64 with steps of $\epsilon/4$ and $4\epsilon$.
+On cloth every one of these settings was larger than the selector at this tolerance ($1.08$ to $1.43$), which is why the base is a candidate and not a default.
+The integer version at rank 64 improves on the pilot's $0.56$ and reaches $0.46$ (\cref{tab:basis-fields}).
+These fields are therefore development data for this member, and we have not run it on others.
+
+\paragraph{The sweep.}
+Table~5 and Figure~4 of the main paper come from \code{benchmarks/basis\_sweep.py}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
+The record of the sweep is kept with the paper (\code{basis\_sweep.csv}), and \code{make\_assets.py} checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
+Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
+We did not time the decoding of the new member on its own.
+
+\section{Learned Components}
+\label{sup:learned}
+
+The pilots of Section~6.5 used the twelve mesh fields at the middle tolerance, with the four-member selector as the reference and as the residual coder.
+Every reconstruction was decoded and audited, and all bytes, including weights, were counted.
+Networks were trained on a GPU outside the bounded environment; they are not candidates of the system.
+
+\paragraph{How much room is there?}
+Before training anything we coded each field in two layers with the selector alone: a loose archive, then its residual to the middle tolerance.
+The two layers together were $1.21\times$ to $1.64\times$ the size of the direct archive, and the residual layer by itself was about as large as the direct archive.
+A learned model of that residual would have to predict most of it to break even.
+
+\paragraph{Network bases.}
+A coordinate network maps a vertex's rest position and the time, lifted by six octaves of Fourier features, through four layers of width 128 to a displacement; a second network maps time to 32 or 64 shared curves, with free per-vertex coefficients.
+Weights were stored as 16-bit integers, the base was rebuilt from exactly those integers, and the selector coded the residual.
+The totals were $2.00\times$ (coordinate), $2.03\times$ and $2.08\times$ (32 and 64 curves) the selector's size on cloth, and $1.35\times$, $1.20\times$ and $1.29\times$ on DeformingThings4D, after about 20 seconds of training per field.
+A linear base with the same number of curves was smaller than its network counterpart on every dataset, which led to \cref{sup:basis}.
+
+\paragraph{Enhancer.}
+Following the recipe of NeurLZ \cite{jia2024neurlz}, a small network is trained during compression to predict the error of a conventional archive from its decoded output, and its weights travel with the archive.
+No author implementation was available to us, so ours is a reimplementation from the paper's text: a U-shaped convolutional network with four levels and 8 channels over the vertex--time array in Morton order, about $8{,}300$ weights charged as 32-bit floats ($33$\,kB), $4{,}000$ training steps per field; a position whose enhanced error exceeds the tolerance reverts to the base and its index is charged at $\log_2(MT)$ bits.
+Bases were selector archives at $\epsilon/D_0$ of $0.002$, $0.01$ and $0.05$, and the comparison is at equal RMS error against the selector's own curve for the same field, interpolated between measured tolerances.
+The enhanced archives were $1.10\times$, $1.15\times$ and $1.23\times$ the selector's size on cloth and $1.12\times$, $1.15\times$ and $1.20\times$ on DeformingThings4D; the best single field was $1.05\times$.
+Not counting the weights, the ratios are $1.00$, $0.98$, $0.95$ and $1.00$, $0.98$, $0.96$.
+At the middle tolerance itself the enhancer reduced the RMS error by at most $0.11\%$.
+These are pilots with one architecture and one training schedule; they show that this recipe does not help on fields of this size, not that no learned component could.
+
 \section{Complete Results}
 \label{sup:results}
 
@@ -478,7 +570,7 @@ Each time is a single measurement without warm-up, so the first case of the stud
 
 The complete study is one command and takes under two hours, running its cases one at a time.
 Because every encoder is deterministic and every case runs under the same limits, a rerun must reproduce the published sizes and errors exactly, and it does: three complete reruns on different revisions of the implementation each passed all 1{,}021 cases and matched all 201 aggregated points in archive size and in measured RMS and maximum error.
-The test suite has 96 modules, each run in its own process under a memory and CPU cap.
+The test suite has 97 modules, each run in its own process under a memory and CPU cap.
 We use the pair as the acceptance test for any change that is meant to leave results alone.
 
 \bibliographystyle{ACM-Reference-Format}

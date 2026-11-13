@@ -7,6 +7,7 @@ and RMS errors are measured against all original positions.
 
     python -m benchmarks.basis_sweep --fields F.json --index 1 --mdz PATH --output DIR
     python -m benchmarks.basis_sweep --summary DIR
+    python -m benchmarks.basis_sweep --csv DIR > paper/data/basis_sweep.csv
 
 One CPU core, one numerical thread, 2 GiB. These fields were used to develop
 the member; the sweep is not a held-out measurement.
@@ -93,9 +94,37 @@ def summary(folder):
             )
 
 
+def table(folder):
+    """One line per field, tolerance and member set, for the paper's assets."""
+    print(
+        'dataset,sample_id,positions,ratio,members,bytes,selected,seconds,worst_over_epsilon,rms_over_d0'
+    )
+    for path in sorted(Path(folder).glob('*-*.json')):
+        r = json.loads(path.read_text())
+        for row in r['rows']:
+            for members in ('four', 'five'):
+                m = row[members]
+                print(
+                    '%s,%s,%d,%r,%s,%d,%s,%.3f,%.6f,%.9e'
+                    % (
+                        r['dataset'],
+                        r['sample_id'],
+                        r['positions'],
+                        row['ratio'],
+                        members,
+                        m['bytes'],
+                        m['selected'],
+                        m['seconds'],
+                        m['worst_over_epsilon'],
+                        m['rms_over_d0'],
+                    )
+                )
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument('--summary')
+    parser.add_argument('--csv')
     parser.add_argument('--fields')
     parser.add_argument('--index', type=int)
     parser.add_argument('--mdz')
@@ -103,6 +132,8 @@ def main():
     args = parser.parse_args()
     if args.summary:
         summary(args.summary)
+    elif args.csv:
+        table(args.csv)
     else:
         measure(args)
 
