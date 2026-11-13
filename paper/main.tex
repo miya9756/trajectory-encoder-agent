@@ -22,7 +22,7 @@ Our contribution is the structure that makes this simple procedure trustworthy a
 one record type for every input, one table of candidates, one adapter, one search loop with explicit failure rules, and one decoder registry in which archive bytes never choose which code runs.
 On thirteen fields from three datasets, the selector changes its choice with the data and the tolerance: across 169 selections, six different encoders win at least five times each.
 At a tolerance of $0.05\%$ of the object size it stores positions in $4.7$ to $7.5$ bits per point per frame, and it is never larger than any fixed encoder we tested at any strict tolerance.
-We also report what did not help: more elaborate breakpoint optimization, shared breakpoints, and lossy video coding under a hard error bound.
+We also measure three refinements of individual encoders (optimal breakpoints, shared breakpoints, lossy video coding) and find that none pays off under a hard error bound.
 \end{abstract}
 
 \keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
@@ -40,22 +40,23 @@ Scientific computing offers error-bounded compressors built for particle simulat
 The time-series literature offers piecewise-polynomial approximation \cite{cox1971curve,imai1986polygonal,kitsios2024mixpiece,cecchi2025spop}.
 Computer graphics offers animated-mesh compression \cite{lengyel1999compression,alexa2000pca,ibarria2003dynapack,karni2004softbody,maglo2015survey}, and recent work on Gaussian scenes sorts attributes into a grid and hands them to a video codec \cite{morgenstern2024sog}.
 
-This project began as an attempt to add one more encoder to that list: a better way to place the breakpoints of piecewise-polynomial trajectories.
-The measurements did not support it.
-Better breakpoint placement saved a few percent in controlled tests and nothing that survived on complete fields (\cref{sec:negative}).
-What the measurements did show, repeatedly, is that \emph{the choice among existing encoders matters more than refining any one of them}, and that the best choice moves with the data and the tolerance.
+With so many encoders available, the practical question is which one to use.
+Our measurements give an uncomfortable answer: it depends.
+The smallest archive comes from a different encoder on different datasets, at different tolerances, and on different fields of the same dataset.
 \Cref{tab:choices} gives the short version: over 169 selections on thirteen fields, six different encoders were chosen, none of them in a majority.
+The differences between encoder families are large, a factor of two and more (\cref{tab:middle}), while refining a single encoder moved its size by a few percent at most (\cref{sec:negative}).
+On this kind of data, \emph{choosing the encoder matters more than improving one}.
 
-So this paper is not about a new encoder.
-It is about a system that takes the existing ones seriously and chooses among them by measurement:
+This paper presents a system that makes the choice by measurement:
 
 \begin{quote}
 \emph{Run a fixed list of candidates. Decode each result from its stored bytes. Check every original observation against the tolerance. Keep the smallest complete archive that passes.}
 \end{quote}
 
-This procedure is easy to state and surprisingly easy to get wrong.
-In early versions of our own code, three separate selectors each had their own candidate list, their own loop and their own idea of what a failure meant: in one, an error inside a candidate was recorded and the search went on; in another, the same error ended the whole selection.
-The header of an archive was read by about ten separate pieces of code, each with slightly different checks.
+This procedure is easy to state and easy to get subtly wrong.
+The candidates are unrelated programs with different interfaces, number types and failure modes.
+A size comparison is meaningless if one archive counts its permutation table and another does not, or if one candidate's error was measured and another's was only promised.
+A candidate that crashed, timed out or stopped halfway must not look like a small result.
 The contribution of this paper is a structure in which those mistakes are hard to make.
 It has five parts, each of which exists exactly once (\cref{sec:design}):
 
@@ -165,7 +166,7 @@ positions and times, plus whichever optional members the data has (visibility, t
 The record knows its own \emph{scope}: a field with triangles is a mesh, a field with identities is an observed field, anything else is a plain point field.
 
 This sounds trivial.
-Before it existed, the code had five record types with slightly different member names, and converting between them was where identities and number types were most often lost.
+Its value is that nothing is converted: every conversion between record types is a place where an identity array or a number type can be lost.
 With one record, ``the decoder returned what the encoder was given'' is a single comparison.
 A decoder never invents a member the archive does not hold: a point archive decodes to a field without triangles, not to one with an empty triangle list.
 
@@ -241,7 +242,7 @@ In particular, if the GPU ordering was requested and is unavailable, the CPU ver
 
 \Cref{alg:search} is the entire selection method.
 The rules it encodes are simple.
-We list them because they are easy to get subtly wrong, and our three earlier loops did not agree on all of them.
+We list them because each closes a specific way for a wrong result to win.
 
 \begin{description}
 \item[A candidate wins only after a fresh decode.]
@@ -289,7 +290,7 @@ External decoders are used only when the caller supplies the path to the program
 
 All archive formats share one header parser.
 It reads the fixed-size prefix, checks lengths and a checksum before allocating anything, and does this without loading a numerical library, so a file can be identified and rejected cheaply.
-Before the refactoring described in \cref{sec:refactor} there were about ten copies of this parser, each with slightly different checks.
+Because there is one parser, every format gets the same checks.
 
 \subsection{Explicit budgets}
 
@@ -513,10 +514,11 @@ In a separate study with 12-bit samples, all 65 lossy cases violated the loosest
 Under a hard bound the only video route left is lossless coding of quantized byte planes, and that archive is $42\%$ to $77\%$ larger than the selector's at the middle tolerance (last row of \cref{tab:middle}).
 We keep the route as an optional candidate, because for applications that only care about average error it is a legitimate choice, and because the selector will simply not pick it otherwise.
 
-\subsection{What did not help}
+\subsection{Is it worth refining one encoder?}
 \label{sec:negative}
 
-We report three ideas that we expected to work and that the measurements did not support.
+The catalogue could also be improved by making one of its members better.
+We measured three such refinements. None paid off.
 
 \paragraph{Optimal breakpoints.}
 Given a set of admissible polynomial pieces, dynamic programming finds the chain with the fewest stored bytes, where the greedy pass only extends each piece as far as it can.
@@ -533,8 +535,8 @@ One difficult track forces extra breakpoints on its whole group.
 \paragraph{Lossy video.}
 As described above.
 
-These results are why the paper is about selection.
-On our data, the gap between encoder families (\cref{tab:middle}, a factor of two and more) dwarfs anything we gained by refining one family.
+On our data, the gap between encoder families (\cref{tab:middle}, a factor of two and more) dwarfs anything gained by refining one family.
+That is the case for spending effort on selection first.
 
 \subsection{Cost}
 
@@ -544,15 +546,13 @@ In our published timings at the middle tolerance, the full selection took $10$\,
 Decoding costs what the winning format costs, since the decoder runs only the winner: $0.4$\,s, $1.6$\,s and $0.7$\,s for the three datasets, including starting the external decoder.
 The system is meant for encode-once data; it is not a real-time encoder.
 
-\subsection{Refactoring without changing a byte}
-\label{sec:refactor}
+\subsection{Reproducibility}
+\label{sec:repro}
 
-The structure of \cref{sec:design} was reached by refactoring a working but sprawling code base: about $70{,}000$ lines, most of them experiment code that nothing reached any more, were removed; five record types became one, three candidate lists became one catalogue, three loops became one, and about ten header parsers became one.
-A refactoring of a compressor is only safe if the bytes do not move.
-We ran the complete study before the refactoring, after its first stage and after its last.
-All $1{,}021$ cases passed each time, and all $201$ points were identical to the published ones in size and in measured error.
-The driver itself refuses to continue if a source file changes while it runs.
-We mention this because it is the same principle as the selector, applied to ourselves: do not argue that a change is harmless, measure it.
+Every number in this section comes from one driver that can be rerun with one command.
+It records hashes of the inputs, the external programs and the source files, and refuses to continue if a source file changes while it runs.
+The encoders are deterministic, so a rerun reproduces sizes and errors exactly: we repeated the complete study three times on different revisions of the implementation, and each time all $1{,}021$ cases passed and all $201$ points matched in size and in measured error.
+This is also how changes to the system are accepted: a change to the implementation that is meant to be neutral must leave every point unchanged.
 
 \section{Limitations}
 \label{sec:limits}
@@ -592,15 +592,15 @@ Scales, rotations, opacity and appearance, and evaluation by rendered image qual
 
 \section{Conclusion}
 
-We set out to build a better trajectory encoder and ended up building a careful way to choose among existing ones.
+We presented a system that compresses dense trajectories by choosing among existing encoders.
 The method is a loop that tries a list and keeps the smallest result that survives an honest check.
 The work was in the structure around it: one record, one catalogue, one adapter, one loop, one registry, and a few rules that keep failed, partial or unverified results from ever looking like winners.
-On the data we tested, that was worth more than any single improvement to an encoder, and it leaves a place to put the next encoder when someone writes it.
+On the data we tested, choosing well was worth more than any single improvement to an encoder, and the structure leaves a place to put the next encoder when someone writes it.
 
 \paragraph{Author contributions.}
 Mingyang Song proposed the project, chose the methods to combine and directed the work.
 GPT wrote the original implementation and ran the recorded experiments.
-Claude refactored the system into the structure described here, verified that the results were unchanged, and drafted this text.
+Claude restructured the implementation into the design described here, verified that the results were unchanged, and drafted this text.
 \todo{Check this statement, and note that ACM venues do not currently accept AI systems as authors if this is ever submitted.}
 
 \bibliographystyle{ACM-Reference-Format}

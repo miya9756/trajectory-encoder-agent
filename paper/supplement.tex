@@ -462,24 +462,15 @@ Their data are in the repository's evidence folder, indexed by \code{docs/eviden
 The times quoted in the main paper are from the published study and from the earlier matched study.
 Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
 Decoding time is one cold source-free decode in a separate process.
-The reruns we made to verify the refactoring ran on a machine with reduced clock speed, and we do not report their times.
+Our reproduction reruns ran on a machine with reduced clock speed, and we do not report their times.
 
-\section{Verifying the Refactoring}
-\label{sup:refactor}
+\section{Reproducing the Study}
+\label{sup:repro}
 
-The refactoring proceeded in stages, each followed by the complete test suite (96 test modules, each run in its own process under a memory and CPU cap) and, at three points, by the complete study of 1{,}021 cases:
-\begin{enumerate}
-\item removal of experiment code and two decode-only formats that nothing reached;
-\item one \code{Field} record and one definition of the working-memory budget;
-\item one catalogue, one adapter and one search loop;
-\item one packet-header parser;
-\item one command line.
-\end{enumerate}
-The study was run on the code before stage 1, after stage 2 and after stage 5.
-In all three runs every case passed, and all 201 aggregated points equalled the published ones in archive size and in measured RMS and maximum error.
-
-Four behaviours changed deliberately, and none affects those points:
-the mesh selector now treats any error inside a candidate as that candidate's failure instead of aborting; it decodes and audits its winner a second time before returning it; a timeout of an external program within a still-valid deadline fails only that candidate; and mesh sequences whose triangles are not 32-bit unsigned integers store one extra header field and return the original type.
+The complete study is one command and takes under two hours, running its cases one at a time.
+Because every encoder is deterministic and every case runs under the same limits, a rerun must reproduce the published sizes and errors exactly, and it does: three complete reruns on different revisions of the implementation each passed all 1{,}021 cases and matched all 201 aggregated points in archive size and in measured RMS and maximum error.
+The test suite has 96 modules, each run in its own process under a memory and CPU cap.
+We use the pair as the acceptance test for any change that is meant to leave results alone.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}
