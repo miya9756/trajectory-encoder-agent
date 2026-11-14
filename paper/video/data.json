@@ -1,0 +1,153 @@
+{
+ "mesh": {
+  "sample": "AJ_Snatch",
+  "shape": [
+   4194,
+   164,
+   3
+  ],
+  "faces": 8050,
+  "epsilon": 0.0008378936602302288,
+  "d0": 1.6757873204604576,
+  "bytes": 205949,
+  "kind": "mdz-shared-model-reference",
+  "decode_seconds": 0.2671002180140931,
+  "cands": [
+   {
+    "label": "MDZ",
+    "status": "pass",
+    "bytes": 639290,
+    "err": 0.9966634867638812,
+    "seconds": 0.9700044550118037,
+    "bound": null
+   },
+   {
+    "label": "model",
+    "status": "dominated",
+    "bytes": null,
+    "err": 0.0,
+    "seconds": 0.559566239011474,
+    "bound": 723853
+   },
+   {
+    "label": "ordering",
+    "status": "dominated",
+    "bytes": null,
+    "err": 0.0,
+    "seconds": 0.7018707800016273,
+    "bound": 665036
+   },
+   {
+    "label": "combined",
+    "status": "dominated",
+    "bytes": null,
+    "err": 0.0,
+    "seconds": 0.5686940030136611,
+    "bound": 652859
+   },
+   {
+    "label": "basis",
+    "status": "pass",
+    "bytes": 205949,
+    "err": 0.945882431967279,
+    "seconds": 1.4173856569977943,
+    "bound": null
+   }
+  ]
+ },
+ "observed": {
+  "sample": "GrowFields bake",
+  "shape": [
+   2981,
+   97,
+   3
+  ],
+  "visible": 236045,
+  "epsilon": 0.5,
+  "bytes": 138915,
+  "kind": "observed-native",
+  "selected": "native-temporal",
+  "cands": [
+   {
+    "label": "native-delta",
+    "engine": "native",
+    "status": "pass",
+    "bytes": 286262,
+    "err": 0.9411164288128251,
+    "seconds": 0.24028171799727716
+   },
+   {
+    "label": "native-temporal",
+    "engine": "native",
+    "status": "pass",
+    "bytes": 138915,
+    "err": 0.9999764258491072,
+    "seconds": 0.9693226160015911
+   },
+   {
+    "label": "native-grouped-motion",
+    "engine": "native",
+    "status": "pass",
+    "bytes": 157628,
+    "err": 0.9999764258491072,
+    "seconds": 0.7391307189827785
+   },
+   {
+    "label": "native-grouped-plas",
+    "engine": "native",
+    "status": "pass",
+    "bytes": 160097,
+    "err": 0.9999764258491072,
+    "seconds": 0.8377851179975551
+   },
+   {
+    "label": "native-affine",
+    "engine": "native",
+    "status": "pass",
+    "bytes": 184343,
+    "err": 0.9499486394536746,
+    "seconds": 1.3348100450239144
+   },
+   {
+    "label": "mdz",
+    "engine": "author",
+    "status": "pass",
+    "bytes": 226570,
+    "err": 0.9924769553820882,
+    "seconds": 1.5972567390126642
+   },
+   {
+    "label": "mdz-morton",
+    "engine": "mdz-spatial",
+    "status": "pass",
+    "bytes": 204058,
+    "err": 0.9924769553820882,
+    "seconds": 1.7049875450029504
+   },
+   {
+    "label": "mdz-lattice",
+    "engine": "mdz-spatial",
+    "status": "pass",
+    "bytes": 252192,
+    "err": 0.9880416845934485,
+    "seconds": 1.490229482005816
+   },
+   {
+    "label": "mdz-morton-lattice",
+    "engine": "mdz-spatial",
+    "status": "pass",
+    "bytes": 235859,
+    "err": 0.9880328572751352,
+    "seconds": 1.5693144069809932
+   },
+   {
+    "label": "hrtc",
+    "engine": "author",
+    "status": "pass",
+    "bytes": 141180,
+    "err": 0.8938094917699909,
+    "seconds": 0.6513904420135077
+   }
+  ]
+ }
+}
