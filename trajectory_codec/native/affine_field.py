@@ -11,6 +11,7 @@ import numpy as np
 from threadpoolctl import threadpool_limits
 from trajectory_codec.native import temporal
 from trajectory_codec.native import hybrid_common as c
+from trajectory_codec.native import stages
 
 METHODS = ('affine-field',)
 
@@ -124,19 +125,17 @@ def _candidate(
         )
         details['model_factor'] = float(model_factor)
     predictor = _model_predict(arrays, details, times, valid, threads, budget)
-    ra, rd = c.encode_residual(
+    stages.correct(
         X,
         predictor,
         times,
         valid,
         epsilon,
+        arrays,
+        details,
         threads=threads,
-        max_work_bytes=budget,
+        budget=budget,
         methods=residual_methods,
-    )
-    arrays['residual_blob'] = np.frombuffer(c.serialize_component(ra, rd), np.uint8)
-    details.update(
-        active_tracks=rd['active_tracks'], zero_tracks=rd['zero_tracks'], residual_mode=rd['mode']
     )
     return arrays, details
 
@@ -267,14 +266,9 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
         raise ValueError('Invalid affine field block size')
     if required + ((details['shape'][0] + block_size - 1) // block_size) * 32768 > max_work_bytes:
         raise MemoryError('Affine field packet headers/copies exceed workspace budget')
-    order, blocks = c.unpack_blocks(arrays, details, max_work_bytes)
     shape = tuple(details['shape'])
-    result = np.full(shape, np.nan, np.float64)
-    for index, blob in enumerate(blocks):
-        first = index * details['block_size']
-        ids = order[first : first + details['block_size']]
-        mask = valid[ids]
-        a, d = c.deserialize_component(blob, max_work_bytes)
+
+    def tile(a, d, ids, mask):
         if (
             d.get('v') != 1
             or d.get('model') != 'local-affine-motion'
@@ -282,8 +276,6 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
         ):
             raise ValueError('Affine tile dimensions differ')
         predictor = _model_predict(a, d, times, mask, threads, max_work_bytes)
-        ra, rd = c.deserialize_component(a['residual_blob'], max_work_bytes)
-        result[ids] = c.decode_residual(
-            ra, rd, predictor, times, mask, threads=threads, max_work_bytes=max_work_bytes
-        )
-    return result
+        return stages.restore(a, predictor, times, mask, threads=threads, budget=max_work_bytes)[0]
+
+    return stages.decode_tiles(arrays, details, valid, tile, max_work_bytes)

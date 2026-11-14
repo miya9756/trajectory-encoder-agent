@@ -91,6 +91,25 @@ sequences (`trajectory_codec/mesh/mesh_sequence.py`) and the local player.
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
 | `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
 
+### Stages inside the native tile backends
+
+Five native backends (`affine_field`, `control_field`, `spatial_basis`,
+`spatial_anchors`, `rigid_groups`) are the same codec with a different model:
+cut the tracks into tiles of spatial neighbours, and code each tile as a
+prediction plus a bounded correction. Their common steps exist once:
+
+| Stage | Where | What it does |
+| --- | --- | --- |
+| tile | `hybrid_common.spatial_order`, `pack_blocks`, `stages.tiles`, `stages.decode_tiles` | order tracks, cut and reassemble tiles |
+| seed | `hybrid_common.encode_seeds` / `decode_seeds` | one stored reference position per track |
+| predict | each backend's own function of its serialized arrays | the model; the only part that differs |
+| correct | `stages.correct` / `stages.restore` over `hybrid_common.encode_residual` | bounded residual to the decoded prediction |
+| check | `stages.reread`, `stages.within` | decode the model before use; test the decoded tile against `epsilon` |
+
+A backend proposes models for a tile, closes each with `stages.correct`, and
+keeps the smallest. To add a model, write its `predict` and its proposals; do
+not copy the other steps. Packet bytes are unchanged by this split.
+
 Every decoder returns one record, [`Field`](trajectory_codec/field.py): positions and
 times, plus the optional members the archive carries (`valid`, `triangles`,
 `track_ids`, `labels`, and the two coverage members). `Field.scope` is `points`,
@@ -112,7 +131,7 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 
 | Task | Start here |
 | --- | --- |
-| Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card |
+| Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card; a tile model reuses `native/stages.py` |
 | Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
 | Change which candidates a profile tries | `trajectory_common/catalogue.py` |
 | Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |

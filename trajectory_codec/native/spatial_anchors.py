@@ -10,7 +10,7 @@ from __future__ import annotations
 import math
 import numpy as np
 
-from trajectory_codec.native import temporal
+from trajectory_codec.native import stages, temporal
 from trajectory_codec.native import hybrid_common as common
 
 METHODS = ('spatial-anchors', 'spatial-anchors-blend')
@@ -247,23 +247,11 @@ def _block(
         predictor = _predict(seed, anchors, pairs, weights, valid)
     if not np.all(np.isfinite(predictor[valid])):
         return None
-    residual_arrays, residual_details = common.encode_residual(
-        X,
-        predictor,
-        times,
-        valid,
-        epsilon,
-        threads=threads,
-        max_work_bytes=max_work_bytes,
-        methods=residual_methods,
-    )
-    residual_blob = common.serialize_component(residual_arrays, residual_details)
     arrays = {
         'seed_blob': np.frombuffer(seed_blob, np.uint8),
         'pairs': pairs,
         'weights': weights,
         'anchors': np.frombuffer(anchor_blob, np.uint8),
-        'residual': np.frombuffer(residual_blob, np.uint8),
     }
     details = dict(
         v=1,
@@ -272,6 +260,20 @@ def _block(
         anchors=count,
         selector=selector if count else 'seed-only',
         blend=bool(blend and count > 1),
+    )
+    stages.correct(
+        X,
+        predictor,
+        times,
+        valid,
+        epsilon,
+        arrays,
+        details,
+        threads=threads,
+        budget=max_work_bytes,
+        methods=residual_methods,
+        key='residual',
+        summary=False,
     )
     return arrays, details
 
@@ -466,9 +468,8 @@ def _decode_block(arrays, details, times, valid, threads, max_work_bytes):
             raise ValueError('Unexpected zero-anchor model stream')
         anchors = np.empty((0, T, D), np.float64)
     predictor = _predict(seed, anchors, pairs, weights, valid)
-    ra, rd = common.deserialize_component(arrays['residual'], max_work_bytes=max_work_bytes)
-    result = common.decode_residual(
-        ra, rd, predictor, times, valid, threads=threads, max_work_bytes=max_work_bytes
+    result, _ = stages.restore(
+        arrays, predictor, times, valid, threads=threads, budget=max_work_bytes, key='residual'
     )
     if result.shape != shape:
         raise ValueError('Residual decoder returned wrong anchor block shape')
@@ -489,13 +490,11 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
         > max_work_bytes
     ):
         raise MemoryError('Decoded anchor workspace exceeds max_work_bytes')
-    order, blobs = common.unpack_blocks(arrays, details, max_work_bytes=max_work_bytes)
-    result = np.full(shape, np.nan, np.float64)
-    for index, blob in enumerate(blobs):
-        ids = order[index * block_size : (index + 1) * block_size]
-        aa, dd = common.deserialize_component(blob, max_work_bytes=max_work_bytes)
-        result[ids] = _decode_block(
-            aa, dd, np.asarray(times, np.float64), valid[ids], threads, max_work_bytes
-        )
+    clock = np.asarray(times, np.float64)
+
+    def tile(aa, dd, ids, mask):
+        return _decode_block(aa, dd, clock, mask, threads, max_work_bytes)
+
+    result = stages.decode_tiles(arrays, details, valid, tile, max_work_bytes)
     result[~valid] = np.nan
     return result

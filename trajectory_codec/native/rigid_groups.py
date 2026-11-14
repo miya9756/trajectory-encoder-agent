@@ -21,7 +21,7 @@ import math
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from trajectory_codec.native import hybrid_common as c, temporal
+from trajectory_codec.native import hybrid_common as c, stages, temporal
 from trajectory_codec.native import ordering as track_order
 
 METHODS = ('rigid-groups',)
@@ -483,37 +483,28 @@ def _model_predict(arrays, details, times, valid, max_work_bytes):
     return predictor
 
 
-def _audit(X, predictor, valid, epsilon):
-    errors = c._cast_errors(X, predictor, valid)
-    return bool(np.all(np.isfinite(errors)) and np.all(errors <= epsilon))
-
-
 def _candidate(X, times, valid, epsilon, arrays, details, threads, budget, residual_methods):
     # Explicit packet round trip ensures the predictor is what the decoder sees.
-    a, d = c.deserialize_component(c.serialize_component(arrays, details), budget)
+    a, d = stages.reread(arrays, details, budget)
     try:
         predictor = _model_predict(a, d, times, valid, budget)
     except (ValueError, FloatingPointError, OverflowError):
         return None
-    ra, rd = c.encode_residual(
+    stages.correct(
         X,
         predictor,
         times,
         valid,
         epsilon,
+        a,
+        d,
         threads=threads,
-        max_work_bytes=budget,
+        budget=budget,
         methods=residual_methods,
     )
-    decoded = c.decode_residual(
-        ra, rd, predictor, times, valid, threads=threads, max_work_bytes=budget
-    )
-    if not _audit(X, decoded, valid, epsilon):
+    decoded, _ = stages.restore(a, predictor, times, valid, threads=threads, budget=budget)
+    if not stages.within(X, decoded, valid, epsilon):
         return None
-    a['residual_blob'] = np.frombuffer(c.serialize_component(ra, rd), np.uint8)
-    d.update(
-        active_tracks=rd['active_tracks'], zero_tracks=rd['zero_tracks'], residual_mode=rd['mode']
-    )
     return a, d
 
 
@@ -753,21 +744,12 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
         or np.any(times[1:] <= times[:-1])
     ):
         raise ValueError('Invalid rigid group decode input')
-    order, blocks = c.unpack_blocks(arrays, details, max_work_bytes)
-    result = np.full(tuple(shape), np.nan, np.float64)
+
+    def tile(a, d, ids, mask):
+        if d.get('shape') != [len(ids), shape[1], shape[2]]:
+            raise ValueError('Rigid group tile dimensions differ')
+        predictor = _model_predict(a, d, times, mask, max_work_bytes)
+        return stages.restore(a, predictor, times, mask, threads=threads, budget=max_work_bytes)[0]
+
     with threadpool_limits(limits=1):
-        for index, blob in enumerate(blocks):
-            first = index * block_size
-            ids = order[first : first + block_size]
-            mask = valid[ids]
-            a, d = c.deserialize_component(blob, max_work_bytes)
-            if d.get('shape') != [len(ids), shape[1], shape[2]]:
-                raise ValueError('Rigid group tile dimensions differ')
-            predictor = _model_predict(a, d, times, mask, max_work_bytes)
-            ra, rd = c.deserialize_component(_blob(a, 'residual_blob'), max_work_bytes)
-            if rd.get('shape') != d['shape']:
-                raise ValueError('Rigid group residual dimensions differ')
-            result[ids] = c.decode_residual(
-                ra, rd, predictor, times, mask, threads=threads, max_work_bytes=max_work_bytes
-            )
-    return result
+        return stages.decode_tiles(arrays, details, valid, tile, max_work_bytes)

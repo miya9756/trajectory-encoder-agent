@@ -15,7 +15,7 @@ import math
 import numpy as np
 from threadpoolctl import threadpool_limits
 
-from trajectory_codec.native import hybrid_common as common, temporal
+from trajectory_codec.native import hybrid_common as common, stages, temporal
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 METHOD = "control-field"
@@ -169,20 +169,7 @@ def _model_predict(arrays, details, times, valid, threads, budget):
 
 def _decode_block(arrays, details, times, valid, threads, budget):
     predictor = _model_predict(arrays, details, times, valid, threads, budget)
-    ra, rd = common.deserialize_component(_blob(arrays, "residual_blob"), budget)
-    return common.decode_residual(
-        ra, rd, predictor, times, valid, threads=threads, max_work_bytes=budget
-    )
-
-
-def _audit(X, restored, valid, epsilon):
-    with np.errstate(over="ignore", invalid="ignore"):
-        error = np.hypot.reduce(
-            np.asarray(restored, dtype=X.dtype)[valid].astype(np.float64)
-            - X[valid].astype(np.float64),
-            axis=1,
-        )
-    return bool(np.all(np.isfinite(error)) and np.all(error <= epsilon))
+    return stages.restore(arrays, predictor, times, valid, threads=threads, budget=budget)[0]
 
 
 def _candidate(
@@ -190,26 +177,23 @@ def _candidate(
 ):
     # Re-read the saved model before residual construction; no unquantized
     # controls or different feature normalization may leak into the predictor.
-    model = common.serialize_component(model_arrays, model_details)
-    arrays, details = common.deserialize_component(model, budget)
+    arrays, details = stages.reread(model_arrays, model_details, budget)
     predictor = _model_predict(arrays, details, times, valid, threads, budget)
-    ra, rd = common.encode_residual(
+    stages.correct(
         X,
         predictor,
         times,
         valid,
         epsilon,
+        arrays,
+        details,
         threads=threads,
-        max_work_bytes=budget,
+        budget=budget,
         methods=residual_methods,
-    )
-    arrays["residual_blob"] = np.frombuffer(common.serialize_component(ra, rd), np.uint8)
-    details.update(
-        active_tracks=rd["active_tracks"], zero_tracks=rd["zero_tracks"], residual_mode=rd["mode"]
     )
     serialized = common.serialize_component(arrays, details)
     a, d = common.deserialize_component(serialized, budget)
-    if not _audit(X, _decode_block(a, d, times, valid, threads, budget), valid, epsilon):
+    if not stages.within(X, _decode_block(a, d, times, valid, threads, budget), valid, epsilon):
         raise ValueError("Decoded control predictor plus residual exceeds epsilon")
     # A local component proxy excludes common outer times/visibility. The
     # outer codec/agent counts complete packets separately.
@@ -363,12 +347,10 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=DEFAULT_W
     if type(threads) is not int or not 1 <= threads <= 8:
         raise ValueError("control-field threads must be in [1,8]")
     times, valid = _time_mask(times, valid, shape)
-    order, blocks = common.unpack_blocks(arrays, details, max_work_bytes)
-    result = np.full(shape, np.nan, np.float64)
-    for i, blob in enumerate(blocks):
-        ids = order[i * details["block_size"] : (i + 1) * details["block_size"]]
-        a, d = common.deserialize_component(blob, max_work_bytes)
+
+    def tile(a, d, ids, mask):
         if d.get("shape") != [len(ids), shape[1], shape[2]]:
             raise ValueError("Control block dimensions differ from field")
-        result[ids] = _decode_block(a, d, times, valid[ids], threads, max_work_bytes)
-    return result
+        return _decode_block(a, d, times, mask, threads, max_work_bytes)
+
+    return stages.decode_tiles(arrays, details, valid, tile, max_work_bytes)

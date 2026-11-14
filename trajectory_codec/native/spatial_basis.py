@@ -15,7 +15,7 @@ import numpy as np
 from scipy.linalg import svd
 from threadpoolctl import threadpool_limits
 
-from trajectory_codec.native import temporal
+from trajectory_codec.native import stages, temporal
 
 METHOD = "spatial-basis"
 DEFAULT_MAX_WORK_BYTES = 256 << 20
@@ -179,25 +179,13 @@ def _decode_model(arrays, details, times, valid, threads, max_work_bytes):
 
 
 def _decode_block(arrays, details, times, valid, threads, max_work_bytes):
-    from trajectory_codec.native import hybrid_common as common
 
     if details.get("v") != 1 or details.get("kind") != "local-basis":
         raise ValueError("unknown spatial basis block")
     predictor = _decode_model(arrays, details, times, valid, threads, max_work_bytes)
-    blob = np.asarray(arrays.get("residual_blob"))
-    if blob.ndim != 1 or blob.dtype != np.uint8:
-        raise ValueError("invalid serialized basis residual")
-    component, config = common.deserialize_component(blob, max_work_bytes=max_work_bytes)
-    return common.decode_residual(
-        component, config, predictor, times, valid, threads=threads, max_work_bytes=max_work_bytes
-    )
-
-
-def _audit(X, reconstructed, valid, epsilon):
-    with np.errstate(over="ignore", invalid="ignore"):
-        restored = np.asarray(reconstructed).astype(X.dtype).astype(np.float64)
-        error = np.hypot.reduce(restored[valid] - X[valid].astype(np.float64), axis=1)
-    return bool(np.all(np.isfinite(error)) and np.all(error <= epsilon))
+    return stages.restore(arrays, predictor, times, valid, threads=threads, budget=max_work_bytes)[
+        0
+    ]
 
 
 def _candidate(
@@ -206,31 +194,24 @@ def _candidate(
     from trajectory_codec.native import hybrid_common as common
 
     # Model serialization and deserialization precedes residual construction.
-    model_blob = common.serialize_component(model_arrays, model_details)
-    decoded_arrays, decoded_details = common.deserialize_component(
-        model_blob, max_work_bytes=max_work_bytes
-    )
+    decoded_arrays, decoded_details = stages.reread(model_arrays, model_details, max_work_bytes)
     predictor = _decode_model(
         decoded_arrays, decoded_details, times, valid, threads, max_work_bytes
     )
-    residual_arrays, residual_details = common.encode_residual(
+    arrays, details = dict(model_arrays), dict(model_details)
+    stages.correct(
         X,
         predictor,
         times,
         valid,
         epsilon,
+        arrays,
+        details,
         threads=threads,
-        max_work_bytes=max_work_bytes,
+        budget=max_work_bytes,
         methods=residual_methods,
-        allow_zero=True,
+        summary=False,
     )
-    arrays = dict(
-        model_arrays,
-        residual_blob=np.frombuffer(
-            common.serialize_component(residual_arrays, residual_details), dtype=np.uint8
-        ),
-    )
-    details = dict(model_details)
     blob = common.serialize_component(arrays, details)
     actual_arrays, actual_details = common.deserialize_component(
         blob, max_work_bytes=max_work_bytes
@@ -238,7 +219,7 @@ def _candidate(
     reconstructed = _decode_block(
         actual_arrays, actual_details, times, valid, threads, max_work_bytes
     )
-    if not _audit(X, reconstructed, valid, epsilon):
+    if not stages.within(X, reconstructed, valid, epsilon):
         raise ValueError("decoded basis plus residual exceeds source-dtype error budget")
     return common.score(arrays, details), blob
 
@@ -457,7 +438,6 @@ def encode(
 
 def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=DEFAULT_MAX_WORK_BYTES):
     """Decode stored models/residuals; no original positions or SVD is needed."""
-    from trajectory_codec.native import hybrid_common as common
 
     valid = np.asarray(valid)
     times = np.asarray(times, np.float64)
@@ -479,22 +459,18 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=DEFAULT_M
     need = math.prod(shape) * 48 + valid.size * 24 + (2 << 20)
     if need >= max_work_bytes:
         raise MemoryError("spatial basis decoded workspace exceeds max_work_bytes")
-    order, blocks = common.unpack_blocks(arrays, details, max_work_bytes=max_work_bytes)
-    block_size = details.get("block_size")
-    if not isinstance(block_size, int) or not 1 <= block_size <= 256:
-        raise ValueError("invalid spatial basis block size")
-    if len(blocks) != math.ceil(shape[0] / block_size):
-        raise ValueError("spatial basis block count mismatch")
-    result = np.full(tuple(shape), np.nan, np.float64)
+
+    def tile(model, config, ids, mask):
+        if config.get("shape") != [len(ids), shape[1], shape[2]]:
+            raise ValueError("spatial basis block shape mismatch")
+        block = _decode_block(model, config, times, mask, threads, max_work_bytes - need)
+        if block.shape != (len(ids), shape[1], shape[2]):
+            raise ValueError("spatial basis residual output shape mismatch")
+        return block
+
     with threadpool_limits(limits=1):
-        for index, blob in enumerate(blocks):
-            ids = order[index * block_size : (index + 1) * block_size]
-            model, config = common.deserialize_component(blob, max_work_bytes=max_work_bytes - need)
-            if config.get("shape") != [len(ids), shape[1], shape[2]]:
-                raise ValueError("spatial basis block shape mismatch")
-            block = _decode_block(model, config, times, valid[ids], threads, max_work_bytes - need)
-            if block.shape != (len(ids), shape[1], shape[2]):
-                raise ValueError("spatial basis residual output shape mismatch")
-            result[ids] = block
+        result = stages.decode_tiles(
+            arrays, details, valid, tile, max_work_bytes, nested_budget=max_work_bytes - need
+        )
     result[~valid] = np.nan
     return result
