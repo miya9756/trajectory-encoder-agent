@@ -478,6 +478,63 @@ def basis_figure(sweep):
     plt.close(fig)
 
 
+def winner_map(sweep, held):
+    """Which of the five members wins, per field and tolerance."""
+    from matplotlib.colors import ListedColormap
+    from matplotlib.patches import Patch
+
+    plt.rcParams.update({'font.size': 7, 'font.family': 'serif', 'pdf.fonttype': 42})
+    members = list(MEMBER)
+    colours = ['#1a9850', '#a6d96a', '#fdae61', '#f46d43', '#2b5c9e']
+    groups = (
+        ('Cloth', [r for r in sweep if r['dataset'] == 'cloth']),
+        ('DeformingThings4D', [r for r in sweep if r['dataset'] == 'dt4d']),
+        ('Held out: new characters', [r for r in held if r['dataset'] == HOLDOUT_GROUPS[0]]),
+        ('Held out: new motions', [r for r in held if r['dataset'] == HOLDOUT_GROUPS[1]]),
+    )
+    ratios = sorted({r['ratio'] for r in sweep}, key=float)
+    labels, grid, breaks = [], [], []
+    for title, rows in groups:
+        breaks.append((len(grid), title))
+        names = list(dict.fromkeys(r['sample_id'] for r in rows))
+        for name in [n for n in FIELD if n in names] + [n for n in names if n not in FIELD]:
+            chosen = {r['ratio']: r['selected'] for r in rows if r['sample_id'] == name}
+            assert len({(r['ratio']) for r in rows if r['sample_id'] == name}) == len(ratios)
+            five = {
+                r['ratio']: r['selected']
+                for r in rows
+                if r['sample_id'] == name and r['members'] == 'five'
+            }
+            assert set(five) == set(chosen)
+            grid.append([members.index(five[ratio]) for ratio in ratios])
+            labels.append(FIELD.get(name, name.replace('_', ', ', 1)))
+    fig, axis = plt.subplots(figsize=(3.4, 0.145 * len(grid) + 1.0))
+    axis.imshow(grid, cmap=ListedColormap(colours), vmin=0, vmax=len(members) - 1, aspect='auto')
+    axis.set_xticks(range(len(ratios)), ['%g' % (float(r) * 1e4) for r in ratios], fontsize=6)
+    axis.set_yticks(range(len(labels)), labels)
+    axis.set_xlabel(r'tolerance, $10^{4}\,\epsilon/D_0$')
+    axis.set_xticks([x - 0.5 for x in range(1, len(ratios))], minor=True)
+    axis.set_yticks([y - 0.5 for y in range(1, len(grid))], minor=True)
+    axis.grid(which='minor', color='white', linewidth=0.8)
+    axis.tick_params(which='both', length=0)
+    for row, _ in breaks[1:]:
+        axis.axhline(row - 0.5, color='black', linewidth=1.0)
+    for side in axis.spines.values():
+        side.set_visible(False)
+    fig.legend(
+        [Patch(color=c) for c in colours],
+        ['MDZ', 'MDZ + Morton', 'MDZ + lattice', 'MDZ + Morton + lattice', 'linear base + MDZ'],
+        loc='lower center',
+        ncol=2,
+        frameon=False,
+        fontsize=6.5,
+    )
+    fig.tight_layout(rect=(0, 0.075, 1, 1))
+    fig.savefig(OUT / 'winner_map.pdf')
+    fig.savefig(OUT / 'winner_map.png', dpi=220)
+    plt.close(fig)
+
+
 def basis_table(sweep, datasets, name):
     """Rate with four and five members at each tolerance, two groups of fields."""
     lines = []
@@ -541,7 +598,9 @@ def main():
     sweep = load_basis(rows)
     basis_figure(sweep)
     basis_table(sweep, ('cloth', 'dt4d'), 'table_basis.tex')
-    basis_table(load_holdout(sweep), HOLDOUT_GROUPS, 'table_basis_holdout.tex')
+    held = load_holdout(sweep)
+    basis_table(held, HOLDOUT_GROUPS, 'table_basis_holdout.tex')
+    winner_map(sweep, held)
     basis_field_table(sweep)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 

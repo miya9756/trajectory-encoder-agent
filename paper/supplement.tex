@@ -241,6 +241,21 @@ Assignments, motions and corrections all count.
 \paragraph{Low rank (\code{pca}).}
 The field is expressed in a few basis trajectories with per-track coefficients plus corrections.
 
+\paragraph{Shared stages of the tile encoders (\code{native/stages.py}).}
+The affine, lattice, spatial-basis, anchor and rigid-group encoders share everything but their model.
+Each orders the tracks along a Morton curve, cuts them into tiles, stores one reference position per track, predicts the tile from a serialized model, and stores a bounded residual to that prediction, coded by differences or by polynomial pieces.
+The common steps exist once: reading a model back from its serialized form before it is used, attaching and restoring the residual, checking the decoded tile against $\epsilon$, and reassembling tiles.
+A new model supplies only its prediction and its proposals.
+Moving the five encoders onto these functions left their output unchanged byte for byte, which we checked on 66 packets and by rerunning the four affected series of the study.
+
+\paragraph{Per-tile mix (\code{tile-mixed}).}
+Because the five encoders write tiles of the same form, one archive can hold tiles from different models.
+Every model codes the field on the same tiles; each tile keeps its smallest version, compared by the compressed size of the tile component, and the archive with all tiles from one model also competes on the compressed size of the whole.
+One byte per tile names the model, and the decoder maps that name through a fixed table to the model's tile decoder.
+On the twelve mesh fields at the middle tolerance the totals are $5.65$\,MB for cloth and $3.05$\,MB for DeformingThings4D, against $5.77$\,MB and $3.35$\,MB for the best single model (rigid groups and spatial basis), $3.35$\,MB and $2.36$\,MB for the four-member selector, and $1{,}002$\,s and $447$\,s of encoding against $22$\,s and $17$\,s.
+The per-field numbers are in \code{paper/data/tile\_mix.csv}.
+The method is experimental, is in no profile, and is kept on a development branch of the code.
+
 \paragraph{Mesh graph (\code{mesh-graph}).}
 The triangle edges define a spanning forest by breadth-first search.
 Quantized vertex coordinates are stored as differences from their parent in the forest and then as differences along time.
@@ -445,6 +460,13 @@ The record of the sweep is kept with the paper (\code{basis\_sweep.csv}), and \c
 Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
 We did not time the decoding of the new member on its own.
 
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{generated/winner_map.pdf}
+\caption{The member chosen by the five-member mesh selector for every field and tolerance: the twelve development fields (top two groups) and the nineteen held-out fields. The linear base takes the animated characters almost everywhere; on cloth the choice still changes with the field and with the tolerance.}
+\label{fig:winner-map}
+\end{figure}
+
 \paragraph{The held-out run.}
 Table~6 of the main paper repeats the sweep on nineteen fields selected by a recipe that was written down and hashed before any vertex coordinate of those fields was decoded (\code{paper/data/basis\_holdout\_plan.json}).
 The recipe reuses the header inventory and the size limits of the development selection (60 to 240 frames, at most $8{,}192$ vertices and $1{,}048{,}576$ vertex-frames).
@@ -452,6 +474,7 @@ It excludes the six development fields and the four fields of the earlier shared
 The only eligible animals are the three rigs already used, so their first unused animations form a separate group, reported as new motions of known rigs.
 Fields were prepared exactly as the development fields (the reader reproduces one of them byte for byte), the code was the committed revision that produced Table~5, and the script checks before and after the run that the source tree is unchanged.
 All $304$ archives passed the audit; the nineteen fields hold $11.1$ million positions.
+\Cref{fig:winner-map} shows the chosen member for every field and tolerance of both runs.
 \code{make\_assets.py} verifies that the held-out names are disjoint from every field used before.
 
 \section{Learned Components}
