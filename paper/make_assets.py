@@ -14,6 +14,11 @@ published members and again with the integer linear base as a fifth, per field
 and tolerance. It is not part of the published study; the script checks its
 four-member sizes against the study's selector points.
 
+``paper/data/basis_holdout.csv`` is the same comparison on nineteen further
+DeformingThings4D fields (``heldout-v1``) that were selected by the recipe in
+``basis_holdout_plan.json`` from names and headers, before their geometry was
+read, and run with the member's settings unchanged.
+
     python paper/make_assets.py
 """
 
@@ -22,6 +27,7 @@ from __future__ import annotations
 import ast
 import csv
 import hashlib
+import json
 from pathlib import Path
 
 import matplotlib
@@ -36,6 +42,11 @@ TIMING = Path(__file__).resolve().parent / 'data' / 'timing_points.csv'
 TIMING_SHA256 = '80e1c75f7dd22a1dbe8b92d1786d13160f576bc6335698c5df01eb3216f58758'
 BASIS = Path(__file__).resolve().parent / 'data' / 'basis_sweep.csv'
 BASIS_SHA256 = '6bee13d24d6a102ab959ce9572d455dab97da3a3aa904bbd21b3dcb690d199c5'
+HOLDOUT = Path(__file__).resolve().parent / 'data' / 'basis_holdout.csv'
+HOLDOUT_SHA256 = '55ccb6c0c652e566e84f149f95782a35a34ce99c3b0358e37f39fcf724aacb59'
+HOLDOUT_PLAN = Path(__file__).resolve().parent / 'data' / 'basis_holdout_plan.json'
+HOLDOUT_PLAN_SHA256 = 'c34d405784cdd9f641fe218d4593e97768ee531d98b16b2c20987e895fecf410'
+HOLDOUT_GROUPS = ('dt4d-new-subject', 'dt4d-known-rig-new-motion')
 OUT = Path(__file__).resolve().parent / 'generated'
 MEMBER = {
     'MDZ': 'MDZ',
@@ -388,6 +399,26 @@ def load_basis(rows):
     return sweep
 
 
+def load_holdout(sweep):
+    """The same comparison on fields frozen before their geometry was read."""
+    assert hashlib.sha256(HOLDOUT.read_bytes()).hexdigest() == HOLDOUT_SHA256
+    assert hashlib.sha256(HOLDOUT_PLAN.read_bytes()).hexdigest() == HOLDOUT_PLAN_SHA256
+    plan = json.loads(HOLDOUT_PLAN.read_text())
+    with HOLDOUT.open(newline='') as handle:
+        held = list(csv.DictReader(handle))
+    for row in held:
+        for key in ('positions', 'bytes'):
+            row[key] = int(row[key])
+        for key in ('seconds', 'worst_over_epsilon', 'rms_over_d0'):
+            row[key] = float(row[key])
+        assert row['worst_over_epsilon'] <= 1
+    names = {r['sample_id'] for r in held}
+    assert names == {r['id'] for r in plan['selected']} and len(held) == len(names) * 16
+    assert not names & {r['sample_id'] for r in sweep} and not names & set(plan['excluded_ids'])
+    assert [float(r) for r in sorted({r['ratio'] for r in held}, key=float)] == plan['ratios']
+    return held
+
+
 def basis_points(sweep, dataset, members):
     """Dataset totals per tolerance, tightest first."""
     points = []
@@ -447,12 +478,11 @@ def basis_figure(sweep):
     plt.close(fig)
 
 
-def basis_table(sweep):
-    """Rate with four and five members at each tolerance, both mesh datasets."""
+def basis_table(sweep, datasets, name):
+    """Rate with four and five members at each tolerance, two groups of fields."""
     lines = []
     both = [
-        list(zip(basis_points(sweep, d, 'four'), basis_points(sweep, d, 'five')))
-        for d, _ in DATASETS[1:]
+        list(zip(basis_points(sweep, d, 'four'), basis_points(sweep, d, 'five'))) for d in datasets
     ]
     for pairs in zip(*both):
         cells = ['$%g$' % (float(pairs[0][0]['ratio']) * 1e4)]
@@ -465,7 +495,7 @@ def basis_table(sweep):
                 '%d' % five['wins'],
             ]
         lines.append(' & '.join(cells) + r' \\')
-    (OUT / 'table_basis.tex').write_text('\n'.join(lines) + '\n')
+    (OUT / name).write_text('\n'.join(lines) + '\n')
 
 
 def basis_field_table(sweep):
@@ -510,7 +540,8 @@ def main():
     video_table(rows)
     sweep = load_basis(rows)
     basis_figure(sweep)
-    basis_table(sweep)
+    basis_table(sweep, ('cloth', 'dt4d'), 'table_basis.tex')
+    basis_table(load_holdout(sweep), HOLDOUT_GROUPS, 'table_basis_holdout.tex')
     basis_field_table(sweep)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 

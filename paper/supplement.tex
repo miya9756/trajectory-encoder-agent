@@ -437,13 +437,22 @@ Rank and precisions were chosen on the twelve mesh fields at the middle toleranc
 Relative to the four-member selector, DeformingThings4D came to $0.91$, $0.68$, $0.56$ and $0.66$ of its size at ranks 16, 32, 64 and 128 with a coefficient step of $\epsilon$, and to $0.78$ and $0.71$ at rank 64 with steps of $\epsilon/4$ and $4\epsilon$.
 On cloth every one of these settings was larger than the selector at this tolerance ($1.08$ to $1.43$), which is why the base is a candidate and not a default.
 The integer version at rank 64 improves on the pilot's $0.56$ and reaches $0.46$ (\cref{tab:basis-fields}).
-These fields are therefore development data for this member, and we have not run it on others.
+These fields are therefore development data for this member.
 
 \paragraph{The sweep.}
 Table~5 and Figure~4 of the main paper come from \code{benchmarks/basis\_sweep.py}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
 The record of the sweep is kept with the paper (\code{basis\_sweep.csv}), and \code{make\_assets.py} checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
 Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
 We did not time the decoding of the new member on its own.
+
+\paragraph{The held-out run.}
+Table~6 of the main paper repeats the sweep on nineteen fields selected by a recipe that was written down and hashed before any vertex coordinate of those fields was decoded (\code{paper/data/basis\_holdout\_plan.json}).
+The recipe reuses the header inventory and the size limits of the development selection (60 to 240 frames, at most $8{,}192$ vertices and $1{,}048{,}576$ vertex-frames).
+It excludes the six development fields and the four fields of the earlier shared-breakpoint experiment, together with all animations of their seven humanoid characters, and takes the lexicographically first eligible animation of each of the sixteen remaining characters.
+The only eligible animals are the three rigs already used, so their first unused animations form a separate group, reported as new motions of known rigs.
+Fields were prepared exactly as the development fields (the reader reproduces one of them byte for byte), the code was the committed revision that produced Table~5, and the script checks before and after the run that the source tree is unchanged.
+All $304$ archives passed the audit; the nineteen fields hold $11.1$ million positions.
+\code{make\_assets.py} verifies that the held-out names are disjoint from every field used before.
 
 \section{Learned Components}
 \label{sup:learned}

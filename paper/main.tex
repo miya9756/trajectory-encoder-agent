@@ -23,7 +23,7 @@ one record type for every input, one table of candidates, one adapter, one searc
 On thirteen fields from three datasets, the selector changes its choice with the data and the tolerance: across 169 selections, six different encoders win at least five times each.
 At a tolerance of $0.05\%$ of the object size it stores positions in $4.7$ to $7.5$ bits per point per frame, and it is never larger than any fixed encoder we tested at any strict tolerance.
 We also measure three refinements of individual encoders (optimal breakpoints, shared breakpoints, lossy video coding) and two learned components (a network as the base, a network that enhances the decoded result) and find that none pays off under a hard error bound.
-Adding one more candidate to the list does: a rank-64 linear base stored as integers, with its residual left to an existing encoder, halves the archives of the animated characters at the same tolerance, from $7.5$ to $3.4$ bits.
+Adding one more candidate to the list does: a rank-64 linear base stored as integers, with its residual left to an existing encoder, halves the archives of the animated characters at the same tolerance, from $7.5$ to $3.4$ bits, and does the same on sixteen characters it had never been run on.
 \end{abstract}
 
 \keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
@@ -618,9 +618,31 @@ The four earlier members stay on the list and still win on four of six cloth fie
 The time is real: with five members the selection took $31$\,s instead of $22$\,s on cloth and $24$\,s instead of $17$\,s on DeformingThings4D at the middle tolerance.
 Adding the member took one new module of about $200$ lines, some sixty changed lines in the composition code and one profile name in an existing archive format; the loop, the audit and the decoder registry did not change.
 
+\paragraph{Held-out check.}
+\begin{table}
+\caption{The comparison of \cref{tab:basis} on nineteen DeformingThings4D fields that were not used in development: sixteen new characters, and three new motions of the animal rigs of \cref{tab:data}. Columns as in \cref{tab:basis}; ``base'' counts fields of 16 and of 3.}
+\label{tab:holdout}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & four & five & rel. & base & four & five & rel. & base\\
+\midrule
+\tableinput{generated/table_basis_holdout}
+\bottomrule
+\end{tabular}
+\end{table}
+The rank and the two precisions were chosen on the twelve fields of \cref{tab:basis}, so that table is a result on development data.
+We therefore froze the code and the settings and ran the same comparison on nineteen further DeformingThings4D fields, chosen by a written rule from file names and headers before any of their geometry was read: the first eligible animation of each of the sixteen humanoid characters that no earlier experiment of ours had touched, and the first unused animation of each of the three animal rigs.
+\Cref{tab:holdout} gives the result.
+On the sixteen new characters the base is chosen on every field at every tolerance, and the archives are between $43\%$ and $51\%$ of their four-member size; at the middle tolerance $8.49$ bits per position become $4.06$, with single fields between $34\%$ and $65\%$.
+The new motions of known rigs behave alike ($48\%$ to $55\%$) except at the loosest tolerance.
+The result on development data ($46\%$ of the four-member size at the middle tolerance) was not an artifact of choosing the settings there.
+
 \paragraph{Status.}
 The member is switched off by default and is not part of the study above, whose $201$ points use the four earlier members.
-The rank and the two precisions were chosen on these twelve fields, so \cref{tab:basis} is a result on development data (\cref{sec:limits}).
 The four-member columns reproduce the study's selector: byte for byte on DeformingThings4D, and within $0.05\%$ on cloth, where two fields received a tolerance that differs from the study's in the last binary digit.
 
 \subsection{Cost}
@@ -650,9 +672,10 @@ This is also how changes to the system are accepted: a change to the implementat
 \paragraph{The data were known during development.}
 All thirteen fields were used while the system was built.
 The results show that the system works on them, and that the best encoder varies; they are not an estimate of performance on unseen data.
-The only held-out evidence is the four DeformingThings4D subjects of \cref{sec:negative}, where the selector was $4.9\%$ smaller than plain MDZ.
-This applies most strongly to the linear base of \cref{sec:basis}: the idea, its rank and its precisions were all found on the twelve mesh fields it is reported on, and it has not been run on any other field.
-Its gain on DeformingThings4D rests on a property of skinned animation and should not be expected of meshes in general, as the cloth columns of \cref{tab:basis} show.
+For the four-member selector the only held-out evidence is the four DeformingThings4D subjects of \cref{sec:negative}, where it was $4.9\%$ smaller than plain MDZ.
+The linear base of \cref{sec:basis} is the exception: its idea, rank and precisions were found on the twelve mesh fields, and it was then run unchanged on nineteen held-out DeformingThings4D fields (\cref{tab:holdout}).
+That test covers one dataset.
+The gain rests on a property of skinned animation and should not be expected of meshes in general, as the cloth columns of \cref{tab:basis} show; we have no held-out cloth.
 
 \paragraph{Best on the list, not best possible.}
 The search is finite.
