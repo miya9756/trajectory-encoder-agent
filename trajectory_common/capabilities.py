@@ -54,6 +54,7 @@ PUBLIC_TRAJECTORY_METHODS = (
     'rigid-groups',
     'auto-spatiotemporal',
     'auto-grouped',
+    'tile-mixed',
 )
 LIBRARY_ONLY_METHODS = ('dp-mixed-lp', 'spatial-anchors-blend')
 
@@ -276,6 +277,24 @@ def _native_info(method):
                 }
             ),
         )
+    if method == 'tile-mixed':
+        return (
+            'shared-motion',
+            'trajectory_codec.native.tile_mixed',
+            {
+                'block_size': {'default': 128, 'maximum': 256},
+                'families': {
+                    'default': [
+                        'affine-field',
+                        'control-field',
+                        'spatial-basis',
+                        'spatial-anchors',
+                        'rigid-groups',
+                    ],
+                    'note': 'Each family codes the packet; the smallest tile wins tile by tile',
+                },
+            },
+        )
     if method == 'dp-mixed-lp':
         return (
             'temporal-polynomial',
@@ -297,7 +316,7 @@ def _native_info(method):
 
 def _native_card(method):
     family, backend, options = _native_info(method)
-    experimental = method in LIBRARY_ONLY_METHODS or method == 'control-field'
+    experimental = method in LIBRARY_ONLY_METHODS or method in ('control-field', 'tile-mixed')
     optional = ['zfpy'] if method.startswith('zfp') else []
     card = dict(
         id='trajectory/' + method,

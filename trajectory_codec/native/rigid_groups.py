@@ -709,6 +709,13 @@ def encode(
     )
 
 
+def _decode_block(arrays, details, times, valid, threads, max_work_bytes):
+    predictor = _model_predict(arrays, details, times, valid, max_work_bytes)
+    return stages.restore(arrays, predictor, times, valid, threads=threads, budget=max_work_bytes)[
+        0
+    ]
+
+
 def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20):
     if details.get('method') not in METHODS:
         raise ValueError('Unknown rigid group stream')
@@ -748,8 +755,7 @@ def decode(arrays, details, times, valid, *, threads=1, max_work_bytes=256 << 20
     def tile(a, d, ids, mask):
         if d.get('shape') != [len(ids), shape[1], shape[2]]:
             raise ValueError('Rigid group tile dimensions differ')
-        predictor = _model_predict(a, d, times, mask, max_work_bytes)
-        return stages.restore(a, predictor, times, mask, threads=threads, budget=max_work_bytes)[0]
+        return _decode_block(a, d, times, mask, threads, max_work_bytes)
 
     with threadpool_limits(limits=1):
         return stages.decode_tiles(arrays, details, valid, tile, max_work_bytes)

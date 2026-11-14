@@ -37,6 +37,7 @@ METHODS = (
     + SPATIOTEMPORAL
     + GROUPED
     + ('auto-spatiotemporal', 'auto-grouped')
+    + ('tile-mixed',)
 )
 
 
@@ -80,6 +81,7 @@ NATIVE_METHODS = {
     'control-field': NativeMethod('native.control_field', **_BUDGETED),
     'grouped-sparse': NativeMethod('native.grouped_sparse', storage_layouts=True, **_BUDGETED),
     'rigid-groups': NativeMethod('native.rigid_groups', **_BUDGETED),
+    'tile-mixed': NativeMethod('native.tile_mixed', **_BUDGETED),
     'coverage-subset': NativeMethod('coverage', encode_work=False, decode_budget=True),
 }
 assert set(SPATIOTEMPORAL + GROUPED) <= set(NATIVE_METHODS)
@@ -121,9 +123,9 @@ def workspace_bound(shape, method):
     n = M * T * D
     # Dense models, source conversion, packing copies, decode and audit temporaries.
     base = n * 128 + M * T * 32 + T * 16 + (8 << 20)
-    if method in GROUPED or method in ('auto-grouped', 'coverage-subset'):
+    if method in GROUPED or method in ('auto-grouped', 'coverage-subset', 'tile-mixed'):
         base += n * 256 + M * T * 32 + ((M + 127) // 128) * 32768
-    if method == 'control-field':
+    if method in ('control-field', 'tile-mixed'):
         base += n * 128 + T * (1 << D) ** 2 * 32 + ((M + 127) // 128) * 32768
     if method == 'dct':
         base += min(T, 256) ** 2 * 16
