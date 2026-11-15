@@ -31,31 +31,18 @@ def row_permutation(value, rows, error):
 def mesh_identity(arrays, vertices, *, label='Reference', strict_metadata=False, max_faces=16384):
     """Decode lossless topology and check the exact clock after outer preflight."""
     import numpy as np
-    from trajectory_codec import container
+    from trajectory_codec.mesh import topology_packet
 
-    topology = arrays['topology'].tobytes()
-    info, descriptors = container.layout(topology, max_arrays=8, max_rank=3)[:2]
-    metadata = info['metadata']
-    valid = (
-        (metadata == dict(schema=1, vertices=vertices))
-        if strict_metadata
-        else (
-            isinstance(metadata, dict)
-            and metadata.get('schema') == 1
-            and metadata.get('vertices') == vertices
+    try:
+        # Legacy and compact packets both restore the exact original list.
+        faces = topology_packet.unpack(
+            arrays['topology'].tobytes(),
+            vertices,
+            max_faces=max_faces,
+            strict_metadata=strict_metadata,
         )
-    )
-    if not valid or set(descriptors) != {'triangles'}:
-        raise ValueError('Malformed exact ' + label + ' mesh topology')
-    shape, dtype, length = descriptors['triangles']
-    if (
-        len(shape) != 2
-        or shape[1] != 3
-        or not 1 <= shape[0] <= max_faces
-        or dtype != np.dtype('<u4')
-    ):
-        raise ValueError('Malformed exact ' + label + ' triangle identity')
-    faces = container.unpack(topology, max_bytes=length)[0]['triangles']
+    except ValueError as error:
+        raise ValueError('Malformed exact ' + label + ' mesh topology') from error
     if (
         faces.max() >= vertices
         or np.any(faces[:, 0] == faces[:, 1])

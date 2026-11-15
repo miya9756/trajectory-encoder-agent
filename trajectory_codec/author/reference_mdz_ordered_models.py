@@ -1,9 +1,14 @@
-"""Fixed Morton ordering + our lattice predictor + the authored MDZ engine.
+"""Fixed Morton ordering + one of our predictors + the authored MDZ engine.
 
 MDZ prediction/quantization/entropy coding are the unchanged author algorithms
-(Zhao et al., ICDE 2022). Morton ordering and the fitted lattice composition
-are our existing field wrappers, not contributions attributed to MDZ. The
-complete packet transmits one permutation and the complete lattice/MDZ packet.
+(Zhao et al., ICDE 2022). Morton ordering and the fitted predictor (the lattice,
+or an exact integer base of ``reference_mdz_models``) are our existing field
+wrappers, not contributions attributed to MDZ. The complete packet transmits
+one permutation and the complete predictor/MDZ packet of the reordered mesh.
+
+A profile is ``morton-`` followed by the predictor's profile. ``morton-lattice``
+is the original member and its bytes are unchanged; the integer bases were
+added so that every order can meet every base.
 """
 
 from __future__ import annotations
@@ -14,21 +19,21 @@ from trajectory_codec.author.reference_mdz_ordered import _permutation
 from trajectory_common.validation import hexadecimal as _hex
 
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
-PROFILES = ("morton-lattice",)
+PROFILES = ("morton-lattice",) + tuple("morton-" + name for name in model.INTEGER_PROFILES)
 DEFAULT_WORK_BYTES = model.DEFAULT_WORK_BYTES
 MAX_ARCHIVE_BYTES = model.MAX_ARCHIVE_BYTES + (1 << 20)
 KIND = "mdz-ordered-shared-model-reference"
 
 
-def _metadata(shape, epsilon, digest):
+def _metadata(shape, epsilon, digest, profile="morton-lattice"):
     return dict(
         schema=1,
         kind=KIND,
         shape=list(shape),
         dtype="<f4",
-        profile="morton-lattice",
+        profile=profile,
         ordering_mode="morton",
-        inner_profile="lattice",
+        inner_profile=profile[len("morton-") :],
         residual_profile="adp-full",
         full_coverage=True,
         external_decoder_required=True,
@@ -72,7 +77,8 @@ def _unpack(blob, max_work_bytes, source_live_bytes=0):
         or not math.isfinite(epsilon)
         or epsilon <= 0
         or not _hex(digest)
-        or m != _metadata(shape, epsilon, digest)
+        or m.get("profile") not in PROFILES
+        or m != _metadata(shape, epsilon, digest, m["profile"])
     ):
         raise ValueError("Unsupported Morton/lattice method/quality identity")
     if set(descriptors) != {"permutation", "inner"} or descriptors["permutation"] != (
@@ -94,7 +100,7 @@ def _unpack(blob, max_work_bytes, source_live_bytes=0):
     im, _, _, _ = model._unpack(inner, nested)
     if (
         im["shape"] != list(shape)
-        or im["profile"] != "lattice"
+        or im["profile"] != m["inner_profile"]
         or im["epsilon"] != epsilon
         or im["author_commit"] != AUTHOR_COMMIT
         or im["binary_sha256"] != digest
@@ -167,8 +173,9 @@ def _encode_payload(
     context = _context or EncodingWork((0, 0, 0), 0, max_work_bytes)
     context.increment("payload_builds")
     clock, faces, own = mdz._inputs(X, times, triangles, epsilon, max_work_bytes)
-    if profile != PROFILES[0] or author_commit != AUTHOR_COMMIT:
+    if profile not in PROFILES or author_commit != AUTHOR_COMMIT:
         raise ValueError("Expected fixed morton-lattice profile and pinned MDZ author commit")
+    inner_profile = profile[len("morton-") :]
     if type(model_storage) is not str or model_storage not in ("legacy", "auto-bitplanes"):
         raise ValueError("Unknown lossless shared-model storage policy")
     binary, digest = mdz._binary(binary)
@@ -201,7 +208,7 @@ def _encode_payload(
             ordered_faces,
             float(epsilon),
             binary=binary,
-            profile="lattice",
+            profile=inner_profile,
             author_commit=author_commit,
             max_work_bytes=nested,
             wall_seconds=min(wall, cpu),
@@ -212,7 +219,7 @@ def _encode_payload(
     except DominatedPayload as stopped:
         raise stopped.prepend(order.nbytes, 'joint permutation') from None
     budget.remaining()
-    metadata = _metadata(X.shape, float(epsilon), digest)
+    metadata = _metadata(X.shape, float(epsilon), digest, profile)
     blob = container.pack(
         dict(permutation=order, inner=np.frombuffer(inner, np.uint8)), metadata, compression="none"
     )
@@ -220,9 +227,9 @@ def _encode_payload(
         raise MemoryError("Complete Morton/lattice archive exceeds its cap")
     encode_seconds = time.monotonic() - started
     metrics = dict(
-        method="Our Morton + lattice composition with authored MDZ residual engine",
+        method="Our Morton + %s composition with authored MDZ residual engine" % inner_profile,
         profile=profile,
-        layout="morton+shared-lattice+planes-tn",
+        layout="morton+shared-%s+planes-tn" % inner_profile,
         author_commit=author_commit,
         binary_sha256=digest,
         complete_bytes=len(blob),
@@ -253,7 +260,7 @@ def _encode_payload(
         inner_metrics=inner_metrics,
         options=dict(
             ordering_mode="morton",
-            inner_profile="lattice",
+            inner_profile=inner_profile,
             residual_profile="adp-full",
             model_storage_requested=model_storage,
             model_byte_layout=inner_metrics.get("model_storage", "legacy"),
@@ -278,6 +285,7 @@ def encode_candidate(
     wall_seconds=88,
     model_storage="legacy",
     normal_diagnostics=True,
+    topology_storage='legacy',
     _context=None,
 ):
     """Accept only after a complete fresh decode in the original vertex domain."""
@@ -287,7 +295,7 @@ def encode_candidate(
     boolean(normal_diagnostics, 'normal_diagnostics')
     budget = mdz._Budget(wall_seconds)
     work = model._work(max_work_bytes)
-    context = _context or EncodingWork((0, 0, 0), 0, work)
+    context = _context or EncodingWork((0, 0, 0), 0, work, topology_storage=topology_storage)
 
     def payload(clock, faces, payload_work):
         return _encode_payload(

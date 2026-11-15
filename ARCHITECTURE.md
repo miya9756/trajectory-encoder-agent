@@ -88,7 +88,7 @@ sequences (`trajectory_codec/mesh/mesh_sequence.py`) and the local player.
 | --- | --- | --- |
 | top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets and the one header parser: `frame`, `parse`, `describe`, `layout`), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
 | `native/` | Predictive, temporal polynomial, transform, spatial and grouped backends, plus their shared kernels | `encode(X, times, valid, epsilon, method=..., **options) -> (arrays, details)`, `decode(arrays, details, times, valid) -> positions`; called only through `api` |
-| `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
+| `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, the triangle packet (`topology_packet`: legacy or compact, always exact and in order), mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
 | `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
 

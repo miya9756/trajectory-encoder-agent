@@ -577,16 +577,23 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
         )
     _CARDS[card['id']] = card
 
+_INTEGER_BASES = (
+    ['basis16', 'basis32', 'basis64']
+    + ['rig16', 'rig32', 'rig64', 'rig128']
+    + ['rig16-basis64', 'rig32-basis64', 'rig64-basis64', 'rig128-basis64']
+)
 for suffix, variants, role in (
     (
         'mdz-models',
-        ['translation', 'affine', 'lattice', 'lowrank4', 'basis16', 'basis32', 'basis64']
-        + ['rig16', 'rig32', 'rig64', 'rig128']
-        + ['rig16-basis64', 'rig32-basis64', 'rig64-basis64', 'rig128-basis64'],
+        ['translation', 'affine', 'lattice', 'lowrank4'] + _INTEGER_BASES,
         'first-party predictors with authored MDZ residual coding',
     ),
     ('mdz-ordered', ['morton', 'motion'], 'first-party ordering around authored MDZ'),
-    ('mdz-ordered-models', ['morton-lattice'], 'first-party ordered predictor around authored MDZ'),
+    (
+        'mdz-ordered-models',
+        ['morton-lattice'] + ['morton-' + name for name in _INTEGER_BASES],
+        'first-party ordered predictor around authored MDZ',
+    ),
     (
         'mdz-portfolio',
         [],
@@ -626,6 +633,7 @@ for suffix, variants, role in (
                 'rig_profile',
                 'native_witness',
                 'model_storage',
+                'topology_storage',
                 'max_work_bytes',
                 'wall_seconds',
                 'normal_diagnostics',
@@ -636,7 +644,13 @@ for suffix, variants, role in (
         if suffix == 'mdz-portfolio'
         else dict(
             required=['binary', 'profile'],
-            optional=['author_commit', 'max_work_bytes', 'wall_seconds', 'normal_diagnostics']
+            optional=[
+                'author_commit',
+                'max_work_bytes',
+                'wall_seconds',
+                'normal_diagnostics',
+                'topology_storage',
+            ]
             + (['model_storage'] if suffix in ('mdz-models', 'mdz-ordered-models') else []),
         )
     )
@@ -646,6 +660,11 @@ for suffix, variants, role in (
             values=['legacy', 'auto-bitplanes'],
             note='Lossless shared-model packing; all decoded predictor coefficients are unchanged',
         )
+    card['options']['topology_storage'] = dict(
+        default='legacy',
+        values=['legacy', 'compact'],
+        note='compact keeps the triangle list exact, in its row and corner order, in the smallest of three packets (mesh/topology_packet.py); legacy reproduces the bytes of earlier archives',
+    )
     card['options']['normal_diagnostics'] = dict(
         default=True,
         type='bool',

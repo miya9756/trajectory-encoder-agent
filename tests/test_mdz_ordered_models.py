@@ -35,7 +35,8 @@ class OrderedModelMdzContracts(unittest.TestCase):
             )
 
     def test_fixed_composition_orders_original_field_then_fits_lattice_and_restores_ids(self):
-        self.assertEqual(ref.PROFILES, ("morton-lattice",))
+        self.assertEqual(ref.PROFILES[0], "morton-lattice")
+        self.assertEqual(ref.PROFILES[1:], tuple("morton-" + p for p in ref.model.INTEGER_PROFILES))
         engine = TransparentMdz()
         original_fit = ref.model._fit_model
         fitted = []
@@ -83,6 +84,31 @@ class OrderedModelMdzContracts(unittest.TestCase):
         self.assertEqual(
             len(engine.calls), 9
         )  # one complete source verification plus external decode
+
+    def test_every_integer_base_composes_with_the_order_and_names_its_inner_profile(self):
+        from tests.test_integer_basis import AnyBoundMdz
+
+        for profile in ("morton-basis16", "morton-rig16", "morton-rig16-basis64"):
+            with self.subTest(profile=profile):
+                with patch.object(ref.mdz, "_run", side_effect=AnyBoundMdz()):
+                    blob, metrics = ref.encode_candidate(
+                        self.x, self.times, self.faces, 0.005, binary=self.binary, profile=profile
+                    )
+                    decoded = ref.decode_archive(blob, binary=self.binary)
+                meta = container.packet_info(blob)["metadata"]
+                self.assertEqual((meta["profile"], meta["inner_profile"]), (profile, profile[7:]))
+                self.assertEqual(decoded.triangles.tobytes(), self.faces.tobytes())
+                everywhere = np.ones(self.x.shape[:2], bool)
+                self.assertTrue(api.audit(self.x, decoded.positions, everywhere, 0.005)["passed"])
+                # The wrapper and the inner archive must agree on the base.
+                arrays, _ = container.unpack(blob)
+                other = dict(meta, profile="morton-lattice", inner_profile="lattice")
+                with patch.object(ref.mdz, "_run") as run:
+                    with self.assertRaises(ValueError):
+                        ref.decode_archive(
+                            container.pack(arrays, other, compression="none"), binary=self.binary
+                        )
+                    run.assert_not_called()
 
     def test_actual_morton_orderer_and_source_free_decoder_do_not_refit_original(self):
         engine = TransparentMdz()

@@ -278,6 +278,38 @@ class IntegerRigWithMdz(unittest.TestCase):
         with self.assertRaises(ValueError):
             run(rig_profile='rig7')
 
+    def test_triangle_storage_reaches_every_member_and_triangles_come_back_exactly(self):
+        from trajectory_codec.mesh import topology_packet
+
+        def run(**options):
+            with mock.patch.object(ref.mdz, '_run', side_effect=AnyBoundMdz()), mock.patch.object(
+                topology_packet, 'pack', wraps=topology_packet.pack
+            ) as pack:
+                blob, decision = pipeline.encode_candidate(
+                    self.x,
+                    self.clock,
+                    self.faces,
+                    EPSILON,
+                    binary=self.binary,
+                    basis_profile='basis16',
+                    **options,
+                )
+                decoded = pipeline.decode_archive(blob, binary=self.binary)
+            self.assertEqual(decoded.triangles.dtype, self.faces.dtype)
+            self.assertEqual(decoded.triangles.tobytes(), self.faces.tobytes())
+            return blob, {call.kwargs['storage'] for call in pack.call_args_list}
+
+        default, used = run()
+        self.assertEqual(used, {'legacy'})
+        legacy, _ = run(topology_storage='legacy')
+        self.assertEqual(default, legacy)
+        compact, used = run(topology_storage='compact')
+        self.assertEqual(used, {'compact'})
+        # Ten triangles are too few to gain; the compact packet is never larger.
+        self.assertLessEqual(len(compact), len(legacy))
+        with self.assertRaises(ValueError):
+            run(topology_storage='smallest')
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -398,6 +398,7 @@ def encode_candidate(
     wall_seconds=88,
     model_storage="legacy",
     normal_diagnostics=True,
+    topology_storage='legacy',
     _context=None,
 ):
     """Accept only after fresh complete reconstruction against original XYZ."""
@@ -407,7 +408,7 @@ def encode_candidate(
     boolean(normal_diagnostics, 'normal_diagnostics')
     budget = mdz._Budget(wall_seconds)
     work = _work(max_work_bytes)
-    context = _context or EncodingWork((0, 0, 0), 0, work)
+    context = _context or EncodingWork((0, 0, 0), 0, work, topology_storage=topology_storage)
 
     def payload(clock, faces, payload_work):
         return _encode_payload(

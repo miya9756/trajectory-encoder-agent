@@ -75,8 +75,20 @@ class EncodingWork:
     Source/normal counters count the actual audit function invocations.
     """
 
-    def __init__(self, shape, faces, max_work_bytes, *, reuse=False, ordering=False):
+    def __init__(
+        self,
+        shape,
+        faces,
+        max_work_bytes,
+        *,
+        reuse=False,
+        ordering=False,
+        topology_storage='legacy',
+    ):
         boolean(reuse, 'reuse_work')
+        if topology_storage not in ('legacy', 'compact'):
+            raise ValueError('Unknown triangle storage: ' + str(topology_storage))
+        self.topology_storage = topology_storage
         n, t, d = shape
         estimate = (n * t * d * 4 + faces * 12 + n * 8 if ordering else 0) + faces * 24 + (64 << 10)
         self.reserved_bytes = (
@@ -152,16 +164,14 @@ class EncodingWork:
         return True
 
     def topology(self, faces, vertices):
-        from trajectory_codec import container
+        from trajectory_codec.mesh import topology_packet
 
         key = (vertices, fingerprint(faces)) if self.enabled else None
         if key is not None and key in self.topology_entries:
             self.increment('topology_cache_hits')
             return self.topology_entries[key]
         self.increment('topology_executions')
-        packet = container.pack(
-            {'triangles': faces}, dict(schema=1, vertices=vertices), compression='zstd'
-        )
+        packet = topology_packet.pack(faces, vertices, storage=self.topology_storage)
         if self.enabled:
             # Two domains suffice: original and the one cached permutation.
             if len(self.topology_entries) >= 2:

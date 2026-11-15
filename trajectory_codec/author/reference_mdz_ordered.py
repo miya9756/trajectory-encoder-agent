@@ -249,6 +249,7 @@ def encode_candidate(
     max_work_bytes=DEFAULT_WORK_BYTES,
     wall_seconds=88,
     normal_diagnostics=True,
+    topology_storage='legacy',
     _context=None,
 ):
     """Return only a freshly decoded, original-order source-audited packet."""
@@ -258,7 +259,7 @@ def encode_candidate(
     boolean(normal_diagnostics, 'normal_diagnostics')
     budget = base._Budget(wall_seconds)
     work = base._work(max_work_bytes)
-    context = _context or EncodingWork((0, 0, 0), 0, work)
+    context = _context or EncodingWork((0, 0, 0), 0, work, topology_storage=topology_storage)
 
     def payload(clock, faces, payload_work):
         return _encode_payload(

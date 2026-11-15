@@ -100,6 +100,7 @@ def encode_candidate(
     rig_profile=None,
     native_witness=None,
     model_storage='auto-bitplanes',
+    topology_storage='legacy',
     max_work_bytes=256 << 20,
     wall_seconds=88,
     normal_diagnostics=True,
@@ -113,7 +114,10 @@ def encode_candidate(
     MDZ residual as one more member, and ``rig_profile`` a fitted integer rig
     (alone or under that linear base) with an MDZ residual as another; both are
     off by default, so existing callers measure exactly the members they
-    measured before. A previously produced native archive may compete after
+    measured before. ``topology_storage='compact'`` lets every member store the
+    triangle list in the smallest of three exact, order-preserving packets
+    (``mesh/topology_packet.py``); the default keeps the bytes of earlier runs.
+    A previously produced native archive may compete after
     a fresh full source audit. No extra portfolio wrapper is needed: each mode
     is identified in its existing header. Failures remain in the decision.
     Caller-owned source arrays and an optional caller-owned native witness are
@@ -159,6 +163,7 @@ def encode_candidate(
         work - source_reserve,
         reuse=reuse_work,
         ordering=ordering_profile is not None or combined_profile is not None,
+        topology_storage=topology_storage,
     )
     started = time.monotonic()
     best = None
