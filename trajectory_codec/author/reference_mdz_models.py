@@ -4,6 +4,8 @@ Translation/affine and lattice fitting reuse our native affine_field and
 control_field helpers. lowrank4 is our fixed randomized low-rank predictor.
 The basis profiles are rank-k linear bases stored as integers and rebuilt with
 exact integer arithmetic (integer_basis); their precision follows the tolerance.
+The rig profiles are fitted rigs stored the same way (integer_rig), alone or
+with the linear base fitted to what the rig leaves (layered_base).
 These are first-party hybrids, not algorithms attributed to the MDZ paper.
 The unchanged mdz_reference adapter supplies authored adaptive MDZ coding of
 float32 corrections. Exact seeds and lossless float64 models are serialized and
@@ -26,11 +28,12 @@ from trajectory_codec.native.motion_model import (
     predict as _predict,
     _compression,
 )
-from trajectory_codec.native import integer_basis
+from trajectory_codec.native import integer_basis, layered_base
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
-PROFILES = ("translation", "affine", "lattice", "lowrank4") + integer_basis.PROFILES
+INTEGER_PROFILES = integer_basis.PROFILES + layered_base.PROFILES
+PROFILES = ("translation", "affine", "lattice", "lowrank4") + INTEGER_PROFILES
 
 MAX_MODEL_BYTES = 2 << 20
 MAX_ARCHIVE_BYTES = mdz.MAX_STREAM_BYTES + (6 << 20)
@@ -44,12 +47,16 @@ def _decode_any(model, shape, profile, max_work_bytes):
     """Decode either model family; the second value feeds ``_predict_any``."""
     if profile in integer_basis.PROFILES:
         return integer_basis.decode_model(model, shape, profile, max_work_bytes)
+    if profile in layered_base.PROFILES:
+        return layered_base.decode_model(model, shape, profile, max_work_bytes)
     return _decode_model(model, shape, profile, max_work_bytes)
 
 
 def _predict_any(profile, arrays, features):
     if profile in integer_basis.PROFILES:
         return integer_basis.predict(arrays, features)
+    if profile in layered_base.PROFILES:
+        return layered_base.predict(arrays, features)
     return _predict(arrays, features)
 
 
@@ -247,10 +254,11 @@ def _encode_payload(
     # Preserve the historical two-argument fitting call for the default path.
     # Opt-in storage changes only reversible float-word layout; corrections
     # still come from the serialized-and-decoded numerical predictor.
-    integer = profile in integer_basis.PROFILES
+    integer = profile in INTEGER_PROFILES
     if integer:
         # Integer models have one storage; their precision follows epsilon.
-        model = integer_basis.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
+        fitter = layered_base if profile in layered_base.PROFILES else integer_basis
+        model = fitter.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
     elif model_storage == "legacy":
         model = _fit_model(X, profile)
     else:
@@ -272,7 +280,10 @@ def _encode_payload(
             ).astype(np.float32)
     if not np.all(np.isfinite(residual)):
         raise ValueError("Shared-model float32 correction is nonfinite")
-    basis_count = int(arrays["curves"].shape[0])
+    if profile in layered_base.PROFILES:
+        bone_count, basis_count = layered_base.counts(arrays)
+    else:
+        bone_count, basis_count = 0, int(arrays["curves"].shape[0])
     del predictor, arrays, features
     model_seconds = time.monotonic() - started
     # Original X and model bytes remain live while the unchanged reference
@@ -349,6 +360,7 @@ def _encode_payload(
             residual_epsilon=residual_epsilon,
             residual_fraction=RESIDUAL_FRACTION,
             basis_count=basis_count,
+            bone_count=bone_count,
             coefficient_storage="quantized-i4-zstd" if integer else "lossless-f64-zstd",
             seed_storage="per-frame-centre-f32-zstd" if integer else "lossless-f32-zstd",
             model_storage_requested=model_storage,
@@ -358,7 +370,11 @@ def _encode_payload(
         residual_audit_rms_error=None,
         residual_audit_status="deferred-to-complete-source-packet",
         inner_metrics=inner_metrics,
-        predictor_origin="Our integer principal-component base (integer_basis)"
+        predictor_origin=(
+            "Our integer rig (integer_rig, layered_base)"
+            if bone_count
+            else "Our integer principal-component base (integer_basis)"
+        )
         if integer
         else "Native affine_field/control_field least-squares helpers; our fixed randomized lowrank4 sketch",
         residual_engine="Pinned unchanged MDZ author core via the existing self-contained transport",

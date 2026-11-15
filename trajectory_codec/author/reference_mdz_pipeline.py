@@ -97,6 +97,7 @@ def encode_candidate(
     ordering_profile=None,
     combined_profile=None,
     basis_profile=None,
+    rig_profile=None,
     native_witness=None,
     model_storage='auto-bitplanes',
     max_work_bytes=256 << 20,
@@ -109,8 +110,10 @@ def encode_candidate(
 
     Direct MDZ always competes. Optional model/ordering profiles should be frozen
     on calibration data. ``basis_profile`` adds an integer linear base with an
-    MDZ residual as one more member; it is off by default, so existing callers
-    measure exactly the members they measured before. A previously produced native archive may compete after
+    MDZ residual as one more member, and ``rig_profile`` a fitted integer rig
+    (alone or under that linear base) with an MDZ residual as another; both are
+    off by default, so existing callers measure exactly the members they
+    measured before. A previously produced native archive may compete after
     a fresh full source audit. No extra portfolio wrapper is needed: each mode
     is identified in its existing header. Failures remain in the decision.
     Caller-owned source arrays and an optional caller-owned native witness are
@@ -144,6 +147,7 @@ def encode_candidate(
         ("ordering", "trajectory_codec.author.reference_mdz_ordered", ordering_profile),
         ("combined", "trajectory_codec.author.reference_mdz_ordered_models", combined_profile),
         ("basis", "trajectory_codec.author.reference_mdz_models", basis_profile),
+        ("rig", "trajectory_codec.author.reference_mdz_models", rig_profile),
     ):
         if profile is not None:
             if profile not in importlib.import_module(module).PROFILES:
@@ -210,7 +214,9 @@ def encode_candidate(
     for label, module, profile in policies:
         attempts = []
         model_options = (
-            {'model_storage': model_storage} if label in ('model', 'combined', 'basis') else {}
+            {'model_storage': model_storage}
+            if label in ('model', 'combined', 'basis', 'rig')
+            else {}
         )
         while True:
             wall, cpu = budget.remaining()
