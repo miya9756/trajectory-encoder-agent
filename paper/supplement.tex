@@ -14,7 +14,7 @@
 
 \begin{abstract}
 This document gives the implementation details behind each part of the system described in the main paper:
-the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, the linear base and the learned pilots, and the complete result tables.
+the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the mesh selector grew from four to six members, the linear base and the learned pilots, and the complete result tables.
 File names refer to the accompanying code.
 \end{abstract}
 
@@ -159,13 +159,13 @@ Each block is an ordinary mesh archive produced by one named candidate or by the
 All blocks use the same absolute $\epsilon$.
 
 \paragraph{The nested MDZ selector.}
-\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and, when the caller names a profile for it, the linear base of \cref{sup:basis} as a fifth member tried last.
+\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} when the caller names a profile for them; the study driver names both.
 It differs from the generic loop in two ways.
 Members share work: the lattice fit and the Morton permutation are computed once and reused, under a bounded cache that is charged to the workspace.
 And a member can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the member's final size, and when that bound already exceeds the incumbent the member is marked \emph{dominated}.
 A dominated member has no size and no error on record and cannot win.
 The bound is valid only for the unwrapped size, so it is not used with the \code{compact} objective.
-This selector produced the mesh results in the paper; the 201 points of the study use its four original members.
+This selector produced the mesh results in the paper: the 201 points of the original study with its first four members, and the repetition described in \cref{sup:results} with all six.
 
 \section{Native Encoders}
 \label{sup:native}
@@ -395,10 +395,186 @@ A deadline inside Python cannot interrupt a native call that is already running,
 Pairwise geometry is computed in small tiles, never as a whole-field matrix.
 When a process is stopped, final resource totals may be unknown; they are then recorded as unknown, not estimated.
 
+\section{How the Mesh Selector Grew}
+\label{sup:growth}
+
+The mesh selector of the main paper has six members.
+The study began with four: plain MDZ and its compositions with a Morton order, a lattice model, and both.
+This section records how the other two were found, what was measured before each was added, and how each was tested on fields it had not been developed on.
+The tables here compare the selector at each stage with the one before it; the main paper reports only the final one.
+
+\subsection{A fifth member: the linear base}
+\label{sec:basis}
+
+\begin{table}
+\caption{The mesh selector with its four members and with the linear base as a fifth: bits per position, the size with five members relative to four, and the number of the six fields on which the base is chosen. The tolerance is $10^{4}\,\epsilon/D_0$. A separate measurement on the twelve mesh fields of the main paper.}
+\label{tab:basis}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{Cloth} & \multicolumn{4}{c}{DeformingThings4D}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & four & five & rel. & base & four & five & rel. & base\\
+\midrule
+\tableinput{generated/table_basis}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_basis.pdf}
+\caption{Rate against measured RMS error for the mesh selector with four members and with the linear base as a fifth, at the eight tolerances of \cref{tab:basis}. Each point sums six audited archives.}
+\label{fig:basis}
+\end{figure}
+
+Refining single encoders changed little (main paper, Section~6.5).
+The other way to improve a catalogue is to add to it.
+The learned pilots of \cref{sup:learned} had a by-product: among the bases we fitted for comparison, a plain linear one did what the networks did not.
+
+\paragraph{The candidate.}
+Subtract from every vertex the mean position of its frame, and approximate what remains by $64$ curves in time that all vertices share, with one coefficient per vertex and curve: the principal components of the field \cite{alexa2000pca}.
+Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no vertex by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$.
+The decoder multiplies them in integer arithmetic, so the base is the same on every machine to the last bit, which the residual rule of the main paper (Section~4.5) requires.
+MDZ then stores the residual to the decoded base under the tolerance.
+The base alone promises nothing; the bound comes from the residual, and the audit checks the sum.
+The composition competes as a fifth member of the mesh selector.
+
+\paragraph{Result.}
+\Cref{tab:basis,fig:basis} compare the selector with and without the new member.
+On DeformingThings4D the base is chosen on all six fields at every strict tolerance, and the archives shrink to between $41\%$ and $48\%$ of their size; at the middle tolerance from $7.46$ to $3.41$ bits per position ($2.36$ to $1.08$\,MB), with single fields between $32\%$ and $65\%$.
+On cloth it is never chosen at the two tightest tolerances, saves $2$ to $4\%$ at the next three, and $13$ to $30\%$ at loose ones.
+At the same tolerance the archives with the base also have a lower RMS error (\cref{fig:basis}), so the gain at equal RMS error is larger than \cref{tab:basis} shows.
+
+The difference between the datasets has a plain reason.
+The characters of DeformingThings4D are animated by a skeleton, so the motion of several thousand vertices is a combination of the motions of far fewer bones, and a moderate number of shared curves captures most of it.
+A simulated garment has no such structure: at a tight tolerance the residual of its base costs as much as the original, and the base only starts to pay when the tolerance is loose enough that $64$ curves explain most of what is left.
+
+\paragraph{What it shows.}
+This is the main paper's argument in one example.
+A different composition was worth a factor of two where it fits, against a few percent for every refinement in Section~6.5 of the main paper.
+And we did not have to decide where it fits.
+The four earlier members stay on the list and still win on four of six cloth fields at the middle tolerance; a member that is wrong for a field costs encoding time and nothing else.
+The time is real: with five members the selection took $31$\,s instead of $22$\,s on cloth and $24$\,s instead of $17$\,s on DeformingThings4D at the middle tolerance.
+Adding the member took one new module of about $200$ lines, some sixty changed lines in the composition code and one profile name in an existing archive format; the loop, the audit and the decoder registry did not change.
+
+\paragraph{Held-out check.}
+\begin{table}
+\caption{The comparison of \cref{tab:basis} on nineteen DeformingThings4D fields that were not used in development: sixteen new characters, and three new motions of the animal rigs of the main paper's Table~1. Columns as in \cref{tab:basis}; ``base'' counts fields of 16 and of 3.}
+\label{tab:holdout}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & four & five & rel. & base & four & five & rel. & base\\
+\midrule
+\tableinput{generated/table_basis_holdout}
+\bottomrule
+\end{tabular}
+\end{table}
+The rank and the two precisions were chosen on the twelve fields of \cref{tab:basis}, so that table is a result on development data.
+We therefore froze the code and the settings and ran the same comparison on nineteen further DeformingThings4D fields, chosen by a written rule from file names and headers before any of their geometry was read: the first eligible animation of each of the sixteen humanoid characters that no earlier experiment of ours had touched, and the first unused animation of each of the three animal rigs.
+\Cref{tab:holdout} gives the result.
+On the sixteen new characters the base is chosen on every field at every tolerance, and the archives are between $43\%$ and $51\%$ of their four-member size; at the middle tolerance $8.49$ bits per position become $4.06$, with single fields between $34\%$ and $65\%$.
+The new motions of known rigs behave alike ($48\%$ to $55\%$) except at the loosest tolerance.
+The result on development data ($46\%$ of the four-member size at the middle tolerance) was not an artifact of choosing the settings there.
+
+\paragraph{Status.}
+After this test the base became the fifth member of the mesh selector.
+The four-member columns reproduce the selector of the first study: byte for byte on DeformingThings4D, and within $0.05\%$ on cloth, where two fields received a tolerance that differs from the study's in the last binary digit.
+
+\subsection{A sixth member: a fitted rig}
+\label{sec:rig}
+
+\begin{table}
+\caption{The mesh selector with the linear base (``five'') and with a fitted rig of 64 bones as a sixth member: bits per position and the size with six members relative to five. AMA is 24 vertex ranges of ten captured sequences; DT4D (DeformingThings4D) and cloth are the fields of \cref{tab:basis}. The tolerance is $10^{4}\,\epsilon/D_0$. Development data.}
+\label{tab:rig}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{AMA} & \multicolumn{3}{c}{DT4D} & \multicolumn{3}{c}{Cloth}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Tol. & five & six & rel. & five & six & rel. & five & six & rel.\\
+\midrule
+\tableinput{generated/table_rig}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{The comparison of \cref{tab:rig} on the nineteen fields of \cref{tab:holdout}, on which no rig code had been run. ``rig'' counts the fields, of 16 and of 3, on which the rig member is chosen.}
+\label{tab:righoldout}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & five & six & rel. & rig & five & six & rel. & rig\\
+\midrule
+\tableinput{generated/table_rig_holdout}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The explanation we gave for the linear base suggests a second candidate.
+If the vertices of a character follow a few bones, the bones can be stored directly.
+
+\paragraph{The candidate.}
+We fit a rig to the field, as skinning decomposition does \cite{james2005skinning,le2012ssdr}: a number of rigid bones, and for every vertex up to four of them with weights that are positive and sum to one.
+The rest pose is the first frame.
+Bones are found by clustering vertices that move rigidly together; weights and bone motions are then improved in turn.
+Nothing about the result is assumed to be good, so the fit can stay simple.
+The rig is stored as integers: rest pose and translations in steps of half the tolerance, weights in 255ths, and each rotation as a quaternion with integer components that is not normalized.
+The decoder never evaluates a sine or a cosine.
+A rotation matrix multiplied by the squared length of its quaternion has integer entries, so rotating a rest position is an integer product, followed by one division and a fixed sequence of additions and multiplications in double precision.
+The base is therefore the same on every machine, as the residual rule requires.
+The linear base of \cref{sec:basis} is then fitted to what the decoded rig leaves, and MDZ stores the rest under the tolerance.
+This composition competes as a sixth member.
+
+\paragraph{Data.}
+Besides the twelve mesh fields we use real captures here: the ten sequences of Vlasic et al.\ \cite{vlasic2008ama}, people recorded by a camera array and tracked with a template mesh of about $10{,}000$ vertices over $150$ to $250$ frames.
+A sequence exceeds the selector's limit of $8{,}192$ vertices, so each is cut into two or three ranges of consecutive vertices, 24 fields with $20.0$ million positions in all, and each range is given its own rig.
+The data ship no skeleton or weights that we could use; every rig in this section is fitted.
+
+\paragraph{Result.}
+\Cref{tab:rig} gives the result for 64 bones.
+On the captures the member is chosen on 23 of the 24 fields at the middle tolerance and the archives shrink to $89\%$ of their five-member size, from $6.68$ to $5.94$ bits per position; the gain is largest, $82$ to $86\%$, at the next three tolerances, and vanishes at the tightest and the loosest.
+On DeformingThings4D the six-member archives are $84$ to $90\%$ of the five-member ones at the six stricter tolerances.
+The rig does not replace the linear base.
+In our pilot a rig alone under MDZ was larger than the linear base alone on these characters; the gain comes from the two in sequence.
+On cloth the member is chosen on at most two fields and changes the total by $3\%$ or less.
+A garment has no bones to find.
+
+The number of bones matters less than we expected.
+Choosing the best of 16, 32, 64 and 128 bones for each field, which costs four fits, gives $84\%$ instead of $89\%$ on the captures and $84\%$ instead of $85\%$ on DeformingThings4D at the middle tolerance.
+
+\paragraph{Held-out check.}
+The bone count, the precisions and the fitting schedule were chosen on the fields of \cref{tab:rig}.
+We then fixed the code and the plan and ran the comparison once on the nineteen fields of \cref{tab:holdout}.
+Those fields are not new to us, since the linear base was tested on them, but no rig had been fitted to any of them.
+\Cref{tab:righoldout} gives the result.
+On the sixteen new characters the rig member is chosen on every field at the three middle tolerances, and the archives are $81$ to $84\%$ of their five-member size there; at the middle tolerance $4.06$ bits per position become $3.43$, with single fields between $72\%$ and $96\%$.
+On the three new motions of known rigs they are $75$ to $77\%$ at the five stricter tolerances.
+All $760$ archives passed the audit, none failed or ran out of time, and the five-member sizes are those of \cref{tab:holdout} byte for byte.
+Taken with \cref{tab:holdout}, the two added members bring these sixteen characters from $8.49$ to $3.43$ bits per position.
+
+\paragraph{Cost and status.}
+Fitting is slow.
+In the held-out run a selection with the rig took a median of $37$\,s per field against $9$\,s without it, on one core that was not controlled as in the main study; with 128 bones single fields came within a second of the $88$\,s limit.
+After this test the rig with 64 bones became the sixth member.
+Under the conditions of the main study the fit is faster than in these runs; the main paper's cost section gives those times.
+It took two modules of about $580$ lines and some forty changed lines elsewhere; the loop, the audit and the decoder registry again did not change.
+A rig that is supplied with the data, rather than fitted, would cost no fitting time and could be stored the same way; we have not tested that case.
+
 \section{The Linear Base}
 \label{sup:basis}
 
-This section gives the details of the fifth mesh candidate of Section~6.6 of the main paper (\code{native/integer\_basis.py}, composed with MDZ in \code{author/reference\_mdz\_models.py}).
+This section gives the details of the fifth mesh candidate of \cref{sec:basis} (\code{native/integer\_basis.py}, composed with MDZ in \code{author/reference\_mdz\_models.py}).
 
 \paragraph{Fit.}
 The field is written as an $M\times 3T$ matrix in 64-bit floats.
@@ -455,7 +631,7 @@ The integer version at rank 64 improves on the pilot's $0.56$ and reaches $0.46$
 These fields are therefore development data for this member.
 
 \paragraph{The sweep.}
-Table~5 and Figure~4 of the main paper come from \code{benchmarks/basis\_sweep.py}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
+\Cref{tab:basis,fig:basis} come from \code{benchmarks/basis\_sweep.py}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
 The record of the sweep is kept with the paper (\code{basis\_sweep.csv}), and \code{make\_assets.py} checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
 Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
 We did not time the decoding of the new member on its own.
@@ -468,11 +644,11 @@ We did not time the decoding of the new member on its own.
 \end{figure}
 
 \paragraph{The held-out run.}
-Table~6 of the main paper repeats the sweep on nineteen fields selected by a recipe that was written down and hashed before any vertex coordinate of those fields was decoded (\code{paper/data/basis\_holdout\_plan.json}).
+\Cref{tab:holdout} repeats the sweep on nineteen fields selected by a recipe that was written down and hashed before any vertex coordinate of those fields was decoded (\code{paper/data/basis\_holdout\_plan.json}).
 The recipe reuses the header inventory and the size limits of the development selection (60 to 240 frames, at most $8{,}192$ vertices and $1{,}048{,}576$ vertex-frames).
 It excludes the six development fields and the four fields of the earlier shared-breakpoint experiment, together with all animations of their seven humanoid characters, and takes the lexicographically first eligible animation of each of the sixteen remaining characters.
 The only eligible animals are the three rigs already used, so their first unused animations form a separate group, reported as new motions of known rigs.
-Fields were prepared exactly as the development fields (the reader reproduces one of them byte for byte), the code was the committed revision that produced Table~5, and the script checks before and after the run that the source tree is unchanged.
+Fields were prepared exactly as the development fields (the reader reproduces one of them byte for byte), the code was the committed revision that produced \cref{tab:basis}, and the script checks before and after the run that the source tree is unchanged.
 All $304$ archives passed the audit; the nineteen fields hold $11.1$ million positions.
 \Cref{fig:winner-map} shows the chosen member for every field and tolerance of both runs.
 \code{make\_assets.py} verifies that the held-out names are disjoint from every field used before.
@@ -592,6 +768,14 @@ All sizes and errors are generated by the script \code{make\_assets.py} from the
 \code{benchmarks/rd\_study.py} declares every series (method, datasets, settings and required programs) in one table and runs each case through one worker, \code{rd\_worker.py}, in a fresh supervised process: encode with verification, then a cold decode in another process, then an independent audit (\code{field\_audit.py}) against the source.
 The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
 A dataset point is reported only when all of its fields passed.
+
+\paragraph{The repetition with six members.}
+The study ran when the mesh selector had four members.
+After the two bases were added (\cref{sup:growth}) we ran the driver's selector series again with all six, on all thirteen fields and thirteen tolerances ($169$ cases, all passed), and ran the two added compositions as fixed series at the five strict tolerances ($120$ cases, all passed).
+The main paper uses the repetition for the selector's mesh points and for those two rows, and the original study for everything else.
+\code{make\_assets.py} checks that the GrowFields selector is reproduced byte for byte, that the six-member total is not larger than the four-member one at any tolerance on either mesh dataset, and that it is not larger than either added composition run alone.
+The point files and the per-case winners are kept as \code{paper/data/selector6\_points.csv}, \code{selector6\_cases.csv} and \code{bases\_points.csv}.
+Both runs used the machine and the conditions of the timing rerun below.
 
 \paragraph{Earlier studies.}
 Three results quoted in the main paper come from earlier recorded studies with their own frozen source snapshots, and were not rerun for this paper:

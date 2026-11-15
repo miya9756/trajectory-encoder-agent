@@ -30,6 +30,17 @@ was written before any rig code touched them. The script checks that the
 selector without the rig reproduces the five-member sizes of the two files
 above byte for byte.
 
+The mesh selector of the published study had four members. The paper reports
+the current one, which has six. ``paper/data/selector6_points.csv`` and
+``selector6_cases.csv`` are the point file and the per-case winners of a rerun
+of the driver's selector series with the six members (``selector6-v1``), and
+``bases_points.csv`` is a run of the two added compositions as fixed series
+(``bases-v1``), both under the driver and limits of the study. The script
+replaces the selector's mesh points by the rerun, after checking that the
+GrowFields selector is unchanged byte for byte and that no six-member archive
+set is larger than the four-member one. All other series keep their published
+points.
+
     python paper/make_assets.py
 """
 
@@ -57,6 +68,13 @@ HOLDOUT = Path(__file__).resolve().parent / 'data' / 'basis_holdout.csv'
 HOLDOUT_SHA256 = '55ccb6c0c652e566e84f149f95782a35a34ce99c3b0358e37f39fcf724aacb59'
 HOLDOUT_PLAN = Path(__file__).resolve().parent / 'data' / 'basis_holdout_plan.json'
 HOLDOUT_PLAN_SHA256 = 'c34d405784cdd9f641fe218d4593e97768ee531d98b16b2c20987e895fecf410'
+SIX = Path(__file__).resolve().parent / 'data' / 'selector6_points.csv'
+SIX_SHA256 = 'e0f9fbbdeea78de7dbb90d6052b344b3f0082bc1981b3377469eee74fd187750'
+SIX_CASES = Path(__file__).resolve().parent / 'data' / 'selector6_cases.csv'
+SIX_CASES_SHA256 = '15eaead9bc30d288e6741a3eacc8e34a5555dec7ac6d3483c4b60c90c72c8965'
+BASES = Path(__file__).resolve().parent / 'data' / 'bases_points.csv'
+BASES_SHA256 = '861c5888f27754099786073dbf763973af2cd69360534f7c47a9861ebd57cb7d'
+COARSE = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
 RIG = Path(__file__).resolve().parent / 'data' / 'rig_sweep.csv'
 RIG_SHA256 = '09ec82d68ee22015e59e956cab65576e6cc4b44dff89354810087af1de04d19d'
 RIG_HOLDOUT = Path(__file__).resolve().parent / 'data' / 'rig_holdout.csv'
@@ -72,6 +90,7 @@ MEMBER = {
     'model': 'lattice',
     'combined': 'Morton + lattice',
     'basis': 'linear base',
+    'rig': 'rig + linear base',
 }
 FIELD = {
     'garment_anim_all__sim_00023': 'garment 23',
@@ -101,6 +120,8 @@ STYLE = {
     'mdz-morton': ('MDZ + Morton', '#66bd63', 's'),
     'mdz-lattice': ('MDZ + lattice', '#a6d96a', 'D'),
     'mdz-combined': ('MDZ + Morton + lattice', '#4d9221', 'P'),
+    'mdz-basis': ('MDZ + linear base', '#b2182b', 'h'),
+    'mdz-rig': ('MDZ + rig + linear base', '#67001f', 'H'),
     'native-temporal': ('Native temporal', '#2a9d8f', 'P'),
     'native-bitplanes': ('Native temporal, bit planes', '#2a9d8f', 'P'),
     'native-auto': ('Native automatic', '#8ab6b0', 'X'),
@@ -118,6 +139,8 @@ STYLE = {
 MAIN = ('selector', 'mdz', 'hrtc', 'sperr', 'pfpl', 'mixpiece', 'hevc8-gray')
 TABLE_ORDER = (
     'selector',
+    'mdz-rig',
+    'mdz-basis',
     'mdz-combined',
     'mdz-morton',
     'mdz-lattice',
@@ -155,6 +178,97 @@ def load():
                 row[key] = float(row[key])
             rows.append(row)
     return rows
+
+
+def load_rerun(path, digest, count):
+    """A point file written by the study driver, in the shape of ``load``."""
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+    with path.open(newline='') as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == count
+    for row in rows:
+        assert row['complete'] == 'True' and row['fields'] == row['passed_fields']
+        kind, value = row['setting'].split('-')
+        row['kind'] = kind
+        row['ceiling'] = STRICT[row['dataset']][int(value)] if kind == 'strict' else None
+        row['coarse'] = value if kind == 'coarse' else None
+        for key in ('complete_bytes', 'visible_samples'):
+            row[key] = int(row[key])
+        for key in (
+            'rate_bits_per_observed_XYZ',
+            'rms_percent_D0',
+            'max_error_percent_D0',
+            'verified_encode_seconds',
+            'sourcefree_decode_seconds',
+        ):
+            row[key] = float(row[key])
+    return rows
+
+
+def current(rows):
+    """The study with the mesh selector's points replaced by the six-member rerun."""
+    six = load_rerun(SIX, SIX_SHA256, 39)
+    bases = load_rerun(BASES, BASES_SHA256, 20)
+    assert {r['series'] for r in bases} == {'mdz-basis', 'mdz-rig'}
+    for row in six:
+        old = [
+            r
+            for r in series(rows, row['dataset'], 'selector')
+            if r['kind'] == row['kind']
+            and (
+                r['ceiling'] == row['ceiling']
+                if row['kind'] == 'strict'
+                else COARSE[ast.literal_eval(r['setting'])[1]] == row['coarse']
+            )
+        ]
+        assert len(old) == 1
+        if row['dataset'] == 'growfields':
+            assert old[0]['complete_bytes'] == row['complete_bytes']
+        else:
+            assert row['complete_bytes'] <= old[0]['complete_bytes']
+    kept = [r for r in rows if r['series'] != 'selector' or r['dataset'] == 'growfields']
+    added = [r for r in six if r['dataset'] != 'growfields'] + bases
+    # The selector holds both compositions, so it cannot be larger than either.
+    for row in bases:
+        mine = at(added, row['dataset'], 'selector', row['ceiling'])
+        assert mine['complete_bytes'] <= row['complete_bytes']
+    return kept + added, added
+
+
+def choices_table():
+    """Which candidate the selector chose, per dataset, strict and coarse."""
+    assert hashlib.sha256(SIX_CASES.read_bytes()).hexdigest() == SIX_CASES_SHA256
+    with SIX_CASES.open(newline='') as handle:
+        cases = list(csv.DictReader(handle))
+    assert len(cases) == 169
+    assert all(r['encode_status'] == 'pass' and r['decode_status'] == 'pass' for r in cases)
+    names = dict(MEMBER, **{'native-temporal': 'Native temporal', 'hrtc': 'HRTC'})
+    names.update(
+        MDZ='MDZ',
+        ordering='MDZ + Morton',
+        model='MDZ + lattice',
+        combined='MDZ + Morton + lattice',
+        basis='MDZ + linear base',
+        rig='MDZ + rig + linear base',
+    )
+    lines = []
+    for dataset, title in DATASETS:
+        part = [r for r in cases if r['dataset'] == dataset]
+        counts = {}
+        for row in part:
+            entry = counts.setdefault(row['selected'], [0, 0])
+            entry[not row['setting'].startswith('strict')] += 1
+        if lines:
+            lines.append(r'\midrule')
+        for index, (key, (strict, coarse)) in enumerate(
+            sorted(counts.items(), key=lambda item: -sum(item[1]))
+        ):
+            lines.append(
+                '%s & %s & %d & %d & %d \\\\'
+                % (title if index == 0 else '', names[key], strict, coarse, strict + coarse)
+            )
+    (OUT / 'table_choices.tex').write_text('\n'.join(lines) + '\n')
+    return cases
 
 
 def series(rows, dataset, name):
@@ -639,6 +753,25 @@ def rig_table(rows, datasets, name, wins):
     (OUT / name).write_text('\n'.join(lines) + '\n')
 
 
+def ablation_table(held, rig_held):
+    """Held-out fields with four, five and six members: bits per position."""
+    lines = []
+    columns = []
+    for dataset in HOLDOUT_GROUPS:
+        columns += [basis_points(held, dataset, 'four'), basis_points(held, dataset, 'five')]
+        columns.append(rig_points(rig_held, dataset, RIG_PROFILE))
+    for cells in zip(*columns):
+        assert len({float(c['ratio']) for c in cells}) == 1
+        assert cells[1]['bytes'] >= cells[2]['bytes'] and cells[4]['bytes'] >= cells[5]['bytes']
+        lines.append(
+            ' & '.join(
+                ['$%g$' % (float(cells[0]['ratio']) * 1e4)] + ['%.2f' % c['rate'] for c in cells]
+            )
+            + r' \\'
+        )
+    (OUT / 'table_ablation.tex').write_text('\n'.join(lines) + '\n')
+
+
 def basis_field_table(sweep):
     """Every mesh field at the middle tolerance: bytes, winner and time."""
     lines = []
@@ -670,8 +803,13 @@ def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
     assert len(rows) == 201, len(rows)
+    sweep = load_basis(rows)
+    timed = load_timing(rows)
+    rows, added = current(rows)
+    timed = [r for r in timed if r['series'] != 'selector' or r['dataset'] == 'growfields']
     main_figure(rows)
-    time_figure(load_timing(rows))
+    time_figure(timed + added)
+    choices_table()
     figure(rows, 'rms_percent_D0', 'RMS error (% of initial diagonal)', 'rd_rms_all')
     figure(rows, 'max_error_percent_D0', 'worst error (% of initial diagonal)', 'rd_max')
     middle_table(rows)
@@ -679,7 +817,6 @@ def main():
         full_table(rows, dataset)
     coarse_table(rows)
     video_table(rows)
-    sweep = load_basis(rows)
     basis_figure(sweep)
     basis_table(sweep, ('cloth', 'dt4d'), 'table_basis.tex')
     held = load_holdout(sweep)
@@ -692,6 +829,7 @@ def main():
     rig_held = load_rig(RIG_HOLDOUT, RIG_HOLDOUT_SHA256, held, 19, 0)
     assert {r['sample_id'] for r in rig_held} == {r['sample_id'] for r in held}
     rig_table(rig_held, HOLDOUT_GROUPS, 'table_rig_holdout.tex', True)
+    ablation_table(held, rig_held)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 
