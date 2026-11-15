@@ -90,6 +90,24 @@ _ROWS = {
         _native('native-raw', 'raw-zstd'),
         _author('plas-hevc', 'hevc', 'hevc', options=dict(ordering='plas-cpu')),
         _author('plas-hevc-cuda', 'hevc', 'hevc', options=dict(ordering='plas-cuda')),
+        _author('mdz-basis', 'mdz-spatial', 'mdz', 'basis64', dict(model_storage='auto-bitplanes')),
+        _author(
+            'mdz-morton-basis',
+            'mdz-spatial',
+            'mdz',
+            'morton-basis64',
+            dict(model_storage='auto-bitplanes'),
+        ),
+        _author(
+            'mdz-rig', 'mdz-spatial', 'mdz', 'rig64-basis64', dict(model_storage='auto-bitplanes')
+        ),
+        _author(
+            'mdz-morton-rig',
+            'mdz-spatial',
+            'mdz',
+            'morton-rig64-basis64',
+            dict(model_storage='auto-bitplanes'),
+        ),
     ),
 }
 
@@ -123,6 +141,7 @@ _PROFILES = {
         'thorough': _labels('observed-field', 12),
         'with-video': _labels('observed-field', 10) + ('plas-hevc',),
         'with-video-cuda': _labels('observed-field', 10) + ('plas-hevc-cuda',),
+        'with-bases': _labels('observed-field', 10) + ('mdz-basis', 'mdz-morton-basis'),
     },
 }
 

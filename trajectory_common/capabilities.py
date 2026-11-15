@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 10
+CATALOGUE_VERSION = 11
 SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence', 'observed-field')
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -996,6 +996,7 @@ _CARDS['observed-field/portfolio'] = dict(
         'Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
         'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
         'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
+        'with-bases adds the exact integer linear base under an MDZ correction, with and without Morton-ordered rows; the rig rows (mdz-rig, mdz-morton-rig) are selectable only through explicit candidates',
         'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
         'CUDA helper requires an explicitly declared >=8192 MiB hard address-space cap and uses a 512 MiB GPU allocation cap; default 768 MiB CPU caps remain unchanged',
         'No gaps are filled, no observations removed, and no mesh faces fabricated',
@@ -1091,7 +1092,15 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
     dependencies=dict(
         python=['numpy', 'zstandard'], external=['pinned MDZ executable'], availability='not-probed'
     ),
-    profiles=['morton', 'lattice', 'morton-lattice'],
+    profiles=[
+        'morton',
+        'lattice',
+        'morton-lattice',
+        'basis64',
+        'rig64-basis64',
+        'morton-basis64',
+        'morton-rig64-basis64',
+    ],
     limits=dict(
         process_limits_required=True,
         workspace_preflight_required=True,
@@ -1105,9 +1114,10 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
         required=['binary', 'profile'],
         optional=['track_ids', 'organ_labels', 'model_storage', 'max_work_bytes', 'wall_seconds'],
     ),
-    objective='Group-local reversible ordering and decoded lattice prediction with authored MDZ corrections',
+    objective='Group-local reversible ordering and a decoded predictor (lattice model, exact integer linear base or fitted rig) with authored MDZ corrections',
     input_notes=[
         'Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
+        'basis64 and rig64-basis64 fit one exact integer base per interval (integer_basis, layered_base); a morton- prefix reorders the interval rows before the correction is coded',
         'Exact small-group fallbacks and all route/model/order/identity bytes count',
         'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
         'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',

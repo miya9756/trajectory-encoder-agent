@@ -55,6 +55,10 @@ class HEVCIntegrationContracts(unittest.TestCase):
             catalogue.PROFILES['observed-field']['with-video-cuda'],
             ORIGINAL_BALANCED + ('plas-hevc-cuda',),
         )
+        self.assertEqual(
+            catalogue.PROFILES['observed-field']['with-bases'],
+            ORIGINAL_BALANCED + ('mdz-basis', 'mdz-morton-basis'),
+        )
         row = catalogue.candidate('observed-field', 'plas-hevc')
         self.assertEqual((row['engine'], row['family']), ('hevc', 'hevc'))
         self.assertEqual(row['options'], dict(ordering='plas-cpu'))

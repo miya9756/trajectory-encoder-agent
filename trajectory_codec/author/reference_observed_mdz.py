@@ -1,7 +1,8 @@
 """Visibility-preserving spatial compositions around the unchanged MDZ core.
 
-Morton ordering and losslessly serialized lattice predictors apply separately
-inside equal contiguous observed intervals. A row can have several intervals,
+Morton ordering and a serialized predictor (the lossless lattice model, or an
+exact integer linear base or fitted rig) apply separately inside equal
+contiguous observed intervals. A row can have several intervals,
 with a different LOCAL permutation in each. The one existing observed-reference
 residual transport retains the exact original clock, mask, IDs and labels. No
 missing value is imputed and no mesh topology is invented. Final source-float32
@@ -30,7 +31,8 @@ from trajectory_codec.field import Field
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 KIND = 'observed-mdz-spatial-reference-v2'
-PROFILES = ('morton', 'lattice', 'morton-lattice')
+BASES = ('basis64', 'rig64-basis64')
+PROFILES = ('morton', 'lattice', 'morton-lattice') + BASES + tuple('morton-' + b for b in BASES)
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
 ADAPTIVE_POLICY = 'fieldwide-safe-adaptive-mdz-v1'
 
@@ -40,6 +42,28 @@ MAX_MODEL_RAW_BYTES = 16 << 20
 MAX_ORDER_BYTES = 1 << 20
 RESERVE_RULE = 'float32-formation-plus-output-spacing-v1'
 ORDER_DIRECTION = 'interval-local-stored-row-to-original-route-index'
+
+
+def _parts(profile):
+    """Whether interval rows are reordered, and the predictor under the correction."""
+    ordered = profile.startswith('morton')
+    model = profile[7:] if profile.startswith('morton-') else None if ordered else profile
+    return ordered, model
+
+
+def _model_codec(model):
+    from trajectory_codec.native import integer_basis, layered_base, motion_model
+
+    if model == 'lattice':
+        return motion_model
+    return integer_basis if model in integer_basis.PROFILES else layered_base
+
+
+def _held(arrays):
+    """Bytes of a decoded model: arrays, possibly one level of named parts."""
+    if isinstance(arrays, dict):
+        return sum(_held(value) for value in arrays.values())
+    return int(getattr(arrays, 'nbytes', 0))
 
 
 def _options(profile, work, wall, storage=None):
@@ -298,7 +322,8 @@ def _unpack(blob, work, *, source_live=0):
         or not hexadecimal(meta.get('binary_sha256'), 64)
     ):
         raise ValueError('Unsupported observed MDZ spatial method/quality identity')
-    residual_epsilon = _residual_epsilon(epsilon, reserve, 'lattice' in profile)
+    ordered, model = _parts(profile)
+    residual_epsilon = _residual_epsilon(epsilon, reserve, model is not None)
     inner_profile = meta.get('inner_profile')
     if inner_profile not in (FULL_PROFILE, SAFE_PROFILE):
         raise ValueError('Unsupported observed MDZ physical inner profile')
@@ -342,7 +367,7 @@ def _unpack(blob, work, *, source_live=0):
         raise ValueError('All-exact fields must retain the direct packet witness')
     expected = {'inner'}
     order = None
-    if 'morton' in profile:
+    if ordered:
         expected.add('orders')
         if 'orders' not in arrays:
             raise ValueError('Missing interval-local ordering component')
@@ -360,24 +385,29 @@ def _unpack(blob, work, *, source_live=0):
             if g['storage'] == 'raw' and not np.array_equal(part, np.arange(g['rows'])):
                 raise ValueError('Exact fallback rows cannot be reordered')
     models = {}
-    model_bytes = raw_model = 0
-    if 'lattice' in profile:
+    model_bytes = raw_model = held = 0
+    if model is not None:
+        codec = _model_codec(model)
         for index, g in eligible:
             name = f'g{index:04d}_model'
             expected.add(name)
             if name not in arrays:
-                raise ValueError('Missing interval-local lattice model')
+                raise ValueError('Missing interval-local model')
             payload = arrays[name].tobytes()
             model_bytes += len(payload)
             group_shape = (g['rows'], g['stop'] - g['start'], 3)
-            raw_model += motion_model._raw_bound(group_shape, 'lattice')
+            if model == 'lattice':
+                raw_model += motion_model._raw_bound(group_shape, 'lattice')
             if model_bytes > MAX_MODELS_BYTES:
                 raise MemoryError('Observed MDZ complete model bytes exceed cap')
-            nested = _guard(shape, work, len(blob), raw_model, source_live)
-            models[index] = motion_model.decode_model(payload, group_shape, 'lattice', nested)
+            # Decoded integer bases stay alive until their interval is formed.
+            nested = _guard(shape, work, len(blob), raw_model, source_live + held)
+            models[index] = codec.decode_model(payload, group_shape, model, nested)
+            if model != 'lattice':
+                held += _held(models[index][0])
     if set(arrays) != expected:
         raise ValueError('Unexpected observed MDZ spatial components')
-    nested = _guard(shape, work, len(blob), raw_model, source_live)
+    nested = _guard(shape, work, len(blob), raw_model, source_live + held)
     # Recheck base live framing against the remaining budget including models.
     base._workspace(shape, container.packet_info(inner)['uncompressed_payload_bytes'], nested)
     return dict(
@@ -393,7 +423,6 @@ def _unpack(blob, work, *, source_live=0):
 
 def _decode(blob, binary, digest, work, budget, *, source_live=0, prepared=None):
     import numpy as np
-    from trajectory_codec.native import motion_model
 
     state = _unpack(blob, work, source_live=source_live) if prepared is None else prepared
     meta = state['metadata']
@@ -415,9 +444,10 @@ def _decode(blob, binary, digest, work, budget, *, source_live=0, prepared=None)
         part = positions[rows, start:stop]
         if index in state['models']:
             arrays, features = state['models'][index]
-            predictor = motion_model.predict(arrays, features)
+            predictor = _model_codec(_parts(meta['profile'])[1]).predict(arrays, features)
             with np.errstate(over='ignore', invalid='ignore'):
                 part = (predictor + part.astype(np.float64)).astype(np.float32)
+            del predictor
         if not np.all(np.isfinite(part)):
             raise ValueError('Observed MDZ model/correction reconstructed nonfinite samples')
         if state['order'] is None:
@@ -470,6 +500,7 @@ def encode_candidate(
     from trajectory_codec.native import motion_model, ordering
 
     effective_wall = _options(profile, max_work_bytes, wall_seconds, model_storage)
+    ordered, model = _parts(profile)
     budget = base._runtime.budget(effective_wall)
     work = base._runtime.work(max_work_bytes)
     clock, mask, ids, labels = base._inputs(X, times, valid, epsilon, track_ids, organ_labels, work)
@@ -484,7 +515,7 @@ def encode_candidate(
     model_bytes = raw_model = 0
     reserve = 0.0
     residual = np.full(X.shape, np.nan, np.float32)
-    permutation = np.empty(len(routes), dtype='<i4') if eligible and 'morton' in profile else None
+    permutation = np.empty(len(routes), dtype='<i4') if eligible and ordered else None
     for index, group in enumerate(groups):
         budget.remaining()
         offset = group['route_start']
@@ -507,19 +538,25 @@ def encode_candidate(
             order = _permutation(order, group['rows'])
             permutation[offset : offset + group['rows']] = order
             part = np.ascontiguousarray(part[order])
-        if 'lattice' in profile:
-            raw_model += motion_model._raw_bound(part.shape, 'lattice')
+        if model is not None:
+            codec = _model_codec(model)
+            if model == 'lattice':
+                raw_model += motion_model._raw_bound(part.shape, 'lattice')
             _guard(X.shape, work, model_bytes, raw_model, X.nbytes)
             model_work = work - X.nbytes - residual.nbytes - model_bytes * 4 - (8 << 20)
-            payload = motion_model.fit_model(
-                part, 'lattice', max_work_bytes=model_work, storage=model_storage
-            )
+            if model == 'lattice':
+                payload = codec.fit_model(
+                    part, 'lattice', max_work_bytes=model_work, storage=model_storage
+                )
+            else:
+                # An exact integer base: its precision follows the tolerance.
+                payload = codec.fit_model(part, model, epsilon, max_work_bytes=model_work)
             model_bytes += len(payload)
             if model_bytes > MAX_MODELS_BYTES:
                 raise MemoryError('Observed MDZ complete model bytes exceed cap')
             models[f'g{index:04d}_model'] = np.frombuffer(payload, np.uint8)
-            arrays, features = motion_model.decode_model(payload, part.shape, 'lattice', model_work)
-            predictor = motion_model.predict(arrays, features)
+            arrays, features = codec.decode_model(payload, part.shape, model, model_work)
+            predictor = codec.predict(arrays, features)
             with np.errstate(over='ignore', invalid='ignore'):
                 correction = (part.astype(np.float64) - predictor).astype(np.float32)
             if not np.all(np.isfinite(correction)):
@@ -529,7 +566,7 @@ def encode_candidate(
             del arrays, features, predictor, correction
         else:
             residual[rows, start:stop] = part
-    residual_epsilon = _residual_epsilon(epsilon, reserve, eligible and 'lattice' in profile)
+    residual_epsilon = _residual_epsilon(epsilon, reserve, eligible and model is not None)
     order_blob = None
     if permutation is not None:
         order_blob = container.pack(

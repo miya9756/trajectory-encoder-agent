@@ -133,7 +133,7 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | Task | Start here |
 | --- | --- |
 | Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card; a tile model reuses `native/stages.py` |
-| Add a base under an author correction | exact-integer model in `trajectory_codec/native/` (`integer_basis`, `integer_rig`, `layered_base`), then a profile in `author/reference_mdz_models.py` |
+| Add a base under an author correction | exact-integer model in `trajectory_codec/native/` (`integer_basis`, `integer_rig`, `layered_base`), then a profile in `author/reference_mdz_models.py` (meshes) or `author/reference_observed_mdz.py` (point fields, per visibility interval) |
 | Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
 | Change which candidates a profile tries | `trajectory_common/catalogue.py` |
 | Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |

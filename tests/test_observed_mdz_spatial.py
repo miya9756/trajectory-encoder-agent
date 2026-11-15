@@ -89,7 +89,7 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 self.assertTrue(metrics['audit_passed'])
                 self.assertGreater(metrics['exact_fallback_observations'], 0)
                 self.assertGreater(len(blob), metrics['author_stream_bytes'])
-                self.assertEqual(metrics['model_bytes'] > 0, 'lattice' in profile)
+                self.assertEqual(metrics['model_bytes'] > 0, codec._parts(profile)[1] is not None)
                 self.assertEqual(metrics['order_packet_bytes'] > 0, 'morton' in profile)
                 self.assertEqual(record.metadata['kind'], codec.KIND)
                 self.assertEqual(record.metadata['inner_profile'], 'adp-batch10')
@@ -263,6 +263,30 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 with self.assertRaises((ValueError, MemoryError)):
                     codec.decode_archive(broken, binary=self.binary)
                 run.assert_not_called()
+
+    def test_integer_bases_decode_identically_and_reject_a_changed_model(self):
+        for profile in codec.BASES + tuple('morton-' + name for name in codec.BASES):
+            with self.subTest(profile=profile):
+                blob, metrics = self.encode(profile)
+                first, second = self.decode(blob), self.decode(blob)
+                self.assertEqual(
+                    first.positions[self.valid].tobytes(), second.positions[self.valid].tobytes()
+                )
+                arrays, meta = container.unpack(blob)
+                names = sorted(n for n in arrays if n.endswith('_model'))
+                self.assertEqual(sum(arrays[n].nbytes for n in names), metrics['model_bytes'])
+                # A model of another profile, and a truncated one, are both refused.
+                other = 'rig64-basis64' if 'rig' not in profile else 'basis64'
+                swapped, _ = self.encode(other)
+                foreign = container.unpack(swapped)[0][names[0]]
+                for payload in (foreign, arrays[names[0]][:-1]):
+                    broken = container.pack(
+                        dict(arrays, **{names[0]: payload}), meta, compression='none'
+                    )
+                    with mock.patch.object(base, '_run') as run:
+                        with self.assertRaises((ValueError, MemoryError)):
+                            codec.decode_archive(broken, binary=self.binary)
+                        run.assert_not_called()
 
     def test_declared_model_cap_preflights_before_fit(self):
         with mock.patch.object(codec, 'MAX_MODEL_RAW_BYTES', 1), mock.patch(

@@ -77,7 +77,7 @@ def parser():
         '--profile',
         choices=tuple(PROFILES),
         default='balanced',
-        help='with-video adds PLAS CPU + HEVC; with-video-cuda explicitly requests upstream PLAS CUDA + HEVC',
+        help='with-video adds PLAS CPU + HEVC; with-video-cuda explicitly requests upstream PLAS CUDA + HEVC; with-bases adds the integer linear base under MDZ',
     )
     command.add_argument('--candidate', action='append', default=None)
     command.add_argument('--objective', choices=('plain', 'compact'), default='plain')
