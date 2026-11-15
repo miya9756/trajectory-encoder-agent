@@ -12,6 +12,7 @@ import json
 import time
 
 MAX_CACHE_BYTES = 32 << 20
+BASE_MODEL_CACHE_BYTES = 1 << 20
 
 
 def validate_byte_limit(value):
@@ -84,13 +85,17 @@ class EncodingWork:
         reuse=False,
         ordering=False,
         topology_storage='legacy',
+        base_models=False,
     ):
         boolean(reuse, 'reuse_work')
+        boolean(base_models, 'base_models')
         if topology_storage not in ('legacy', 'compact'):
             raise ValueError('Unknown triangle storage: ' + str(topology_storage))
         self.topology_storage = topology_storage
         n, t, d = shape
         estimate = (n * t * d * 4 + faces * 12 + n * 8 if ordering else 0) + faces * 24 + (64 << 10)
+        if base_models:
+            estimate += BASE_MODEL_CACHE_BYTES
         self.reserved_bytes = (
             min(MAX_CACHE_BYTES, estimate)
             if reuse and estimate <= min(MAX_CACHE_BYTES, max_work_bytes - (1 << 20))
@@ -101,6 +106,9 @@ class EncodingWork:
         self.work_bytes = max_work_bytes
         self.order_entry = None
         self.topology_entries = {}
+        # One serialized base of the current field, shared by the pipelines that stack on it.
+        self.base_models = base_models
+        self.model_entry = None
         self.live_bytes = 0
         self.events = []
         self.counters = {
@@ -118,6 +126,7 @@ class EncodingWork:
                 'cache_reservation_fallbacks',
                 'byte_bound_stops',
             )
+            + (('base_model_executions', 'base_model_cache_hits') if base_models else ())
         }
 
     def check_bound(self, lower_bound, byte_limit, stage):
@@ -147,6 +156,7 @@ class EncodingWork:
 
     def clear(self, reason, *, fallback=False):
         self.order_entry = None
+        self.model_entry = None
         self.topology_entries.clear()
         self.live_bytes = 0
         self.enabled = False
@@ -157,6 +167,8 @@ class EncodingWork:
     def _account(self):
         order_bytes = self.order_entry[2] if self.order_entry is not None else 0
         self.live_bytes = order_bytes + sum(len(v) for v in self.topology_entries.values())
+        if self.model_entry is not None:
+            self.live_bytes += len(self.model_entry[1])
         if self.live_bytes > self.reserved_bytes or self.live_bytes > MAX_CACHE_BYTES:
             self.clear('cache capacity reached')
             return False
@@ -179,6 +191,25 @@ class EncodingWork:
             self.topology_entries[key] = packet
             self._account()
         return packet
+
+    def base_model(self, name, epsilon, X, build):
+        """The serialized base ``name`` of exactly this field, built once per selection.
+
+        Fitting is deterministic, so a hit returns the bytes a second fit would.
+        """
+        if not (self.enabled and self.base_models):
+            return build()
+        key = (name, float(epsilon), fingerprint(X))
+        if self.model_entry is not None and self.model_entry[0] == key:
+            self.increment('base_model_cache_hits')
+            return self.model_entry[1]
+        self.increment('base_model_executions')
+        model = build()
+        if not isinstance(model, bytes):
+            raise ValueError('A cached base must be its serialized bytes')
+        self.model_entry = (key, model)
+        self._account()
+        return model
 
     def ordered(self, X, clock, faces, profile, max_work_bytes):
         import numpy as np

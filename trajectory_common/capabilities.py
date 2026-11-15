@@ -15,8 +15,16 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 11
-SCOPES = ('trajectory', 'mesh', 'reference', 'pilot', 'mesh-sequence', 'observed-field')
+CATALOGUE_VERSION = 12
+SCOPES = (
+    'trajectory',
+    'mesh',
+    'reference',
+    'pilot',
+    'mesh-sequence',
+    'observed-field',
+    'mesh-staged',
+)
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
 TOPOLOGY = ('none', 'fixed-triangles', 'changing')
@@ -1025,6 +1033,71 @@ _CARDS['observed-field/portfolio'] = dict(
     docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#data-contract'],
 )
 
+# Staged mesh pipelines: the rows are the product of the catalogue's stage axes.
+STAGED_PROFILES = catalogue.PROFILES['mesh-staged']
+
+_CARDS['mesh-staged/portfolio'] = dict(
+    id='mesh-staged/portfolio',
+    name='staged mesh pipelines',
+    kind='field-selector',
+    family='staged-order-base-residual',
+    scope='mesh-staged',
+    maturity='experimental',
+    contract_id=MESH_CONTRACT,
+    execution_scope='One complete fully visible fixed-topology mesh; every pipeline is a complete archive',
+    supports=dict(
+        dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['fixed-triangles']
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_agent.staged_mesh:select_staged_mesh',
+    decoder=dict(
+        entrypoint='trajectory_agent.archive:decode_archive',
+        external=True,
+        source_required=False,
+        identity='Exact pinned MDZ executable identity from the selected archive',
+    ),
+    dependencies=dict(
+        python=['numpy', 'zstandard'], external=['pinned MDZ executable'], availability='not-probed'
+    ),
+    stage_axes=dict(
+        orders=list(catalogue.STAGE_ORDERS),
+        bases=[list(stack) for stack in catalogue.STAGE_BASES],
+        residuals=list(catalogue.STAGE_RESIDUALS),
+    ),
+    profiles=list(STAGED_PROFILES),
+    profile_members={name: list(labels) for name, labels in STAGED_PROFILES.items()},
+    candidate_descriptions=catalogue.candidates('mesh-staged'),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_vertices=8192,
+        max_work_bytes=256 << 20,
+        max_archive_bytes=64 << 20,
+        max_candidates=12,
+        candidate_wall_seconds=88,
+    ),
+    options=dict(
+        profile=dict(default='six', values=list(STAGED_PROFILES)),
+        candidates='1..12 distinct staged labels instead of a profile',
+        topology_storage=dict(
+            default='compact',
+            values=['legacy', 'compact'],
+            note='legacy reproduces the bytes of the nested MDZ selector members',
+        ),
+        decoder_binaries='Trusted explicit mdz path; a missing binary or a float64 source is a skipped row',
+        wall_seconds='Optional deadline of the whole selection; once passed there is no winner',
+    ),
+    objective='Smallest freshly source-audited complete mesh archive among the requested pipelines',
+    input_notes=[
+        'A label spells the path: [order+][base+...]residual, for example morton+rig64+basis64+mdz',
+        'An order is a stored vertex permutation; a base is fitted to what the decoded base before it leaves; the residual coder bounds the remainder',
+        'Every order meets every base stack; a profile is a choice among at most twelve of these rows',
+        'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
+        'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',
+    ],
+    docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#data-contract'],
+)
+
 _CARDS['observed-field/tiled'] = dict(
     id='observed-field/tiled',
     name='spatially tiled field portfolio',
@@ -1111,15 +1184,9 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
     dependencies=dict(
         python=['numpy', 'zstandard'], external=['pinned MDZ executable'], availability='not-probed'
     ),
-    profiles=[
-        'morton',
-        'lattice',
-        'morton-lattice',
-        'basis64',
-        'rig64-basis64',
-        'morton-basis64',
-        'morton-rig64-basis64',
-    ],
+    profiles=['morton', 'lattice', 'morton-lattice']
+    + _INTEGER_BASES
+    + ['morton-' + name for name in _INTEGER_BASES],
     limits=dict(
         process_limits_required=True,
         workspace_preflight_required=True,
@@ -1136,7 +1203,7 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
     objective='Group-local reversible ordering and a decoded predictor (lattice model, exact integer linear base or fitted rig) with authored MDZ corrections',
     input_notes=[
         'Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
-        'basis64 and rig64-basis64 fit one exact integer base per interval (integer_basis, layered_base); a morton- prefix reorders the interval rows before the correction is coded',
+        'Every integer base (basis16/32/64, rig16..128, a rig under basis64) is fitted once per interval (integer_basis, layered_base); a morton- prefix reorders the interval rows before the correction is coded',
         'Exact small-group fallbacks and all route/model/order/identity bytes count',
         'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
         'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',

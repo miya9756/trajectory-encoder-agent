@@ -18,7 +18,7 @@ python -m trajectory_agent capabilities --scope trajectory
 python -m trajectory_agent capabilities --describe trajectory/balanced
 ```
 
-Scopes are distinct and so are their profiles: `trajectory` (native streaming point fields), `observed-field` (bounded XYZ fields with births, retirement or gaps, comparing native and optional author codecs with all original identities and observations in scope), `mesh` (fully visible fixed-topology meshes) and `mesh-sequence` ([indexed temporal blocks](docs/cookbook/report.md#mesh-sequences) for long sequences). Optional author engines require their pinned decoder dependencies.
+Scopes are distinct and so are their profiles: `trajectory` (native streaming point fields), `observed-field` (bounded XYZ fields with births, retirement or gaps, comparing native and optional author codecs with all original identities and observations in scope), `mesh` (fully visible fixed-topology meshes), `mesh-staged` (the same meshes through staged pipelines: an order, a stack of bases and an author correction, every combination a catalogue row) and `mesh-sequence` ([indexed temporal blocks](docs/cookbook/report.md#mesh-sequences) for long sequences). Optional author engines require their pinned decoder dependencies.
 
 ## Acceptance
 

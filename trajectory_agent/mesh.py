@@ -148,15 +148,23 @@ def _options(value):
 
 def _accept(blob, X, clock, faces, epsilon, max_work_bytes):
     """Freshly decode a complete mesh archive and audit every original vertex sample."""
-    import numpy as np
-    from trajectory_codec import api
-    from trajectory_codec.mesh import mesh_archive, mesh_metrics
-    from trajectory_codec.mesh.mesh_identity import audit_faces
+    from trajectory_codec.mesh import mesh_archive
 
     started = time.monotonic()
     restored = mesh_archive.unpack_mesh(blob, max_work_bytes=max_work_bytes, threads=1)
     decode_seconds = time.monotonic() - started
     started = time.monotonic()
+    quality, normals = audit_record(restored, X, clock, faces, epsilon, max_work_bytes)
+    return quality, normals, decode_seconds, time.monotonic() - started
+
+
+def audit_record(restored, X, clock, faces, epsilon, max_work_bytes, *, normals=True):
+    """Compare a decoded mesh record with the source: identity, then every vertex sample."""
+    import numpy as np
+    from trajectory_codec import api
+    from trajectory_codec.mesh import mesh_metrics
+    from trajectory_codec.mesh.mesh_identity import audit_faces
+
     if (
         restored.positions.shape != X.shape
         or restored.positions.dtype != X.dtype
@@ -172,12 +180,14 @@ def _accept(blob, X, clock, faces, epsilon, max_work_bytes):
     quality = api.audit(X, restored.positions, valid, epsilon)
     if not quality["passed"]:
         raise ValueError(f"Decoded mesh error {quality['max_error']} exceeds epsilon {epsilon}")
-    normals = mesh_metrics.compare_mesh(
+    if not normals:
+        return quality, None
+    measured = mesh_metrics.compare_mesh(
         X, restored.positions, faces, times=clock, max_work_bytes=max_work_bytes
     )
-    if normals["max_error"] > epsilon:
+    if measured["max_error"] > epsilon:
         raise ValueError("Independent full-mesh position audit exceeded epsilon")
-    return quality, normals, decode_seconds, time.monotonic() - started
+    return quality, measured
 
 
 def encode_candidate(
@@ -560,6 +570,18 @@ def parser():
     s.add_argument("--epsilon", type=float, required=True)
     s.add_argument("-o", "--output", type=Path, required=True)
     s.add_argument("--profile", choices=tuple(PROFILES), default="balanced")
+    s.add_argument(
+        "--pipelines",
+        choices=tuple(catalogue.PROFILES["mesh-staged"]),
+        help="measure staged pipelines (an order, a stack of bases, an MDZ correction) instead of a native profile; needs --decoder mdz=PATH and float32 positions",
+    )
+    s.add_argument(
+        "--decoder",
+        action="append",
+        default=[],
+        metavar="mdz=PATH",
+        help="trusted installed decoder binary for --pipelines",
+    )
     s.add_argument("--output-dir", type=Path)
     s.add_argument("--batch-tracks", type=int, default=128)
     s.add_argument("--memory-mib", type=int, default=2048)
@@ -630,16 +652,35 @@ def main(argv=None):
         remaining = args.wall_seconds - (time.monotonic() - started)
         if remaining <= 0:
             raise TimeoutError("Wall deadline exhausted while reading mesh inputs")
-        blob, plan = select_mesh_encoder(
-            x,
-            clock,
-            faces,
-            args.epsilon,
-            profile=args.profile,
-            batch_tracks=args.batch_tracks,
-            max_work_bytes=args.work_mib << 20,
-            wall_seconds=remaining,
-        )
+        if args.pipelines:
+            from .staged_mesh import select_staged_mesh
+
+            decoders = dict(item.split("=", 1) for item in args.decoder if "=" in item)
+            if set(decoders) != {"mdz"} or len(decoders) != len(args.decoder):
+                raise ValueError("--pipelines needs exactly one --decoder mdz=PATH")
+            blob, plan = select_staged_mesh(
+                x,
+                clock,
+                faces,
+                args.epsilon,
+                decoder_binaries={k: str(Path(v).absolute()) for k, v in decoders.items()},
+                profile=args.pipelines,
+                max_work_bytes=args.work_mib << 20,
+                wall_seconds=remaining,
+            )
+        else:
+            if args.decoder:
+                raise ValueError("--decoder applies to --pipelines only")
+            blob, plan = select_mesh_encoder(
+                x,
+                clock,
+                faces,
+                args.epsilon,
+                profile=args.profile,
+                batch_tracks=args.batch_tracks,
+                max_work_bytes=args.work_mib << 20,
+                wall_seconds=remaining,
+            )
         _unchanged(identities)
         if _source_fingerprints() != plan["source_code_end_sha256"]:
             raise ValueError("Source code changed before mesh archive publication")
@@ -689,7 +730,8 @@ def main(argv=None):
                     status="complete",
                     output=str(output),
                     bytes=len(blob),
-                    method=summary["method"],
+                    # A staged pipeline has no method name; its label is its path.
+                    method=summary.get("method", summary.get("label")),
                     run=str(run),
                 )
             )

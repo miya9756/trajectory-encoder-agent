@@ -71,6 +71,7 @@ written:
 | `mesh` (fully visible, fixed topology) | [mesh.py](trajectory_agent/mesh.py) `select_mesh_encoder` | the complete mesh | archive bytes and plan |
 | `observed-field` (births, retirement, gaps) | [observed.py](trajectory_agent/observed.py) `select_field_encoder` | the complete field | archive bytes and plan |
 | `observed-field`, above the selector's limits | [tiled_field.py](trajectory_agent/tiled_field.py) `select_tiled_field` | spatial tiles, each one complete `select_field_encoder` run | one container of the tile archives and plan |
+| `mesh-staged` (a complete mesh through staged pipelines) | [staged_mesh.py](trajectory_agent/staged_mesh.py) `select_staged_mesh` | every requested pipeline on the complete mesh, each decoded through the public decoder and audited | archive bytes and plan |
 | `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
 
 The mesh and observed-field selectors charge the retained incumbent to the
@@ -111,6 +112,36 @@ A backend proposes models for a tile, closes each with `stages.correct`, and
 keeps the smallest. To add a model, write its `predict` and its proposals; do
 not copy the other steps. Packet bytes are unchanged by this split.
 
+### Stages of the author compositions
+
+A composition around an author coder is a path through four kinds of stage.
+Each kind has one home, and a pipeline is named by its path,
+`morton+rig64+basis64+mdz`:
+
+| Stage | Values | Where | Contract |
+| --- | --- | --- | --- |
+| order | `given`, `morton` | `native/ordering.py`; the permutation is stored and counted | changes no value, only which rows are neighbours |
+| base (a stack) | `lattice`; `basis16/32/64`; `rig16..128`; a rig followed by `basis64` | `native/motion_model.py`, `native/integer_basis.py`, `native/integer_rig.py`, stacked by `native/layered_base.py` | serialized, decoded, and only then subtracted; promises no error bound; the integer bases decode bit-identically everywhere |
+| residual coder | `mdz` | `author/reference_mdz.py` | bounds what the bases leave within `epsilon` |
+| side information | triangles `legacy` or `compact`; clock; identities | `mesh/topology_packet.py`, `mesh/mesh_identity.py` | exact |
+
+The axes and the rows they generate are data in
+[catalogue.py](trajectory_common/catalogue.py) (`STAGE_ORDERS`, `STAGE_BASES`,
+`STAGE_RESIDUALS`; scope `mesh-staged`): every order meets every base stack, and
+a profile is a choice of at most twelve rows. `candidates.staged_member` maps a
+path to the composition module that realizes it (`reference_mdz`,
+`reference_mdz_ordered`, `reference_mdz_models`,
+`reference_mdz_ordered_models`); the archive formats are those modules'. The
+staged selector runs the rows in the one search loop and shares, through one
+bounded per-selection cache, what pipelines have in common: the Morton order,
+the triangle packet and a rig that several stacks start with.
+
+`author/reference_mdz_pipeline.py` is the earlier nested selector over six of
+these pipelines, with its own early pruning. It is kept because the recorded
+study ran through it; with `topology_storage='legacy'` the staged selector's
+`six` profile returns the same bytes. Point fields use the same order and base
+stages inside each visibility interval (`author/reference_observed_mdz.py`).
+
 Every decoder returns one record, [`Field`](trajectory_codec/field.py): positions and
 times, plus the optional members the archive carries (`valid`, `triangles`,
 `track_ids`, `labels`, and the two coverage members). `Field.scope` is `points`,
@@ -133,7 +164,8 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | Task | Start here |
 | --- | --- |
 | Add a native method | new module in `trajectory_codec/native/`, one `NATIVE_METHODS` entry, a capability card; a tile model reuses `native/stages.py` |
-| Add a base under an author correction | exact-integer model in `trajectory_codec/native/` (`integer_basis`, `integer_rig`, `layered_base`), then a profile in `author/reference_mdz_models.py` (meshes) or `author/reference_observed_mdz.py` (point fields, per visibility interval) |
+| Add a base under an author correction | exact-integer model in `trajectory_codec/native/` (`integer_basis`, `integer_rig`, `layered_base`), then a profile in `author/reference_mdz_models.py` (meshes) or `author/reference_observed_mdz.py` (point fields, per visibility interval), then its stack in `catalogue.STAGE_BASES`: the staged rows with and without each order follow |
+| Add an order or a residual coder to the staged pipelines | the axis in `catalogue.py`, its case in `candidates.staged_member` |
 | Add an author or archive format | adapter in `trajectory_codec/author/` using `reference_runtime` and `mesh_identity.encode_public`, then a `DecoderRoute` |
 | Change which candidates a profile tries | `trajectory_common/catalogue.py` |
 | Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |

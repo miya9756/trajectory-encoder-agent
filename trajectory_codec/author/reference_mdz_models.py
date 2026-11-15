@@ -257,8 +257,20 @@ def _encode_payload(
     integer = profile in INTEGER_PROFILES
     if integer:
         # Integer models have one storage; their precision follows epsilon.
-        fitter = layered_base if profile in layered_base.PROFILES else integer_basis
-        model = fitter.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
+        if profile in layered_base.PROFILES:
+            # The rig is the same for every profile that stacks on it: fit it once.
+            rig = layered_base.rig_of(profile)
+            shared = context.base_model(
+                rig,
+                epsilon,
+                X,
+                lambda: layered_base.fit_model(X, rig, epsilon, max_work_bytes=max_work_bytes),
+            )
+            model = layered_base.fit_model(
+                X, profile, epsilon, max_work_bytes=max_work_bytes, rig_model=shared
+            )
+        else:
+            model = integer_basis.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
     elif model_storage == "legacy":
         model = _fit_model(X, profile)
     else:

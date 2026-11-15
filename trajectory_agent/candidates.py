@@ -113,6 +113,51 @@ def _native_mesh(row, source, epsilon, work, batch_tracks):
     return blob, dict(packet_count=len(packets), packet_codecs=used)
 
 
+def staged_member(row):
+    """The module and profile that realize one staged mesh pipeline.
+
+    A stage path maps onto the four MDZ mesh compositions: no base and no
+    order is plain MDZ, an order alone or a base stack alone has its own
+    module, and both together use the ordered wrapper around the base module.
+    """
+    order, bases, residual = row['order'], tuple(row['bases']), row['residual']
+    if residual != 'mdz':
+        raise ValueError('Unknown residual coder in a staged pipeline: ' + str(residual))
+    if not bases:
+        return (
+            ('reference_mdz', 'adp-full') if order == 'given' else ('reference_mdz_ordered', order)
+        )
+    base = '-'.join(bases)
+    if order == 'given':
+        return 'reference_mdz_models', base
+    return 'reference_mdz_ordered_models', order + '-' + base
+
+
+def _staged_mesh(row, source, epsilon, binaries, work, wall, reuse):
+    import importlib
+
+    if source.scope != 'mesh':
+        raise ValueError('A staged pipeline needs a complete mesh')
+    name, profile = staged_member(row)
+    module = importlib.import_module('trajectory_codec.author.' + name)
+    options = dict(row['options'])
+    if not row['bases']:
+        options.pop('model_storage', None)
+    return module.encode_candidate(
+        source.positions,
+        source.times,
+        source.triangles,
+        epsilon,
+        binary=binaries[row['family']],
+        profile=profile,
+        max_work_bytes=work,
+        wall_seconds=_wall(wall),
+        normal_diagnostics=False,
+        _context=reuse,
+        **options,
+    )
+
+
 def _author_observed(row, source, epsilon, binaries, common, wall):
     from trajectory_codec.author import reference_observed
 
@@ -160,11 +205,14 @@ def encode(
     batch_tracks=128,
     threads=1,
     scope=None,
+    reuse=None,
 ):
     """Encode ``source`` (a Field) with one catalogue row; return ``(bytes, metrics)``.
 
     The result is unverified. ``metrics`` holds whatever the codec reports.
-    ``scope`` overrides the scope read from the field's members.
+    ``scope`` overrides the scope read from the field's members. ``reuse`` is a
+    selection's own bounded cache of orders, triangle packets and shared bases
+    (staged rows only); with or without it the bytes are the same.
     """
     engine, options = row['engine'], dict(row['options'])
     scope = source.scope if scope is None else scope
@@ -181,6 +229,8 @@ def encode(
             **options,
         )
         return blob, dict(packet_count=1, packet_codecs={'mesh-graph': 1})
+    if engine == 'staged':
+        return _staged_mesh(row, source, epsilon, binaries, max_work_bytes, wall_seconds, reuse)
     if engine == 'native' and scope == 'mesh':
         return _native_mesh(row, source, epsilon, max_work_bytes, batch_tracks)
     if engine == 'native' and scope == 'points':

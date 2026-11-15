@@ -31,7 +31,12 @@ from trajectory_codec.field import Field
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 KIND = 'observed-mdz-spatial-reference-v2'
-BASES = ('basis64', 'rig64-basis64')
+# Every exact integer base: linear ranks, rigs, and rigs under the linear base.
+BASES = (
+    ('basis64', 'rig64-basis64', 'basis16', 'basis32')
+    + ('rig16', 'rig32', 'rig64', 'rig128')
+    + ('rig16-basis64', 'rig32-basis64', 'rig128-basis64')
+)
 PROFILES = ('morton', 'lattice', 'morton-lattice') + BASES + tuple('morton-' + b for b in BASES)
 AUTHOR_COMMIT = mdz.AUTHOR_COMMIT
 ADAPTIVE_POLICY = 'fieldwide-safe-adaptive-mdz-v1'

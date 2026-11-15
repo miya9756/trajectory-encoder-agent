@@ -426,6 +426,24 @@ This is the current six-member selector. Its first four members (the three `*_pr
 
 **Triangles.** Every mesh archive carries the triangle list exactly. By default it is the `(faces, 3)` index array under Zstandard, about 38 bits per triangle on the meshes measured here, which is a quarter of a character archive at tight tolerances and more at loose ones. `topology_storage="compact"` (the MDZ selector and its members) keeps the list bit for bit, row order and corner order included, and stores the smallest of three packets: the default one; differences between corners and between successive triangles; or, for each corner, its position among the vertices already known to share an edge with the previous corners, which the decoder rebuilds from the triangles it has decoded. That costs 16 to 22 bits per triangle. With it the six-member selector's archives are 86% of their size on six animated characters and 96% on six cloth simulations at `epsilon` of 0.0005 diagonals, 76% and 86% at 0.01, and 88% on nineteen further characters and 89% on five classic mesh animations at 0.0005; 47 fields at 8 or 13 tolerances, no failure, no change of winner. The default stays `legacy` so that earlier archives and recorded sizes are reproduced byte for byte; both packets decode through the same route.
 
+**Staged pipelines.** The members above are points in a larger space. A composition around MDZ is a path through three stages: an order of the vertices (`given` or `morton`), a stack of bases (none, the lattice, the linear base at rank 16, 32 or 64, a rig of 16 to 128 bones, or a rig followed by the linear base), and the coder that bounds what is left. The catalogue generates one row for every combination and names it by its path, for example `morton+rig64+basis64+mdz`; `trajectory capabilities --describe mesh-staged/portfolio` lists the axes and all 26 rows. `select_staged_mesh` measures a profile of at most twelve of them in the same search loop as every other scope: each pipeline is encoded, decoded through the public decoder and audited, so every row has a size on record, and the winner is decoded and audited once more.
+
+```python
+from trajectory_agent.staged_mesh import select_staged_mesh
+blob, plan = select_staged_mesh(
+    X, times, triangles, epsilon,
+    decoder_binaries={"mdz": "/abs/path/mdz_transport"}, profile="six")
+```
+
+```bash
+trajectory compress X.npy --triangles F.npy --epsilon 0.002 \
+  --pipelines six --decoder mdz=/abs/path/mdz_transport -o mesh.trc
+```
+
+`six` is the six members of the nested selector in the same trial order; with `topology_storage="legacy"` it returns that selector's bytes exactly, and by default it uses the compact triangle packet. It measures every pipeline in full instead of stopping one that cannot win, so it takes about one and a half times as long. What pipelines share is computed once per selection: the Morton order, the triangle packet, and a rig that several stacks start with.
+
+`dense` adds six rows chosen on the twelve development meshes: ranks 16 and 32, a rig of 32 bones alone and under the linear base, a rig of 16 bones under the linear base, and a rig of 64 bones without the linear base. On those meshes it is 93 to 99% of `six` on cloth and 92 to 99.6% on characters, depending on the tolerance. On data it was not chosen on (nineteen further characters and five classic animations, 140 selections, none failed) it is 99.3 to 100% of `six` at `epsilon` of 0.0001 to 0.0005 diagonals, 98.0 to 99.7% at 0.001 and 94 to 98% at 0.01, for up to twice the selection time. The eight further pipelines we measured, a Morton order over each base among them, add 0.3% more on the development meshes on average and at most 1%. The space around the six members is therefore nearly flat: use `six`, and `dense` when encoding time is free and the tolerance is loose. The same sweep on point fields (other ranks and rigs inside each visibility interval) found at most 1.1%, and `with-bases` is unchanged.
+
 ### Longer sequences and seeking
 
 Temporal blocks keep every original frame and use the same absolute epsilon across blocks. They trade metadata/model duplication against bounded work and random access:

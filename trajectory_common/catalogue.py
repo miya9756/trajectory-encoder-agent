@@ -12,6 +12,13 @@ Engines:
 - ``author``       a pinned external codec on an observed field
 - ``mdz-spatial``  MDZ with a spatial order or lattice model
 - ``hevc``         PLAS grid ordering plus HEVC planes
+- ``staged``       a path through the stage axes below, on a complete mesh
+
+A staged row is not a named method but a pipeline: an order of the vertices,
+a stack of bases (each fitted to what the decoded one before it leaves) and
+the coder that closes the remainder within the tolerance. Its label spells the
+path, ``morton+rig64+basis64+mdz``. Every order meets every base stack, so the
+rows are the product of the axes and a profile is a choice among them.
 
 This module contains no numerical imports, dependency probing or execution.
 """
@@ -22,8 +29,45 @@ from types import MappingProxyType
 
 from trajectory_common.mdz_policy import LOGICAL_SAFE_PROFILE
 
-SCOPES = ('trajectory', 'mesh', 'observed-field')
+SCOPES = ('trajectory', 'mesh', 'observed-field', 'mesh-staged')
 MAX_CANDIDATES = 12
+
+# The stage axes of the staged mesh pipelines.
+STAGE_ORDERS = ('given', 'morton')
+STAGE_BASES = (
+    (),
+    ('lattice',),
+    ('basis16',),
+    ('basis32',),
+    ('basis64',),
+    ('rig16',),
+    ('rig32',),
+    ('rig64',),
+    ('rig128',),
+    ('rig16', 'basis64'),
+    ('rig32', 'basis64'),
+    ('rig64', 'basis64'),
+    ('rig128', 'basis64'),
+)
+STAGE_RESIDUALS = ('mdz',)
+
+
+def stage_label(order, bases, residual):
+    """The path of a staged pipeline; the given order is not spelled out."""
+    return '+'.join(([] if order == 'given' else [order]) + list(bases) + [residual])
+
+
+def _staged(order, bases, residual):
+    return dict(
+        label=stage_label(order, bases, residual),
+        engine='staged',
+        family=residual,
+        order=order,
+        bases=bases,
+        residual=residual,
+        options=dict(model_storage='auto-bitplanes', topology_storage='compact'),
+    )
+
 
 _BITPLANES = dict(storage_layout='auto-bitplanes')
 _GROUPED_MOTION = dict(storage_layout='auto-bitplanes', ordering_mode='motion')
@@ -109,6 +153,12 @@ _ROWS = {
             dict(model_storage='auto-bitplanes'),
         ),
     ),
+    'mesh-staged': tuple(
+        _staged(order, bases, residual)
+        for residual in STAGE_RESIDUALS
+        for bases in STAGE_BASES
+        for order in STAGE_ORDERS
+    ),
 }
 
 
@@ -143,6 +193,34 @@ _PROFILES = {
         'with-video-cuda': _labels('observed-field', 10) + ('plas-hevc-cuda',),
         'with-bases': _labels('observed-field', 10) + ('mdz-basis', 'mdz-morton-basis'),
     },
+    'mesh-staged': {
+        # The six members of the nested MDZ selector, in its trial order.
+        'six': (
+            'mdz',
+            'lattice+mdz',
+            'morton+mdz',
+            'morton+lattice+mdz',
+            'basis64+mdz',
+            'rig64+basis64+mdz',
+        ),
+        # The six and the six further rows that added most on twelve development
+        # meshes: lower ranks, smaller rigs and rigs without the linear base.
+        # Rows that start with the same rig are adjacent, so it is fitted once.
+        'dense': (
+            'mdz',
+            'lattice+mdz',
+            'morton+mdz',
+            'morton+lattice+mdz',
+            'basis16+mdz',
+            'basis32+mdz',
+            'basis64+mdz',
+            'rig16+basis64+mdz',
+            'rig32+mdz',
+            'rig32+basis64+mdz',
+            'rig64+mdz',
+            'rig64+basis64+mdz',
+        ),
+    },
 }
 
 CANDIDATES = MappingProxyType(
@@ -169,6 +247,8 @@ def candidates(scope):
     rows = []
     for row in CANDIDATES[_scope(scope)]:
         row = dict(row, options=dict(row['options']))
+        if 'bases' in row:
+            row['bases'] = list(row['bases'])
         if scope == 'observed-field':
             row['source_dtypes'] = (
                 ['float32', 'float64'] if row['engine'] in ('native', 'hevc') else ['float32']

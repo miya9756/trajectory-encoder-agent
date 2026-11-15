@@ -77,7 +77,16 @@ class ObservedMdzSpatialContracts(unittest.TestCase):
                 blob, metrics = self.encode(profile)
                 record = self.decode(blob)
                 self.assertEqual(record.positions.dtype, self.X.dtype)
-                np.testing.assert_array_equal(record.positions[self.valid], self.X[self.valid])
+                if codec._parts(profile)[1] in (None, 'lattice', 'basis64', 'rig64-basis64'):
+                    np.testing.assert_array_equal(
+                        record.positions[self.valid], self.X[self.valid]
+                    )
+                else:
+                    # A coarser base leaves a float32 correction that need not
+                    # add back exactly; the codec reserves this formation error.
+                    np.testing.assert_allclose(
+                        record.positions[self.valid], self.X[self.valid], rtol=0, atol=1e-6
+                    )
                 self.assertTrue(np.isnan(record.positions[~self.valid]).all())
                 self.assertEqual(record.times.tobytes(), self.times.tobytes())
                 self.assertEqual(record.track_ids.dtype, self.ids.dtype)

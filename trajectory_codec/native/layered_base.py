@@ -35,17 +35,38 @@ def _metadata(shape, profile):
     )
 
 
-def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20):
-    """Return the serialized model for a finite float32 ``X[n, t, 3]``."""
+def rig_of(profile):
+    """The rig profile a base profile starts with."""
+    if profile in integer_rig.PROFILES:
+        return profile
+    if profile not in _LAYERED:
+        raise ValueError('Unknown layered-base profile')
+    return _LAYERED[profile][0]
+
+
+def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
+    """Return the serialized model for a finite float32 ``X[n, t, 3]``.
+
+    ``rig_model`` is the serialized rig of ``rig_of(profile)`` already fitted to
+    this field at this tolerance; it is used in place of a second fit.
+    """
     import numpy as np
     from trajectory_codec import container
 
+    if rig_model is not None and not isinstance(rig_model, bytes):
+        raise ValueError('A supplied rig must be its serialized bytes')
     if profile in integer_rig.PROFILES:
+        if rig_model is not None:
+            return rig_model
         return integer_rig.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
     if profile not in _LAYERED:
         raise ValueError('Unknown layered-base profile')
     rig, basis = _LAYERED[profile]
-    first = integer_rig.fit_model(X, rig, epsilon, max_work_bytes=max_work_bytes)
+    first = (
+        rig_model
+        if rig_model is not None
+        else integer_rig.fit_model(X, rig, epsilon, max_work_bytes=max_work_bytes)
+    )
     # The rig base and the float32 remainder stay alive while the linear base is fitted.
     left = max_work_bytes - X.nbytes * 3 - len(first) * 4
     if left < 1 << 20:
