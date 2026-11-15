@@ -112,6 +112,16 @@ SERIES = {
             model_storage='auto-bitplanes',
         ),
     ),
+    'mdz-basis': (
+        MESH,
+        _author('reference_mdz_models', 'mdz', profile='basis64', model_storage='auto-bitplanes'),
+    ),
+    'mdz-rig': (
+        MESH,
+        _author(
+            'reference_mdz_models', 'mdz', profile='rig64-basis64', model_storage='auto-bitplanes'
+        ),
+    ),
     'hrtc': (EVERY, _author('reference_hrtc', 'hrtc', profile='qp25')),
     'pfpl': (MESH, _author('reference_pfpl', 'pfpl', profile='abs-serial')),
     'sperr': (MESH, _author('reference_sperr', 'sperr', profile='planes-tn')),
