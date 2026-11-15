@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "status": "frozen-before-any-rig-run-on-these-fields",
+ "code_commit": "66f2798d6f42851189c407ffdfe8520cd1ce5b74",
+ "fields": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/neural-pilot-nov13/heldout-v1/fields.json",
+ "fields_sha256": "7f4c2271afd042b00239ab03916f4a9a54af5c2bc2bc5e19402f1cdee198e0bc",
+ "run_script_sha256": "4f714f3896ad62cde9da69152c96239dead1cae18f5e2f8afe81edfaab6f3150",
+ "primary": "rig64-basis64 as sixth member (rig_profile) against the five-member selector (basis_profile=basis64), same call, default 88 s wall and 256 MiB work",
+ "secondary": "rig16-, rig32-, rig128-basis64; best of the four bone counts is an oracle and reported as such",
+ "ratios": [
+  0.0001,
+  0.0002,
+  0.0005,
+  0.00075,
+  0.001,
+  0.002,
+  0.01,
+  0.05
+ ],
+ "rule": "every cell reported; a timeout or failure counts as a failed cell and is not rerun with a larger budget; one process per pinned core",
+ "prior_use": "These 19 fields were the held-out set of the linear-base test (commit d59feed). No rig code, pilot or setting was ever run on them; they are not newly unseen data."
+}

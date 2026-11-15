@@ -19,6 +19,17 @@ DeformingThings4D fields (``heldout-v1``) that were selected by the recipe in
 ``basis_holdout_plan.json`` from names and headers, before their geometry was
 read, and run with the member's settings unchanged.
 
+``paper/data/rig_sweep.csv`` (``rig-member-nov15``) is the five-member selector
+with and without a fitted integer rig as a sixth member, at four bone counts,
+on the twelve mesh fields and on 24 vertex ranges of the ten AMA sequences.
+Cells marked ``rerun`` hit the wall limit when twenty jobs shared the machine
+and were repeated from the same source on a pinned core; one cell timed out
+again and has no size. ``paper/data/rig_holdout.csv`` is the same comparison on
+the nineteen held-out fields, run once under ``rig_holdout_plan.json``, which
+was written before any rig code touched them. The script checks that the
+selector without the rig reproduces the five-member sizes of the two files
+above byte for byte.
+
     python paper/make_assets.py
 """
 
@@ -46,6 +57,13 @@ HOLDOUT = Path(__file__).resolve().parent / 'data' / 'basis_holdout.csv'
 HOLDOUT_SHA256 = '55ccb6c0c652e566e84f149f95782a35a34ce99c3b0358e37f39fcf724aacb59'
 HOLDOUT_PLAN = Path(__file__).resolve().parent / 'data' / 'basis_holdout_plan.json'
 HOLDOUT_PLAN_SHA256 = 'c34d405784cdd9f641fe218d4593e97768ee531d98b16b2c20987e895fecf410'
+RIG = Path(__file__).resolve().parent / 'data' / 'rig_sweep.csv'
+RIG_SHA256 = '09ec82d68ee22015e59e956cab65576e6cc4b44dff89354810087af1de04d19d'
+RIG_HOLDOUT = Path(__file__).resolve().parent / 'data' / 'rig_holdout.csv'
+RIG_HOLDOUT_SHA256 = '24d3da4b2bd686efb9b2d62d4e7bd5a867189282c10916fd0e1dcaf8f787b9ac'
+RIG_PLAN = Path(__file__).resolve().parent / 'data' / 'rig_holdout_plan.json'
+RIG_PLAN_SHA256 = '36eb4e6c95d0e7e7f9b99ab58306c30f0233e9ceba775f9ae8e53d6f8267f33d'
+RIG_PROFILE = 'rig64-basis64'
 HOLDOUT_GROUPS = ('dt4d-new-subject', 'dt4d-known-rig-new-motion')
 OUT = Path(__file__).resolve().parent / 'generated'
 MEMBER = {
@@ -555,6 +573,72 @@ def basis_table(sweep, datasets, name):
     (OUT / name).write_text('\n'.join(lines) + '\n')
 
 
+def load_rig(path, digest, baseline, fields, missing):
+    """The sixth-member sweep, checked against the five-member sizes."""
+    assert hashlib.sha256(path.read_bytes()).hexdigest() == digest
+    with path.open(newline='') as handle:
+        rows = list(csv.DictReader(handle))
+    assert len(rows) == fields * 8 * 5
+    five = {
+        (r['sample_id'], float(r['ratio'])): r['bytes'] for r in baseline if r['members'] == 'five'
+    }
+    without = {}
+    for row in rows:
+        row['positions'] = int(row['positions'])
+        if not row['bytes']:
+            assert row['selected'] == 'timeout'
+            continue
+        row['bytes'] = int(row['bytes'])
+        assert float(row['worst_over_epsilon']) <= 1
+        key = (row['sample_id'], float(row['ratio']))
+        if row['profile'] == 'none':
+            without[key] = row['bytes']
+            assert five.get(key, row['bytes']) == row['bytes'], key
+    assert sum(not r['bytes'] for r in rows) == missing
+    assert all(
+        r['bytes'] <= without[(r['sample_id'], float(r['ratio']))] for r in rows if r['bytes']
+    )
+    return rows
+
+
+def rig_points(rows, dataset, profile):
+    """Dataset totals per tolerance, tightest first."""
+    points = []
+    group = [r for r in rows if r['dataset'] == dataset and r['profile'] == profile]
+    for ratio in sorted({r['ratio'] for r in group}, key=float):
+        part = [r for r in group if r['ratio'] == ratio]
+        count = sum(r['positions'] for r in part)
+        size = sum(r['bytes'] for r in part)
+        points.append(
+            dict(
+                ratio=ratio,
+                bytes=size,
+                rate=8 * size / count,
+                wins=sum(r['selected'] == 'rig' for r in part),
+            )
+        )
+    return points
+
+
+def rig_table(rows, datasets, name, wins):
+    """Rate without and with the rig member at each tolerance, per group of fields."""
+    lines = []
+    both = [
+        list(zip(rig_points(rows, d, 'none'), rig_points(rows, d, RIG_PROFILE))) for d in datasets
+    ]
+    for pairs in zip(*both):
+        cells = ['$%g$' % (float(pairs[0][0]['ratio']) * 1e4)]
+        for five, six in pairs:
+            assert five['ratio'] == six['ratio'] and six['bytes'] <= five['bytes']
+            cells += [
+                '%.2f' % five['rate'],
+                '%.2f' % six['rate'],
+                '$%.0f\\%%$' % (100 * six['bytes'] / five['bytes']),
+            ] + (['%d' % six['wins']] if wins else [])
+        lines.append(' & '.join(cells) + r' \\')
+    (OUT / name).write_text('\n'.join(lines) + '\n')
+
+
 def basis_field_table(sweep):
     """Every mesh field at the middle tolerance: bytes, winner and time."""
     lines = []
@@ -602,6 +686,12 @@ def main():
     basis_table(held, HOLDOUT_GROUPS, 'table_basis_holdout.tex')
     winner_map(sweep, held)
     basis_field_table(sweep)
+    rig = load_rig(RIG, RIG_SHA256, sweep, 36, 1)
+    rig_table(rig, ('ama', 'dt4d', 'cloth'), 'table_rig.tex', False)
+    assert hashlib.sha256(RIG_PLAN.read_bytes()).hexdigest() == RIG_PLAN_SHA256
+    rig_held = load_rig(RIG_HOLDOUT, RIG_HOLDOUT_SHA256, held, 19, 0)
+    assert {r['sample_id'] for r in rig_held} == {r['sample_id'] for r in held}
+    rig_table(rig_held, HOLDOUT_GROUPS, 'table_rig_holdout.tex', True)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 

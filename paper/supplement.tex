@@ -477,6 +477,15 @@ All $304$ archives passed the audit; the nineteen fields hold $11.1$ million pos
 \Cref{fig:winner-map} shows the chosen member for every field and tolerance of both runs.
 \code{make\_assets.py} verifies that the held-out names are disjoint from every field used before.
 
+\paragraph{The rig runs.}
+The development comparison of the rig member covers the twelve mesh fields and the 24 vertex ranges of the captured sequences at eight tolerances, without the member and with it at 16, 32, 64 and 128 bones: $1{,}440$ selections (\code{paper/data/rig\_sweep.csv}).
+The first run started twenty processes at once, and $54$ selections exceeded the $88$\,s wall limit; these were repeated from the same source snapshot with one process per pinned core and are marked in the file.
+One of them, a cloth field with 128 bones at the middle tolerance, exceeded the limit again and has no size; no table uses it.
+The held-out comparison (\code{paper/data/rig\_holdout.csv}) ran once, from the committed revision, under a plan written and hashed before the run (\code{paper/data/rig\_holdout\_plan.json}): 64 bones as the comparison to report, the other bone counts as secondary, default limits, and no repetition of a failed cell with a larger budget.
+None failed.
+\code{make\_assets.py} verifies that the selector without the rig reproduces every five-member size of the two earlier files, and that no archive with the rig member is larger than the one without it.
+Times in these runs were taken on efficiency cores of the same processor without the controls of the main study, and the development times include the overloaded run; we quote only the held-out medians.
+
 \section{Learned Components}
 \label{sup:learned}
 

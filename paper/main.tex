@@ -24,6 +24,7 @@ On thirteen fields from three datasets, the selector changes its choice with the
 At a tolerance of $0.05\%$ of the object size it stores positions in $4.7$ to $7.5$ bits per point per frame, and it is never larger than any fixed encoder we tested at any strict tolerance.
 We also measure four refinements of individual encoders (optimal breakpoints, shared breakpoints, lossy video coding, a per-tile choice of the motion model) and two learned components (a network as the base, a network that enhances the decoded result) and find that none changes the result under a hard error bound.
 Adding one more candidate to the list does: a rank-64 linear base stored as integers, with its residual left to an existing encoder, halves the archives of the animated characters at the same tolerance, from $7.5$ to $3.4$ bits, and does the same on sixteen characters it had never been run on.
+A second added candidate, a rig fitted to the field and stored as integers under that base, removes a further $16\%$ on those characters and $11\%$ on real captured performances.
 \end{abstract}
 
 \keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
@@ -96,6 +97,7 @@ Our native temporal encoder belongs to this family, and our negative results in 
 Early work predicts vertex motion from clustered rigid or affine transforms \cite{lengyel1999compression}, from principal components \cite{alexa2000pca,karni2004softbody}, or from space-time neighbors \cite{ibarria2003dynapack}; Maglo et al.\ \cite{maglo2015survey} survey the field.
 Several of our native candidates (affine motion, rigid groups, a low-rank basis) are simple members of these families.
 The linear base of \cref{sec:basis} is the principal-component representation of Alexa and M\"uller \cite{alexa2000pca}, stored so that every machine decodes the same numbers and followed by an error-bounded residual.
+The rig of \cref{sec:rig} is a skinning decomposition in the sense of James and Twigg \cite{james2005skinning} and of Le and Deng \cite{le2012ssdr}, who fit bones and weights to a mesh animation; we store such a fit exactly and close it with a bounded residual.
 Most mesh codecs are evaluated on average or perceptual error.
 We instead enforce a hard maximum on every vertex at every frame, which is the guarantee the scientific compressors give.
 
@@ -652,7 +654,92 @@ The result on development data ($46\%$ of the four-member size at the middle tol
 The member is switched off by default and is not part of the study above, whose $201$ points use the four earlier members.
 The four-member columns reproduce the study's selector: byte for byte on DeformingThings4D, and within $0.05\%$ on cloth, where two fields received a tolerance that differs from the study's in the last binary digit.
 
+\subsection{Adding another: a fitted rig}
+\label{sec:rig}
+
+\begin{table}
+\caption{The mesh selector with the linear base (``five'') and with a fitted rig of 64 bones as a sixth member: bits per position and the size with six members relative to five. AMA is 24 vertex ranges of ten captured sequences; DT4D (DeformingThings4D) and cloth are the fields of \cref{tab:basis}. The tolerance is $10^{4}\,\epsilon/D_0$. Development data.}
+\label{tab:rig}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{AMA} & \multicolumn{3}{c}{DT4D} & \multicolumn{3}{c}{Cloth}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Tol. & five & six & rel. & five & six & rel. & five & six & rel.\\
+\midrule
+\tableinput{generated/table_rig}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{The comparison of \cref{tab:rig} on the nineteen fields of \cref{tab:holdout}, on which no rig code had been run. ``rig'' counts the fields, of 16 and of 3, on which the rig member is chosen.}
+\label{tab:righoldout}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Tol. & five & six & rel. & rig & five & six & rel. & rig\\
+\midrule
+\tableinput{generated/table_rig_holdout}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The explanation we gave for the linear base suggests a second candidate.
+If the vertices of a character follow a few bones, the bones can be stored directly.
+
+\paragraph{The candidate.}
+We fit a rig to the field, as skinning decomposition does \cite{james2005skinning,le2012ssdr}: a number of rigid bones, and for every vertex up to four of them with weights that are positive and sum to one.
+The rest pose is the first frame.
+Bones are found by clustering vertices that move rigidly together; weights and bone motions are then improved in turn.
+Nothing about the result is assumed to be good, so the fit can stay simple.
+The rig is stored as integers: rest pose and translations in steps of half the tolerance, weights in 255ths, and each rotation as a quaternion with integer components that is not normalized.
+The decoder never evaluates a sine or a cosine.
+A rotation matrix multiplied by the squared length of its quaternion has integer entries, so rotating a rest position is an integer product, followed by one division and a fixed sequence of additions and multiplications in double precision.
+The base is therefore the same on every machine, as the residual rule requires.
+The linear base of \cref{sec:basis} is then fitted to what the decoded rig leaves, and MDZ stores the rest under the tolerance.
+This composition competes as a sixth member.
+
+\paragraph{Data.}
+Besides the twelve mesh fields we use real captures here: the ten sequences of Vlasic et al.\ \cite{vlasic2008ama}, people recorded by a camera array and tracked with a template mesh of about $10{,}000$ vertices over $150$ to $250$ frames.
+A sequence exceeds the selector's limit of $8{,}192$ vertices, so each is cut into two or three ranges of consecutive vertices, 24 fields with $20.0$ million positions in all, and each range is given its own rig.
+The data ship no skeleton or weights that we could use; every rig in this section is fitted.
+
+\paragraph{Result.}
+\Cref{tab:rig} gives the result for 64 bones.
+On the captures the member is chosen on 23 of the 24 fields at the middle tolerance and the archives shrink to $89\%$ of their five-member size, from $6.68$ to $5.94$ bits per position; the gain is largest, $82$ to $86\%$, at the next three tolerances, and vanishes at the tightest and the loosest.
+On DeformingThings4D the six-member archives are $84$ to $90\%$ of the five-member ones at the six stricter tolerances.
+The rig does not replace the linear base.
+In our pilot a rig alone under MDZ was larger than the linear base alone on these characters; the gain comes from the two in sequence.
+On cloth the member is chosen on at most two fields and changes the total by $3\%$ or less.
+A garment has no bones to find.
+
+The number of bones matters less than we expected.
+Choosing the best of 16, 32, 64 and 128 bones for each field, which costs four fits, gives $84\%$ instead of $89\%$ on the captures and $84\%$ instead of $85\%$ on DeformingThings4D at the middle tolerance.
+
+\paragraph{Held-out check.}
+The bone count, the precisions and the fitting schedule were chosen on the fields of \cref{tab:rig}.
+We then fixed the code and the plan and ran the comparison once on the nineteen fields of \cref{tab:holdout}.
+Those fields are not new to us, since the linear base was tested on them, but no rig had been fitted to any of them.
+\Cref{tab:righoldout} gives the result.
+On the sixteen new characters the rig member is chosen on every field at the three middle tolerances, and the archives are $81$ to $84\%$ of their five-member size there; at the middle tolerance $4.06$ bits per position become $3.43$, with single fields between $72\%$ and $96\%$.
+On the three new motions of known rigs they are $75$ to $77\%$ at the five stricter tolerances.
+All $760$ archives passed the audit, none failed or ran out of time, and the five-member sizes are those of \cref{tab:holdout} byte for byte.
+Taken with \cref{tab:holdout}, the two added members bring these sixteen characters from $8.49$ to $3.43$ bits per position.
+
+\paragraph{Cost and status.}
+Fitting is slow.
+In the held-out run a selection with the rig took a median of $37$\,s per field against $9$\,s without it, on one core that was not controlled as in \cref{sec:cost}; with 128 bones single fields came within a second of the $88$\,s limit.
+The member is switched off by default.
+It took two modules of about $580$ lines and some forty changed lines elsewhere; the loop, the audit and the decoder registry again did not change.
+A rig that is supplied with the data, rather than fitted, would cost no fitting time and could be stored the same way; we have not tested that case.
+
 \subsection{Cost}
+\label{sec:cost}
 
 Selection is not free, and \cref{fig:time} shows what it costs.
 The selector encodes, decodes and audits every candidate, so encoding takes roughly the sum of its candidates' times.
@@ -681,7 +768,8 @@ All thirteen fields were used while the system was built.
 The results show that the system works on them, and that the best encoder varies; they are not an estimate of performance on unseen data.
 For the four-member selector the only held-out evidence is the four DeformingThings4D subjects of \cref{sec:negative}, where it was $4.9\%$ smaller than plain MDZ.
 The linear base of \cref{sec:basis} is the exception: its idea, rank and precisions were found on the twelve mesh fields, and it was then run unchanged on nineteen held-out DeformingThings4D fields (\cref{tab:holdout}).
-That test covers one dataset.
+The rig of \cref{sec:rig} was developed on the same twelve fields and on the captured sequences, and then run once on those nineteen fields (\cref{tab:righoldout}).
+Both tests cover one dataset.
 The gain rests on a property of skinned animation and should not be expected of meshes in general, as the cloth columns of \cref{tab:basis} show; we have no held-out cloth.
 
 \paragraph{Best on the list, not best possible.}
@@ -690,7 +778,7 @@ A better encoder that is not in the catalogue will not be found.
 Adding it is one new row, an adapter case and a decoder route.
 
 \paragraph{One nested selector remains.}
-On meshes, the four MDZ compositions (and the linear base, when it is switched on) are selected by a loop inside the MDZ adapter, which shares fitted models between its members and stops a member early once it provably cannot beat the incumbent.
+On meshes, the four MDZ compositions (and the linear base and the rig, when they are switched on) are selected by a loop inside the MDZ adapter, which shares fitted models between its members and stops a member early once it provably cannot beat the incumbent.
 It follows the same rules (fresh decode, full audit, complete bytes, earlier candidate wins ties) but is not yet an instance of \cref{alg:search}.
 The mesh results in this paper come from that loop.
 
@@ -718,7 +806,7 @@ We presented a system that compresses dense trajectories by choosing among exist
 The method is a loop that tries a list and keeps the smallest result that survives an honest check.
 The work was in the structure around it: one record, one catalogue, one adapter, one loop, one registry, and a few rules that keep failed, partial or unverified results from ever looking like winners.
 On the data we tested, choosing well was worth more than any single improvement to an encoder, and the structure leaves a place to put the next encoder when someone writes it.
-We used that place once ourselves: a linear base added as a fifth candidate halved the archives of the animated characters and left the cloth results at tight tolerances exactly as they were.
+We used that place twice ourselves: a linear base added as a fifth candidate halved the archives of the animated characters, a fitted rig added as a sixth took off a further sixth, and both left the cloth results at tight tolerances as they were.
 
 \paragraph{Author contributions.}
 Mingyang Song proposed the project, chose the methods to combine and directed the work.
