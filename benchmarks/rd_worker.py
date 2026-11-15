@@ -66,6 +66,7 @@ def encode_case(values, case, epsilon, binaries, protocol, wall):
     x, clock = values['positions'], values['times']
     kind = spec['encoder']
     if kind == 'selector' and case['record_scope'] == 'observed':
+        from benchmarks.rd_study import POINT_SELECTOR_PROFILE
         from trajectory_agent.observed import select_field_encoder
 
         return select_field_encoder(
@@ -76,7 +77,7 @@ def encode_case(values, case, epsilon, binaries, protocol, wall):
             track_ids=values['track_ids'],
             organ_labels=values['organ_labels'],
             decoder_binaries={k: binaries[k] for k in ('mdz', 'hrtc')},
-            profile='balanced',
+            profile=POINT_SELECTOR_PROFILE,
             objective='plain',
             batch_tracks=128,
             max_work_bytes=work,

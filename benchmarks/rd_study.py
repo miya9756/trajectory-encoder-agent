@@ -69,6 +69,9 @@ FOUR_MEMBER_OPTIONS = dict(
 MESH_SELECTOR_OPTIONS = dict(
     FOUR_MEMBER_OPTIONS, basis_profile='basis64', rig_profile='rig64-basis64'
 )
+# The current point-field selector: the ten balanced candidates and the integer
+# linear base under MDZ, with and without Morton-ordered rows.
+POINT_SELECTOR_PROFILE = 'with-bases'
 
 
 def _author(module, binary, **options):
@@ -432,6 +435,7 @@ def prepare(args):
         coarse_ratios=COARSE_RATIOS,
         video_crfs=VIDEO_CRFS,
         mesh_selector_options=MESH_SELECTOR_OPTIONS,
+        point_selector_profile=POINT_SELECTOR_PROFILE,
         ordering='series in declared order, then setting, then field; serial encode then cold decode',
     )
     dump(out / 'manifest.json', manifest)
