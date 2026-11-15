@@ -70,7 +70,13 @@ raise SystemExit(main(sys.argv[1:]))
             return catalogue.candidates('observed-field')
 
         result = self.discovery('--scope', 'observed-field', '--visibility', 'gaps')
-        self.assertEqual([x['id'] for x in result['capabilities']], ['observed-field/portfolio'])
+        self.assertEqual(
+            [x['id'] for x in result['capabilities']],
+            ['observed-field/portfolio', 'observed-field/tiled'],
+        )
+        tiled = c.describe_capability('observed-field/tiled')
+        self.assertEqual(tiled['limits']['max_tile_work_bytes'], 256 << 20)
+        self.assertEqual(tiled['profile_members'], {k: list(v) for k, v in PROFILES.items()})
         card = c.describe_capability('observed-field/portfolio')
         self.assertEqual(card['profile_members'], {k: list(v) for k, v in PROFILES.items()})
         self.assertEqual(

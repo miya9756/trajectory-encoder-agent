@@ -70,6 +70,7 @@ written:
 | `trajectory` (points, streaming) | [selection.py](trajectory_agent/selection.py) `select_encoder` | sampled pilot tiles | a plan; [cli.py](trajectory_agent/cli.py) then streams and audits every batch with the same `audit_packet` check |
 | `mesh` (fully visible, fixed topology) | [mesh.py](trajectory_agent/mesh.py) `select_mesh_encoder` | the complete mesh | archive bytes and plan |
 | `observed-field` (births, retirement, gaps) | [observed.py](trajectory_agent/observed.py) `select_field_encoder` | the complete field | archive bytes and plan |
+| `observed-field`, above the selector's limits | [tiled_field.py](trajectory_agent/tiled_field.py) `select_tiled_field` | spatial tiles, each one complete `select_field_encoder` run | one container of the tile archives and plan |
 | `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
 
 The mesh and observed-field selectors charge the retained incumbent to the
