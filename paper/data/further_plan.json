@@ -1,0 +1,62 @@
+{
+ "schema": 1,
+ "status": "frozen-before-any-selector-run-on-these-fields",
+ "code_commit": "f94741419a340732ccccb0502a371b3aac47d9a3",
+ "scripts": {
+  "dev_gs_profiles.py": "cf6f03a1e3bb3913e81c113acf9c58aa4af2f1d8c0615ca415518c76135eae27",
+  "make_plan.py": "0564e815407cdb4ba31af3abe38ad1bfcd0b9d4a37c59c4c30bca11f0ec1d5d4",
+  "pilot_gs_bases.py": "c90f1df955ede38877c94ae1ba97e584baa308e8c541233131dc7658285b73fb",
+  "pool.py": "a0fe7903526c1796b5b92e96c4af3483374479a7c01f8f30a0a0d732b2eeba6c",
+  "prepare_gs.py": "dde59bd8bc8b8b20967fd93ccb3e9ae6da762b056ecbf711a0e3314ea97e6f50",
+  "prepare_sumner.py": "b81907afe3551095ea8d462b05930f9d541c09bba4e2f709b1a41af5b558c27c",
+  "prepare_water.py": "4b6c604e6b55f0c190d45a6c60d71a26461c07a4bc814ff2e779aeafd7be8bda",
+  "remote_zip.py": "8fe318378116d9971b9958e646a25951d0266eea10aed4c774d1e3a3563f38b6",
+  "run_mesh.py": "79c0a783e6b4566a09214a0921e02a44e1e7250c3c41bd04c3d043447a3748b2",
+  "run_tiled.py": "39ffd446064df95977641a0fcff1c0eac81c5d4e29d8ddfc37574ce0dbd3baee"
+ },
+ "inputs": {
+  "meshes": "40b52eab4f52fd8260d2b7167555246e0375aa14d0a7283421a9ee35b1bca64f",
+  "particles": "eb98f87ed53838bd15ccdd85c66559aa7c6d216c996302affb4c967b9631eafd"
+ },
+ "gaussian_inputs": "The five scene archives were still downloading when this plan was frozen. Their prepared field list and hashes are written to prepared/dyn3dgs/fields.json by prepare_gs.py before any Gaussian run; the scenes, the foreground rule and everything below are fixed here.",
+ "development": "Dynamic 3D Gaussians tennis (foreground) is the only point field used to choose the two members of the with-bases profile and is reported as development data. The mesh selector is unchanged since b610ae3.",
+ "gaussians": {
+  "fields": "Dynamic 3D Gaussians pretrained output: basketball, boxes, football, juggle, softball; all foreground Gaussian centres (seg_colors[:,0] > 0.5), 150 frames; tolerance scale = first-frame foreground bbox diagonal",
+  "ratios": [
+   0.0001,
+   0.0005,
+   0.001,
+   0.01
+  ],
+  "primary": "select_tiled_field profile with-bases against profile balanced, complete bytes of the whole field, all defaults",
+  "secondary": "at 5e-4 only: explicit candidates mdz-morton-basis and mdz-morton-rig per tile, to see whether the rig would win tiles; not part of any selector result"
+ },
+ "particles": {
+  "fields": "Learning to Simulate Water-3D, the first four trajectories of test.tfrecord in file order; every particle, 801 frames",
+  "ratios": [
+   0.0001,
+   0.0005,
+   0.001,
+   0.01
+  ],
+  "primary": "same two profiles through select_tiled_field, all defaults",
+  "expectation": "no gain expected from the bases; a loss or a tie is a reportable result"
+ },
+ "meshes": {
+  "fields": "Sumner and Popovic horse-gallop, horse-collapse, camel-gallop, camel-collapse, elephant-gallop; animation frames in numeric order without the reference pose; 16 contiguous vertex ranges (8,192-vertex cap); tolerance scale = whole-mesh first-frame bbox diagonal; cross-range triangles counted raw at 12 bytes",
+  "ratios": [
+   0.0001,
+   0.0002,
+   0.0005,
+   0.00075,
+   0.001,
+   0.002,
+   0.01,
+   0.05
+  ],
+  "primary": "six-member mesh selector (basis64, rig64-basis64) against the five- and four-member selectors, same call, default 88 s wall and 256 MiB work",
+  "also": "KG error (100 * ||A - A_hat||_F / ||A - frame means||_F) per sequence, for comparison with the animated-mesh literature"
+ },
+ "rule": "every cell is reported; a timeout or failure is a failed cell and is not rerun with a larger budget; one process per pinned core (cores 16-31), one numerical thread, 3 GiB address space per process",
+ "prior_use": "None of these fields was ever given to any encoder, pilot or setting of this project before this plan. Only their shapes, counts and bounding boxes were read during preparation."
+}

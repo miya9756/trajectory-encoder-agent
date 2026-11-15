@@ -1,0 +1,47 @@
+{
+ "camel-collapse": {
+  "vertices": 21887,
+  "frames": 53,
+  "faces": 43814,
+  "parts": 3,
+  "d0": 206.1668902587754,
+  "cross_triangles": 1402,
+  "squared_deviation_from_frame_means": 4401433539.489422
+ },
+ "camel-gallop": {
+  "vertices": 21887,
+  "frames": 48,
+  "faces": 43814,
+  "parts": 3,
+  "d0": 1.2677157955523157,
+  "cross_triangles": 1402,
+  "squared_deviation_from_frame_means": 127398.88999022364
+ },
+ "elephant-gallop": {
+  "vertices": 42321,
+  "frames": 48,
+  "faces": 84638,
+  "parts": 6,
+  "d0": 1.790917979648992,
+  "cross_triangles": 44746,
+  "squared_deviation_from_frame_means": 333468.7980906856
+ },
+ "horse-collapse": {
+  "vertices": 8431,
+  "frames": 53,
+  "faces": 16843,
+  "parts": 2,
+  "d0": 278.81538973853003,
+  "cross_triangles": 538,
+  "squared_deviation_from_frame_means": 2506811778.9428053
+ },
+ "horse-gallop": {
+  "vertices": 8431,
+  "frames": 48,
+  "faces": 16843,
+  "parts": 2,
+  "d0": 1.5167559093267946,
+  "cross_triangles": 545,
+  "squared_deviation_from_frame_means": 66741.14289723683
+ }
+}

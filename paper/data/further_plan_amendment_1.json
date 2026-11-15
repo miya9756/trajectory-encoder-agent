@@ -1,0 +1,10 @@
+{
+ "plan_sha256": "63f0bd83dc10b292598d280958d255448c1662f57a6c03a895f47445746277de",
+ "amendment": 1,
+ "change": "prepared/sumner/fields.json listed its arrays by relative path and every mesh job stopped at file open, before any selection. The paths were made absolute; array hashes are unchanged and were rechecked.",
+ "meshes_fields_sha256": {
+  "old": "40b52eab4f52fd8260d2b7167555246e0375aa14d0a7283421a9ee35b1bca64f",
+  "new": "bd24f25aeacf5e93c1411e2fbc6f8f01b5d9c7a5b39d6dca262dbc14bbe441cb"
+ },
+ "mesh_results_before_change": 0
+}

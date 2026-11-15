@@ -1,0 +1,57 @@
+{
+ "plan_sha256": "63f0bd83dc10b292598d280958d255448c1662f57a6c03a895f47445746277de",
+ "written": "before any Gaussian job",
+ "fields_sha256": "33d1a46bfefcf276280f2280cf085e577189de10c751213b03e7de04cb87657d",
+ "fields": [
+  {
+   "sample_id": "basketball",
+   "shape": [
+    112592,
+    150,
+    3
+   ],
+   "sha256": "74d5bd95dbb3ceb1ad45bf90db72080da78eb8e0bea796208e297a08173bfe21",
+   "source_sha256": "ab5029a15ea03a0e1039b18e44920218175f61ccb00df382eb61d2357bb418e1"
+  },
+  {
+   "sample_id": "boxes",
+   "shape": [
+    67887,
+    150,
+    3
+   ],
+   "sha256": "a4454b04847b07babc41f6141d632a0037c6cb8500b5a5f29b79e02d583344d7",
+   "source_sha256": "fc13fb5702d3888aa1adcf38c04a0583aee4719041ca48602e7d57afc3a9f4c7"
+  },
+  {
+   "sample_id": "football",
+   "shape": [
+    88465,
+    150,
+    3
+   ],
+   "sha256": "b26da361a3a1f337e579cac28e041ddf8a0a519300f14d689985c349e884d878",
+   "source_sha256": "1614f76954bffe9f91b133f5073390b083996967604eaa991b87c40d384e31eb"
+  },
+  {
+   "sample_id": "juggle",
+   "shape": [
+    65641,
+    150,
+    3
+   ],
+   "sha256": "ade2abc667a083a39a3b8d5eb4d5883ac6acd55664658cc9b4f440d029d381e5",
+   "source_sha256": "edbe38a0f519c17afd12d212667fe9d45e6030451f9823cfc8902ba97d8cea6b"
+  },
+  {
+   "sample_id": "softball",
+   "shape": [
+    59298,
+    150,
+    3
+   ],
+   "sha256": "6604707f862396348f83803fd9f128626f786504e1d6b054e58d73ac9f66f527",
+   "source_sha256": "eb9113fbe8307bb9079dd43c2c14c58da0aebee79af6dffe8524759d8736168f"
+  }
+ ]
+}

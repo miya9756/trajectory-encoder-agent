@@ -30,16 +30,29 @@ was written before any rig code touched them. The script checks that the
 selector without the rig reproduces the five-member sizes of the two files
 above byte for byte.
 
-The mesh selector of the published study had four members. The paper reports
-the current one, which has six. ``paper/data/selector6_points.csv`` and
-``selector6_cases.csv`` are the point file and the per-case winners of a rerun
-of the driver's selector series with the six members (``selector6-v1``), and
-``bases_points.csv`` is a run of the two added compositions as fixed series
-(``bases-v1``), both under the driver and limits of the study. The script
-replaces the selector's mesh points by the rerun, after checking that the
-GrowFields selector is unchanged byte for byte and that no six-member archive
-set is larger than the four-member one. All other series keep their published
-points.
+The selectors of the published study had four mesh members and ten point-field
+members. The paper reports the current ones, with six and twelve.
+``paper/data/selector6_points.csv`` and ``selector6_cases.csv`` are the point
+file and the per-case winners of a rerun of the driver's selector series with
+the six mesh members and the ten point-field members (``selector6-v1``);
+``selector12_points.csv`` and ``selector12_cases.csv`` are a second rerun with
+six and twelve (``selector12-v1``); ``bases_points.csv`` is a run of the two
+added mesh compositions as fixed series (``bases-v1``). All ran under the
+driver and limits of the study. The script replaces the selector's points by
+the second rerun, after checking that the first reproduces the published
+GrowFields selector byte for byte and is never larger than the four-member
+selector on meshes, and that the second reproduces the first on meshes byte for
+byte, winner for winner, and is never larger on GrowFields. All other series
+keep their published points.
+
+``paper/data/further_*`` hold three sources that were fetched after the system
+was complete and run once under ``further_plan.json`` (``newdata-nov15``): the
+foreground Gaussian centres of five Dynamic 3D Gaussians scenes and the first
+four Water-3D test trajectories through the tiled point-field selector with ten
+and with twelve members, and five Sumner and Popovic mesh animations, cut into
+vertex ranges, through the mesh selector with four, five and six members.
+``further_tiles_dev.csv`` and the ``dyn3dgs-dev`` rows are the development
+scene on which the two added point-field members were chosen.
 
     python paper/make_assets.py
 """
@@ -72,6 +85,10 @@ SIX = Path(__file__).resolve().parent / 'data' / 'selector6_points.csv'
 SIX_SHA256 = '61050c18e771e3606f7cb6745947ec83754f07bbbd62404b7c11d83f7d4e3030'
 SIX_CASES = Path(__file__).resolve().parent / 'data' / 'selector6_cases.csv'
 SIX_CASES_SHA256 = '15eaead9bc30d288e6741a3eacc8e34a5555dec7ac6d3483c4b60c90c72c8965'
+TWELVE = Path(__file__).resolve().parent / 'data' / 'selector12_points.csv'
+TWELVE_SHA256 = '194d3ec05498dc0368985e2c6b5b91cd726c3d19eacc0613e440069be6d0c20f'
+TWELVE_CASES = Path(__file__).resolve().parent / 'data' / 'selector12_cases.csv'
+TWELVE_CASES_SHA256 = '581453217dc060b6a45f82e429967b162a5f58d877eefd23e80dbb6e95535805'
 BASES = Path(__file__).resolve().parent / 'data' / 'bases_points.csv'
 BASES_SHA256 = '403f706ac7f539d2cb2c2d2c39724533e47ac3cc06881d7e648f8e5bd3f337fd'
 COARSE = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
@@ -82,6 +99,35 @@ RIG_HOLDOUT_SHA256 = '24d3da4b2bd686efb9b2d62d4e7bd5a867189282c10916fd0e1dcaf8f7
 RIG_PLAN = Path(__file__).resolve().parent / 'data' / 'rig_holdout_plan.json'
 RIG_PLAN_SHA256 = '36eb4e6c95d0e7e7f9b99ab58306c30f0233e9ceba775f9ae8e53d6f8267f33d'
 RIG_PROFILE = 'rig64-basis64'
+DATA = Path(__file__).resolve().parent / 'data'
+# Three further sources, run once under ``further_plan.json`` (see the module text).
+FURTHER_SHA256 = {
+    'further_plan.json': '63f0bd83dc10b292598d280958d255448c1662f57a6c03a895f47445746277de',
+    'further_plan_amendment_1.json': '57c12061b711d3cf8f0b202e6ac97400200d5c970f2d1b623e57d7a55d4347a5',
+    'further_plan_amendment_2.json': '5dc55c00cb0b7db4a5145ed1d9d9ab02d409cd5186bfcd4a703610417ec83a56',
+    'further_gaussian_inputs.json': '620ff40a4b419e11e46c12fc42b1ecf4c2e519aa930430984f41bdeed34fab31',
+    'further_tiled.csv': '07d9dd986dbe813c720f31e1f774f05e0702e7074d3f020ee5295e4d1ac261fc',
+    'further_tiles_dev.csv': '1f3938ba816e0beba119d2be53510a89fc65bb71656c33c22865782862a28bc9',
+    'further_meshes.csv': '9dfd6cb0d01b5c997db82fdf49770d15c88379ae2a914b7cc089a3d20ae28a8d',
+    'further_meshes_meta.json': 'a476ea99ded5250762de05e2cd0cb0ad6bd00b4502a8421a0f5baa26d6337d45',
+    'further_particles_meta.json': '5224c7cc98224f406f2f6574ea4a4ffeceb61eac6472e3c79dcd10cad509541c',
+}
+FURTHER_RATIOS = (1e-4, 5e-4, 1e-3, 1e-2)
+POINT_BASES = ('mdz-basis', 'mdz-morton-basis')
+SCENE = {
+    'tennis': 'tennis (development)',
+    'test-00': 'trajectory 0',
+    'test-01': 'trajectory 1',
+    'test-02': 'trajectory 2',
+    'test-03': 'trajectory 3',
+}
+SEQUENCE = {
+    'horse-gallop': 'horse, gallop',
+    'horse-collapse': 'horse, collapse',
+    'camel-gallop': 'camel, gallop',
+    'camel-collapse': 'camel, collapse',
+    'elephant-gallop': 'elephant, gallop',
+}
 HOLDOUT_GROUPS = ('dt4d-new-subject', 'dt4d-known-rig-new-motion')
 OUT = Path(__file__).resolve().parent / 'generated'
 MEMBER = {
@@ -206,8 +252,18 @@ def load_rerun(path, digest, count):
 
 
 def current(rows):
-    """The study with the mesh selector's points replaced by the six-member rerun."""
+    """The study with the selector's points replaced by the rerun of the current selectors."""
     six = load_rerun(SIX, SIX_SHA256, 39)
+    twelve = load_rerun(TWELVE, TWELVE_SHA256, 39)
+    earlier = {(r['dataset'], r['setting']): r for r in six}
+    for row in twelve:
+        before = earlier[(row['dataset'], row['setting'])]
+        if row['dataset'] == 'growfields':
+            # The twelve point-field members contain the ten of the earlier rerun.
+            assert row['complete_bytes'] <= before['complete_bytes']
+        else:
+            # The mesh selector is the same six members: reproduced byte for byte.
+            assert row['complete_bytes'] == before['complete_bytes']
     bases = load_rerun(BASES, BASES_SHA256, 20)
     assert {r['series'] for r in bases} == {'mdz-basis', 'mdz-rig'}
     for row in six:
@@ -226,8 +282,8 @@ def current(rows):
             assert old[0]['complete_bytes'] == row['complete_bytes']
         else:
             assert row['complete_bytes'] <= old[0]['complete_bytes']
-    kept = [r for r in rows if r['series'] != 'selector' or r['dataset'] == 'growfields']
-    added = [r for r in six if r['dataset'] != 'growfields'] + bases
+    kept = [r for r in rows if r['series'] != 'selector']
+    added = twelve + bases
     # The selector holds both compositions, so it cannot be larger than either.
     for row in bases:
         mine = at(added, row['dataset'], 'selector', row['ceiling'])
@@ -238,8 +294,17 @@ def current(rows):
 def choices_table():
     """Which candidate the selector chose, per dataset, strict and coarse."""
     assert hashlib.sha256(SIX_CASES.read_bytes()).hexdigest() == SIX_CASES_SHA256
+    assert hashlib.sha256(TWELVE_CASES.read_bytes()).hexdigest() == TWELVE_CASES_SHA256
     with SIX_CASES.open(newline='') as handle:
+        before = {(r['sample_id'], r['setting']): r for r in csv.DictReader(handle)}
+    with TWELVE_CASES.open(newline='') as handle:
         cases = list(csv.DictReader(handle))
+    for row in cases:
+        old = before[(row['sample_id'], row['setting'])]
+        if row['dataset'] == 'growfields':
+            assert int(row['complete_bytes']) <= int(old['complete_bytes'])
+        else:
+            assert (row['complete_bytes'], row['selected']) == (old['complete_bytes'], old['selected'])
     assert len(cases) == 169
     assert all(r['encode_status'] == 'pass' and r['decode_status'] == 'pass' for r in cases)
     names = dict(MEMBER, **{'native-temporal': 'Native temporal', 'hrtc': 'HRTC'})
@@ -251,6 +316,7 @@ def choices_table():
         basis='MDZ + linear base',
         rig='MDZ + rig + linear base',
     )
+    names.update({'mdz-basis': 'MDZ + linear base', 'mdz-morton-basis': 'MDZ + Morton + linear base'})
     lines = []
     for dataset, title in DATASETS:
         part = [r for r in cases if r['dataset'] == dataset]
@@ -772,6 +838,227 @@ def ablation_table(held, rig_held):
     (OUT / 'table_ablation.tex').write_text('\n'.join(lines) + '\n')
 
 
+def load_further():
+    """The three further sources: tiled point fields, classic meshes and their plan."""
+    for name, digest in FURTHER_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    plan = json.loads((DATA / 'further_plan.json').read_text())
+    assert plan['status'] == 'frozen-before-any-selector-run-on-these-fields'
+    for index in (1, 2):
+        note = json.loads((DATA / ('further_plan_amendment_%d.json' % index)).read_text())
+        assert note['plan_sha256'] == FURTHER_SHA256['further_plan.json']
+    with (DATA / 'further_tiled.csv').open(newline='') as handle:
+        tiled = list(csv.DictReader(handle))
+    for row in tiled:
+        for key in ('tracks', 'frames', 'tiles', 'bytes'):
+            row[key] = int(row[key])
+        for key in ('ratio', 'seconds', 'worst_over_epsilon', 'max_tile_seconds'):
+            row[key] = float(row[key])
+        row['winners'] = json.loads(row['winners'])
+        assert row['worst_over_epsilon'] <= 1 and sum(row['winners'].values()) == row['tiles']
+    assert len(tiled) == 85
+    cells = {(r['group'], r['field'], r['ratio'], r['profile']): r for r in tiled}
+    for (group, field, ratio, profile), row in cells.items():
+        if profile == 'with-bases':
+            ten = cells[(group, field, ratio, 'balanced')]
+            # The twelve members contain the ten, tile by tile.
+            assert row['bytes'] <= ten['bytes'] and row['tiles'] == ten['tiles']
+            assert not set(ten['winners']) & set(POINT_BASES)
+    with (DATA / 'further_meshes.csv').open(newline='') as handle:
+        meshes = list(csv.DictReader(handle))
+    for row in meshes:
+        for key in ('vertices', 'frames', 'faces', 'bytes'):
+            row[key] = int(row[key])
+        for key in ('ratio', 'seconds', 'worst_over_epsilon', 'squared_error'):
+            row[key] = float(row[key])
+        assert row['worst_over_epsilon'] <= 1
+    assert len(meshes) == 16 * 8 * 3
+    sizes = {(r['part'], r['ratio'], r['members']): r['bytes'] for r in meshes}
+    for (part, ratio, members), size in sizes.items():
+        if members == 'four':
+            assert sizes[(part, ratio, 'six')] <= sizes[(part, ratio, 'five')] <= size
+    meta = json.loads((DATA / 'further_meshes_meta.json').read_text())
+    for name, row in meta.items():
+        parts = {r['part']: r['vertices'] for r in meshes if r['sequence'] == name}
+        assert len(parts) == row['parts'] and sum(parts.values()) == row['vertices']
+    with (DATA / 'further_tiles_dev.csv').open(newline='') as handle:
+        dev = [r for r in csv.DictReader(handle)]
+    return tiled, meshes, meta, dev
+
+
+def tiled_pool(tiled, group, profile, ratio, field=None):
+    """Sum of the complete archives of a group of tiled fields at one tolerance."""
+    rows = [
+        r
+        for r in tiled
+        if r['group'] == group
+        and r['profile'] == profile
+        and r['ratio'] == ratio
+        and field in (None, r['field'])
+    ]
+    assert rows
+    size = sum(r['bytes'] for r in rows)
+    slots = sum(r['tracks'] * r['frames'] for r in rows)
+    wins = {}
+    for row in rows:
+        for label, count in row['winners'].items():
+            wins[label] = wins.get(label, 0) + count
+    return dict(
+        bytes=size,
+        rate=8 * size / slots,
+        seconds=sum(r['seconds'] for r in rows),
+        tiles=sum(r['tiles'] for r in rows),
+        tracks=sum(r['tracks'] for r in rows),
+        fields=len(rows),
+        wins=wins,
+        base_tiles=sum(wins.get(label, 0) for label in POINT_BASES),
+    )
+
+
+def mesh_pool(meshes, meta, members, ratio, sequence=None):
+    """Sum over vertex ranges, with the triangles that cross a range counted raw."""
+    names = [sequence] if sequence else sorted(meta)
+    rows = [
+        r
+        for r in meshes
+        if r['sequence'] in names and r['members'] == members and r['ratio'] == ratio
+    ]
+    assert len(rows) == sum(meta[n]['parts'] for n in names)
+    size = sum(r['bytes'] for r in rows) + 12 * sum(meta[n]['cross_triangles'] for n in names)
+    slots = sum(meta[n]['vertices'] * meta[n]['frames'] for n in names)
+    spread = sum(meta[n]['squared_deviation_from_frame_means'] for n in names)
+    return dict(
+        bytes=size,
+        rate=8 * size / slots,
+        seconds=sum(r['seconds'] for r in rows),
+        parts=len(rows),
+        rig=sum(r['selected'] == 'rig' for r in rows),
+        base=sum(r['selected'] in ('rig', 'basis') for r in rows),
+        kg=100 * (sum(r['squared_error'] for r in rows) / spread) ** 0.5,
+    )
+
+
+def further_table(tiled, meshes, meta):
+    """Main text: each further source without and with the bases, four tolerances."""
+    lines = []
+    for title, group in (('Gaussian scenes', 'dyn3dgs'), ('Fluid particles', 'water3d')):
+        for index, ratio in enumerate(FURTHER_RATIOS):
+            ten = tiled_pool(tiled, group, 'balanced', ratio)
+            twelve = tiled_pool(tiled, group, 'with-bases', ratio)
+            lines.append(
+                '%s & $%g$ & %.2f & %.2f & $%.0f\\%%$ & %d/%d \\\\'
+                % (
+                    title if index == 0 else '',
+                    ratio * 1e4,
+                    ten['rate'],
+                    twelve['rate'],
+                    100 * twelve['bytes'] / ten['bytes'],
+                    twelve['base_tiles'],
+                    twelve['tiles'],
+                )
+            )
+        lines.append(r'\midrule')
+    for index, ratio in enumerate(FURTHER_RATIOS):
+        four = mesh_pool(meshes, meta, 'four', ratio)
+        six = mesh_pool(meshes, meta, 'six', ratio)
+        lines.append(
+            '%s & $%g$ & %.2f & %.2f & $%.0f\\%%$ & %d/%d \\\\'
+            % (
+                'Classic meshes' if index == 0 else '',
+                ratio * 1e4,
+                four['rate'],
+                six['rate'],
+                100 * six['bytes'] / four['bytes'],
+                six['base'],
+                six['parts'],
+            )
+        )
+    (OUT / 'table_further.tex').write_text('\n'.join(lines) + '\n')
+
+
+def further_fields_table(tiled, groups, name):
+    """Supplement: every tiled field, ten and twelve members at four tolerances."""
+    lines = []
+    for group in groups:
+        fields = sorted({r['field'] for r in tiled if r['group'] == group})
+        if lines:
+            lines.append(r'\midrule')
+        for field in fields:
+            first = tiled_pool(tiled, group, 'with-bases', FURTHER_RATIOS[0], field)
+            cells = [
+                SCENE.get(field, field),
+                format(first['tracks'], ',').replace(',', '{,}'),
+                '%d' % first['tiles'],
+            ]
+            for ratio in FURTHER_RATIOS:
+                ten = tiled_pool(tiled, group, 'balanced', ratio, field)
+                twelve = tiled_pool(tiled, group, 'with-bases', ratio, field)
+                cells += ['%.2f' % ten['rate'], '%.2f' % twelve['rate']]
+            lines.append(' & '.join(cells) + r' \\')
+    (OUT / name).write_text('\n'.join(lines) + '\n')
+
+
+def further_mesh_tables(meshes, meta):
+    """Supplement: the classic meshes per sequence and pooled over all tolerances."""
+    lines = []
+    for name, title in SEQUENCE.items():
+        row = meta[name]
+        four, five, six = (mesh_pool(meshes, meta, m, 5e-4, name) for m in ('four', 'five', 'six'))
+        lines.append(
+            '%s & %s & %d & %d & %.2f & %.2f & %.2f & %d & %.3f & %.0f \\\\'
+            % (
+                title,
+                format(row['vertices'], ',').replace(',', '{,}'),
+                row['frames'],
+                row['parts'],
+                four['rate'],
+                five['rate'],
+                six['rate'],
+                six['rig'],
+                six['kg'],
+                six['seconds'],
+            )
+        )
+    (OUT / 'table_further_meshes.tex').write_text('\n'.join(lines) + '\n')
+    lines = []
+    for ratio in sorted({r['ratio'] for r in meshes}):
+        four, five, six = (mesh_pool(meshes, meta, m, ratio) for m in ('four', 'five', 'six'))
+        lines.append(
+            '$%g$ & %.2f & %.2f & %.2f & $%.0f\\%%$ & $%.0f\\%%$ & %d & %.3f \\\\'
+            % (
+                ratio * 1e4,
+                four['rate'],
+                five['rate'],
+                six['rate'],
+                100 * six['bytes'] / five['bytes'],
+                100 * six['bytes'] / four['bytes'],
+                six['rig'],
+                six['kg'],
+            )
+        )
+    (OUT / 'table_further_mesh_pooled.tex').write_text('\n'.join(lines) + '\n')
+
+
+def further_dev_table(dev):
+    """Supplement: the four point-field base profiles on tiles of the development scene."""
+    profiles = ('basis64', 'morton-basis64', 'rig64-basis64', 'morton-rig64-basis64')
+    lines = []
+    for ratio in FURTHER_RATIOS:
+        cells = ['$%g$' % (ratio * 1e4)]
+        for profile in profiles:
+            values = sorted(
+                int(r['bytes']) / int(r['ten_member_bytes'])
+                for r in dev
+                if float(r['ratio']) == ratio and r['profile'] == profile and r['bytes']
+            )
+            middle = values[len(values) // 2]
+            if len(values) % 2 == 0:
+                middle = (middle + values[len(values) // 2 - 1]) / 2
+            cells.append('$%.0f\\%%$ (%d)' % (100 * middle, len(values)))
+        lines.append(' & '.join(cells) + r' \\')
+    (OUT / 'table_further_dev.tex').write_text('\n'.join(lines) + '\n')
+
+
 def basis_field_table(sweep):
     """Every mesh field at the middle tolerance: bytes, winner and time."""
     lines = []
@@ -806,7 +1093,7 @@ def main():
     sweep = load_basis(rows)
     timed = load_timing(rows)
     rows, added = current(rows)
-    timed = [r for r in timed if r['series'] != 'selector' or r['dataset'] == 'growfields']
+    timed = [r for r in timed if r['series'] != 'selector']
     main_figure(rows)
     time_figure(timed + added)
     choices_table()
@@ -830,6 +1117,12 @@ def main():
     assert {r['sample_id'] for r in rig_held} == {r['sample_id'] for r in held}
     rig_table(rig_held, HOLDOUT_GROUPS, 'table_rig_holdout.tex', True)
     ablation_table(held, rig_held)
+    tiled, meshes, meta, dev = load_further()
+    further_table(tiled, meshes, meta)
+    further_fields_table(tiled, ('dyn3dgs-dev', 'dyn3dgs'), 'table_further_gaussians.tex')
+    further_fields_table(tiled, ('water3d',), 'table_further_particles.tex')
+    further_mesh_tables(meshes, meta)
+    further_dev_table(dev)
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 

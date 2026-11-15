@@ -14,7 +14,7 @@
 
 \begin{abstract}
 This document gives the implementation details behind each part of the system described in the main paper:
-the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the mesh selector grew from four to six members, the linear base and the learned pilots, and the complete result tables.
+the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the selectors gained their bases, the three further sources, how the mesh selector grew from four to six members, the linear base and the learned pilots, and the complete result tables.
 File names refer to the accompanying code.
 \end{abstract}
 
@@ -102,6 +102,10 @@ native-delta2 & native & second differences\\
 native-raw & native & raw floats, entropy coded\\
 plas-hevc & video & grid sorted on the CPU\\
 plas-hevc-cuda & video & grid sorted on the GPU\\
+mdz-basis & MDZ spatial & linear base\\
+mdz-morton-basis & MDZ spatial & Morton order, linear base\\
+mdz-rig & MDZ spatial & rig with linear base\\
+mdz-morton-rig & MDZ spatial & Morton order, rig with linear base\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -111,7 +115,7 @@ The profiles are:
 \begin{itemize}
 \item \code{trajectory}: \code{quick} is the first 3 rows, \code{balanced} the first 5, \code{thorough} all 9.
 \item \code{mesh}: \code{quick} is delta, temporal, grouped-motion; \code{balanced} adds affine, basis, control and mesh-graph; \code{thorough} is all 11.
-\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row.
+\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row; \code{with-bases} is \code{balanced} plus mdz-basis and mdz-morton-basis, and is the point-field selector of the main paper. The two rig rows are in no profile and run only when named.
 \end{itemize}
 The rows and profiles are exposed read-only.
 The module imports no numerical library, probes no dependency and runs nothing.
@@ -141,6 +145,14 @@ The trial runs one candidate on the complete field, decodes the archive through 
 With the \code{compact} objective, every candidate is additionally wrapped in a lossless outer envelope and candidates are ranked by the wrapped size; wrapping only the winner of the unwrapped ranking would give a different, and on GrowFields larger, result ($115{,}154$ instead of $114{,}260$ bytes).
 Admission is limited to $8{,}192$ tracks, $4{,}096$ frames and $1{,}048{,}576$ point-frames.
 A progress checkpoint is written after every candidate.
+
+\paragraph{Tiled observed fields (\code{tiled\_field.py}).}
+A field above those limits is cut into tiles and every limit stays as it is.
+The tracks are sorted along a Morton curve of their first observed position ($21$ bits per axis) and the order is cut into runs of equal length, by default as many tracks as fill $524{,}288$ point-frames, at which every candidate of the profile still fits the $256$\,MiB of one selection.
+Each run is one complete selection with its own winner, decode and audit, limited to $120$\,s; a tile without a winner fails the whole field.
+The archive is a container of the unchanged tile archives and the original row of every tile row, all counted, and after packing every tile is decoded again from the container and audited against the source.
+Tiles share no model, so a field that fits one selection is usually smaller there.
+Up to $1{,}024$ tiles are accepted.
 
 \paragraph{Meshes (\code{mesh.py}).}
 The trial runs one candidate on the complete mesh.
@@ -298,6 +310,8 @@ The model's integers use the bit-plane layout when that is smaller.
 \paragraph{Observed fields.}
 For fields with births and retirement, tracks are grouped by identical visible interval and each fully observed group is compressed separately; groups too small for an author engine are stored exactly.
 A model is never fitted by filling in unobserved coordinates.
+The compositions for observed fields work inside each such group (\code{reference\_observed\_mdz.py}): a Morton order of the group's rows, a lattice, or one of the integer bases of \cref{sup:basis} and \cref{sec:rig}, fitted to the group, serialized, decoded, and subtracted before MDZ codes the group.
+Every group stores its own model and its own permutation, and both are counted.
 
 \section{Grid and Video}
 \label{sup:video}
@@ -395,13 +409,14 @@ A deadline inside Python cannot interrupt a native call that is already running,
 Pairwise geometry is computed in small tiles, never as a whole-field matrix.
 When a process is stopped, final resource totals may be unknown; they are then recorded as unknown, not estimated.
 
-\section{How the Mesh Selector Grew}
+\section{How the Selectors Grew}
 \label{sup:growth}
 
 The mesh selector of the main paper has six members.
 The study began with four: plain MDZ and its compositions with a Morton order, a lattice model, and both.
 This section records how the other two were found, what was measured before each was added, and how each was tested on fields it had not been developed on.
-The tables here compare the selector at each stage with the one before it; the main paper reports only the final one.
+It then records how the linear base reached the point-field selector, which began with ten members and has twelve.
+The tables here compare a selector at each stage with the one before it; the main paper reports only the final ones.
 
 \subsection{A fifth member: the linear base}
 \label{sec:basis}
@@ -570,6 +585,147 @@ After this test the rig with 64 bones became the sixth member.
 Under the conditions of the main study the fit is faster than in these runs; the main paper's cost section gives those times.
 It took two modules of about $580$ lines and some forty changed lines elsewhere; the loop, the audit and the decoder registry again did not change.
 A rig that is supplied with the data, rather than fitted, would cost no fitting time and could be stored the same way; we have not tested that case.
+
+\subsection{The bases in the point-field selector}
+\label{sup:pointbases}
+
+\begin{table}
+\caption{Development of the point-field members: four base profiles on six tiles of one Gaussian scene (tennis), as the median size relative to the winner of the ten-member selector on the same tile. In parentheses, the number of tiles measured. The tolerance is $10^{4}\,\epsilon/D_0$.}
+\label{tab:pointdev}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Linear base} & \multicolumn{2}{c}{Rig + linear base}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Tol. & given order & Morton & given order & Morton\\
+\midrule
+\tableinput{generated/table_further_dev}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The candidates.}
+Neither base needs triangles.
+After both had joined the mesh selector we made them available in the compositions for observed fields: the linear base, and the rig with the linear base, each with the rows of a visibility group in their given order or in Morton order.
+Ranks, bone counts and precisions are those of the mesh members and were not tuned again.
+
+\paragraph{Development.}
+One scene of Dynamic 3D Gaussians (tennis: $52{,}387$ foreground Gaussians, $150$ frames, $15$ tiles), which we had used before to test tiling, was the development field.
+The four profiles were run on six of its tiles at four tolerances and compared with the winner of the ten-member selector on the same tile (\cref{tab:pointdev}).
+A linear base was smaller than that winner on $4$, $5$, $6$ and $6$ of the six tiles, from the tightest tolerance to the loosest.
+Morton order made the linear base smaller on every tile at the three tighter tolerances and on three of six at the loosest.
+The rig with the linear base was larger than the linear base alone in all $47$ comparisons, and took several times as long; a forty-eighth rig run reached the $88$\,s limit while it shared a core and has no size.
+We therefore put the two linear-base rows into a new profile, \code{with-bases}, and left the two rig rows in the catalogue to be named explicitly.
+No existing profile changed.
+On the whole scene the twelve members give $9.13$, $4.06$, $2.77$ and $0.95$ bits per position where the ten give $9.65$, $5.46$, $4.35$ and $1.99$ (\cref{tab:further-gaussians}).
+
+\paragraph{GrowFields.}
+The study had run the ten-member profile on GrowFields.
+With twelve, the middle-tolerance archive falls from $138{,}915$ to $80{,}492$ bytes, $4.71$ to $2.73$ bits per position.
+GrowFields had no part in choosing the members, but it is a field we have had throughout, so this is a result on known data.
+The main paper's GrowFields selector points come from a repetition of the driver's selector series with the twelve members (\cref{sup:results}).
+
+\paragraph{Status.}
+The change is one module of the observed compositions (about sixty changed lines), four catalogue rows and one profile.
+The five captured scenes of \cref{sup:further} are the test on fields the members were not chosen on.
+
+\section{Three Further Sources}
+\label{sup:further}
+
+\begin{table*}
+\caption{Gaussian scenes and fluid particles of the main paper's test on three further sources, field by field: bits per position with the ten-member point-field selector and with the twelve-member one, at four tolerances ($10^{4}\,\epsilon/D_0$). The first row is the development scene and is not part of the test.}
+\label{tab:further-gaussians}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$1$} & \multicolumn{2}{c}{$5$} & \multicolumn{2}{c}{$10$} & \multicolumn{2}{c}{$100$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Field & Tracks & Tiles & ten & twelve & ten & twelve & ten & twelve & ten & twelve\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Dynamic 3D Gaussians, foreground centres, 150 frames}}\\
+\tableinput{generated/table_further_gaussians}
+\midrule
+\multicolumn{11}{@{}l}{\emph{Water-3D, test split, 801 frames}}\\
+\tableinput{generated/table_further_particles}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}
+\caption{Classic meshes at the middle tolerance: bits per position with four, five and six members, the number of vertex ranges on which the rig won, the KG error of the six-member archive in percent, and the time of the six-member selections in seconds.}
+\label{tab:further-meshes}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Sequence & Vertices & Frames & Ranges & four & five & six & rig wins & KG & s\\
+\midrule
+\tableinput{generated/table_further_meshes}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\caption{Classic meshes, all five sequences together, at the eight tolerances of the plan ($10^{4}\,\epsilon/D_0$): bits per position, the six-member size relative to five and to four members, ranges won by the rig (of $16$), and KG error in percent.}
+\label{tab:further-mesh-pooled}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Tol. & four & five & six & 6/5 & 6/4 & rig & KG\\
+\midrule
+\tableinput{generated/table_further_mesh_pooled}
+\bottomrule
+\end{tabular}
+\end{table}
+
+This section gives the protocol and the field-by-field results behind the main paper's subsection of the same name.
+
+\paragraph{Plan.}
+The plan (\code{paper/data/further\_plan.json}) names the code revision, the hashes of the run scripts and of the prepared mesh and particle fields, the tolerances, the two profiles or three member sets to compare, the limits (all defaults: $256$\,MiB and $120$\,s per tile, $1$\,GiB and one hour per tiled field, $88$\,s per mesh selection, $3$\,GiB of address space per process) and the rule that every cell is reported and none is rerun with a larger budget.
+It was written when only shapes, counts and bounding boxes of the new data had been read.
+The five Gaussian archives were still downloading; their hashes were recorded in a second file before any Gaussian job started.
+Two amendments are kept beside the plan, both written before the jobs they concern produced a result: the list of prepared mesh fields had relative paths and was rewritten with absolute ones (the arrays and their hashes are unchanged), and the mesh jobs and the rig check were moved to the machine's faster cores.
+A first copy of the plan was replaced before any job had started, because the job launcher, one of the hashed scripts, could not start a process.
+
+\paragraph{Preparation.}
+For the Gaussian scenes we read the released parameter file of each scene, kept every Gaussian that the release marks as foreground, and took the centres over all $150$ frames; $D_0$ is the diagonal of the foreground's bounding box in the first frame.
+For the fluids we took the first four records of the test file in file order, with every particle and all $801$ positions; the file format was read directly, without the simulation framework.
+For the meshes we read the animation frames in numeric order and left out the separate reference pose.
+Each mesh has more than $8{,}192$ vertices and was cut into the smallest number of contiguous ranges of its vertex list that fit: two for the horse, three for the camel, six for the elephant.
+A triangle whose vertices lie in one range goes with that range; the others ($538$ to $44{,}746$ per sequence) are counted at $12$ bytes each in every total.
+All ranges of a sequence use the tolerance of the whole mesh.
+
+\paragraph{Runs.}
+Every job ran from a snapshot of the code revision named in the plan, one process per core, one numerical thread.
+The Gaussian and fluid jobs ran on sixteen efficiency cores of the study's machine, the mesh jobs and the rig check on five performance cores, so times are comparable within a source and not with the main study.
+The test comprises $40$ Gaussian cells, $32$ fluid cells and $384$ mesh cells; all passed.
+The four twelve-member runs of the development scene and the five rig checks are extra.
+
+\paragraph{Gaussian scenes.}
+\Cref{tab:further-gaussians} lists the scenes.
+At the middle tolerance the twelve-member selector chose the linear base with Morton-ordered rows on $110$ of $115$ tiles and a Morton order with plain MDZ on the other five; at the loosest, the linear base in the given order won $77$ tiles and in Morton order $36$.
+For the rig check, every tile was selected again at the middle tolerance from two candidates only, the linear base and the rig with the linear base, both in Morton order.
+The linear base won all $115$ tiles.
+Summed over the five scenes, the twelve-member selections took $10{,}695$, $6{,}166$, $5{,}104$ and $3{,}119$ seconds at the four tolerances, against $9{,}960$, $5{,}451$, $4{,}342$ and $2{,}388$ with ten members.
+The slowest tile took $108$\,s.
+
+\paragraph{Fluid particles.}
+The four trajectories are in \cref{tab:further-gaussians}.
+At the three tighter tolerances every tile but one went to the native polynomial encoder under both profiles; at the tightest, one tile of one trajectory went to the linear base and saved $3{,}087$ bytes.
+At the loosest tolerance the linear base in the given order won $47$ of $50$ tiles.
+A tile here has about $640$ tracks of $801$ frames and took up to $91$\,s.
+
+\paragraph{Classic meshes.}
+\Cref{tab:further-meshes} lists the sequences at the middle tolerance and \cref{tab:further-mesh-pooled} all tolerances.
+The six-member selector is never larger than the five-member one, by construction, and the rig stops winning between $\epsilon = 2\times10^{-3}D_0$ and $10^{-2}D_0$.
+The elephant's vertex list is not spatially ordered, so $44{,}746$ of its $84{,}638$ triangles join two ranges; they are $2.1$ of the $5.5$ bits in its row.
+
+The animated-mesh literature reports the KG error, $100\,\lVert A-\widehat{A}\rVert_F / \lVert A - E(A)\rVert_F$, where $A$ holds all coordinates and $E(A)$ the mean position of each frame.
+We computed it over each whole mesh from the squared errors of the audits.
+At the middle tolerance it is $0.05$ to $0.07$ at $4.6$ to $6.4$ bits per vertex and frame.
+We have not compared these with published rates.
+Those are obtained by minimizing the average error and without a bound on the worst vertex, so we would expect them to be lower at equal KG error.
 
 \section{The Linear Base}
 \label{sup:basis}
@@ -769,13 +925,14 @@ All sizes and errors are generated by the script \code{make\_assets.py} from the
 The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
 A dataset point is reported only when all of its fields passed.
 
-\paragraph{The repetition with six members.}
-The study ran when the mesh selector had four members.
-After the two bases were added (\cref{sup:growth}) we ran the driver's selector series again with all six, on all thirteen fields and thirteen tolerances ($169$ cases, all passed), and ran the two added compositions as fixed series at the five strict tolerances ($120$ cases, all passed).
-The main paper uses the repetition for the selector's mesh points and for those two rows, and the original study for everything else.
-\code{make\_assets.py} checks that the GrowFields selector is reproduced byte for byte, that the six-member total is not larger than the four-member one at any tolerance on either mesh dataset, and that it is not larger than either added composition run alone.
-The point files and the per-case winners are kept as \code{paper/data/selector6\_points.csv}, \code{selector6\_cases.csv} and \code{bases\_points.csv}.
-Both runs used the machine and the conditions of the timing rerun below.
+\paragraph{The repetitions with the current selectors.}
+The study ran when the mesh selector had four members and the point-field selector ten.
+After the two bases had joined the mesh selector (\cref{sup:growth}) we ran the driver's selector series again, on all thirteen fields and thirteen tolerances ($169$ cases, all passed), and ran the two added compositions as fixed series at the five strict tolerances ($120$ cases, all passed).
+After the linear base had joined the point-field selector (\cref{sup:pointbases}) we ran the selector series a second time ($169$ cases, all passed).
+The main paper uses the second repetition for all of the selector's points, the fixed-series run for those two rows, and the original study for everything else.
+\code{make\_assets.py} checks that the first repetition reproduces the GrowFields selector of the study byte for byte, that its six-member total is not larger than the four-member one at any tolerance on either mesh dataset and not larger than either added composition run alone, and that the second repetition reproduces the first on every mesh case, in size and in winner, and is not larger on any GrowFields case.
+The point files and the per-case winners are kept as \code{paper/data/selector6\_points.csv}, \code{selector6\_cases.csv}, \code{selector12\_points.csv}, \code{selector12\_cases.csv} and \code{bases\_points.csv}.
+All three runs used the machine and the conditions of the timing rerun below.
 
 \paragraph{Earlier studies.}
 Three results quoted in the main paper come from earlier recorded studies with their own frozen source snapshots, and were not rerun for this paper:
@@ -788,7 +945,7 @@ The rerun reproduces all 201 archive sizes exactly, and \code{make\_assets.py} c
 It ran on one core of an Intel Core i9-14900K with Turbo Boost disabled, one case at a time.
 Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
 Decoding time is one cold source-free decode in a separate process.
-Each time is a single measurement without warm-up, so the first case of the study also pays for just-in-time compilation: this is the selector's GrowFields point at $34$\,s, where its neighbours take about $10$\,s.
+Each time is a single measurement without warm-up, so the first case of the study also pays for just-in-time compilation: this is the selector's GrowFields point at $35$\,s, where its neighbours take about $13$\,s.
 
 \section{Reproducing the Study}
 \label{sup:repro}

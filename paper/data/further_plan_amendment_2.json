@@ -1,0 +1,5 @@
+{
+ "plan_sha256": "63f0bd83dc10b292598d280958d255448c1662f57a6c03a895f47445746277de",
+ "amendment": 2,
+ "change": "Written before any mesh or Gaussian job ran. To shorten the wall time, the 16 mesh jobs and the five secondary rig-check jobs run on performance-core threads 0, 2, 4, 6 and 14 (one job per physical core) instead of cores 16-31. Every budget is unchanged. The primary Gaussian and particle jobs stay on cores 16-31, so their times are comparable with each other; mesh and rig-check times are not comparable with them."
+}
