@@ -100,7 +100,7 @@ class CookbookReportTests(unittest.TestCase):
 
         _, tokens, _, _, _ = B.parse_document(self.source, ROOT / 'docs/cookbook', ROOT)
         examples = [t for t in tokens if t.type == 'fence' and t.info == 'python']
-        self.assertEqual(len(examples), 4)
+        self.assertEqual(len(examples), 5)
         for example in examples:
             ast.parse(example.content)
 
