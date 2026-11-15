@@ -500,12 +500,12 @@ python -m trajectory_agent.mesh compress mesh-example/X.npy \
 This interface materializes a bounded complete reconstruction and caps dimensions/work. It is not the million-row streaming route. Its position bound also bounds corresponding barycentric points on the original triangles at sampled frames; it does not certify normals, flips or self-collisions.
 
 
-\Needspace{204pt}\hypertarget{optional-authored-mdz-selection}{}
+\Needspace{216pt}\hypertarget{optional-authored-mdz-selection}{}
 \subsection{Optional authored MDZ selection}
 Build the pinned MDZ transport using the preserved \href{../../benchmarks/reference_drivers/README.md}{driver/build instructions}. Install process limits before importing numerical code. On a compatible complete float32 field:
 
 
-\Needspace{128pt}
+\Needspace{140pt}
 \begin{Verbatim}[fontsize=\small,breaklines=true,breakanywhere=true,frame=single,framesep=5pt,rulecolor=\color{border}]
 from trajectory_codec.author import reference_mdz_pipeline
 
@@ -513,13 +513,14 @@ blob, evidence = reference_mdz_pipeline.encode_candidate(
     X, times, faces, epsilon=epsilon, binary=binary,
     model_profile="lattice", ordering_profile="morton",
     combined_profile="morton-lattice", model_storage="auto-bitplanes",
+    basis_profile="basis64", rig_profile="rig64-basis64",
     max_work_bytes=256 << 20, wall_seconds=88,
 )
 record = reference_mdz_pipeline.decode_archive(blob, binary=binary)
 \end{Verbatim}
-This is the four-member selector marked as shipped in the mesh tables. Count the returned complete archive and the entire measured search. Inspect its candidate ledger rather than inferring the chosen branch from separately timed component sizes. The \href{../demos/cloth/mdz-hybrids/attribution.md}{MDZ attribution} distinguishes author prediction/quantization/coding from our wrappers and transport.
+This is the current six-member selector. Its first four members (the three \texttt{\nolinkurl{*_profile}} compositions and direct MDZ) are the four-member selector marked as shipped in the mesh tables, which were measured before the two bases existed; drop the last two options to reproduce those points. Count the returned complete archive and the entire measured search. Inspect its candidate ledger rather than inferring the chosen branch from separately timed component sizes. The \href{../demos/cloth/mdz-hybrids/attribution.md}{MDZ attribution} distinguishes author prediction/quantization/coding from our wrappers and transport.
 
-\textbf{Optional bases.} Two more members are off by default and compete like the others when named. \texttt{\nolinkurl{basis_profile="basis64"}} puts an integer linear base under the MDZ correction. \texttt{\nolinkurl{rig_profile}} fits a rig to the field (rigid bones, up to four convex weights per vertex, rest pose from the first frame) and stores it as integers: \texttt{\nolinkurl{rig16}} to \texttt{\nolinkurl{rig128}} are the rig alone, \texttt{\nolinkurl{rig16-basis64}} to \texttt{\nolinkurl{rig128-basis64}} add the linear base on what the decoded rig leaves. The decoder rebuilds both bases with integer products and a fixed order of double-precision operations, with no trigonometric function, so the correction is formed against the same base everywhere. On development data (24 parts of real captures and 6 animated characters, already used to develop other members, so not a held-out result) \texttt{\nolinkurl{rig64-basis64}} made the selected archive 11\% and 15\% smaller than the selector with the linear base alone at \texttt{\nolinkurl{epsilon}} of 0.0005 scene diagonals, and changed nothing on six cloth simulations. Fitting dominates the time: budget 20 to 60 CPU seconds for a 5,000-vertex, 200-frame field and raise \texttt{\nolinkurl{wall_seconds}} accordingly, because a timeout ends the whole selection. A rig that ships with the data cannot be supplied yet; only fitted rigs are stored.
+\textbf{The two bases.} The last two members are off unless named and compete like the others. \texttt{\nolinkurl{basis_profile="basis64"}} puts an integer linear base under the MDZ correction. \texttt{\nolinkurl{rig_profile}} fits a rig to the field (rigid bones, up to four convex weights per vertex, rest pose from the first frame) and stores it as integers: \texttt{\nolinkurl{rig16}} to \texttt{\nolinkurl{rig128}} are the rig alone, \texttt{\nolinkurl{rig16-basis64}} to \texttt{\nolinkurl{rig128-basis64}} add the linear base on what the decoded rig leaves. The decoder rebuilds both bases with integer products and a fixed order of double-precision operations, with no trigonometric function, so the correction is formed against the same base everywhere. On development data (24 parts of real captures and 6 animated characters, already used to develop other members, so not a held-out result) \texttt{\nolinkurl{rig64-basis64}} made the selected archive 11\% and 15\% smaller than the selector with the linear base alone at \texttt{\nolinkurl{epsilon}} of 0.0005 scene diagonals, and changed nothing on six cloth simulations. Fitting dominates the time: budget 20 to 60 CPU seconds for a 5,000-vertex, 200-frame field and raise \texttt{\nolinkurl{wall_seconds}} accordingly, because a timeout ends the whole selection. A rig that ships with the data cannot be supplied yet; only fitted rigs are stored.
 
 
 \Needspace{197pt}\hypertarget{longer-sequences-and-seeking}{}

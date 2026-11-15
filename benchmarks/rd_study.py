@@ -56,11 +56,18 @@ FIELD_COUNTS = dict(growfields=1, cloth=6, dt4d=6)
 MESH = ('cloth', 'dt4d')
 EVERY = ('growfields',) + MESH
 
-MESH_SELECTOR_OPTIONS = dict(
+# The four members of the first published study. Comparisons that add a
+# member to them name it explicitly.
+FOUR_MEMBER_OPTIONS = dict(
     model_profile='lattice',
     ordering_profile='morton',
     combined_profile='morton-lattice',
     model_storage='auto-bitplanes',
+)
+# The current mesh selector: the four, the integer linear base, and a fitted
+# rig of 64 bones under that base.
+MESH_SELECTOR_OPTIONS = dict(
+    FOUR_MEMBER_OPTIONS, basis_profile='basis64', rig_profile='rig64-basis64'
 )
 
 

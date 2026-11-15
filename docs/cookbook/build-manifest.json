@@ -3825,7 +3825,7 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "10a039ced007fe30f60aec484796a55ab59931fda458d40685bdcf1ea27886be",
+    "docs/cookbook/report.md": "54bc73e341aeed256a2e52238754bb51c5b0ece1aeac7ea1376634e1eb147f06",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "df79746705e9b45970109e938a350cb84d2e9296b6f3f67c0a840fa2c2e0b6d9",
     "scripts/build_cookbook.py": "704f2a2cbf83f69bdb4cc57c0d18be4c3c8f49f6c284bff6b1376aef0e6c7ac3"
@@ -3931,9 +3931,9 @@
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "1875093ba05e358e0b39d69a883c56d2220f82bc71c2934de0f7d4ddc97ac20a",
-    "report.pdf": "b8b40b98dc3aab0ddb010889e031f1c8a89ea80083a6e2178c7303c60b2be1b1",
-    "report.tex": "644101e28699fd7593e724ef331b241473a9f23a6993a93d4de0084fac06de28"
+    "report.html": "9619d2ef29159df790bb5fe7322e074faaae13d49b2e107ba68634387bb264ea",
+    "report.pdf": "124f11d4ed893ce941af70ed6083c4d616069cf5bef133e95719c623baf06793",
+    "report.tex": "6ebd80ffa079334bb3c8711942035d17722634c2da3768ef823f3319f929e84a"
   },
   "rate_decoding_point_counts": {
     "cloth/hrtc": 5,

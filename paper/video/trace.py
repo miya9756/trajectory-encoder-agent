@@ -5,7 +5,7 @@ for n in ('OPENBLAS', 'OMP', 'MKL', 'NUMBA', 'NUMEXPR', 'BLIS'):
 resource.setrlimit(resource.RLIMIT_AS, (2 << 30, 2 << 30))
 import numpy as np
 from benchmarks.field_audit import initial_diagonal, source_arrays
-from benchmarks.rd_study import MESH_SELECTOR_OPTIONS
+from benchmarks.rd_study import FOUR_MEMBER_OPTIONS
 W = '/home/mingyang/Documents/Codex/2026-10-27/i-s/work/'
 MDZ = W + 'trajectory-next-baselines/mdz-author/build/mdz_transport'
 HRTC = W + 'trajectory-next-baselines/hrtc-author/hrtc_binary_io'
@@ -30,7 +30,7 @@ for case in cases:
         v = source_arrays(case); d0 = initial_diagonal(v, case); eps = 5e-4 * d0
         t = time.perf_counter()
         blob, metrics = encode_candidate(v['positions'], v['times'], v['triangles'], eps, binary=MDZ,
-                                         max_work_bytes=256 << 20, basis_profile='basis64', **MESH_SELECTOR_OPTIONS)
+                                         max_work_bytes=256 << 20, basis_profile='basis64', **FOUR_MEMBER_OPTIONS)
         t1 = time.perf_counter()
         record = decode_archive(blob, decoder_binaries={'mdz': MDZ}, max_work_bytes=256 << 20)
         t2 = time.perf_counter()

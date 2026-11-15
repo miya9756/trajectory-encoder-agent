@@ -47,7 +47,8 @@ WORK = 256 << 20
 
 
 def selector(x, clock, triangles, epsilon, binary, **extra):
-    from benchmarks.rd_study import MESH_SELECTOR_OPTIONS
+    """The four-member selector plus whatever members ``extra`` names."""
+    from benchmarks.rd_study import FOUR_MEMBER_OPTIONS
     from trajectory_agent.archive import decode_archive
     from trajectory_codec.author.reference_mdz_pipeline import encode_candidate
 
@@ -59,7 +60,7 @@ def selector(x, clock, triangles, epsilon, binary, **extra):
         epsilon,
         binary=binary,
         max_work_bytes=WORK,
-        **MESH_SELECTOR_OPTIONS,
+        **FOUR_MEMBER_OPTIONS,
         **extra,
     )
     record = decode_archive(blob, decoder_binaries={'mdz': binary}, max_work_bytes=WORK)
