@@ -1,0 +1,22 @@
+{
+ "schema": 1,
+ "status": "written before any job of this run started",
+ "code_commit": "1fab40f239251da08bebc6aec481afa950ab4b00",
+ "scripts": {
+  "heldout3.py": "dfaac20e83cab1adaeb2078059680406b335368b906cae97e289e9aab8b085df",
+  "run_tiled3.py": "4b3639609ff51b5752518367812e47bc70b313e83a20444be8a6b1e343e8cced",
+  "tiled_mesh_run.py": "80ac15d02a9059956ead9ed222581eedbe7f505ba659da460edf8ca414dcbc15"
+ },
+ "job_lists": {
+  "jobs-p.txt": "eaa07a53dd978a686ef38a646d457764a66e88597d045fb945b1f635fd8139db",
+  "jobs-e.txt": "3ce5f33fb9758246f40e039df4292c5719d67d00716e24d9766d7655c7580ba2"
+ },
+ "purpose": "The shipped defaults after commit 1fab40f: in the sparse lists one linear row whose rank is computed from the spectrum (basis+sparse, and morton+basis+sparse for point fields) stands in place of the rows at rank 16, 32 and 64. Run on the fields of the paper outside its thirteen-field study, with the scripts and job lists of the previous round (adopt/) and only the code snapshot and output folder changed. The thirteen-field study is run afterwards by benchmarks/rd_study.py on a quiet machine (study-plan.json).",
+ "meshes": "19 held-out DeformingThings4D fields and 16 vertex ranges of the five Sumner sequences: select_staged_mesh with no profile and no decoder named (four pipelines); the eight ratios of the earlier held-out runs. Compared cell by cell with adopt/held and adopt/classic (six pipelines, fixed ranks).",
+ "points": "five Dynamic 3D Gaussians scenes and four Water-3D test trajectories: select_tiled_field with no profile, identity storage or decoder named (four rows per tile); ratios 1e-4, 5e-4, 1e-3, 1e-2. Compared cell by cell with adopt/gs and adopt/water (seven rows per tile).",
+ "whole_meshes": "five Sumner and ten AMA meshes through select_tiled_mesh with profile sparse-rig (its default; five rows per tile), ratios 1e-4, 5e-4, 1e-3, 1e-2. Compared with final2/tiled (profile sparse-rig, seven rows per tile).",
+ "cores": "performance cores 2,4,6,14: the nine point cells at 1e-4, then the held-out meshes. Efficiency cores 16,18,...,30: the other 27 point cells, the classic mesh ranges, then the fifteen whole meshes. Core 0 runs a smoke test of the study driver at the same time.",
+ "development": "The rank estimate was written once, before its first result (spectrum-pilot/spectrum_pilot.py), and its form has not been changed. What was looked at since: (1) the estimate against the recorded sizes of the rank-16/32/64 rows on the twelve study meshes and on the nineteen held-out characters (no encoding); (2) real archives at ranks 16 to 384 on the twelve study meshes at three tolerances, by an in-process override; (3) the shipped row on the thirteen study fields at all thirteen settings (spectrum-dev/). After (2) and (3) the rank grid was extended from the pilot grids (4..128 and 16..384) to 1..512, and the walk up the grid stops where the model alone exceeds the best estimate, which changes no result. Nothing else was tuned.",
+ "prior_use": "All of these fields have been used in earlier tests of this project and none is newly unseen. With respect to the rank estimate: the nineteen held-out characters were used in step (1) above, estimate only; the sixteen classic ranges, the five scenes, the four trajectories and the fifteen whole meshes have not been touched by it in any form.",
+ "rule": "every cell reported; a failure or timeout is a failed cell and is not rerun with a larger budget"
+}

@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "status": "written before either driver run started",
+ "code_commit": "1fab40f239251da08bebc6aec481afa950ab4b00",
+ "fields": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/refactor-rd-nov12/fields.json",
+ "runs": {
+  "selector": "series selector: 169 cases, performance core 0 (study-selector)",
+  "fixed": "series sparse-spectrum (the pipeline basis+sparse alone on the twelve meshes): 60 cases, performance core 0, after the selector run ends (study-spectrum)"
+ },
+ "limits": "the driver defaults: 180 s per trial, 256 MiB work; the staged mesh selection has 150 s of the trial",
+ "machine": "Turbo Boost off (intel_pstate/no_turbo = 1); nothing else running besides the driver; the pooled jobs of plan.json had all ended",
+ "development": "These thirteen fields are the development fields of the rank estimate (spectrum-pilot/, spectrum-dev/, and the smoke run spectrum/smoke on three of them). The run measures the shipped lists under the study protocol; it is not a test on new data.",
+ "comparison": "adopt/study-selector (the lists with ranks 16, 32, 64; commit a2e919d) and adopt/study-sparse-2 (basis64+sparse and rig64+basis64+sparse alone), same driver, limits, core and machine state.",
+ "rule": "every case reported; no retries"
+}

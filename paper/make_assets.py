@@ -45,14 +45,22 @@ four-member selector on meshes, and that the second reproduces the first on
 meshes byte for byte, winner for winner, and is never larger on GrowFields.
 
 ``selector_sparse_points.csv`` and ``selector_sparse_cases.csv`` are a third
-rerun of the selector series (``selector-sparse-v1``) with the selectors as
-shipped: no profile and no program named, six sparse pipelines for a mesh and
-seven point-field rows. ``sparse_points.csv`` is a run of two of those
-pipelines as fixed series (``sparse-v1``), and ``sparse_corrections.csv``
-counts, in every archive of the third rerun, the samples that carry a
-correction. The selector's points in the paper are the third rerun; the second
-stays as the series ``selector-mdz``. All other series keep their published
-points.
+rerun of the selector series (``selector-sparse-v1``) with the first sparse
+selectors: no profile and no program named, six sparse pipelines for a mesh
+and seven point-field rows, the linear base at ranks 16, 32 and 64.
+``sparse_points.csv`` is a run of two of those pipelines as fixed series
+(``sparse-v1``), and ``sparse_corrections.csv`` counts, in every archive of
+the third rerun, the samples that carry a correction.
+
+``selector_spectrum_points.csv`` and ``selector_spectrum_cases.csv`` are the
+fourth rerun (``selector-spectrum-v1``, commit 1fab40f) with the selectors as
+shipped: four rows each, the linear base at the rank its spectrum asks for.
+``spectrum_points.csv`` is that row alone on the twelve meshes, and
+``spectrum_corrections.csv`` counts the corrected samples and lists the
+computed ranks in every archive of the fourth rerun. The selector's points in
+the paper are the fourth rerun; the third stays as the series
+``selector-fixed`` and the second as ``selector-mdz``. All other series keep
+their published points.
 
 ``paper/data/sparse_*`` (other than the three files above) hold the sparse
 residual stage on the fields outside the study: nineteen held-out characters,
@@ -105,17 +113,28 @@ TWELVE_CASES = Path(__file__).resolve().parent / 'data' / 'selector12_cases.csv'
 TWELVE_CASES_SHA256 = '581453217dc060b6a45f82e429967b162a5f58d877eefd23e80dbb6e95535805'
 BASES = Path(__file__).resolve().parent / 'data' / 'bases_points.csv'
 BASES_SHA256 = '403f706ac7f539d2cb2c2d2c39724533e47ac3cc06881d7e648f8e5bd3f337fd'
-# The third rerun: the shipped default selectors (``selector-sparse-v1``) and
-# two of the mesh selector's pipelines as fixed series (``sparse-v1``).
-NOW = Path(__file__).resolve().parent / 'data' / 'selector_sparse_points.csv'
-NOW_SHA256 = '2c2d4829d86908ed79ee3b633c16ec1f69202610dbb8dbf24f052a08633e3a76'
-NOW_CASES = Path(__file__).resolve().parent / 'data' / 'selector_sparse_cases.csv'
-NOW_CASES_SHA256 = '36a15fda0ba1d7286c22e5459c6335f404d9758f18dbf0b18dbd723f7adff7c0'
+# The third rerun: the first sparse selectors, with ranks 16, 32 and 64
+# (``selector-sparse-v1``), and two of their pipelines as fixed series (``sparse-v1``).
+THIRD = Path(__file__).resolve().parent / 'data' / 'selector_sparse_points.csv'
+THIRD_SHA256 = '2c2d4829d86908ed79ee3b633c16ec1f69202610dbb8dbf24f052a08633e3a76'
+THIRD_CASES = Path(__file__).resolve().parent / 'data' / 'selector_sparse_cases.csv'
+THIRD_CASES_SHA256 = '36a15fda0ba1d7286c22e5459c6335f404d9758f18dbf0b18dbd723f7adff7c0'
 SPARSE = Path(__file__).resolve().parent / 'data' / 'sparse_points.csv'
 SPARSE_POINTS_SHA256 = 'a4c715241ff0b9e8cc0b491a0f6ec3251d788e8cdf45027c14c5096fe2433c88'
 # Per archive of that selector run: how many samples carry a correction.
-CORRECTIONS = Path(__file__).resolve().parent / 'data' / 'sparse_corrections.csv'
-CORRECTIONS_SHA256 = '31a3ae7f624c3cf96d260fe8f3c9e9011c635c3500e9ab3d95d2b914e2212f7e'
+THIRD_CORRECTIONS = Path(__file__).resolve().parent / 'data' / 'sparse_corrections.csv'
+THIRD_CORRECTIONS_SHA256 = '31a3ae7f624c3cf96d260fe8f3c9e9011c635c3500e9ab3d95d2b914e2212f7e'
+# The fourth rerun: the shipped default selectors, whose linear base has a
+# computed rank (``selector-spectrum-v1``), that row alone on the meshes, and
+# per archive the corrected samples and the ranks.
+NOW = Path(__file__).resolve().parent / 'data' / 'selector_spectrum_points.csv'
+NOW_SHA256 = 'b5f84498cfc1ea6271d3f25c0b84409de96406600c216d709fb45d84dd1c25b7'
+NOW_CASES = Path(__file__).resolve().parent / 'data' / 'selector_spectrum_cases.csv'
+NOW_CASES_SHA256 = '0258165b445e71d09476329c6805273a464f22f5f3793396b60efe63f5104022'
+ALONE = Path(__file__).resolve().parent / 'data' / 'spectrum_points.csv'
+ALONE_SHA256 = 'b4926f9988dd7d838d5253a261407e9db2d40b742ab258074ba1f91eb1000475'
+CORRECTIONS = Path(__file__).resolve().parent / 'data' / 'spectrum_corrections.csv'
+CORRECTIONS_SHA256 = '74cac88dd13fdf69209f3b8d01b54ef39820db5ec7007e284e960a70e18a2ad4'
 COARSE = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
 RIG = Path(__file__).resolve().parent / 'data' / 'rig_sweep.csv'
 RIG_SHA256 = '09ec82d68ee22015e59e956cab65576e6cc4b44dff89354810087af1de04d19d'
@@ -148,6 +167,18 @@ SPARSE_SHA256 = {
     'sparse_meshes.csv': '1e2a30aa93664eff2f1e91ef864615a207b14b4e6d57f7d61954d7ce15baa813',
     'sparse_tiled.csv': 'f8b0f18e8e3bab052bb1d7e220ae0a9cba611251fa2cf6a82009b4e57d250414',
     'sparse_tiled_meshes.csv': '875c70c8be650554613d917aa5a794b0204554f9b7fe2ce505e3cff0772fc074',
+}
+# The rank of the linear base from its spectrum (``spectrum-nov16``): the pilot of
+# the estimate, and the lists that use it on the fields outside the study.
+SPECTRUM_SHA256 = {
+    'spectrum_plan.json': '7333c0f5c210c3cd93a4851594f56ae280e65f735bba48fcbd5560617a004099',
+    'spectrum_study_plan.json': 'f3dd0263fe322eb5ca06c95969d23ef89f9b4a02905539221c0417e8432a3bff',
+    'spectrum_pilot_estimate.py': '4d4776e21eb1dcafbd42946d3ac03593c02f92d7a5f15fc3fc468cca1194fef4',
+    'spectrum_pilot_ranks.csv': 'fcb2188211de5348f53204dcfeffe7f2b0074c2f9483653e636a2e498fac2924',
+    'spectrum_pilot_heldout.csv': '500c240c92c34ee93b2f297e061f15387cdb06b1b3566f0a9e602d49a64cf620',
+    'spectrum_meshes.csv': '565852ceba7a075a6387820e65e47342c05956b01d46c1d285b3062497157101',
+    'spectrum_tiled.csv': '5a994a832260166a3cfe018ac0f2624cdaa28a442d6973b16ca62117e0fa60f0',
+    'spectrum_tiled_meshes.csv': '81bbc32019eb15748d13b8d0b8af67a94e7b29c5fbcba4a805927c95ad0f7076',
 }
 # The held-out character on which the prediction from triangle neighbours was designed.
 SPARSE_DESIGN_FIELD = 'ironman_BboyPoseToIdle'
@@ -200,9 +231,11 @@ STRICT = {
 # series -> (label, colour, marker)
 STYLE = {
     'selector': ('Selector (ours)', '#0b5fa5', '*'),
+    'selector-fixed': ('Selector, ranks 16, 32, 64', '#3f8fd0', '*'),
     'selector-mdz': ('Earlier selector (MDZ pipelines)', '#7fb2dd', '*'),
-    'sparse-rig': ('Sparse + rig + linear base', '#3b0f70', 'H'),
-    'sparse-basis': ('Sparse + linear base', '#8c2981', 'h'),
+    'sparse-spectrum': ('Sparse + linear base', '#de4968', 'h'),
+    'sparse-rig': ('Sparse + rig + linear base (64)', '#3b0f70', 'H'),
+    'sparse-basis': ('Sparse + linear base (64)', '#8c2981', 'h'),
     'mdz': ('MDZ', '#1a9850', 'o'),
     'mdz-morton': ('MDZ + Morton', '#66bd63', 's'),
     'mdz-lattice': ('MDZ + lattice', '#a6d96a', 'D'),
@@ -226,6 +259,8 @@ STYLE = {
 MAIN = ('selector', 'selector-mdz', 'mdz', 'hrtc', 'sperr', 'pfpl', 'mixpiece', 'hevc8-gray')
 TABLE_ORDER = (
     'selector',
+    'sparse-spectrum',
+    'selector-fixed',
     'sparse-rig',
     'sparse-basis',
     'selector-mdz',
@@ -338,25 +373,45 @@ def current(rows):
         assert mine['complete_bytes'] <= row['complete_bytes']
     for row in twelve:
         row['series'] = 'selector-mdz'
-    now = load_rerun(NOW, NOW_SHA256, 39)
+    third = load_rerun(THIRD, THIRD_SHA256, 39)
     fixed = load_rerun(SPARSE, SPARSE_POINTS_SHA256, 20)
-    assert {r['series'] for r in now} == {'selector'}
+    assert {r['series'] for r in third} == {'selector'}
     assert {r['series'] for r in fixed} == {'sparse-basis', 'sparse-rig'}
-    # Both pipelines are rows of the mesh selector.
+    # Both pipelines were rows of the mesh selector with fixed ranks.
     for row in fixed:
+        mine = at(third, row['dataset'], 'selector', row['ceiling'])
+        assert mine['complete_bytes'] <= row['complete_bytes']
+    now = load_rerun(NOW, NOW_SHA256, 39)
+    alone = load_rerun(ALONE, ALONE_SHA256, 10)
+    assert {r['series'] for r in now} == {'selector'}
+    assert {r['series'] for r in alone} == {'sparse-spectrum'}
+    # The computed-rank row is a row of the shipped mesh selector, and on
+    # cloth it is the selection at every strict tolerance.
+    for row in alone:
         mine = at(now, row['dataset'], 'selector', row['ceiling'])
         assert mine['complete_bytes'] <= row['complete_bytes']
-    added += now + fixed
+        assert (mine['complete_bytes'] == row['complete_bytes']) == (row['dataset'] == 'cloth')
+    # With the rank computed every dataset total shrank at every tolerance but
+    # one: the characters at the middle tolerance, 33 bytes (0.006%) larger.
+    before = {(r['dataset'], r['setting']): r['complete_bytes'] for r in third}
+    grew = [r for r in now if r['complete_bytes'] >= before[(r['dataset'], r['setting'])]]
+    assert [(r['dataset'], r['setting']) for r in grew] == [('dt4d', 'strict-2')]
+    assert grew[0]['complete_bytes'] - before[('dt4d', 'strict-2')] == 33
+    for row in third:
+        row['series'] = 'selector-fixed'
+    added += third + fixed + now + alone
     rows = kept + added
-    assert len(rows) == 280
+    assert len(rows) == 329
     # At every strict tolerance the shipped selector's dataset total is the
-    # smallest of all series that pass the bound.
+    # smallest of all series that pass the bound, the 33 bytes above excepted.
     for dataset, _ in DATASETS:
         for ceiling in STRICT[dataset]:
             mine = at(rows, dataset, 'selector', ceiling)['complete_bytes']
             for name in TABLE_ORDER[1:]:
                 other = at(rows, dataset, name, ceiling)
-                assert other is None or mine <= other['complete_bytes'], (dataset, ceiling, name)
+                assert (other is None or mine <= other['complete_bytes']) != (
+                    (dataset, ceiling, name) == ('dt4d', STRICT['dt4d'][2], 'selector-fixed')
+                ), (dataset, ceiling, name)
     return rows, added
 
 
@@ -370,6 +425,8 @@ def stage_name(label):
     for part in parts[:-1]:
         if part == 'morton':
             names.append('Morton')
+        elif part == 'basis':
+            names.append('linear base')
         elif part.startswith('basis'):
             names.append('linear base (%s)' % part[5:])
         else:
@@ -380,9 +437,10 @@ def stage_name(label):
 
 
 def load_cases():
-    """Per-case winners of the three reruns: the shipped selectors and the two before."""
+    """Per-case winners of the four reruns: the shipped selectors and the three before."""
     assert hashlib.sha256(SIX_CASES.read_bytes()).hexdigest() == SIX_CASES_SHA256
     assert hashlib.sha256(TWELVE_CASES.read_bytes()).hexdigest() == TWELVE_CASES_SHA256
+    assert hashlib.sha256(THIRD_CASES.read_bytes()).hexdigest() == THIRD_CASES_SHA256
     assert hashlib.sha256(NOW_CASES.read_bytes()).hexdigest() == NOW_CASES_SHA256
     with SIX_CASES.open(newline='') as handle:
         before = {(r['sample_id'], r['setting']): r for r in csv.DictReader(handle)}
@@ -397,20 +455,44 @@ def load_cases():
                 old['complete_bytes'],
                 old['selected'],
             )
+    with THIRD_CASES.open(newline='') as handle:
+        third = list(csv.DictReader(handle))
     with NOW_CASES.open(newline='') as handle:
         cases = list(csv.DictReader(handle))
-    for table in (earlier, cases):
+    for table in (earlier, third, cases):
         assert len(table) == 169
         assert all(r['encode_status'] == 'pass' and r['decode_status'] == 'pass' for r in table)
-    assert {(r['sample_id'], r['setting']) for r in cases} == set(before)
-    # The shipped selectors against the ones before: larger on two garments at
-    # the tightest tolerance, by less than 1.5%, and smaller everywhere else.
+        assert {(r['sample_id'], r['setting']) for r in table} == set(before)
+    # The selectors with fixed ranks against the MDZ ones: larger on two garments
+    # at the tightest tolerance, by less than 1.5%, and smaller everywhere else.
     old = {(r['sample_id'], r['setting']): int(r['complete_bytes']) for r in earlier}
-    larger = [r for r in cases if int(r['complete_bytes']) >= old[(r['sample_id'], r['setting'])]]
+    larger = [r for r in third if int(r['complete_bytes']) >= old[(r['sample_id'], r['setting'])]]
     assert len(larger) == 2
     for row in larger:
         assert (row['dataset'], row['setting']) == ('cloth', 'strict-0')
         assert int(row['complete_bytes']) < 1.015 * old[(row['sample_id'], row['setting'])]
+    # The shipped selectors are smaller than the MDZ ones in every case: at most
+    # 94% of their size, on one garment at the tightest tolerance.
+    shares = [int(r['complete_bytes']) / old[(r['sample_id'], r['setting'])] for r in cases]
+    assert 0.93 < max(shares) < 0.94 and min(shares) < 0.14
+    # Against fixed ranks: smaller in 146 cases, equal in 18 where a rig row
+    # that both lists hold wins, and larger in five, by 0.55% at most.
+    fixed = {(r['sample_id'], r['setting']): r for r in third}
+    change = [int(r['complete_bytes']) / int(fixed[(r['sample_id'], r['setting'])]['complete_bytes']) for r in cases]
+    assert [sum(c < 1 for c in change), sum(c == 1 for c in change), sum(c > 1 for c in change)] == [146, 18, 5]
+    assert max(change) < 1.0055 and 0.66 < min(change) < 0.67
+    for row, share in zip(cases, change):
+        assert (share == 1) <= (row['selected'] == fixed[(row['sample_id'], row['setting'])]['selected'] and 'rig' in row['selected'])
+    # Winners: the computed-rank row in 148 of 169, on every garment at every tolerance.
+    wins = {}
+    for row in cases:
+        wins[row['selected']] = wins.get(row['selected'], 0) + 1
+    assert wins == {'basis+sparse': 148, 'rig32+basis64+sparse': 18, 'morton+basis+sparse': 3}
+    assert all(r['selected'] == 'basis+sparse' for r in cases if r['dataset'] == 'cloth')
+    assert len({r['selected'] for r in third}) == 7
+    seconds = [sum(float(r['verified_encode_seconds']) for r in table) for table in (earlier, third, cases)]
+    assert ['%.0f' % s for s in seconds] == ['2247', '4968', '4152']
+    assert '%.0f' % max(float(r['verified_encode_seconds']) for r in cases) == '69'
     return cases, earlier
 
 
@@ -436,30 +518,57 @@ def choices_table(cases):
 
 
 def corrections_table(cases):
-    """Share of samples that carry a correction, and of the bytes they take."""
+    """Share of samples that carry a correction, and of the bytes they take.
+
+    For the archives of the shipped selectors, and for cloth also for those of
+    the selectors with ranks 16, 32 and 64.
+    """
     assert hashlib.sha256(CORRECTIONS.read_bytes()).hexdigest() == CORRECTIONS_SHA256
+    assert hashlib.sha256(THIRD_CORRECTIONS.read_bytes()).hexdigest() == THIRD_CORRECTIONS_SHA256
     with CORRECTIONS.open(newline='') as handle:
         counted = {r['case_id']: r for r in csv.DictReader(handle)}
-    assert len(counted) == len(cases)
-    total = {}
+    with THIRD_CORRECTIONS.open(newline='') as handle:
+        fixed = {r['case_id']: r for r in csv.DictReader(handle)}
+    assert len(counted) == len(cases) == len(fixed)
+    total, before, ranks = {}, {}, {}
+    keys = ('samples', 'corrected_samples', 'complete_bytes', 'correction_bytes')
     for case in cases:
-        row = counted['selector-%s-%s-%s' % (case['setting'], case['dataset'], case['sample_id'])]
+        name = 'selector-%s-%s-%s' % (case['setting'], case['dataset'], case['sample_id'])
+        row = counted[name]
         assert row['complete_bytes'] == case['complete_bytes']
+        # A computed rank is recorded for every group of a linear-base archive and for no other.
+        assert bool(row['ranks']) == (row['base'] == 'basis') == case['selected'].endswith('basis+sparse')
         entry = total.setdefault((case['dataset'], case['setting']), [0, 0, 0, 0])
-        for index, key in enumerate(
-            ('samples', 'corrected_samples', 'complete_bytes', 'correction_bytes')
-        ):
+        other = before.setdefault((case['dataset'], case['setting']), [0, 0, 0, 0])
+        for index, key in enumerate(keys):
             entry[index] += int(row[key])
+            other[index] += int(fixed[name][key])
+        if row['ranks']:
+            ranks.setdefault((case['dataset'], case['setting']), []).append(
+                [int(r) for r in row['ranks'].split()]
+            )
     settings = ['strict-%d' % i for i in range(5)] + ['coarse-' + c for c in ('0.01', '0.1')]
     names = ('1', '2', '5', '7.5', '10', '100', '1000')
     lines = []
     for setting, name in zip(settings, names):
         cells = []
-        for dataset in ('cloth', 'dt4d'):
-            samples, corrected, size, packet = total[(dataset, setting)]
+        for table, dataset in ((total, 'cloth'), (before, 'cloth'), (total, 'dt4d')):
+            samples, corrected, size, packet = table[(dataset, setting)]
             cells += ['%.1f' % (100 * corrected / samples), '%.0f' % (100 * packet / size)]
         lines.append(name + ' & ' + ' & '.join(cells) + r' \\')
     (OUT / 'table_corrections.tex').write_text('\n'.join(lines) + '\n')
+    # The ranks the text quotes: cloth 128 to 384 at the tightest tolerance and
+    # 64 to 192 at the middle one, the characters 12 to 96 where the linear row
+    # wins, GrowFields 48, 24, 24 for its three groups, and rank 1 on every mesh
+    # at the loosest tolerance.
+    cloth = [r[0] for r in ranks[('cloth', 'strict-0')]]
+    assert (min(cloth), max(cloth)) == (128, 384)
+    cloth = [r[0] for r in ranks[('cloth', 'strict-2')]]
+    assert (min(cloth), max(cloth)) == (64, 192)
+    strict = [r[0] for i in range(5) for r in ranks[('dt4d', 'strict-%d' % i)]]
+    assert (min(strict), max(strict)) == (12, 96)
+    assert ranks[('growfields', 'strict-0')] == [[48, 24, 24]]
+    assert all(r == [1] for d in ('cloth', 'dt4d') for r in ranks[(d, 'coarse-0.5')])
     return total
 
 
@@ -947,14 +1056,34 @@ def rig_table(rows, datasets, name, wins):
     (OUT / name).write_text('\n'.join(lines) + '\n')
 
 
-def ablation_table(held, rig_held, sparse):
-    """Held-out fields with four, five and six MDZ members and with the default: bits per position."""
+def ablation_table(held, rig_held, sparse, computed):
+    """Held-out fields with four, five and six MDZ members and with the default: bits per position.
+
+    The default is the fourth round, with the computed rank; the third round,
+    with ranks 16, 32 and 64, is checked against it here and quoted in the text.
+    """
     lines = []
     columns = []
     for dataset in HOLDOUT_GROUPS:
         columns += [basis_points(held, dataset, 'four'), basis_points(held, dataset, 'five')]
         columns.append(rig_points(rig_held, dataset, RIG_PROFILE))
-        columns.append(sparse_points(sparse, dataset))
+        columns.append(sparse_points(computed, dataset))
+        for fixed, now in zip(sparse_points(sparse, dataset), columns[-1]):
+            # Computing the rank gains at the tight tolerances and loses nowhere.
+            assert now['bytes'] <= fixed['bytes'] * 1.0002, (dataset, now['ratio'])
+    new = sparse_points(computed, HOLDOUT_GROUPS[0])
+    old = sparse_points(sparse, HOLDOUT_GROUPS[0])
+    assert ['%.2f' % r['rate'] for r in old[:3]] == ['4.39', '3.30', '2.27']
+    assert ['%.2f' % r['rate'] for r in new[:3]] == ['3.64', '2.98', '2.23']
+    rest = sparse_points(computed, HOLDOUT_GROUPS[0], skip=(SPARSE_DESIGN_FIELD,))
+    assert '%.2f' % rest[2]['rate'] == '2.19'
+    six = {
+        (r['sample_id'], float(r['ratio'])): r['bytes']
+        for r in rig_held
+        if r['profile'] == RIG_PROFILE
+    }
+    shares = [r['bytes'] / six[(r['sample_id'], r['ratio'])] for r in computed if r['dataset'] in HOLDOUT_GROUPS]
+    print('held-out, current / six members: %.3f to %.3f over %d' % (min(shares), max(shares), len(shares)))
     for cells in zip(*columns):
         assert len({float(c['ratio']) for c in cells}) == 1
         assert cells[1]['bytes'] >= cells[2]['bytes'] and cells[5]['bytes'] >= cells[6]['bytes']
@@ -1035,8 +1164,8 @@ def load_sparse(held, meshes, tiled):
     assert {r['sample_id'] for r in rows if r['dataset'] in HOLDOUT_GROUPS} == names
     assert {r['sample_id'] for r in rows if r['dataset'] == 'sumner'} == {r['part'] for r in meshes}
     assert len(rows) == (len(names) + 16) * len(ratios)
-    # The one path of the profile ``fast`` against the selection, as the text states it:
-    # on the held-out characters at the five strict tolerances.
+    # The rank-64 row alone against the selection with fixed ranks, on the held-out
+    # characters at the five strict tolerances: what ``fast`` was before the rank was computed.
     alone, worst = [], 0.0
     for ratio in ratios[:5]:
         pool = [r for r in rows if r['dataset'] in HOLDOUT_GROUPS and r['ratio'] == ratio]
@@ -1164,22 +1293,24 @@ def mesh_pool(meshes, meta, members, ratio, sequence=None):
     )
 
 
-def further_table(tiled, meshes, meta, sparse, fields):
-    """Main text: each further source with the three generations of selector, four tolerances."""
+def further_table(tiled, meshes, meta, sparse, fields, computed_meshes, computed_tiled):
+    """Main text: each further source with the four generations of selector, four tolerances."""
     lines = []
     for title, group in (('Gaussian scenes', 'dyn3dgs'), ('Fluid particles', 'water3d')):
         for index, ratio in enumerate(FURTHER_RATIOS):
             ten = tiled_pool(tiled, group, 'balanced', ratio)
             twelve = tiled_pool(tiled, group, 'with-bases', ratio)
-            now = tiled_pool(fields, group, 'sparse', ratio)
-            assert now['tiles'] == twelve['tiles']
+            fixed = tiled_pool(fields, group, 'sparse', ratio)
+            now = tiled_pool(computed_tiled, group, 'computed', ratio)
+            assert now['tiles'] == fixed['tiles'] == twelve['tiles']
             lines.append(
-                '%s & $%g$ & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
+                '%s & $%g$ & %.2f & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
                 % (
                     title if index == 0 else '',
                     ratio * 1e4,
                     ten['rate'],
                     twelve['rate'],
+                    fixed['rate'],
                     now['rate'],
                     100 * now['bytes'] / twelve['bytes'],
                 )
@@ -1188,14 +1319,16 @@ def further_table(tiled, meshes, meta, sparse, fields):
     for index, ratio in enumerate(FURTHER_RATIOS):
         four = mesh_pool(meshes, meta, 'four', ratio)
         six = mesh_pool(meshes, meta, 'six', ratio)
-        now = sparse_mesh_pool(sparse, meta, ratio)
+        fixed = sparse_mesh_pool(sparse, meta, ratio)
+        now = sparse_mesh_pool(computed_meshes, meta, ratio)
         lines.append(
-            '%s & $%g$ & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
+            '%s & $%g$ & %.2f & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
             % (
                 'Classic meshes' if index == 0 else '',
                 ratio * 1e4,
                 four['rate'],
                 six['rate'],
+                fixed['rate'],
                 now['rate'],
                 100 * now['bytes'] / six['bytes'],
             )
@@ -1239,6 +1372,205 @@ def sparse_tables(tiled, fields, whole):
             cells.append('%.0f' % max(r['max_tile_seconds'] for r in part))
             lines.append(' & '.join(cells) + r' \\')
     (OUT / 'table_sparse_whole.tex').write_text('\n'.join(lines) + '\n')
+
+
+def _table(name):
+    with (DATA / name).open(newline='') as handle:
+        return list(csv.DictReader(handle))
+
+
+def load_spectrum(sparse, fields, whole):
+    """The pilot of the rank estimate and the fourth round on the fields outside the study.
+
+    Every cell of the round is checked against the cell of the round before
+    it: the same field and tolerance with the rows at rank 16, 32 and 64.
+    """
+    for name, digest in SPECTRUM_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    plan = json.loads((DATA / 'spectrum_plan.json').read_text())
+    assert plan['status'] == 'written before any job of this run started'
+    pilot = _table('spectrum_pilot_ranks.csv')
+    for row in pilot:
+        for key in ('rank', 'bytes', 'selected_bytes'):
+            row[key] = int(row[key])
+        row['estimated_bytes'] = float(row['estimated_bytes'])
+    cases = {}
+    for row in pilot:
+        cases.setdefault((row['dataset'], row['sample_id'], row['setting']), []).append(row)
+    assert len(cases) == 36 and len(pilot) == 252
+    # The estimate's rank against the smallest measured archive, case by case.
+    exact, regret = {'cloth': 0, 'dt4d': 0}, {'cloth': 0.0, 'dt4d': 0.0}
+    for (dataset, _, _), rows in cases.items():
+        best = min(rows, key=lambda r: r['bytes'])
+        pick = min(rows, key=lambda r: r['estimated_bytes'])
+        exact[dataset] += pick['rank'] == best['rank']
+        regret[dataset] = max(regret[dataset], pick['bytes'] / best['bytes'] - 1)
+    assert exact == {'cloth': 15, 'dt4d': 16}, exact
+    assert 0.043 < regret['cloth'] < 0.044 and regret['dt4d'] < 0.003, regret
+    # The best rank on cloth is above the earlier list in 16 of 18 cases; on the
+    # characters the best listed rank is within 2.1% of the best measured one.
+    off = [
+        min(rows, key=lambda r: r['bytes'])
+        for (dataset, _, _), rows in cases.items()
+        if dataset == 'cloth'
+    ]
+    assert sum(r['rank'] > 64 for r in off) == 16 and max(r['rank'] for r in off) == 384
+    for (dataset, _, _), rows in cases.items():
+        if dataset == 'dt4d':
+            listed = min(r['bytes'] for r in rows if r['rank'] in (16, 32, 64))
+            assert listed < 1.021 * min(r['bytes'] for r in rows)
+    held = _table('spectrum_pilot_heldout.csv')
+    right, worst = 0, 0.0
+    for row in held:
+        size = {k: int(row['bytes%d' % k]) for k in (16, 32, 64)}
+        pick = min(size, key=lambda k: float(row['estimate%d' % k]))
+        right += size[pick] == min(size.values())
+        worst = max(worst, size[pick] / min(size.values()) - 1)
+    # The two misses cost 0.3% and 1.3%.
+    assert (len(held), right) == (152, 150) and 0.013 < worst < 0.014
+
+    meshes = _table('spectrum_meshes.csv')
+    before = {(r['sample_id'], r['ratio']): r for r in sparse}
+    assert len(meshes) == len(sparse) == 280
+    for row in meshes:
+        row['ratio'] = float(row['ratio'])
+        for key in ('positions', 'bytes', 'fixed_rank_bytes'):
+            row[key] = int(row[key])
+        old = before[(row['sample_id'], row['ratio'])]
+        assert (old['bytes'], old['selected']) == (row['fixed_rank_bytes'], row['fixed_rank_selected'])
+        # The three rows with a rig are the same in both lists.
+        for label in ('rig32+basis64+sparse', 'rig64+basis64+sparse', 'rig64+sparse'):
+            assert row[label] == old[label], (row['sample_id'], label)
+    larger = [r for r in meshes if r['bytes'] > r['fixed_rank_bytes']]
+    smaller = [r for r in meshes if r['bytes'] < r['fixed_rank_bytes']]
+    assert (len(larger), len(smaller)) == (14, 179)
+    assert max(r['bytes'] / r['fixed_rank_bytes'] for r in larger) < 1.02
+    tiled = _table('spectrum_tiled.csv')
+    earlier = {
+        (r['group'], r['field'], r['ratio']): r for r in fields if r['profile'] == 'sparse'
+    }
+    assert len(tiled) == len(earlier) == 36
+    for row in tiled:
+        row['ratio'] = float(row['ratio'])
+        for key in ('tracks', 'frames', 'tiles', 'bytes', 'fixed_rank_bytes'):
+            row[key] = int(row[key])
+        for key in ('seconds', 'max_tile_seconds', 'worst_over_epsilon', 'fixed_rank_seconds'):
+            row[key] = float(row[key])
+        row['winners'] = json.loads(row['winners'])
+        row['profile'] = 'computed'
+        old = earlier[(row['group'], row['field'], row['ratio'])]
+        assert old['bytes'] == row['fixed_rank_bytes'] and old['tiles'] == row['tiles']
+        assert row['worst_over_epsilon'] <= 1 and sum(row['winners'].values()) == row['tiles']
+        assert row['max_tile_seconds'] < 60
+    assert max(r['bytes'] / r['fixed_rank_bytes'] for r in tiled) < 1.007
+    now = _table('spectrum_tiled_meshes.csv')
+    old = {
+        (r['group'], r['mesh'], r['ratio']): r for r in whole if r['profile'] == 'sparse-rig'
+    }
+    assert len(now) == len(old) == 60
+    for row in now:
+        row['ratio'] = float(row['ratio'])
+        for key in ('vertices', 'frames', 'tiles', 'bytes', 'fixed_rank_bytes'):
+            row[key] = int(row[key])
+        row['max_tile_seconds'] = float(row['max_tile_seconds'])
+        assert float(row['worst_over_epsilon']) <= 1
+        assert old[(row['group'], row['mesh'], row['ratio'])]['bytes'] == row['fixed_rank_bytes']
+    assert max(r['bytes'] / r['fixed_rank_bytes'] for r in now) < 1.004
+    return cases, meshes, tiled, now
+
+
+def spectrum_figure(cases):
+    """Measured archive size against the rank of the linear base, and the estimate's pick."""
+    plt.rcParams.update({'font.size': 7.5, 'font.family': 'serif', 'pdf.fonttype': 42})
+    fig, grid = plt.subplots(2, 6, figsize=(7.1, 2.9), sharey='row')
+    handles = None
+    for axes, dataset in zip(grid, ('cloth', 'dt4d')):
+        fields = [key for key in cases if key[0] == dataset and key[2] == 'strict-2']
+        fields.sort(key=lambda key: list(FIELD).index(key[1]))
+        for axis, key in zip(axes, fields):
+            rows = sorted(cases[key], key=lambda r: r['rank'])
+            at64 = next(r for r in rows if r['rank'] == 64)
+            ranks = [r['rank'] for r in rows]
+            a = axis.plot(
+                ranks, [r['bytes'] / at64['bytes'] for r in rows], '-o', color='#0b5fa5', ms=3, lw=1
+            )[0]
+            b = axis.plot(
+                ranks,
+                [r['estimated_bytes'] / at64['estimated_bytes'] for r in rows],
+                '--',
+                color='#d6336c',
+                lw=1,
+            )[0]
+            pick = min(rows, key=lambda r: r['estimated_bytes'])
+            c = axis.plot(
+                [pick['rank']],
+                [pick['bytes'] / at64['bytes']],
+                's',
+                mfc='none',
+                mec='#d6336c',
+                ms=7,
+                mew=1.2,
+            )[0]
+            handles = (a, b, c)
+            axis.set_xscale('log', base=2)
+            axis.set_xticks([16, 64, 256] if dataset == 'cloth' else [16, 32, 64, 128])
+            axis.xaxis.set_major_formatter(FormatStrFormatter('%g'))
+            axis.xaxis.set_minor_formatter(NullFormatter())
+            axis.set_title(FIELD[key[1]], fontsize=7.5, pad=2)
+            axis.grid(True, lw=0.3, alpha=0.5)
+            axis.set_ylim((0.6, 1.6) if dataset == 'cloth' else (0.9, 1.6))
+        axes[0].set_ylabel('size / size at rank 64')
+    for axis in grid[1]:
+        axis.set_xlabel('rank')
+    fig.legend(
+        handles,
+        ('measured archive', 'estimate', "the estimate's rank"),
+        loc='lower center',
+        ncol=3,
+        frameon=False,
+        fontsize=7.5,
+    )
+    fig.tight_layout(rect=(0, 0.07, 1, 1), w_pad=0.3, h_pad=0.6)
+    fig.savefig(OUT / 'spectrum_rank.pdf')
+    plt.close(fig)
+
+
+def spectrum_table(meshes, tiled, whole, sparse, meta):
+    """Fixed ranks against the computed rank on every source outside the study.
+
+    The classic ranges are counted as in the main text, with the triangles
+    that join two ranges stored raw.
+    """
+    sources = (
+        ('19 further characters', meshes, lambda r: r['dataset'] in HOLDOUT_GROUPS, 'positions'),
+        ('16 ranges of classic meshes', meshes, lambda r: r['dataset'] == 'sumner', 'positions'),
+        ('5 Gaussian scenes, tiled', tiled, lambda r: r['group'] == 'dyn3dgs', None),
+        ('4 fluid trajectories, tiled', tiled, lambda r: r['group'] == 'water3d', None),
+        ('5 classic meshes, whole', whole, lambda r: r['group'] == 'sumner', None),
+        ('10 captured sequences, whole', whole, lambda r: r['group'] == 'ama', None),
+    )
+    lines, rates = [], {}
+    for title, table, keep, key in sources:
+        cells = [title]
+        for ratio in FURTHER_RATIOS:
+            part = [r for r in table if keep(r) and r['ratio'] == ratio]
+            assert len(part) == int(title.split()[0])
+            if key:
+                slots = sum(r[key] for r in part)
+            elif 'tracks' in part[0]:
+                slots = sum(r['tracks'] * r['frames'] for r in part)
+            else:
+                slots = sum(r['vertices'] * r['frames'] for r in part)
+            old = 8 * sum(r['fixed_rank_bytes'] for r in part) / slots
+            new = 8 * sum(r['bytes'] for r in part) / slots
+            if 'ranges' in title:
+                old = sparse_mesh_pool(sparse, meta, ratio)['rate']
+                new = sparse_mesh_pool(meshes, meta, ratio)['rate']
+            rates[(title, ratio)] = (old, new)
+            cells += ['%.2f' % old, '%.2f' % new]
+        lines.append(' & '.join(cells) + r' \\')
+    (OUT / 'table_spectrum.tex').write_text('\n'.join(lines) + '\n')
+    return rates
 
 
 def further_fields_table(tiled, groups, name):
@@ -1351,6 +1683,79 @@ def basis_field_table(sweep):
     (OUT / 'table_basis_fields.tex').write_text('\n'.join(lines) + '\n')
 
 
+def study_checks(rows, fields, computed_tiled, computed_meshes):
+    """The numbers the main text quotes for the shipped selectors on the study fields."""
+    middle = {d: at(rows, d, 'selector', STRICT[d][2]) for d, _ in DATASETS}
+    earlier = {d: at(rows, d, 'selector-mdz', STRICT[d][2]) for d, _ in DATASETS}
+    fixed = {d: at(rows, d, 'selector-fixed', STRICT[d][2]) for d, _ in DATASETS}
+    names = [d for d, _ in DATASETS]
+
+    def cells(pattern, values):
+        return [pattern % v for v in values]
+
+    rate = [middle[d]['rate_bits_per_observed_XYZ'] for d in names]
+    assert cells('%.2f', rate) == ['1.29', '3.40', '1.87']
+    assert cells('%.0f', [96 / r for r in rate]) == ['75', '28', '51']
+    share = [middle[d]['complete_bytes'] / earlier[d]['complete_bytes'] for d in names]
+    assert cells('%.0f', [100 * v for v in share]) == ['47', '68', '64']
+    for dataset in names:
+        (now,) = [r for r in series(rows, dataset, 'selector') if r['coarse'] == '0.01']
+        (old,) = [r for r in series(rows, dataset, 'selector-mdz') if r['coarse'] == '0.01']
+        assert '%.0f' % (100 * now['complete_bytes'] / old['complete_bytes']) == '44'
+    # Plain MDZ, the same base at rank 64, and lossless video planes against the selector.
+    against = lambda d, name: at(rows, d, name, STRICT[d][2])['complete_bytes'] / middle[d]['complete_bytes']
+    assert cells('%.1f', [against(d, 'mdz') for d in ('cloth', 'dt4d')]) == ['2.0', '4.3']
+    assert '%.0f' % (100 * against('cloth', 'sparse-basis') - 100) == '21'
+    assert cells('%.1f', [against(d, 'hevc-byteplanes-v4') for d in ('cloth', 'growfields', 'dt4d')]) == ['2.1', '6.3', '7.1']
+    # The computed-rank row alone: 3 to 5% above the selection on the characters,
+    # in about a fifth of the time on both mesh datasets.
+    for dataset, low, high in (('cloth', 0.21, 0.27), ('dt4d', 0.17, 0.2)):
+        for ceiling in STRICT[dataset]:
+            alone = at(rows, dataset, 'sparse-spectrum', ceiling)
+            mine = at(rows, dataset, 'selector', ceiling)
+            assert low < alone['verified_encode_seconds'] / mine['verified_encode_seconds'] < high
+            if dataset == 'dt4d':
+                assert 1.03 < alone['complete_bytes'] / mine['complete_bytes'] < 1.05
+    # Cloth at the tightest tolerance and at the middle one, against the earlier selectors.
+    tight = [at(rows, 'cloth', name, STRICT['cloth'][0])['complete_bytes'] for name in ('selector-mdz', 'selector-fixed', 'selector')]
+    assert cells('%.0f', [100 - 100 * tight[1] / tight[0], 100 - 100 * tight[2] / tight[0]]) == ['5', '20']
+    mid = [d['cloth']['complete_bytes'] for d in (earlier, fixed, middle)]
+    assert cells('%.0f', [100 - 100 * mid[1] / mid[0], 100 - 100 * mid[2] / mid[1]]) == ['18', '17']
+    assert cells('%.2f', [d['cloth']['rate_bits_per_observed_XYZ'] for d in (earlier, fixed, middle)]) == ['4.99', '4.11', '3.40']
+    # Times at the middle tolerance: the selection, the row alone, and one cold decode.
+    encode = [middle[d]['verified_encode_seconds'] for d in names]
+    assert cells('%.1f', encode[:1]) + cells('%.0f', encode[1:]) == ['3.8', '253', '111']
+    assert cells('%.0f', [encode[1] / 6, encode[2] / 6]) == ['42', '18']
+    assert cells('%.0f', [fixed[d]['verified_encode_seconds'] / 6 for d in ('cloth', 'dt4d')]) == ['54', '22']
+    alone = [at(rows, d, 'sparse-spectrum', STRICT[d][2])['verified_encode_seconds'] for d in ('cloth', 'dt4d')]
+    before = [at(rows, d, 'sparse-basis', STRICT[d][2])['verified_encode_seconds'] for d in ('cloth', 'dt4d')]
+    assert cells('%.0f', alone + before) == ['57', '20', '41', '15']
+    decode = [middle[d]['sourcefree_decode_seconds'] for d in names]
+    assert cells('%.2f', decode) == ['0.08', '2.23', '1.00']
+    assert cells('%.2f', [decode[1] / 6, fixed['cloth']['sourcefree_decode_seconds'] / 6]) == ['0.37', '0.26']
+    tightest = [at(rows, 'cloth', n, STRICT['cloth'][0])['sourcefree_decode_seconds'] for n in ('selector', 'selector-fixed')]
+    assert cells('%.1f', tightest + [fixed['cloth']['sourcefree_decode_seconds']]) == ['3.4', '1.4', '1.5']
+    loose = [r['sourcefree_decode_seconds'] for d in ('cloth', 'dt4d') for r in series(rows, d, 'selector') if r['coarse'] == '0.01']
+    assert cells('%.1f', loose) == ['0.8', '0.5']
+    # The one place where a list that keeps the author rows is smaller: the
+    # Gaussian scenes at the tightest tolerance.
+    for ratio in FURTHER_RATIOS:
+        longer = tiled_pool(fields, 'dyn3dgs', 'with-sparse', ratio)['bytes']
+        mine = tiled_pool(computed_tiled, 'dyn3dgs', 'computed', ratio)['bytes']
+        assert (mine > longer) == (ratio == 1e-4)
+        assert ratio != 1e-4 or '%.1f' % (100 * mine / longer - 100) == '1.8'
+    # The one path of the profile ``fast`` on the held-out characters, at the
+    # five strict tolerances: 2 to 8% above the selection in total, 30% at worst.
+    totals, worst = [], 0.0
+    for ratio in sorted({float(r['ratio']) for r in computed_meshes})[:5]:
+        pool = [r for r in computed_meshes if r['dataset'] in HOLDOUT_GROUPS and float(r['ratio']) == ratio]
+        assert len(pool) == 19
+        sizes = [int(r['basis+sparse']) for r in pool]
+        totals.append(sum(sizes) / sum(int(r['bytes']) for r in pool))
+        worst = max(worst, max(size / int(r['bytes']) for size, r in zip(sizes, pool)))
+    assert 1.02 < min(totals) and max(totals) < 1.08 and 1.30 < worst < 1.305
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
@@ -1385,9 +1790,15 @@ def main():
     rig_table(rig_held, HOLDOUT_GROUPS, 'table_rig_holdout.tex', True)
     tiled, meshes, meta, dev = load_further()
     sparse, fields, whole = load_sparse(held, meshes, tiled)
-    ablation_table(held, rig_held, sparse)
-    further_table(tiled, meshes, meta, sparse, fields)
+    pilot, spectrum_meshes, spectrum_tiled, spectrum_whole = load_spectrum(sparse, fields, whole)
+    ablation_table(held, rig_held, sparse, spectrum_meshes)
+    further_table(tiled, meshes, meta, sparse, fields, spectrum_meshes, spectrum_tiled)
     sparse_tables(tiled, fields, whole)
+    spectrum_figure(pilot)
+    rates = spectrum_table(spectrum_meshes, spectrum_tiled, spectrum_whole, sparse, meta)
+    study_checks(rows, fields, spectrum_tiled, spectrum_meshes)
+    for key, (old, new) in rates.items():
+        print('%-30s %-7g %.2f -> %.2f  (%.3f)' % (key[0], key[1], old, new, new / old))
     further_fields_table(tiled, ('dyn3dgs-dev', 'dyn3dgs'), 'table_further_gaussians.tex')
     further_fields_table(tiled, ('water3d',), 'table_further_particles.tex')
     further_mesh_tables(meshes, meta)
