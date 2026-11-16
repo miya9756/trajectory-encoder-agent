@@ -13,6 +13,13 @@ labels, visibility and the full clock, so nothing but the row placement is
 added. All of it is counted. After packing, every tile is decoded again from
 the packed bytes and audited against the source.
 
+A field whose identities are the default ones (row ``i`` is track ``i``) would
+store the same integers twice: as each tile's identities and as its row
+placement. With ``identity_storage='compact'`` they are stored once, in the
+row placement; the tiles number their rows from zero and the decoder puts
+the original numbers back. The placement itself is then the smaller of two
+packets: every tile's ascending rows, or the tile of every row.
+
 Tiles are decoded one at a time (``iter_tiles``); ``decode_tiled_field``
 assembles the dense field when the caller declares room for it. This format
 has its own entry points: it is not an in-memory archive of
@@ -45,6 +52,9 @@ MAX_ROWS_BYTES = 16 << 20
 TILE_SLOTS = 524_288
 DEFAULT_FIELD_WORK_BYTES = 1 << 30
 _METADATA = ('schema', 'kind', 'shape', 'dtype', 'order', 'tiles')
+# Identities that are the row numbers themselves, stored once as the row placement.
+PLACED = 'row-placement'
+_OWNERS = dict(schema=2, kind='tiled-field-rows', coding='tile-of-each-row-in-byte-planes')
 
 
 def tile_tracks_for(frames, tile_slots=TILE_SLOTS):
@@ -95,20 +105,72 @@ def plan_tiles(X, valid, tile_tracks, order='morton'):
     return [np.sort(part).astype('<u4') for part in np.array_split(order, count)]
 
 
-def _rows_packet(tiles):
+def _rows_packet(tiles, compact=False):
+    """Which original rows each tile holds.
+
+    The first packet lists every tile's ascending rows as differences.
+    ``compact`` also tries the other reading of the same partition, the tile
+    of every original row in byte planes, and keeps the smaller packet.
+    """
     import numpy as np
     from trajectory_codec import container
+    from trajectory_codec.integer_planes import planes
 
     delta = np.concatenate([np.diff(rows, prepend=np.uint32(0)) for rows in tiles]).astype('<u4')
-    return container.pack(
+    packet = container.pack(
         dict(delta=delta), dict(schema=1, kind='tiled-field-rows'), compression='zstd', level=19
     )
+    if compact:
+        owner = np.empty(len(delta), np.int64)
+        for index, rows in enumerate(tiles):
+            owner[rows] = index
+        other = container.pack(dict(owner=planes(owner)), _OWNERS, compression='zstd', level=19)
+        if len(other) < len(packet):
+            return other
+    return packet
 
 
-def _metadata(shape, dtype, counts, order=ORDER):
-    return dict(
+def _tile_rows(packed, shape, counts):
+    """The ascending original rows of every tile, from either row packet."""
+    import numpy as np
+    from trajectory_codec import container
+    from trajectory_codec.integer_planes import integers
+
+    info, descriptors = container.layout(packed, max_arrays=1, max_rank=2)[:2]
+    n = shape[0]
+    if info['metadata'] == _OWNERS:
+        dims, dtype, _ = descriptors.get('owner', ((), None, 0))
+        if set(descriptors) != {'owner'} or dtype != np.uint8 or dims not in ((1, n), (2, n)):
+            raise ValueError('Malformed tiled observed-field row placement')
+        owner = integers(container.unpack(packed, max_bytes=n * 2)[0]['owner'])
+        if owner.min() < 0 or owner.max() >= len(counts):
+            raise ValueError('Malformed tiled observed-field row placement')
+        tiles = [np.flatnonzero(owner == index) for index in range(len(counts))]
+        if [len(rows) for rows in tiles] != list(counts):
+            raise ValueError('Tile rows differ from the stored tile sizes')
+        return tiles
+    if info['metadata'] != dict(schema=1, kind='tiled-field-rows') or descriptors != {
+        'delta': ((n,), np.dtype('<u4'), n * 4)
+    }:
+        raise ValueError('Malformed tiled observed-field row placement')
+    delta = container.unpack(packed, max_bytes=n * 4)[0]['delta']
+    tiles, first = [], 0
+    for count in counts:
+        rows = np.cumsum(delta[first : first + count].astype(np.int64))
+        if np.any(rows[1:] <= rows[:-1]) or rows[-1] >= n:
+            raise ValueError('Tile rows must ascend inside the original field')
+        tiles.append(rows)
+        first += count
+    return tiles
+
+
+def _metadata(shape, dtype, counts, order=ORDER, identities=None):
+    meta = dict(
         schema=1, kind=KIND, shape=list(shape), dtype=dtype, order=order, tiles=list(counts)
     )
+    if identities is not None:
+        meta['identities'] = identities
+    return meta
 
 
 def _open(blob, max_work_bytes):
@@ -120,7 +182,12 @@ def _open(blob, max_work_bytes):
         raise ValueError('Expected a bounded tiled observed-field archive')
     info, descriptors, compression = _layout(blob)
     meta = info['metadata']
-    if not isinstance(meta, dict) or set(meta) != set(_METADATA) or meta['kind'] != KIND:
+    if (
+        not isinstance(meta, dict)
+        or set(meta) - {'identities'} != set(_METADATA)
+        or meta['kind'] != KIND
+        or meta.get('identities', PLACED) != PLACED
+    ):
         raise ValueError('Not a tiled observed-field archive')
     shape, counts = meta['shape'], meta['tiles']
     if (
@@ -137,7 +204,7 @@ def _open(blob, max_work_bytes):
         or sum(counts) != shape[0]
         or any(c * shape[1] > observed.MAX_SAMPLES for c in counts)
         or meta.get('order') not in ORDERS.values()
-        or meta != _metadata(shape, meta['dtype'], counts, meta['order'])
+        or meta != _metadata(shape, meta['dtype'], counts, meta['order'], meta.get('identities'))
         or compression != 'none'
     ):
         raise ValueError('Malformed tiled observed-field identity')
@@ -154,20 +221,7 @@ def _open(blob, max_work_bytes):
     if len(blob) * 2 + shape[0] * 16 + (16 << 20) > max_work_bytes:
         raise MemoryError('Tiled observed-field archive exceeds the declared workspace')
     arrays, _ = container.unpack(blob, max_bytes=info['payload_bytes'])
-    packed = arrays['rows'].tobytes()
-    ri, rd, _ = _layout(packed)
-    if ri['metadata'] != dict(schema=1, kind='tiled-field-rows') or rd != {
-        'delta': ((shape[0],), np.dtype('<u4'), shape[0] * 4)
-    }:
-        raise ValueError('Malformed tiled observed-field row placement')
-    delta = container.unpack(packed, max_bytes=shape[0] * 4)[0]['delta']
-    tiles, first = [], 0
-    for count in counts:
-        rows = np.cumsum(delta[first : first + count].astype(np.int64))
-        if np.any(rows[1:] <= rows[:-1]) or rows[-1] >= shape[0]:
-            raise ValueError('Tile rows must ascend inside the original field')
-        tiles.append(rows)
-        first += count
+    tiles = _tile_rows(arrays['rows'].tobytes(), shape, counts)
     if len(np.unique(np.concatenate(tiles))) != shape[0]:
         raise ValueError('Tiles must hold every original row exactly once')
     return meta, tiles, [arrays['tile%04d' % i].tobytes() for i in range(len(counts))]
@@ -189,6 +243,8 @@ def iter_tiles(
     tile_wall_seconds=88,
 ):
     """Yield ``(rows, field)`` per tile: original row indices and the decoded tile."""
+    import numpy as np
+
     from .archive import decode_archive
 
     work_bytes(max_work_bytes)
@@ -208,6 +264,18 @@ def iter_tiles(
             or y.dtype.str != meta['dtype']
         ):
             raise ValueError('A decoded tile differs from the tiled field identity')
+        if meta.get('identities') == PLACED:
+            local = record.track_ids
+            if local.dtype != np.dtype('<u4') or not np.array_equal(local, np.arange(len(rows))):
+                raise ValueError('A tile of row-placed identities must number its rows from zero')
+            record = Field(
+                record.positions,
+                record.times,
+                record.valid,
+                track_ids=rows.astype('<u4'),
+                labels=record.labels,
+                metadata=record.metadata,
+            )
         yield rows, record
 
 
@@ -323,6 +391,8 @@ def select_tiled_field(
     if organ_labels is not None:
         observed._identities(organ_labels, n, 'organ_labels')
     tiles = plan_tiles(X, valid, tile_tracks, order)
+    # Default identities are the row numbers, which the row placement already holds.
+    placed = PLACED if track_ids is None and identity_storage == 'compact' else None
     plan = dict(
         schema=1,
         kind='tiled-observed-field-plan',
@@ -355,7 +425,7 @@ def select_tiled_field(
                     clock,
                     None if valid is None else np.ascontiguousarray(valid[rows]),
                     epsilon,
-                    track_ids=np.ascontiguousarray(ids[rows]),
+                    track_ids=None if placed else np.ascontiguousarray(ids[rows]),
                     organ_labels=None
                     if organ_labels is None
                     else np.ascontiguousarray(organ_labels[rows]),
@@ -382,12 +452,12 @@ def select_tiled_field(
             kept += len(blob)
             if progress is not None:
                 progress(dict(tile=index, tiles=len(tiles), **row))
-        packed_rows = _rows_packet(tiles)
+        packed_rows = _rows_packet(tiles, compact=identity_storage == 'compact')
         arrays = {'tile%04d' % i: np.frombuffer(a, np.uint8) for i, a in enumerate(archives)}
         arrays['rows'] = np.frombuffer(packed_rows, np.uint8)
         blob = container.pack(
             arrays,
-            _metadata(X.shape, X.dtype.str, [len(r) for r in tiles], ORDERS[order]),
+            _metadata(X.shape, X.dtype.str, [len(r) for r in tiles], ORDERS[order], placed),
             compression='none',
         )
         if len(blob) > MAX_ARCHIVE_BYTES:
@@ -421,6 +491,7 @@ def select_tiled_field(
         complete_bytes=len(blob),
         tile_archive_bytes=kept,
         row_placement_bytes=len(packed_rows),
+        identities='stored once, as the row placement' if placed else 'stored in every tile',
         framing_bytes=len(blob) - kept - len(packed_rows),
         winners=winners,
         independent_audit=audit,

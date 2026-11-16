@@ -115,6 +115,73 @@ class TiledFieldTests(unittest.TestCase):
         np.testing.assert_array_equal(record.valid, self.valid)
         self.assertIsNone(record.labels)
 
+    def test_default_identities_are_stored_once_with_compact_storage(self):
+        options = dict(
+            epsilon=0.01, tile_tracks=64, candidates=['basis16+sparse'], tile_work_bytes=128 << 20
+        )
+        x = np.nan_to_num(self.x)
+        full = np.ones(x.shape[:2], bool)
+        kept, before = tiled_field.select_tiled_field(x, valid=full, **options)
+        blob, plan = tiled_field.select_tiled_field(
+            x, valid=full, identity_storage='compact', **options
+        )
+        self.assertEqual(plan['identities'], 'stored once, as the row placement')
+        self.assertEqual(before['identities'], 'stored in every tile')
+        self.assertLessEqual(plan['row_placement_bytes'], before['row_placement_bytes'])
+        self.assertLess(plan['tile_archive_bytes'], before['tile_archive_bytes'])
+        for archive in (kept, blob):
+            record = tiled_field.decode_tiled_field(archive, tile_work_bytes=128 << 20)
+            np.testing.assert_array_equal(record.track_ids, np.arange(300, dtype=np.uint32))
+            self.assertEqual(record.track_ids.dtype, np.dtype('<u4'))
+        for rows, tile in tiled_field.iter_tiles(blob, tile_work_bytes=128 << 20):
+            np.testing.assert_array_equal(tile.track_ids, rows)
+        # Identities the caller supplies stay in the tiles, compactly.
+        _, own = tiled_field.select_tiled_field(
+            x, valid=full, track_ids=self.ids, identity_storage='compact', **options
+        )
+        self.assertEqual(own['identities'], 'stored in every tile')
+        # The marker is part of the checked identity of the archive.
+        from trajectory_codec import container
+
+        arrays, stored = container.unpack(blob, max_bytes=len(blob))
+        for identities in ('rows', None):
+            meta = dict(stored, identities=identities)
+            changed = container.pack(arrays, meta, compression='none')
+            with self.assertRaises(ValueError):
+                tiled_field.decode_tiled_field(changed, tile_work_bytes=128 << 20)
+        meta = {k: v for k, v in stored.items() if k != 'identities'}
+        plain = tiled_field.decode_tiled_field(
+            container.pack(arrays, meta, compression='none'), tile_work_bytes=128 << 20
+        )
+        self.assertFalse(np.array_equal(plain.track_ids, np.arange(300)))
+
+    def test_the_row_placement_reads_either_way(self):
+        from trajectory_codec import container
+
+        rng = np.random.default_rng(4)
+        # Rows of three tiles interleaved at random: no run for either packet to use.
+        owner = rng.integers(0, 3, size=2000)
+        tiles = [np.flatnonzero(owner.reshape(-1) == index) for index in range(3)]
+        counts = [len(rows) for rows in tiles]
+        first = tiled_field._rows_packet(tiles)
+        compact = tiled_field._rows_packet(tiles, compact=True)
+        self.assertLess(len(compact), len(first))
+        for packet in (first, compact):
+            rows = tiled_field._tile_rows(packet, [2000, 5, 3], counts)
+            for a, b in zip(rows, tiles, strict=True):
+                np.testing.assert_array_equal(a, b)
+        with self.assertRaises(ValueError):
+            tiled_field._tile_rows(compact, [2000, 5, 3], counts[::-1])
+        with self.assertRaises(ValueError):
+            tiled_field._tile_rows(compact, [2000, 5, 3], counts[:2])
+        arrays, meta = container.unpack(compact, max_bytes=1 << 20)
+        with self.assertRaises(ValueError):
+            tiled_field._tile_rows(
+                container.pack(arrays, dict(meta, coding='other'), compression='zstd'),
+                [2000, 5, 3],
+                counts,
+            )
+
     def test_a_failed_tile_fails_the_field_and_keeps_the_plan(self):
         real = observed.select_field_encoder
         calls = []
