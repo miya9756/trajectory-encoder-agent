@@ -246,17 +246,17 @@ _PROFILES = {
             'morton+basis64+sparse',
         ),
         # The same for articulated fields, such as the tiles of a large mesh.
+        # The two rig rows are adjacent and share one fit. A tile has 120 s on
+        # a slow core, so the temporal native row (a quarter of that, and not a
+        # winner on articulated tiles) is left to the other profiles.
         'with-sparse-rig': (
             'native-delta',
-            'native-temporal',
             'mdz-morton',
             'mdz-morton-basis',
-            'mdz-rig',
             'basis16+sparse',
             'basis64+sparse',
             'morton+basis32+sparse',
             'morton+basis64+sparse',
-            'rig32+basis64+sparse',
             'rig64+sparse',
             'rig64+basis64+sparse',
         ),

@@ -244,6 +244,29 @@ class SparseStageArchives(unittest.TestCase):
         record = decode_archive(blob)
         self.assertEqual(record.triangles.tobytes(), faces.tobytes())
 
+    def test_a_point_field_selection_fits_a_shared_rig_once(self):
+        x, times = field(seed=7)
+        valid = np.ones(x.shape[:2], bool)
+
+        def select(labels):
+            with mock.patch.object(
+                observed, 'source_fingerprints', return_value={'test': 'stable'}
+            ):
+                return observed.select_field_encoder(x, times, valid, EPSILON, candidates=labels)
+
+        blob, plan = select(['rig16+sparse', 'rig16+basis64+sparse'])[:2]
+        shared = plan['shared_work']
+        self.assertEqual((shared['base_model_executions'], shared['base_model_cache_hits']), (1, 1))
+        # The cache changes time only: each row alone gives the same bytes.
+        for row in plan['candidates']:
+            alone, single = select([row['label']])[:2]
+            self.assertNotIn('shared_work', single)
+            self.assertEqual(single['candidates'][0]['complete_bytes'], row['complete_bytes'])
+            if row['label'] == plan['selected']['label']:
+                self.assertEqual(alone, blob)
+        # Rows in different orders see different rows first and share nothing.
+        self.assertNotIn('shared_work', select(['rig16+sparse', 'morton+rig16+sparse'])[1])
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -380,7 +380,9 @@ def _compatible(candidate, source, binaries, plas_python=None):
     return candidates.unavailable(candidate, source, binaries, plas_python)
 
 
-def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall, plas_python=None):
+def _encode_inner(
+    candidate, source, epsilon, binaries, batch_tracks, work, wall, plas_python=None, reuse=None
+):
     return candidates.encode(
         candidate,
         _field(source),
@@ -391,6 +393,7 @@ def _encode_inner(candidate, source, epsilon, binaries, batch_tracks, work, wall
         plas_python=plas_python,
         batch_tracks=batch_tracks,
         scope='observed',
+        reuse=reuse,
     )
 
 
@@ -418,12 +421,23 @@ def _audit_candidate(blob, source, epsilon, binaries, work, deadline):
 
 
 def _attempt(
-    candidate, source, epsilon, binaries, objective, batch_tracks, work, deadline, plas_python=None
+    candidate,
+    source,
+    epsilon,
+    binaries,
+    objective,
+    batch_tracks,
+    work,
+    deadline,
+    plas_python=None,
+    reuse=None,
 ):
     began = time.perf_counter()
     encoder_options = (
         dict(plas_python=plas_python) if candidate['options'].get('ordering') == 'plas-cuda' else {}
     )
+    if candidate['engine'] == 'sparse':
+        encoder_options['reuse'] = reuse
     inner, metrics = _encode_inner(
         candidate,
         source,
@@ -608,6 +622,24 @@ def select_field_encoder(
     plas_python = _plas_python(plas_python)
     source, epsilon = _prepare(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes)
     source_start = source_fingerprints()
+    # Sparse rows in one order that stack on the same rig fit it once. The
+    # cache holds one serialized model; its reservation is taken from every
+    # candidate's work, so it exists only when two rows can share.
+    from trajectory_common.reference_encoding import EncodingWork
+
+    rigs = [
+        (row['order'], row['bases'][0])
+        for row in definitions
+        if row['engine'] == 'sparse' and row['bases'][0].startswith('rig')
+    ]
+    reuse = EncodingWork(
+        source.positions.shape,
+        0,
+        max_work_bytes - source.own_workspace_bytes,
+        reuse=len(set(rigs)) < len(rigs),
+        base_models=True,
+    )
+    reserved = reuse.reserved_bytes if reuse.enabled else 0
     plan = dict(
         schema=1,
         scope='bounded-observed-field',
@@ -671,7 +703,7 @@ def select_field_encoder(
             row.update(status=SKIPPED, skip_reason=unavailable[0], error=unavailable[1])
         else:
             row['candidate_workspace_bytes'] = (
-                max_work_bytes - source.own_workspace_bytes - len(best)
+                max_work_bytes - source.own_workspace_bytes - len(best) - reserved
             )
             row['_began'] = time.perf_counter()
         return row
@@ -690,6 +722,7 @@ def select_field_encoder(
             work,
             deadline,
             plas_python,
+            reuse if reuse.enabled else None,
         )
         began = row.pop('_began')
         accepted = dict(row, **metrics, status='pass', passed=True)
@@ -768,6 +801,8 @@ def select_field_encoder(
             passing_candidates=sum(r['status'] == 'pass' for r in plan['candidates']),
             skipped_candidates=sum(r['status'] == 'skipped' for r in plan['candidates']),
         )
+        if reuse.requested:
+            plan['shared_work'] = reuse.snapshot()
         checkpoint()
         return best.blob, plan
     except TimeoutError as error:

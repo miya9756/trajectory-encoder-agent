@@ -237,7 +237,7 @@ def encode(
     The result is unverified. ``metrics`` holds whatever the codec reports.
     ``scope`` overrides the scope read from the field's members. ``reuse`` is a
     selection's own bounded cache of orders, triangle packets and shared bases
-    (staged rows only); with or without it the bytes are the same.
+    (staged and sparse rows); with or without it the bytes are the same.
     """
     engine, options = row['engine'], dict(row['options'])
     scope = source.scope if scope is None else scope
@@ -284,6 +284,7 @@ def encode(
             source,
             epsilon,
             max_work_bytes,
+            reuse,
             track_ids=source.track_ids,
             organ_labels=source.labels,
         )
