@@ -320,6 +320,12 @@ _PROFILES['observed-field']['sparse'] = _self_contained('observed-field', 'with-
 _PROFILES['observed-field']['sparse-rig'] = _self_contained('observed-field', 'with-sparse-rig')
 _PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse')
 
+# One row and so no choice: the path that alone stays closest to the selection
+# over the measured inputs, for a caller who cannot afford to measure the others.
+FAST_PATH = 'basis64+sparse'
+_PROFILES['observed-field']['fast'] = (FAST_PATH,)
+_PROFILES['mesh-staged']['fast'] = (FAST_PATH,)
+
 # The profile a selector runs when the caller names none. For observed fields
 # and staged meshes it is the self-contained one: every row is decoded by this
 # package, so an archive needs no installed program to be written or read.

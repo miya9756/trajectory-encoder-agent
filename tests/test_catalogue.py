@@ -64,6 +64,13 @@ class CatalogueTests(unittest.TestCase):
             ('mesh-staged', catalogue.DEFAULT_PROFILES['mesh-staged']),
         ):
             self.assertTrue(all('family' not in row for row in catalogue.profile(scope, name)))
+        # The fast profiles are one self-contained row, a member of the default.
+        for scope in ('observed-field', 'mesh-staged'):
+            self.assertEqual(catalogue.PROFILES[scope]['fast'], (catalogue.FAST_PATH,))
+            self.assertIn(
+                catalogue.FAST_PATH, catalogue.PROFILES[scope][catalogue.DEFAULT_PROFILES[scope]]
+            )
+            self.assertNotIn('family', catalogue.candidate(scope, catalogue.FAST_PATH))
         with self.assertRaises(ValueError):
             catalogue.candidate('mesh', 'native-delta')
 

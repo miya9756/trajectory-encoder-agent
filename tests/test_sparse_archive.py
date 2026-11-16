@@ -244,6 +244,32 @@ class SparseStageArchives(unittest.TestCase):
         record = decode_archive(blob)
         self.assertEqual(record.triangles.tobytes(), faces.tobytes())
 
+    def test_the_fast_profile_is_one_self_contained_row(self):
+        def select(**options):
+            with mock.patch.object(
+                observed, 'source_fingerprints', return_value={'test': 'stable'}
+            ):
+                return observed.select_field_encoder(
+                    self.x,
+                    self.times,
+                    self.valid,
+                    EPSILON,
+                    track_ids=self.ids,
+                    organ_labels=self.labels,
+                    **options,
+                )[:2]
+
+        blob, plan = select(profile='fast')
+        self.assertEqual([row['label'] for row in plan['candidates']], ['basis64+sparse'])
+        self.assertEqual(plan['selected']['label'], 'basis64+sparse')
+        self.assertEqual(blob, select(candidates=['basis64+sparse'])[0])
+        self.assertGreaterEqual(len(blob), len(select()[0]))
+        record = decode_archive(blob)
+        self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
+        visible = self.valid
+        error = np.hypot.reduce(record.positions.astype(np.float64) - self.x, axis=2)
+        self.assertLessEqual(float(error[visible].max()), EPSILON)
+
     def test_a_point_field_selection_fits_a_shared_rig_once(self):
         x, times = field(seed=7)
         valid = np.ones(x.shape[:2], bool)

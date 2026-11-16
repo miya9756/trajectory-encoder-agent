@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 14
+CATALOGUE_VERSION = 15
 SCOPES = (
     'trajectory',
     'mesh',
@@ -1028,6 +1028,7 @@ _CARDS['observed-field/portfolio'] = dict(
         'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
         'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
         'sparse, the default, is self-contained: the native difference and polynomial rows and the exact linear base with sparse corrections; with-sparse adds the author rows that still win somewhere',
+        'fast is the one row basis64+sparse and measures nothing else: a few percent above sparse on the measured fields at a fraction of the time; quick is the earlier four-row list and needs the author programs',
         'with-bases adds the exact integer linear base under an MDZ correction, with and without Morton-ordered rows',
         'with-rig is for articulated fields such as the tiles of a large mesh: the with-bases members with mdz-rig in place of native-grouped-plas and native-affine; mdz-morton-rig and the other base rows are selectable through explicit candidates',
         'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
@@ -1100,6 +1101,7 @@ _CARDS['mesh-staged/portfolio'] = dict(
         'A label spells the path: [order+][base+...]residual, for example morton+rig64+basis64+mdz',
         'An order is a stored vertex permutation; a base is fitted to what the decoded base before it leaves; the residual coder bounds the remainder',
         'Every order meets every base stack; a profile is a choice among at most twelve of these rows',
+        'fast is the one pipeline basis64+sparse: about an eighth of the time of sparse, within 5% of it on the meshes of the study and up to a third larger on single held-out characters',
         'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
         'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',
     ],
@@ -1217,7 +1219,9 @@ _CARDS['observed-field/tiled'] = dict(
         default_wall_seconds=3600,
     ),
     options=dict(
-        profile=dict(default='balanced', values=list(OBSERVED_PROFILES)),
+        profile=dict(
+            default=catalogue.DEFAULT_PROFILES['observed-field'], values=list(OBSERVED_PROFILES)
+        ),
         objective=dict(default='plain', values=['plain', 'compact']),
         tile_tracks='Tracks per tile; default fills 524,288 track-time slots',
         order=dict(
@@ -1225,7 +1229,7 @@ _CARDS['observed-field/tiled'] = dict(
             values=['morton', 'given'],
             note='given cuts the rows as they are, for data whose own order keeps neighbours together',
         ),
-        identity_storage=dict(default='legacy', values=['legacy', 'compact']),
+        identity_storage=dict(default='compact', values=['legacy', 'compact']),
         strict_coverage=True,
         decoder_binaries='Trusted explicit mdz/hrtc/hevc paths, passed to every tile',
     ),

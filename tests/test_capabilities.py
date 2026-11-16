@@ -54,7 +54,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 14)
+        self.assertEqual(result['catalogue_version'], 15)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -75,6 +75,8 @@ raise SystemExit(main(sys.argv[1:]))
             ['observed-field/portfolio', 'observed-field/tiled', 'observed-field/base-sparse'],
         )
         tiled = c.describe_capability('observed-field/tiled')
+        self.assertEqual(tiled['options']['profile']['default'], 'sparse')
+        self.assertEqual(tiled['options']['identity_storage']['default'], 'compact')
         self.assertEqual(tiled['limits']['max_tile_work_bytes'], 256 << 20)
         self.assertEqual(tiled['profile_members'], {k: list(v) for k, v in PROFILES.items()})
         card = c.describe_capability('observed-field/portfolio')

@@ -191,6 +191,23 @@ class StagedMeshSelection(unittest.TestCase):
         self.assertTrue(api.audit(self.x, record.positions, everywhere, EPSILON)['passed'])
         self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
 
+    def test_the_fast_profile_is_the_one_path_and_never_beats_the_default(self):
+        default, _ = staged.select_staged_mesh(self.x, self.clock, self.faces, EPSILON)
+        blob, plan = staged.select_staged_mesh(
+            self.x, self.clock, self.faces, EPSILON, profile='fast'
+        )
+        self.assertEqual([r['label'] for r in plan['candidates']], [catalogue.FAST_PATH])
+        self.assertEqual(plan['selected']['label'], catalogue.FAST_PATH)
+        named, _ = staged.select_staged_mesh(
+            self.x, self.clock, self.faces, EPSILON, candidates=[catalogue.FAST_PATH]
+        )
+        self.assertEqual(blob, named)
+        self.assertGreaterEqual(len(blob), len(default))
+        record = decode_archive(blob)
+        everywhere = np.ones(self.x.shape[:2], bool)
+        self.assertTrue(api.audit(self.x, record.positions, everywhere, EPSILON)['passed'])
+        self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
+
     def test_a_failing_pipeline_is_recorded_and_the_search_goes_on(self):
         calls = []
 

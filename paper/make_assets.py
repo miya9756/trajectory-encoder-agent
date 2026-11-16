@@ -1035,6 +1035,15 @@ def load_sparse(held, meshes, tiled):
     assert {r['sample_id'] for r in rows if r['dataset'] in HOLDOUT_GROUPS} == names
     assert {r['sample_id'] for r in rows if r['dataset'] == 'sumner'} == {r['part'] for r in meshes}
     assert len(rows) == (len(names) + 16) * len(ratios)
+    # The one path of the profile ``fast`` against the selection, as the text states it:
+    # on the held-out characters at the five strict tolerances.
+    alone, worst = [], 0.0
+    for ratio in ratios[:5]:
+        pool = [r for r in rows if r['dataset'] in HOLDOUT_GROUPS and r['ratio'] == ratio]
+        sizes = [int(r['basis64+sparse']) for r in pool]
+        alone.append(sum(sizes) / sum(r['bytes'] for r in pool))
+        worst = max(worst, max(size / r['bytes'] for size, r in zip(sizes, pool)))
+    assert ratios[4] == 1e-3 and 1.04 < min(alone) and max(alone) < 1.085 and 1.35 < worst < 1.36
     with (DATA / 'sparse_tiled.csv').open(newline='') as handle:
         fields = list(csv.DictReader(handle))
     for row in fields:

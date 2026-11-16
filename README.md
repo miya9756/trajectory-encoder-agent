@@ -91,7 +91,7 @@ trajectory compress tracks.npy --times times.npy --valid visible.npy \
 trajectory decode observed.run/archive.trc --output-dir decoded-observed
 ```
 
-The default profile, `sparse`, has seven rows: differences in time, polynomial pieces, and an integer linear base with sparse corrections at three ranks and two row orders. `with-sparse` puts the author encoders beside them and needs their binaries (`--decoder mdz=/abs/path/mdz_transport --decoder hrtc=/abs/path/hrtc_binary_io`, repeated when decoding); `with-video` and `with-video-cuda` add the PLAS + HEVC route.
+The default profile, `sparse`, has seven rows: differences in time, polynomial pieces, and an integer linear base with sparse corrections at three ranks and two row orders. `with-sparse` puts the author encoders beside them and needs their binaries (`--decoder mdz=/abs/path/mdz_transport --decoder hrtc=/abs/path/hrtc_binary_io`, repeated when decoding); `with-video` and `with-video-cuda` add the PLAS + HEVC route. `--profile fast` runs the one row `basis64+sparse` and nothing else ([what that costs](#the-fast-profile)).
 
 A field above the selector's limits (about a million point-frames) is cut into tiles of spatial neighbours, each a complete selection:
 
@@ -115,7 +115,7 @@ trajectory compress mesh-example/X.npy \
   --epsilon 0.002 -o mesh-example.trc --output-dir mesh-example.run
 ```
 
-The default measures the six `sparse` pipelines: a linear base at rank 16, 32 or 64, a fitted rig of 64 bones, and rigs of 32 and 64 bones under the linear base, each closed by sparse corrections. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--profile balanced` measures the older native mesh codecs instead and accepts float64.
+The default measures the six `sparse` pipelines: a linear base at rank 16, 32 or 64, a fitted rig of 64 bones, and rigs of 32 and 64 bones under the linear base, each closed by sparse corrections. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--pipelines fast` measures only the rank-64 linear base with sparse corrections, in about an eighth of the time ([what that costs](#the-fast-profile)). `--profile balanced` measures the older native mesh codecs instead and accepts float64.
 
 From Python, and for a mesh above 8,192 vertices (its vertices are tiled, its triangle list is stored once):
 
@@ -218,9 +218,24 @@ All numbers are complete archives that passed the audit on every observation. Ra
 
 The first two columns were run once on data that was new at the time, under plans written beforehand. The last column was run under the same rule, but after those sources had been used to test the earlier lists, so it is weaker evidence; the paper says which fields the sparse coder was designed on.
 
+<a id="the-fast-profile"></a>
+**The `fast` profile: one path, no choice.** `fast` holds the single row `basis64+sparse` in both the observed-field and the staged-mesh scope. It is the row that stays closest to the default selection when run alone. Size is relative to the default selection of the same input, as a total over the fields of a source.
+
+| Source | Size at strict tolerances | Worst single field or tile | Encode time, middle tolerance |
+| --- | ---: | ---: | ---: |
+| Cloth (6 meshes, the study) | 1.000 to 1.004 | 1.01 | 41 s against 326 s |
+| DeformingThings4D (6 meshes, the study) | 1.03 to 1.05 | 1.18 | 15 s against 132 s |
+| 19 further characters | 1.04 to 1.08 | 1.35 | not timed alone |
+| 16 ranges of the classic meshes | 1.01 to 1.02 | 1.10 | not timed alone |
+| GrowFields (1 field) | 1.01 to 1.02 | 1.02 | 1.1 s against 5.5 s |
+| 5 Gaussian scenes, tiled | 1.01 to 1.03 | 1.13 | not timed alone |
+| 4 fluid trajectories, tiled | 1.08 to 1.11 | 1.31 | not timed alone |
+
+The two study rows were measured as their own series; the others are read from the sizes the default selection recorded for this row on every input, so no new data was touched. Use `fast` when encoding time matters and a few percent do not; it is the wrong choice for a character whose motion a rig describes much better than a linear base (the 1.35) and for fluids at strict tolerances, where the polynomial row wins.
+
 ## Conclusions
 
-- **No single candidate wins, but one comes close on meshes.** Over the 169 selections of the study, seven different paths are chosen, none in a majority, and we know no rule that predicts the winner. With the earlier list the choice was worth a factor of up to 2.9 between datasets. With the present list one path alone (`basis64+sparse`, a rank-64 linear base with sparse corrections) is within 0.4% of the selection on cloth and 3 to 5% on characters at strict tolerances, at an eighth of the encoding time. The choice still decides the rank at coarse tolerances, the rig for some characters, and whether a point field wants a base at all (fluids at strict tolerances do not).
+- **No single candidate wins, but one comes close on meshes.** Over the 169 selections of the study, seven different paths are chosen, none in a majority, and we know no rule that predicts the winner. With the earlier list the choice was worth a factor of up to 2.9 between datasets. With the present list one path alone (`basis64+sparse`, a rank-64 linear base with sparse corrections) is within 0.4% of the selection on cloth and 3 to 5% on characters at strict tolerances, at an eighth of the encoding time; it is shipped as the profile `fast`. The choice still decides the rank at coarse tolerances, the rig for some characters, and whether a point field wants a base at all (fluids at strict tolerances do not).
 - **What is on the list matters more than refining one member.** Optimal breakpoints, shared breakpoints, lossy video, a per-tile choice of motion model and two learned components each moved a result by a few percent or made it worse. Three added stage values (the linear base, the fitted rig, sparse corrections) each cut archives by a sixth to a half where they fit.
 - **A hard bound rewards storing nothing.** Under a bound on the worst point, a sample the base already places within `epsilon` needs no bits. On animated characters at the middle tolerance that is 99% of the samples.
 - **The default no longer needs anyone else's binary.** The self-contained lists produce 48%, 82% and 64% of the earlier selector's bytes on the three datasets, and decode on any machine to the same bits.
@@ -231,7 +246,7 @@ The first two columns were run once on data that was new at the time, under plan
 
 1. **The rest of a dynamic Gaussian scene.** Positions with births and retirement are one attribute. Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality come next; this is the route by which the tool becomes a module of a dynamic Gaussian system.
 2. **Contract questions that are worth bytes.** If the consumer does not need the triangle list in its original order, 16 to 22 bits per triangle become about 2 to 4. If the rows of a Gaussian field may be reordered, the stored row placement (7 to 8% of a tile) disappears. Both are decisions for the caller, not the codec.
-3. **Selection time.** The sparse rows are Python and NumPy; the rig fits and the search over coefficient steps dominate, and a tile is allowed 120 s of which the slowest measured tile used 78. Two things follow from the measurements: a fast profile holding the one path that is nearly always close (`basis64+sparse`, an eighth of the time), and a compiled inner loop or fits shared between rows for the full list.
+3. **Selection time.** The sparse rows are Python and NumPy; the rig fits and the search over coefficient steps dominate, and a tile is allowed 120 s of which the slowest measured tile used 78. The profile `fast` answers this for a caller who accepts one path. For the full list, what remains is a compiled inner loop and fits shared between rows.
 4. **Models shared across tiles.** A large field stores one base per tile. A rig or a basis shared by the whole field is the obvious next stage value.
 5. **Fluids at strict tolerances.** Nothing on the list is good at them. A candidate built on neighbourhood prediction is the missing row.
 6. **Stronger evidence.** A test of the sparse coder on data that is new when it runs, held-out cloth, and a comparison with published animated-mesh rates in the error measure of that literature.

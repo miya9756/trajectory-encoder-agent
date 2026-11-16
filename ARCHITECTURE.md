@@ -136,7 +136,8 @@ The axes and the rows they generate are data in
 coder that admits it, in the `mesh-staged` scope and, for the sparse coder, in
 the `observed-field` scope. A profile is a choice of at most twelve rows; the
 profiles named `sparse` are derived from their `with-sparse` parents by
-dropping the rows that need an installed program. `DEFAULT_PROFILES` names the
+dropping the rows that need an installed program, and `fast` is the one row
+`FAST_PATH` in both scopes. `DEFAULT_PROFILES` names the
 profile each selector runs when the caller names none: `sparse` for observed
 fields and staged meshes (`sparse-rig` for the tiles of a large mesh), so the
 shipped selection writes and reads its archives with no installed program.

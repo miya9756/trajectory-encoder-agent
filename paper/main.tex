@@ -763,7 +763,8 @@ At the middle tolerance the full selection took $5.5$\,s for GrowFields (seven c
 The earlier selector took $12.9$\,s, $103$\,s and $66$\,s, and plain MDZ alone $9.0$\,s and $7.1$\,s on the two mesh datasets.
 Our paths are Python and NumPy where MDZ is compiled, and three of the six fit a rig.
 Run alone, the path with a rig of $64$ bones under the linear base took $104$\,s and $51$\,s, and the linear base of rank $64$ without a rig $41$\,s and $15$\,s.
-Since that one path is within $5\%$ of the whole selection at strict tolerances, a user in a hurry can name it in place of a profile and pay an eighth of the time.
+Since that one path is within $5\%$ of the whole selection at strict tolerances, the catalogue has a profile, \code{fast}, that holds it alone: a user in a hurry pays an eighth of the time.
+It is not free everywhere: on the nineteen further characters of the supplement it is $4$ to $8\%$ above the selection in total, and $35\%$ on the one field a rig describes best.
 
 Decoding costs what the winning format costs, since the decoder runs only the winner: $0.09$\,s, $1.55$\,s and $1.01$\,s for the three datasets at the middle tolerance, against $0.33$\,s, $1.61$\,s and $1.46$\,s for the earlier selector and $0.8$\,s and $0.7$\,s for plain MDZ on the mesh datasets.
 No external decoder is started.
