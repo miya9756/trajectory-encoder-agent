@@ -90,7 +90,7 @@ points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
 
 | Location | Contents | Public shape |
 | --- | --- | --- |
-| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets and the one header parser: `frame`, `parse`, `describe`, `layout`), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
+| top level | `api` (native packet encode/decode/audit), `container` (checksummed array packets and the one header parser: `frame`, `parse`, `describe`, `layout`), `search` (request-local reuse ledger), `coverage` (optional track dropping), `observed_archive` (native archive with row identities), `sparse_archive` (an exact base with sparse corrections, for observed fields and meshes), `visibility` (rows grouped by observed interval), `integer_planes` (the integer layout of the compact side-information packets), `archive_envelope` (optional lossless compaction), `cli` | `api.encode(X, times, valid, epsilon, method=...) -> bytes`, `api.decode(bytes) -> Field` |
 | `native/` | Predictive, temporal polynomial, transform, spatial and grouped backends, plus their shared kernels | `encode(X, times, valid, epsilon, method=..., **options) -> (arrays, details)`, `decode(arrays, details, times, valid) -> positions`; called only through `api` |
 | `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, the triangle packet (`topology_packet`: legacy or compact, always exact and in order), mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
@@ -125,17 +125,20 @@ Each kind has one home, and a pipeline is named by its path,
 | --- | --- | --- | --- |
 | order | `given`, `morton` | `native/ordering.py`; the permutation is stored and counted | changes no value, only which rows are neighbours |
 | base (a stack) | `lattice`; `basis16/32/64`; `rig16..128`; a rig followed by `basis64` | `native/motion_model.py`, `native/integer_basis.py`, `native/integer_rig.py`, stacked by `native/layered_base.py` | serialized, decoded, and only then subtracted; promises no error bound; the integer bases decode bit-identically everywhere |
-| residual coder | `mdz` | `author/reference_mdz.py` | bounds what the bases leave within `epsilon` |
+| residual coder | `mdz`: every coordinate of what the bases leave, through the pinned author coder. `sparse`: an integer correction only for the samples the bases leave outside `epsilon` | `author/reference_mdz.py`; [sparse_archive.py](trajectory_codec/sparse_archive.py) | closes the remainder within `epsilon`; `sparse` needs an exact base, tests the float32 value the decoder will form, and needs no external program |
 | side information | triangles `legacy` or `compact`; row identities and routes `legacy` or `compact`; clock | `mesh/topology_packet.py`, `author/observed_identity.py`, both on `integer_planes.py` | exact |
 | partition | whole field; visibility intervals; tiles in `morton` or `given` order | `trajectory_agent/tiled_field.py`, `trajectory_agent/tiled_mesh.py` | every part is one complete selection; a mesh's triangles are never cut |
 
 The axes and the rows they generate are data in
 [catalogue.py](trajectory_common/catalogue.py) (`STAGE_ORDERS`, `STAGE_BASES`,
-`STAGE_RESIDUALS`; scope `mesh-staged`): every order meets every base stack, and
-a profile is a choice of at most twelve rows. `candidates.staged_member` maps a
-path to the composition module that realizes it (`reference_mdz`,
-`reference_mdz_ordered`, `reference_mdz_models`,
-`reference_mdz_ordered_models`); the archive formats are those modules'. The
+`STAGE_RESIDUALS`): every order meets every base stack under each residual
+coder that admits it, in the `mesh-staged` scope and, for the sparse coder, in
+the `observed-field` scope. A profile is a choice of at most twelve rows.
+`candidates.staged_member` maps a path to the module that realizes it: one of
+the four MDZ compositions (`reference_mdz`, `reference_mdz_ordered`,
+`reference_mdz_models`, `reference_mdz_ordered_models`) or `sparse_archive`,
+which is one format for meshes and observed fields. The archive formats are
+those modules'. The
 staged selector runs the rows in the one search loop and shares, through one
 bounded per-selection cache, what pipelines have in common: the Morton order,
 the triangle packet and a rig that several stacks start with.

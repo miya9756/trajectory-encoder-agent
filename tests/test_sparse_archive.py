@@ -122,6 +122,28 @@ class SparseStageArchives(unittest.TestCase):
         moved = (k != 0).sum(axis=-1)[~untouched]
         self.assertGreater((moved == 1).mean(), 0.5)
 
+    def test_the_coefficient_step_is_chosen_by_measured_bytes(self):
+        from trajectory_codec.native import integer_basis
+
+        x, times = field(n=400, frames=60, noise=0.0002)
+        sizes = {}
+        for factors in ((1.0,), sparse.COEFFICIENT_FACTORS):
+            with mock.patch.object(sparse, 'COEFFICIENT_FACTORS', factors):
+                blob, metrics = sparse.encode_candidate(x, times, None, 0.02, base='basis64')
+            record = decode_archive(blob)
+            self.assertLessEqual(worst(x, record.positions, np.ones(x.shape[:2], bool)), 0.02)
+            sizes[len(factors)] = (len(blob), metrics['model_bytes'])
+        # A loose tolerance on a smooth field: a coarser base is smaller overall.
+        self.assertLess(sizes[len(sparse.COEFFICIENT_FACTORS)][0], sizes[1][0])
+        self.assertLess(sizes[len(sparse.COEFFICIENT_FACTORS)][1], sizes[1][1])
+        # One fit serves every step, and the finest is the model it always gave.
+        models = integer_basis.fit_models(x, 'basis64', 0.02, (1.0, 2.0, 4.0))
+        self.assertEqual(models[0], integer_basis.fit_model(x, 'basis64', 0.02))
+        self.assertGreater(len(models[0]), len(models[2]))
+        for bad in ((), (0.5,), (True,), ('2',)):
+            with self.assertRaises(ValueError):
+                integer_basis.fit_models(x, 'basis64', 0.02, bad)
+
     def test_inputs_are_checked(self):
         x, times = field()
         for bad in (

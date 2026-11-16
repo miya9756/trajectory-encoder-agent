@@ -9,7 +9,10 @@ Per group of rows that are visible over the same interval:
 
 1. an optional Morton order of the rows, stored;
 2. an exact integer base (``integer_basis``, ``layered_base``), fitted to the
-   group, serialized and decoded;
+   group, serialized and decoded. Its coefficients may be stored coarsely,
+   because what a coarser base misses is corrected in step 3: the encoder
+   serializes the one fit at several coefficient steps and keeps the step
+   whose model and corrections are smallest together;
 3. for each sample, a small integer vector ``k``: the decoder forms
    ``float32(base + k * step)``. ``k`` is zero wherever that already lies
    within ``epsilon`` of the source. Elsewhere the worst coordinate is corrected
@@ -52,6 +55,8 @@ MAX_FACES = 1 << 22
 MAX_CORRECTION = 1 << 20
 MIN_SAMPLES = 64
 STEP_FRACTION = 0.999
+# Coefficient steps of the linear base, in tolerances, tried from fine to coarse.
+COEFFICIENT_FACTORS = (1.0, 2.0, 3.0, 4.0, 6.0)
 # Different exact formulas for a Euclidean norm may differ in the last bit.
 LIMIT_FRACTION = 1 - 1e-9
 _NAMES = ('cells', 'kx', 'ky', 'kz')
@@ -344,23 +349,32 @@ def encode_candidate(
             permutations.append(permutation)
             part = np.ascontiguousarray(part[permutation])
         room = work - X.nbytes * 2
+        options = dict(max_work_bytes=room)
         if reuse is not None and codec is layered_base:
             rig = codec.rig_of(base)
-            shared = reuse.base_model(
+            options['rig_model'] = reuse.base_model(
                 rig, epsilon, part, lambda: codec.fit_model(part, rig, epsilon, max_work_bytes=room)
             )
-            model = codec.fit_model(part, base, epsilon, max_work_bytes=room, rig_model=shared)
-        else:
-            model = codec.fit_model(part, base, epsilon, max_work_bytes=room)
-        if len(model) > MAX_MODEL_BYTES:
-            raise MemoryError('Base model exceeds its packet cap')
+        # The base may be stored coarsely: what it then misses costs a
+        # correction. Measure each coefficient step from one fit, from fine to
+        # coarse, and stop when a coarser step no longer pays.
+        best = None
+        for model in codec.fit_models(part, base, epsilon, COEFFICIENT_FACTORS, **options):
+            if len(model) > MAX_MODEL_BYTES:
+                raise MemoryError('Base model exceeds its packet cap')
+            # Corrections are formed against the base as the decoder will decode it.
+            decoded, features = codec.decode_model(model, part.shape, base, room)
+            prediction = codec.predict(decoded, features)
+            k = _corrections(part, prediction, epsilon, step)
+            del decoded, prediction
+            size = len(model) + len(_pack_corrections([k])[0])
+            if best is not None and size >= best[0]:
+                break
+            best = (size, model, k)
+        _, model, k = best
         model_bytes += len(model)
         arrays['g%04d_model' % index] = np.frombuffer(model, np.uint8)
-        # Corrections are formed against the base as the decoder will decode it.
-        decoded, features = codec.decode_model(model, part.shape, base, room)
-        prediction = codec.predict(decoded, features)
-        corrections.append(_corrections(part, prediction, epsilon, step))
-        del decoded, prediction
+        corrections.append(k)
     packet, count = _pack_corrections(corrections)
     arrays['corrections'] = np.frombuffer(packet, np.uint8)
     order_bytes = 0

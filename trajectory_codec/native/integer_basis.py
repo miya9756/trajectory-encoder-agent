@@ -83,6 +83,16 @@ def _descriptors(shape, rank):
 
 def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20):
     """Return the serialized model for a finite float32 ``X[n, t, 3]``."""
+    return fit_models(X, profile, epsilon, (COEFFICIENT_STEP,), max_work_bytes=max_work_bytes)[0]
+
+
+def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20):
+    """One decomposition, serialized once per coefficient step ``factor * epsilon``.
+
+    A coarser step stores fewer bits per coefficient and leaves more for the
+    correction that follows; the caller measures which is smaller. Curves and
+    their precision are the same in every model.
+    """
     import numpy as np
     from threadpoolctl import threadpool_limits
     from trajectory_codec import container
@@ -97,8 +107,13 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20):
         raise ValueError('Expected a bounded float32 XYZ field and integer-basis profile')
     if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= 256 << 20:
         raise ValueError('Integer basis workspace must be an integer from 1 to 256 MiB')
-    step = float(epsilon) * COEFFICIENT_STEP
-    if not math.isfinite(step) or step <= 0:
+    factors = tuple(factors)
+    if not factors or any(
+        isinstance(f, bool) or not isinstance(f, (int, float)) or not 1 <= f <= 64 for f in factors
+    ):
+        raise ValueError('Coefficient step factors must be numbers from 1 to 64')
+    steps = [float(epsilon) * factor for factor in factors]
+    if not all(math.isfinite(step) and step > 0 for step in steps):
         raise ValueError('Integer basis needs a finite positive tolerance')
     shape = list(X.shape)
     if workspace_bound(shape) > max_work_bytes:
@@ -123,25 +138,30 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20):
         decoded = curves / (2.0 ** bits.astype(np.float64))[:, None]
         # Refit to the curves the decoder will see. Zero curves get zero weight.
         coefficients = np.linalg.lstsq(decoded.T, a.T, rcond=None)[0].T
-    weights = np.rint(coefficients / step)
-    if not np.all(np.isfinite(weights)) or np.abs(weights).max(initial=0) > MAX_WEIGHT:
-        raise ValueError('Integer basis coefficients exceed their exact range')
-    stored = np.diff(curves.reshape(rank, t, 3), axis=1, prepend=0).astype('<i4')
-    by_curve = np.ascontiguousarray(weights.T, dtype='<i4')
-    model = container.pack(
-        dict(
-            centre=centre.reshape(t, 3),
-            bits=bits,
-            curves=_bitplanes(stored.reshape(-1, 1)),
-            weights=_bitplanes(by_curve.reshape(-1, 1)),
-        ),
-        _metadata(X.shape, profile, step),
-        compression='zstd',
-        level=19,
+    stored = _bitplanes(
+        np.diff(curves.reshape(rank, t, 3), axis=1, prepend=0).astype('<i4').reshape(-1, 1)
     )
-    if len(model) > MAX_MODEL_BYTES:
-        raise MemoryError('Integer basis model exceeds its packet cap')
-    return model
+    models = []
+    for step in steps:
+        weights = np.rint(coefficients / step)
+        if not np.all(np.isfinite(weights)) or np.abs(weights).max(initial=0) > MAX_WEIGHT:
+            raise ValueError('Integer basis coefficients exceed their exact range')
+        by_curve = np.ascontiguousarray(weights.T, dtype='<i4')
+        model = container.pack(
+            dict(
+                centre=centre.reshape(t, 3),
+                bits=bits,
+                curves=stored,
+                weights=_bitplanes(by_curve.reshape(-1, 1)),
+            ),
+            _metadata(X.shape, profile, step),
+            compression='zstd',
+            level=19,
+        )
+        if len(model) > MAX_MODEL_BYTES:
+            raise MemoryError('Integer basis model exceeds its packet cap')
+        models.append(model)
+    return models
 
 
 def decode_model(blob, shape, profile, budget):

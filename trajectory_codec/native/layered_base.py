@@ -50,6 +50,21 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
     ``rig_model`` is the serialized rig of ``rig_of(profile)`` already fitted to
     this field at this tolerance; it is used in place of a second fit.
     """
+    return fit_models(
+        X,
+        profile,
+        epsilon,
+        (integer_basis.COEFFICIENT_STEP,),
+        max_work_bytes=max_work_bytes,
+        rig_model=rig_model,
+    )[0]
+
+
+def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_model=None):
+    """As ``fit_model``, once per coefficient step of the linear base.
+
+    The rig is fitted once and has no such step: a rig alone gives one model.
+    """
     import numpy as np
     from trajectory_codec import container
 
@@ -57,8 +72,8 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
         raise ValueError('A supplied rig must be its serialized bytes')
     if profile in integer_rig.PROFILES:
         if rig_model is not None:
-            return rig_model
-        return integer_rig.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
+            return [rig_model]
+        return [integer_rig.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)]
     if profile not in _LAYERED:
         raise ValueError('Unknown layered-base profile')
     rig, basis = _LAYERED[profile]
@@ -78,15 +93,19 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
     for at in range(0, len(X), 128):
         remainder[at : at + 128] = X[at : at + 128].astype(np.float64) - base[at : at + 128]
     del base
-    second = integer_basis.fit_model(remainder, basis, epsilon, max_work_bytes=left + X.nbytes * 2)
-    model = container.pack(
-        dict(rig=np.frombuffer(first, np.uint8), basis=np.frombuffer(second, np.uint8)),
-        _metadata(X.shape, profile),
-        compression='none',
-    )
-    if len(model) > MAX_MODEL_BYTES:
-        raise MemoryError('Layered base model exceeds its packet cap')
-    return model
+    models = []
+    for second in integer_basis.fit_models(
+        remainder, basis, epsilon, factors, max_work_bytes=left + X.nbytes * 2
+    ):
+        model = container.pack(
+            dict(rig=np.frombuffer(first, np.uint8), basis=np.frombuffer(second, np.uint8)),
+            _metadata(X.shape, profile),
+            compression='none',
+        )
+        if len(model) > MAX_MODEL_BYTES:
+            raise MemoryError('Layered base model exceeds its packet cap')
+        models.append(model)
+    return models
 
 
 def decode_model(blob, shape, profile, budget):
