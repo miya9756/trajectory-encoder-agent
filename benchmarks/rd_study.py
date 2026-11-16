@@ -32,6 +32,7 @@ from trajectory_common.study_runtime import (
     verify_files,
     verify_study_binding,
 )
+from trajectory_common.catalogue import DEFAULT_PROFILES
 from trajectory_common.source_inventory import source_paths
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -64,18 +65,21 @@ FOUR_MEMBER_OPTIONS = dict(
     combined_profile='morton-lattice',
     model_storage='auto-bitplanes',
 )
-# The current mesh selector: the four, the integer linear base, and a fitted
-# rig of 64 bones under that base.
-MESH_SELECTOR_OPTIONS = dict(
-    FOUR_MEMBER_OPTIONS, basis_profile='basis64', rig_profile='rig64-basis64'
-)
-# The current point-field selector: the ten balanced candidates and the integer
-# linear base under MDZ, with and without Morton-ordered rows.
-POINT_SELECTOR_PROFILE = 'with-bases'
+# The selectors are the shipped defaults: the staged mesh selector and the
+# observed-field selector, each with the profile it runs when none is named.
+# Neither needs an installed program. The staged selection has 150 s of the
+# 180 s a trial is allowed; the rest is its fresh decode and the audit.
+MESH_SELECTOR_PROFILE = DEFAULT_PROFILES['mesh-staged']
+POINT_SELECTOR_PROFILE = DEFAULT_PROFILES['observed-field']
+MESH_SELECTOR_WALL_SECONDS = 150.0
 
 
 def _author(module, binary, **options):
     return dict(encoder='author-mesh', module=module, binary=binary, options=options)
+
+
+def _staged(label):
+    return dict(encoder='staged-mesh', candidate=label)
 
 
 def _native(storage_layout):
@@ -98,8 +102,11 @@ def _video(layout):
 SERIES = {
     'selector': (
         EVERY,
-        dict(encoder='selector', settings='strict+coarse', binaries=('mdz', 'hrtc')),
+        dict(encoder='selector', settings='strict+coarse'),
     ),
+    # The two strongest pipelines of the mesh selector, each run on its own.
+    'sparse-basis': (MESH, _staged('basis64+sparse')),
+    'sparse-rig': (MESH, _staged('rig64+basis64+sparse')),
     'mdz': (MESH, _author('reference_mdz', 'mdz', profile='adp-full')),
     'mdz-morton': (MESH, _author('reference_mdz_ordered', 'mdz', profile='morton')),
     'mdz-lattice': (
@@ -434,7 +441,8 @@ def prepare(args):
         strict_growfields_epsilons=STRICT_GROW_EPSILONS,
         coarse_ratios=COARSE_RATIOS,
         video_crfs=VIDEO_CRFS,
-        mesh_selector_options=MESH_SELECTOR_OPTIONS,
+        mesh_selector_profile=MESH_SELECTOR_PROFILE,
+        mesh_selector_wall_seconds=MESH_SELECTOR_WALL_SECONDS,
         point_selector_profile=POINT_SELECTOR_PROFILE,
         ordering='series in declared order, then setting, then field; serial encode then cold decode',
     )

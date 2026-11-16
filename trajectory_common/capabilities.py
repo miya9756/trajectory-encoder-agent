@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 13
+CATALOGUE_VERSION = 14
 SCOPES = (
     'trajectory',
     'mesh',
@@ -1011,15 +1011,17 @@ _CARDS['observed-field/portfolio'] = dict(
         cuda_memory_bytes=512 << 20,
     ),
     options=dict(
-        profile=dict(default='balanced', values=list(OBSERVED_PROFILES)),
+        profile=dict(
+            default=catalogue.DEFAULT_PROFILES['observed-field'], values=list(OBSERVED_PROFILES)
+        ),
         objective=dict(default='plain', values=['plain', 'compact']),
         batch_tracks=dict(default=128),
         strict_coverage=True,
         decoder_binaries='Trusted explicit mdz/hrtc/hevc paths; hevc is FFmpeg with libx265; missing/incompatible candidates are recorded',
         identity_storage=dict(
-            default='legacy',
+            default='compact',
             values=['legacy', 'compact'],
-            note='compact stores the row identities and routes of the author candidates as differences (author/observed_identity.py), about a byte per row instead of five; legacy reproduces earlier bytes; both decode through the same route',
+            note='compact stores the row identities and routes of the author candidates as differences (author/observed_identity.py), about a byte per row instead of five; legacy reproduces the bytes written before it became the default; both decode through the same route',
         ),
         plas_python='Trusted caller Python for plas-hevc-cuda only; decoder never uses this path',
     ),
@@ -1028,6 +1030,7 @@ _CARDS['observed-field/portfolio'] = dict(
         'Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
         'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
         'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
+        'sparse, the default, is self-contained: the native difference and polynomial rows and the exact linear base with sparse corrections; with-sparse adds the author rows that still win somewhere',
         'with-bases adds the exact integer linear base under an MDZ correction, with and without Morton-ordered rows',
         'with-rig is for articulated fields such as the tiles of a large mesh: the with-bases members with mdz-rig in place of native-grouped-plas and native-affine; mdz-morton-rig and the other base rows are selectable through explicit candidates',
         'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
@@ -1083,7 +1086,9 @@ _CARDS['mesh-staged/portfolio'] = dict(
         candidate_wall_seconds=88,
     ),
     options=dict(
-        profile=dict(default='six', values=list(STAGED_PROFILES)),
+        profile=dict(
+            default=catalogue.DEFAULT_PROFILES['mesh-staged'], values=list(STAGED_PROFILES)
+        ),
         candidates='1..12 distinct staged labels instead of a profile',
         topology_storage=dict(
             default='compact',
@@ -1149,7 +1154,7 @@ _CARDS['mesh-staged/tiled'] = dict(
         default_wall_seconds=3600,
     ),
     options=dict(
-        profile=dict(default='with-bases', values=list(OBSERVED_PROFILES)),
+        profile=dict(default=catalogue.TILED_MESH_PROFILE, values=list(OBSERVED_PROFILES)),
         tile_tracks='Vertices per tile; default fills 524,288 vertex-frames',
         order=dict(
             default='the cut with fewer triangles across tiles',
@@ -1162,7 +1167,7 @@ _CARDS['mesh-staged/tiled'] = dict(
         'Vertices are cut like a tiled point field: Morton runs of the first frame, one complete observed-field selection per tile',
         'The triangle list is not cut: one compact packet for the whole mesh keeps its row order, corner order and integer type',
         'No triangle is dropped, duplicated or stored raw because its corners lie in different tiles',
-        'with-rig offers a fitted rig to every tile; with-bases is the default',
+        'sparse-rig, the default, offers every tile the linear base and a fitted rig with sparse corrections and needs no installed program; with-sparse-rig adds two MDZ rows, with-rig is the earlier MDZ list',
         'Tiles always use the compact identity packet: the format is new and has no earlier bytes to reproduce',
         'A tile without an accepted winner fails the whole mesh and returns the plan so far',
     ],

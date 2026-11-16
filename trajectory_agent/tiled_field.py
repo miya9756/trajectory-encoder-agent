@@ -338,7 +338,7 @@ def select_tiled_field(
     organ_labels=None,
     tile_tracks=None,
     decoder_binaries=None,
-    profile='balanced',
+    profile=observed.DEFAULT_PROFILE,
     candidates=None,
     objective='plain',
     batch_tracks=128,
@@ -347,7 +347,7 @@ def select_tiled_field(
     tile_wall_seconds=120,
     wall_seconds=3600,
     progress=None,
-    identity_storage=None,
+    identity_storage='compact',
     order='morton',
 ):
     """Select every spatial tile, pack the winners and audit the packed field.

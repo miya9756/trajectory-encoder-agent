@@ -76,26 +76,28 @@ def encode_case(values, case, epsilon, binaries, protocol, wall):
             epsilon,
             track_ids=values['track_ids'],
             organ_labels=values['organ_labels'],
-            decoder_binaries={k: binaries[k] for k in ('mdz', 'hrtc')},
             profile=POINT_SELECTOR_PROFILE,
             objective='plain',
             batch_tracks=128,
             max_work_bytes=work,
             wall_seconds=min(120.0, wall()),
         )
-    if kind == 'selector':
-        from benchmarks.rd_study import MESH_SELECTOR_OPTIONS
-        from trajectory_codec.author.reference_mdz_pipeline import encode_candidate
+    if kind in ('selector', 'staged-mesh'):
+        from benchmarks.rd_study import MESH_SELECTOR_PROFILE, MESH_SELECTOR_WALL_SECONDS
+        from trajectory_agent.staged_mesh import select_staged_mesh
 
-        return encode_candidate(
+        return select_staged_mesh(
             x,
             clock,
             values['triangles'],
             epsilon,
-            binary=binaries['mdz'],
             max_work_bytes=work,
-            wall_seconds=min(88.0, wall()),
-            **MESH_SELECTOR_OPTIONS,
+            wall_seconds=min(MESH_SELECTOR_WALL_SECONDS, wall()),
+            **(
+                dict(profile=MESH_SELECTOR_PROFILE)
+                if kind == 'selector'
+                else dict(candidates=[spec['candidate']])
+            ),
         )
     if kind == 'author-mesh':
         module = importlib.import_module('trajectory_codec.author.' + spec['module'])

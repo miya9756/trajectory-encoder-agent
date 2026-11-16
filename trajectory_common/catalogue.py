@@ -320,6 +320,18 @@ _PROFILES['observed-field']['sparse'] = _self_contained('observed-field', 'with-
 _PROFILES['observed-field']['sparse-rig'] = _self_contained('observed-field', 'with-sparse-rig')
 _PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse')
 
+# The profile a selector runs when the caller names none. For observed fields
+# and staged meshes it is the self-contained one: every row is decoded by this
+# package, so an archive needs no installed program to be written or read.
+_DEFAULTS = {
+    'trajectory': 'balanced',
+    'mesh': 'balanced',
+    'observed-field': 'sparse',
+    'mesh-staged': 'sparse',
+}
+# Tiles of a large mesh are articulated fields: the rig rows are worth their time.
+TILED_MESH_PROFILE = 'sparse-rig'
+
 CANDIDATES = MappingProxyType(
     {
         scope: tuple(
@@ -331,6 +343,7 @@ CANDIDATES = MappingProxyType(
 PROFILES = MappingProxyType(
     {scope: MappingProxyType(profiles) for scope, profiles in _PROFILES.items()}
 )
+DEFAULT_PROFILES = MappingProxyType(_DEFAULTS)
 
 
 def _scope(scope):

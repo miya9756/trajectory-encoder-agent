@@ -54,6 +54,16 @@ class CatalogueTests(unittest.TestCase):
                 [row['label'] for row in parent if 'family' not in row],
                 [row['label'] for row in rows],
             )
+        # Every scope has a default, and the staged and observed ones are self-contained.
+        self.assertEqual(set(catalogue.DEFAULT_PROFILES), set(catalogue.SCOPES))
+        for scope, name in catalogue.DEFAULT_PROFILES.items():
+            self.assertIn(name, catalogue.PROFILES[scope])
+        for scope, name in (
+            ('observed-field', catalogue.DEFAULT_PROFILES['observed-field']),
+            ('observed-field', catalogue.TILED_MESH_PROFILE),
+            ('mesh-staged', catalogue.DEFAULT_PROFILES['mesh-staged']),
+        ):
+            self.assertTrue(all('family' not in row for row in catalogue.profile(scope, name)))
         with self.assertRaises(ValueError):
             catalogue.candidate('mesh', 'native-delta')
 

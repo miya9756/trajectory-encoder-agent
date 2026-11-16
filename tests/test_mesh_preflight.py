@@ -225,6 +225,8 @@ class MeshBundlePublicationContracts(unittest.TestCase):
                 str(run),
                 "--wall-seconds",
                 "60",
+                "--profile",
+                "balanced",
             ]
             with mock.patch("trajectory_codec.cli.set_limits"), mock.patch.object(
                 agent_mesh, "select_mesh_encoder", return_value=(b"mesh", plan)

@@ -121,10 +121,11 @@ class TiledFieldTests(unittest.TestCase):
         )
         x = np.nan_to_num(self.x)
         full = np.ones(x.shape[:2], bool)
-        kept, before = tiled_field.select_tiled_field(x, valid=full, **options)
-        blob, plan = tiled_field.select_tiled_field(
-            x, valid=full, identity_storage='compact', **options
+        kept, before = tiled_field.select_tiled_field(
+            x, valid=full, identity_storage='legacy', **options
         )
+        # Compact storage is the default.
+        blob, plan = tiled_field.select_tiled_field(x, valid=full, **options)
         self.assertEqual(plan['identities'], 'stored once, as the row placement')
         self.assertEqual(before['identities'], 'stored in every tile')
         self.assertLessEqual(plan['row_placement_bytes'], before['row_placement_bytes'])

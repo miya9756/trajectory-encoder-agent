@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import time
 
+from trajectory_common import catalogue
 from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 from trajectory_codec.field import Field
 from . import observed, tiled_field
@@ -31,7 +32,7 @@ KIND = 'tiled-mesh-v1'
 TRIANGLES = 'compact-original-order-and-dtype'
 MAX_ARCHIVE_BYTES = tiled_field.MAX_ARCHIVE_BYTES
 MAX_TOPOLOGY_BYTES = 256 << 20
-DEFAULT_PROFILE = 'with-bases'
+DEFAULT_PROFILE = catalogue.TILED_MESH_PROFILE
 
 
 def _metadata(shape, dtype, faces, face_dtype):

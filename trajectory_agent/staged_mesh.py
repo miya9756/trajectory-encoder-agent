@@ -39,6 +39,7 @@ from .candidate_search import (
 
 SCOPE = 'mesh-staged'
 PROFILES = catalogue.PROFILES[SCOPE]
+DEFAULT_PROFILE = catalogue.DEFAULT_PROFILES[SCOPE]
 MAX_CANDIDATES = catalogue.MAX_CANDIDATES
 MAX_ARCHIVE_BYTES = 64 << 20
 TOPOLOGY_STORAGES = ('legacy', 'compact')
@@ -99,7 +100,7 @@ def select_staged_mesh(
     epsilon,
     *,
     decoder_binaries=None,
-    profile='six',
+    profile=DEFAULT_PROFILE,
     candidates=None,
     topology_storage=None,
     max_work_bytes=DEFAULT_WORK_BYTES,

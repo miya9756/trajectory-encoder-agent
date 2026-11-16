@@ -76,8 +76,8 @@ def parser():
     command.add_argument(
         '--profile',
         choices=tuple(PROFILES),
-        default='balanced',
-        help='with-video adds PLAS CPU + HEVC; with-video-cuda explicitly requests upstream PLAS CUDA + HEVC; with-bases adds the integer linear base under MDZ; with-rig also offers a fitted rig',
+        default=catalogue.DEFAULT_PROFILES['observed-field'],
+        help='sparse, the default, needs no installed program; with-sparse adds the author rows; with-video adds PLAS CPU + HEVC; with-video-cuda explicitly requests upstream PLAS CUDA + HEVC; with-bases adds the integer linear base under MDZ; with-rig also offers a fitted rig',
     )
     command.add_argument('--candidate', action='append', default=None)
     command.add_argument('--objective', choices=('plain', 'compact'), default='plain')

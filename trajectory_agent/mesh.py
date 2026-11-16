@@ -569,11 +569,16 @@ def parser():
     s.add_argument("--times", type=Path)
     s.add_argument("--epsilon", type=float, required=True)
     s.add_argument("-o", "--output", type=Path, required=True)
-    s.add_argument("--profile", choices=tuple(PROFILES), default="balanced")
+    s.add_argument(
+        "--profile",
+        choices=tuple(PROFILES),
+        help="measure a profile of the native mesh codecs instead of staged pipelines; accepts float64 positions",
+    )
     s.add_argument(
         "--pipelines",
         choices=tuple(catalogue.PROFILES["mesh-staged"]),
-        help="measure staged pipelines (an order, a stack of bases, a residual coder) instead of a native profile; needs float32 positions, and --decoder mdz=PATH unless the profile is sparse",
+        help="staged pipelines to measure (an order, a stack of bases, a residual coder); the default, %s, needs no decoder binary; profiles with MDZ rows need --decoder mdz=PATH; float32 positions only"
+        % catalogue.DEFAULT_PROFILES["mesh-staged"],
     )
     s.add_argument(
         "--decoder",
@@ -652,8 +657,16 @@ def main(argv=None):
         remaining = args.wall_seconds - (time.monotonic() - started)
         if remaining <= 0:
             raise TimeoutError("Wall deadline exhausted while reading mesh inputs")
-        if args.pipelines:
+        if args.profile and args.pipelines:
+            raise ValueError("--profile and --pipelines name two different selections")
+        if not args.profile:
             from .staged_mesh import select_staged_mesh
+
+            args.pipelines = args.pipelines or catalogue.DEFAULT_PROFILES["mesh-staged"]
+            if x.dtype != "float32":
+                raise ValueError(
+                    "Staged pipelines need float32 positions; --profile balanced measures the native codecs"
+                )
 
             decoders = dict(item.split("=", 1) for item in args.decoder if "=" in item)
             needed = {

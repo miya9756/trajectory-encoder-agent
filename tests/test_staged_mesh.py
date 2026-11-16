@@ -33,6 +33,8 @@ class StagedMeshSelection(unittest.TestCase):
         self.binaries = dict(mdz=str(self.binary))
 
     def select(self, **options):
+        # These tests are about the MDZ pipelines; the default profile has none.
+        options.setdefault('profile', 'six')
         with mock.patch.object(mdz, '_run', side_effect=AnyBoundMdz()):
             blob, plan = staged.select_staged_mesh(
                 self.x, self.clock, self.faces, EPSILON, decoder_binaries=self.binaries, **options
@@ -160,7 +162,7 @@ class StagedMeshSelection(unittest.TestCase):
 
     def test_a_missing_decoder_or_a_float64_source_is_skipped_not_replaced(self):
         with self.assertRaises(staged.StagedSelectionFailure) as failure:
-            staged.select_staged_mesh(self.x, self.clock, self.faces, EPSILON)
+            staged.select_staged_mesh(self.x, self.clock, self.faces, EPSILON, profile='six')
         rows = failure.exception.plan['candidates']
         self.assertEqual({r['status'] for r in rows}, {'skipped'})
         self.assertEqual({r['skip_reason'] for r in rows}, {'missing_dependency'})
@@ -171,10 +173,23 @@ class StagedMeshSelection(unittest.TestCase):
                 self.faces,
                 EPSILON,
                 decoder_binaries=self.binaries,
+                profile='six',
             )
         self.assertEqual(
             {r['skip_reason'] for r in failure.exception.plan['candidates']}, {'incompatible_dtype'}
         )
+
+    def test_the_default_profile_needs_no_decoder_binary(self):
+        self.assertEqual(staged.DEFAULT_PROFILE, 'sparse')
+        blob, plan = staged.select_staged_mesh(self.x, self.clock, self.faces, EPSILON)
+        self.assertEqual(plan['profile'], 'sparse')
+        self.assertEqual([r['label'] for r in plan['candidates']], list(staged.PROFILES['sparse']))
+        self.assertTrue(all(r['status'] == 'pass' for r in plan['candidates']))
+        self.assertEqual(plan['provided_decoder_families'], [])
+        record = decode_archive(blob)
+        everywhere = np.ones(self.x.shape[:2], bool)
+        self.assertTrue(api.audit(self.x, record.positions, everywhere, EPSILON)['passed'])
+        self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
 
     def test_a_failing_pipeline_is_recorded_and_the_search_goes_on(self):
         calls = []
@@ -252,6 +267,10 @@ class StagedMeshSelection(unittest.TestCase):
         )
         record = decode_archive((folder / 'e.trc').read_bytes())
         self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
+        # It is what the command measures when nothing is named.
+        self.assertEqual(run('f.trc'), 0)
+        self.assertEqual((folder / 'f.trc').read_bytes(), (folder / 'e.trc').read_bytes())
+        self.assertEqual(run('g.trc', '--profile', 'balanced', '--pipelines', 'sparse'), 2)
         self.assertLessEqual(
             float(np.hypot.reduce(record.positions.astype(np.float64) - self.x, axis=2).max()),
             EPSILON,

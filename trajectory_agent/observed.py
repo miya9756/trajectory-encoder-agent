@@ -33,6 +33,7 @@ from trajectory_codec.field import Field
 from . import candidates
 
 PROFILES = catalogue.PROFILES['observed-field']
+DEFAULT_PROFILE = catalogue.DEFAULT_PROFILES['observed-field']
 
 
 def candidate_description(label):
@@ -576,7 +577,7 @@ def select_field_encoder(
     track_ids=None,
     organ_labels=None,
     decoder_binaries=None,
-    profile='balanced',
+    profile=DEFAULT_PROFILE,
     candidates=None,
     objective='plain',
     batch_tracks=128,
@@ -584,7 +585,7 @@ def select_field_encoder(
     wall_seconds=120,
     progress=None,
     plas_python=None,
-    identity_storage=None,
+    identity_storage='compact',
 ):
     """Measure a complete finite field catalogue and return its accepted winner.
 
@@ -592,8 +593,9 @@ def select_field_encoder(
     incompatibility are explicit skipped rows. A whole-selection deadline gives
     an incomplete plan and no winner. ``compact`` compares every candidate's
     complete envelope; no inner-format dominance bound is used.
-    ``identity_storage='compact'`` makes the author candidates store row
-    identities and routes as differences; the default keeps their earlier bytes.
+    The default profile is the self-contained one. ``identity_storage`` is how
+    the author candidates store row identities and routes: ``'compact'``, as
+    differences, or ``'legacy'``, the bytes written before that was the default.
     """
     started = time.monotonic()
     deadline = started + _wall(wall_seconds)
