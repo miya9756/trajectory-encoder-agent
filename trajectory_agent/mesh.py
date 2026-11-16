@@ -573,7 +573,7 @@ def parser():
     s.add_argument(
         "--pipelines",
         choices=tuple(catalogue.PROFILES["mesh-staged"]),
-        help="measure staged pipelines (an order, a stack of bases, an MDZ correction) instead of a native profile; needs --decoder mdz=PATH and float32 positions",
+        help="measure staged pipelines (an order, a stack of bases, a residual coder) instead of a native profile; needs float32 positions, and --decoder mdz=PATH unless the profile is sparse",
     )
     s.add_argument(
         "--decoder",
@@ -656,8 +656,16 @@ def main(argv=None):
             from .staged_mesh import select_staged_mesh
 
             decoders = dict(item.split("=", 1) for item in args.decoder if "=" in item)
-            if set(decoders) != {"mdz"} or len(decoders) != len(args.decoder):
-                raise ValueError("--pipelines needs exactly one --decoder mdz=PATH")
+            needed = {
+                catalogue.candidate("mesh-staged", label).get("family")
+                for label in catalogue.PROFILES["mesh-staged"][args.pipelines]
+            } - {None}
+            if set(decoders) != needed or len(decoders) != len(args.decoder):
+                raise ValueError(
+                    "--pipelines %s needs exactly one --decoder mdz=PATH" % args.pipelines
+                    if needed
+                    else "--pipelines %s runs without a decoder binary" % args.pipelines
+                )
             blob, plan = select_staged_mesh(
                 x,
                 clock,

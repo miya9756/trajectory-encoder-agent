@@ -243,6 +243,19 @@ class StagedMeshSelection(unittest.TestCase):
         self.assertEqual(run('b.trc', '--pipelines', 'six'), 2)
         self.assertEqual(run('c.trc', '--decoder', decoder), 2)
         self.assertFalse((folder / 'b.trc').exists() or (folder / 'c.trc').exists())
+        # The sparse profile has no author row: it runs, and decodes, with no program at all.
+        self.assertEqual(run('d.trc', '--pipelines', 'sparse', '--decoder', decoder), 2)
+        self.assertEqual(run('e.trc', '--pipelines', 'sparse'), 0)
+        decision = json.loads((folder / 'e.run' / 'decision.json').read_text())
+        self.assertEqual(
+            [row['status'] for row in decision['candidates']], ['pass'] * 6, decision['candidates']
+        )
+        record = decode_archive((folder / 'e.trc').read_bytes())
+        self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
+        self.assertLessEqual(
+            float(np.hypot.reduce(record.positions.astype(np.float64) - self.x, axis=2).max()),
+            EPSILON,
+        )
 
 
 if __name__ == '__main__':

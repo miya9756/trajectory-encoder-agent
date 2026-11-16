@@ -40,6 +40,20 @@ class CatalogueTests(unittest.TestCase):
         for bad in (('volume', 'quick'), ('mesh', 'missing')):
             with self.assertRaises(ValueError):
                 catalogue.profile(*bad)
+        # The sparse profiles are their with-sparse parents without the rows
+        # that need an installed program.
+        for scope, name in (
+            ('observed-field', 'sparse'),
+            ('observed-field', 'sparse-rig'),
+            ('mesh-staged', 'sparse'),
+        ):
+            rows = catalogue.profile(scope, name)
+            parent = catalogue.profile(scope, 'with-' + name)
+            self.assertTrue(rows and all('family' not in row for row in rows))
+            self.assertEqual(
+                [row['label'] for row in parent if 'family' not in row],
+                [row['label'] for row in rows],
+            )
         with self.assertRaises(ValueError):
             catalogue.candidate('mesh', 'native-delta')
 

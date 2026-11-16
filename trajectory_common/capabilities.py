@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 12
+CATALOGUE_VERSION = 13
 SCOPES = (
     'trajectory',
     'mesh',

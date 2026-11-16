@@ -307,6 +307,19 @@ _PROFILES = {
     },
 }
 
+
+def _self_contained(scope, profile):
+    """The rows of ``profile`` that need no program outside this package."""
+    external = {row['label'] for row in _ROWS[scope] if 'family' in row}
+    return tuple(label for label in _PROFILES[scope][profile] if label not in external)
+
+
+# The sparse profiles without their author rows: nothing to install, one
+# integer decoder. What that gives up is measured in the cookbook.
+_PROFILES['observed-field']['sparse'] = _self_contained('observed-field', 'with-sparse')
+_PROFILES['observed-field']['sparse-rig'] = _self_contained('observed-field', 'with-sparse-rig')
+_PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse')
+
 CANDIDATES = MappingProxyType(
     {
         scope: tuple(
