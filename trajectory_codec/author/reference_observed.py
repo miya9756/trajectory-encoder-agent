@@ -127,24 +127,13 @@ def _inputs(X, times, valid, epsilon, track_ids, organ_labels, max_work_bytes):
 
 def _groups(valid):
     import numpy as np
+    from trajectory_codec.visibility import interval_groups
 
-    grouped = {}
-    total = 0
-    for row, mask in enumerate(valid):
-        edges = np.flatnonzero(np.diff(np.r_[False, mask, False].astype(np.int8)))
-        for start, stop in edges.reshape(-1, 2):
-            total += 1
-            if total > MAX_ROUTES:
-                raise ValueError('Observed reference row routes exceed fixed limit')
-            key = int(start), int(stop)
-            if key not in grouped:
-                if len(grouped) >= MAX_GROUPS:
-                    raise ValueError('Observed reference visibility groups exceed fixed limit')
-                grouped[key] = []
-            grouped[key].append(row)
     routes = []
     groups = []
-    for (start, stop), rows in sorted(grouped.items()):
+    for start, stop, rows in interval_groups(valid, max_groups=MAX_GROUPS, max_routes=MAX_ROUTES)[
+        0
+    ]:
         groups.append(
             dict(
                 start=start,

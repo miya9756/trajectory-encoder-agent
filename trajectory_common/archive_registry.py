@@ -78,6 +78,10 @@ _ROUTES = (
     DecoderRoute(
         'observed-native', 'trajectory_codec.observed_archive', 'decode_archive', None, 'observed'
     ),
+    # An exact base with sparse corrections; a mesh record when it carries triangles.
+    DecoderRoute(
+        'base-sparse-v1', 'trajectory_codec.sparse_archive', 'decode_archive', None, 'observed'
+    ),
     DecoderRoute(
         'grouped-temporal-field',
         'trajectory_codec.native.shared_temporal',

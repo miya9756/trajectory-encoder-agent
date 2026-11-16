@@ -42,16 +42,20 @@ class StagedMeshSelection(unittest.TestCase):
 
     def test_rows_are_the_product_of_the_stage_axes(self):
         rows = catalogue.candidates('mesh-staged')
+        # Every order meets every base stack; the sparse stage needs an exact base.
         expected = [
             (order, list(bases), residual)
             for residual in catalogue.STAGE_RESIDUALS
             for bases in catalogue.STAGE_BASES
             for order in catalogue.STAGE_ORDERS
+            if residual == 'mdz' or bases in catalogue.STAGE_EXACT_BASES
         ]
         self.assertEqual([(r['order'], r['bases'], r['residual']) for r in rows], expected)
         self.assertEqual(len({r['label'] for r in rows}), len(rows))
+        self.assertEqual(len(rows), 26 + 22)
         for row in rows:
             self.assertEqual(row['engine'], 'staged')
+            self.assertEqual('family' in row, row['residual'] == 'mdz')
             self.assertEqual(
                 row['label'], catalogue.stage_label(row['order'], row['bases'], row['residual'])
             )

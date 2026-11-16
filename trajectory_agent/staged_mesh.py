@@ -134,7 +134,7 @@ def select_staged_mesh(
     # triangle packet and a rig that several base stacks start with.
     from trajectory_common.reference_encoding import EncodingWork
 
-    storages = {row['options']['topology_storage'] for row in rows}
+    storages = {row['options'].get('topology_storage', 'compact') for row in rows}
     reuse = (
         EncodingWork(
             x.shape,

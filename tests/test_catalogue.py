@@ -28,7 +28,7 @@ class CatalogueTests(unittest.TestCase):
             for row in rows:
                 self.assertIn(
                     row['engine'],
-                    ('native', 'mesh-graph', 'author', 'mdz-spatial', 'hevc', 'staged'),
+                    ('native', 'mesh-graph', 'author', 'mdz-spatial', 'hevc', 'staged', 'sparse'),
                 )
                 self.assertIsInstance(row['options'], dict)
             for name, members in catalogue.PROFILES[scope].items():

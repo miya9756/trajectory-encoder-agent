@@ -1461,12 +1461,70 @@ _CARDS['reference/hevc-native-mesh']['options']['required'].append('triangles')
 
 # Field selection is an explicit new scope; existing trajectory/mesh defaults
 # remain unchanged. Advertise each component's availability in that scope.
+_CARDS['observed-field/base-sparse'] = dict(
+    id='observed-field/base-sparse',
+    name='exact base with sparse corrections',
+    kind='native-composition',
+    family='exact-base-sparse-correction',
+    scope='observed-field',
+    maturity='experimental',
+    contract_id=POINTS_CONTRACT,
+    execution_scope='A complete bounded XYZ field, or a complete mesh when triangles are supplied',
+    supports=dict(
+        dimensions=[3],
+        dtypes=['float32'],
+        visibility=['complete', 'gaps'],
+        topology=['none', 'fixed-triangles'],
+    ),
+    selectable_in=[],
+    entrypoint='trajectory_codec.sparse_archive:encode_candidate',
+    decoder=dict(
+        entrypoint='trajectory_codec.sparse_archive:decode_archive',
+        external=False,
+        source_required=False,
+        identity='No external program; integer bases and corrections decode to the same bits everywhere',
+    ),
+    dependencies=dict(python=['numpy', 'zstandard'], optional=[], availability='not-probed'),
+    stage_axes=dict(
+        orders=list(catalogue.STAGE_ORDERS),
+        bases=[list(stack) for stack in catalogue.STAGE_EXACT_BASES],
+        residual='sparse',
+    ),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_tracks=8192,
+        max_frames=4096,
+        max_track_time_slots=1048576,
+        max_work_bytes=256 << 20,
+        max_archive_bytes=64 << 20,
+        max_groups=512,
+        max_routes=65536,
+    ),
+    options=dict(
+        order=dict(default='given', values=list(catalogue.STAGE_ORDERS)),
+        base='An exact integer base profile, for example basis64 or rig64-basis64',
+        optional=['track_ids', 'organ_labels', 'triangles', 'max_work_bytes'],
+    ),
+    objective='A base fitted per visibility interval, and an integer correction only for the samples the decoded base leaves outside epsilon',
+    input_notes=[
+        'The encoder tests the float32 value the decoder will form, so the bound holds by construction; a fresh decode and audit follow',
+        'Most samples need no correction once the base fits; the cost follows the samples that do',
+        'Rows are grouped by identical visible interval; groups below 64 samples are stored exactly',
+        'Clock, mask, row identities, labels, routes and triangles use the compact exact packets',
+        'On data where no base fits, such as a fluid at a strict tolerance, nearly every sample is corrected and a dense coder is smaller',
+    ],
+    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+)
+
 for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:
     _component = (
         'trajectory/' + _member['method']
         if _member['engine'] == 'native'
         else 'reference/mdz-observed-spatial'
         if _member['engine'] == 'mdz-spatial'
+        else 'observed-field/base-sparse'
+        if _member['engine'] == 'sparse'
         else 'reference/' + _member['family']
     )
     _member['capability_id'] = _component

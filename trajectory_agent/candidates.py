@@ -42,6 +42,9 @@ def unavailable(row, source, binaries, plas_python=None):
             'incompatible_dtype',
             'Optional authored candidates require original float32 positions',
         )
+    if row.get('residual') == 'sparse':
+        # An exact base with sparse corrections is native: no program to supply.
+        return None
     family = row['family']
     if family not in binaries:
         return ('missing_dependency', 'No explicit caller-provided ' + family + ' decoder binary')
@@ -121,6 +124,8 @@ def staged_member(row):
     module, and both together use the ordered wrapper around the base module.
     """
     order, bases, residual = row['order'], tuple(row['bases']), row['residual']
+    if residual == 'sparse':
+        return 'sparse_archive', '-'.join(bases)
     if residual != 'mdz':
         raise ValueError('Unknown residual coder in a staged pipeline: ' + str(residual))
     if not bases:
@@ -139,6 +144,8 @@ def _staged_mesh(row, source, epsilon, binaries, work, wall, reuse):
     if source.scope != 'mesh':
         raise ValueError('A staged pipeline needs a complete mesh')
     name, profile = staged_member(row)
+    if row['residual'] == 'sparse':
+        return _sparse(row, source, epsilon, work, reuse, triangles=source.triangles)
     module = importlib.import_module('trajectory_codec.author.' + name)
     options = dict(row['options'])
     if not row['bases']:
@@ -155,6 +162,23 @@ def _staged_mesh(row, source, epsilon, binaries, work, wall, reuse):
         normal_diagnostics=False,
         _context=reuse,
         **options,
+    )
+
+
+def _sparse(row, source, epsilon, work, reuse=None, **members):
+    """An exact base with sparse corrections, on a mesh or on an observed field."""
+    from trajectory_codec import sparse_archive
+
+    return sparse_archive.encode_candidate(
+        source.positions,
+        source.times,
+        source.valid,
+        epsilon,
+        order=row['order'],
+        base='-'.join(row['bases']),
+        max_work_bytes=work,
+        reuse=reuse,
+        **members,
     )
 
 
@@ -254,6 +278,15 @@ def encode(
     common = dict(
         track_ids=source.track_ids, organ_labels=source.labels, max_work_bytes=max_work_bytes
     )
+    if engine == 'sparse':
+        return _sparse(
+            row,
+            source,
+            epsilon,
+            max_work_bytes,
+            track_ids=source.track_ids,
+            organ_labels=source.labels,
+        )
     if engine == 'native':
         from trajectory_codec import observed_archive
 

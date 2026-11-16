@@ -13,6 +13,7 @@ Engines:
 - ``mdz-spatial``  MDZ with a spatial order or lattice model
 - ``hevc``         PLAS grid ordering plus HEVC planes
 - ``staged``       a path through the stage axes below, on a complete mesh
+- ``sparse``       an exact base with sparse corrections, on an observed field
 
 A staged row is not a named method but a pipeline: an order of the vertices,
 a stack of bases (each fitted to what the decoded one before it leaves) and
@@ -49,7 +50,11 @@ STAGE_BASES = (
     ('rig64', 'basis64'),
     ('rig128', 'basis64'),
 )
-STAGE_RESIDUALS = ('mdz',)
+# ``mdz`` codes every coordinate of what the bases leave; ``sparse`` stores a
+# correction only for the samples the bases leave outside the tolerance, and
+# needs an exact integer base and no external program.
+STAGE_RESIDUALS = ('mdz', 'sparse')
+STAGE_EXACT_BASES = tuple(stack for stack in STAGE_BASES if stack and stack != ('lattice',))
 
 
 def stage_label(order, bases, residual):
@@ -58,14 +63,29 @@ def stage_label(order, bases, residual):
 
 
 def _staged(order, bases, residual):
-    return dict(
+    row = dict(
         label=stage_label(order, bases, residual),
         engine='staged',
-        family=residual,
         order=order,
         bases=bases,
         residual=residual,
         options=dict(model_storage='auto-bitplanes', topology_storage='compact'),
+    )
+    if residual == 'sparse':
+        row['options'] = {}
+    else:
+        row['family'] = residual
+    return row
+
+
+def _sparse(order, bases):
+    return dict(
+        label=stage_label(order, bases, 'sparse'),
+        engine='sparse',
+        order=order,
+        bases=bases,
+        residual='sparse',
+        options={},
     )
 
 
@@ -152,11 +172,12 @@ _ROWS = {
             'morton-rig64-basis64',
             dict(model_storage='auto-bitplanes'),
         ),
-    ),
+    )
+    + tuple(_sparse(order, bases) for bases in STAGE_EXACT_BASES for order in STAGE_ORDERS),
     'mesh-staged': tuple(
         _staged(order, bases, residual)
         for residual in STAGE_RESIDUALS
-        for bases in STAGE_BASES
+        for bases in (STAGE_BASES if residual == 'mdz' else STAGE_EXACT_BASES)
         for order in STAGE_ORDERS
     ),
 }
