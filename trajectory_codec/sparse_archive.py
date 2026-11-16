@@ -15,8 +15,8 @@ Per group of rows that are visible over the same interval:
    whose model and corrections are smallest together. The coefficients of a
    row may be predicted from earlier rows (``row_prediction``): the nearest
    ones in the leading coefficients, which the decoder finds itself, or on a
-   mesh the neighbours along the triangles. Each model keeps the smallest
-   storage;
+   mesh the neighbours along the triangles. The storage that is smallest at
+   the finest step is kept;
 3. for each sample, a small integer vector ``k``: the decoder forms
    ``float32(base + k * step)``. ``k`` is zero wherever that already lies
    within ``epsilon`` of the source. Elsewhere the worst coordinate is corrected

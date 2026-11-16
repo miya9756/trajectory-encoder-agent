@@ -25,8 +25,13 @@ No numerical package is imported at module level.
 
 from __future__ import annotations
 
+import hashlib
+
 MAX_ROWS = 1 << 16
 MAX_VALUE = 1 << 40
+# The last graph of ``nearest_earlier`` by the content of its input: an encoder
+# that decodes the model it has just written asks for the same graph again.
+_last = None
 
 
 def earlier_neighbours(faces, rows, order=None):
@@ -67,9 +72,9 @@ def nearest_earlier(lead, count):
     """``(starts, indices)``: for each row, the ``count`` earlier rows nearest in ``lead``.
 
     ``lead`` is an integer ``(rows, columns)`` array that is known for every row
-    before the predicted columns are read. Distances are exact 64-bit sums of
-    squares and equal distances go to the earlier row, so encoder and decoder
-    build the same graph on every machine. Row ``i`` has ``min(i, count)``
+    before the predicted columns are read. Distances are exact (integers that
+    double precision holds without rounding) and equal distances go to the
+    earlier row, so encoder and decoder build the same graph on every machine. Row ``i`` has ``min(i, count)``
     neighbours, ascending.
     """
     import numpy as np
@@ -78,28 +83,38 @@ def nearest_earlier(lead, count):
         raise ValueError('Row prediction needs 1 to 16 nearest rows')
     wide = _values(lead)
     rows, columns = wide.shape
-    if not 1 <= columns <= 8 or np.abs(wide).max(initial=0) > 1 << 28:
+    if not 1 <= columns <= 8 or np.abs(wide).max(initial=0) > 1 << 24:
         raise ValueError('Leading columns exceed the exact distance range')
+    global _last
+    key = (count, wide.shape, hashlib.sha256(np.ascontiguousarray(wide).tobytes()).digest())
+    if _last is not None and _last[0] == key:
+        return _last[1]
     starts = np.minimum(np.arange(rows + 1), count)
     starts = np.concatenate([[0], np.cumsum(starts[:-1])]).astype(np.int64)
-    indices = np.empty(int(starts[-1]), np.int64)
-    far = np.iinfo(np.int64).max
-    for first in range(0, rows, 256):
-        stop = min(first + 256, rows)
-        gap = wide[first:stop, None, :] - wide[None, :stop, :]
-        distance = np.einsum('ijk,ijk->ij', gap, gap)
+    parts = [np.arange(row) for row in range(min(rows, count + 1))]
+    # Every square, product and sum below is an integer under 2**53, so the
+    # double-precision distances are exact whatever the order of summation.
+    exact = wide.astype(np.float64)
+    square = np.einsum('ij,ij->i', exact, exact)
+    for first in range(count + 1, rows, 64):
+        stop = min(first + 64, rows)
+        distance = square[first:stop, None] + square[None, :stop]
+        distance -= 2.0 * (exact[first:stop] @ exact[:stop].T)
         # A row may only use the rows before it.
-        distance[np.arange(stop)[None, :] >= np.arange(first, stop)[:, None]] = far
-        for row in range(max(first, 1), stop):
-            earlier = distance[row - first, :row]
-            if row <= count:
-                near = np.arange(row)
-            else:
-                limit = np.partition(earlier, count - 1)[count - 1]
-                inside = np.flatnonzero(earlier < limit)
-                ties = np.flatnonzero(earlier == limit)[: count - len(inside)]
-                near = np.sort(np.concatenate([inside, ties]))
-            indices[starts[row] : starts[row + 1]] = near
+        distance[np.arange(stop)[None, :] >= np.arange(first, stop)[:, None]] = np.inf
+        # The count-th smallest distance of each row; rows strictly inside it
+        # are taken, and of the rows exactly on it the earliest that fit.
+        limit = np.partition(distance, count - 1, axis=1)[:, count - 1 : count]
+        inside = distance < limit
+        on = distance == limit
+        room = count - inside.sum(axis=1, keepdims=True)
+        chosen = inside | (on & (np.cumsum(on, axis=1) <= room))
+        parts.append(np.nonzero(chosen)[1])
+    indices = np.concatenate(parts).astype(np.int64)
+    if len(indices) != starts[-1]:
+        raise ValueError('Nearest earlier rows could not be listed')
+    starts.flags.writeable = indices.flags.writeable = False
+    _last = (key, (starts, indices))
     return starts, indices
 
 

@@ -111,7 +111,7 @@ def _nearest(weights):
     from trajectory_codec import row_prediction
 
     graph = row_prediction.nearest_earlier(weights[:, :LEADING], NEAREST)
-    return graph, np.concatenate(
+    return np.concatenate(
         [weights[:, :LEADING], row_prediction.residuals(weights[:, LEADING:], graph)], axis=1
     )
 
@@ -126,7 +126,8 @@ def iter_models(
     ask for every step. Curves and their precision are the same in every
     model. ``neighbours`` is a ``row_prediction`` graph of the rows (decoding
     then needs the same graph) and ``nearest`` allows the graph the decoder
-    builds itself; each model is the smallest of the storages allowed.
+    builds itself. The storage is the one whose model is smallest at the first
+    step, and the later steps keep it.
     """
     import numpy as np
     from threadpoolctl import threadpool_limits
@@ -176,17 +177,23 @@ def iter_models(
     stored = _bitplanes(
         np.diff(curves.reshape(rank, t, 3), axis=1, prepend=0).astype('<i4').reshape(-1, 1)
     )
+    storages = ('rows',)
+    if neighbours is not None:
+        storages += ('neighbours',)
+    if nearest and rank > LEADING:
+        storages += ('nearest',)
     for step in steps:
         weights = np.rint(coefficients / step)
         if not np.all(np.isfinite(weights)) or np.abs(weights).max(initial=0) > MAX_WEIGHT:
             raise ValueError('Integer basis coefficients exceed their exact range')
-        forms = {'rows': weights}
-        if neighbours is not None:
-            forms['neighbours'] = row_prediction.residuals(weights.astype(np.int64), neighbours)
-        if nearest and rank > LEADING:
-            forms['nearest'] = _nearest(weights.astype(np.int64))[1]
-        model = None
-        for storage, values in forms.items():
+        model = kept = None
+        for storage in storages:
+            if storage == 'rows':
+                values = weights
+            elif storage == 'neighbours':
+                values = row_prediction.residuals(weights.astype(np.int64), neighbours)
+            else:
+                values = _nearest(weights.astype(np.int64))
             by_curve = np.ascontiguousarray(values.T, dtype='<i4')
             packed = container.pack(
                 dict(
@@ -200,7 +207,8 @@ def iter_models(
                 level=19,
             )
             if model is None or len(packed) < len(model):
-                model = packed
+                model, kept = packed, storage
+        storages = (kept,)
         if len(model) > MAX_MODEL_BYTES:
             raise MemoryError('Integer basis model exceeds its packet cap')
         yield model
