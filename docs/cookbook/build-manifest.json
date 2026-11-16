@@ -3825,18 +3825,20 @@
     "docs/cookbook/assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "docs/cookbook/assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "docs/cookbook/assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "docs/cookbook/report.md": "bc39f7bd9abdd818147de5b53e86616a49f3d47f920d7828d6ceb99fc42ce308",
+    "docs/cookbook/report.md": "c5f6a45e66818f0b06642e47f752651d09fa433fbf67e38cfeb05ec8720d4646",
     "docs/cookbook/reused-assets.json": "15ae0c2aa58d0fd706d75d73d28d7eb993e50031cd72f1d91de08e44e8efdf47",
     "pyproject.toml": "df79746705e9b45970109e938a350cb84d2e9296b6f3f67c0a840fa2c2e0b6d9",
     "scripts/build_cookbook.py": "704f2a2cbf83f69bdb4cc57c0d18be4c3c8f49f6c284bff6b1376aef0e6c7ac3"
   },
   "latex": {
     "overfull_boxes": [],
-    "pages": 33,
+    "pages": 34,
     "passes": 2,
     "requested": true
   },
   "local_and_external_links": [
+    "#observed-field",
+    "#mesh-sequences",
     "../evidence.md",
     "assets/architecture-overview.svg",
     "#ref-mdz",
@@ -3931,9 +3933,9 @@
     "assets/shared-motion.svg": "76704430bb688eb2bbaa1265fb7c7f941978fa5e10e72200595b02b2c17fdc9e",
     "assets/temporal.pdf": "143af0b988311d2e7b2f4d755d3b95ea69313ea77c0eca57c55fd8491e4a93b9",
     "assets/temporal.svg": "2207a2430fa29e151714d326cc164d5be8891bb06f2ad5f52d18820c4d79b55f",
-    "report.html": "4379ca98a70b26b3a5317b5d96c9f96108de465fe18b1c952f1566ed031c0b09",
-    "report.pdf": "b7241b1db35a38af734ae4e4afbd6b96ca4b1237bda939b4fe7b3a7b273fd79d",
-    "report.tex": "4b78edbbd3a04cf83fb6138fc846439c4dddd9c5256c810d9981be0a2a32bca6"
+    "report.html": "7c8707ccb1cf8b49b0110fee638225a4b23d4e682f4e2eed62e19c34c13b4d28",
+    "report.pdf": "e14dd14eba64f41646674173de14ba14b6bba569310ebc36bad9188e8c52fc6d",
+    "report.tex": "fe14fd0f6afe0b37fa5564ab8ec0826427e1fc14f1e242e77ed09b3143e4c9fd"
   },
   "rate_decoding_point_counts": {
     "cloth/hrtc": 5,
