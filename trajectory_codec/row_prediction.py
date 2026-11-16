@@ -96,19 +96,23 @@ def nearest_earlier(lead, count):
     # double-precision distances are exact whatever the order of summation.
     exact = wide.astype(np.float64)
     square = np.einsum('ij,ij->i', exact, exact)
-    for first in range(count + 1, rows, 64):
-        stop = min(first + 64, rows)
+    # Small blocks keep one block's distances inside the cache.
+    block = max(1, min(64, (1 << 16) // max(rows, 1)))
+    for first in range(count + 1, rows, block):
+        stop = min(first + block, rows)
         distance = square[first:stop, None] + square[None, :stop]
         distance -= 2.0 * (exact[first:stop] @ exact[:stop].T)
         # A row may only use the rows before it.
         distance[np.arange(stop)[None, :] >= np.arange(first, stop)[:, None]] = np.inf
-        # The count-th smallest distance of each row; rows strictly inside it
-        # are taken, and of the rows exactly on it the earliest that fit.
+        # Rows up to the count-th smallest distance. Where several rows lie
+        # exactly on it, the earliest that fit are taken.
         limit = np.partition(distance, count - 1, axis=1)[:, count - 1 : count]
-        inside = distance < limit
-        on = distance == limit
-        room = count - inside.sum(axis=1, keepdims=True)
-        chosen = inside | (on & (np.cumsum(on, axis=1) <= room))
+        chosen = distance <= limit
+        for row in np.flatnonzero(chosen.sum(axis=1) != count):
+            inside = distance[row] < limit[row]
+            on = np.flatnonzero(distance[row] == limit[row])[: count - int(inside.sum())]
+            chosen[row] = inside
+            chosen[row, on] = True
         parts.append(np.nonzero(chosen)[1])
     indices = np.concatenate(parts).astype(np.int64)
     if len(indices) != starts[-1]:
@@ -170,14 +174,31 @@ def residuals(values, graph):
 
 
 def restore(stored, graph):
-    """The inverse of ``residuals``: every row from rows already restored."""
+    """The inverse of ``residuals``: every row from rows already restored.
+
+    Rows are restored in waves: a row belongs to the wave after the last of
+    its neighbours, so each wave is one vectorized step.
+    """
     import numpy as np
 
     out = _values(stored).copy()
     starts, indices = _graph(graph, len(out))
-    for row in np.flatnonzero(np.diff(starts)):
-        near = indices[starts[row] : starts[row + 1]]
-        out[row] += (2 * out[near].sum(axis=0) + len(near)) // (2 * len(near))
+    count = np.diff(starts)
+    wave = [0] * len(out)
+    lower, upper, near = starts[:-1].tolist(), starts[1:].tolist(), indices.tolist()
+    for row in np.flatnonzero(count).tolist():
+        wave[row] = 1 + max(wave[i] for i in near[lower[row] : upper[row]])
+    wave = np.asarray(wave)
+    order = np.argsort(wave, kind='stable')
+    bounds = np.searchsorted(wave[order], np.arange(1, int(wave.max(initial=0)) + 2))
+    for first, last in zip(bounds[:-1], bounds[1:]):
+        rows = order[first:last]
+        size = count[rows]
+        # The neighbours of this wave's rows, row after row.
+        offsets = np.concatenate([[0], np.cumsum(size)[:-1]])
+        take = np.arange(int(size.sum())) - np.repeat(offsets, size) + np.repeat(starts[rows], size)
+        total = np.add.reduceat(out[indices[take]], offsets, axis=0)
+        out[rows] += (2 * total + size[:, None]) // (2 * size[:, None])
     if np.abs(out).max(initial=0) > MAX_VALUE:
         raise ValueError('Restored rows exceed their exact range')
     return out

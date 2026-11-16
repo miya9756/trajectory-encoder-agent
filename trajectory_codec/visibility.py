@@ -15,18 +15,22 @@ def interval_groups(valid, *, max_groups, max_routes):
     """``[(start, stop, rows)]`` sorted by interval, and the total route count."""
     import numpy as np
 
-    grouped = {}
-    total = 0
-    for row, mask in enumerate(valid):
-        edges = np.flatnonzero(np.diff(np.r_[False, mask, False].astype(np.int8)))
-        for start, stop in edges.reshape(-1, 2):
-            total += 1
-            if total > max_routes:
-                raise ValueError('Observed reference row routes exceed fixed limit')
-            key = int(start), int(stop)
-            if key not in grouped:
-                if len(grouped) >= max_groups:
-                    raise ValueError('Observed reference visibility groups exceed fixed limit')
-                grouped[key] = []
-            grouped[key].append(row)
-    return [(start, stop, rows) for (start, stop), rows in sorted(grouped.items())], total
+    valid = np.asarray(valid, dtype=bool)
+    rows, frames = valid.shape
+    padded = np.zeros((rows, frames + 2), np.int8)
+    padded[:, 1:-1] = valid
+    # Every run of observed frames has one rising and one falling edge.
+    owner, edge = np.nonzero(np.diff(padded, axis=1))
+    start, stop, owner = edge[0::2], edge[1::2], owner[0::2]
+    total = len(start)
+    if total > max_routes:
+        raise ValueError('Observed reference row routes exceed fixed limit')
+    key, group = np.unique(start * (frames + 1) + stop, return_inverse=True)
+    if len(key) > max_groups:
+        raise ValueError('Observed reference visibility groups exceed fixed limit')
+    order = np.argsort(group, kind='stable')
+    bounds = np.searchsorted(group[order], np.arange(len(key) + 1))
+    return [
+        (int(k // (frames + 1)), int(k % (frames + 1)), owner[order[a:b]].tolist())
+        for k, a, b in zip(key, bounds[:-1], bounds[1:])
+    ], total
