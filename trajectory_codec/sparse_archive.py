@@ -12,7 +12,9 @@ Per group of rows that are visible over the same interval:
    group, serialized and decoded. Its coefficients may be stored coarsely,
    because what a coarser base misses is corrected in step 3: the encoder
    serializes the one fit at several coefficient steps and keeps the step
-   whose model and corrections are smallest together;
+   whose model and corrections are smallest together. On a mesh the
+   coefficients of a vertex are also predicted from its neighbours along the
+   triangles (``row_prediction``), and each model keeps the smaller storage;
 3. for each sample, a small integer vector ``k``: the decoder forms
    ``float32(base + k * step)``. ``k`` is zero wherever that already lies
    within ``epsilon`` of the source. Elsewhere the worst coordinate is corrected
@@ -73,6 +75,13 @@ def _codec(base):
     from trajectory_codec.native import integer_basis, layered_base
 
     return integer_basis if base in integer_basis.PROFILES else layered_base
+
+
+def _decode_model(codec, model, shape, base, work, near):
+    """A base model, with the row neighbours a mesh gives its linear part."""
+    if near is None:
+        return codec.decode_model(model, shape, base, work)
+    return codec.decode_model(model, shape, base, work, near)
 
 
 def _step(epsilon):
@@ -307,11 +316,11 @@ def encode_candidate(
     field for another pipeline is taken from it instead of being fitted again.
     """
     import numpy as np
-    from trajectory_codec import api, container
+    from trajectory_codec import api, container, row_prediction
     from trajectory_codec.author import observed_identity
     from trajectory_codec.integer_planes import planes
     from trajectory_codec.mesh import topology_packet
-    from trajectory_codec.native import layered_base, ordering
+    from trajectory_codec.native import integer_rig, layered_base, ordering
 
     work = work_bytes(max_work_bytes)
     began = time.monotonic()
@@ -350,6 +359,14 @@ def encode_candidate(
             part = np.ascontiguousarray(part[permutation])
         room = work - X.nbytes * 2
         options = dict(max_work_bytes=room)
+        near = None
+        if faces is not None and base not in integer_rig.PROFILES:
+            # A mesh is one group of all its vertices: its triangles say which
+            # stored rows are neighbours, and the decoder has them too.
+            near = row_prediction.earlier_neighbours(
+                faces, len(part), permutations[-1] if order == 'morton' else None
+            )
+            options['neighbours'] = near
         if reuse is not None and codec is layered_base:
             rig = codec.rig_of(base)
             options['rig_model'] = reuse.base_model(
@@ -363,7 +380,7 @@ def encode_candidate(
             if len(model) > MAX_MODEL_BYTES:
                 raise MemoryError('Base model exceeds its packet cap')
             # Corrections are formed against the base as the decoder will decode it.
-            decoded, features = codec.decode_model(model, part.shape, base, room)
+            decoded, features = _decode_model(codec, model, part.shape, base, room, near)
             prediction = codec.predict(decoded, features)
             k = _corrections(part, prediction, epsilon, step)
             del decoded, prediction
@@ -567,14 +584,28 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
     if threads != 1:
         raise ValueError('The sparse stage decodes on one thread')
     import numpy as np
-    from trajectory_codec import container
+    from trajectory_codec import container, row_prediction
     from trajectory_codec.integer_planes import integers
     from trajectory_codec.mesh import topology_packet
+    from trajectory_codec.native import integer_rig
 
     meta, arrays, identity, groups, routes, work = _open(blob, max_work_bytes)
     n, t, _ = meta['shape']
     step, base = meta['step'], meta['base']
     codec = _codec(base)
+    faces = None
+    if meta['triangles'] is not None:
+        faces = topology_packet.unpack(
+            arrays['topology'].tobytes(), n, max_faces=meta['triangles']['faces']
+        )
+        kind = np.dtype(meta['triangles']['dtype'])
+        if (
+            len(faces) != meta['triangles']['faces']
+            or int(faces.max()) >= n
+            or int(faces.max()) > np.iinfo(kind).max
+            or not identity['valid'].all()
+        ):
+            raise ValueError('Sparse-stage triangles differ from the stored identity')
     sparse = [g for g in groups if g['storage'] == 'sparse']
     samples = sum(g['rows'] * (g['stop'] - g['start']) for g in sparse)
     corrections = _unpack_corrections(arrays['corrections'].tobytes(), samples, samples * 32 + 4096)
@@ -605,34 +636,30 @@ def decode_archive(blob, *, max_work_bytes=DEFAULT_WORK_BYTES, threads=1):
         model = arrays['g%04d_model' % index].tobytes()
         if len(model) > MAX_MODEL_BYTES:
             raise ValueError('Base model exceeds its packet cap')
-        decoded, features = codec.decode_model(model, shape, base, work)
+        order = None
+        if permutation is not None:
+            order = permutation[row_at : row_at + shape[0]]
+            row_at += shape[0]
+            if not np.array_equal(np.sort(order), np.arange(shape[0])):
+                raise ValueError('Row order must name each row of its group exactly once')
+        near = None
+        if faces is not None and base not in integer_rig.PROFILES:
+            if shape[0] != n:
+                raise ValueError('A mesh is one group of all its vertices')
+            near = row_prediction.earlier_neighbours(faces, n, order)
+        decoded, features = _decode_model(codec, model, shape, base, work, near)
         count = shape[0] * shape[1]
         k = corrections[at : at + count].reshape(shape)
         at += count
         part = (codec.predict(decoded, features) + k * step).astype(np.float32)
         if not np.all(np.isfinite(part)):
             raise ValueError('The sparse stage reconstructed nonfinite samples')
-        if permutation is None:
+        if order is None:
             positions[rows, start:stop] = part
         else:
-            order = permutation[row_at : row_at + shape[0]]
-            row_at += shape[0]
-            if not np.array_equal(np.sort(order), np.arange(shape[0])):
-                raise ValueError('Row order must name each row of its group exactly once')
             positions[rows[order], start:stop] = part
     clock = identity['times'].copy()
-    if meta['triangles'] is not None:
-        faces = topology_packet.unpack(
-            arrays['topology'].tobytes(), n, max_faces=meta['triangles']['faces']
-        )
-        kind = np.dtype(meta['triangles']['dtype'])
-        if (
-            len(faces) != meta['triangles']['faces']
-            or int(faces.max()) >= n
-            or int(faces.max()) > np.iinfo(kind).max
-            or not identity['valid'].all()
-        ):
-            raise ValueError('Sparse-stage triangles differ from the stored identity')
+    if faces is not None:
         return Field(
             positions, clock, triangles=np.ascontiguousarray(faces.astype(kind)), metadata=meta
         )

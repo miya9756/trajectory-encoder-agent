@@ -44,7 +44,7 @@ def rig_of(profile):
     return _LAYERED[profile][0]
 
 
-def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
+def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None, neighbours=None):
     """Return the serialized model for a finite float32 ``X[n, t, 3]``.
 
     ``rig_model`` is the serialized rig of ``rig_of(profile)`` already fitted to
@@ -57,13 +57,18 @@ def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None):
         (integer_basis.COEFFICIENT_STEP,),
         max_work_bytes=max_work_bytes,
         rig_model=rig_model,
+        neighbours=neighbours,
     )[0]
 
 
-def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_model=None):
+def fit_models(
+    X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_model=None, neighbours=None
+):
     """As ``fit_model``, once per coefficient step of the linear base.
 
     The rig is fitted once and has no such step: a rig alone gives one model.
+    ``neighbours`` (a ``row_prediction`` graph) is for the linear base's
+    coefficients; the rig is stored the same with or without it.
     """
     import numpy as np
     from trajectory_codec import container
@@ -95,7 +100,12 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_mo
     del base
     models = []
     for second in integer_basis.fit_models(
-        remainder, basis, epsilon, factors, max_work_bytes=left + X.nbytes * 2
+        remainder,
+        basis,
+        epsilon,
+        factors,
+        max_work_bytes=left + X.nbytes * 2,
+        neighbours=neighbours,
     ):
         model = container.pack(
             dict(rig=np.frombuffer(first, np.uint8), basis=np.frombuffer(second, np.uint8)),
@@ -108,7 +118,7 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_mo
     return models
 
 
-def decode_model(blob, shape, profile, budget):
+def decode_model(blob, shape, profile, budget, neighbours=None):
     """Validate a serialized model; the two values feed ``predict``."""
     import numpy as np
     from trajectory_codec import container
@@ -130,7 +140,9 @@ def decode_model(blob, shape, profile, budget):
     parts, _ = container.unpack(blob, max_bytes=info['payload_bytes'])
     rig, basis = _LAYERED[profile]
     first, step = integer_rig.decode_model(parts['rig'].tobytes(), shape, rig, budget)
-    second, scale = integer_basis.decode_model(parts['basis'].tobytes(), shape, basis, budget)
+    second, scale = integer_basis.decode_model(
+        parts['basis'].tobytes(), shape, basis, budget, neighbours
+    )
     return dict(rig=first, basis=second), (step, scale)
 
 

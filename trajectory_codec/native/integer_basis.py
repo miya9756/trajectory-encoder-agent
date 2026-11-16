@@ -11,6 +11,11 @@ components). Both factors are stored as integers:
 
 Curves are stored as differences along time and coefficients curve by curve,
 both as zigzag bit planes (the layout helper of temporal_layout) under zstd.
+A caller that knows which rows are neighbours (``row_prediction``, from the
+triangles of a mesh) may pass them: the coefficients are then also serialized
+as what is left after predicting each row from its earlier neighbours, and
+the smaller of the two models is returned. The integers are the same either
+way.
 
 The decoder forms the product in 64-bit integers, where it is exact, and then
 applies one multiplication and one addition per sample in IEEE double
@@ -35,6 +40,10 @@ MAX_BITS = 20
 MAX_WEIGHT = 1 << 24
 ROW_SLACK = 0.25
 COEFFICIENT_STEP = 1.0
+WEIGHT_STORAGES = {
+    'rows': 'curve-major-zigzag-bitplanes',
+    'neighbours': 'earlier-neighbour-mean-residual-curve-major-zigzag-bitplanes',
+}
 _shape = ReferenceRuntime(ReferencePolicy('Integer basis model')).shape
 
 
@@ -47,7 +56,7 @@ def _rank(shape, profile):
     return min(RANKS[profile], shape[0], 3 * shape[1])
 
 
-def _metadata(shape, profile, step):
+def _metadata(shape, profile, step, weights='rows'):
     return dict(
         schema=1,
         kind=MODEL_KIND,
@@ -59,7 +68,7 @@ def _metadata(shape, profile, step):
         max_weight=MAX_WEIGHT,
         coefficient_step_tolerances=COEFFICIENT_STEP,
         curve_storage='temporal-delta-zigzag-bitplanes',
-        weight_storage='curve-major-zigzag-bitplanes',
+        weight_storage=WEIGHT_STORAGES[weights],
         arithmetic='int64-product-then-one-f64-scale-and-add',
     )
 
@@ -81,21 +90,30 @@ def _descriptors(shape, rank):
     return result
 
 
-def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20):
+def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, neighbours=None):
     """Return the serialized model for a finite float32 ``X[n, t, 3]``."""
-    return fit_models(X, profile, epsilon, (COEFFICIENT_STEP,), max_work_bytes=max_work_bytes)[0]
+    return fit_models(
+        X,
+        profile,
+        epsilon,
+        (COEFFICIENT_STEP,),
+        max_work_bytes=max_work_bytes,
+        neighbours=neighbours,
+    )[0]
 
 
-def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20):
+def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighbours=None):
     """One decomposition, serialized once per coefficient step ``factor * epsilon``.
 
     A coarser step stores fewer bits per coefficient and leaves more for the
     correction that follows; the caller measures which is smaller. Curves and
-    their precision are the same in every model.
+    their precision are the same in every model. ``neighbours`` is a
+    ``row_prediction`` graph of the rows; with it each model is the smaller of
+    its two coefficient storages, and decoding needs the same graph.
     """
     import numpy as np
     from threadpoolctl import threadpool_limits
-    from trajectory_codec import container
+    from trajectory_codec import container, row_prediction
     from trajectory_codec.native.temporal_layout import _bitplanes
 
     if (
@@ -146,28 +164,39 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20):
         weights = np.rint(coefficients / step)
         if not np.all(np.isfinite(weights)) or np.abs(weights).max(initial=0) > MAX_WEIGHT:
             raise ValueError('Integer basis coefficients exceed their exact range')
-        by_curve = np.ascontiguousarray(weights.T, dtype='<i4')
-        model = container.pack(
-            dict(
-                centre=centre.reshape(t, 3),
-                bits=bits,
-                curves=stored,
-                weights=_bitplanes(by_curve.reshape(-1, 1)),
-            ),
-            _metadata(X.shape, profile, step),
-            compression='zstd',
-            level=19,
-        )
+        forms = {'rows': weights}
+        if neighbours is not None:
+            forms['neighbours'] = row_prediction.residuals(weights.astype(np.int64), neighbours)
+        model = None
+        for storage, values in forms.items():
+            by_curve = np.ascontiguousarray(values.T, dtype='<i4')
+            packed = container.pack(
+                dict(
+                    centre=centre.reshape(t, 3),
+                    bits=bits,
+                    curves=stored,
+                    weights=_bitplanes(by_curve.reshape(-1, 1)),
+                ),
+                _metadata(X.shape, profile, step, storage),
+                compression='zstd',
+                level=19,
+            )
+            if model is None or len(packed) < len(model):
+                model = packed
         if len(model) > MAX_MODEL_BYTES:
             raise MemoryError('Integer basis model exceeds its packet cap')
         models.append(model)
     return models
 
 
-def decode_model(blob, shape, profile, budget):
-    """Validate a serialized model; return its arrays and the coefficient step."""
+def decode_model(blob, shape, profile, budget, neighbours=None):
+    """Validate a serialized model; return its arrays and the coefficient step.
+
+    A model whose coefficients were predicted from row neighbours needs the
+    same ``neighbours`` graph it was fitted with.
+    """
     import numpy as np
-    from trajectory_codec import container
+    from trajectory_codec import container, row_prediction
     from trajectory_codec.native.temporal_layout import _unbitplanes
 
     if profile not in PROFILES:
@@ -180,13 +209,13 @@ def decode_model(blob, shape, profile, budget):
     info, descriptors = container.layout(blob, max_arrays=4, max_rank=3)[:2]
     m = info['metadata']
     step = m.get('coefficient_step') if isinstance(m, dict) else None
-    if (
-        type(step) is not float
-        or not math.isfinite(step)
-        or step <= 0
-        or m != _metadata(shape, profile, step)
-    ):
+    if type(step) is not float or not math.isfinite(step) or step <= 0:
         raise ValueError('Integer basis settings differ from the frozen profile')
+    storage = next((k for k in WEIGHT_STORAGES if m == _metadata(shape, profile, step, k)), None)
+    if storage is None:
+        raise ValueError('Integer basis settings differ from the frozen profile')
+    if storage == 'neighbours' and neighbours is None:
+        raise ValueError('This integer basis model needs the neighbours of its rows')
     expected = _descriptors(shape, m['rank'])
     raw = sum(row[2] for row in expected.values())
     if descriptors != expected or info['uncompressed_payload_bytes'] != raw:
@@ -199,6 +228,8 @@ def decode_model(blob, shape, profile, budget):
     bits = arrays['bits']
     stored = _unbitplanes(arrays['curves'], (rank * t * 3, 1), word).reshape(rank, t, 3)
     weights = _unbitplanes(arrays['weights'], (rank * n, 1), word).reshape(rank, n).T
+    if storage == 'neighbours':
+        weights = row_prediction.restore(np.ascontiguousarray(weights), neighbours)
     curves = np.cumsum(stored.astype(np.int64), axis=1)
     if (
         not np.all(np.isfinite(arrays['centre']))
@@ -207,7 +238,7 @@ def decode_model(blob, shape, profile, budget):
         or np.abs(weights.astype(np.int64)).max(initial=0) > MAX_WEIGHT
     ):
         raise ValueError('Integer basis values exceed their exact range')
-    weights = np.ascontiguousarray(weights)
+    weights = np.ascontiguousarray(weights, dtype=word)
     return dict(centre=arrays['centre'], bits=bits, curves=curves, weights=weights), step
 
 
