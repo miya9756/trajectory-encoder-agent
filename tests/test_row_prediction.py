@@ -70,6 +70,27 @@ class RowPrediction(unittest.TestCase):
         smooth = np.rint(1000 * self.x[:, 0]).astype(np.int64)
         self.assertLess(np.abs(rp.residuals(smooth, graph)).mean(), 0.2 * np.abs(smooth).mean())
 
+    def test_nearest_earlier_rows_match_a_direct_search_and_break_ties_by_row(self):
+        rng = np.random.default_rng(2)
+        for lead in (rng.integers(-500, 500, size=(700, 3)), rng.integers(0, 3, size=(300, 2))):
+            starts, indices = rp.nearest_earlier(lead, 4)
+            self.assertEqual(starts.tolist()[:6], [0, 0, 1, 3, 6, 10])
+            for row in range(1, len(lead)):
+                distance = ((lead[:row] - lead[row]) ** 2).sum(axis=1)
+                wanted = np.sort(np.argsort(distance, kind='stable')[:4])
+                self.assertEqual(indices[starts[row] : starts[row + 1]].tolist(), wanted.tolist())
+            values = rng.integers(-99, 99, size=(len(lead), 5))
+            graph = (starts, indices)
+            self.assertTrue(np.array_equal(rp.restore(rp.residuals(values, graph), graph), values))
+        for lead, count in (
+            (np.zeros((5, 3)), 4),
+            (np.zeros((5, 9), np.int64), 4),
+            (np.zeros((5, 3), np.int64), 0),
+            (np.full((5, 3), 1 << 29), 4),
+        ):
+            with self.assertRaises(ValueError):
+                rp.nearest_earlier(lead, count)
+
     def test_malformed_inputs_are_refused(self):
         starts, indices = rp.earlier_neighbours(self.faces, self.n)
         values = np.zeros((self.n, 1), np.int64)
@@ -119,6 +140,59 @@ class NeighbourCodedBases(unittest.TestCase):
             integer_basis.decode_model(near, self.x.shape, 'basis16', 64 << 20)
         # The earlier model decodes with or without a graph.
         integer_basis.decode_model(plain, self.x.shape, 'basis16', 64 << 20, self.graph)
+
+    def test_points_in_any_row_order_are_predicted_from_rows_the_decoder_finds(self):
+        rng = np.random.default_rng(5)
+        scattered = np.ascontiguousarray(self.x[rng.permutation(len(self.x))])
+        plain = integer_basis.fit_model(scattered, 'basis16', EPSILON)
+        near = integer_basis.fit_model(scattered, 'basis16', EPSILON, nearest=True)
+        self.assertLess(len(near), len(plain))
+        self.assertEqual(
+            container.packet_info(near)['metadata']['weight_storage'],
+            integer_basis.WEIGHT_STORAGES['nearest'],
+        )
+        # No graph is passed to the decoder: it rebuilds the one the encoder used.
+        a, step = integer_basis.decode_model(plain, scattered.shape, 'basis16', 64 << 20)
+        b, same = integer_basis.decode_model(near, scattered.shape, 'basis16', 64 << 20)
+        self.assertEqual(step, same)
+        for name in a:
+            self.assertEqual(a[name].dtype, b[name].dtype)
+            self.assertTrue(np.array_equal(a[name], b[name]), name)
+        # With the triangles as well, the smallest of the three storages is kept.
+        both = integer_basis.fit_model(
+            self.x, 'basis16', EPSILON, neighbours=self.graph, nearest=True
+        )
+        self.assertLessEqual(
+            len(both),
+            min(
+                len(integer_basis.fit_model(self.x, 'basis16', EPSILON, nearest=True)),
+                len(integer_basis.fit_model(self.x, 'basis16', EPSILON, neighbours=self.graph)),
+            ),
+        )
+
+    def test_a_point_archive_uses_the_predictor_and_needs_no_stored_order(self):
+        from trajectory_agent.archive import decode_archive
+        from trajectory_codec import sparse_archive
+
+        rng = np.random.default_rng(6)
+        scattered = np.ascontiguousarray(self.x[rng.permutation(len(self.x))])
+        times = np.arange(scattered.shape[1], dtype=np.float64)
+        sizes = {}
+        for order in sparse_archive.ORDERS:
+            blob, metrics = sparse_archive.encode_candidate(
+                scattered, times, None, EPSILON, base='basis16', order=order
+            )
+            sizes[order] = len(blob)
+            record = decode_archive(blob)
+            error = np.hypot.reduce(record.positions.astype(np.float64) - scattered, axis=2)
+            self.assertLessEqual(float(error.max()), EPSILON)
+        model = container.unpack(blob, max_bytes=len(blob))[0]['g0000_model'].tobytes()
+        self.assertIn(
+            container.packet_info(model)['metadata']['weight_storage'],
+            (integer_basis.WEIGHT_STORAGES['nearest'], integer_basis.WEIGHT_STORAGES['rows']),
+        )
+        # Scattered rows no longer need a stored Morton order to be coded well.
+        self.assertLess(sizes['given'], sizes['morton'])
 
     def test_rows_that_neighbours_do_not_predict_keep_the_earlier_bytes(self):
         rng = np.random.default_rng(3)

@@ -12,9 +12,11 @@ Per group of rows that are visible over the same interval:
    group, serialized and decoded. Its coefficients may be stored coarsely,
    because what a coarser base misses is corrected in step 3: the encoder
    serializes the one fit at several coefficient steps and keeps the step
-   whose model and corrections are smallest together. On a mesh the
-   coefficients of a vertex are also predicted from its neighbours along the
-   triangles (``row_prediction``), and each model keeps the smaller storage;
+   whose model and corrections are smallest together. The coefficients of a
+   row may be predicted from earlier rows (``row_prediction``): the nearest
+   ones in the leading coefficients, which the decoder finds itself, or on a
+   mesh the neighbours along the triangles. Each model keeps the smallest
+   storage;
 3. for each sample, a small integer vector ``k``: the decoder forms
    ``float32(base + k * step)``. ``k`` is zero wherever that already lies
    within ``epsilon`` of the source. Elsewhere the worst coordinate is corrected
@@ -359,6 +361,9 @@ def encode_candidate(
             part = np.ascontiguousarray(part[permutation])
         room = work - X.nbytes * 2
         options = dict(max_work_bytes=room)
+        if base not in integer_rig.PROFILES:
+            # The linear base may predict coefficients from rows the decoder finds itself.
+            options['nearest'] = True
         near = None
         if faces is not None and base not in integer_rig.PROFILES:
             # A mesh is one group of all its vertices: its triangles say which
@@ -376,7 +381,7 @@ def encode_candidate(
         # correction. Measure each coefficient step from one fit, from fine to
         # coarse, and stop when a coarser step no longer pays.
         best = None
-        for model in codec.fit_models(part, base, epsilon, COEFFICIENT_FACTORS, **options):
+        for model in codec.iter_models(part, base, epsilon, COEFFICIENT_FACTORS, **options):
             if len(model) > MAX_MODEL_BYTES:
                 raise MemoryError('Base model exceeds its packet cap')
             # Corrections are formed against the base as the decoder will decode it.

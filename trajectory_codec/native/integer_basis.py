@@ -11,11 +11,12 @@ components). Both factors are stored as integers:
 
 Curves are stored as differences along time and coefficients curve by curve,
 both as zigzag bit planes (the layout helper of temporal_layout) under zstd.
-A caller that knows which rows are neighbours (``row_prediction``, from the
-triangles of a mesh) may pass them: the coefficients are then also serialized
-as what is left after predicting each row from its earlier neighbours, and
-the smaller of the two models is returned. The integers are the same either
-way.
+The coefficients can also be serialized as what is left after predicting
+each row from earlier rows (``row_prediction``): from the neighbours a caller
+passes (the triangles of a mesh), or, with ``nearest``, from the earlier rows
+nearest to it in the first ``LEADING`` columns, which are stored as they are
+and are close to the rows' positions. The smallest model is returned; the
+integers are the same in every storage.
 
 The decoder forms the product in 64-bit integers, where it is exact, and then
 applies one multiplication and one addition per sample in IEEE double
@@ -43,7 +44,11 @@ COEFFICIENT_STEP = 1.0
 WEIGHT_STORAGES = {
     'rows': 'curve-major-zigzag-bitplanes',
     'neighbours': 'earlier-neighbour-mean-residual-curve-major-zigzag-bitplanes',
+    'nearest': 'four-nearest-earlier-rows-in-three-leading-columns-mean-residual-curve-major-zigzag-bitplanes',
 }
+# Columns stored as they are, in which the nearest earlier rows are found.
+LEADING = 3
+NEAREST = 4
 _shape = ReferenceRuntime(ReferencePolicy('Integer basis model')).shape
 
 
@@ -90,26 +95,38 @@ def _descriptors(shape, rank):
     return result
 
 
-def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, neighbours=None):
+def fit_model(X, profile, epsilon, **options):
     """Return the serialized model for a finite float32 ``X[n, t, 3]``."""
-    return fit_models(
-        X,
-        profile,
-        epsilon,
-        (COEFFICIENT_STEP,),
-        max_work_bytes=max_work_bytes,
-        neighbours=neighbours,
-    )[0]
+    return fit_models(X, profile, epsilon, (COEFFICIENT_STEP,), **options)[0]
 
 
-def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighbours=None):
+def fit_models(X, profile, epsilon, factors, **options):
+    """``iter_models`` as a list."""
+    return list(iter_models(X, profile, epsilon, factors, **options))
+
+
+def _nearest(weights):
+    """Leading columns as they are, the others against their nearest earlier rows."""
+    import numpy as np
+    from trajectory_codec import row_prediction
+
+    graph = row_prediction.nearest_earlier(weights[:, :LEADING], NEAREST)
+    return graph, np.concatenate(
+        [weights[:, :LEADING], row_prediction.residuals(weights[:, LEADING:], graph)], axis=1
+    )
+
+
+def iter_models(
+    X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighbours=None, nearest=False
+):
     """One decomposition, serialized once per coefficient step ``factor * epsilon``.
 
     A coarser step stores fewer bits per coefficient and leaves more for the
-    correction that follows; the caller measures which is smaller. Curves and
-    their precision are the same in every model. ``neighbours`` is a
-    ``row_prediction`` graph of the rows; with it each model is the smaller of
-    its two coefficient storages, and decoding needs the same graph.
+    correction that follows; the caller measures which is smaller and need not
+    ask for every step. Curves and their precision are the same in every
+    model. ``neighbours`` is a ``row_prediction`` graph of the rows (decoding
+    then needs the same graph) and ``nearest`` allows the graph the decoder
+    builds itself; each model is the smallest of the storages allowed.
     """
     import numpy as np
     from threadpoolctl import threadpool_limits
@@ -159,7 +176,6 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighb
     stored = _bitplanes(
         np.diff(curves.reshape(rank, t, 3), axis=1, prepend=0).astype('<i4').reshape(-1, 1)
     )
-    models = []
     for step in steps:
         weights = np.rint(coefficients / step)
         if not np.all(np.isfinite(weights)) or np.abs(weights).max(initial=0) > MAX_WEIGHT:
@@ -167,6 +183,8 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighb
         forms = {'rows': weights}
         if neighbours is not None:
             forms['neighbours'] = row_prediction.residuals(weights.astype(np.int64), neighbours)
+        if nearest and rank > LEADING:
+            forms['nearest'] = _nearest(weights.astype(np.int64))[1]
         model = None
         for storage, values in forms.items():
             by_curve = np.ascontiguousarray(values.T, dtype='<i4')
@@ -185,8 +203,7 @@ def fit_models(X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighb
                 model = packed
         if len(model) > MAX_MODEL_BYTES:
             raise MemoryError('Integer basis model exceeds its packet cap')
-        models.append(model)
-    return models
+        yield model
 
 
 def decode_model(blob, shape, profile, budget, neighbours=None):
@@ -230,6 +247,13 @@ def decode_model(blob, shape, profile, budget, neighbours=None):
     weights = _unbitplanes(arrays['weights'], (rank * n, 1), word).reshape(rank, n).T
     if storage == 'neighbours':
         weights = row_prediction.restore(np.ascontiguousarray(weights), neighbours)
+    elif storage == 'nearest':
+        if rank <= LEADING:
+            raise ValueError('Integer basis settings differ from the frozen profile')
+        lead = np.ascontiguousarray(weights[:, :LEADING])
+        graph = row_prediction.nearest_earlier(lead, NEAREST)
+        rest = row_prediction.restore(np.ascontiguousarray(weights[:, LEADING:]), graph)
+        weights = np.concatenate([lead.astype(np.int64), rest], axis=1)
     curves = np.cumsum(stored.astype(np.int64), axis=1)
     if (
         not np.all(np.isfinite(arrays['centre']))

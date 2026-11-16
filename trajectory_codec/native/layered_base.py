@@ -44,31 +44,36 @@ def rig_of(profile):
     return _LAYERED[profile][0]
 
 
-def fit_model(X, profile, epsilon, *, max_work_bytes=256 << 20, rig_model=None, neighbours=None):
+def fit_model(X, profile, epsilon, **options):
     """Return the serialized model for a finite float32 ``X[n, t, 3]``.
 
     ``rig_model`` is the serialized rig of ``rig_of(profile)`` already fitted to
     this field at this tolerance; it is used in place of a second fit.
     """
-    return fit_models(
-        X,
-        profile,
-        epsilon,
-        (integer_basis.COEFFICIENT_STEP,),
-        max_work_bytes=max_work_bytes,
-        rig_model=rig_model,
-        neighbours=neighbours,
-    )[0]
+    return fit_models(X, profile, epsilon, (integer_basis.COEFFICIENT_STEP,), **options)[0]
 
 
-def fit_models(
-    X, profile, epsilon, factors, *, max_work_bytes=256 << 20, rig_model=None, neighbours=None
+def fit_models(X, profile, epsilon, factors, **options):
+    """``iter_models`` as a list."""
+    return list(iter_models(X, profile, epsilon, factors, **options))
+
+
+def iter_models(
+    X,
+    profile,
+    epsilon,
+    factors,
+    *,
+    max_work_bytes=256 << 20,
+    rig_model=None,
+    neighbours=None,
+    nearest=False,
 ):
     """As ``fit_model``, once per coefficient step of the linear base.
 
     The rig is fitted once and has no such step: a rig alone gives one model.
-    ``neighbours`` (a ``row_prediction`` graph) is for the linear base's
-    coefficients; the rig is stored the same with or without it.
+    ``neighbours`` and ``nearest`` (see ``integer_basis``) are for the linear
+    base's coefficients; the rig is stored the same with or without them.
     """
     import numpy as np
     from trajectory_codec import container
@@ -76,9 +81,12 @@ def fit_models(
     if rig_model is not None and not isinstance(rig_model, bytes):
         raise ValueError('A supplied rig must be its serialized bytes')
     if profile in integer_rig.PROFILES:
-        if rig_model is not None:
-            return [rig_model]
-        return [integer_rig.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)]
+        yield (
+            rig_model
+            if rig_model is not None
+            else integer_rig.fit_model(X, profile, epsilon, max_work_bytes=max_work_bytes)
+        )
+        return
     if profile not in _LAYERED:
         raise ValueError('Unknown layered-base profile')
     rig, basis = _LAYERED[profile]
@@ -98,14 +106,14 @@ def fit_models(
     for at in range(0, len(X), 128):
         remainder[at : at + 128] = X[at : at + 128].astype(np.float64) - base[at : at + 128]
     del base
-    models = []
-    for second in integer_basis.fit_models(
+    for second in integer_basis.iter_models(
         remainder,
         basis,
         epsilon,
         factors,
         max_work_bytes=left + X.nbytes * 2,
         neighbours=neighbours,
+        nearest=nearest,
     ):
         model = container.pack(
             dict(rig=np.frombuffer(first, np.uint8), basis=np.frombuffer(second, np.uint8)),
@@ -114,8 +122,7 @@ def fit_models(
         )
         if len(model) > MAX_MODEL_BYTES:
             raise MemoryError('Layered base model exceeds its packet cap')
-        models.append(model)
-    return models
+        yield model
 
 
 def decode_model(blob, shape, profile, budget, neighbours=None):

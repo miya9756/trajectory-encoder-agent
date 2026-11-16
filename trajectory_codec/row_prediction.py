@@ -8,6 +8,9 @@ with nothing to store:
 
 - ``earlier_neighbours`` lists, for every stored row, the rows that share a
   triangle edge with it and come before it in the stored order;
+- ``nearest_earlier`` does the same without triangles: the few earlier rows
+  nearest to a row in the columns the decoder already has (the leading
+  coefficients of a point field are close to its positions);
 - ``residuals`` subtracts from every row the rounded mean of those rows
   (nothing where a row has none);
 - ``restore`` adds it back row by row, each prediction formed from rows that
@@ -58,6 +61,46 @@ def earlier_neighbours(faces, rows, order=None):
     pairs = np.unique(later[keep] * rows + earlier[keep])
     starts = np.searchsorted(pairs // rows, np.arange(rows + 1)).astype(np.int64)
     return starts, np.ascontiguousarray(pairs % rows)
+
+
+def nearest_earlier(lead, count):
+    """``(starts, indices)``: for each row, the ``count`` earlier rows nearest in ``lead``.
+
+    ``lead`` is an integer ``(rows, columns)`` array that is known for every row
+    before the predicted columns are read. Distances are exact 64-bit sums of
+    squares and equal distances go to the earlier row, so encoder and decoder
+    build the same graph on every machine. Row ``i`` has ``min(i, count)``
+    neighbours, ascending.
+    """
+    import numpy as np
+
+    if type(count) is not int or not 1 <= count <= 16:
+        raise ValueError('Row prediction needs 1 to 16 nearest rows')
+    wide = _values(lead)
+    rows, columns = wide.shape
+    if not 1 <= columns <= 8 or np.abs(wide).max(initial=0) > 1 << 28:
+        raise ValueError('Leading columns exceed the exact distance range')
+    starts = np.minimum(np.arange(rows + 1), count)
+    starts = np.concatenate([[0], np.cumsum(starts[:-1])]).astype(np.int64)
+    indices = np.empty(int(starts[-1]), np.int64)
+    far = np.iinfo(np.int64).max
+    for first in range(0, rows, 256):
+        stop = min(first + 256, rows)
+        gap = wide[first:stop, None, :] - wide[None, :stop, :]
+        distance = np.einsum('ijk,ijk->ij', gap, gap)
+        # A row may only use the rows before it.
+        distance[np.arange(stop)[None, :] >= np.arange(first, stop)[:, None]] = far
+        for row in range(max(first, 1), stop):
+            earlier = distance[row - first, :row]
+            if row <= count:
+                near = np.arange(row)
+            else:
+                limit = np.partition(earlier, count - 1)[count - 1]
+                inside = np.flatnonzero(earlier < limit)
+                ties = np.flatnonzero(earlier == limit)[: count - len(inside)]
+                near = np.sort(np.concatenate([inside, ties]))
+            indices[starts[row] : starts[row + 1]] = near
+    return starts, indices
 
 
 def _graph(graph, rows):
