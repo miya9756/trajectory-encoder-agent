@@ -1,6 +1,5 @@
 # One formatter for all Python in the repository. Scripts kept under docs/ are
-# recorded evidence and stay as written. Kept outside pyproject.toml, whose hash
-# the cookbook build manifest pins.
+# recorded evidence and stay as written.
 line-length = 100
 extend-exclude = ["docs"]
 

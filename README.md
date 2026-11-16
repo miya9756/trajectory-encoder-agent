@@ -2,9 +2,9 @@
 
 **A bounded compressor for dense trajectories and meshes.** Give it positions `X[tracks, frames, xyz]` and a maximum error `epsilon`. It tries a fixed list of candidate encoders, freshly decodes each result, checks every original observation against `epsilon`, and keeps the smallest complete archive that passes. Decoding needs only the archive.
 
-Ordinary encoders are deterministic CPU software. No hosted model or API key is used. Optional author codecs and the PLAS + HEVC video route need their own pinned binaries, and PLAS sorting needs CUDA.
+The default candidates are deterministic CPU code in this repository and need no installed program, no hosted model and no API key. Published encoders (MDZ, HRTC, SPERR, PFPL, Mix-Piece) and a PLAS + HEVC video route stay available as optional candidates with their own pinned binaries.
 
-[Cookbook: HTML](docs/cookbook/report.html) · [PDF](docs/cookbook/report.pdf) · [Source](docs/cookbook/report.md) · [Architecture map](ARCHITECTURE.md) · [Evidence index](docs/evidence.md)
+**[The paper (PDF)](paper/trajectory-encoder-agent.pdf)** is the one document for readers: method, formats, every measurement and how each part was found and tested, main text and supplement in one file. · [Architecture map](ARCHITECTURE.md) · [Evidence index](docs/evidence.md)
 
 ## Quick start
 
@@ -42,7 +42,8 @@ trajectory decode example.trc -o restored.npy
 
 Inputs are C-order `.npy` arrays. `--times` and `--valid` are optional; births, retirement and visibility gaps are supported. `epsilon` bounds the Euclidean error of every observed position at its original time. Output paths must be new: a run never overwrites earlier evidence.
 
-## The command line
+<a id="usage"></a>
+## Usage
 
 | Command | What it does |
 | --- | --- |
@@ -55,25 +56,104 @@ Inputs are C-order `.npy` arrays. `--times` and `--valid` are optional; births, 
 | `trajectory frame FILE` | read one frame of a mesh sequence |
 | `trajectory player` | local viewer (serve, export) |
 
-`compress` works on four kinds of input, called scopes:
+`compress` works on four kinds of input, called scopes. `--scope` sets one explicitly; otherwise the inputs decide.
 
-| Scope | Input | Chosen when |
-| --- | --- | --- |
-| `trajectory` | a streamed point field | no other flag applies |
-| `observed-field` | points with identities, labels, births or retirement; can compare author codecs | `--track-ids`, `--organ-labels`, `--decoder`, `--candidate`, `--objective` or `--plas-python` is given |
-| `mesh` | a fully visible fixed-topology mesh | `--triangles` is given |
-| `mesh-sequence` | a long mesh sequence in indexed temporal blocks | `--block-frames` or `--codec` is given |
-
-`--scope` sets the scope explicitly. `decode` and `inspect` read the file's leading bytes to pick the format. Each workflow keeps its own options; `trajectory compress --scope mesh --help` shows them.
+| Scope | Input | Chosen when | Default candidates |
+| --- | --- | --- | --- |
+| `trajectory` | a streamed point field | no other flag applies | `balanced`: native encoders, chosen on a pilot |
+| `observed-field` | points with identities, labels, births or retirement | `--track-ids`, `--organ-labels`, `--decoder`, `--candidate`, `--objective` or `--plas-python` is given | `sparse`: seven rows, no installed program |
+| `mesh` | a fully visible fixed-topology mesh | `--triangles` is given | `sparse`: six staged pipelines, no installed program |
+| `mesh-sequence` | a long mesh sequence in indexed temporal blocks | `--block-frames` or `--codec` is given | one named codec per run |
 
 To see what can run on your data before loading anything numerical:
 
 ```bash
-trajectory capabilities --scope trajectory
-trajectory capabilities --describe trajectory/balanced
+trajectory capabilities --scope observed-field
+trajectory capabilities --describe mesh-staged/portfolio
 ```
 
-The cookbook has a recipe for each task: [choose a workflow](docs/cookbook/report.html#recipes) · [decode](docs/cookbook/report.html#archive-decoding) · [mesh sequences](docs/cookbook/report.html#mesh-sequences) · [playback](docs/cookbook/report.html#playback) · [add a codec](docs/cookbook/report.html#extension).
+Each workflow keeps its own options; `trajectory compress --scope mesh --help` shows them. Every run takes explicit limits (`--memory-mib`, `--work-mib`, `--cpu-seconds`, `--wall-seconds`), and a limit is never raised to rescue a candidate.
+
+<a id="point-fields"></a>
+### Point fields
+
+The quick start above is this workflow. It streams: a selection runs on a pilot of tracks, the field is then encoded in batches with the chosen method, and every batch is decoded and audited as it is written. The profiles `quick`, `balanced` and `thorough` are three finite lists of native encoders, not levels of optimality. `trajectory select` runs the pilot alone.
+
+<a id="observed-fields"></a>
+### Observed fields
+
+Points that keep an identity, with births, retirement or gaps. Every candidate is measured on the complete field, so the winner is exact for the list.
+
+```bash
+trajectory compress tracks.npy --times times.npy --valid visible.npy \
+  --track-ids ids.npy --epsilon 0.5 --output-dir observed.run
+
+trajectory decode observed.run/archive.trc --output-dir decoded-observed
+```
+
+The default profile, `sparse`, has seven rows: differences in time, polynomial pieces, and an integer linear base with sparse corrections at three ranks and two row orders. `with-sparse` puts the author encoders beside them and needs their binaries (`--decoder mdz=/abs/path/mdz_transport --decoder hrtc=/abs/path/hrtc_binary_io`, repeated when decoding); `with-video` and `with-video-cuda` add the PLAS + HEVC route.
+
+A field above the selector's limits (about a million point-frames) is cut into tiles of spatial neighbours, each a complete selection:
+
+```python
+from trajectory_agent.tiled_field import select_tiled_field, decode_tiled_field
+
+blob, plan = select_tiled_field(X, times, valid, epsilon)   # the default profile
+field = decode_tiled_field(blob)
+```
+
+<a id="meshes"></a>
+### Meshes
+
+Float32 positions `(vertices, frames, 3)`, integer triangles `(faces, 3)` and an optional clock. Every vertex exists at every frame and the topology is fixed.
+
+```bash
+python scripts/make_mesh_example.py --output-dir mesh-example
+
+trajectory compress mesh-example/X.npy \
+  --triangles mesh-example/triangles.npy --times mesh-example/times.npy \
+  --epsilon 0.002 -o mesh-example.trc --output-dir mesh-example.run
+```
+
+The default measures the six `sparse` pipelines: a linear base at rank 16, 32 or 64, a fitted rig of 64 bones, and rigs of 32 and 64 bones under the linear base, each closed by sparse corrections. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--profile balanced` measures the older native mesh codecs instead and accepts float64.
+
+From Python, and for a mesh above 8,192 vertices (its vertices are tiled, its triangle list is stored once):
+
+```python
+from trajectory_agent.staged_mesh import select_staged_mesh
+from trajectory_agent.tiled_mesh import select_tiled_mesh, decode_tiled_mesh
+
+blob, plan = select_staged_mesh(X, times, triangles, epsilon)
+blob, plan = select_tiled_mesh(X, times, triangles, epsilon)
+```
+
+<a id="long-mesh-sequences"></a>
+### Long mesh sequences
+
+A long sequence is cut into blocks of frames, each a small mesh problem, with an index for seeking:
+
+```bash
+trajectory compress X.npy --triangles triangles.npy --times times.npy \
+  --epsilon 0.005 --codec temporal --block-frames 64 -o sequence.mseq
+
+trajectory inspect sequence.mseq
+trajectory frame sequence.mseq --index 120 -o frame.npy
+trajectory decode sequence.mseq -o restored-sequence.npy
+```
+
+`--codec` is `temporal`, `delta`, `mesh-graph` or `mesh-balanced`, or an author codec (`mdz`, `mdz-joint`, `mdz-selector`, `pfpl`) with `--binary`. `frame --time 12.35` interpolates between decoded frames; the error bound holds at the original sample times only.
+
+### Decoding and playback
+
+`trajectory decode` reads the format name from the file and looks it up in a fixed registry. An archive written by an author encoder needs that encoder's binary named again (`--decoder NAME=PATH`); archives of the default profiles need nothing. With `--output-dir` it writes `X.npy`, `times.npy` and `metadata.json`, plus visibility, identities, labels or triangles when the archive holds them.
+
+```python
+from trajectory_agent.archive import decode_archive
+
+record = decode_archive(open('example.trc', 'rb').read())
+```
+
+`trajectory player serve --archive-dir DIR` starts a local viewer, and `trajectory player export field.trc -o preview.tview` writes a bounded preview for it.
 
 ## How it works
 
@@ -87,12 +167,18 @@ Every scope goes through the same five parts:
 | One search loop | [`trajectory_agent/candidate_search.py`](trajectory_agent/candidate_search.py) | measures the candidates in order and keeps the smallest passing result |
 | One decoder registry | [`trajectory_common/archive_registry.py`](trajectory_common/archive_registry.py) | maps an archive's format name to one product decoder |
 
-The codecs themselves live in `trajectory_codec`, grouped as `native`, `mesh`, `author` and `video`. `benchmarks` holds the single rate-distortion driver that produced the results below.
+A candidate is usually a path through a few stages, and the catalogue holds a row for every defined combination:
 
-![Encoding, selection, archive and source-free decoding.](docs/benchmarks/unified-current/assets/architecture-overview.png)
+| Stage | Values |
+| --- | --- |
+| order of the points | as given, or along a Morton curve |
+| stack of bases | none; a lattice; an integer linear base of rank 16, 32 or 64; a fitted integer rig of 16 to 128 bones; a rig under the linear base |
+| coder for what the bases leave | MDZ (every sample, quantized), or sparse corrections (only the samples a base leaves outside `epsilon`) |
+| side information | triangles, identities and tile placement in compact exact packets |
 
-[ARCHITECTURE.md](ARCHITECTURE.md) maps every module and says where to make a change.
+A base promises nothing; the last stage bounds the error, and the audit checks the sum. The search space grows by adding a value to a stage, which then meets every value of the others. [ARCHITECTURE.md](ARCHITECTURE.md) maps every module and says where to make a change.
 
+<a id="what-is-guaranteed"></a>
 ## What is guaranteed
 
 - Every candidate is decoded from its serialized bytes and every original observed position is checked against `epsilon` before it can win.
@@ -102,36 +188,84 @@ The codecs themselves live in `trajectory_codec`, grouped as `native`, `mesh`, `
 - Each run has explicit limits on CPU, threads, memory, workspace and wall time. A limit is never raised to rescue a candidate.
 - Archive bytes never choose a module or an executable. Decoders come from the fixed registry and from binaries the caller names.
 
-Decoding without the source validates the archive's structure and identity. Only the encoder-side audit against the original data certifies the error bound.
+Decoding without the source validates the archive's structure and identity. Only the encoder-side audit against the original data certifies the error bound. The bound covers positions at the original sample times; it says nothing about normals, velocities or motion between samples.
 
 ## Results
 
-Thirteen complete fields: one GrowFields bake, six cloth fields and six DeformingThings4D fields. The study runs **1,021 full-field cases** and produces **201 dataset/setting points**. The refactored code reproduces all 201 points exactly.
+All numbers are complete archives that passed the audit on every observation. Rates are bits per observed position; raw float32 positions cost 96. The tolerance is `0.0005 ×` the diagonal of the first frame's bounding box, 0.05% of the object size (0.5 source units for GrowFields).
 
-| Dataset | Method | Complete MB | RMS (%D0) | Verified E (s) | Cold D (s) |
-| --- | --- | ---: | ---: | ---: | ---: |
-| GrowFields | **★ Current selector** | 0.139 | 0.2626 | 10.27 | 0.414 |
-| GrowFields | PLAS + HEVC byte planes · v4 | 0.239 | 0.2824 | 4.77 | 0.362 |
-| Cloth | **★ Current selector** | 3.351 | 0.0285 | 25.66 | 1.613 |
-| Cloth | PLAS + HEVC byte planes · v4 | 4.758 | 0.0286 | 42.28 | 3.440 |
-| DeformingThings4D | **★ Current selector** | 2.360 | 0.0281 | 19.94 | 0.739 |
-| DeformingThings4D | PLAS + HEVC byte planes · v4 | 4.176 | 0.0277 | 35.53 | 2.805 |
+**The study: thirteen fields the system was developed on.**
 
-These rows are the middle error ceiling: 0.5 source units for GrowFields and 0.0005 × the initial-frame diagonal for each mesh field. MB is decimal and includes all side information. E covers selection, encoding and the fresh audit; D is source-free decoding. Times are from the published run.
+| Dataset | Default selector, MB | bits | Earlier selector, MB | Best published encoder alone, MB | Encode, s | Decode, s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| GrowFields (1 point field with births) | **0.039** | **1.32** | 0.080 | 0.141 (HRTC) | 5.5 | 0.09 |
+| Cloth (6 meshes) | **2.705** | **4.11** | 3.285 | 4.403 (MDZ) | 326 | 1.55 |
+| DeformingThings4D (6 meshes) | **0.591** | **1.87** | 0.918 | 2.539 (MDZ) | 132 | 1.01 |
 
-![Rate versus actual RMS for GrowFields, cloth and DeformingThings4D.](docs/benchmarks/unified-current/assets/rd-unified-overview.png)
+`Default selector` is what `trajectory compress` runs when no profile is named. `Earlier selector` is the list before the sparse coder: the same bases followed by MDZ, plus HRTC for points. Encode time covers every candidate, a fresh decode and the audit, summed over the fields of a dataset on one CPU core.
 
-★ marks the selector. Lines join measured settings only. Eight-bit PLAS + HEVC reaches low rates on average error but has large error tails; the [current study](docs/benchmarks/unified-current/index.html) shows the worst-error view, every point, the timing boundaries and provenance.
+![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 
-## Scope and limits
+**Data the additions were not developed on.**
 
-- This is a practical encoding and selection system built from established methods, which keep their references. It does not claim a new compression principle.
-- On the tested fields, the choice of representation and encoder matters more than more elaborate knot allocation.
-- The fields above were used during development, so they are not held-out data.
-- Validation covers trajectories and meshes. The longer-term aim is a component for dynamic Gaussian compression (positions, persistent identities, births and retirement); a complete Gaussian codec and rendered-quality evaluation are future work.
+| Source | First selectors | Bases under MDZ | Default now |
+| --- | ---: | ---: | ---: |
+| 16 new animated characters (DeformingThings4D) | 8.49 | 3.43 | 2.27 |
+| 5 captured Gaussian scenes (Dynamic 3D Gaussians, 393,883 foreground centres) | 4.69 | 3.64 | 2.31 |
+| 5 classic mesh animations (Sumner and Popović), cut into vertex ranges | 8.81 | 5.40 | 3.60 |
+| the same five meshes sent whole through the tiled selector | – | – | 2.81 |
+| 4 fluid trajectories (Water-3D) | 7.27 | 7.27 | 7.26 |
+
+The first two columns were run once on data that was new at the time, under plans written beforehand. The last column was run under the same rule, but after those sources had been used to test the earlier lists, so it is weaker evidence; the paper says which fields the sparse coder was designed on.
+
+## Conclusions
+
+- **No single candidate wins, but one comes close on meshes.** Over the 169 selections of the study, seven different paths are chosen, none in a majority, and we know no rule that predicts the winner. With the earlier list the choice was worth a factor of up to 2.9 between datasets. With the present list one path alone (`basis64+sparse`, a rank-64 linear base with sparse corrections) is within 0.4% of the selection on cloth and 3 to 5% on characters at strict tolerances, at an eighth of the encoding time. The choice still decides the rank at coarse tolerances, the rig for some characters, and whether a point field wants a base at all (fluids at strict tolerances do not).
+- **What is on the list matters more than refining one member.** Optimal breakpoints, shared breakpoints, lossy video, a per-tile choice of motion model and two learned components each moved a result by a few percent or made it worse. Three added stage values (the linear base, the fitted rig, sparse corrections) each cut archives by a sixth to a half where they fit.
+- **A hard bound rewards storing nothing.** Under a bound on the worst point, a sample the base already places within `epsilon` needs no bits. On animated characters at the middle tolerance that is 99% of the samples.
+- **The default no longer needs anyone else's binary.** The self-contained lists produce 48%, 82% and 64% of the earlier selector's bytes on the three datasets, and decode on any machine to the same bits.
+- **Where it does not help is recorded.** Fluids at strict tolerances gain nothing from any base (7.3 bits). At the tightest tolerance (`0.0001 ×` diagonal) on cloth and on Gaussian scenes most samples need a correction, and a list that keeps the MDZ rows (`with-sparse`) is 1 to 5% smaller. Lossy video fails the bound on the worst point by an order of magnitude.
+- **Selection costs time.** The default selectors took 2.2 times as long as the earlier ones on the study (about 54 s for a garment of 3,600 vertices and 240 frames, on one core). This is an encode-once tool.
+
+## What is next
+
+1. **The rest of a dynamic Gaussian scene.** Positions with births and retirement are one attribute. Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality come next; this is the route by which the tool becomes a module of a dynamic Gaussian system.
+2. **Contract questions that are worth bytes.** If the consumer does not need the triangle list in its original order, 16 to 22 bits per triangle become about 2 to 4. If the rows of a Gaussian field may be reordered, the stored row placement (7 to 8% of a tile) disappears. Both are decisions for the caller, not the codec.
+3. **Selection time.** The sparse rows are Python and NumPy; the rig fits and the search over coefficient steps dominate, and a tile is allowed 120 s of which the slowest measured tile used 78. Two things follow from the measurements: a fast profile holding the one path that is nearly always close (`basis64+sparse`, an eighth of the time), and a compiled inner loop or fits shared between rows for the full list.
+4. **Models shared across tiles.** A large field stores one base per tile. A rig or a basis shared by the whole field is the obvious next stage value.
+5. **Fluids at strict tolerances.** Nothing on the list is good at them. A candidate built on neighbourhood prediction is the missing row.
+6. **Stronger evidence.** A test of the sparse coder on data that is new when it runs, held-out cloth, and a comparison with published animated-mesh rates in the error measure of that literature.
+7. **A supplied rig.** When the data comes with a skeleton, use it instead of fitting one.
+
+<a id="reproducing-the-study"></a>
+## Reproducing the study
+
+The study is one driver. A case is one field, one series and one setting, run as a verified encode in its own bounded process and a cold decode in a second one.
+
+```bash
+python -m benchmarks.rd_study preflight --fields fields.json --output study.run
+python -m benchmarks.rd_study run --fields fields.json --output study.run --series selector
+```
+
+`fields.json` lists the input arrays with their hashes; `--series` is a comma-separated subset (`selector`, `sparse-basis`, `sparse-rig`, `mdz`, `hrtc`, ...), and series that wrap an author encoder take `--binary NAME=PATH`. The driver snapshots and hashes the source tree before the first case and stops if it changes. A rerun must reproduce sizes and errors exactly.
+
+The paper's figures and tables are generated from hash-pinned point files, with no number typed by hand:
+
+```bash
+python -m pip install -e '.[reports]'
+make -C paper
+```
+
+That runs `paper/make_assets.py`, builds the main text and the supplement, and joins them into `paper/trajectory-encoder-agent.pdf`. The recorded runs behind every earlier result are under `docs/`, indexed by [docs/evidence.md](docs/evidence.md).
+
+Tests, each module in its own bounded process:
+
+```bash
+python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
+```
 
 ## More
 
 - [AGENTS.md](AGENTS.md): rules for changing the code, and the test commands.
 - [Selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md): for an external coding agent driving a selection.
-- [Source provenance](SOURCE_PROVENANCE.json) and the cookbook's [references](docs/cookbook/report.html#references): attribution, dependency requirements and the optional CUDA and video recipes.
+- [Source provenance](SOURCE_PROVENANCE.json): extraction history and attribution. The published encoders keep their references; see the paper's bibliography.

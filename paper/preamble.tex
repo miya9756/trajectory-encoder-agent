@@ -14,6 +14,8 @@
 
 \newcommand{\code}[1]{{\upshape\texttt{\small #1}}}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+% Long file names in monospace cannot be hyphenated; let the lines around them stretch.
+\emergencystretch=3em
 % \input inside a tabular must be expandable for \bottomrule to follow it.
 \makeatletter
 \newcommand{\tableinput}[1]{\@@input #1 }

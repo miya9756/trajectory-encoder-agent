@@ -1,0 +1,17 @@
+{
+ "schema": 1,
+ "status": "written before any job of this run started",
+ "code_commit": "11dd72d8feff8c53f1c8a21d29a9efe749c6fed2",
+ "scripts": {
+  "heldout.py": "bd59de5870570dc39eb3c43dab92d417a6d4b43765fce878c57021fba72ce8ba",
+  "tiled_mesh_run.py": "80ac15d02a9059956ead9ed222581eedbe7f505ba659da460edf8ca414dcbc15",
+  "run_tiled2.py": "1fc017d9c6f08a1c23829de2861229d1ba42ed4af51ee5beb161cec49d63bcec"
+ },
+ "purpose": "Points part of final2/ again, on a speed-only commit (restore in waves, cache-sized neighbour blocks, vectorized visibility groups). Budgets unchanged.",
+ "points": "five Dynamic 3D Gaussians scenes and four Water-3D test trajectories, tiled selector, profile with-sparse, compact identity; ratios 1e-4, 5e-4, 1e-3, 1e-2. Compared with val2 and the recorded with-bases runs. The self-contained profile sparse is read from the per-tile candidate sizes.",
+ "development": "Design fields, reported separately where they occur: held-out character ironman_BboyPoseToIdle (triangle predictor, at 5e-4); tennis tile 3 (decoder-built predictor and identity redundancy; tennis is not among the five scenes); row-placement packet sizes on tennis, basketball and boxes (no selection); camel-collapse tile 0 at 5e-4 (timing of the tile profile).",
+ "cores": "efficiency cores 16-31, one job per core",
+ "rule": "every cell reported; a failure or timeout is a failed cell and is not rerun with a larger budget",
+ "prior_use": "All of these fields have been used in earlier tests of this project; none is newly unseen.",
+ "amendment_1": "At 03:42, with 2 cells passed, the first tiles were again 26 to 30 s slower than in val2 although the code takes the same time as the val2 code on a quiet core (25.4 s against 25.6 s for one fluid tile, all candidates). The cause is the load: 16 jobs on the efficiency cores and 5 on the performance cores at once. From here on the cells not yet started run 8 at a time on the efficiency cores (16,18,...,30), and the nine cells at 1e-4 run on the performance cores after the mesh run there ends. The 16 cells already running finish as they are. No limit of any cell is changed; this is a change of the machine load, so the pass/fail of the strict cells is conditional on it."
+}

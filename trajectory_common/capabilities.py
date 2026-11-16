@@ -346,7 +346,7 @@ def _native_card(method):
             authority=backend + ':encode',
             note='Descriptive metadata, not an option validator',
         ),
-        docs=['docs/cookbook/report.md#selection', 'docs/cookbook/report.md#codec-families'],
+        docs=['README.md#point-fields', 'paper/trajectory-encoder-agent.pdf'],
     )
     if method in LIBRARY_ONLY_METHODS:
         card['execution_scope'] = (
@@ -505,7 +505,7 @@ for policy in _MESH_POLICIES:
             if method != 'mesh-graph'
             else {'temporal_orders': {'default': [1, 2]}},
         ),
-        docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#codec-families'],
+        docs=['README.md#usage', 'paper/trajectory-encoder-agent.pdf'],
     )
     _CARDS[card['id']] = card
 
@@ -560,9 +560,9 @@ for name, (commit, variants) in _REFERENCE_DATA.items():
             'Preflight compatibility is not a guarantee that an author runtime accepts every degenerate shape',
         ],
         docs=[
-            'docs/cookbook/report.md#evidence'
+            'docs/evidence.md'
             if name in ('pfpl', 'sperr', 'mixpiece')
-            else 'docs/cookbook/report.md#references'
+            else 'paper/trajectory-encoder-agent.pdf'
         ],
     )
     if name == 'mixpiece':
@@ -627,7 +627,7 @@ for suffix, variants, role in (
             source_required=False,
             identity='pinned MDZ decoder; stored native witness uses its native decoder',
         ),
-        docs=['docs/cookbook/report.md#recipes', 'docs/demos/cloth/mdz-hybrids/attribution.md'],
+        docs=['README.md#usage', 'docs/demos/cloth/mdz-hybrids/attribution.md'],
     )
     card['limits']['max_configurable_work_bytes'] = 256 << 20
     card['options'] = (
@@ -753,10 +753,7 @@ _CARDS['pilot/temporal-refinement'] = dict(
         'Row identity is original input array order; explicit global IDs require a separate identity transport',
         'LP search cost is charged even when the complete LS packet wins; no entropy-global or coefficient-completeness claim',
     ],
-    docs=[
-        'docs/cookbook/report.md#temporal-allocation',
-        'docs/cookbook/report.md#temporal-allocation',
-    ],
+    docs=['paper/trajectory-encoder-agent.pdf'],
 )
 
 # Newly measured components stay explicit; existing generic/mesh profiles are unchanged.
@@ -781,7 +778,7 @@ _card.update(
         optional=['profile', 'ordering_profile', 'author_commit', 'max_work_bytes', 'wall_seconds'],
         ordering_profile=['none', 'morton'],
     ),
-    docs=['docs/cookbook/report.md#codec-families'],
+    docs=['paper/trajectory-encoder-agent.pdf'],
 )
 _card['limits']['max_configurable_work_bytes'] = 256 << 20
 _CARDS[_card['id']] = _card
@@ -806,7 +803,7 @@ for name in ('quick', 'balanced', 'thorough'):
             else 'Recorded base order; field coherence does not change this profile'
         ),
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
-        docs=['docs/cookbook/report.md#selection'],
+        docs=['README.md#point-fields'],
     )
     members = [
         dict(p, capability_id='mesh/' + p['label']) for p in _plain(catalogue.profile('mesh', name))
@@ -822,7 +819,7 @@ for name in ('quick', 'balanced', 'thorough'):
         candidate_count=len(members),
         ordering='Recorded policy order; stable ties',
         note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
-        docs=['docs/cookbook/report.md#recipes'],
+        docs=['README.md#usage'],
     )
 
 _CARDS['mesh-sequence/indexed'] = dict(
@@ -894,7 +891,7 @@ _CARDS['mesh-sequence/indexed'] = dict(
         'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
         'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion',
     ],
-    docs=['docs/cookbook/report.md#mesh-sequences'],
+    docs=['README.md#long-mesh-sequences'],
 )
 
 _CARDS['pilot/shared-temporal-knots'] = dict(
@@ -955,7 +952,7 @@ _CARDS['pilot/shared-temporal-knots'] = dict(
         'Original row identity is implicit and preserved; mesh framing additionally preserves lossless faces',
         'No global entropy-byte optimum, joint coefficient optimum or default selector promotion',
     ],
-    docs=['docs/cookbook/report.md#temporal-allocation'],
+    docs=['paper/trajectory-encoder-agent.pdf'],
 )
 
 # One static policy source serves both discovery and observed-field execution.
@@ -1039,7 +1036,7 @@ _CARDS['observed-field/portfolio'] = dict(
         'Whole-field bounded selection is distinct from the generic native streaming pilot',
         'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#data-contract'],
+    docs=['README.md#observed-fields', 'README.md#what-is-guaranteed'],
 )
 
 # Staged mesh pipelines: the rows are the product of the catalogue's stage axes.
@@ -1106,7 +1103,7 @@ _CARDS['mesh-staged/portfolio'] = dict(
         'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
         'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',
     ],
-    docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#data-contract'],
+    docs=['README.md#usage', 'README.md#what-is-guaranteed'],
 )
 
 _CARDS['mesh-staged/tiled'] = dict(
@@ -1171,7 +1168,7 @@ _CARDS['mesh-staged/tiled'] = dict(
         'Tiles always use the compact identity packet: the format is new and has no earlier bytes to reproduce',
         'A tile without an accepted winner fails the whole mesh and returns the plan so far',
     ],
-    docs=['docs/cookbook/report.md#recipes', 'docs/cookbook/report.md#data-contract'],
+    docs=['README.md#usage', 'README.md#what-is-guaranteed'],
 )
 
 _CARDS['observed-field/tiled'] = dict(
@@ -1241,7 +1238,7 @@ _CARDS['observed-field/tiled'] = dict(
         'Tiles decode one at a time through iter_tiles; decode_tiled_field needs declared room for the dense field',
         'Tiles share no model or prediction, so a field that fits one bounded selection is usually smaller there',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#data-contract'],
+    docs=['README.md#observed-fields', 'README.md#what-is-guaranteed'],
 )
 
 _CARDS['reference/mdz-observed-spatial'] = dict(
@@ -1290,7 +1287,7 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
         'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
         'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#references'],
+    docs=['README.md#observed-fields', 'paper/trajectory-encoder-agent.pdf'],
 )
 
 _CARDS['reference/hevc'] = dict(
@@ -1354,7 +1351,7 @@ _CARDS['reference/hevc'] = dict(
         'Source-free decoding reconstructs original rows, clock and source dtype; it does not repeat an original-source error audit',
         'Existing generic/native/mesh and observed quick/balanced/thorough defaults do not automatically run HEVC',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
 )
 
 _CARDS['reference/hevc-mesh'] = deepcopy(_CARDS['reference/hevc'])
@@ -1446,7 +1443,7 @@ _CARDS['reference/hevc-native'] = dict(
         'Parent codec workspace is 256 MiB; optional external CUDA Python has separately declared 8 GiB hard address space',
         'No CRF setting is promoted into existing observed, mesh or generic selector profiles',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
 )
 
 _CARDS['reference/hevc-native-mesh'] = deepcopy(_CARDS['reference/hevc-native'])
@@ -1519,7 +1516,7 @@ _CARDS['observed-field/base-sparse'] = dict(
         'Clock, mask, row identities, labels, routes and triangles use the compact exact packets',
         'On data where no base fits, such as a fluid at a strict tolerance, nearly every sample is corrected and a dense coder is smaller',
     ],
-    docs=['docs/cookbook/report.md#observed-field', 'docs/cookbook/report.md#extension'],
+    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
 )
 
 for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:

@@ -31,19 +31,33 @@ selector without the rig reproduces the five-member sizes of the two files
 above byte for byte.
 
 The selectors of the published study had four mesh members and ten point-field
-members. The paper reports the current ones, with six and twelve.
+members. The paper reports the shipped ones and, as the earlier selector, the
+ones before them, with six and twelve members whose bases are followed by MDZ.
 ``paper/data/selector6_points.csv`` and ``selector6_cases.csv`` are the point
 file and the per-case winners of a rerun of the driver's selector series with
 the six mesh members and the ten point-field members (``selector6-v1``);
 ``selector12_points.csv`` and ``selector12_cases.csv`` are a second rerun with
 six and twelve (``selector12-v1``); ``bases_points.csv`` is a run of the two
 added mesh compositions as fixed series (``bases-v1``). All ran under the
-driver and limits of the study. The script replaces the selector's points by
-the second rerun, after checking that the first reproduces the published
-GrowFields selector byte for byte and is never larger than the four-member
-selector on meshes, and that the second reproduces the first on meshes byte for
-byte, winner for winner, and is never larger on GrowFields. All other series
-keep their published points.
+driver and limits of the study. The script checks that the first reproduces
+the published GrowFields selector byte for byte and is never larger than the
+four-member selector on meshes, and that the second reproduces the first on
+meshes byte for byte, winner for winner, and is never larger on GrowFields.
+
+``selector_sparse_points.csv`` and ``selector_sparse_cases.csv`` are a third
+rerun of the selector series (``selector-sparse-v1``) with the selectors as
+shipped: no profile and no program named, six sparse pipelines for a mesh and
+seven point-field rows. ``sparse_points.csv`` is a run of two of those
+pipelines as fixed series (``sparse-v1``), and ``sparse_corrections.csv``
+counts, in every archive of the third rerun, the samples that carry a
+correction. The selector's points in the paper are the third rerun; the second
+stays as the series ``selector-mdz``. All other series keep their published
+points.
+
+``paper/data/sparse_*`` (other than the three files above) hold the sparse
+residual stage on the fields outside the study: nineteen held-out characters,
+sixteen ranges of the classic meshes, the tiled point fields and whole tiled
+meshes, each run under one of the three ``sparse_plan*.json``.
 
 ``paper/data/further_*`` hold three sources that were fetched after the system
 was complete and run once under ``further_plan.json`` (``newdata-nov15``): the
@@ -91,6 +105,17 @@ TWELVE_CASES = Path(__file__).resolve().parent / 'data' / 'selector12_cases.csv'
 TWELVE_CASES_SHA256 = '581453217dc060b6a45f82e429967b162a5f58d877eefd23e80dbb6e95535805'
 BASES = Path(__file__).resolve().parent / 'data' / 'bases_points.csv'
 BASES_SHA256 = '403f706ac7f539d2cb2c2d2c39724533e47ac3cc06881d7e648f8e5bd3f337fd'
+# The third rerun: the shipped default selectors (``selector-sparse-v1``) and
+# two of the mesh selector's pipelines as fixed series (``sparse-v1``).
+NOW = Path(__file__).resolve().parent / 'data' / 'selector_sparse_points.csv'
+NOW_SHA256 = '2c2d4829d86908ed79ee3b633c16ec1f69202610dbb8dbf24f052a08633e3a76'
+NOW_CASES = Path(__file__).resolve().parent / 'data' / 'selector_sparse_cases.csv'
+NOW_CASES_SHA256 = '36a15fda0ba1d7286c22e5459c6335f404d9758f18dbf0b18dbd723f7adff7c0'
+SPARSE = Path(__file__).resolve().parent / 'data' / 'sparse_points.csv'
+SPARSE_POINTS_SHA256 = 'a4c715241ff0b9e8cc0b491a0f6ec3251d788e8cdf45027c14c5096fe2433c88'
+# Per archive of that selector run: how many samples carry a correction.
+CORRECTIONS = Path(__file__).resolve().parent / 'data' / 'sparse_corrections.csv'
+CORRECTIONS_SHA256 = '31a3ae7f624c3cf96d260fe8f3c9e9011c635c3500e9ab3d95d2b914e2212f7e'
 COARSE = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
 RIG = Path(__file__).resolve().parent / 'data' / 'rig_sweep.csv'
 RIG_SHA256 = '09ec82d68ee22015e59e956cab65576e6cc4b44dff89354810087af1de04d19d'
@@ -113,6 +138,19 @@ FURTHER_SHA256 = {
     'further_particles_meta.json': '5224c7cc98224f406f2f6574ea4a4ffeceb61eac6472e3c79dcd10cad509541c',
 }
 FURTHER_RATIOS = (1e-4, 5e-4, 1e-3, 1e-2)
+# The sparse residual stage on the fields outside the thirteen-field study:
+# the shipped defaults under ``sparse_plan.json`` (``adopt-nov16``), and the
+# profiles that keep the author rows, from the runs the two other plans describe.
+SPARSE_SHA256 = {
+    'sparse_plan.json': '03a5de7bc35401de939b1777819d42cd8db99b75ee6b3103ecad5a1edf1694c3',
+    'sparse_plan_final2.json': '676830178c04aa8601ebd1a39438126ce05ef57b6492d7732d5f312bd159edd6',
+    'sparse_plan_final3.json': 'e3f4b9dbc11a2d83df1e0c0fcdb0e6393e7062b57fb319103ffd63a9f34610db',
+    'sparse_meshes.csv': '1e2a30aa93664eff2f1e91ef864615a207b14b4e6d57f7d61954d7ce15baa813',
+    'sparse_tiled.csv': 'f8b0f18e8e3bab052bb1d7e220ae0a9cba611251fa2cf6a82009b4e57d250414',
+    'sparse_tiled_meshes.csv': '875c70c8be650554613d917aa5a794b0204554f9b7fe2ce505e3cff0772fc074',
+}
+# The held-out character on which the prediction from triangle neighbours was designed.
+SPARSE_DESIGN_FIELD = 'ironman_BboyPoseToIdle'
 POINT_BASES = ('mdz-basis', 'mdz-morton-basis')
 SCENE = {
     'tennis': 'tennis (development)',
@@ -162,6 +200,9 @@ STRICT = {
 # series -> (label, colour, marker)
 STYLE = {
     'selector': ('Selector (ours)', '#0b5fa5', '*'),
+    'selector-mdz': ('Earlier selector (MDZ pipelines)', '#7fb2dd', '*'),
+    'sparse-rig': ('Sparse + rig + linear base', '#3b0f70', 'H'),
+    'sparse-basis': ('Sparse + linear base', '#8c2981', 'h'),
     'mdz': ('MDZ', '#1a9850', 'o'),
     'mdz-morton': ('MDZ + Morton', '#66bd63', 's'),
     'mdz-lattice': ('MDZ + lattice', '#a6d96a', 'D'),
@@ -182,9 +223,12 @@ STYLE = {
     'hevc-byteplanes-v4': ('Byte planes + lossless HEVC', '#1f2d3d', '^'),
 }
 # The main-text figures: the selector and each baseline run on its own.
-MAIN = ('selector', 'mdz', 'hrtc', 'sperr', 'pfpl', 'mixpiece', 'hevc8-gray')
+MAIN = ('selector', 'selector-mdz', 'mdz', 'hrtc', 'sperr', 'pfpl', 'mixpiece', 'hevc8-gray')
 TABLE_ORDER = (
     'selector',
+    'sparse-rig',
+    'sparse-basis',
+    'selector-mdz',
     'mdz-rig',
     'mdz-basis',
     'mdz-combined',
@@ -252,7 +296,11 @@ def load_rerun(path, digest, count):
 
 
 def current(rows):
-    """The study with the selector's points replaced by the rerun of the current selectors."""
+    """The study with the selector's points replaced by the rerun of the shipped selectors.
+
+    The selector of the second rerun, six MDZ pipelines on meshes and twelve
+    point-field members, stays as the series ``selector-mdz``.
+    """
     six = load_rerun(SIX, SIX_SHA256, 39)
     twelve = load_rerun(TWELVE, TWELVE_SHA256, 39)
     earlier = {(r['dataset'], r['setting']): r for r in six}
@@ -288,35 +336,86 @@ def current(rows):
     for row in bases:
         mine = at(added, row['dataset'], 'selector', row['ceiling'])
         assert mine['complete_bytes'] <= row['complete_bytes']
-    return kept + added, added
+    for row in twelve:
+        row['series'] = 'selector-mdz'
+    now = load_rerun(NOW, NOW_SHA256, 39)
+    fixed = load_rerun(SPARSE, SPARSE_POINTS_SHA256, 20)
+    assert {r['series'] for r in now} == {'selector'}
+    assert {r['series'] for r in fixed} == {'sparse-basis', 'sparse-rig'}
+    # Both pipelines are rows of the mesh selector.
+    for row in fixed:
+        mine = at(now, row['dataset'], 'selector', row['ceiling'])
+        assert mine['complete_bytes'] <= row['complete_bytes']
+    added += now + fixed
+    rows = kept + added
+    assert len(rows) == 280
+    # At every strict tolerance the shipped selector's dataset total is the
+    # smallest of all series that pass the bound.
+    for dataset, _ in DATASETS:
+        for ceiling in STRICT[dataset]:
+            mine = at(rows, dataset, 'selector', ceiling)['complete_bytes']
+            for name in TABLE_ORDER[1:]:
+                other = at(rows, dataset, name, ceiling)
+                assert other is None or mine <= other['complete_bytes'], (dataset, ceiling, name)
+    return rows, added
 
 
-def choices_table():
-    """Which candidate the selector chose, per dataset, strict and coarse."""
+def stage_name(label):
+    """A readable name for a catalogue label of the shipped selectors."""
+    if label in ('native-delta', 'native-temporal'):
+        return dict({'native-delta': 'Differences', 'native-temporal': 'Polynomial pieces'})[label]
+    parts = label.split('+')
+    assert parts[-1] == 'sparse', label
+    names = []
+    for part in parts[:-1]:
+        if part == 'morton':
+            names.append('Morton')
+        elif part.startswith('basis'):
+            names.append('linear base (%s)' % part[5:])
+        else:
+            assert part.startswith('rig'), label
+            names.append('rig (%s)' % part[3:])
+    name = ' + '.join(names)
+    return name[0].upper() + name[1:]
+
+
+def load_cases():
+    """Per-case winners of the three reruns: the shipped selectors and the two before."""
     assert hashlib.sha256(SIX_CASES.read_bytes()).hexdigest() == SIX_CASES_SHA256
     assert hashlib.sha256(TWELVE_CASES.read_bytes()).hexdigest() == TWELVE_CASES_SHA256
+    assert hashlib.sha256(NOW_CASES.read_bytes()).hexdigest() == NOW_CASES_SHA256
     with SIX_CASES.open(newline='') as handle:
         before = {(r['sample_id'], r['setting']): r for r in csv.DictReader(handle)}
     with TWELVE_CASES.open(newline='') as handle:
-        cases = list(csv.DictReader(handle))
-    for row in cases:
+        earlier = list(csv.DictReader(handle))
+    for row in earlier:
         old = before[(row['sample_id'], row['setting'])]
         if row['dataset'] == 'growfields':
             assert int(row['complete_bytes']) <= int(old['complete_bytes'])
         else:
-            assert (row['complete_bytes'], row['selected']) == (old['complete_bytes'], old['selected'])
-    assert len(cases) == 169
-    assert all(r['encode_status'] == 'pass' and r['decode_status'] == 'pass' for r in cases)
-    names = dict(MEMBER, **{'native-temporal': 'Native temporal', 'hrtc': 'HRTC'})
-    names.update(
-        MDZ='MDZ',
-        ordering='MDZ + Morton',
-        model='MDZ + lattice',
-        combined='MDZ + Morton + lattice',
-        basis='MDZ + linear base',
-        rig='MDZ + rig + linear base',
-    )
-    names.update({'mdz-basis': 'MDZ + linear base', 'mdz-morton-basis': 'MDZ + Morton + linear base'})
+            assert (row['complete_bytes'], row['selected']) == (
+                old['complete_bytes'],
+                old['selected'],
+            )
+    with NOW_CASES.open(newline='') as handle:
+        cases = list(csv.DictReader(handle))
+    for table in (earlier, cases):
+        assert len(table) == 169
+        assert all(r['encode_status'] == 'pass' and r['decode_status'] == 'pass' for r in table)
+    assert {(r['sample_id'], r['setting']) for r in cases} == set(before)
+    # The shipped selectors against the ones before: larger on two garments at
+    # the tightest tolerance, by less than 1.5%, and smaller everywhere else.
+    old = {(r['sample_id'], r['setting']): int(r['complete_bytes']) for r in earlier}
+    larger = [r for r in cases if int(r['complete_bytes']) >= old[(r['sample_id'], r['setting'])]]
+    assert len(larger) == 2
+    for row in larger:
+        assert (row['dataset'], row['setting']) == ('cloth', 'strict-0')
+        assert int(row['complete_bytes']) < 1.015 * old[(row['sample_id'], row['setting'])]
+    return cases, earlier
+
+
+def choices_table(cases):
+    """Which candidate the selector chose, per dataset, strict and coarse."""
     lines = []
     for dataset, title in DATASETS:
         part = [r for r in cases if r['dataset'] == dataset]
@@ -331,10 +430,37 @@ def choices_table():
         ):
             lines.append(
                 '%s & %s & %d & %d & %d \\\\'
-                % (title if index == 0 else '', names[key], strict, coarse, strict + coarse)
+                % (title if index == 0 else '', stage_name(key), strict, coarse, strict + coarse)
             )
     (OUT / 'table_choices.tex').write_text('\n'.join(lines) + '\n')
-    return cases
+
+
+def corrections_table(cases):
+    """Share of samples that carry a correction, and of the bytes they take."""
+    assert hashlib.sha256(CORRECTIONS.read_bytes()).hexdigest() == CORRECTIONS_SHA256
+    with CORRECTIONS.open(newline='') as handle:
+        counted = {r['case_id']: r for r in csv.DictReader(handle)}
+    assert len(counted) == len(cases)
+    total = {}
+    for case in cases:
+        row = counted['selector-%s-%s-%s' % (case['setting'], case['dataset'], case['sample_id'])]
+        assert row['complete_bytes'] == case['complete_bytes']
+        entry = total.setdefault((case['dataset'], case['setting']), [0, 0, 0, 0])
+        for index, key in enumerate(
+            ('samples', 'corrected_samples', 'complete_bytes', 'correction_bytes')
+        ):
+            entry[index] += int(row[key])
+    settings = ['strict-%d' % i for i in range(5)] + ['coarse-' + c for c in ('0.01', '0.1')]
+    names = ('1', '2', '5', '7.5', '10', '100', '1000')
+    lines = []
+    for setting, name in zip(settings, names):
+        cells = []
+        for dataset in ('cloth', 'dt4d'):
+            samples, corrected, size, packet = total[(dataset, setting)]
+            cells += ['%.1f' % (100 * corrected / samples), '%.0f' % (100 * packet / size)]
+        lines.append(name + ' & ' + ' & '.join(cells) + r' \\')
+    (OUT / 'table_corrections.tex').write_text('\n'.join(lines) + '\n')
+    return total
 
 
 def series(rows, dataset, name):
@@ -416,8 +542,10 @@ def main_figure(rows):
         axis.set_title(title, fontsize=8.5)
         axis.set_xlabel('RMS error (% of initial diagonal)')
     axes[0].set_ylabel('bits per observed XYZ')
-    legend(fig, handles, 7, 0.09)
+    legend(fig, handles, 4, 0.15)
     fig.savefig(OUT / 'rd_rms.pdf')
+    # The same figure for the README.
+    fig.savefig(OUT / 'rd_rms.png', dpi=200)
     plt.close(fig)
 
 
@@ -440,7 +568,7 @@ def time_figure(timed):
                 axis.set_title(title, fontsize=8.5)
             axis.set_xlabel(x_label)
         axes[0].set_ylabel('bits per observed XYZ')
-    legend(fig, handles, 7, 0.05)
+    legend(fig, handles, 4, 0.08)
     fig.savefig(OUT / 'rd_time.pdf')
     plt.close(fig)
 
@@ -538,15 +666,15 @@ def full_table(rows, dataset):
 
 
 def coarse_table(rows):
-    """The selector's eight coarse settings."""
+    """The eight coarse settings of the selector and of the selector before it."""
     lines = []
-    ratios = ('0.002', '0.005', '0.01', '0.02', '0.05', '0.1', '0.2', '0.5')
     for dataset, title in DATASETS:
-        points = [r for r in series(rows, dataset, 'selector') if r['kind'] == 'coarse']
-        points.sort(key=lambda r: -r['complete_bytes'])
-        cells = ['%.2f' % r['rate_bits_per_observed_XYZ'] for r in points]
-        lines.append(title + ' & ' + ' & '.join(cells) + r' \\')
-        assert len(points) == len(ratios)
+        for name, label in (('selector', title), ('selector-mdz', r'\quad earlier')):
+            points = [r for r in series(rows, dataset, name) if r['kind'] == 'coarse']
+            points.sort(key=lambda r: COARSE.index(r['coarse']))
+            assert len(points) == len(COARSE)
+            cells = ['%.2f' % r['rate_bits_per_observed_XYZ'] for r in points]
+            lines.append(label + ' & ' + ' & '.join(cells) + r' \\')
     (OUT / 'table_coarse.tex').write_text('\n'.join(lines) + '\n')
 
 
@@ -819,16 +947,19 @@ def rig_table(rows, datasets, name, wins):
     (OUT / name).write_text('\n'.join(lines) + '\n')
 
 
-def ablation_table(held, rig_held):
-    """Held-out fields with four, five and six members: bits per position."""
+def ablation_table(held, rig_held, sparse):
+    """Held-out fields with four, five and six MDZ members and with the default: bits per position."""
     lines = []
     columns = []
     for dataset in HOLDOUT_GROUPS:
         columns += [basis_points(held, dataset, 'four'), basis_points(held, dataset, 'five')]
         columns.append(rig_points(rig_held, dataset, RIG_PROFILE))
+        columns.append(sparse_points(sparse, dataset))
     for cells in zip(*columns):
         assert len({float(c['ratio']) for c in cells}) == 1
-        assert cells[1]['bytes'] >= cells[2]['bytes'] and cells[4]['bytes'] >= cells[5]['bytes']
+        assert cells[1]['bytes'] >= cells[2]['bytes'] and cells[5]['bytes'] >= cells[6]['bytes']
+        # The default is smaller than the six MDZ members at every tolerance.
+        assert cells[3]['bytes'] < cells[2]['bytes'] and cells[7]['bytes'] < cells[6]['bytes']
         lines.append(
             ' & '.join(
                 ['$%g$' % (float(cells[0]['ratio']) * 1e4)] + ['%.2f' % c['rate'] for c in cells]
@@ -886,6 +1017,92 @@ def load_further():
     return tiled, meshes, meta, dev
 
 
+def load_sparse(held, meshes, tiled):
+    """The sparse stage on the held-out meshes, the classic meshes and the tiled fields."""
+    for name, digest in SPARSE_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    plan = json.loads((DATA / 'sparse_plan.json').read_text())
+    assert plan['status'] == 'written before any job of this run started'
+    with (DATA / 'sparse_meshes.csv').open(newline='') as handle:
+        rows = list(csv.DictReader(handle))
+    for row in rows:
+        for key in ('positions', 'bytes'):
+            row[key] = int(row[key])
+        row['ratio'] = float(row['ratio'])
+    ratios = sorted({float(r['ratio']) for r in held})
+    assert sorted({r['ratio'] for r in rows}) == ratios
+    names = {r['sample_id'] for r in held}
+    assert {r['sample_id'] for r in rows if r['dataset'] in HOLDOUT_GROUPS} == names
+    assert {r['sample_id'] for r in rows if r['dataset'] == 'sumner'} == {r['part'] for r in meshes}
+    assert len(rows) == (len(names) + 16) * len(ratios)
+    with (DATA / 'sparse_tiled.csv').open(newline='') as handle:
+        fields = list(csv.DictReader(handle))
+    for row in fields:
+        for key in ('tracks', 'frames', 'tiles', 'bytes'):
+            row[key] = int(row[key])
+        for key in ('ratio', 'seconds', 'worst_over_epsilon', 'max_tile_seconds'):
+            row[key] = float(row[key])
+        row['winners'] = json.loads(row['winners'])
+        assert row['worst_over_epsilon'] <= 1 and sum(row['winners'].values()) == row['tiles']
+        before = [
+            r
+            for r in tiled
+            if (r['group'], r['field'], r['ratio'], r['profile'])
+            == (row['group'], row['field'], row['ratio'], 'with-bases')
+        ]
+        assert len(before) == 1 and before[0]['tiles'] == row['tiles']
+    assert len(fields) == 2 * 9 * len(FURTHER_RATIOS)
+    with (DATA / 'sparse_tiled_meshes.csv').open(newline='') as handle:
+        whole = list(csv.DictReader(handle))
+    for row in whole:
+        for key in ('vertices', 'frames', 'faces', 'tiles', 'bytes', 'topology_bytes'):
+            row[key] = int(row[key])
+        for key in ('ratio', 'seconds', 'worst_over_epsilon', 'max_tile_seconds'):
+            row[key] = float(row[key])
+        assert row['worst_over_epsilon'] <= 1
+    assert len(whole) == 15 * 2 * len(FURTHER_RATIOS)
+    return rows, fields, whole
+
+
+def sparse_points(rows, dataset, skip=()):
+    """Group totals of the staged default per tolerance, tightest first."""
+    points = []
+    group = [r for r in rows if r['dataset'] == dataset and r['sample_id'] not in skip]
+    for ratio in sorted({r['ratio'] for r in group}):
+        part = [r for r in group if r['ratio'] == ratio]
+        size = sum(r['bytes'] for r in part)
+        wins = {}
+        for row in part:
+            wins[row['selected']] = wins.get(row['selected'], 0) + 1
+        points.append(
+            dict(
+                ratio=ratio,
+                bytes=size,
+                rate=8 * size / sum(r['positions'] for r in part),
+                wins=wins,
+                fields=len(part),
+                seconds=sum(float(r['seconds']) for r in part),
+            )
+        )
+    return points
+
+
+def sparse_mesh_pool(rows, meta, ratio, sequence=None):
+    """The classic meshes as ``mesh_pool`` counts them, with the staged default."""
+    names = [sequence] if sequence else sorted(meta)
+    part = [
+        r
+        for r in rows
+        if r['dataset'] == 'sumner'
+        and r['ratio'] == ratio
+        and r['sample_id'].rsplit('.', 1)[0] in names
+    ]
+    assert len(part) == sum(meta[n]['parts'] for n in names)
+    size = sum(r['bytes'] for r in part) + 12 * sum(meta[n]['cross_triangles'] for n in names)
+    slots = sum(meta[n]['vertices'] * meta[n]['frames'] for n in names)
+    return dict(bytes=size, rate=8 * size / slots, parts=len(part))
+
+
 def tiled_pool(tiled, group, profile, ratio, field=None):
     """Sum of the complete archives of a group of tiled fields at one tolerance."""
     rows = [
@@ -938,42 +1155,81 @@ def mesh_pool(meshes, meta, members, ratio, sequence=None):
     )
 
 
-def further_table(tiled, meshes, meta):
-    """Main text: each further source without and with the bases, four tolerances."""
+def further_table(tiled, meshes, meta, sparse, fields):
+    """Main text: each further source with the three generations of selector, four tolerances."""
     lines = []
     for title, group in (('Gaussian scenes', 'dyn3dgs'), ('Fluid particles', 'water3d')):
         for index, ratio in enumerate(FURTHER_RATIOS):
             ten = tiled_pool(tiled, group, 'balanced', ratio)
             twelve = tiled_pool(tiled, group, 'with-bases', ratio)
+            now = tiled_pool(fields, group, 'sparse', ratio)
+            assert now['tiles'] == twelve['tiles']
             lines.append(
-                '%s & $%g$ & %.2f & %.2f & $%.0f\\%%$ & %d/%d \\\\'
+                '%s & $%g$ & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
                 % (
                     title if index == 0 else '',
                     ratio * 1e4,
                     ten['rate'],
                     twelve['rate'],
-                    100 * twelve['bytes'] / ten['bytes'],
-                    twelve['base_tiles'],
-                    twelve['tiles'],
+                    now['rate'],
+                    100 * now['bytes'] / twelve['bytes'],
                 )
             )
         lines.append(r'\midrule')
     for index, ratio in enumerate(FURTHER_RATIOS):
         four = mesh_pool(meshes, meta, 'four', ratio)
         six = mesh_pool(meshes, meta, 'six', ratio)
+        now = sparse_mesh_pool(sparse, meta, ratio)
         lines.append(
-            '%s & $%g$ & %.2f & %.2f & $%.0f\\%%$ & %d/%d \\\\'
+            '%s & $%g$ & %.2f & %.2f & %.2f & $%.0f\\%%$ \\\\'
             % (
                 'Classic meshes' if index == 0 else '',
                 ratio * 1e4,
                 four['rate'],
                 six['rate'],
-                100 * six['bytes'] / four['bytes'],
-                six['base'],
-                six['parts'],
+                now['rate'],
+                100 * now['bytes'] / six['bytes'],
             )
         )
     (OUT / 'table_further.tex').write_text('\n'.join(lines) + '\n')
+
+
+def sparse_tables(tiled, fields, whole):
+    """Supplement: the tiled fields and the whole meshes with the sparse stage."""
+    lines = []
+    for group in ('dyn3dgs', 'water3d'):
+        if lines:
+            lines.append(r'\midrule')
+        for field in sorted({r['field'] for r in fields if r['group'] == group}):
+            cells = [SCENE.get(field, field)]
+            for ratio in FURTHER_RATIOS:
+                twelve = tiled_pool(tiled, group, 'with-bases', ratio, field)
+                full = tiled_pool(fields, group, 'with-sparse', ratio, field)
+                now = tiled_pool(fields, group, 'sparse', ratio, field)
+                # The default's rows are among those of with-sparse, tile by tile.
+                assert full['bytes'] <= now['bytes']
+                cells += ['%.2f' % twelve['rate'], '%.2f' % full['rate'], '%.2f' % now['rate']]
+            lines.append(' & '.join(cells) + r' \\')
+    (OUT / 'table_sparse_fields.tex').write_text('\n'.join(lines) + '\n')
+    lines = []
+    for title, group in (('Classic meshes', 'sumner'), ('Captured sequences', 'ama')):
+        if lines:
+            lines.append(r'\midrule')
+        for index, ratio in enumerate(FURTHER_RATIOS):
+            cells = [title if index == 0 else '', '$%g$' % (ratio * 1e4)]
+            for profile in ('with-sparse-rig', 'sparse-rig'):
+                part = [
+                    r
+                    for r in whole
+                    if (r['group'], r['profile'], r['ratio']) == (group, profile, ratio)
+                ]
+                assert len(part) == dict(sumner=5, ama=10)[group]
+                size = sum(r['bytes'] for r in part)
+                cells.append('%.2f' % (8 * size / sum(r['vertices'] * r['frames'] for r in part)))
+            cells.append('%d' % sum(r['tiles'] for r in part))
+            cells.append('%.0f' % max(r['max_tile_seconds'] for r in part))
+            lines.append(' & '.join(cells) + r' \\')
+    (OUT / 'table_sparse_whole.tex').write_text('\n'.join(lines) + '\n')
 
 
 def further_fields_table(tiled, groups, name):
@@ -1096,7 +1352,9 @@ def main():
     timed = [r for r in timed if r['series'] != 'selector']
     main_figure(rows)
     time_figure(timed + added)
-    choices_table()
+    cases, earlier = load_cases()
+    choices_table(cases)
+    corrections_table(cases)
     figure(rows, 'rms_percent_D0', 'RMS error (% of initial diagonal)', 'rd_rms_all')
     figure(rows, 'max_error_percent_D0', 'worst error (% of initial diagonal)', 'rd_max')
     middle_table(rows)
@@ -1116,9 +1374,11 @@ def main():
     rig_held = load_rig(RIG_HOLDOUT, RIG_HOLDOUT_SHA256, held, 19, 0)
     assert {r['sample_id'] for r in rig_held} == {r['sample_id'] for r in held}
     rig_table(rig_held, HOLDOUT_GROUPS, 'table_rig_holdout.tex', True)
-    ablation_table(held, rig_held)
     tiled, meshes, meta, dev = load_further()
-    further_table(tiled, meshes, meta)
+    sparse, fields, whole = load_sparse(held, meshes, tiled)
+    ablation_table(held, rig_held, sparse)
+    further_table(tiled, meshes, meta, sparse, fields)
+    sparse_tables(tiled, fields, whole)
     further_fields_table(tiled, ('dyn3dgs-dev', 'dyn3dgs'), 'table_further_gaussians.tex')
     further_fields_table(tiled, ('water3d',), 'table_further_particles.tex')
     further_mesh_tables(meshes, meta)

@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "status": "written before any job of this run started",
+ "code_commit": "a90bb56ca43c18b2296827a1335e53718df76c13",
+ "scripts": {
+  "heldout.py": "bd59de5870570dc39eb3c43dab92d417a6d4b43765fce878c57021fba72ce8ba",
+  "tiled_mesh_run.py": "80ac15d02a9059956ead9ed222581eedbe7f505ba659da460edf8ca414dcbc15",
+  "run_tiled2.py": "1fc017d9c6f08a1c23829de2861229d1ba42ed4af51ee5beb161cec49d63bcec"
+ },
+ "purpose": "One run of everything on the commit that holds all of the night's changes: shared rig fit, self-contained profiles, coefficient prediction from triangle neighbours and from rows the decoder finds, tile identities stored once, the second row-placement packet. Second attempt: final/ was stopped (see its amendments); this commit makes the sparse row faster and decides the coefficient storage once per fit. Every budget is unchanged.",
+ "meshes": "19 held-out DeformingThings4D fields and 16 vertex ranges of the five Sumner sequences: the six rows of mesh-staged profile sparse; ratios 5e-4, 1e-3, 1e-4, 1e-2. Compared row by row with val2 (same rows before the predictors, and the six MDZ rows).",
+ "development_meshes": "the twelve study meshes, same six rows, ratios 5e-4, 1e-3, 1e-4, 1e-2, 5e-2; compared with the MDZ rows recorded in dev/.",
+ "tiled_meshes": "five Sumner and ten AMA whole meshes through select_tiled_mesh, profiles with-sparse-rig and sparse-rig; ratios 5e-4, 1e-3, 1e-4, 1e-2. Compared with val3 and the with-rig runs.",
+ "points": "five Dynamic 3D Gaussians scenes and four Water-3D test trajectories, tiled selector, profile with-sparse, compact identity; ratios 1e-4, 5e-4, 1e-3, 1e-2. Compared with val2 and the recorded with-bases runs. The self-contained profile sparse is read from the per-tile candidate sizes.",
+ "development": "Design fields, reported separately where they occur: held-out character ironman_BboyPoseToIdle (triangle predictor, at 5e-4); tennis tile 3 (decoder-built predictor and identity redundancy; tennis is not among the five scenes); row-placement packet sizes on tennis, basketball and boxes (no selection); camel-collapse tile 0 at 5e-4 (timing of the tile profile).",
+ "cores": "performance cores 0,2,4,6,14 for meshes then tiled meshes; efficiency cores 16-31 for points; one job per core",
+ "rule": "every cell reported; a failure or timeout is a failed cell and is not rerun with a larger budget",
+ "prior_use": "All of these fields have been used in earlier tests of this project; none is newly unseen.",
+ "amendment_1": "Points part stopped at about 03:28 with 14 Gaussian cells passed, none failed, and no fluid cell finished. Tiles were 25 to 35 s slower on the efficiency cores than in val2 (62-87 s where val2 took 34-60 s), so the strictest cells, 96-98 s in val2, were about to run out of their 120 s. The points are run again as final3/ on a commit that changes speed only (archives byte-identical on the cells checked). The 14 passed cells are kept as results of this commit; the mesh and tiled-mesh parts continue here."
+}

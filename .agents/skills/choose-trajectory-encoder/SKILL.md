@@ -9,7 +9,7 @@ Use the repository's inspect/select/compress workflow. The acceptance, evidence 
 
 ## 1. Establish the request
 
-Record shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Read the [shared contracts](../../../docs/cookbook/report.md#data-contract).
+Record shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Read the [guarantees](../../../README.md#what-is-guaranteed).
 
 ## 2. Pick the scope
 
@@ -17,10 +17,10 @@ Profile names are per scope and not interchangeable.
 
 | Data | Scope | Guide |
 | --- | --- | --- |
-| Point tracks, any size, streamed in batches | `trajectory` | [selection guide](../../../docs/cookbook/report.md#selection) |
-| Complete bounded XYZ field with births, retirement or gaps; optional author codecs | `observed-field` | [observed-field recipe](../../../docs/cookbook/report.md#observed-field) |
-| Fully visible fixed-topology mesh | `mesh` | [mesh guide](../../../docs/cookbook/report.md#recipes) |
-| Long fixed-topology sequence | `mesh-sequence` | [indexed block workflow](../../../docs/cookbook/report.md#mesh-sequences) |
+| Point tracks, any size, streamed in batches | `trajectory` | [point fields](../../../README.md#point-fields) |
+| Complete bounded XYZ field with births, retirement or gaps; optional author codecs | `observed-field` | [observed fields](../../../README.md#observed-fields) |
+| Fully visible fixed-topology mesh | `mesh` | [meshes](../../../README.md#meshes) |
+| Long fixed-topology sequence | `mesh-sequence` | [long mesh sequences](../../../README.md#long-mesh-sequences) |
 
 Discover the scope without loading numerical implementations:
 
@@ -33,7 +33,8 @@ Capability cards describe compatibility and dependencies. They do not certify ru
 
 Scope notes:
 
-- **Observed field.** The finite portfolio compares complete visibility-preserving archives, including optional MDZ spatial variants and HRTC, with exact IDs and optional labels. Missing or incompatible author candidates are explicit skips. Generic native streaming and whole-field selection retain distinct limits.
+- **Observed field.** The finite portfolio compares complete visibility-preserving archives with exact IDs and optional labels. The default profile, `sparse`, needs no installed program: the native difference and polynomial rows and an exact linear base with sparse corrections. `with-sparse` adds the MDZ and HRTC rows that still win somewhere when their binaries are supplied. Missing or incompatible author candidates are explicit skips. Generic native streaming and whole-field selection retain distinct limits.
+- **Mesh.** `compress --triangles` measures the staged pipelines of profile `sparse` (float32 positions, no installed program); `--pipelines` names another staged profile and `--profile` the native mesh codecs, which also accept float64. A mesh above 8,192 vertices goes through `select_tiled_mesh`.
 - **Mesh sequence.** Use bounded temporal windows without mapping the full NPY. Keep one absolute epsilon for the complete sequence, nonoverlapping original-frame ownership and every vertex. Count the complete index, global metadata and independent payload bytes. Original-position audits occur before publication; seeking without source arrays cannot certify distortion again.
 
 ## 3. Run a pilot

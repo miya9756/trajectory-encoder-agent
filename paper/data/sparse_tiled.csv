@@ -1,0 +1,73 @@
+group,field,profile,ratio,tracks,frames,tiles,bytes,seconds,worst_over_epsilon,max_tile_seconds,winners,run
+dyn3dgs,basketball,sparse,0.0001,112592,150,33,16227135,1179.478,1.000000,50.271,"{""basis64+sparse"": 12, ""morton+basis64+sparse"": 21}",adopt-nov16
+dyn3dgs,basketball,sparse,0.0005,112592,150,33,4946347,1025.719,1.000000,49.368,"{""basis64+sparse"": 3, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 21}",adopt-nov16
+dyn3dgs,basketball,sparse,0.001,112592,150,33,2827887,851.653,1.000000,38.554,"{""basis16+sparse"": 6, ""basis64+sparse"": 2, ""morton+basis32+sparse"": 15, ""morton+basis64+sparse"": 10}",adopt-nov16
+dyn3dgs,basketball,sparse,0.01,112592,150,33,531485,690.945,0.999990,25.015,"{""basis16+sparse"": 31, ""morton+basis32+sparse"": 2}",adopt-nov16
+dyn3dgs,boxes,sparse,0.0001,67887,150,20,10807679,696.634,1.000000,45.280,"{""basis64+sparse"": 3, ""morton+basis64+sparse"": 17}",adopt-nov16
+dyn3dgs,boxes,sparse,0.0005,67887,150,20,3545163,621.794,1.000000,48.872,"{""basis64+sparse"": 5, ""morton+basis32+sparse"": 4, ""morton+basis64+sparse"": 11}",adopt-nov16
+dyn3dgs,boxes,sparse,0.001,67887,150,20,2059442,503.648,1.000000,39.013,"{""basis16+sparse"": 1, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 10, ""morton+basis64+sparse"": 8}",adopt-nov16
+dyn3dgs,boxes,sparse,0.01,67887,150,20,411148,432.218,0.999995,24.780,"{""basis16+sparse"": 18, ""morton+basis32+sparse"": 2}",adopt-nov16
+dyn3dgs,football,sparse,0.0001,88465,150,26,10605417,830.519,1.000000,44.518,"{""basis64+sparse"": 9, ""morton+basis64+sparse"": 17}",adopt-nov16
+dyn3dgs,football,sparse,0.0005,88465,150,26,3169139,733.598,1.000000,43.824,"{""basis64+sparse"": 3, ""morton+basis32+sparse"": 14, ""morton+basis64+sparse"": 9}",adopt-nov16
+dyn3dgs,football,sparse,0.001,88465,150,26,1759804,640.277,1.000000,31.110,"{""basis16+sparse"": 12, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 4}",adopt-nov16
+dyn3dgs,football,sparse,0.01,88465,150,26,360394,506.026,0.999992,23.447,"{""basis16+sparse"": 25, ""morton+basis32+sparse"": 1}",adopt-nov16
+dyn3dgs,juggle,sparse,0.0001,65641,150,19,8447132,662.374,1.000000,53.091,"{""basis64+sparse"": 8, ""morton+basis64+sparse"": 11}",adopt-nov16
+dyn3dgs,juggle,sparse,0.0005,65641,150,19,2653766,605.505,1.000000,47.403,"{""basis16+sparse"": 2, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 7, ""morton+basis64+sparse"": 9}",adopt-nov16
+dyn3dgs,juggle,sparse,0.001,65641,150,19,1552673,504.638,1.000000,32.716,"{""basis16+sparse"": 7, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 6, ""morton+basis64+sparse"": 5}",adopt-nov16
+dyn3dgs,juggle,sparse,0.01,65641,150,19,334907,389.465,0.999996,23.753,"{""basis16+sparse"": 18, ""morton+basis16+sparse"": 1}",adopt-nov16
+dyn3dgs,softball,sparse,0.0001,59298,150,17,8771477,645.465,1.000000,44.916,"{""basis64+sparse"": 8, ""morton+basis64+sparse"": 9}",adopt-nov16
+dyn3dgs,softball,sparse,0.0005,59298,150,17,2720320,586.573,1.000000,54.009,"{""basis64+sparse"": 8, ""morton+basis64+sparse"": 9}",adopt-nov16
+dyn3dgs,softball,sparse,0.001,59298,150,17,1628536,463.709,0.999999,34.580,"{""basis64+sparse"": 4, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 4}",adopt-nov16
+dyn3dgs,softball,sparse,0.01,59298,150,17,322919,397.619,0.999998,26.080,"{""basis16+sparse"": 17}",adopt-nov16
+water3d,test-00,sparse,0.0001,7980,801,13,9368603,479.319,0.999999,41.254,"{""basis64+sparse"": 1, ""native-temporal"": 12}",adopt-nov16
+water3d,test-00,sparse,0.0005,7980,801,13,4921281,700.403,1.000000,77.867,"{""basis64+sparse"": 5, ""native-temporal"": 8}",adopt-nov16
+water3d,test-00,sparse,0.001,7980,801,13,3297625,602.671,1.000000,50.693,"{""basis64+sparse"": 12, ""native-temporal"": 1}",adopt-nov16
+water3d,test-00,sparse,0.01,7980,801,13,602147,266.774,1.000000,26.187,"{""basis64+sparse"": 13}",adopt-nov16
+water3d,test-01,sparse,0.0001,9504,801,15,12469608,629.695,1.000000,42.557,"{""native-temporal"": 15}",adopt-nov16
+water3d,test-01,sparse,0.0005,9504,801,15,6580341,907.937,1.000000,78.094,"{""native-temporal"": 15}",adopt-nov16
+water3d,test-01,sparse,0.001,9504,801,15,4856605,780.722,1.000000,54.751,"{""basis64+sparse"": 7, ""native-temporal"": 8}",adopt-nov16
+water3d,test-01,sparse,0.01,9504,801,15,842431,372.848,0.999998,29.185,"{""basis64+sparse"": 15}",adopt-nov16
+water3d,test-02,sparse,0.0001,8360,801,13,11769215,581.673,1.000000,46.925,"{""native-temporal"": 13}",adopt-nov16
+water3d,test-02,sparse,0.0005,8360,801,13,6508387,796.630,1.000000,77.998,"{""native-temporal"": 13}",adopt-nov16
+water3d,test-02,sparse,0.001,8360,801,13,4952523,739.301,0.999999,65.058,"{""native-temporal"": 13}",adopt-nov16
+water3d,test-02,sparse,0.01,8360,801,13,1078583,417.027,1.000000,36.553,"{""basis64+sparse"": 13}",adopt-nov16
+water3d,test-03,sparse,0.0001,5712,801,9,8715046,399.254,0.999999,45.761,"{""native-temporal"": 9}",adopt-nov16
+water3d,test-03,sparse,0.0005,5712,801,9,4925004,523.815,0.999999,62.890,"{""native-temporal"": 9}",adopt-nov16
+water3d,test-03,sparse,0.001,5712,801,9,3791224,518.407,1.000000,62.230,"{""native-temporal"": 9}",adopt-nov16
+water3d,test-03,sparse,0.01,5712,801,9,820900,290.194,0.999999,38.357,"{""basis64+sparse"": 9}",adopt-nov16
+dyn3dgs,basketball,with-sparse,0.0001,112592,150,33,15347174,1265.835,1.000000,44.957,"{""basis64+sparse"": 10, ""mdz-morton"": 12, ""mdz-morton-lattice"": 1, ""morton+basis64+sparse"": 10}",final3-nov16
+dyn3dgs,basketball,with-sparse,0.0005,112592,150,33,4946347,1331.685,1.000000,60.359,"{""basis64+sparse"": 3, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 21}",final3-nov16
+dyn3dgs,basketball,with-sparse,0.001,112592,150,33,2827887,1274.458,1.000000,68.740,"{""basis16+sparse"": 6, ""basis64+sparse"": 2, ""morton+basis32+sparse"": 15, ""morton+basis64+sparse"": 10}",final3-nov16
+dyn3dgs,basketball,with-sparse,0.01,112592,150,33,531485,1076.913,0.999990,58.754,"{""basis16+sparse"": 31, ""morton+basis32+sparse"": 2}",final3-nov16
+dyn3dgs,boxes,with-sparse,0.0001,67887,150,20,10081730,742.859,1.000000,43.298,"{""basis64+sparse"": 3, ""mdz-morton"": 6, ""morton+basis64+sparse"": 11}",final3-nov16
+dyn3dgs,boxes,with-sparse,0.0005,67887,150,20,3492127,809.905,1.000000,59.300,"{""basis64+sparse"": 5, ""mdz-morton"": 1, ""morton+basis32+sparse"": 4, ""morton+basis64+sparse"": 10}",final3-nov16
+dyn3dgs,boxes,with-sparse,0.001,67887,150,20,2059442,800.362,1.000000,66.778,"{""basis16+sparse"": 1, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 10, ""morton+basis64+sparse"": 8}",final3-nov16
+dyn3dgs,boxes,with-sparse,0.01,67887,150,20,411148,694.880,0.999995,58.460,"{""basis16+sparse"": 18, ""morton+basis32+sparse"": 2}",final3-nov16
+dyn3dgs,football,with-sparse,0.0001,88465,150,26,10018796,905.451,1.000000,45.322,"{""basis64+sparse"": 8, ""mdz-morton"": 4, ""morton+basis64+sparse"": 14}",final3-nov16
+dyn3dgs,football,with-sparse,0.0005,88465,150,26,3169139,984.002,1.000000,56.865,"{""basis64+sparse"": 3, ""morton+basis32+sparse"": 14, ""morton+basis64+sparse"": 9}",final3-nov16
+dyn3dgs,football,with-sparse,0.001,88465,150,26,1759804,984.390,1.000000,64.515,"{""basis16+sparse"": 12, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 4}",final3-nov16
+dyn3dgs,football,with-sparse,0.01,88465,150,26,360394,830.866,0.999992,61.291,"{""basis16+sparse"": 25, ""morton+basis32+sparse"": 1}",final3-nov16
+dyn3dgs,juggle,with-sparse,0.0001,65641,150,19,7936924,708.000,1.000000,45.469,"{""basis64+sparse"": 7, ""mdz-morton"": 5, ""morton+basis64+sparse"": 7}",final3-nov16
+dyn3dgs,juggle,with-sparse,0.0005,65641,150,19,2653766,807.417,1.000000,54.603,"{""basis16+sparse"": 2, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 7, ""morton+basis64+sparse"": 9}",final3-nov16
+dyn3dgs,juggle,with-sparse,0.001,65641,150,19,1552673,786.229,1.000000,69.754,"{""basis16+sparse"": 7, ""basis64+sparse"": 1, ""morton+basis32+sparse"": 6, ""morton+basis64+sparse"": 5}",final3-nov16
+dyn3dgs,juggle,with-sparse,0.01,65641,150,19,334907,645.894,0.999996,66.360,"{""basis16+sparse"": 18, ""morton+basis16+sparse"": 1}",final3-nov16
+dyn3dgs,softball,with-sparse,0.0001,59298,150,17,8610737,684.939,1.000000,45.110,"{""basis64+sparse"": 8, ""mdz-morton"": 3, ""morton+basis64+sparse"": 6}",final3-nov16
+dyn3dgs,softball,with-sparse,0.0005,59298,150,17,2720320,745.151,1.000000,54.109,"{""basis64+sparse"": 8, ""morton+basis64+sparse"": 9}",final3-nov16
+dyn3dgs,softball,with-sparse,0.001,59298,150,17,1628536,725.547,0.999999,68.812,"{""basis64+sparse"": 4, ""morton+basis32+sparse"": 9, ""morton+basis64+sparse"": 4}",final3-nov16
+dyn3dgs,softball,with-sparse,0.01,59298,150,17,322919,639.681,0.999998,64.707,"{""basis16+sparse"": 17}",final3-nov16
+water3d,test-00,with-sparse,0.0001,7980,801,13,9368603,488.452,0.999999,42.193,"{""basis64+sparse"": 1, ""native-temporal"": 12}",final3-nov16
+water3d,test-00,with-sparse,0.0005,7980,801,13,4921281,761.267,1.000000,68.476,"{""basis64+sparse"": 5, ""native-temporal"": 8}",final3-nov16
+water3d,test-00,with-sparse,0.001,7980,801,13,3297625,854.052,1.000000,100.030,"{""basis64+sparse"": 12, ""native-temporal"": 1}",final3-nov16
+water3d,test-00,with-sparse,0.01,7980,801,13,602147,459.240,1.000000,69.497,"{""basis64+sparse"": 13}",final3-nov16
+water3d,test-01,with-sparse,0.0001,9504,801,15,12469608,631.942,1.000000,43.319,"{""native-temporal"": 15}",final3-nov16
+water3d,test-01,with-sparse,0.0005,9504,801,15,6580341,961.839,1.000000,69.669,"{""native-temporal"": 15}",final3-nov16
+water3d,test-01,with-sparse,0.001,9504,801,15,4856605,1061.611,1.000000,105.649,"{""basis64+sparse"": 7, ""native-temporal"": 8}",final3-nov16
+water3d,test-01,with-sparse,0.01,9504,801,15,842431,603.035,0.999998,73.894,"{""basis64+sparse"": 15}",final3-nov16
+water3d,test-02,with-sparse,0.0001,8360,801,13,11769215,583.447,1.000000,45.853,"{""native-temporal"": 13}",final3-nov16
+water3d,test-02,with-sparse,0.0005,8360,801,13,6508387,847.850,1.000000,69.771,"{""native-temporal"": 13}",final3-nov16
+water3d,test-02,with-sparse,0.001,8360,801,13,4952523,905.524,0.999999,76.063,"{""native-temporal"": 13}",final3-nov16
+water3d,test-02,with-sparse,0.01,8360,801,13,1078583,645.710,1.000000,73.704,"{""basis64+sparse"": 13}",final3-nov16
+water3d,test-03,with-sparse,0.0001,5712,801,9,8715046,404.904,0.999999,46.626,"{""native-temporal"": 9}",final3-nov16
+water3d,test-03,with-sparse,0.0005,5712,801,9,4925004,583.738,0.999999,70.313,"{""native-temporal"": 9}",final3-nov16
+water3d,test-03,with-sparse,0.001,5712,801,9,3791224,674.901,1.000000,85.909,"{""native-temporal"": 9}",final3-nov16
+water3d,test-03,with-sparse,0.01,5712,801,9,820900,444.824,0.999999,74.612,"{""basis64+sparse"": 9}",final3-nov16

@@ -14,7 +14,7 @@
 
 \begin{abstract}
 This document gives the implementation details behind each part of the system described in the main paper:
-the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the selectors gained their bases, the three further sources, how the mesh selector grew from four to six members, the linear base and the learned pilots, and the complete result tables.
+the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the selectors gained their bases and then a second residual stage, the three further sources, the linear base and the learned pilots, and the complete result tables.
 File names refer to the accompanying code.
 \end{abstract}
 
@@ -57,7 +57,7 @@ and the worst normalized maximum error over the fields.
 \label{sup:catalogue}
 
 \begin{table}
-\caption{The catalogue (\code{trajectory\_common/catalogue.py}). Each profile is a prefix or subset of its scope's rows, in the order shown.}
+\caption{The catalogue (\code{trajectory\_common/catalogue.py}). Each profile is a prefix or subset of its scope's rows, in the order shown. The base stacks are: none, the lattice, the linear base at rank 16, 32 or 64, a rig of 16, 32, 64 or 128 bones, and each rig followed by the linear base at rank 64; all but the first two are exact.}
 \label{tab:catalogue}
 \footnotesize
 \setlength{\tabcolsep}{3pt}
@@ -106,6 +106,12 @@ mdz-basis & MDZ spatial & linear base\\
 mdz-morton-basis & MDZ spatial & Morton order, linear base\\
 mdz-rig & MDZ spatial & rig with linear base\\
 mdz-morton-rig & MDZ spatial & Morton order, rig with linear base\\
+\emph{bases}+sparse & sparse & exact bases, sparse corrections ($11$)\\
+morton+\emph{bases}+sparse & sparse & the same in Morton order ($11$)\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{mesh-staged} \emph{(an order, a stack of bases, a residual coder)}}\\
+{[morton+]}\emph{bases}+mdz & staged & $13$ base stacks, two orders ($26$ rows)\\
+{[morton+]}\emph{bases}+sparse & staged & the $11$ exact stacks, two orders ($22$ rows)\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -115,8 +121,11 @@ The profiles are:
 \begin{itemize}
 \item \code{trajectory}: \code{quick} is the first 3 rows, \code{balanced} the first 5, \code{thorough} all 9.
 \item \code{mesh}: \code{quick} is delta, temporal, grouped-motion; \code{balanced} adds affine, basis, control and mesh-graph; \code{thorough} is all 11.
-\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row; \code{with-bases} is \code{balanced} plus mdz-basis and mdz-morton-basis, and is the point-field selector of the main paper. The two rig rows are in no profile and run only when named.
+\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row; \code{with-bases} is \code{balanced} plus mdz-basis and mdz-morton-basis, the point-field selector before the sparse stage. \code{with-sparse} is native-delta, native-temporal, mdz, mdz-morton, mdz-morton-lattice, hrtc, mdz-morton-basis and five sparse rows (the linear base at rank 16 and 64 in the given order and at rank 16, 32 and 64 in Morton order); \code{with-sparse-rig} is its nine-row counterpart for the tiles of a large mesh, with two rig rows. \code{sparse} and \code{sparse-rig} are those two profiles without the rows that need an installed program, seven rows each, and \code{sparse} is the point-field selector of the main paper.
+\item \code{mesh-staged}: \code{six} is the six MDZ pipelines of the earlier mesh selector; \code{dense} adds six more MDZ pipelines; \code{with-sparse} is \code{six} and six sparse pipelines (the linear base at rank 16, 32 and 64, a rig of 64 bones, and rigs of 32 and 64 bones under the linear base); \code{sparse} is those six alone and is the mesh selector of the main paper.
 \end{itemize}
+A table in the same module names the profile each selector runs when the caller names none: \code{sparse} for observed fields and staged meshes.
+The \code{sparse} profiles are not typed in: they are derived from their \code{with-sparse} parents by dropping every row that names a program family.
 The rows and profiles are exposed read-only.
 The module imports no numerical library, probes no dependency and runs nothing.
 The capability listing (\code{trajectory\_common/capabilities.py}) builds its profile cards from this table.
@@ -170,6 +179,18 @@ A long sequence is cut into blocks of frames.
 Each block is an ordinary mesh archive produced by one named candidate or by the mesh selector; an index stores the global clock, the triangles and the block offsets, so a single frame can be read by decoding one block.
 All blocks use the same absolute $\epsilon$.
 
+\paragraph{Staged meshes (\code{staged\_mesh.py}).}
+A staged pipeline is a path through three axes of the catalogue: an order of the vertices, a stack of bases, and the coder that closes the remainder.
+The trial runs one pipeline on the complete mesh, decodes the archive and audits it; the loop is the generic one.
+What pipelines have in common is computed once per selection, in a bounded cache charged to the workspace: the Morton order, the triangle packet and a rig that several stacks start with, which is why rows on the same rig are adjacent in a profile.
+A row whose program is not supplied, or whose source is in 64-bit floats, is recorded as skipped.
+This selector produced the mesh results of the main paper.
+
+\paragraph{Tiled meshes (\code{tiled\_mesh.py}).}
+No order or base reads the triangles, so a mesh above the vertex limit is cut like a large point field: its vertices go through the tiled observed-field selector, and its triangle list is stored once for the whole mesh, in its original row order, corner order and integer type.
+The vertices are cut along a Morton curve or in their given order, whichever separates fewer triangles; that choice needs no encoding.
+The complete archive is decoded once more and every vertex sample and the triangle bytes are compared with the source.
+
 \paragraph{The nested MDZ selector.}
 \code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} when the caller names a profile for them; the study driver names both.
 It differs from the generic loop in two ways.
@@ -177,7 +198,8 @@ Members share work: the lattice fit and the Morton permutation are computed once
 And a member can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the member's final size, and when that bound already exceeds the incumbent the member is marked \emph{dominated}.
 A dominated member has no size and no error on record and cannot win.
 The bound is valid only for the unwrapped size, so it is not used with the \code{compact} objective.
-This selector produced the mesh results in the paper: the 201 points of the original study with its first four members, and the repetition described in \cref{sup:results} with all six.
+This selector produced the mesh results of the earlier versions of this study: the 201 points of the original study with its first four members, and the repetition described in \cref{sup:results} with all six.
+The staged selector with the profile \code{six} and the earlier triangle storage returns its bytes exactly.
 
 \section{Native Encoders}
 \label{sup:native}
@@ -367,10 +389,12 @@ Every archive type in the system, including the wrappers around author output, i
 \item A \emph{native packet} holds one bounded batch of tracks with its clock and mask.
 \item An \emph{observed-field archive} adds exact identities, labels and visibility framing.
 \item A \emph{mesh archive} adds the triangles around a complete geometry representation.
+\item A \emph{base-sparse archive} holds, for each group of rows visible over the same interval, an exact base and the sparse corrections of \cref{sup:sparse}, with the clock, the visibility, the identities and, for a mesh, the triangles; it decodes to an observed field or to a mesh.
 \item A \emph{native stream} is an ordered sequence of packets for large point fields.
 \item An \emph{indexed mesh sequence} holds a global index and independent mesh archives per block of frames.
 \end{itemize}
-The first three are single packets and decode through one function, \code{decode\_archive}.
+The first four are single packets and decode through one function, \code{decode\_archive}.
+A tiled field and a tiled mesh are containers of such archives with their own readers.
 Streams and sequences have their own readers because they are not single packets.
 
 \paragraph{Registry.}
@@ -412,11 +436,11 @@ When a process is stopped, final resource totals may be unknown; they are then r
 \section{How the Selectors Grew}
 \label{sup:growth}
 
-The mesh selector of the main paper has six members.
-The study began with four: plain MDZ and its compositions with a Morton order, a lattice model, and both.
-This section records how the other two were found, what was measured before each was added, and how each was tested on fields it had not been developed on.
-It then records how the linear base reached the point-field selector, which began with ten members and has twelve.
-The tables here compare a selector at each stage with the one before it; the main paper reports only the final ones.
+The selectors of the main paper are the fourth generation.
+The study began with a mesh selector of four members: plain MDZ and its compositions with a Morton order, a lattice model, and both.
+This section records how a fifth and a sixth were found, what was measured before each was added, and how each was tested on fields it had not been developed on.
+It then records how the linear base reached the point-field selector, which began with ten members and came to have twelve, and how a second residual stage, sparse corrections, replaced MDZ under the bases and gave the selectors the main paper reports.
+The tables here compare a selector at each stage with the one before it.
 
 \subsection{A fifth member: the linear base}
 \label{sec:basis}
@@ -630,6 +654,130 @@ The main paper's GrowFields selector points come from a repetition of the driver
 The change is one module of the observed compositions (about sixty changed lines), four catalogue rows and one profile.
 The five captured scenes of \cref{sup:further} are the test on fields the members were not chosen on.
 
+\subsection{A second residual stage: sparse corrections}
+\label{sup:sparse}
+
+\begin{table*}
+\caption{The tiled point fields of \cref{sup:further} with the sparse stage, field by field: bits per position with the twelve-member selector of \cref{tab:further-gaussians} (``12''), with the profile that keeps the author rows beside the sparse ones (``full''), and with the self-contained default of the main paper (``now''), at four tolerances ($10^{4}\,\epsilon/D_0$).}
+\label{tab:sparse-fields}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$1$} & \multicolumn{3}{c}{$5$} & \multicolumn{3}{c}{$10$} & \multicolumn{3}{c}{$100$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Field & 12 & full & now & 12 & full & now & 12 & full & now & 12 & full & now\\
+\midrule
+\tableinput{generated/table_sparse_fields}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\caption{Whole meshes through the tiled mesh selector, with the profile that keeps two MDZ rows (``full'') and with the self-contained default (``now''): bits per position over all meshes of a group, the number of tiles, and the slowest tile in seconds. Five classic animations and ten captured sequences; the tolerance is $10^{4}\,\epsilon/D_0$.}
+\label{tab:sparse-whole}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Meshes & Tol. & full & now & tiles & s\\
+\midrule
+\tableinput{generated/table_sparse_whole}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The six mesh members of \cref{sec:rig} and the two bases of \cref{sup:pointbases} differ in their order and their base and share their last stage: MDZ codes what the decoded base leaves.
+The selectors of the main paper replace that stage.
+
+\paragraph{Observation.}
+A coder that quantizes every coordinate of a residual pays for every coordinate.
+Under a bound on the worst point that is more than the bound asks for.
+A good base already places many samples within $\epsilon$ of their source, and for those samples nothing has to be stored at all.
+\Cref{tab:corrections} counts them in the archives the selector chose in the study of the main paper.
+At the middle tolerance $99\%$ of the samples of the six characters lie within the tolerance of their base, and the corrections of the other $1\%$ are $6\%$ of the archive.
+What a dense coder spends on the $99\%$ is spent on making a good value slightly better.
+Cloth is the other case: a third of its samples need a correction at the middle tolerance and two thirds at the tightest, where the corrections are $78\%$ of the archive and a dense coder is nearly as good (\cref{tab:strict-cloth}).
+
+\begin{table}
+\caption{Sparse corrections in the archives the selector chose on the twelve meshes of the study: the share of samples that carry a correction, and the share of the archive that the corrections take, both in percent. The tolerance is $10^{4}\,\epsilon/D_0$.}
+\label{tab:corrections}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Cloth} & \multicolumn{2}{c}{DT4D}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Tol. & samples & bytes & samples & bytes\\
+\midrule
+\tableinput{generated/table_corrections}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{The stage.}
+The archive holds, for every group of rows that are visible over the same interval, an optional Morton order of the rows, an exact base, and corrections.
+The base is one of the integer bases of \cref{sec:basis,sec:rig}: the linear base, a rig, or a rig under the linear base.
+It is fitted to the group, serialized and decoded, as the residual rule requires.
+For each sample the decoder forms $\mathrm{float32}(b + k\,s)$, where $b$ is the decoded base, $k$ a vector of three integers and $s = 0.999\cdot 2\epsilon/\sqrt{3}$ the side of a cube that fits inside the sphere of radius $\epsilon$.
+The encoder sets $k = 0$ wherever that value already lies within $\epsilon$ of the source.
+Elsewhere it corrects the worst coordinate, then the next, and tests again after each; if three such steps do not suffice it rounds all three coordinates to multiples of $s$, which always does.
+Only the samples with a nonzero $k$ are stored: their positions in the stored order as differences, and their three components, in byte planes under Zstandard.
+The encoder tests the very 32-bit value the decoder will form, so no margin is reserved for rounding, and the fresh decode and the audit of the loop follow all the same.
+Decoding is integer arithmetic and a fixed sequence of double-precision operations.
+It needs no external program and gives the same bits on every machine.
+
+\paragraph{Choices inside a row.}
+With corrections this cheap, the base became most of the archive: on one character at the middle tolerance the model was $78\%$ of the bytes, the triangles $14\%$ and the corrections $7\%$.
+Two properties of the model are therefore chosen by measured bytes inside every row, without adding rows.
+The first is the step of the linear base's coefficients.
+A coarser base is cheaper and leaves more samples to correct, so one fit is serialized at steps of $1$, $2$, $3$, $4$ and $6$ tolerances, from fine to coarse, and the search stops when a coarser step no longer makes model and corrections smaller together.
+The second is how the coefficients are stored: as they are, or as differences from the rounded mean of the coefficients of earlier rows.
+On a mesh those rows can be the neighbours along the triangle edges that precede a vertex in the stored order; the archive carries the triangles exactly in any case, and the decoder reads them first.
+For any field they can be the four earlier rows that are nearest in the three leading coefficients, which are close to the rows' positions.
+The decoder reads those three columns first and builds the same graph, so nothing is stored for it.
+The distances are sums of products of integers that double precision holds exactly, and equal distances go to the earlier row, so encoder and decoder agree on every machine.
+The storage that is smallest at the finest step is kept.
+We measured three further refinements and built none: other ranks of the linear base ($8$, $24$, $48$, $96$, $128$) were within $3\%$ of the three in the profile, predicting the bones and weights of a rig from neighbours gained nothing, and predicting a row from the previous row in Morton order gained nothing.
+
+\paragraph{Rows and profiles.}
+The stage is a second value of the residual axis of the staged pipelines, beside MDZ.
+It needs an exact base, so it meets eleven of the thirteen base stacks in two orders: $22$ rows for meshes and the same $22$ for observed fields (\cref{tab:catalogue}).
+The profiles \code{with-sparse} put sparse rows beside the dense candidates that still won somewhere on the development data; \code{sparse} and \code{sparse-rig} are those profiles without the rows that need an installed program (\cref{sup:catalogue}).
+The side information was compacted at the same time and is part of every figure in this section: the triangle list in the smallest of three exact packets ($16$ to $22$ bits per triangle where the earlier storage took about $38$), row identities as differences, and, for a tiled field whose identities are the row numbers, those numbers once, as the placement of the rows in the tiles, where the earlier format stored them in every tile as well.
+
+\paragraph{Development data.}
+The stage and its profiles were developed on the twelve mesh fields of the main paper, on GrowFields, on five tiles of the tennis scene of \cref{sup:pointbases} and on two tiles of the first fluid trajectory.
+The prediction from triangle neighbours was designed on one of the nineteen held-out characters of \cref{tab:holdout} (Ironman, a pose-to-idle motion), and the timing of the tile profile on one tile of the collapsing camel.
+The two packets for the row placement of a tiled field were compared on three scenes, two of them among the five test scenes; no selection was run for that.
+The tables of the main paper that include a design field say so.
+
+\paragraph{Tests.}
+None of the other fields is new: the held-out characters, the classic meshes, the five scenes and the four trajectories had all been used to test earlier members.
+What makes the runs on them a test is that they had no part in designing the stage, and that each run followed a plan written before its jobs started (\code{paper/data/sparse\_plan*.json}), with the rule that every cell is reported and none is repeated with a larger budget.
+There were three rounds.
+In the first, \code{with-sparse} ran on the nineteen held-out characters and on the sixteen ranges of the classic meshes at four tolerances: of $140$ selections among six MDZ and six sparse pipelines, no MDZ pipeline won one.
+That is why \code{sparse} is offered on its own.
+The second round, after the coefficient prediction had been added, ran \code{sparse} on the same meshes, \code{with-sparse} on the five scenes and the four trajectories, and both tile profiles on fifteen whole meshes; every cell on the final code passed.
+The third round is the one the main paper reports: the selectors with no profile and no program named, on the nineteen characters and the sixteen ranges at the eight tolerances of \cref{tab:holdout} and on the nine tiled fields at four.
+All $280$ mesh selections and all $36$ cells of the tiled fields passed, and the $140$ mesh selections at the four tolerances of the second round reproduced its archives byte for byte.
+\Cref{tab:sparse-fields} gives the tiled fields with all three profiles, and \cref{tab:sparse-whole} the whole meshes.
+
+\paragraph{What failed.}
+Three things, each kept as recorded.
+The first tile profile for meshes had twelve rows and fitted four rigs per tile; on the machine's slower cores it ran out of the $120$\,s a tile is allowed on $13$ of $15$ whole meshes.
+Those cells stay failed.
+The profile now has nine rows and its two rig rows share one fit, and it was run as a new profile under a new plan.
+The first version of the prediction from nearest rows made a sparse row slower, and one Gaussian cell ran out of time; the search for the nearest rows was vectorized, the archives stayed the same to the byte, and the run was started again from its first cell under a new plan.
+And time depends on what else the machine does: with $21$ selections running at once the slower cores took $25$ to $35$\,s longer per tile than the same code takes alone.
+From then on eight ran at a time on those cores and the cells at the tightest tolerance on the faster cores, with no limit changed; that cells at tight tolerances pass is therefore a statement about that load.
+
+\paragraph{Cost and status.}
+A sparse row is fitted and searched in Python and is slower than an MDZ row on the same base.
+The $169$ selections of the study took $4{,}968$ core-seconds with the shipped selectors and $2{,}247$ with the earlier ones; at the middle tolerance a garment took $54$\,s where the six MDZ compositions took $17$, a character $22$\,s against $11$, and GrowFields $5.5$\,s against $12.9$.
+The slowest tile of a fluid field took $106$ of its $120$\,s with the twelve rows of \code{with-sparse} and $78$ with the seven of \code{sparse}.
+The stage is one module of $680$ lines and a predictor of $200$; the staged selector that runs the rows in the generic loop is $320$ lines and the tiled mesh $300$.
+The loop and the audit did not change, and the decoder registry gained one route.
+After the third round the two \code{sparse} profiles became what the selectors run when no profile is named.
+
 \section{Three Further Sources}
 \label{sup:further}
 
@@ -680,6 +828,7 @@ Tol. & four & five & six & 6/5 & 6/4 & rig & KG\\
 \end{table}
 
 This section gives the protocol and the field-by-field results behind the main paper's subsection of the same name.
+Its plan, preparation and runs are those of the single run with the bases under MDZ; the last paragraph gives the later runs with the sparse coder on the same fields.
 
 \paragraph{Plan.}
 The plan (\code{paper/data/further\_plan.json}) names the code revision, the hashes of the run scripts and of the prepared mesh and particle fields, the tolerances, the two profiles or three member sets to compare, the limits (all defaults: $256$\,MiB and $120$\,s per tile, $1$\,GiB and one hour per tiled field, $88$\,s per mesh selection, $3$\,GiB of address space per process) and the rule that every cell is reported and none is rerun with a larger budget.
@@ -726,6 +875,16 @@ We computed it over each whole mesh from the squared errors of the audits.
 At the middle tolerance it is $0.05$ to $0.07$ at $4.6$ to $6.4$ bits per vertex and frame.
 We have not compared these with published rates.
 Those are obtained by minimizing the average error and without a bound on the worst vertex, so we would expect them to be lower at equal KG error.
+
+\paragraph{The sparse coder on these sources.}
+The current selectors were run on the same fields under the plan \code{paper/data/sparse\_plan.json}, with no profile, identity storage or program named: $36$ tiled selections of the Gaussian scenes and the fluids at four tolerances and $128$ selections of the sixteen mesh ranges at eight, all passed.
+\Cref{tab:sparse-fields} gives the tiled fields.
+On the Gaussian scenes the default is the profile with the author rows to within $0.3\%$ at the three looser tolerances and $5.5\%$ larger at the tightest, where a Morton order with plain MDZ wins $30$ of the $115$ tiles and the lattice under it one.
+On the fluids the two profiles choose the same row on every tile.
+The seven rows of the default took $4{,}014$, $3{,}573$, $2{,}964$ and $2{,}416$ core-seconds on the five scenes at the four tolerances and $2{,}090$, $2{,}929$, $2{,}641$ and $1{,}347$ on the four trajectories, with eight selections at a time on the slower cores and the tightest tolerance on the faster ones; the slowest tile took $78$\,s.
+On the mesh ranges the current archives are $73$, $70$, $67$, $65$, $63$, $59$, $56$ and $52\%$ of the six-member ones at the eight tolerances of \cref{tab:further-mesh-pooled}, between $14\%$ and $79\%$ on single ranges, and a rig row wins $4$, $3$, $2$, $1$ and $1$ of the sixteen ranges at the five tighter tolerances and none at the three looser.
+\Cref{tab:sparse-whole} gives the same five meshes, and the ten captured sequences of \cref{sec:rig}, sent whole through the tiled mesh selector: $4.79$, $2.81$, $2.23$ and $1.14$ bits per position for the classic meshes at the four tolerances, where the ranges with their raw crossing triangles need $5.73$, $3.60$, $2.96$ and $1.82$.
+At the loosest of them the triangle list is $56\%$ of a classic mesh's archive.
 
 \section{The Linear Base}
 \label{sup:basis}
@@ -787,8 +946,8 @@ The integer version at rank 64 improves on the pilot's $0.56$ and reaches $0.46$
 These fields are therefore development data for this member.
 
 \paragraph{The sweep.}
-\Cref{tab:basis,fig:basis} come from \code{benchmarks/basis\_sweep.py}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
-The record of the sweep is kept with the paper (\code{basis\_sweep.csv}), and \code{make\_assets.py} checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
+\Cref{tab:basis,fig:basis} come from the script \code{basis\_sweep.py} in \code{benchmarks}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
+The record of the sweep, \code{basis\_sweep.csv}, is kept with the paper, and the asset script checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
 Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
 We did not time the decoding of the new member on its own.
 
@@ -890,7 +1049,7 @@ Method & $0.125$ & $0.25$ & $0.5$ & $1$ & $2$\\
 \end{table}
 
 \begin{table}
-\caption{The selector at the eight coarse tolerances: bits per observed position. For meshes the column is $\epsilon/D_0$; GrowFields uses the same fractions of its $D_0$.}
+\caption{The selector at the eight coarse tolerances, and under each row the selector before the sparse coder: bits per observed position. For meshes the column is $\epsilon/D_0$; GrowFields uses the same fractions of its $D_0$.}
 \label{tab:coarse}
 \small
 \setlength{\tabcolsep}{3.5pt}
@@ -925,14 +1084,19 @@ All sizes and errors are generated by the script \code{make\_assets.py} from the
 The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
 A dataset point is reported only when all of its fields passed.
 
-\paragraph{The repetitions with the current selectors.}
+\paragraph{The repetitions with later selectors.}
 The study ran when the mesh selector had four members and the point-field selector ten.
 After the two bases had joined the mesh selector (\cref{sup:growth}) we ran the driver's selector series again, on all thirteen fields and thirteen tolerances ($169$ cases, all passed), and ran the two added compositions as fixed series at the five strict tolerances ($120$ cases, all passed).
 After the linear base had joined the point-field selector (\cref{sup:pointbases}) we ran the selector series a second time ($169$ cases, all passed).
-The main paper uses the second repetition for all of the selector's points, the fixed-series run for those two rows, and the original study for everything else.
+A third repetition, after the sparse coder had replaced MDZ under the bases (\cref{sup:sparse}), ran the selector series with the selectors as shipped, with no profile and no program named ($169$ cases, all passed), and two of the mesh selector's six pipelines as fixed series at the five strict tolerances ($120$ cases, all passed).
+In this repetition the mesh selector is the staged one of \cref{sup:loop}; a staged selection has $150$\,s of the $180$\,s of a trial, a limit set before a trial run on three of the thirteen fields, in which the slowest selection took $102$\,s.
+The main paper uses the third repetition for the selector's points and for those two pipelines, the second for the row of the earlier selector, the first fixed-series run for the two MDZ compositions with a base, and the original study for everything else.
 \code{make\_assets.py} checks that the first repetition reproduces the GrowFields selector of the study byte for byte, that its six-member total is not larger than the four-member one at any tolerance on either mesh dataset and not larger than either added composition run alone, and that the second repetition reproduces the first on every mesh case, in size and in winner, and is not larger on any GrowFields case.
-The point files and the per-case winners are kept as \code{paper/data/selector6\_points.csv}, \code{selector6\_cases.csv}, \code{selector12\_points.csv}, \code{selector12\_cases.csv} and \code{bases\_points.csv}.
-All three runs used the machine and the conditions of the timing rerun below.
+It also checks that the selector of the third repetition is not larger than either of its two pipelines run alone, and that it is smaller than the selector of the second repetition in $167$ of the $169$ cases.
+The two exceptions are garments at the tightest tolerance, where a Morton order with MDZ, with and without a lattice, is $0.9\%$ and $1.3\%$ smaller.
+The number of samples that carry a correction in each of the $169$ archives (\cref{tab:corrections}) was read from the archives of this repetition and is kept as \code{sparse\_corrections.csv}.
+The point files and the per-case winners are kept in \code{paper/data}: the files \code{selector6\_*.csv}, \code{selector12\_*.csv} and \code{selector\_sparse\_*.csv} for the three repetitions, and \code{bases\_points.csv} and \code{sparse\_points.csv} for the two fixed-series runs.
+All of these runs used the machine and the conditions of the timing rerun below.
 
 \paragraph{Earlier studies.}
 Three results quoted in the main paper come from earlier recorded studies with their own frozen source snapshots, and were not rerun for this paper:
@@ -952,7 +1116,8 @@ Each time is a single measurement without warm-up, so the first case of the stud
 
 The complete study is one command and takes under two hours, running its cases one at a time.
 Because every encoder is deterministic and every case runs under the same limits, a rerun must reproduce the published sizes and errors exactly, and it does: three complete reruns on different revisions of the implementation each passed all 1{,}021 cases and matched all 201 aggregated points in archive size and in measured RMS and maximum error.
-The test suite has 98 modules, each run in its own process under a memory and CPU cap.
+Those reruns were of the study with its first selectors; the later repetitions above each ran once.
+The test suite has 105 modules, each run in its own process under a memory and CPU cap.
 We use the pair as the acceptance test for any change that is meant to leave results alone.
 
 \bibliographystyle{ACM-Reference-Format}

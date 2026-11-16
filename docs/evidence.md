@@ -1,6 +1,6 @@
 # Measurement evidence
 
-Read the [cookbook](cookbook/report.md#evidence) for conclusions, methods and commands. The latest unified comparison is listed first; earlier studies retain their original saved measurements and scope. Complete bytes, actual distortion, coverage and timing scope must be read together; the development-known three-corpus studies and the later subject-disjoint experiment are separate cohorts.
+Read the [paper](../paper/trajectory-encoder-agent.pdf) for methods and conclusions and the [README](../README.md) for commands. The paper's own newer measurements (the selectors after the first study, the held-out fields, the three further sources) are in [`paper/data`](../paper/data), hash-pinned by `paper/make_assets.py`. The latest unified comparison is listed first; earlier studies retain their original saved measurements and scope. Complete bytes, actual distortion, coverage and timing scope must be read together; the development-known three-corpus studies and the later subject-disjoint experiment are separate cohorts.
 
 | Study | Tables and records | Frozen inputs and identities |
 | --- | --- | --- |

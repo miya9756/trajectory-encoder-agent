@@ -315,7 +315,7 @@ def _self_contained(scope, profile):
 
 
 # The sparse profiles without their author rows: nothing to install, one
-# integer decoder. What that gives up is measured in the cookbook.
+# integer decoder. What that gives up is measured in the paper's supplement.
 _PROFILES['observed-field']['sparse'] = _self_contained('observed-field', 'with-sparse')
 _PROFILES['observed-field']['sparse-rig'] = _self_contained('observed-field', 'with-sparse-rig')
 _PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse')

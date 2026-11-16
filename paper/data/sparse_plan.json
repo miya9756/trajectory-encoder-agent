@@ -1,0 +1,16 @@
+{
+ "schema": 1,
+ "status": "written before any job of this run started",
+ "code_commit": "a2e919d3cdbe9493f390e12f2ccd0ad587dac649",
+ "scripts": {
+  "heldout3.py": "dfaac20e83cab1adaeb2078059680406b335368b906cae97e289e9aab8b085df",
+  "run_tiled3.py": "4b3639609ff51b5752518367812e47bc70b313e83a20444be8a6b1e343e8cced"
+ },
+ "purpose": "The shipped defaults after commit a2e919d (observed-field and staged-mesh profile sparse, compact identities, no installed program), run on the fields of the paper outside its thirteen-field study. The thirteen-field study itself is run afterwards by benchmarks/rd_study.py on a quiet machine.",
+ "meshes": "19 held-out DeformingThings4D fields and 16 vertex ranges of the five Sumner sequences: select_staged_mesh with no profile and no decoder named; ratios 1e-4, 2e-4, 5e-4, 7.5e-4, 1e-3, 2e-3, 1e-2, 5e-2 (the eight of the earlier held-out runs). Compared with the recorded four-, five- and six-member selectors. The four ratios that final2/ already ran must reproduce byte for byte.",
+ "points": "five Dynamic 3D Gaussians scenes and four Water-3D test trajectories: select_tiled_field with no profile, identity storage or decoder named; ratios 1e-4, 5e-4, 1e-3, 1e-2. Compared with the recorded balanced and with-bases runs and with the with-sparse run of final3/.",
+ "cores": "performance cores 2,4,6,14: the nine point cells at 1e-4, then the held-out meshes. Efficiency cores 16,18,...,30 (eight at a time, as in the amended final3/ run): the other 27 point cells, then the classic mesh ranges. Core 0 runs a smoke test of the study driver at the same time.",
+ "development": "Design fields of the sparse stage, reported separately where they occur: the twelve study meshes, GrowFields, tennis tiles (tennis is not among the five scenes), tiles 0 and 6 of Water-3D trajectory 0, held-out character ironman_BboyPoseToIdle (triangle predictor), camel-collapse tile 0 (timing).",
+ "rule": "every cell reported; a failure or timeout is a failed cell and is not rerun with a larger budget",
+ "prior_use": "All of these fields have been used in earlier tests of this project, the sparse stage included (val/, val2/, val3/, final/, final2/, final3/); none is newly unseen."
+}

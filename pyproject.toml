@@ -10,7 +10,7 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "scipy>=1.11", "numba>=0.59", "zstandard>=0.22", "threadpoolctl>=3.1"]
 
 [project.optional-dependencies]
-reports = ["matplotlib>=3.6", "markdown-it-py>=3.0"]
+reports = ["matplotlib>=3.6"]
 
 [project.scripts]
 trajectory = "trajectory_agent.main:main"

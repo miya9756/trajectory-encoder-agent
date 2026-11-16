@@ -1,8 +1,8 @@
 # Architecture map
 
 Read this first to find where something lives. Rules for changing the code are in
-[AGENTS.md](AGENTS.md); usage, methods and measurements are in the
-[cookbook](docs/cookbook/report.md).
+[AGENTS.md](AGENTS.md); usage is in the [README](README.md), and methods and
+measurements are in the [paper](paper/trajectory-encoder-agent.pdf).
 
 ## What the system does
 
@@ -136,7 +136,10 @@ The axes and the rows they generate are data in
 coder that admits it, in the `mesh-staged` scope and, for the sparse coder, in
 the `observed-field` scope. A profile is a choice of at most twelve rows; the
 profiles named `sparse` are derived from their `with-sparse` parents by
-dropping the rows that need an installed program.
+dropping the rows that need an installed program. `DEFAULT_PROFILES` names the
+profile each selector runs when the caller names none: `sparse` for observed
+fields and staged meshes (`sparse-rig` for the tiles of a large mesh), so the
+shipped selection writes and reads its archives with no installed program.
 `candidates.staged_member` maps a path to the module that realizes it: one of
 the four MDZ compositions (`reference_mdz`, `reference_mdz_ordered`,
 `reference_mdz_models`, `reference_mdz_ordered_models`) or `sparse_archive`,
@@ -148,9 +151,11 @@ the triangle packet and a rig that several stacks start with. The
 observed-field selector uses the same cache for sparse rows on one rig.
 
 `author/reference_mdz_pipeline.py` is the earlier nested selector over six of
-these pipelines, with its own early pruning. It is kept because the recorded
-study ran through it; with `topology_storage='legacy'` the staged selector's
-`six` profile returns the same bytes. Point fields use the same order and base
+these pipelines, with its own early pruning. It is kept because the earlier
+recorded studies ran through it; with `topology_storage='legacy'` the staged
+selector's `six` profile returns the same bytes. The study driver
+(`benchmarks/rd_study.py`) now measures the staged selector with its default
+profile. Point fields use the same order and base
 stages inside each visibility interval (`author/reference_observed_mdz.py`).
 
 Every decoder returns one record, [`Field`](trajectory_codec/field.py): positions and
@@ -170,6 +175,7 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | `source_inventory` | Recursive source fingerprints recorded with every measurement |
 | `npy_io`, `publication` | Bounded NPY reading and atomic output publication |
 
+<a id="where-to-change-things"></a>
 ## Where to change things
 
 | Task | Start here |
@@ -185,8 +191,7 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 
 ## What not to read by default
 
-`docs/` is about 190 MB, almost all recorded evidence. Read
-[docs/cookbook/report.md](docs/cookbook/report.md) for current guidance and
-[docs/evidence.md](docs/evidence.md) for the index. Open anything under
+`docs/` is about 190 MB of recorded evidence and holds no current guidance.
+[docs/evidence.md](docs/evidence.md) is its index. Open anything under
 `docs/benchmarks`, `docs/demos`, `docs/development`, `docs/history` and the
 `*-benchmark` folders only to check a specific recorded claim; never edit them.

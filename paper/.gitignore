@@ -6,3 +6,6 @@
 *.log
 *.out
 *.synctex.gz
+# The two halves are build products; trajectory-encoder-agent.pdf joins them and is tracked.
+main.pdf
+supplement.pdf
