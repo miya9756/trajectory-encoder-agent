@@ -228,6 +228,38 @@ _PROFILES = {
             'mdz-morton-basis',
             'mdz-rig',
         ),
+        # The sparse residual stage next to the dense coders that still win
+        # somewhere: strict fluids (native-temporal), the tightest tolerances
+        # (the Morton rows) and the loosest (HRTC).
+        'with-sparse': (
+            'native-delta',
+            'native-temporal',
+            'mdz',
+            'mdz-morton',
+            'mdz-morton-lattice',
+            'hrtc',
+            'mdz-morton-basis',
+            'basis16+sparse',
+            'basis64+sparse',
+            'morton+basis16+sparse',
+            'morton+basis32+sparse',
+            'morton+basis64+sparse',
+        ),
+        # The same for articulated fields, such as the tiles of a large mesh.
+        'with-sparse-rig': (
+            'native-delta',
+            'native-temporal',
+            'mdz-morton',
+            'mdz-morton-basis',
+            'mdz-rig',
+            'basis16+sparse',
+            'basis64+sparse',
+            'morton+basis32+sparse',
+            'morton+basis64+sparse',
+            'rig32+basis64+sparse',
+            'rig64+sparse',
+            'rig64+basis64+sparse',
+        ),
     },
     'mesh-staged': {
         # The six members of the nested MDZ selector, in its trial order.
@@ -255,6 +287,22 @@ _PROFILES = {
             'rig32+basis64+mdz',
             'rig64+mdz',
             'rig64+basis64+mdz',
+        ),
+        # The six MDZ pipelines and six with the sparse residual stage. Rows
+        # that start with the same rig are adjacent, so it is fitted once.
+        'with-sparse': (
+            'mdz',
+            'lattice+mdz',
+            'morton+mdz',
+            'morton+lattice+mdz',
+            'basis64+mdz',
+            'basis16+sparse',
+            'basis32+sparse',
+            'basis64+sparse',
+            'rig32+basis64+sparse',
+            'rig64+basis64+mdz',
+            'rig64+sparse',
+            'rig64+basis64+sparse',
         ),
     },
 }
