@@ -104,7 +104,9 @@ SERIES = {
         EVERY,
         dict(encoder='selector', settings='strict+coarse'),
     ),
-    # The two strongest pipelines of the mesh selector, each run on its own.
+    # Single pipelines of the mesh selector, each run on its own.
+    # The linear base at its computed rank, run on its own: the profile fast.
+    'sparse-spectrum': (MESH, _staged('basis+sparse')),
     'sparse-basis': (MESH, _staged('basis64+sparse')),
     'sparse-rig': (MESH, _staged('rig64+basis64+sparse')),
     'mdz': (MESH, _author('reference_mdz', 'mdz', profile='adp-full')),

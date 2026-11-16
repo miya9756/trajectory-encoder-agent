@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 15
+CATALOGUE_VERSION = 16
 SCOPES = (
     'trajectory',
     'mesh',
@@ -1027,8 +1027,8 @@ _CARDS['observed-field/portfolio'] = dict(
         'Original native-endian integer IDs and optional labels retain dtype and values; absent labels remain absent',
         'Missing IDs explicitly use original row indices; MDZ/HRTC require original float32 XYZ; HEVC also accepts float64',
         'with-video adds PLAS CPU + HEVC explicitly; quick, balanced and thorough members are unchanged',
-        'sparse, the default, is self-contained: the native difference and polynomial rows and the exact linear base with sparse corrections; with-sparse adds the author rows that still win somewhere',
-        'fast is the one row basis64+sparse and measures nothing else: a few percent above sparse on the measured fields at a fraction of the time; quick is the earlier four-row list and needs the author programs',
+        'sparse, the default, is self-contained: the native difference and polynomial rows and the exact linear base with sparse corrections, at the rank its spectrum asks for, in the given and in Morton row order; with-sparse adds the author rows that still win somewhere',
+        'fast is the one row basis+sparse and measures nothing else; quick is the earlier four-row list and needs the author programs',
         'with-bases adds the exact integer linear base under an MDZ correction, with and without Morton-ordered rows',
         'with-rig is for articulated fields such as the tiles of a large mesh: the with-bases members with mdz-rig in place of native-grouped-plas and native-affine; mdz-morton-rig and the other base rows are selectable through explicit candidates',
         'with-video-cuda explicitly adds upstream PLAS CUDA + HEVC; absent dependencies, insufficient declared memory and CUDA failures never invoke CPU PLAS',
@@ -1101,7 +1101,8 @@ _CARDS['mesh-staged/portfolio'] = dict(
         'A label spells the path: [order+][base+...]residual, for example morton+rig64+basis64+mdz',
         'An order is a stored vertex permutation; a base is fitted to what the decoded base before it leaves; the residual coder bounds the remainder',
         'Every order meets every base stack; a profile is a choice among at most twelve of these rows',
-        'fast is the one pipeline basis64+sparse: about an eighth of the time of sparse, within 5% of it on the meshes of the study and up to a third larger on single held-out characters',
+        'basis is the linear base at a rank computed from the spectrum of the mesh for the sparse correction that follows; basis16/32/64 fix the rank and remain selectable by label',
+        'fast is the one pipeline basis+sparse: no rig is fitted and nothing is compared',
         'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
         'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',
     ],
@@ -1166,7 +1167,7 @@ _CARDS['mesh-staged/tiled'] = dict(
         'Vertices are cut like a tiled point field: Morton runs of the first frame, one complete observed-field selection per tile',
         'The triangle list is not cut: one compact packet for the whole mesh keeps its row order, corner order and integer type',
         'No triangle is dropped, duplicated or stored raw because its corners lie in different tiles',
-        'sparse-rig, the default, offers every tile the linear base and a fitted rig with sparse corrections and needs no installed program; with-sparse-rig adds two MDZ rows, with-rig is the earlier MDZ list',
+        'sparse-rig, the default, offers every tile the linear base at its computed rank and a fitted rig with sparse corrections and needs no installed program; with-sparse-rig adds two MDZ rows, with-rig is the earlier MDZ list',
         'Tiles always use the compact identity packet: the format is new and has no earlier bytes to reproduce',
         'A tile without an accepted winner fails the whole mesh and returns the plan so far',
     ],
@@ -1286,7 +1287,7 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
     objective='Group-local reversible ordering and a decoded predictor (lattice model, exact integer linear base or fitted rig) with authored MDZ corrections',
     input_notes=[
         'Only equal contiguous observed intervals share a model/order; a row can have different orders in separate runs',
-        'Every integer base (basis16/32/64, rig16..128, a rig under basis64) is fitted once per interval (integer_basis, layered_base); a morton- prefix reorders the interval rows before the correction is coded',
+        'Every integer base (basis at a computed rank, basis16/32/64, rig16..128, a rig under basis64) is fitted once per interval (integer_basis, layered_base); a morton- prefix reorders the interval rows before the correction is coded',
         'Exact small-group fallbacks and all route/model/order/identity bytes count',
         'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
         'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',
@@ -1509,7 +1510,7 @@ _CARDS['observed-field/base-sparse'] = dict(
     ),
     options=dict(
         order=dict(default='given', values=list(catalogue.STAGE_ORDERS)),
-        base='An exact integer base profile, for example basis64 or rig64-basis64',
+        base='An exact integer base profile, for example basis (rank computed), basis64 or rig64-basis64',
         optional=['track_ids', 'organ_labels', 'triangles', 'max_work_bytes'],
     ),
     objective='A base fitted per visibility interval, and an integer correction only for the samples the decoded base leaves outside epsilon',

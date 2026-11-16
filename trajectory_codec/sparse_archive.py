@@ -70,13 +70,14 @@ def bases():
     """Every base profile this stage can stand on."""
     from trajectory_codec.native import integer_basis, layered_base
 
-    return integer_basis.PROFILES + layered_base.PROFILES
+    return integer_basis.PROFILES + (integer_basis.COMPUTED,) + layered_base.PROFILES
 
 
 def _codec(base):
     from trajectory_codec.native import integer_basis, layered_base
 
-    return integer_basis if base in integer_basis.PROFILES else layered_base
+    linear = integer_basis.PROFILES + (integer_basis.COMPUTED,)
+    return integer_basis if base in linear else layered_base
 
 
 def _decode_model(codec, model, shape, base, work, near):
@@ -322,7 +323,7 @@ def encode_candidate(
     from trajectory_codec.author import observed_identity
     from trajectory_codec.integer_planes import planes
     from trajectory_codec.mesh import topology_packet
-    from trajectory_codec.native import integer_rig, layered_base, ordering
+    from trajectory_codec.native import integer_basis, integer_rig, layered_base, ordering
 
     work = work_bytes(max_work_bytes)
     began = time.monotonic()
@@ -334,7 +335,7 @@ def encode_candidate(
     groups, routes = _groups(mask)
     codec = _codec(base)
     arrays = {}
-    corrections, permutations = [], []
+    corrections, permutations, ranks = [], [], []
     model_bytes = raw_samples = 0
     for index, group in enumerate(groups):
         rows = routes[group['route_start'] : group['route_start'] + group['rows']]
@@ -377,6 +378,10 @@ def encode_candidate(
             options['rig_model'] = reuse.base_model(
                 rig, epsilon, part, lambda: codec.fit_model(part, rig, epsilon, max_work_bytes=room)
             )
+        if base == integer_basis.COMPUTED:
+            # The rank is read from the spectrum of this group, for this correction.
+            ranks.append({})
+            options.update(correction_step=step, record=ranks[-1])
         # The base may be stored coarsely: what it then misses costs a
         # correction. Measure each coefficient step from one fit, from fine to
         # coarse, and stop when a coarser step no longer pays.
@@ -476,6 +481,7 @@ def encode_candidate(
         topology_bytes=topology_bytes,
         exact_fallback_observations=raw_samples,
         visibility_groups=len(groups),
+        base_ranks=[row['rank'] for row in ranks],
         visible_samples=int(mask.sum()),
         raw_coordinate_bytes=int(X.nbytes),
         full_coverage=True,

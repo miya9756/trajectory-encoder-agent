@@ -24,6 +24,10 @@ precision. The base is therefore bit-identical on every machine, which the
 caller needs because it stores a bounded correction against this base. The
 base itself guarantees no error bound.
 
+The profile ``basis`` has no fixed rank. Its rank is chosen when the model is
+fitted, from the spectrum of the field and the correction that will follow
+(``spectrum_rank``), and is stored in the model.
+
 Callers serialize and decode this model before forming correction samples.
 """
 
@@ -35,6 +39,8 @@ from trajectory_common.reference_runtime import ReferencePolicy, ReferenceRuntim
 
 RANKS = {'basis16': 16, 'basis32': 32, 'basis64': 64}
 PROFILES = tuple(RANKS)
+# The profile whose rank is computed per field and read from the model.
+COMPUTED = 'basis'
 MODEL_KIND = 'integer-basis-model'
 MAX_MODEL_BYTES = 2 << 20
 MAX_BITS = 20
@@ -61,13 +67,24 @@ def _rank(shape, profile):
     return min(RANKS[profile], shape[0], 3 * shape[1])
 
 
-def _metadata(shape, profile, step, weights='rows'):
+def _top(shape):
+    """The largest rank a computed model may have.
+
+    A product of ``rank`` terms below 2**24 * 2**20 stays at or below 2**53
+    up to rank 512, so it is exact in int64 and in float64.
+    """
+    from trajectory_codec.native.spectrum_rank import MAX_RANK
+
+    return min(MAX_RANK, shape[0], 3 * shape[1])
+
+
+def _metadata(shape, profile, step, weights='rows', rank=None):
     return dict(
         schema=1,
         kind=MODEL_KIND,
         shape=list(shape),
         profile=profile,
-        rank=_rank(shape, profile),
+        rank=rank if profile == COMPUTED else _rank(shape, profile),
         coefficient_step=step,
         max_curve_bits=MAX_BITS,
         max_weight=MAX_WEIGHT,
@@ -117,7 +134,16 @@ def _nearest(weights):
 
 
 def iter_models(
-    X, profile, epsilon, factors, *, max_work_bytes=256 << 20, neighbours=None, nearest=False
+    X,
+    profile,
+    epsilon,
+    factors,
+    *,
+    max_work_bytes=256 << 20,
+    neighbours=None,
+    nearest=False,
+    correction_step=None,
+    record=None,
 ):
     """One decomposition, serialized once per coefficient step ``factor * epsilon``.
 
@@ -128,6 +154,11 @@ def iter_models(
     then needs the same graph) and ``nearest`` allows the graph the decoder
     builds itself. The storage is the one whose model is smallest at the first
     step, and the later steps keep it.
+
+    The profile ``basis`` needs ``correction_step``, the lattice of the
+    correction that will follow: its rank is the one with the smallest
+    estimated model and corrections over these steps. ``record``, a dict,
+    receives what was estimated.
     """
     import numpy as np
     from threadpoolctl import threadpool_limits
@@ -138,9 +169,14 @@ def iter_models(
         not isinstance(X, np.ndarray)
         or X.dtype != np.float32
         or X.ndim != 3
-        or profile not in PROFILES
+        or profile not in PROFILES + (COMPUTED,)
     ):
         raise ValueError('Expected a bounded float32 XYZ field and integer-basis profile')
+    computed = profile == COMPUTED
+    if computed != (correction_step is not None) or (
+        computed and not (math.isfinite(correction_step) and correction_step > 0)
+    ):
+        raise ValueError('A computed rank needs the correction step, and only it does')
     if type(max_work_bytes) is not int or not 1 << 20 <= max_work_bytes <= 256 << 20:
         raise ValueError('Integer basis workspace must be an integer from 1 to 256 MiB')
     factors = tuple(factors)
@@ -155,7 +191,7 @@ def iter_models(
     if workspace_bound(shape) > max_work_bytes:
         raise MemoryError('Integer basis fitting workspace exceeds budget')
     n, t, _ = X.shape
-    rank = _rank(shape, profile)
+    rank = _top(shape) if computed else _rank(shape, profile)
     a = X.reshape(n, 3 * t).astype(np.float64)
     if not np.all(np.isfinite(a)):
         raise ValueError('Integer basis requires all source samples finite')
@@ -169,8 +205,28 @@ def iter_models(
         with np.errstate(divide='ignore'):
             wanted = np.ceil(np.log2(reach / (2 * ROW_SLACK * float(epsilon))))
         bits = np.clip(np.where(np.isfinite(wanted), wanted, 0), 0, MAX_BITS).astype('u1')
-        del u
         curves = np.rint(vt[:rank] * (2.0 ** bits.astype(np.float64))[:, None]).astype('<i4')
+        if computed:
+            from trajectory_codec.native import spectrum_rank
+
+            projected = u[:, :rank] * singular[:rank]
+            del u
+            rank, estimate = spectrum_rank.choose(
+                a,
+                projected,
+                curves,
+                bits,
+                float(epsilon),
+                factors,
+                float(correction_step),
+                max_model_bytes=MAX_MODEL_BYTES,
+            )
+            del projected
+            if record is not None:
+                record.update(estimate)
+            bits, curves = bits[:rank], curves[:rank]
+        else:
+            del u
         decoded = curves / (2.0 ** bits.astype(np.float64))[:, None]
         # Refit to the curves the decoder will see. Zero curves get zero weight.
         coefficients = np.linalg.lstsq(decoded.T, a.T, rcond=None)[0].T
@@ -202,7 +258,7 @@ def iter_models(
                     curves=stored,
                     weights=_bitplanes(by_curve.reshape(-1, 1)),
                 ),
-                _metadata(X.shape, profile, step, storage),
+                _metadata(X.shape, profile, step, storage, rank),
                 compression='zstd',
                 level=19,
             )
@@ -224,7 +280,7 @@ def decode_model(blob, shape, profile, budget, neighbours=None):
     from trajectory_codec import container, row_prediction
     from trajectory_codec.native.temporal_layout import _unbitplanes
 
-    if profile not in PROFILES:
+    if profile not in PROFILES + (COMPUTED,):
         raise ValueError('Unknown integer-basis profile')
     shape = _shape(list(shape))
     if type(budget) is not int or not 1 << 20 <= budget <= 256 << 20:
@@ -236,7 +292,12 @@ def decode_model(blob, shape, profile, budget, neighbours=None):
     step = m.get('coefficient_step') if isinstance(m, dict) else None
     if type(step) is not float or not math.isfinite(step) or step <= 0:
         raise ValueError('Integer basis settings differ from the frozen profile')
-    storage = next((k for k in WEIGHT_STORAGES if m == _metadata(shape, profile, step, k)), None)
+    rank = m.get('rank')
+    if profile == COMPUTED and (type(rank) is not int or not 1 <= rank <= _top(shape)):
+        raise ValueError('Integer basis settings differ from the frozen profile')
+    storage = next(
+        (k for k in WEIGHT_STORAGES if m == _metadata(shape, profile, step, k, rank)), None
+    )
     if storage is None:
         raise ValueError('Integer basis settings differ from the frozen profile')
     if storage == 'neighbours' and neighbours is None:
@@ -282,7 +343,7 @@ def predict(arrays, step):
     rank, t, _ = curves.shape
     top = int(bits.max(initial=0))
     # Bring every curve to the finest precision; all products and sums below
-    # stay under 2**24 * 2**20 * 64 = 2**50 and are exact in int64 and float64.
+    # stay at or under 2**24 * 2**20 * 512 = 2**53 and are exact in int64 and float64.
     aligned = (curves << (top - bits)[:, None, None]).reshape(rank, 3 * t)
     weights = arrays['weights']
     scale = step * 2.0**-top

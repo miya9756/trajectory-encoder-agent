@@ -260,9 +260,9 @@ class SparseStageArchives(unittest.TestCase):
                 )[:2]
 
         blob, plan = select(profile='fast')
-        self.assertEqual([row['label'] for row in plan['candidates']], ['basis64+sparse'])
-        self.assertEqual(plan['selected']['label'], 'basis64+sparse')
-        self.assertEqual(blob, select(candidates=['basis64+sparse'])[0])
+        self.assertEqual([row['label'] for row in plan['candidates']], ['basis+sparse'])
+        self.assertEqual(plan['selected']['label'], 'basis+sparse')
+        self.assertEqual(blob, select(candidates=['basis+sparse'])[0])
         self.assertGreaterEqual(len(blob), len(select()[0]))
         record = decode_archive(blob)
         self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())

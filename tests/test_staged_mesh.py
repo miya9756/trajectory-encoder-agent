@@ -44,17 +44,18 @@ class StagedMeshSelection(unittest.TestCase):
 
     def test_rows_are_the_product_of_the_stage_axes(self):
         rows = catalogue.candidates('mesh-staged')
-        # Every order meets every base stack; the sparse stage needs an exact base.
+        # Every order meets every base stack; the sparse stage needs an exact
+        # base, and only it admits the base whose rank is computed for it.
         expected = [
             (order, list(bases), residual)
             for residual in catalogue.STAGE_RESIDUALS
-            for bases in catalogue.STAGE_BASES
+            for bases in catalogue.STAGE_BASES + catalogue.STAGE_COMPUTED_BASES
             for order in catalogue.STAGE_ORDERS
-            if residual == 'mdz' or bases in catalogue.STAGE_EXACT_BASES
+            if bases in (catalogue.STAGE_BASES if residual == 'mdz' else catalogue.STAGE_EXACT_BASES)
         ]
         self.assertEqual([(r['order'], r['bases'], r['residual']) for r in rows], expected)
         self.assertEqual(len({r['label'] for r in rows}), len(rows))
-        self.assertEqual(len(rows), 26 + 22)
+        self.assertEqual(len(rows), 26 + 22 + 2)
         for row in rows:
             self.assertEqual(row['engine'], 'staged')
             self.assertEqual('family' in row, row['residual'] == 'mdz')
@@ -280,7 +281,7 @@ class StagedMeshSelection(unittest.TestCase):
         self.assertEqual(run('e.trc', '--pipelines', 'sparse'), 0)
         decision = json.loads((folder / 'e.run' / 'decision.json').read_text())
         self.assertEqual(
-            [row['status'] for row in decision['candidates']], ['pass'] * 6, decision['candidates']
+            [row['status'] for row in decision['candidates']], ['pass'] * 4, decision['candidates']
         )
         record = decode_archive((folder / 'e.trc').read_bytes())
         self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())

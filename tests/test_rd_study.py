@@ -36,7 +36,7 @@ def fields():
 class RDStudyContracts(unittest.TestCase):
     def test_full_grid_has_every_series_setting_and_field_once(self):
         cases = study.prepare_cases(fields())
-        self.assertEqual(len(cases), 1261)
+        self.assertEqual(len(cases), 1321)
         counts = {}
         for case in cases:
             counts[case['series']] = counts.get(case['series'], 0) + 1
@@ -45,6 +45,7 @@ class RDStudyContracts(unittest.TestCase):
         self.assertEqual(counts['mdz'], 5 * 12)
         self.assertEqual(counts['mdz-rig'], 5 * 12)
         self.assertEqual(counts['sparse-rig'], 5 * 12)
+        self.assertEqual(counts['sparse-spectrum'], 5 * 12)
         self.assertEqual(counts['native-temporal'], 5)
         self.assertEqual(counts['hevc8-gray'], 6 * 13)
         self.assertEqual(counts['hevc12-lossless'], 13)

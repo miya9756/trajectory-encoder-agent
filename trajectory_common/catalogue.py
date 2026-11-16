@@ -54,7 +54,12 @@ STAGE_BASES = (
 # correction only for the samples the bases leave outside the tolerance, and
 # needs an exact integer base and no external program.
 STAGE_RESIDUALS = ('mdz', 'sparse')
-STAGE_EXACT_BASES = tuple(stack for stack in STAGE_BASES if stack and stack != ('lattice',))
+# ``basis`` is the linear base at a rank computed from the spectrum of the field
+# for the sparse correction that follows it, so only that coder admits it.
+STAGE_COMPUTED_BASES = (('basis',),)
+STAGE_EXACT_BASES = (
+    tuple(stack for stack in STAGE_BASES if stack and stack != ('lattice',)) + STAGE_COMPUTED_BASES
+)
 
 
 def stage_label(order, bases, residual):
@@ -230,7 +235,8 @@ _PROFILES = {
         ),
         # The sparse residual stage next to the dense coders that still win
         # somewhere: strict fluids (native-temporal), the tightest tolerances
-        # (the Morton rows) and the loosest (HRTC).
+        # (the Morton rows) and the loosest (HRTC). The linear base has the
+        # rank its spectrum asks for, so one row stands for every rank.
         'with-sparse': (
             'native-delta',
             'native-temporal',
@@ -239,11 +245,8 @@ _PROFILES = {
             'mdz-morton-lattice',
             'hrtc',
             'mdz-morton-basis',
-            'basis16+sparse',
-            'basis64+sparse',
-            'morton+basis16+sparse',
-            'morton+basis32+sparse',
-            'morton+basis64+sparse',
+            'basis+sparse',
+            'morton+basis+sparse',
         ),
         # The same for articulated fields, such as the tiles of a large mesh.
         # The two rig rows are adjacent and share one fit. A tile has 120 s on
@@ -253,10 +256,8 @@ _PROFILES = {
             'native-delta',
             'mdz-morton',
             'mdz-morton-basis',
-            'basis16+sparse',
-            'basis64+sparse',
-            'morton+basis32+sparse',
-            'morton+basis64+sparse',
+            'basis+sparse',
+            'morton+basis+sparse',
             'rig64+sparse',
             'rig64+basis64+sparse',
         ),
@@ -288,17 +289,16 @@ _PROFILES = {
             'rig64+mdz',
             'rig64+basis64+mdz',
         ),
-        # The six MDZ pipelines and six with the sparse residual stage. Rows
-        # that start with the same rig are adjacent, so it is fitted once.
+        # The six MDZ pipelines and four with the sparse residual stage: the
+        # linear base at its computed rank, and three with a rig. Rows that
+        # start with the same rig are adjacent, so it is fitted once.
         'with-sparse': (
             'mdz',
             'lattice+mdz',
             'morton+mdz',
             'morton+lattice+mdz',
             'basis64+mdz',
-            'basis16+sparse',
-            'basis32+sparse',
-            'basis64+sparse',
+            'basis+sparse',
             'rig32+basis64+sparse',
             'rig64+basis64+mdz',
             'rig64+sparse',
@@ -322,7 +322,7 @@ _PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse
 
 # One row and so no choice: the path that alone stays closest to the selection
 # over the measured inputs, for a caller who cannot afford to measure the others.
-FAST_PATH = 'basis64+sparse'
+FAST_PATH = 'basis+sparse'
 _PROFILES['observed-field']['fast'] = (FAST_PATH,)
 _PROFILES['mesh-staged']['fast'] = (FAST_PATH,)
 
