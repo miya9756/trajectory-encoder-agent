@@ -33,6 +33,9 @@ from . import observed
 
 KIND = 'tiled-observed-field-v1'
 ORDER = 'morton-21-bit-first-observed-position;rows-ascending-within-tile'
+# How the rows are cut into tiles. The archive stores every tile's rows, so the
+# rule is recorded for the reader and never needed to decode.
+ORDERS = {'morton': ORDER, 'given': 'given-row-order;rows-ascending-within-tile'}
 MAX_TILES = 1024
 MAX_TRACKS = MAX_TILES * observed.MAX_TRACKS
 MAX_ARCHIVE_BYTES = 2 << 30
@@ -51,11 +54,20 @@ def tile_tracks_for(frames, tile_slots=TILE_SLOTS):
     return max(1, min(observed.MAX_TRACKS, tile_slots // frames))
 
 
-def plan_tiles(X, valid, tile_tracks):
-    """Row indices of every tile: Morton runs of near-equal size, rows ascending."""
+def plan_tiles(X, valid, tile_tracks, order='morton'):
+    """Row indices of every tile: runs of near-equal size, rows ascending.
+
+    ``morton`` sorts the rows along a Morton curve of their first observed
+    position first; ``given`` cuts the rows as they are, for data whose own
+    order already keeps neighbours together.
+    """
     import numpy as np
 
+    if order not in ORDERS:
+        raise ValueError('Unknown tile order: ' + str(order))
     n, frames, _ = X.shape
+    if order == 'given':
+        return [part.astype('<u4') for part in np.array_split(np.arange(n), -(-n // tile_tracks))]
     key = np.zeros((n, 3), np.float64)
     seen = np.zeros(n, bool)
     for first in range(0, n, 4096):
@@ -93,9 +105,9 @@ def _rows_packet(tiles):
     )
 
 
-def _metadata(shape, dtype, counts):
+def _metadata(shape, dtype, counts, order=ORDER):
     return dict(
-        schema=1, kind=KIND, shape=list(shape), dtype=dtype, order=ORDER, tiles=list(counts)
+        schema=1, kind=KIND, shape=list(shape), dtype=dtype, order=order, tiles=list(counts)
     )
 
 
@@ -124,7 +136,8 @@ def _open(blob, max_work_bytes):
         or any(type(c) is not int or not 1 <= c <= observed.MAX_TRACKS for c in counts)
         or sum(counts) != shape[0]
         or any(c * shape[1] > observed.MAX_SAMPLES for c in counts)
-        or meta != _metadata(shape, meta['dtype'], counts)
+        or meta.get('order') not in ORDERS.values()
+        or meta != _metadata(shape, meta['dtype'], counts, meta['order'])
         or compression != 'none'
     ):
         raise ValueError('Malformed tiled observed-field identity')
@@ -266,6 +279,8 @@ def select_tiled_field(
     tile_wall_seconds=120,
     wall_seconds=3600,
     progress=None,
+    identity_storage=None,
+    order='morton',
 ):
     """Select every spatial tile, pack the winners and audit the packed field.
 
@@ -307,7 +322,7 @@ def select_tiled_field(
     observed._identities(ids, n, 'track_ids', unique=True)
     if organ_labels is not None:
         observed._identities(organ_labels, n, 'organ_labels')
-    tiles = plan_tiles(X, valid, tile_tracks)
+    tiles = plan_tiles(X, valid, tile_tracks, order)
     plan = dict(
         schema=1,
         kind='tiled-observed-field-plan',
@@ -316,7 +331,7 @@ def select_tiled_field(
         epsilon=float(epsilon),
         profile=profile,
         objective=objective,
-        order=ORDER,
+        order=ORDERS[order],
         tile_tracks=tile_tracks,
         tile_work_bytes=tile_work_bytes,
         status='running',
@@ -351,6 +366,7 @@ def select_tiled_field(
                     batch_tracks=batch_tracks,
                     max_work_bytes=tile_work_bytes,
                     wall_seconds=min(left, _wall(tile_wall_seconds, maximum=120)),
+                    identity_storage=identity_storage,
                 )[:2]
             except (observed.FieldSelectionFailure, observed.FieldSelectionTimeout) as error:
                 row.update(error=str(error)[:2048], candidates=_rows(error.plan))
@@ -370,7 +386,9 @@ def select_tiled_field(
         arrays = {'tile%04d' % i: np.frombuffer(a, np.uint8) for i, a in enumerate(archives)}
         arrays['rows'] = np.frombuffer(packed_rows, np.uint8)
         blob = container.pack(
-            arrays, _metadata(X.shape, X.dtype.str, [len(r) for r in tiles]), compression='none'
+            arrays,
+            _metadata(X.shape, X.dtype.str, [len(r) for r in tiles], ORDERS[order]),
+            compression='none',
         )
         if len(blob) > MAX_ARCHIVE_BYTES:
             raise MemoryError('Tiled observed-field archive exceeds its cap')

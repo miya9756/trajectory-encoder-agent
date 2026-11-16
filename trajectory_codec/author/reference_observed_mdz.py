@@ -211,6 +211,7 @@ def _inner_packet(
     work,
     budget,
     inner_profile,
+    identity_storage='legacy',
 ):
     """Assemble the EXISTING observed transport using its unchanged helpers.
 
@@ -223,9 +224,7 @@ def _inner_packet(
     side = dict(times=clock, valid=mask, track_ids=ids, routes=routes)
     if labels is not None:
         side['organ_labels'] = labels
-    identity = container.pack(
-        side, dict(schema=1, kind='observed-reference-identity'), compression='zstd'
-    )
+    identity = base.observed_identity.pack(side, storage=identity_storage)
     if len(identity) > base.MAX_IDENTITY_BYTES:
         raise MemoryError('Exact observed identity side information exceeds cap')
     arrays = dict(identity=np.frombuffer(identity, np.uint8))
@@ -498,6 +497,7 @@ def encode_candidate(
     max_work_bytes=DEFAULT_WORK_BYTES,
     wall_seconds=88,
     model_storage='auto-bitplanes',
+    identity_storage='legacy',
 ):
     """Encode a finite spatial composition, freshly decode and audit the source."""
     import numpy as np
@@ -598,6 +598,7 @@ def encode_candidate(
         nested,
         budget,
         inner_profile,
+        identity_storage,
     )
     del residual
     if not eligible:

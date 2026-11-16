@@ -177,6 +177,7 @@ def _author_observed(row, source, epsilon, binaries, common, wall):
         binary=binaries[family],
         profile=profile,
         wall_seconds=_wall(wall),
+        identity_storage=row['options'].get('identity_storage', 'legacy'),
         **common,
     )
     if family == 'mdz':

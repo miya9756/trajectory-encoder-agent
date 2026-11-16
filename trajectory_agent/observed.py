@@ -570,6 +570,7 @@ def select_field_encoder(
     wall_seconds=120,
     progress=None,
     plas_python=None,
+    identity_storage=None,
 ):
     """Measure a complete finite field catalogue and return its accepted winner.
 
@@ -577,6 +578,8 @@ def select_field_encoder(
     incompatibility are explicit skipped rows. A whole-selection deadline gives
     an incomplete plan and no winner. ``compact`` compares every candidate's
     complete envelope; no inner-format dominance bound is used.
+    ``identity_storage='compact'`` makes the author candidates store row
+    identities and routes as differences; the default keeps their earlier bytes.
     """
     started = time.monotonic()
     deadline = started + _wall(wall_seconds)
@@ -593,6 +596,12 @@ def select_field_encoder(
     ):
         raise ValueError('candidates must contain 1..12 distinct explicit observed-field labels')
     definitions = [candidate_description(label) for label in labels]
+    if identity_storage is not None:
+        if identity_storage not in ('legacy', 'compact'):
+            raise ValueError('Unknown observed identity storage: ' + str(identity_storage))
+        for definition in definitions:
+            if definition['engine'] in ('author', 'mdz-spatial'):
+                definition['options']['identity_storage'] = identity_storage
     if progress is not None and not callable(progress):
         raise ValueError('progress must be an observational callable or None')
     binaries = _binaries(decoder_binaries)

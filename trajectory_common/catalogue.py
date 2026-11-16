@@ -192,6 +192,21 @@ _PROFILES = {
         'with-video': _labels('observed-field', 10) + ('plas-hevc',),
         'with-video-cuda': _labels('observed-field', 10) + ('plas-hevc-cuda',),
         'with-bases': _labels('observed-field', 10) + ('mdz-basis', 'mdz-morton-basis'),
+        # For articulated fields, such as the tiles of a large mesh: the rig
+        # under MDZ in place of the two native rows that never won on them.
+        'with-rig': (
+            'native-delta',
+            'native-temporal',
+            'native-grouped-motion',
+            'mdz',
+            'mdz-morton',
+            'mdz-lattice',
+            'mdz-morton-lattice',
+            'hrtc',
+            'mdz-basis',
+            'mdz-morton-basis',
+            'mdz-rig',
+        ),
     },
     'mesh-staged': {
         # The six members of the nested MDZ selector, in its trial order.

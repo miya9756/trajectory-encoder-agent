@@ -129,7 +129,7 @@ class TrianglePackets(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     packet.unpack(broken, vertices)
         negative = packet._delta_arrays(faces)
-        negative['a'] = packet._planes(np.full(len(faces), -1))
+        negative['a'] = packet.planes(np.full(len(faces), -1))
         with self.assertRaises(ValueError):
             packet.unpack(repack(negative, dict(meta, coding='delta')), vertices)
 

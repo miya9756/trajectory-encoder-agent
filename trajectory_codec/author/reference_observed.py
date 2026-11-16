@@ -31,6 +31,7 @@ from trajectory_common.reference_transport import hexadecimal
 from trajectory_common.archive_registry import REFERENCE_MODULES
 from trajectory_common.mdz_policy import effective_profile, unsafe_full_probe
 from trajectory_codec.field import Field
+from trajectory_codec.author import observed_identity
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 
@@ -413,28 +414,10 @@ def _unpack(blob, max_work_bytes):
     if len(s) != 1 or d != np.uint8 or not 0 < length <= MAX_IDENTITY_BYTES:
         raise ValueError('Malformed observed reference identity stream')
     arrays, _ = container.unpack(blob, max_bytes=raw)
-    identity_blob = arrays['identity'].tobytes()
-    ii, dd, _ = _layout(identity_blob, MAX_IDENTITY_BYTES, 6)
-    if ii['metadata'] != dict(schema=1, kind='observed-reference-identity'):
-        raise ValueError('Malformed observed reference identity packet')
-    required = {'times', 'valid', 'track_ids', 'routes'}
-    if set(dd) not in (required, required | {'organ_labels'}):
-        raise ValueError('Observed reference identity fields differ')
-    if dd['times'] != ((t,), np.dtype('<f8'), t * 8) or dd['valid'] != (
-        (n, t),
-        np.dtype('bool'),
-        n * t,
-    ):
-        raise ValueError('Observed reference clock/mask descriptors differ')
-    route_shape, route_dtype, route_length = dd['routes']
-    if len(route_shape) != 1 or route_dtype != np.dtype('<u4') or route_length > MAX_ROUTES * 4:
-        raise ValueError('Malformed bounded original-row routes')
-    for key in ('track_ids', 'organ_labels'):
-        if key in dd:
-            shape, dtype, _ = dd[key]
-            if shape != (n,) or dtype.kind not in 'iu' or dtype.itemsize > 8:
-                raise ValueError('Malformed exact original row metadata')
-    identity, _ = container.unpack(identity_blob, max_bytes=MAX_IDENTITY_BYTES)
+    # Legacy and compact identity packets both restore the exact original rows.
+    identity = observed_identity.unpack(
+        arrays['identity'].tobytes(), n, t, max_bytes=MAX_IDENTITY_BYTES, max_routes=MAX_ROUTES
+    )
     clock, valid, ids, labels = (
         identity['times'],
         identity['valid'],
@@ -592,8 +575,13 @@ def encode_candidate(
     organ_labels=None,
     max_work_bytes=DEFAULT_WORK_BYTES,
     wall_seconds=88,
+    identity_storage='legacy',
 ):
-    """Encode a complete observed field and freshly audit every original sample."""
+    """Encode a complete observed field and freshly audit every original sample.
+
+    ``identity_storage='compact'`` stores row identities and routes as
+    differences (``observed_identity``); the default reproduces earlier bytes.
+    """
     import numpy as np
     from trajectory_codec import api, container
 
@@ -611,9 +599,7 @@ def encode_candidate(
     if labels is not None:
         side['organ_labels'] = labels
     started = time.monotonic()
-    identity = container.pack(
-        side, dict(schema=1, kind='observed-reference-identity'), compression='zstd'
-    )
+    identity = observed_identity.pack(side, storage=identity_storage)
     if len(identity) > MAX_IDENTITY_BYTES:
         raise MemoryError('Exact observed identity side information exceeds cap')
     arrays = dict(identity=np.frombuffer(identity, np.uint8))

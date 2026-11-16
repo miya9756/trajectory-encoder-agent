@@ -59,6 +59,17 @@ class TiledFieldTests(unittest.TestCase):
         # The never-observed row has no position and goes to the last tile.
         self.assertIn(5, tiles[-1])
 
+    def test_given_order_cuts_contiguous_rows_and_round_trips(self):
+        tiles = tiled_field.plan_tiles(self.x, self.valid, 64, 'given')
+        self.assertEqual(np.concatenate(tiles).tolist(), list(range(300)))
+        blob, plan = self.encode(order='given')
+        self.assertEqual(plan['order'], tiled_field.ORDERS['given'])
+        record = tiled_field.decode_tiled_field(blob, max_work_bytes=512 << 20)
+        self.assertEqual(record.track_ids.tobytes(), self.ids.tobytes())
+        np.testing.assert_array_equal(record.valid, self.valid)
+        with self.assertRaises(ValueError):
+            tiled_field.plan_tiles(self.x, self.valid, 64, 'random')
+
     def test_roundtrip_keeps_identity_and_counts_every_byte(self):
         blob, plan = self.encode()
         self.assertEqual(plan['status'], 'selected')

@@ -72,6 +72,7 @@ written:
 | `observed-field` (births, retirement, gaps) | [observed.py](trajectory_agent/observed.py) `select_field_encoder` | the complete field | archive bytes and plan |
 | `observed-field`, above the selector's limits | [tiled_field.py](trajectory_agent/tiled_field.py) `select_tiled_field` | spatial tiles, each one complete `select_field_encoder` run | one container of the tile archives and plan |
 | `mesh-staged` (a complete mesh through staged pipelines) | [staged_mesh.py](trajectory_agent/staged_mesh.py) `select_staged_mesh` | every requested pipeline on the complete mesh, each decoded through the public decoder and audited | archive bytes and plan |
+| a mesh above the selector's limits | [tiled_mesh.py](trajectory_agent/tiled_mesh.py) `select_tiled_mesh` | the vertices as a tiled observed field; the triangle list once, in the compact packet | one container of the tiled field and the triangle packet, and plan |
 | `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
 
 The mesh and observed-field selectors charge the retained incumbent to the
@@ -82,6 +83,8 @@ Complete archives decode through [archive.py](trajectory_agent/archive.py)
 `decode_archive`. Three paths have their own readers because their files are not
 single archives: native file streams (`trajectory_codec/cli.py`), indexed mesh
 sequences (`trajectory_codec/mesh/mesh_sequence.py`) and the local player.
+Tiled fields and tiled meshes are containers of archives with their own entry
+points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
 
 ## `trajectory_codec` layout
 
@@ -123,7 +126,8 @@ Each kind has one home, and a pipeline is named by its path,
 | order | `given`, `morton` | `native/ordering.py`; the permutation is stored and counted | changes no value, only which rows are neighbours |
 | base (a stack) | `lattice`; `basis16/32/64`; `rig16..128`; a rig followed by `basis64` | `native/motion_model.py`, `native/integer_basis.py`, `native/integer_rig.py`, stacked by `native/layered_base.py` | serialized, decoded, and only then subtracted; promises no error bound; the integer bases decode bit-identically everywhere |
 | residual coder | `mdz` | `author/reference_mdz.py` | bounds what the bases leave within `epsilon` |
-| side information | triangles `legacy` or `compact`; clock; identities | `mesh/topology_packet.py`, `mesh/mesh_identity.py` | exact |
+| side information | triangles `legacy` or `compact`; row identities and routes `legacy` or `compact`; clock | `mesh/topology_packet.py`, `author/observed_identity.py`, both on `integer_planes.py` | exact |
+| partition | whole field; visibility intervals; tiles in `morton` or `given` order | `trajectory_agent/tiled_field.py`, `trajectory_agent/tiled_mesh.py` | every part is one complete selection; a mesh's triangles are never cut |
 
 The axes and the rows they generate are data in
 [catalogue.py](trajectory_common/catalogue.py) (`STAGE_ORDERS`, `STAGE_BASES`,

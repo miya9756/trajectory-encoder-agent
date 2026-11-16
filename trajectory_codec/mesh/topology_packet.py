@@ -28,6 +28,8 @@ No numerical package is imported at module level.
 
 from __future__ import annotations
 
+from trajectory_codec.integer_planes import integers, planes
+
 STORAGES = ('legacy', 'compact')
 CODINGS = ('delta', 'neighbour')
 NEIGHBOURS = 32
@@ -40,27 +42,6 @@ _NAMES = {'delta': ('a', 'b', 'c'), 'neighbour': ('a', 'b', 'c', 'second', 'thir
 
 def _metadata(vertices, faces, coding):
     return dict(schema=2, vertices=vertices, faces=faces, coding=coding)
-
-
-def _planes(values):
-    """Zigzag integers as the byte planes of the narrowest unsigned type."""
-    import numpy as np
-
-    v = np.asarray(values, np.int64)
-    z = ((v << 1) ^ (v >> 63)).astype(np.uint64)
-    peak = int(z.max()) if z.size else 0
-    width = 1 if peak < 1 << 8 else 2 if peak < 1 << 16 else 4 if peak < 1 << 32 else 8
-    raw = z.astype('<u%d' % width).view(np.uint8).reshape(-1, width)
-    return np.ascontiguousarray(raw.T)
-
-
-def _integers(planes):
-    import numpy as np
-
-    width, count = planes.shape
-    raw = np.ascontiguousarray(planes.T).reshape(-1)
-    z = raw.view('<u%d' % width).astype(np.uint64) if count else np.zeros(0, np.uint64)
-    return (z >> np.uint64(1)).astype(np.int64) ^ -(z & np.uint64(1)).astype(np.int64)
 
 
 def _candidates(first, second, a, b):
@@ -91,9 +72,9 @@ def _delta_arrays(faces):
 
     f = faces.astype(np.int64)
     return dict(
-        a=_planes(np.diff(f[:, 0], prepend=0)),
-        b=_planes(f[:, 1] - f[:, 0]),
-        c=_planes(f[:, 2] - f[:, 1]),
+        a=planes(np.diff(f[:, 0], prepend=0)),
+        b=planes(f[:, 1] - f[:, 0]),
+        c=planes(f[:, 2] - f[:, 1]),
     )
 
 
@@ -119,9 +100,9 @@ def _neighbour_arrays(faces):
             far_c.append(c - a)
         _link(lists, a, b, c)
     return dict(
-        a=_planes(np.diff(f[:, 0], prepend=0)),
-        b=_planes(far_b),
-        c=_planes(far_c),
+        a=planes(np.diff(f[:, 0], prepend=0)),
+        b=planes(far_b),
+        c=planes(far_c),
         second=np.frombuffer(bytes(second), np.uint8),
         third=np.frombuffer(bytes(third), np.uint8),
     )
@@ -130,7 +111,7 @@ def _neighbour_arrays(faces):
 def _delta_faces(arrays, count):
     import numpy as np
 
-    a, b, c = (_integers(arrays[name]) for name in ('a', 'b', 'c'))
+    a, b, c = (integers(arrays[name]) for name in ('a', 'b', 'c'))
     if not len(a) == len(b) == len(c) == count:
         raise ValueError('Triangle packet streams differ from the stored triangle count')
     first = np.cumsum(a)
@@ -141,8 +122,8 @@ def _delta_faces(arrays, count):
 def _neighbour_faces(arrays, count):
     import numpy as np
 
-    step = _integers(arrays['a'])
-    far_b, far_c = _integers(arrays['b']).tolist(), _integers(arrays['c']).tolist()
+    step = integers(arrays['a'])
+    far_b, far_c = integers(arrays['b']).tolist(), integers(arrays['c']).tolist()
     second, third = arrays['second'].tolist(), arrays['third'].tolist()
     if not len(step) == len(second) == len(third) == count:
         raise ValueError('Triangle packet streams differ from the stored triangle count')
