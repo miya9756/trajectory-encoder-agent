@@ -56,7 +56,8 @@ Scopes are distinct and so are their profiles: `trajectory` (native streaming po
 
 - Keep numerical imports out of capability and decoder-route discovery.
 - Archive bytes cannot select imports or executable paths; only the explicit product registry and trusted caller configuration can do so.
-- Preserve the different packet, field, mesh, stream, indexed-sequence and browser interfaces. Shared contracts do not erase their different limits or typed records.
+- Preserve the different packet, field, mesh, stream and indexed-sequence interfaces. Shared contracts do not erase their different limits or typed records.
+- There is one viewer, `trajectory player`. It decodes through the decoder registry; do not add a second decoder in another language beside it.
 - Use shared runtime helpers rather than importing private infrastructure from another codec.
 - Keep modules small and place a new codec module in its family subpackage (`native`, `mesh`, `author` or `video`).
 

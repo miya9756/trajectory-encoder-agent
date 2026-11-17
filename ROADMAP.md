@@ -52,7 +52,8 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C18 | 17 Nov | `45e0b54` | Exact speed-ups | Encoding 24% less, decoding 54% less, same bytes |
 | C19 | 17 Nov | `db4c653` | Rig-or-not from estimates; cheaply fitted rig; two mesh rows | Estimates dropped; on 17 unread sequences 0.5% larger, 3.2 times faster |
 | C20 | 17 Nov | `8cc5457` | Fifth repetition of the study; the paper becomes a report on the shipped method; this file | 169 selections in 1,372 core-seconds; history moved here |
-| C21 | 17 Nov | this commit | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
+| C21 | 17 Nov | `e56403d` | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
+| C22 | 17 Nov | this commit | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
 
 ## Selector lists over time
 
@@ -76,7 +77,7 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 ### A1. Native codecs and the GrowFields bake (2 November; `ce5a619`, `16468b4`)
 - Question: can a bounded tool choose among native temporal and spatial encoders and audit every original sample?
 - Result: selection on a pilot of tracks, temporal and spatial compression, and browser-side spline decoding. All 236,045 visible GrowFields samples were verified against the packaged browser decoder.
-- Evidence: `docs/trajectory-benchmark`, `docs/spatiotemporal-benchmark`, `docs/trajectory-grouped-benchmark`, `trajectory_agent/web/growfields/report.json`.
+- Evidence: `docs/trajectory-benchmark`, `docs/spatiotemporal-benchmark`, `docs/trajectory-grouped-benchmark`, `docs/demos/growfields/report.json`.
 
 ### A2. Native mesh codecs and the cloth study (2 November; `72dd0fe`)
 - Question: do control-field and mesh-graph codecs compress fixed-topology meshes under a complete-packet account?
@@ -283,6 +284,12 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Data: `paper/video` (a console animation of the first four-member selector, with a vertex sample of one DeformingThings4D character) was not referenced anywhere and is deleted; it remains in the git history. After that the only third-party geometry in the repository is the GrowFields demo bundle, derived from CC BY 4.0 data; `LICENSES/DATA-NOTICE.md` and the page footer now credit the dataset, TrackPlant3D and Pheno4D and state the changes made.
 - Dead references: the requirements file that repeated `pyproject.toml`, two personal fallback paths to Node, and the unexplained "4d-relight" in the video adapter's docstring.
 - Author statement: reworded so that the directions the owner set are credited to the owner.
+
+### C22. The two demo pages retired (17 November)
+- The owner's decision: retire the GrowFields page and the mesh demo page now that the player covers them.
+- Removed: `trajectory_agent/web/growfields` and `web/mesh` with their JavaScript decoders, the browser bundle bridge `trajectory_agent/browser_codec.py` (format BTRJ), the scripts that baked and built the two pages, their tests and fixtures, and the bundled GrowFields trajectories. They remain in the git history up to `e56403d`.
+- Kept: the bake's record and provenance, now `docs/demos/growfields/report.json` and `provenance.json`; the browser validation records under `docs/`; `scripts/train_growfields_demo.py` and `scripts/verify_growfields_bake.py`, which prepare and check the GrowFields field of the study.
+- Consequence: archives are decoded by Python only. A page that decodes in the browser without a server no longer exists; `trajectory player export` still writes a preview that the player page opens offline. `AGENTS.md` no longer lists a browser interface and asks for one viewer and one decoder.
 
 ## Negative results in one list
 

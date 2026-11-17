@@ -303,4 +303,4 @@ python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
 - [ROADMAP.md](ROADMAP.md): the development record and the open directions.
 - [Selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md): for an external coding agent driving a selection.
 - [Source provenance](SOURCE_PROVENANCE.json): extraction history and attribution. The published encoders keep their references; see the paper's bibliography.
-- [Third-party data](LICENSES/DATA-NOTICE.md): which data the repository contains, under which licence, and whom to credit. The only third-party geometry it holds is the GrowFields demo bundle (CC BY 4.0 source data); every other dataset is measured, not included.
+- [Third-party data](LICENSES/DATA-NOTICE.md): which data the repository contains, under which licence, and whom to credit. The repository holds no third-party geometry: every dataset is measured, not included.

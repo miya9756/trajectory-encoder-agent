@@ -24,4 +24,4 @@ license-files = ["LICENSES/PLAS-Apache-2.0.txt", "LICENSES/PLAS-NOTICE.md", "LIC
 include = ["trajectory_agent*", "trajectory_codec*", "trajectory_common*", "benchmarks*"]
 
 [tool.setuptools.package-data]
-"trajectory_agent" = ["web/player/*.html", "web/player/*.css", "web/player/*.js", "web/player/*.tview", "web/growfields/*.html", "web/growfields/*.css", "web/growfields/*.js", "web/growfields/*.btrj", "web/growfields/*.json", "web/mesh/*.html", "web/mesh/*.css", "web/mesh/*.js"]
+"trajectory_agent" = ["web/player/*.html", "web/player/*.css", "web/player/*.js", "web/player/*.tview"]

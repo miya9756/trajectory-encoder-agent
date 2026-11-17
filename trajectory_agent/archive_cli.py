@@ -1,7 +1,7 @@
 """Bounded transactional I/O for the supported in-memory archive decoder.
 
 File streams and indexed .mseq files are decoded by ``trajectory decode``, which
-routes by file magic; browser bundles use their web player.
+routes by file magic; a .tview file is a display preview of the player, not an archive.
 This CLI never assumes access to the original source trajectories.
 All numerical work runs in a fresh supervised process with limits installed
 before numerical imports; the parent owns publication and failure cleanup.
@@ -283,8 +283,8 @@ def _worker(request_path):
             )
         if blob.startswith(b'MSEQ0001'):
             raise ValueError('Indexed mesh sequences use trajectory decode INPUT -o NEW.npy')
-        if blob.startswith((b'TVIEW001', b'BTRJ')):
-            raise ValueError('Browser playback bundles use their existing web player')
+        if blob.startswith(b'TVIEW001'):
+            raise ValueError('A .tview file is a display preview for trajectory player, not an archive')
         wall = request['deadline'] - time.monotonic()
         if wall <= 0:
             raise TimeoutError('Archive action exhausted its whole-action wall budget')

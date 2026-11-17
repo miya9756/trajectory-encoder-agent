@@ -474,7 +474,8 @@ Limits are never raised automatically so that a favored candidate can finish, be
 
 \subsection{One command}
 
-The user-facing surface is one program with a handful of verbs: \code{inspect}, \code{compress}, \code{decode}, and a few more for sequences and playback.
+The user-facing surface is one program with a handful of verbs: \code{inspect}, \code{compress}, \code{decode}, and a few more for sequences and for viewing.
+The viewer, \code{player}, opens every archive through the decoder registry of \cref{sec:design}, so there is no second decoder to keep in step.
 \code{compress} decides the scope from the inputs it is given (triangles mean a mesh, identities mean an observed field); \code{decode} reads the format name from the file.
 Each run writes into a new directory and refuses to overwrite an old one, so the evidence of an earlier decision is never lost by accident.
 

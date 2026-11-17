@@ -170,19 +170,6 @@ class MeshBundlePublicationContracts(unittest.TestCase):
                 output, "example.json", lambda: script.build(output)
             )
 
-    def test_export_rolls_back_preview_if_report_cannot_publish(self):
-        script = load_script("export_mesh_demo")
-        blob, _, x, _, _ = fixture()
-        with tempfile.TemporaryDirectory() as name:
-            folder = Path(name)
-            source, archive, output = folder / "X.npy", folder / "mesh.mtrc", folder / "preview"
-            np.save(source, x, allow_pickle=False)
-            archive.write_bytes(blob)
-            with mock.patch.object(sys, "path", [str(ROOT / "scripts"), *sys.path]):
-                self.assert_raced_last_file_is_preserved(
-                    output, "player.json", lambda: script.export(source, archive, output, 0.002)
-                )
-
     def test_cli_archive_link_failure_rolls_back_summary_and_keeps_failure_evidence(self):
         _, _, x, times, faces = fixture()
         with tempfile.TemporaryDirectory() as name:

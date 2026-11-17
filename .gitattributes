@@ -1,6 +1,5 @@
 # Preserve archived evidence byte identities and encoded binary payloads.
 docs/** -text
-*.btrj -text
 *.tview -text
 
 # Keep third-party license notices byte-for-byte, including upstream whitespace.

@@ -26,15 +26,11 @@ player-browser-contracts:
   image: node:22-alpine
   script:
     - node --max-old-space-size=256 tests/player.test.mjs
-    - node --max-old-space-size=256 tests/browser-codec.test.mjs
-    - node --max-old-space-size=256 tests/growfields-webgl.test.mjs
-    - node --max-old-space-size=256 tests/mesh-player.test.mjs
 
 build-static-player:
   stage: build
   script:
     - python scripts/build_player.py --output public
-    - python scripts/build_growfields_demo.py --output public/growfields --without-reference
   artifacts:
     paths:
       - public/

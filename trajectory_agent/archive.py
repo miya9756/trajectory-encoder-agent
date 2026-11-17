@@ -2,8 +2,8 @@
 
 Native packets keep their existing records, including optional coverage fields.
 Optional author formats require caller-supplied pinned executables; archive data
-cannot choose Python imports or executable paths. File streams, indexed mesh
-sequences and browser playback bundles retain their separate entry points.
+cannot choose Python imports or executable paths. File streams and indexed
+mesh sequences retain their separate entry points.
 
 The wall budget is cumulative through framing and optional author dispatch.
 Native libraries cannot be preempted safely in-process: library callers install
@@ -44,7 +44,7 @@ def _header(blob, available_work):
         header_bytes, _ = container.frame(blob, check=False)
     except ValueError as error:
         raise ValueError(
-            'Unsupported archive: file streams, .mseq and browser bundles use separate decoders'
+            'Unsupported archive: file streams and .mseq use separate decoders'
         ) from error
     size = len(header_bytes)
     # JSON containers cost more than their serialized text. Reserve a bounded
