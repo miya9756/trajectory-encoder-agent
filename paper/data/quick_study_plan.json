@@ -1,0 +1,15 @@
+{
+ "schema": 1,
+ "status": "written before either driver run started",
+ "code_commit": "db4c6534c03ba4b73f31249b5fa13113645af71a",
+ "fields": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/refactor-rd-nov12/fields.json",
+ "runs": {
+  "selector": "series selector: 169 cases, performance core 0 (study-selector)",
+  "alone": "series sparse-spectrum (the pipeline basis+sparse alone on the twelve meshes): 60 cases, performance core 0, after the selector run ends (study-spectrum)"
+ },
+ "limits": "the driver defaults: 180 s per trial, 256 MiB work; the staged mesh selection has 150 s of the trial",
+ "machine": "Turbo Boost off (intel_pstate/no_turbo = 1); nothing else running besides the driver; the pooled jobs of plan.json and the two document helpers had all ended",
+ "development": "These thirteen fields are development fields of everything on the lists, including the cheap rig fit and the choice of two rows (the twelve meshes were pilot fields). The run measures the shipped lists under the study protocol; it is not a test on new data.",
+ "comparison": "spectrum/study-selector and spectrum/study-spectrum (commit 1fab40f: four rows for meshes, rigs fitted on all vertices, before the exact speed-ups of 45e0b54), same driver, limits, core and machine state.",
+ "rule": "every case reported; no retries"
+}

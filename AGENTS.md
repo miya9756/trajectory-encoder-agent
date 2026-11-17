@@ -6,7 +6,8 @@ This is a bounded compression tool for dense trajectories: it chooses an encoder
 
 - [ARCHITECTURE.md](ARCHITECTURE.md) is the module map: packages, the static tables (decoder registry, capability cards, candidate catalogue), the single search loop and where to change things. Read it first.
 - [README.md](README.md) has the commands and calls for each kind of input, what is guaranteed, and the current results. Before changing a codec or route, read [where to change things](ARCHITECTURE.md#where-to-change-things).
-- The paper, [paper/trajectory-encoder-agent.pdf](paper/trajectory-encoder-agent.pdf), is the one document for human readers: main text and supplement in one file, covering the method, the formats, every measurement and how each selector member was found and tested. Its sources are in `paper/`.
+- The paper, [paper/trajectory-encoder-agent.pdf](paper/trajectory-encoder-agent.pdf), is the technical report for human readers: main text and supplement in one file, covering the method as shipped, the formats and every measurement. It describes what the system is, not how it came about. Its sources are in `paper/`.
+- [ROADMAP.md](ROADMAP.md) is the development record: the order of the experiments, what was tried and dropped, which data each component was designed and tested on, and the decisions that steered the work. Chronology belongs there, not in the paper.
 - For compression or selection work, follow the [selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md).
 - Everything else under `docs/` is recorded evidence. Open it only to check a specific claim.
 
@@ -34,7 +35,7 @@ Scopes are distinct and so are their profiles: `trajectory` (native streaming po
 ## Evidence
 
 - Keep raw benchmark evidence, measured source snapshots, manifests and original witnesses intact.
-- Human documents retired before the cookbook are preserved by original path and hash in `docs/history/narrative-snapshot.zip`. The cookbook that replaced them was itself removed in favour of the paper and remains in the git history. Current explanations live in the paper and the README; do not add another narrative document under `docs/`.
+- Human documents retired before the cookbook are preserved by original path and hash in `docs/history/narrative-snapshot.zip`. The cookbook that replaced them was itself removed in favour of the paper and remains in the git history. Current explanations live in the paper and the README, and the development record in `ROADMAP.md`; do not add another narrative document under `docs/`.
 - New measurements receive new source/configuration fingerprints. Previously tested inputs cannot be called newly unseen.
 - Do not weaken a historical source guard to accept a refactored checkout.
 - Decoder formats may evolve: version incompatible changes and regenerate compressed assets with new identities. Do not present regenerated files as original measured witnesses.

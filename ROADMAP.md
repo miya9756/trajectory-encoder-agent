@@ -1,0 +1,349 @@
+# Roadmap and development record
+
+This file records how the Trajectory Encoder Agent reached its present form: the order of the experiments, what each measured, what was tried and dropped, and the conversations that changed the direction of the work. The paper ([paper/trajectory-encoder-agent.pdf](paper/trajectory-encoder-agent.pdf)) describes the method as shipped; this file records how it got there.
+
+## Reading this file
+
+- Dates are commit dates (UTC+1), all in 2026. Commit ids are short hashes on `master` unless a branch is named.
+- *The study* is the comparison on thirteen fields: one GrowFields point field with births, six cloth meshes and six DeformingThings4D (DT4D) meshes, each at thirteen tolerances (169 selections).
+- Rates are bits per observed position (b/p); raw float32 positions cost 96. The *middle tolerance* is `0.0005 x` the diagonal of the first frame's bounding box (0.5 source units for GrowFields).
+- Every number is copied from a commit message, a frozen plan, the paper and README as of commit `db4c653`, or a file under `paper/data` or `docs/`. Items marked *session record* come from the log of the working sessions and have no file in the repository.
+- A field counts as new only the first time an encoder reads it. Each round says which fields it was developed on.
+- The codec modules were extracted from an earlier project; `SOURCE_PROVENANCE.json` records the base commit and the file hashes.
+
+## Rounds at a glance
+
+| ID | Date | Commits | Round | Outcome |
+| --- | --- | --- | --- | --- |
+| A1 | 2 Nov | `ce5a619`, `16468b4` | Native temporal and spatial codecs, pilot selection, GrowFields bake | First bounded selector and browser playback |
+| A2 | 2 Nov | `72dd0fe` | Native mesh codecs and the cloth study | Full-field mesh selector; 180 evaluation trials passed |
+| A3 | 2-3 Nov | `c77fd44`, `f5c1f69`, `0b47702` | Author encoders: HPEZ, MDZ, HRTC, PFPL, SPERR, Mix-Piece | MDZ compositions become the strongest mesh candidates |
+| A4 | 3 Nov | `15760c1` | Bit-plane layout of the native integers | Native temporal bytes fall 18.80% at the middle bound |
+| A5 | 3-5 Nov | `429e4e4`, `f0e70e7` | Cost of the mesh selection | 47.72 s to 21.14 s; dominated work skipped |
+| A6 | 4 Nov | `dd202f1` | Indexed mesh sequences; six complete DT4D animations | 270 cases passed |
+| A7 | 5 Nov | `6d25ce8`, `e0bec15`, `09293d9` | Matched three-dataset benchmark; common archive decoding | 470 cases passed |
+| A8 | 3-5 Nov | `0b47702`, `c8d3a06`, `c3cf232` | Optimal breakpoints: dynamic programming, SplineOP, linear programming | Negative: a few percent on small windows, nothing on complete fields |
+| A9 | 9 Nov | `ddad735` | Complete rate-distortion curves on three datasets | 353 new cases, 250 aggregates |
+| A10 | 9 Nov | `ca6d341` | Shared temporal breakpoints | Negative: missed its stated target |
+| A11 | 9 Nov | `0a73957` | Observed-field selector with births, retirement and gaps | Ten-member point-field selector |
+| A12 | 10-11 Nov | `178637c`, `c0b20b9` | PLAS grid with HEVC video | Negative under a hard bound: all 65 lossy cases fail |
+| A13 | 11 Nov | `0a02137` | First unified study | 1,021 cases, 201 points |
+| B1 | 12 Nov | `826905c` to `ef5a432` | Consolidation; removal of the breakpoint pilot family | Behaviour unchanged |
+| B2 | 12 Nov | `30e782c`, `678c5a1` | One fresh study driver | Reproduces all 201 points byte for byte |
+| B3 | 12-13 Nov | `ffc942d` to `d7e1ba1`, `3344a33` | Structural refactor in five stages | One record, catalogue, adapter, loop, parser, command |
+| B4 | 13 Nov | `4cc36dd`, `7611d11`, `df2f3e1` | Paper draft and a timing rerun | Sizes of the rerun match all 201 points |
+| C1 | 13 Nov | `f3e1fa2`, `34ee06f` | Learned components: network base, online enhancer | Negative; by-product: the linear base |
+| C2 | 13 Nov | `b255e67`, `d59feed` | Integer linear base as fifth mesh member | DT4D 7.46 to 3.41 b/p |
+| C3 | 14 Nov | `ac31885` | Held-out test of the linear base | 16 new characters 8.49 to 4.06 b/p |
+| C4 | 14 Nov | `1a8f45a`, `0e90d31` (branch), `b50cd7e` | Shared stages of the native tile encoders; per-tile mix | Byte-neutral refactor; mix is negative |
+| C5 | 14 Nov | none | Real data: captured people, one Gaussian scene, tracked centres | Exposed a workspace failure on large point fields |
+| C6 | 15 Nov | `049da96` | Tiling of point fields above the limits | Whole Gaussian scene encodes, 15 tiles |
+| C7 | 15 Nov | `66f2798`, `dc90e83` | Fitted integer rig as sixth mesh member | Held-out characters 4.06 to 3.43 b/p |
+| C8 | 15 Nov | `b943921`, `0fbd253`, `55dfd8c` | First repetition of the study, six mesh members | 169 and 120 cases passed |
+| C9 | 15 Nov | `f947414`, `3651adb` | Bases in the point-field selector; second repetition | GrowFields 4.71 to 2.73 b/p |
+| C10 | 15 Nov | `246094f` | Three further sources under a frozen plan | 456 cells passed; fluids do not gain |
+| C11 | 15 Nov | none | Where the bytes go: a diagnostic | Characters: model and triangles, not residual |
+| C12 | 15 Nov | `9f91189`, `437a566` | Compact triangle packet; stage axes in the catalogue | Triangles 16-22 bits; space around six members is flat |
+| C13 | 16 Nov | `2f36f3e` | Compact identities; tiled meshes | Classic meshes 5.40 to 3.89 b/p sent whole |
+| C14 | 16 Nov | `61ad308` to `63600af` | Sparse corrections as a second residual stage | No MDZ pipeline wins any of 140 selections |
+| C15 | 16 Nov | `a2e919d`, `e8b254c` | Self-contained defaults; third repetition | Cloth 4.99 to 4.11, DT4D 2.90 to 1.87 b/p |
+| C16 | 16 Nov | `765cd6c` | Profile `fast`: one path, no choice | About an eighth of the selection time |
+| C17 | 16 Nov | `1fab40f`, `873acd2` | Rank of the linear base computed from its spectrum; fourth repetition | Cloth 4.11 to 3.40; fluids 7.26 to 5.17 b/p |
+| C18 | 17 Nov | `45e0b54` | Exact speed-ups | Encoding 24% less, decoding 54% less, same bytes |
+| C19 | 17 Nov | `db4c653` | Rig-or-not from estimates; cheaply fitted rig; two mesh rows | Estimates dropped; on 17 unread sequences 0.5% larger, 3.2 times faster |
+| C20 | 17 Nov | this commit | Fifth repetition of the study; the paper becomes a report on the shipped method; this file | 169 selections in 1,372 core-seconds; history moved here |
+
+## Selector lists over time
+
+Each row is a list that the study was run with. Rates are the study totals at the middle tolerance.
+
+| List | Commit | Mesh selector | Point-field selector | GrowFields | Cloth | DT4D | Distinct winners | Core-seconds, 169 selections | Record |
+| --- | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
+| First study | `0a02137` | four: MDZ, Morton, lattice, both | ten (`balanced`) | 4.71 | 5.09 | 7.46 | - | - | `docs/benchmarks/unified-current/points.csv` |
+| First repetition | `b943921` | six: adds linear base, rig under it, both closed by MDZ | ten | 4.71 | 4.99 | 2.90 | 8 | 2,198 | `paper/data/selector6_*.csv`, `bases_points.csv` |
+| Second repetition | `3651adb` | six | twelve (`with-bases`) | 2.73 | 4.99 | 2.90 | 8 by the paper's count (9 labels in the record) | 2,247 | `paper/data/selector12_*.csv` |
+| Third repetition | `a2e919d` | six sparse pipelines, ranks 16, 32, 64 | seven sparse and native rows | 1.32 | 4.11 | 1.87 | 7 | 4,968 | `paper/data/selector_sparse_*.csv`, `sparse_points.csv` |
+| Fourth repetition | `1fab40f` | four, linear base at its computed rank | four | 1.29 | 3.40 | 1.87 | 3 | 4,152 | `paper/data/selector_spectrum_*.csv`, `spectrum_points.csv` |
+| Fifth repetition | `db4c653` | two: `basis+sparse`, `rig32+basis64+sparse`, rig bones fitted on every fourth vertex | four | 1.29 | 3.40 | 1.87 | 3 | 1,372 | `paper/data/selector_quick_*.csv`, `quick_alone_points.csv` |
+
+Core-seconds are the sums of the verified encoding times in each case file. Between the first study and the first repetition, a five-member mesh selector (the four plus the linear base) existed only in sweeps: 4.99 b/p on cloth and 3.41 on DT4D (`paper/data/basis_sweep.csv`). In the fourth repetition `basis+sparse` wins 148 selections, `rig32+basis64+sparse` 18 and `morton+basis+sparse` 3.
+
+## Phase A: the original implementation and the first study (2 to 11 November)
+
+Commits from 3 to 11 November carry a Codex co-author line. The narrative reports of this phase were retired; they are preserved by path and hash in `docs/history/narrative-snapshot.zip`, and the raw evidence stays under `docs/`, indexed by `docs/evidence.md`.
+
+### A1. Native codecs and the GrowFields bake (2 November; `ce5a619`, `16468b4`)
+- Question: can a bounded tool choose among native temporal and spatial encoders and audit every original sample?
+- Result: selection on a pilot of tracks, temporal and spatial compression, and browser-side spline decoding. All 236,045 visible GrowFields samples were verified against the packaged browser decoder.
+- Evidence: `docs/trajectory-benchmark`, `docs/spatiotemporal-benchmark`, `docs/trajectory-grouped-benchmark`, `trajectory_agent/web/growfields/report.json`.
+
+### A2. Native mesh codecs and the cloth study (2 November; `72dd0fe`)
+- Question: do control-field and mesh-graph codecs compress fixed-topology meshes under a complete-packet account?
+- Result: a full-field mesh selector, frozen on three calibration clips and evaluated on six; 180 evaluation trials passed.
+- Evidence: `docs/demos/cloth/results`, `docs/demos/cloth/benchmark`.
+
+### A3. Author encoders (2 to 3 November; `c77fd44`, `f5c1f69`, `0b47702`)
+- Question: how do published encoders compare on the same cases, bounds and accounting?
+- Measured: HPEZ (27 trials passed), MDZ and HRTC on the frozen cloth cases, then PFPL, SPERR, Mix-Piece and bbsolver. A reproduction of TVMC stopped at dependency failures and produced no codec result.
+- Result: MDZ led on meshes. Shared predictors and a Morton order were composed with MDZ; these compositions are the origin of the four-member mesh selector. The HPEZ and Draco adapters were removed later (`678c5a1`).
+- Evidence: `docs/demos/cloth/academic-baselines`, `mdz-hybrids`, `morton-lattice`, `trajectory-baselines`, `round2`.
+
+### A4. Bit-plane layout (3 November; `15760c1`)
+- Question: does the layout of the stored integers matter to the entropy coder?
+- Result: 240 predeclared trials. At the middle bound native temporal bytes fell 18.80% and the SPERR composition 11.12%; the allocation pilot gained 0.92%. The paper later states the same finding: the layout mattered more than the choice of breakpoints.
+- Evidence: `docs/demos/cloth/components`.
+
+### A5. Cost of the mesh selection (3 and 5 November; `429e4e4`, `f0e70e7`)
+- Question: can selection cost less without changing any packet?
+- Result: verified selector encoding went from 47.72 s to 21.14 s at the middle bound (216 cases, all packet hashes equal). Skipping provably dominated MDZ work saved a further 5.97% on cloth and 14.30% on DT4D (144 cases, 72 identical pairs).
+- Evidence: `docs/demos/cloth/performance`, `docs/demos/cloth/unified`, `docs/demos/selector-cost`.
+
+### A6. Indexed mesh sequences (4 November; `dd202f1`)
+- Question: can long sequences be stored as independent, seekable blocks?
+- Result: block container with frame and time queries; six complete DT4D animations frozen; 270 cases passed.
+- Evidence: `docs/demos/deformingthings4d`.
+
+### A7. Matched three-dataset benchmark (5 November; `6d25ce8`, `e0bec15`, `09293d9`)
+- Question: how do five author cores and twelve mesh policies compare on GrowFields, cloth and DT4D at the same error ceilings?
+- Result: 470 cases passed. A shared observed-field archive and a whitelisted decoder facade were added. The scorecard avoided a three-dataset state-of-the-art claim.
+- Evidence: `docs/benchmarks/matched-three-dataset`.
+
+### A8. Optimal breakpoints (3 to 5 November; `0b47702`, `c8d3a06`, `c3cf232`)
+- Question: is a byte-optimal choice of breakpoints worth more than the greedy pass?
+- Measured: dynamic programming against the greedy pass, an audited SplineOP reference (162 of 162 policy cases), and a linear-programming refinement (54 matched cases).
+- Result: negative. On six small cloth windows dynamic programming saved 3.3% (10,301 against 10,651 bytes); linear programming saved five more bytes at about 73 times the encoding cost. The pilots were capped at 8 tracks by 64 frames and did not carry over to complete fields. The pilot family was removed on 12 November (`ef5a432`).
+- Evidence: `docs/benchmarks/knot-allocation`, `docs/benchmarks/minimax-proposals`.
+
+### A9. Complete rate-distortion curves (9 November; `ddad735`)
+- Result: 353 new full-field cases on the fixed inputs, 250 aggregates and the 60 actual mesh selector decisions.
+- Evidence: `docs/benchmarks/rd-three`.
+
+### A10. Shared temporal breakpoints (9 November; `ca6d341`)
+- Question: do tracks that share breakpoints store less? Stated target: at least 5% smaller than the selector at no more than twice its time.
+- Result: negative. Six methods at three bounds on four previously unused DT4D subjects, 72 cases, all passed. Archives of 5.00 MB against the selector's 1.31 MB; the target was missed at all three tolerances. Reranking saved 0.064 to 0.160% over shared additive dynamic programming.
+- Evidence: `docs/benchmarks/shared-temporal-knots`.
+
+### A11. Observed-field selector (9 November; `0a73957`)
+- Question: can fields with births, retirement, gaps and exact identities be selected over native and author candidates?
+- Result: the observed-field portfolio, whose `balanced` profile had ten candidates in the first study, measured at five GrowFields ceilings with 100 passing candidate records. A short-run probe of the pinned MDZ encoder was guarded; earlier MDZ measurements on GrowFields were kept as diagnostics.
+- Evidence: `docs/benchmarks/observed-field`, `docs/benchmarks/observed-field-rd`.
+
+### A12. Grid and video (10 to 11 November; `178637c`, `c0b20b9`)
+- Question: does sorting tracks into a grid (PLAS) and coding it with HEVC compete?
+- Result: negative under a bound on the worst point. In the 12-bit sweep (78 cases) all 65 lossy cases exceeded the declared ceilings and only the 13 lossless ones passed. An 8-bit study added 156 cases and 104 coarse selector controls. The route stays as an optional candidate; lossless byte planes are its only form that passes.
+- Evidence: `docs/benchmarks/plas-hevc`, `docs/benchmarks/hevc-crf`, `docs/benchmarks/hevc-native8`.
+
+### A13. First unified study (11 November; `0a02137`)
+- Result: 1,021 accepted cases forming 201 complete points (one per dataset, method and setting). These points remain the reference for every later neutral change.
+- Evidence: `docs/benchmarks/unified-current/points.csv`.
+
+## Phase B: refactor and first paper (12 to 13 November)
+
+### B1. Consolidation (12 November; `826905c`, `c5c9901`, `5b3eae8`, `7e27bf7`, `3ef25b5`, `537c4d0`, `3873fc7`, `4fe13e2`, `ef5a432`)
+- Question: can duplicated code go without changing a packet?
+- Result: shared validators, one native method table, codec modules in four family subpackages (`native`, `mesh`, `author`, `video`), an architecture map. The breakpoint pilot family and three old report scripts were deleted; their recorded results stay under `docs/`.
+
+### B2. One study driver (12 November; `30e782c`, `678c5a1`)
+- Question: can one driver measure every series fresh, so that the old runners can go?
+- Result: `benchmarks/rd_study.py` ran all 1,021 cases, each a verified encode in one bounded process and a cold decode in another, and reproduced all 201 points byte for byte. Every benchmark module except the driver, its worker and the audit was then removed.
+
+### B3. Structural refactor (12 to 13 November; `ffc942d`, `42dfe8a`, `13aeae5`, `d7e1ba1`, merged as `3344a33`)
+- Question: would one record, one catalogue, one adapter, one loop, one header parser and one command improve the code?
+- Result: five stages. After stage 1 the study passed 1,021 of 1,021 cases with all 201 points byte-identical. The paper reports three complete reruns on different revisions, all identical in size and error.
+
+### B4. Paper draft and timing rerun (13 November; `20fe90b`, `4cc36dd`, `7611d11`, `df2f3e1`)
+- Result: main text and supplement generated from the published points. One complete rerun on one core with Turbo Boost off supplied encode and decode times.
+- Evidence: `paper/data/timing_points.csv`.
+
+## Phase C: additions to the list (13 to 17 November)
+
+### C1. Learned components (13 November; `f3e1fa2`, `34ee06f`)
+- Question: can a network as the base, or a network that enhances the decoded result, beat the selector?
+- Measured: pilots on the twelve mesh fields at the middle tolerance against the four-member selector; all bytes counted, weights included.
+- Result: negative. Two-layer coding with the selector alone was already 1.21 to 1.64 times the direct archive. A coordinate network gave 2.0 times the selector's size on cloth and 1.35 times on DT4D; a network of 32 shared curves 2.0 and 1.20 times. The enhancer (a reimplementation from the text of NeurLZ; no author code was available) gave 1.10 to 1.23 times at equal RMS error, and 0 to 5% smaller only with the weights free. By-product: a plain linear base with the same number of curves beat its network counterpart on every dataset.
+- Evidence: `benchmarks/neural_*.py`; supplement section on learned components.
+
+### C2. Linear base as fifth mesh member (13 November; `b255e67`, `d59feed`)
+- Question: does a principal-component base, stored as integers and closed by MDZ, win as a candidate?
+- Measured: twelve mesh fields at eight tolerances, selector with four and with five members. Rank 64 and the precisions were chosen on these fields in a floating-point pilot.
+- Result: on DT4D the base won on all six fields at every strict tolerance; 7.46 to 3.41 b/p at the middle tolerance. On cloth it was never chosen at the two tightest tolerances and saved 2 to 4% at the next three.
+- Evidence: `paper/data/basis_sweep.csv`.
+
+### C3. Held-out test of the linear base (14 November; `ac31885`)
+- Plan: nineteen DT4D fields chosen from names and headers before their geometry was read; code frozen at `d59feed`.
+- Result: all 304 archives passed. On sixteen new characters the base won on every field at every tolerance; 8.49 to 4.06 b/p at the middle tolerance (43 to 51% of the four-member size).
+- Evidence: `paper/data/basis_holdout_plan.json`, `basis_holdout.csv`.
+
+### C4. Shared stages and the per-tile mix (14 November; `1a8f45a`, branch `tile-mix` at `0e90d31`, `b50cd7e`)
+- Question: if the five native tile encoders share their stages, does choosing the motion model tile by tile win?
+- Result: the shared stages are byte-neutral (66 packets hash the same). The mix is the smallest native archive, 2% below the best single model on cloth and 9% on DT4D, but 1.7 and 1.3 times the four-member selector at 45 and 26 times its encoding time. It would not be chosen on any of the twelve fields and was not merged. Conclusion at the time: the residual coder, not the motion model, is where the native encoders lose to MDZ.
+- Evidence: `paper/data/tile_mix.csv`.
+
+### C5. Real data (14 November; no commit, *session record*)
+- Question: does the pipeline hold on captured data?
+- Measured: ten captured sequences of people (Vlasic et al.) cut into 24 vertex ranges; one scene of Dynamic 3D Gaussians (tennis, 52,387 foreground Gaussians, 150 frames); 1,000 tracked centres over 50 frames bundled with Open4D, which hosts codecs and no datasets.
+- Result: on the captures the linear base gained about 12% at the middle tolerance, far less than on DT4D. On the Gaussian centres the MDZ compositions stopped fitting the 256 MiB workspace; this led to C6.
+
+### C6. Tiling (15 November; `049da96`)
+- Question: how can a field above the selector's limits be encoded without raising a limit?
+- Result: tracks are sorted along a Morton curve and cut into tiles, each a complete selection. The whole tennis foreground (15 tiles) needs 9.65, 5.46, 4.35 and 1.99 b/p at four tolerances with the ten-member selector.
+- Evidence: commit message; supplement table of Gaussian scenes (development row).
+
+### C7. Fitted rig as sixth mesh member (15 November; `66f2798`, `dc90e83`)
+- Question: if a character follows a few bones, can a fitted rig be the base?
+- Measured: a pilot outside the repository, then the integer member on twelve mesh fields and 24 capture ranges at eight tolerances with 16, 32, 64 and 128 bones: 1,440 selections.
+- Result: with 64 bones the captures went from 6.68 to 5.94 b/p at the middle tolerance (89%), DT4D to 84 to 90% at the six stricter tolerances, cloth within 3%. A rig alone under MDZ was larger than the linear base alone; the gain comes from the two in sequence. Held-out, under a plan frozen at `66f2798`: all 760 archives passed and the sixteen new characters went from 4.06 to 3.43 b/p.
+- Failures kept: the first development run started twenty processes at once and 54 selections exceeded the 88 s limit; they were repeated on pinned cores and one still has no size.
+- Evidence: `paper/data/rig_sweep.csv`, `rig_holdout_plan.json`, `rig_holdout.csv`.
+
+### C8. First repetition of the study (15 November; `b943921`, `0fbd253`, `55dfd8c`, `b610ae3`)
+- Result: selector series with six mesh members, 169 cases passed; the two added compositions as fixed series, 120 cases passed. The GrowFields selector of the first study was reproduced byte for byte.
+- Evidence: `paper/data/selector6_points.csv`, `selector6_cases.csv`, `bases_points.csv`.
+
+### C9. Bases in the point-field selector; second repetition (15 November; `f947414`, `3651adb`)
+- Question: do the two bases help point fields, fitted per visibility interval?
+- Measured: four base profiles on six tiles of the tennis scene at four tolerances.
+- Result: the linear base beat the ten-member winner on 4, 5, 6 and 6 of the six tiles. The rig with the linear base was larger in all 47 comparisons and stayed out of the profile. Profile `with-bases` has twelve members. GrowFields fell from 138,915 to 80,492 bytes at the middle tolerance. The second repetition passed 169 cases and reproduced the first on every mesh case.
+- Evidence: `paper/data/further_tiles_dev.csv`, `selector12_points.csv`, `selector12_cases.csv`.
+
+### C10. Three further sources (15 November; `246094f`)
+- Plan: frozen at `f947414` before any encoder read the data, with two amendments written before the jobs they concern. Five Gaussian scenes (393,883 foreground centres), four Water-3D trajectories, five classic mesh animations (Sumner and Popovic) in 16 vertex ranges.
+- Result: all 456 cells passed. Gaussian scenes 4.69 to 3.64 b/p at the middle tolerance; classic meshes 8.81 to 5.40; fluids unchanged at the three tighter tolerances (7.27 b/p at the middle one) and 2.29 to 1.72 at the loosest. In a side check the rig lost to the linear base on all 115 Gaussian tiles.
+- Recorded then, revised in C17: no base helps a fluid at a strict tolerance.
+- Evidence: `paper/data/further_plan.json`, `further_plan_amendment_1.json`, `further_plan_amendment_2.json`, `further_gaussian_inputs.json`, `further_tiled.csv`, `further_meshes.csv`.
+
+### C11. Where the bytes go (15 November; no commit, *session record*)
+- Question: why does every new dataset need a new candidate?
+- Measured: a byte breakdown of the winning archives on the twelve meshes and eight tiles, and entropy estimates of each pipeline.
+- Result: at the middle tolerance cloth archives were 76% residual, while DT4D archives were 5% residual, 67% model and 27% triangles, clock and headers. Triangles cost 38 bits each. A simple entropy estimate picked the real winner in 38 of 60 mesh cases, so it could prune candidates but not replace running them. This set the order of C12 to C14.
+
+### C12. Compact triangles and stage axes (15 November; `9f91189`, `437a566`)
+- Question: can the side information be cheaper, and can the catalogue hold stages instead of hand-picked pipelines?
+- Result: an exact triangle packet at 16 to 22 bits per triangle instead of 37 to 39; the six-member archive becomes 86% on six characters and 96% on six cloth fields at the middle tolerance (47 fields, no failure, no change of winner). The scope `mesh-staged` holds one row per order, base stack and residual coder (26 rows at the time), run by the one search loop.
+- Negative: a sweep of twenty MDZ pipelines chose a `dense` profile that was 92 to 99.6% of the six members on the development meshes but 99.3 to 100% at strict tolerances on 35 other fields. The space around the six members is nearly flat. A sweep on point fields found at most 1.1%.
+
+### C13. Compact identities and tiled meshes (16 November; `2f36f3e`)
+- Result: identities as differences in byte planes, about a byte per row instead of five; Gaussian scenes 3.64 to 3.41 b/p at the middle tolerance. A mesh above 8,192 vertices is tiled as points with its triangle list stored once: classic meshes 3.89 b/p where the hand-made cut needed 5.40, captures 4.52 against 6.00. Sixty selections, none failed.
+
+### C14. Sparse corrections (16 November; `61ad308`, `4a95266`, `fea5261`, `ca29900`, `958348c`, `c87cd42`, `759d79e`, `7d0a839`, `a90bb56`, `11dd72d`, `63600af`)
+- Question: under a bound on the worst point, why pay for samples the base already places within the tolerance?
+- Built: a residual stage that stores an integer correction only where the decoded base misses the tolerance. Three choices are made inside a row by measured bytes and add no rows: the coefficient step, plain or predicted coefficients, and the predictor (triangle neighbours, or nearest earlier rows that the decoder finds itself).
+- First measurements: one Gaussian tile 157 kB instead of 211 kB at the middle tolerance; GrowFields 49,880 bytes instead of 74,208.
+- Tests: three rounds under plans written before their jobs started. First: of 140 selections among six MDZ and six sparse pipelines on the held-out characters and the classic ranges, no MDZ pipeline won one. Third: all 280 mesh selections and 36 tiled cells passed.
+- Failures kept: a twelve-row tile profile with four rig fits ran out of its 120 s on 13 of 15 whole meshes and was withdrawn. The first nearest-row predictor made a row slower and one Gaussian cell timed out; the run restarted under a new plan after a speed-only change. With 21 selections running at once, tiles took 25 to 35 s longer; later cells ran eight at a time, with no limit changed.
+- Measured and not built: ranks 8, 24, 48, 96 and 128 were within 3% of the three in the profile; predicting rig bones and weights from neighbours gained nothing; predicting a row from the previous row in Morton order gained nothing.
+- Development fields: the twelve study meshes, GrowFields, tiles of the tennis scene, two tiles of one fluid trajectory, one held-out character (triangle predictor) and one tile of the collapsing camel (timing).
+- Evidence: `paper/data/sparse_plan_final2.json`, `sparse_plan_final3.json`, `sparse_plan.json`, `sparse_meshes.csv`, `sparse_tiled.csv`, `sparse_tiled_meshes.csv`.
+
+### C15. Self-contained defaults; third repetition (16 November; `a2e919d`, `e8b254c`)
+- Decision: the profiles without the author rows became the default, since no MDZ row had won on the held-out meshes and nothing then needs to be installed.
+- Result: 169 selector cases and 120 fixed-series cases passed. At the middle tolerance GrowFields 1.32, cloth 4.11 and DT4D 1.87 b/p. The selector was smaller than the second repetition in 167 of 169 cases; two garments at the tightest tolerance were 0.9% and 1.3% larger. Selection took 4,968 core-seconds against 2,247.
+- Documents: the cookbook and the codec guide were removed; the paper became the one document for readers, with main text and supplement in one file.
+- Evidence: `paper/data/selector_sparse_points.csv`, `selector_sparse_cases.csv`, `sparse_points.csv`, `sparse_corrections.csv`.
+
+### C16. Profile `fast` (16 November; `765cd6c`)
+- Question: what does a caller lose who runs one path only?
+- Result: at first `basis64+sparse`, the row that stays closest to the selection when run alone, at about an eighth of the selection's time. Since C17 the profile is `basis+sparse`; the README table gives its cost on every source.
+
+### C17. Rank from the spectrum; fourth repetition (16 November; `1fab40f`, `873acd2`)
+- Question: the rows at rank 16, 32 and 64 differ in one integer. Can the rank be read from the decomposition before anything is encoded?
+- Pilot: the estimate was written before its first result and has no fitted constant. Against recorded sizes it named the smallest of the three rows in 150 of 152 cases on the held-out characters (misses of 0.3% and 1.3%). Against real archives at ranks 16 to 384 on the twelve study meshes it named the best measured rank in 31 of 36 cases; the worst miss cost 4.4%. On cloth the best rank lay above 64 in 16 of 18 cases, as high as 384.
+- Change after the pilot: the rank grid was extended to 1 to 512 because picks sat at both ends, and an early stop was added. Nothing else.
+- Fourth round on the outside sources (plan frozen at `1fab40f`): 280 mesh selections, 36 tiled cells and 60 whole-mesh cells, all passed. Of the 280, 179 became smaller, 87 stayed the same and 14 became larger, by 2.0% at most. Fluids went from 13.4, 7.3 and 5.4 b/p at the three strict tolerances to 10.9, 5.2 and 3.6, which reverses the finding of C10.
+- Fourth repetition: 169 and 60 cases passed. One path wins 148 of 169 selections. Cloth 4.11 to 3.40 b/p; GrowFields 1.32 to 1.29; DT4D unchanged at 1.87 (33 bytes larger in total). Five selections are larger than with fixed ranks, by 0.6% at most. Selection took 4,152 core-seconds against 4,968.
+- Evidence: `paper/data/spectrum_pilot_estimate.py`, `spectrum_pilot_ranks.csv`, `spectrum_pilot_heldout.csv`, `spectrum_plan.json`, `spectrum_study_plan.json`, `spectrum_meshes.csv`, `spectrum_tiled.csv`, `spectrum_tiled_meshes.csv`, `selector_spectrum_points.csv`, `selector_spectrum_cases.csv`, `spectrum_points.csv`, `spectrum_corrections.csv`.
+
+### C18. Exact speed-ups (17 November; `45e0b54`)
+- Question: where does the time of the single path go, and what can be saved without changing a byte?
+- Result: the base product is formed in float64, exact because every partial sum stays at or below 2^53; the rank estimate counts corrections in two passes. On 48 check encodes of the study fields, archives, decoded positions and estimates are identical; encoding took 223 s before and 170 s after, decoding 8.7 s and 4.0 s. The study's timings were not measured again.
+
+### C19. Rig or not; a cheaply fitted rig; two mesh rows (17 November; `db4c653`)
+- Question: the three rig rows take 85% of the study's mesh selection time and win 18 selections. Can the row be picked from estimates, and can a rig be fitted on a fraction of the vertices?
+- Three pilots on the 436 recorded mesh selections (47 fields, all used before), each with a plan written before its jobs started and after the previous one was scored.
+  - First: picking the row with the smallest estimate failed. Archives were 4.8% larger in total than the recorded smallest rows, against 2.1% for always taking `basis+sparse`. Cause: the estimate counts coefficients as they are, while the coder stores them after prediction from neighbours; the estimated model of `basis+sparse` was 1.52 times the stored one on the study's characters.
+  - Second: with coefficients counted as the coder stores them, the pick was 0.25% larger in total and 5.8% on the worst cell, but needs both full rig fits, which are most of the rig rows' time. The same correction changed the chosen rank in 55 of 436 archives and their total by -0.01%, so the shipped rank estimate stays.
+  - Third: bones fitted on every fourth vertex, bones and weights of all vertices solved once against them. Two rows with the cheap rig were 0.31% larger in total than the four rows with full fits, at a third of their time. Every eighth vertex was 0.98% larger and 20% on the worst cell (*session record*) and was dropped.
+- Built: the rig is fitted on every fourth vertex where at least 512 remain; the model and its decoder are unchanged. The staged mesh default `sparse` is `basis+sparse` and `rig32+basis64+sparse`; the four earlier rows are `sparse-thorough`. Catalogue version 17. The README and the paper describe it from C20 on.
+- Test: 17 DT4D sequences chosen from names and headers that no run had read, all new motions of known characters, at eight tolerances (136 cells). Per field the previous default, the new default and `sparse-thorough` are run on one core. Expected from the pilots: 0.45% larger in total, 8.1% on the worst cell, a third of the time. The development fields and the study (169 and 60 cases) follow.
+- Result of the test: all 136 cells passed in all three configurations. The new default is 0.5% larger in total than the previous one (four rows, rigs fitted on all vertices) and takes 0.32 of its time; it is smaller in 10 cells, identical in 86 and larger in 40, by 8.0% at most. `sparse-thorough` with the cheap rig wrote the same 136 archives as the default at 1.8 times its time. `basis+sparse` alone is 3.3% above the default and 35% on the worst cell.
+- Development fields again: on the 19 held-out characters the default is 0.7% above the four rows, on the 16 classic ranges equal to within 0.01%. The 15 whole meshes, whose tiles keep the list `sparse-rig`, are within 0.02% with the cheap rig, in 0.65 and 0.70 of the time; slowest tile 46 s.
+- Evidence: `paper/data/rig_pilot_cells.csv` (one row per recorded selection, all three pilots), `rig_pilot_plan1.json` to `plan3.json`, the four pilot scripts `rig_pilot_*.py`, `quick_plan.json`, `quick_fields_plan.json`, `quick_test.csv`, `quick_meshes.csv`, `quick_tiled_meshes.csv`.
+
+### C20. Fifth repetition of the study; the paper as a report (17 November)
+- Fifth repetition, alone on one core with Turbo Boost off, from `db4c653`: 169 selections and 60 cases of `basis+sparse` alone, all passed. Cloth and GrowFields are identical to the fourth repetition byte for byte; the six characters are 0.0 to 0.8% larger per tolerance. The linear base wins 154 selections, the rig under it 12, the Morton order 3. Middle tolerance: 3.3, 90 and 36 s to encode (3.8, 253 and 111 before) and 0.08, 0.93 and 0.77 s to decode (0.08, 2.23, 1.00). The 169 selections take 1,372 core-seconds, fewer than the MDZ lists of the second repetition (2,247). Two document helpers were editing text on other cores during this run; the plan's "nothing else running" holds for computation only.
+- The owner asked for the paper to describe the shipped method as a formal report and for the history to move here. The main text was reorganized (problem, method, system, evaluation, limitations); the supplement was rewritten in the present tense with earlier lists as named comparison configurations and one table of design data and test data per component; this file was written.
+- Citations were audited against publisher records. Three entries were corrected (HRTC's author list, PFPL's paper, the published version of NeurLZ), twelve completed, and seventeen added. Two facts changed the text: the cloth meshes are six simulations of the ClothTransformer dataset, and the "GrowFields" field is the output of a reduced GrowFields model trained locally on a maize sequence of the processed TrackPlant3D release, not measured data.
+- Evidence: `paper/data/selector_quick_*.csv`, `quick_alone_points.csv`, `quick_corrections.csv`, `quick_study_plan.json`; every number the paper quotes for the default is pinned in `QUOTED` in `paper/make_assets.py`.
+- Open after the audit, for the owner: the DeformingThings4D terms of use against the tracked `paper/video/points.npz`; attribution of the plant data on the demo page; ACM article numbers of four entries; the versions of FFmpeg and x265; what "4d-relight" in `trajectory_codec/video/reference_hevc.py` refers to.
+
+## Negative results in one list
+
+| Tried | Round | Outcome |
+| --- | --- | --- |
+| Byte-optimal breakpoints, linear-programming refinement | A8 | 3.3% on small windows; nothing on complete fields |
+| Shared temporal breakpoints | A10 | 5.00 MB against 1.31 MB |
+| Lossy video (HEVC at any CRF) | A12 | worst error an order of magnitude above the bound |
+| Network as base; online enhancer | C1 | 1.10 to 2.0 times the selector |
+| Per-tile choice of the native motion model | C4 | 1.3 to 1.7 times the selector at 26 to 45 times the time |
+| Rig in point-field tiles | C9, C10 | larger than the linear base in all 47 comparisons and on all 115 tiles |
+| Denser grid of MDZ pipelines | C12 | within 1% at strict tolerances on fields it was not chosen on |
+| Twelve-row tile profile with four rig fits | C14 | timed out on 13 of 15 whole meshes |
+| Predicting rig bones, or a row from its Morton predecessor | C14 | no gain |
+| Simple entropy estimate in place of running candidates | C11 | right in 38 of 60 mesh cases |
+| Estimates to choose between rig and linear base | C19 | no cheaper than encoding the cheap rig row |
+| Rig fitted on every eighth vertex | C19 | loss triples for little extra speed |
+
+## What each addition was tested on
+
+| Addition | Developed on | Test on data new when it ran |
+| --- | --- | --- |
+| Linear base (meshes) | twelve study meshes | yes: nineteen DT4D fields (C3) |
+| Fitted rig | twelve study meshes, 24 capture ranges | partly: the nineteen fields, new to the rig, already used for the base (C7) |
+| Bases in point fields | six tiles of the tennis scene | yes: five Gaussian scenes, four fluid trajectories (C10) |
+| Sparse corrections | study fields, tennis tiles, two fluid tiles | no: every test field had been used before (C14) |
+| Rank estimate | written before its first result; first compared on the twelve study meshes | no (C17) |
+| Cheap rig, two mesh rows | 47 mesh fields of the pilots | 17 unread DT4D sequences, new motions of known characters: 0.5% larger than four rows with full fits, 3.2 times faster (C19) |
+
+There is no held-out cloth in any round.
+
+## Conversations that steered the work
+
+Quotes are the owner's words, shortened where marked. The date is that of the message.
+
+| Date | The owner said | What it led to |
+| --- | --- | --- |
+| 12 Nov | "It is one router+ loop unified encoder and decoder for dense trajectories ... do we need to check if we have clean modularization (not just treating each method as a standalone folder, we need unified modules with same functions)." | Family subpackages, one method table, shared validators (B1) |
+| 12 Nov | "Check if R-D curve is expected (no need to be identical), then we can remove" and "go ahead and remove the pilot family" | One fresh study driver; the breakpoint pilots and old runners deleted once all 201 points were reproduced (B1, B2) |
+| 12 Nov | "If we are allowed to have a structural refactor of the project, do you think if it will improve?" | The five-stage refactor (B3) |
+| 13 Nov | "this project is more like a cookbook, putting things together ... Put the interesting and structural design (which is our real contribution) in the main text and the implementation details of each module in the supp" | The paper draft in two parts (B4) |
+| 13 Nov | "The paper reads like a timeline of how we converge on a solution ... I want to start from the shipped product itself instead of how the authors work behind it." | The paper opens with the selection problem; breakpoints become a measured finding (`7611d11`) |
+| 13 Nov | "One way to 'increase novelty' is to introduce some deep learning. Do you think Implicit Neural Representation (INR) ... can help with compression ...?" and "My personal read: the NN may help in very limited cases" | The learned pilots; negative, as predicted, and the source of the linear base (C1, C2) |
+| 14 Nov | "So, going beyond a router, we work on what maths, which breaks existing routed methods into more fine-grained modules, and then make the logic neater." | Shared stages of the native tile encoders and the per-tile mix (C4) |
+| 14 Nov | "The compressor should shine on real data ... This project will finally become a module of our dynamic GS system, but for the paper, let's work on a small one." | Captured people and a Gaussian scene; the workspace failure that led to tiling (C5, C6) |
+| 15 Nov | "if a rig is provided, or we can fit rigs, we store the rigs + residual compressed by the selector" | The rig pilot and the sixth mesh member (C7) |
+| 15 Nov | "now the paper itself contains too much about how the selector involves ... treat the current selector as a unified shipped results and update main tables" | Main tables on the six-member selector; history moved to the supplement (`55dfd8c`) |
+| 15 Nov | "Any other datasets we can try to test and potentially enlarge the selection pool?" and "For the gaussian, can we directly use the dynamic 3D's?" | Three further sources under a frozen plan (C9, C10) |
+| 15 Nov | "can we have any analysis of why the current pipeline still looks far from converging? The engineer hasn't decomposed the methods in fine-grained ways, so the search space missed some potentially optimal solutions. ... What is your idea to reduce the tedious 'always growing the candidate when something new comes'?" | The byte diagnostic, the compact triangle packet and stage axes in the catalogue (C11, C12) |
+| 15 Nov | "our efforts will be to decompose the existing methods into the most fine-grained modules, so the search space is dense and contains the potential best ones. And make sure the modules are grouped by function and have clear abstracts, so that the redundancies are removed and a selection path is neat." | The overnight work: staged pipelines, compact side information, sparse corrections with choices inside a row (C12 to C14) |
+| 16 Nov | "Yes, adopt and rerun" | Sparse profiles as defaults and the third repetition (C15) |
+| 16 Nov | "replace it with our new ACM main + supp (put them into one file), as the only entrance for human readers" and "Keep the evidence, just remove the narrative docs" | Cookbook and codec guide removed; one PDF (`e8b254c`) |
+| 16 Nov | "does one pipeline actually dominate the choices? ... are we close to the 'first principle' in this topic?" | The reply named a test: predict the bytes from the singular-value spectrum and the tolerance before encoding |
+| 16 Nov | "I think having an initial guess of rank from the data's SVD is a good point. This is already used in fitting a SIREN (sine as an activation function) to an image, and the frequency of the sine is decided by the image's DCT results ... Do you think if we can try similar idea?" | The spectrum pilot and the computed rank (C17) |
+| 17 Nov | "do you think we need a new round of refactoring and some optimization to the speeds?" | A profile of where the time goes; the exact speed-ups; no broad refactor (C18) |
+| 17 Nov | "If we can have faster selection of rank with minimal worse rate, then this balance is acceptable." | Two mesh rows with a cheaply fitted rig, accepted at 0.31% more bytes in the pilots (C19) |
+| 17 Nov | "Now it still reads like a post that contains our COT. We can have a separate file to document our experiment order and our key conversations that steered the direction. ... make it into a formal tech report ... remove some text like 'after xxx new datasets we xxx', which contains no information for a reader." | The paper rewritten as a report on the shipped method; this file |
+
+Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
+
+## Open directions
+
+From the "What is next" list of `README.md`, in its order.
+
+1. **The rest of a dynamic Gaussian scene.** Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality.
+2. **The other choices that may be parameters.** The rank of the base above a rig is fixed at 64 and the bone count at 32. Whether a rig lies under the base is decided by encoding both; an estimate can make that choice only from the fitted rig (C19). A statistic that says "no rig here" before any fit is open.
+3. **Contract questions that are worth bytes.** A triangle list that may be reordered costs about 2 to 4 bits per triangle instead of 16 to 22; a Gaussian field whose rows may be reordered saves the stored row placement (7 to 8% of a tile).
+4. **Selection time.** A compiled inner loop, one decomposition shared between rows that differ only in order, and a path that stops as soon as it cannot win.
+5. **Models shared across tiles.** One rig or basis for a whole field instead of one per tile.
+6. **Fluids.** A candidate built on neighbourhood prediction is still the missing row.
+7. **Stronger evidence.** New characters and held-out cloth for the default list; a test of the sparse coder and of the rank estimate on data that is new when it runs; a comparison with published animated-mesh rates in that literature's error measure. Fifteen eligible DeformingThings4D sequences are still unread.
+8. **A supplied rig.** When the data comes with a skeleton, use it instead of fitting one.

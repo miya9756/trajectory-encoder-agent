@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "status": "written after the second pilot (plan2.json) was scored and before any job of this one started",
+ "code_commit": "45e0b5482b005a83b30d45bfcd68533f9cedd4ea",
+ "scripts": {
+  "rig_pilot3.py": "11674483e9210fc2f650f9ae42957c03d5ec0433f9bddcaf7b599f6288c1d715"
+ },
+ "job_list": {
+  "jobs3.txt": "df230daad8fe677b21263390823c0da1a0c56770f0bbb0916e632d1248d7a5bd"
+ },
+ "second_pilot": "With coefficients counted as the coder stores them, picking the row with the smallest estimate (all vertices, full rig fits, no constant) gives archives 0.25% larger in total than the recorded four-row selection over the 436 cells, 5.8% on the worst cell (always basis+sparse: 2.10% and 30.3%); a factor on the rig estimates does not improve it (0.9: 0.50%, 1.1: 0.93%). Estimates from a quarter or an eighth of the vertices, which have no neighbour form, give 1.24% and 1.92% (worst 28% and 32%). The rank chosen by the new estimate for basis+sparse changes 55 of 436 archives and their total by -0.01%: no gain. The estimate needs both full rig fits, which are most of the rig rows' time.",
+ "question": "Can the rig be fitted cheaply without losing what the rig rows win? Bones' motions from the shipped fit on every 4th or 8th vertex (the stride lowered so that at least 512 stay); slots and weights of all vertices solved once against those bones with the shipped routines.",
+ "measured": "On all 436 cells and both strides: the rows rig32+basis64+sparse and rig64+basis64+sparse encoded, decoded and audited by the shipped encoder with the cheap rig in place of the full fit; their estimates at rank 64 from all vertices with coefficients counted as stored; times of the cheap fit, the estimate and the encoding without the fit. rig64+sparse is left out (it is the smallest row in 4 of 436 cells).",
+ "rule": "Design scored: basis+sparse is always encoded. If the smaller of the two rig estimates is below the basis estimate (second pilot's table of the same cell, all vertices), that rig row is encoded with the cheap rig and the smaller archive is kept. Bytes are counted against the recorded four-row selection and against basis+sparse alone; time is the recorded basis+sparse time plus both cheap fits and estimates plus the encoding of the rig row where one is encoded, against the recorded time of the four rows. No constant.",
+ "reported": "per source and overall for each stride: the rule's bytes and time; the same when both rig rows are always encoded (no estimate); the size of each cheap-rig row against the recorded row with the full fit; how often the estimate triggers a rig row and how often that row is then the smaller.",
+ "looked_at_before": "everything in plan.json and plan2.json and both pilots' results; from a smoke run of this script: the run time and the four archive sizes of arissa at 0.05",
+ "prior_use": "The same 47 fields, all used before and in both earlier pilots. A third attempt on development fields: not a test.",
+ "cores": "performance cores 0,2,4,6,14 and efficiency cores 16,18,20,22, one job per core; times are for projection only, and archives encoded on different core types may differ by a few bytes because the encoder's linear algebra is not bit-reproducible across them",
+ "failure_rule": "every cell reported; a failed job is a failed field and is not rerun with a larger budget"
+}

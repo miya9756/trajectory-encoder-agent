@@ -12,7 +12,10 @@
   title = {{SZ3}: A Modular Framework for Composing Prediction-Based Error-Bounded Lossy Compressors},
   journal = {IEEE Transactions on Big Data},
   year = {2023},
-  doi = {10.1109/TBDATA.2022.3201176}
+  doi = {10.1109/TBDATA.2022.3201176},
+  volume = {9},
+  number = {2},
+  pages = {485--498}
 }
 
 @inproceedings{liu2023faz,
@@ -25,9 +28,12 @@
 }
 
 @article{huwald2016hrtc,
-  author = {Jan Huwald and Stephan Richter and Peter Dittrich},
+  author = {Jan Huwald and Stephan Richter and Bashar Ibrahim and Peter Dittrich},
   title = {Compressing Molecular Dynamics Trajectories: Breaking the One-Bit-per-Sample Barrier},
   journal = {Journal of Computational Chemistry},
+  volume = {37},
+  number = {20},
+  pages = {1897--1906},
   year = {2016},
   doi = {10.1002/jcc.24405}
 }
@@ -37,15 +43,17 @@
   title = {Lossy Scientific Data Compression with {SPERR}},
   booktitle = {IEEE International Parallel and Distributed Processing Symposium (IPDPS)},
   year = {2023},
-  doi = {10.1109/IPDPS54959.2023.00104}
+  doi = {10.1109/IPDPS54959.2023.00104},
+  pages = {1007--1017}
 }
 
-@misc{pfpl,
-  author = {Noushin Azami and Alex Fallin and Martin Burtscher},
-  title = {{PFPL}: A Portable Error-Bounded Lossy Compressor for Floating-Point Data},
-  howpublished = {\url{https://github.com/burtscher/PFPL}},
+@inproceedings{fallin2025pfpl,
+  author = {Alex Fallin and Noushin Azami and Sheng Di and Franck Cappello and Martin Burtscher},
+  title = {Fast and Effective Lossy Compression on {GPUs} and {CPUs} with Guaranteed Error Bounds},
+  booktitle = {2025 IEEE International Parallel and Distributed Processing Symposium (IPDPS)},
   year = {2025},
-  note = {Author implementation; see the accompanying IPDPS 2025 paper}
+  pages = {874--887},
+  doi = {10.1109/IPDPS64566.2025.00083}
 }
 
 @article{kitsios2024mixpiece,
@@ -53,7 +61,10 @@
   title = {Flexible Grouping of Linear Segments for Highly Accurate Lossy Compression of Time Series Data},
   journal = {The VLDB Journal},
   year = {2024},
-  doi = {10.1007/s00778-024-00862-z}
+  doi = {10.1007/s00778-024-00862-z},
+  volume = {33},
+  number = {5},
+  pages = {1569--1589}
 }
 
 @inproceedings{cecchi2025spop,
@@ -61,7 +72,8 @@
   title = {{SPOP}: Time Series Compression with Quadratic Splines},
   booktitle = {33rd European Signal Processing Conference (EUSIPCO)},
   year = {2025},
-  pages = {2687--2691}
+  pages = {2687--2691},
+  doi = {10.23919/EUSIPCO63237.2025.11226697}
 }
 
 @article{cox1971curve,
@@ -90,7 +102,11 @@
   author = {Wieland Morgenstern and Florian Barthel and Anna Hilsmann and Peter Eisert},
   title = {Compact {3D} Scene Representation via Self-Organizing {G}aussian Grids},
   booktitle = {European Conference on Computer Vision (ECCV)},
-  year = {2024}
+  year = {2024},
+  series = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  pages = {18--34},
+  doi = {10.1007/978-3-031-73013-9_2}
 }
 
 @article{kerbl2023gaussian,
@@ -119,7 +135,9 @@
   author = {Yang Li and Hikari Takehara and Takafumi Taketomi and Bo Zheng and Matthias Nie{\ss}ner},
   title = {{4DComplete}: Non-Rigid Motion Estimation Beyond the Observable Surface},
   booktitle = {IEEE/CVF International Conference on Computer Vision (ICCV)},
-  year = {2021}
+  year = {2021},
+  pages = {12686--12696},
+  doi = {10.1109/ICCV48922.2021.01247}
 }
 
 @inproceedings{lengyel1999compression,
@@ -147,7 +165,9 @@
   title = {Dynapack: Space-Time Compression of the {3D} Animations of Triangle Meshes with Fixed Connectivity},
   booktitle = {Proceedings of the 2003 ACM SIGGRAPH/Eurographics Symposium on Computer Animation},
   year = {2003},
-  pages = {126--135}
+  pages = {126--135},
+  publisher = {The Eurographics Association},
+  doi = {10.2312/SCA03/126-135}
 }
 
 @article{karni2004softbody,
@@ -186,25 +206,27 @@
 @techreport{morton1966,
   author = {G. M. Morton},
   title = {A Computer Oriented Geodetic Data Base and a New Technique in File Sequencing},
-  institution = {IBM Ltd., Ottawa},
+  institution = {International Business Machines Co.},
+  address = {Ottawa, Canada},
   year = {1966}
 }
 
 @misc{collet2021zstd,
   author = {Yann Collet and Murray Kucherawy},
-  title = {Zstandard Compression and the application/zstd Media Type},
-  howpublished = {RFC 8878},
+  title = {Zstandard Compression and the `application/zstd' Media Type},
+  howpublished = {RFC 8878, RFC Editor},
   year = {2021},
   doi = {10.17487/RFC8878}
 }
 
-@misc{jia2024neurlz,
-  author = {Wenqi Jia and Youyuan Liu and Zhewen Hu and Jinzhen Wang and Boyuan Zhang and Wei Niu and Junzhou Huang and Stavros Kalafatis and Sian Jin and Miao Yin},
-  title = {{NeurLZ}: On Enhancing Lossy Compression Performance based on Error-Controlled Neural Learning for Scientific Data},
-  year = {2024},
-  eprint = {2409.05785},
-  archivePrefix = {arXiv},
-  howpublished = {arXiv:2409.05785}
+@inproceedings{jia2025neurlz,
+  author = {Wenqi Jia and Zhewen Hu and Youyuan Liu and Boyuan Zhang and Jinzhen Wang and Jinyang Liu and Wei Niu and Stavros Kalafatis and Junzhou Huang and Sian Jin and Daoce Wang and Jiannan Tian and Miao Yin},
+  title = {{NeurLZ}: An Online Neural Learning-Based Method to Enhance Scientific Lossy Compression},
+  booktitle = {Proceedings of the 39th ACM International Conference on Supercomputing (ICS '25)},
+  year = {2025},
+  pages = {26--42},
+  doi = {10.1145/3721145.3725763},
+  note = {Preprint: arXiv:2409.05785}
 }
 
 @article{vlasic2008ama,
@@ -261,11 +283,157 @@
 }
 
 @inproceedings{sanchezgonzalez2020learning,
-  author = {Alvaro Sanchez-Gonzalez and Jonathan Godwin and Tobias Pfaff and Rex Ying and Jure Leskovec and Peter Battaglia},
+  author = {Alvaro Sanchez-Gonzalez and Jonathan Godwin and Tobias Pfaff and Rex Ying and Jure Leskovec and Peter W. Battaglia},
   title = {Learning to Simulate Complex Physics with Graph Networks},
   booktitle = {Proceedings of the 37th International Conference on Machine Learning},
   series = {Proceedings of Machine Learning Research},
   volume = {119},
   year = {2020},
-  pages = {8459--8468}
+  pages = {8459--8468},
+  publisher = {PMLR},
+  url = {https://proceedings.mlr.press/v119/sanchez-gonzalez20a.html}
+}
+@inproceedings{zhang2026clothtransformer,
+  author = {Yu Zhang and Yidi Shao and Wenqi Ouyang and Yushi Lan and Zhexin Liang and Chengrui Wu and Xudong Xu and Xingang Pan},
+  title = {{ClothTransformer}: Unified Latent-Space Transformers for Scalable Cloth Simulation},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year = {2026},
+  eprint = {2605.27852},
+  archivePrefix = {arXiv},
+  url = {https://arxiv.org/abs/2605.27852}
+}
+@misc{clothtransformerdata,
+  author = {Yu Zhang and Yidi Shao and Wenqi Ouyang and Yushi Lan and Zhexin Liang and Chengrui Wu and Xudong Xu and Xingang Pan},
+  title = {{ClothTransformer} Dataset},
+  howpublished = {\url{https://huggingface.co/datasets/YuCrazing/ClothTransformer-dataset}},
+  year = {2026},
+  note = {Revision 46fed64c; CC BY 4.0}
+}
+@article{huang2024gipc,
+  author = {Kemeng Huang and Floyd M. Chitalu and Huancheng Lin and Taku Komura},
+  title = {{GIPC}: Fast and Stable {G}auss-{N}ewton Optimization of {IPC} Barrier Energy},
+  journal = {ACM Transactions on Graphics},
+  volume = {43},
+  number = {2},
+  pages = {1--18},
+  year = {2024},
+  doi = {10.1145/3643028}
+}
+@inproceedings{gajardo2026growfields,
+  author = {Joaquin Gajardo and Michele Volpi and Marko Mihajlovic and Siyu Tang and Lukas Roth and Sergey Prokudin},
+  title = {{GrowFields}: Compositional {4D} Neural Fields for Topology-Changing Plant Growth},
+  booktitle = {Computer Vision -- ECCV 2026},
+  series = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year = {2026},
+  pages = {369--389},
+  doi = {10.1007/978-3-032-37393-9_22}
+}
+@misc{gajardo2026trackplantdata,
+  author = {Joaquin {Gajardo Castillo} and Sergey Prokudin and Lukas Roth and Siyu Tang and Michele Volpi},
+  title = {Leaf-Tip Keypoint Annotations and Temporally Aligned Point Cloud Sequences of {TrackPlant3D}},
+  publisher = {ETH Zurich},
+  year = {2026},
+  doi = {10.3929/ethz-c-000806887},
+  note = {Dataset, ETH Research Collection; CC BY 4.0}
+}
+@article{li2024trackplant3d,
+  author = {Dawei Li and Lizhi Liu and Shan Xu and Shichao Jin},
+  title = {{TrackPlant3D}: {3D} Organ Growth Tracking Framework for Organ-Level Dynamic Phenotyping},
+  journal = {Computers and Electronics in Agriculture},
+  volume = {226},
+  pages = {109435},
+  year = {2024},
+  doi = {10.1016/j.compag.2024.109435}
+}
+@article{schunck2021pheno4d,
+  author = {David Schunck and Federico Magistri and Radu Alexandru Rosu and Andr{\'e} Corneli{\ss}en and Nived Chebrolu and Stefan Paulus and Jens L{\'e}on and Sven Behnke and Cyrill Stachniss and Heiner Kuhlmann and Lasse Klingbeil},
+  title = {{Pheno4D}: A Spatio-Temporal Dataset of Maize and Tomato Plant Point Clouds for Phenotyping and Advanced Plant Analysis},
+  journal = {PLOS ONE},
+  volume = {16},
+  number = {8},
+  pages = {e0256340},
+  year = {2021},
+  doi = {10.1371/journal.pone.0256340}
+}
+@inproceedings{joo2015panoptic,
+  author = {Hanbyul Joo and Hao Liu and Lei Tan and Lin Gui and Bart Nabbe and Iain Matthews and Takeo Kanade and Shohei Nobuhara and Yaser Sheikh},
+  title = {Panoptic Studio: A Massively Multiview System for Social Motion Capture},
+  booktitle = {2015 IEEE International Conference on Computer Vision (ICCV)},
+  year = {2015},
+  pages = {3334--3342},
+  doi = {10.1109/ICCV.2015.381}
+}
+@misc{ffmpeg,
+  author = {{FFmpeg Developers}},
+  title = {{FFmpeg}},
+  howpublished = {\url{https://ffmpeg.org/}},
+  note = {The version string of the build is stored with every archive it writes}
+}
+@misc{x265,
+  author = {{MulticoreWare Inc.}},
+  title = {x265 {HEVC} Encoder},
+  howpublished = {\url{https://www.x265.org/}}
+}
+@article{harris2020numpy,
+  author = {Charles R. Harris and K. Jarrod Millman and St{\'e}fan J. van der Walt and Ralf Gommers and Pauli Virtanen and David Cournapeau and Eric Wieser and Julian Taylor and Sebastian Berg and Nathaniel J. Smith and Robert Kern and Matti Picus and Stephan Hoyer and Marten H. van Kerkwijk and Matthew Brett and Allan Haldane and Jaime Fern{\'a}ndez del R{\'i}o and Mark Wiebe and Pearu Peterson and Pierre G{\'e}rard-Marchant and Kevin Sheppard and Tyler Reddy and Warren Weckesser and Hameer Abbasi and Christoph Gohlke and Travis E. Oliphant},
+  title = {Array Programming with {NumPy}},
+  journal = {Nature},
+  volume = {585},
+  number = {7825},
+  pages = {357--362},
+  year = {2020},
+  doi = {10.1038/s41586-020-2649-2}
+}
+@inproceedings{lam2015numba,
+  author = {Siu Kwan Lam and Antoine Pitrou and Stanley Seibert},
+  title = {Numba: A {LLVM}-Based {Python} {JIT} Compiler},
+  booktitle = {Proceedings of the Second Workshop on the LLVM Compiler Infrastructure in HPC},
+  year = {2015},
+  pages = {1--6},
+  doi = {10.1145/2833157.2833162}
+}
+@article{kitsios2023simpiece,
+  author = {Xenophon Kitsios and Panagiotis Liakos and Katia Papakonstantinopoulou and Yannis Kotidis},
+  title = {Sim-Piece: Highly Accurate Piecewise Linear Approximation through Similar Segment Merging},
+  journal = {Proceedings of the VLDB Endowment},
+  volume = {16},
+  number = {8},
+  pages = {1910--1922},
+  year = {2023},
+  doi = {10.14778/3594512.3594521}
+}
+@inproceedings{sitzmann2020siren,
+  author = {Vincent Sitzmann and Julien Martel and Alexander Bergman and David Lindell and Gordon Wetzstein},
+  title = {Implicit Neural Representations with Periodic Activation Functions},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {33},
+  year = {2020}
+}
+@inproceedings{tancik2020fourier,
+  author = {Matthew Tancik and Pratul Srinivasan and Ben Mildenhall and Sara Fridovich-Keil and Nithin Raghavan and Utkarsh Singhal and Ravi Ramamoorthi and Jonathan Barron and Ren Ng},
+  title = {Fourier Features Let Networks Learn High Frequency Functions in Low Dimensional Domains},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {33},
+  year = {2020}
+}
+@inproceedings{ronneberger2015unet,
+  author = {Olaf Ronneberger and Philipp Fischer and Thomas Brox},
+  title = {{U-Net}: Convolutional Networks for Biomedical Image Segmentation},
+  booktitle = {Medical Image Computing and Computer-Assisted Intervention -- MICCAI 2015},
+  series = {Lecture Notes in Computer Science},
+  publisher = {Springer},
+  year = {2015},
+  pages = {234--241},
+  doi = {10.1007/978-3-319-24574-4_28}
+}
+@article{kabsch1976solution,
+  author = {W. Kabsch},
+  title = {A Solution for the Best Rotation to Relate Two Sets of Vectors},
+  journal = {Acta Crystallographica Section A},
+  volume = {32},
+  number = {5},
+  pages = {922--923},
+  year = {1976},
+  doi = {10.1107/S0567739476001873}
 }

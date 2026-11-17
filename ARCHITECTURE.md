@@ -124,7 +124,7 @@ Each kind has one home, and a pipeline is named by its path,
 | Stage | Values | Where | Contract |
 | --- | --- | --- | --- |
 | order | `given`, `morton` | `native/ordering.py`; the permutation is stored and counted | changes no value, only which rows are neighbours |
-| base (a stack) | `lattice`; `basis` (a linear base at a computed rank, sparse coder only); `basis16/32/64`; `rig16..128`; a rig followed by `basis64` | `native/motion_model.py`, `native/integer_basis.py`, `native/integer_rig.py`, stacked by `native/layered_base.py` | serialized, decoded, and only then subtracted; promises no error bound; the integer bases decode bit-identically everywhere |
+| base (a stack) | `lattice`; `basis` (a linear base at a computed rank, sparse coder only); `basis16/32/64`; `rig16..128` (bones fitted on every fourth vertex of a large field, weights for all); a rig followed by `basis64` | `native/motion_model.py`, `native/integer_basis.py`, `native/integer_rig.py`, stacked by `native/layered_base.py` | serialized, decoded, and only then subtracted; promises no error bound; the integer bases decode bit-identically everywhere |
 | base storage | the rank of `basis`, from 1 to 512: the one whose estimated model and corrections are smallest, read from one decomposition of the field before anything is encoded and stored in the model ([spectrum_rank.py](trajectory_codec/native/spectrum_rank.py)); the coefficient step of the linear base (1 to 6 tolerances, sparse coder only); its coefficients as they are or as what is left after predicting each row from earlier rows: the four nearest in the three leading coefficients, a graph the decoder rebuilds, or on a mesh the neighbours along the triangles | `native/integer_basis.py`, [row_prediction.py](trajectory_codec/row_prediction.py), chosen in [sparse_archive.py](trajectory_codec/sparse_archive.py) | not a catalogue axis: every row settles these inside itself (the rank by an estimate, the others by measured bytes); the stored integers, and so the base, are the same under either coefficient storage |
 | residual coder | `mdz`: every coordinate of what the bases leave, through the pinned author coder. `sparse`: an integer correction only for the samples the bases leave outside `epsilon` | `author/reference_mdz.py`; [sparse_archive.py](trajectory_codec/sparse_archive.py) | closes the remainder within `epsilon`; `sparse` needs an exact base, tests the float32 value the decoder will form, and needs no external program |
 | side information | triangles `legacy` or `compact`; row identities and routes `legacy` or `compact`; the rows of each tile (as each tile's rows or as the tile of each row); clock | `mesh/topology_packet.py`, `author/observed_identity.py`, `trajectory_agent/tiled_field.py`, all on `integer_planes.py` | exact; default identities of a tiled field are stored once, as the row placement |
@@ -135,9 +135,11 @@ The axes and the rows they generate are data in
 `STAGE_COMPUTED_BASES`, `STAGE_RESIDUALS`): every order meets every base stack under each residual
 coder that admits it, in the `mesh-staged` scope and, for the sparse coder, in
 the `observed-field` scope. A profile is a choice of at most twelve rows; the
-profiles named `sparse` are derived from their `with-sparse` parents by
-dropping the rows that need an installed program, and `fast` is the one row
-`FAST_PATH` in both scopes. `DEFAULT_PROFILES` names the
+self-contained profiles are derived from their `with-sparse` parents by
+dropping the rows that need an installed program (`sparse` and `sparse-rig`
+for observed fields, `sparse-thorough` for staged meshes); the staged `sparse`
+is the first two of those rows, and `fast` is the one row `FAST_PATH` in both
+scopes. `DEFAULT_PROFILES` names the
 profile each selector runs when the caller names none: `sparse` for observed
 fields and staged meshes (`sparse-rig` for the tiles of a large mesh), so the
 shipped selection writes and reads its archives with no installed program.

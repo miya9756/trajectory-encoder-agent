@@ -1,0 +1,27 @@
+{
+ "schema": 1,
+ "status": "written before any job of this round started and before any test field's geometry was measured",
+ "code_commit": "db4c6534c03ba4b73f31249b5fa13113645af71a",
+ "previous_commit": "45e0b5482b005a83b30d45bfcd68533f9cedd4ea (src14: four rows, rigs fitted on all vertices)",
+ "files": {
+  "freeze.py": "b2fa79eb513ae58b7e073f9e0454d471c573e08084d2064e261a7e8f2890e5be",
+  "fields-plan.json": "c5d8d1495ffbc20cc7924e6e1d91ec6124f943dac5af6f3de1db5a2efe1747dd",
+  "prepare.py": "7bc6d80312ae2bb23395c995659d7ae06ed4d13b15ccd1d2e1ae0fad3457fd01",
+  "fields.json": "12819911be7c95d4124f5aca27f3151efa8402eecf20e19ddf4f9b584f205596",
+  "heldout4.py": "be36a0d5b82c4822d5177369f95e69f3e3026a7e9bd8d0af3f66ec117c4ae647",
+  "jobs-p.txt": "e2c0345c638f05fead94057176d7fcd05f62a0d0ea67e6eb485707eeba36ef6b",
+  "jobs-e.txt": "2618ad3ffbc78b4b13f52d36f8fd3ea13c3d28de8d002dade4444220665a1b2b"
+ },
+ "change": "Commit db4c653: the bones of a rig are fitted on every fourth vertex where at least 512 remain, and every vertex then takes its bones and weights against them; the staged mesh default `sparse` is basis+sparse and rig32+basis64+sparse (it was those two, rig64+sparse and rig64+basis64+sparse, with rigs fitted on all vertices). The four rows are `sparse-thorough`.",
+ "test": {
+  "fields": "17 DeformingThings4D sequences chosen by freeze.py from names and 12-byte headers: per subject or rig the first eligible sequence that no run of this project has read (fields-plan.json). All are new motions of characters whose other motions were development or held-out fields; none is a new character. 15 further unused sequences are left untouched.",
+  "runs": "per field, on one performance core, one after the other: the previous default (src14, four rows), the new default (src15, two rows), and sparse-thorough (src15, four rows with the cheap rig); eight ratios each; every row's size and time recorded",
+  "question": "How much larger and how much faster is the new default than the previous one on sequences that took no part in finding it?",
+  "expected_from_the_pilots": "on the 358 character and animal cells of the pilots: +0.45% in total, +8.1% on the worst cell, a third of the time. These 17 fields at 8 ratios are 136 cells.",
+  "reported": "total bytes and time of the new default against the previous one, per cell smaller/equal/larger and the worst cell; the same for sparse-thorough and for basis+sparse alone; which row wins how often"
+ },
+ "development_fields_again": "The 19 held-out characters and 16 Sumner ranges with the new default (src15), for the tables that describe the default; and the 15 whole meshes through select_tiled_mesh with profile sparse-rig, whose rows are unchanged but whose rigs are now fitted cheaply. All were used in the pilots or earlier rounds. Compared cell by cell with spectrum/held, spectrum/classic and spectrum/tiled.",
+ "study": "Afterwards, alone on performance core 0 with Turbo Boost off as before: benchmarks/rd_study.py from src15, series selector (169 cases) and then sparse-spectrum (60 cases). Its thirteen fields are development fields.",
+ "cores": "test jobs on performance cores 0,2,4,6,14; development-field jobs on efficiency cores 16,18,...,30, tiled meshes first. Times of this pooled part are comparable within a job only.",
+ "rule": "every cell reported; a failure or timeout is a failed cell and is not rerun with a larger budget"
+}

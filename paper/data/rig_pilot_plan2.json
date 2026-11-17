@@ -1,0 +1,20 @@
+{
+ "schema": 1,
+ "status": "written after the first pilot (plan.json) was scored and before any job of this one started",
+ "code_commit": "45e0b5482b005a83b30d45bfcd68533f9cedd4ea",
+ "scripts": {
+  "rig_pilot2.py": "2f4c00fe86663fb0860a1b00129685945394cc82c83e4633ac1213528da981ae",
+  "rank_override.py": "316430c545ef119073a430382973a9d6d2d5b9e2f8ef443c2232727a32cbaf39"
+ },
+ "job_list": {
+  "jobs2.txt": "b20ceb40cd1623bf25a7cb8eded845f22ad2193c0186681e024e42747104efe9"
+ },
+ "first_pilot": "The rule of plan.json failed. Picking the row with the smallest estimate gave archives 4.8% larger in total than the recorded smallest rows over the 436 cells (always basis+sparse: 2.1%), 15% larger on the Sumner ranges, at 0.71 of the selection time from full fits and 0.32 to 0.38 from subsets. A factor of 1.4 on the rig estimates, fitted on these cells, gives +0.9 to +1.4%. Cause, from the study cells where the model's bytes are recorded: the estimate counts each coefficient column as it is, and the coder stores coefficients after predicting each row from its mesh neighbours; the estimated model of basis+sparse is 1.52 times the stored one on the study's characters and 1.14 on cloth, while models above a rig are within 1.09.",
+ "change": "Coefficient bits are the zero-order entropy of the coefficients in the form the coder stores, the smallest of: as they are; after prediction from earlier mesh neighbours (row_prediction.earlier_neighbours, all vertices only); after prediction from the four earlier rows nearest in the three leading columns. The smallest is taken per coefficient step and rank (the coder fixes the form at the first step). Nothing else changes: no constant is fitted.",
+ "part_1": "rig_pilot2.py: the four rows estimated as in plan.json with the new coefficient bits, from all vertices, a quarter and an eighth (subsets have no neighbour form). Same primary rule, same reports and secondary analyses (a) to (d) as plan.json, plus estimate against recorded size per row.",
+ "part_2": "rank_override.py: basis+sparse encoded, decoded and audited by the shipped encoder with only the rank's estimate replaced by the new one, on all 436 cells. Reported: bytes against the recorded basis+sparse of the same cell (total per source, number smaller/equal/larger, worst both ways), the ranks chosen, and whether cells with an unchanged rank reproduce the recorded bytes. The question: does an estimate that counts what the coder stores choose a better rank.",
+ "looked_at_before": "everything in plan.json's list and the first pilot's results; from smoke runs of the two scripts: run times, one table row of elephantLN0_act1 at 5e-4 (coefficient bits at rank 48: 1.04 Mbit plain, 0.63 with neighbours, 0.62 with nearest rows), and the size and rank of arissa at 0.05 (26393 bytes, rank 12)",
+ "prior_use": "The same 47 fields as the first pilot, all used before. This is a second attempt on the same development fields after seeing the first: whatever it shows is not a test, and a rule taken from it needs fields that neither pilot has touched.",
+ "cores": "performance cores 0,2,4,6,14 and efficiency cores 16,18,20,22, one job per core; times are for projection only",
+ "rule": "every cell reported; a failed job is a failed field and is not rerun with a larger budget"
+}

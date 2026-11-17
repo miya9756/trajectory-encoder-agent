@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "status": "written after the runs of quick_study_plan.json ended",
+ "amends": "quick_study_plan.json, field 'machine'",
+ "fact": "While the two driver runs were in progress, one further document helper edited paper/supplement.tex with text tools, and the paper's bibliography, main text and asset script were edited by hand; one export script read result files on efficiency core 30 at the lowest priority. No encoder, test, build or asset generation ran. Core 0 ran the driver alone.",
+ "consequence": "Sizes are unaffected. Times are from one run under these conditions and are not from a machine with nothing else running."
+}

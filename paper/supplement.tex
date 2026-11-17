@@ -13,12 +13,45 @@
 \affiliation{\institution{OpenAI}\country{USA}}
 
 \begin{abstract}
-This document gives the implementation details behind each part of the system described in the main paper:
-the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the archive format and decoder registry, resource limits, how the selectors gained their bases and then a second residual stage, the three further sources, the linear base and the learned pilots, and the complete result tables.
+This supplement documents the system of the main paper as it is shipped.
+The first part gives the formats and parameters of every stage and container: the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the exact bases, the sparse corrections and the rank estimate that make up the default paths, the archive format with its decoder registry, and the resource limits.
+The second part gives the evaluation protocol with the data and the tolerances, a study of each component of the default paths, the complete result tables, the data used to design and to test each component, what did not help, and the conditions under which the results reproduce and the times hold.
 File names refer to the accompanying code.
 \end{abstract}
 
 \maketitle
+
+\section{Overview and Terms}
+\label{sup:overview}
+
+\paragraph{The system.}
+The system compresses a dense trajectory field under a bound $\epsilon$ on the Euclidean error of every observed position.
+It runs a fixed list of candidates, decodes each result from its stored bytes, audits it against the source, and keeps the smallest complete archive that passes.
+
+\paragraph{Terms.}
+A \emph{candidate} is one row of the catalogue (\cref{sup:catalogue}).
+A \emph{profile} is an ordered list of candidates, and the \emph{default} is the profile a selector runs when the caller names none.
+Most candidates are \emph{paths} through three stages: an order of the points, a stack of bases, and a coder for what the bases leave.
+The order is the given one or a Morton order \cite{morton1966}.
+A \emph{base} describes motion that many points share and promises nothing about its error.
+The exact bases are the \emph{linear base} (\cref{sup:basis}), at a fixed rank or at a rank computed from the spectrum of the field (\code{basis}, \cref{sup:spectrum}), and the \emph{rig} (\cref{sec:rig}), a fitted set of bones that may be followed by a linear base of rank $64$.
+\emph{Sparse corrections} (\cref{sup:sparse}) close a path: they store a correction only for the samples that the decoded base leaves outside the tolerance.
+
+\paragraph{The default lists.}
+For a mesh the default holds two paths: the linear base at its computed rank with sparse corrections (\code{basis+sparse}), and a rig of $32$ bones followed by a linear base of rank $64$ with sparse corrections (\code{rig32+basis64+sparse}).
+For a point field the default holds four rows: differences in time, polynomial pieces, and the linear base with sparse corrections in the given and in Morton order.
+Neither list needs an installed program.
+The author encoders MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{fallin2025pfpl} and Mix-Piece \cite{kitsios2024mixpiece,kitsios2023simpiece}, the native encoders and the video route stay in the catalogue as optional candidates and serve as comparisons.
+
+\paragraph{Units.}
+Rates are bits per observed position.
+$D_0$ is the diagonal of the bounding box of the first frame, and tolerances are given as fractions of it; the \emph{middle} tolerance is $5\times10^{-4}D_0$ (\cref{sup:protocol}).
+
+\paragraph{Organization.}
+\Cref{sup:contract,sup:catalogue,sup:loop,sup:native,sup:author,sup:video,sup:paths,sup:format,sup:limits} describe the system.
+\Cref{sup:protocol} gives the protocol of the measurements, \cref{sup:growth} studies the components of the default paths one by one, and \cref{sup:tables} holds the remaining tables.
+\Cref{sup:design-test} states which data were used to design each component and which to test it.
+\Cref{sup:negative} collects what did not help, and \cref{sup:repro} the conditions of reproduction and of the timings.
 
 \section{Data Contract in Detail}
 \label{sup:contract}
@@ -39,7 +72,7 @@ Its \code{scope} property is \code{mesh} if triangles are present, \code{observe
 \paragraph{The audit.}
 After decoding, the reconstruction is cast to the source number type and compared with the source at every visible sample.
 The audit returns the maximum and the RMS Euclidean error and fails if the maximum exceeds $\epsilon$, if any visible reconstruction is not finite, or if clock, mask, identities, labels or triangles differ from the source in any byte.
-For the mesh datasets we set $\epsilon = \rho\,D_0$, where $D_0$ is the diagonal of the first frame's bounding box; this normalizes an experiment and is not a property of the encoder, which always receives an absolute $\epsilon$.
+For the mesh datasets we set $\epsilon = \rho\,D_0$; this normalizes an experiment and is not a property of the encoder, which always receives an absolute $\epsilon$.
 
 \paragraph{Coverage removal.}
 An optional policy lets an encoder drop a bounded fraction of tracks per batch.
@@ -57,10 +90,10 @@ and the worst normalized maximum error over the fields.
 \label{sup:catalogue}
 
 \begin{table}
-\caption{The catalogue (\code{trajectory\_common/catalogue.py}). Each profile is a prefix or subset of its scope's rows, in the order shown. The base stacks are: none, the lattice, the linear base at rank 16, 32 or 64, a rig of 16, 32, 64 or 128 bones, and each rig followed by the linear base at rank 64; all but the first two are exact.}
+\caption{The catalogue (\code{trajectory\_common/catalogue.py}). Each profile is a prefix or subset of its scope's rows, in the order shown. The base stacks are: none, the lattice, the linear base at rank 16, 32 or 64, a rig of 16, 32, 64 or 128 bones, and each rig followed by the linear base at rank 64; all but the first two are exact. Sparse corrections also admit the linear base at its computed rank (\code{basis}).}
 \label{tab:catalogue}
 \footnotesize
-\setlength{\tabcolsep}{3pt}
+\setlength{\tabcolsep}{1.2pt}
 \begin{tabular}{@{}lll@{}}
 \toprule
 Label & Engine & Method and settings\\
@@ -106,12 +139,13 @@ mdz-basis & MDZ spatial & linear base\\
 mdz-morton-basis & MDZ spatial & Morton order, linear base\\
 mdz-rig & MDZ spatial & rig with linear base\\
 mdz-morton-rig & MDZ spatial & Morton order, rig with linear base\\
-\emph{bases}+sparse & sparse & exact bases, sparse corrections ($11$)\\
-morton+\emph{bases}+sparse & sparse & the same in Morton order ($11$)\\
+\emph{bases}+sparse & sparse & exact bases, sparse corrections ($11$, and \code{basis})\\
+morton+\emph{bases}+sparse & sparse & the same in Morton order ($11$, and \code{basis})\\
 \midrule
 \multicolumn{3}{@{}l}{\emph{Scope} \code{mesh-staged} \emph{(an order, a stack of bases, a residual coder)}}\\
 {[morton+]}\emph{bases}+mdz & staged & $13$ base stacks, two orders ($26$ rows)\\
 {[morton+]}\emph{bases}+sparse & staged & the $11$ exact stacks, two orders ($22$ rows)\\
+{[morton+]}basis+sparse & staged & the linear base at its computed rank, two orders\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -121,12 +155,20 @@ The profiles are:
 \begin{itemize}
 \item \code{trajectory}: \code{quick} is the first 3 rows, \code{balanced} the first 5, \code{thorough} all 9.
 \item \code{mesh}: \code{quick} is delta, temporal, grouped-motion; \code{balanced} adds affine, basis, control and mesh-graph; \code{thorough} is all 11.
-\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row; \code{with-bases} is \code{balanced} plus mdz-basis and mdz-morton-basis, the point-field selector before the sparse stage. \code{with-sparse} is native-delta, native-temporal, mdz, mdz-morton, mdz-morton-lattice, hrtc, mdz-morton-basis and two sparse rows (the linear base at its computed rank, \cref{sup:spectrum}, in the given and in Morton order); \code{with-sparse-rig} is its seven-row counterpart for the tiles of a large mesh, with two rig rows. \code{sparse} and \code{sparse-rig} are those two profiles without the rows that need an installed program, four and five rows, and \code{sparse} is the point-field selector of the main paper. \code{fast} is the one row basis+sparse.
-\item \code{mesh-staged}: \code{six} is the six MDZ pipelines of the earlier mesh selector; \code{dense} adds six more MDZ pipelines; \code{with-sparse} is \code{six} and four sparse pipelines (the linear base at its computed rank, a rig of 64 bones, and rigs of 32 and 64 bones under the linear base of rank 64); \code{sparse} is those four alone and is the mesh selector of the main paper; \code{fast} is the one pipeline basis+sparse.
+\item \code{observed-field}: \code{quick} is native-delta, native-temporal, mdz, hrtc; \code{balanced} is the first 10 rows; \code{thorough} the first 12; \code{with-video} and \code{with-video-cuda} are \code{balanced} plus one video row; \code{with-bases} is \code{balanced} plus mdz-basis and mdz-morton-basis.
+\code{with-sparse} is native-delta, native-temporal, mdz, mdz-morton, mdz-morton-lattice, hrtc, mdz-morton-basis and two sparse rows (the linear base at its computed rank, in the given and in Morton order); \code{with-sparse-rig} is its seven-row counterpart for the tiles of a large mesh, with two rig rows.
+\code{sparse} and \code{sparse-rig} are those two profiles without the rows that need an installed program, four and five rows.
+\code{sparse} is the default for point fields, and \code{sparse-rig} is the profile that the tiles of a large mesh run.
+\code{fast} is the one row basis+sparse.
+\item \code{mesh-staged}: \code{six} is six MDZ pipelines (plain MDZ, a lattice, a Morton order, both, the linear base of rank 64, and a rig of 64 bones under that base); \code{dense} adds six more MDZ pipelines; \code{with-sparse} is \code{six} and four sparse pipelines (the linear base at its computed rank, a rig of 64 bones, and rigs of 32 and 64 bones under the linear base of rank 64); \code{sparse-thorough} is those four alone.
+\code{sparse}, the default for meshes, is two of the four: basis+sparse and rig32+basis64+sparse.
+\code{fast} is the one pipeline basis+sparse.
 \end{itemize}
 A table in the same module names the profile each selector runs when the caller names none: \code{sparse} for observed fields and staged meshes.
-The \code{sparse} profiles are not typed in: they are derived from their \code{with-sparse} parents by dropping every row that names a program family.
-Until \cref{sup:spectrum} these profiles held the linear base at rank 16, 32 and 64 as separate rows (six sparse pipelines for a mesh, seven rows for a point field); those rows remain in the catalogue and can be named by label.
+The profiles \code{sparse} and \code{sparse-rig} of observed fields and \code{sparse-thorough} of staged meshes are not typed in: they are derived from their \code{with-sparse} parents by dropping every row that names a program family.
+The mesh default names its two rows.
+The linear base at rank 16, 32 and 64 exists as separate rows under sparse corrections as well.
+Lists that hold those three rows in place of the computed-rank row (six sparse pipelines for a mesh, seven rows for a point field) are the comparison ``sparse corrections at fixed ranks'' of \cref{sup:protocol}; the rows are in the catalogue and can be named by label.
 The rows and profiles are exposed read-only.
 The module imports no numerical library, probes no dependency and runs nothing.
 The capability listing (\code{trajectory\_common/capabilities.py}) builds its profile cards from this table.
@@ -152,7 +194,7 @@ Process interruption and hard kills by the operating system are not caught.
 
 \paragraph{Observed fields (\code{observed.py}).}
 The trial runs one candidate on the complete field, decodes the archive through the public decoder, and audits it.
-With the \code{compact} objective, every candidate is additionally wrapped in a lossless outer envelope and candidates are ranked by the wrapped size; wrapping only the winner of the unwrapped ranking would give a different, and on GrowFields larger, result ($115{,}154$ instead of $114{,}260$ bytes).
+With the \code{compact} objective, every candidate is additionally wrapped in a lossless outer envelope and candidates are ranked by the wrapped size; wrapping only the winner of the unwrapped ranking would give a different, and on the GrowFields field of the study larger, result ($115{,}154$ instead of $114{,}260$ bytes).
 Admission is limited to $8{,}192$ tracks, $4{,}096$ frames and $1{,}048{,}576$ point-frames.
 A progress checkpoint is written after every candidate.
 
@@ -170,10 +212,11 @@ Native point encoders are applied in batches of tracks and the resulting packets
 After the loop the winner is decoded and audited once more and the identity of the source arrays is rechecked before anything is returned.
 
 \paragraph{Streamed points (\code{selection.py}, \code{cli.py}).}
-The trial runs one candidate on a pilot: by default 256 tracks in tiles of 128, capped at $65{,}536$ point-frames, and ranks the sum of the tile packet sizes.
+The trial runs one candidate on a sample of the tracks: by default 256 tracks in tiles of 128, capped at $65{,}536$ point-frames, and ranks the sum of the tile packet sizes.
 When the field's displacements are strongly coherent (a score of at least $0.75$), the shared-motion candidates are moved directly after \code{delta} in the trial order; membership does not change.
 The chosen method then encodes the whole field in batches, and the same audit function checks each batch as it is written.
-The decision file warns when pilot and final batch widths differ, because a model amortized over 128 tracks behaves differently over 32.
+The decision file warns when the batch width of the sample and that of the final encoding differ, because a model amortized over 128 tracks behaves differently over 32.
+The sample only proposes a method; the audit of every batch certifies the result.
 
 \paragraph{Mesh sequences (\code{mesh\_sequence.py}).}
 A long sequence is cut into blocks of frames.
@@ -185,7 +228,7 @@ A staged pipeline is a path through three axes of the catalogue: an order of the
 The trial runs one pipeline on the complete mesh, decodes the archive and audits it; the loop is the generic one.
 What pipelines have in common is computed once per selection, in a bounded cache charged to the workspace: the Morton order, the triangle packet and a rig that several stacks start with, which is why rows on the same rig are adjacent in a profile.
 A row whose program is not supplied, or whose source is in 64-bit floats, is recorded as skipped.
-This selector produced the mesh results of the main paper.
+The default mesh list runs in this selector, and the mesh results of the main paper come from it.
 
 \paragraph{Tiled meshes (\code{tiled\_mesh.py}).}
 No order or base reads the triangles, so a mesh above the vertex limit is cut like a large point field: its vertices go through the tiled observed-field selector, and its triangle list is stored once for the whole mesh, in its original row order, corner order and integer type.
@@ -193,14 +236,14 @@ The vertices are cut along a Morton curve or in their given order, whichever sep
 The complete archive is decoded once more and every vertex sample and the triangle bytes are compared with the source.
 
 \paragraph{The nested MDZ selector.}
-\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} when the caller names a profile for them; the study driver names both.
+\code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} under MDZ when the caller names a profile for them; the study driver names both.
 It differs from the generic loop in two ways.
-Members share work: the lattice fit and the Morton permutation are computed once and reused, under a bounded cache that is charged to the workspace.
-And a member can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the member's final size, and when that bound already exceeds the incumbent the member is marked \emph{dominated}.
-A dominated member has no size and no error on record and cannot win.
+Candidates share work: the lattice fit and the Morton permutation are computed once and reused, under a bounded cache that is charged to the workspace.
+And a candidate can be abandoned early: bytes already serialized (model, permutation, finished streams) are a lower bound on the candidate's final size, and when that bound already exceeds the incumbent the candidate is marked \emph{dominated}.
+A dominated candidate has no size and no error on record and cannot win.
 The bound is valid only for the unwrapped size, so it is not used with the \code{compact} objective.
-This selector produced the mesh results of the earlier versions of this study: the 201 points of the original study with its first four members, and the repetition described in \cref{sup:results} with all six.
-The staged selector with the profile \code{six} and the earlier triangle storage returns its bytes exactly.
+This selector produces the mesh series of the study whose paths end in MDZ: the selector points among the 201 points of the baseline series, with the four published compositions, and the series with all six candidates (\cref{sup:results}).
+The staged selector with the profile \code{six} and the plain triangle storage returns the same bytes.
 
 \section{Native Encoders}
 \label{sup:native}
@@ -220,7 +263,7 @@ with a recorded ratio $r$ (commonly $0.5$), leaving the rest for the approximati
 The audit measures the combined effect of approximation, rounding and the final cast.
 
 \paragraph{Differences (\code{delta}, \code{delta2}, \code{raw-zstd}).}
-Quantized positions are replaced by first or second differences along time, the bytes are shuffled so that equal-significance bytes are adjacent, and the result is entropy coded with Zstandard.
+Quantized positions are replaced by first or second differences along time, the bytes are shuffled so that equal-significance bytes are adjacent, and the result is entropy coded with Zstandard \cite{collet2021zstd}.
 \code{raw-zstd} stores the original floats losslessly and serves as a reference.
 
 \paragraph{Polynomial pieces (\code{greedy-mixed}).}
@@ -243,11 +286,11 @@ In three dimensions with 4-byte integers a line costs 17 bytes, a quadratic 29 a
 Runs of up to 64 samples consider every interval; longer runs use short spans, geometrically growing spans and spans that end at the last sample.
 The optimum is exact for the admitted graph and for the additive cost, not for the entropy-coded size.
 A variant keeps the $K$ best chains, serializes each and keeps the one whose compressed size is smallest; another proposes extra control points by linear programming.
-Neither is in a default profile (main paper, Section~6.5).
+Neither is in a profile (\cref{sup:negative}).
 
 \paragraph{Layout (\code{auto-bitplanes}).}
 The integers of the control points are stored either as shuffled bytes or as bit planes, whichever compresses smaller for the packet at hand.
-On cloth this choice alone changed the archive by $23\%$.
+On cloth this choice alone changes the archive by $23\%$.
 
 \paragraph{Grouped pieces (\code{grouped-sparse}).}
 Pieces are fitted once, in the original track order, exactly as above.
@@ -257,7 +300,7 @@ The inverse permutation is stored and restores every track.
 \paragraph{Shared temporal breakpoints (\code{shared-temporal}).}
 A group of $G$ tracks shares one sequence of breakpoints, and each track keeps its own degree and control points.
 A shared piece costs $4 + G + D\,w\sum_g d_g$ bytes.
-This method is available as a library call with its own evidence, and is in no profile (main paper, Section~6.5).
+This method is available as a library call with its own evidence, and is in no profile (\cref{sup:negative}).
 
 \paragraph{Affine motion (\code{affine-field}).}
 Within a bounded spatial tile, one time-varying translation or affine map describes the common motion.
@@ -270,7 +313,7 @@ The corner trajectories are fitted by least squares, stored (themselves compress
 The spatial basis instead takes a small block of spatially adjacent tracks, finds a few shared displacement curves by a singular value decomposition, stores the per-track weights and the compressed curves, and corrects against the decoded prediction.
 
 \paragraph{Rigid groups (\code{rigid-groups}).}
-Within a small tile, tracks are clustered into at most four groups, each following a translation or a rigid motion per frame; decoded rotations are projected back to proper rotations before corrections are formed.
+Within a small tile, tracks are clustered into at most four groups, each following a translation or a rigid motion per frame, with the rotation that fits best in the least-squares sense \cite{kabsch1976solution}; decoded rotations are projected back to proper rotations before corrections are formed.
 Assignments, motions and corrections all count.
 
 \paragraph{Low rank (\code{pca}).}
@@ -281,15 +324,13 @@ The affine, lattice, spatial-basis, anchor and rigid-group encoders share everyt
 Each orders the tracks along a Morton curve, cuts them into tiles, stores one reference position per track, predicts the tile from a serialized model, and stores a bounded residual to that prediction, coded by differences or by polynomial pieces.
 The common steps exist once: reading a model back from its serialized form before it is used, attaching and restoring the residual, checking the decoded tile against $\epsilon$, and reassembling tiles.
 A new model supplies only its prediction and its proposals.
-Moving the five encoders onto these functions left their output unchanged byte for byte, which we checked on 66 packets and by rerunning the four affected series of the study.
+The five encoders on these functions write the same bytes as five separate implementations: 66 packets and the four affected series of the study are identical.
 
 \paragraph{Per-tile mix (\code{tile-mixed}).}
 Because the five encoders write tiles of the same form, one archive can hold tiles from different models.
 Every model codes the field on the same tiles; each tile keeps its smallest version, compared by the compressed size of the tile component, and the archive with all tiles from one model also competes on the compressed size of the whole.
 One byte per tile names the model, and the decoder maps that name through a fixed table to the model's tile decoder.
-On the twelve mesh fields at the middle tolerance the totals are $5.65$\,MB for cloth and $3.05$\,MB for DeformingThings4D, against $5.77$\,MB and $3.35$\,MB for the best single model (rigid groups and spatial basis), $3.35$\,MB and $2.36$\,MB for the four-member selector, and $1{,}002$\,s and $447$\,s of encoding against $22$\,s and $17$\,s.
-The per-field numbers are in \code{paper/data/tile\_mix.csv}.
-The method is experimental, is in no profile, and is kept on a development branch of the code.
+The method is experimental, is in no profile, and is kept on a development branch of the code; \cref{sup:negative} gives its measurements.
 
 \paragraph{Mesh graph (\code{mesh-graph}).}
 The triangle edges define a spanning forest by breadth-first search.
@@ -301,7 +342,8 @@ It is the only native encoder that uses the triangles for prediction, and it wor
 \label{sup:author}
 
 \paragraph{Bounded execution.}
-Author programs are built from their authors' sources at pinned revisions with small drivers that read and write plain binary arrays.
+The author programs are MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{fallin2025pfpl} and Mix-Piece \cite{kitsios2024mixpiece,kitsios2023simpiece}.
+They are built from their authors' sources at pinned revisions with small drivers that read and write plain binary arrays.
 \code{trajectory\_common/reference\_runtime.py} launches them with their own address-space cap, one thread, a wall-clock deadline and a private temporary directory.
 The caller must supply the path of each program; none is bundled and none is searched for.
 
@@ -322,7 +364,7 @@ Requested and effective profiles are both recorded.
 The author's program and numerical kernels are unchanged.
 
 \paragraph{Morton order.}
-First-frame positions are normalized to their bounding box, each axis is binned to 10 bits, the bits are interleaved, and tracks are stably sorted by the resulting key.
+First-frame positions are normalized to their bounding box, each axis is binned to 10 bits, the bits are interleaved \cite{morton1966}, and tracks are stably sorted by the resulting key.
 The binning only chooses an order; it does not quantize anything that is stored.
 The permutation is stored as 32-bit integers and counted.
 
@@ -353,19 +395,198 @@ Anchors are subtracted and the residual coordinates are rounded with step
 so that rounding alone keeps the vector error within $\epsilon$; an exhausted reserve or an integer overflow rejects the candidate.
 
 \paragraph{Byte planes and lossless HEVC.}
-Each integer axis is offset to unsigned values and split into 8-bit planes, constant planes are omitted, and each plane becomes one grayscale video with one image per frame, encoded with lossless HEVC through FFmpeg and libx265.
+Each integer axis is offset to unsigned values and split into 8-bit planes, constant planes are omitted, and each plane becomes one grayscale video with one image per frame, encoded with lossless HEVC \cite{sullivan2012hevc} through FFmpeg \cite{ffmpeg} and libx265 \cite{x265}.
 Every plane is decoded and compared byte by byte during encoding.
-One compatibility detail is worth recording: with the encoder build we pinned, the nominal lossless mode was not exact at picture boundaries for coding-tree units larger than 32 pixels, and current archives use 16; this is a property of that build, not a compression idea.
+One compatibility detail: with the pinned encoder build, the nominal lossless mode is not exact at picture boundaries for coding-tree units larger than 32 pixels, and the archives use 16; this is a property of that build, not a compression idea.
 
 \paragraph{Whole-sample variants.}
 Splitting an integer into bytes and coding the bytes lossily makes no sense, because an error of one in the high byte is an error of 256 in the value.
-The lossy experiments therefore map each axis to a single 8-, 10- or 12-bit sample.
-These are the configurations of Table~4 in the main paper.
+The lossy configurations therefore map each axis to a single 8-, 10- or 12-bit sample.
+These are the configurations of the video table in the main paper.
 They are audited like everything else, and under a hard bound they fail.
 
 \paragraph{Decoding.}
 Decoding needs FFmpeg with the same identity as at encoding time.
 It needs no GPU, no sorter and no source data.
+
+\section{Exact Bases, Sparse Corrections and the Rank}
+\label{sup:paths}
+
+The default paths consist of the stages of this section.
+Each base is stored as integers and rebuilt by exact arithmetic, so it is the same on every machine to the last bit.
+The residual rule of the main paper requires this: the next stage is bounded against exactly the numbers the decoder will form.
+A base alone promises nothing about its error.
+The bound comes from the stage that closes the path, and the audit checks the sum.
+
+\subsection{The linear base}
+\label{sup:basis}
+
+The base is \code{native/integer\_basis.py}; its composition with MDZ is in \code{author/reference\_mdz\_models.py}.
+
+\paragraph{Idea.}
+Subtract from every vertex the mean position of its frame, and approximate what remains by $k$ curves in time that all vertices share, with one coefficient per vertex and curve: the principal components of the field \cite{alexa2000pca}.
+Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no vertex by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$ or coarser.
+The decoder multiplies them in integer arithmetic.
+
+\paragraph{Fit.}
+The field is written as an $M\times 3T$ matrix in 64-bit floats.
+Its column means (one centre per frame and axis) are stored as 32-bit floats and subtracted.
+A singular value decomposition of the centred matrix gives the $k$ leading temporal curves, each a unit vector of length $3T$.
+At the fixed rank 64, $k=\min(64, M, 3T)$, and likewise at the fixed ranks 16 and 32; under sparse corrections $k$ can be computed (\cref{sup:spectrum}).
+
+\paragraph{Integers.}
+Curve $j$ is rounded to multiples of $2^{-b_j}$.
+If $r_j$ is the largest coefficient magnitude of that curve over all vertices, rounding one entry by half a unit moves a vertex by at most $r_j\,2^{-b_j}/2$, and
+\begin{equation}
+b_j = \Bigl\lceil \log_2 \frac{r_j}{2\cdot 0.25\,\epsilon} \Bigr\rceil ,\qquad 0\le b_j\le 20,
+\end{equation}
+keeps that under a quarter of $\epsilon$ per coordinate.
+Weak curves therefore get few bits, and a curve that no vertex uses gets none.
+The coefficients are then fitted again, by least squares against the \emph{rounded} curves, and rounded to multiples of $\epsilon$.
+A coefficient beyond $2^{24}$ steps rejects the candidate.
+None of this is a guarantee on the error of the base, and none is needed: the residual carries the bound.
+
+\paragraph{Storage.}
+The curves are stored as differences along time and the coefficients curve by curve; both are mapped to unsigned integers, split into bit planes and compressed with Zstandard.
+Storing the coefficients as plain 32-bit integers instead costs $27\%$ more for them.
+The model packet is limited to 2\,MiB and is counted in the archive like every other part.
+
+\paragraph{Exact decoding.}
+The decoder shifts every curve to the finest precision present, $2^{-b_{\max}}$, and forms the product of coefficients and curves, a product of integers.
+With coefficients of at most $2^{24}$, curve entries of at most $2^{20}$ and at most $512$ terms ($64$ at a fixed rank), every sum and every partial sum, in any order, is an integer of at most $2^{53}$ and is exact in a 64-bit float as it is in a 64-bit integer.
+The product is therefore formed in 64-bit floats by the matrix product of the linear-algebra library (NumPy \cite{harris2020numpy}), on one thread; arrays outside these ranges, which no accepted model holds, would be multiplied as integers.
+One multiplication by $\epsilon\,2^{-b_{\max}}$ and one addition of the centre follow, each a single correctly rounded IEEE operation.
+The base is thus identical on every conforming machine, whichever linear-algebra library forms the product and in whichever order it adds; the singular value decomposition, which is not reproducible in this sense, runs only in the encoder.
+On decoding, the stored settings must equal the fixed ones of the profile, and values outside the ranges above reject the archive.
+
+\paragraph{Under MDZ.}
+The encoder serializes the model, decodes it, forms the residual to the decoded base in 64-bit floats and passes it to MDZ as 32-bit floats with a tolerance of $0.999\,\epsilon$; the margin covers the conversions.
+The archive is an instance of the shared-model format with the profile name \code{basis16}, \code{basis32} or \code{basis64}, and decodes through the route of that format.
+The selector decodes the complete archive and audits it like any other candidate.
+
+\paragraph{In point fields.}
+Neither exact base needs triangles.
+In an observed field each is fitted to a group of rows that are visible over the same interval, with the rows of the group in their given order or in Morton order (\cref{sup:author}).
+Ranks, bone counts and precisions are those used for meshes; they are not tuned on point fields.
+
+\paragraph{Code.}
+The base is one module of about $200$ lines, with some sixty lines in the composition code and one profile name in an existing archive format.
+For observed fields it adds about sixty lines in one module of the observed compositions, four catalogue rows and one profile.
+The loop, the audit and the decoder registry hold no code that is specific to it.
+
+\subsection{The fitted rig}
+\label{sec:rig}
+
+The rig is \code{native/integer\_rig.py}.
+
+\paragraph{Idea.}
+If the vertices of a character follow a few bones, the bones can be stored directly.
+The rig is a skinning decomposition \cite{james2005skinning,le2012ssdr}: a number of rigid bones, and for every vertex up to four of them with weights that are positive and sum to one.
+The rest pose is the first frame.
+No rig has to come with the data.
+Nothing about the result is assumed to be good, so the fit can stay simple: a poor rig makes a large archive, never a wrong one.
+
+\paragraph{Fit.}
+Bones are found by clustering vertices that move rigidly together; weights and bone motions are then improved in turn.
+The motion of a bone in a frame is the rigid motion that best carries its vertices from the rest pose, with the rotation of Kabsch \cite{kabsch1976solution}.
+The bone motions are fitted on a subset of the vertices: on every fourth vertex wherever at least $\max(512,\,8B)$ vertices remain for $B$ bones, and otherwise on more of them, down to all.
+Every vertex then takes its bones and its weights once against those motions.
+The model format and the decoder are the same for either fit; only the encoder differs.
+
+\paragraph{Integers.}
+The rig is stored as integers: rest pose and translations in steps of half the tolerance, weights in 255ths, and each rotation as a quaternion with integer components that is not normalized.
+
+\paragraph{Exact decoding.}
+The decoder never evaluates a sine or a cosine.
+A rotation matrix multiplied by the squared length of its quaternion has integer entries, so rotating a rest position is an integer product, followed by one division and a fixed sequence of additions and multiplications in double precision.
+The base is therefore the same on every machine, as the residual rule requires.
+
+\paragraph{Stacks.}
+A rig stands alone under the closing coder, or it is followed by the linear base of rank $64$, fitted to what the decoded rig leaves.
+The catalogue holds rigs of 16, 32, 64 and 128 bones.
+The default mesh list uses 32 bones followed by the linear base.
+
+\paragraph{Code and limits.}
+The rig is two modules of about $580$ lines and some forty lines elsewhere; the loop, the audit and the decoder registry again hold no code for it.
+A rig that is supplied with the data, rather than fitted, would cost no fitting time and could be stored the same way; that case is not tested.
+
+\subsection{Sparse corrections}
+\label{sup:sparse}
+
+\paragraph{Idea.}
+A coder that quantizes every coordinate of a residual pays for every coordinate.
+Under a bound on the worst point that is more than the bound asks for.
+A good base already places many samples within $\epsilon$ of their source, and for those samples nothing has to be stored at all.
+What a dense coder spends on them is spent on making a good value slightly better.
+SPERR \cite{li2023sperr} corrects the outliers of a wavelet approximation in the same spirit; here the approximation is an exact base.
+
+\paragraph{The stage.}
+The archive holds, for every group of rows that are visible over the same interval, an optional Morton order of the rows, an exact base, and corrections.
+The base is one of the integer bases of \cref{sup:basis,sec:rig}: the linear base, a rig, or a rig under the linear base.
+It is fitted to the group, serialized and decoded, as the residual rule requires.
+For each sample the decoder forms $\mathrm{float32}(b + k\,s)$, where $b$ is the decoded base, $k$ a vector of three integers and $s = 0.999\cdot 2\epsilon/\sqrt{3}$ the side of a cube that fits inside the sphere of radius $\epsilon$.
+The encoder sets $k = 0$ wherever that value already lies within $\epsilon$ of the source.
+Elsewhere it corrects the worst coordinate, then the next, and tests again after each; if three such steps do not suffice it rounds all three coordinates to multiples of $s$, which always does.
+Only the samples with a nonzero $k$ are stored: their positions in the stored order as differences, and their three components, in byte planes under Zstandard.
+The encoder tests the very 32-bit value the decoder will form, so no margin is reserved for rounding, and the fresh decode and the audit of the loop follow all the same.
+Decoding is integer arithmetic and a fixed sequence of double-precision operations.
+It needs no external program and gives the same bits on every machine.
+
+\paragraph{Choices inside a row.}
+With corrections this cheap, the base is most of the archive: on one character at the middle tolerance the model is $78\%$ of the bytes, the triangles $14\%$ and the corrections $7\%$.
+Two properties of the model are therefore chosen by measured bytes inside every row, without adding rows.
+The first is the step of the linear base's coefficients.
+A coarser base is cheaper and leaves more samples to correct, so one fit is serialized at steps of $1$, $2$, $3$, $4$ and $6$ tolerances, from fine to coarse, and the search stops when a coarser step no longer makes model and corrections smaller together.
+The second is how the coefficients are stored: as they are, or as differences from the rounded mean of the coefficients of earlier rows.
+On a mesh those rows can be the neighbours along the triangle edges that precede a vertex in the stored order; the archive carries the triangles exactly in any case, and the decoder reads them first.
+For any field they can be the four earlier rows that are nearest in the three leading coefficients, which are close to the rows' positions.
+The decoder reads those three columns first and builds the same graph, so nothing is stored for it.
+The distances are sums of products of integers that double precision holds exactly, and equal distances go to the earlier row, so encoder and decoder agree on every machine.
+The storage that is smallest at the finest step is kept.
+Three further refinements gain nothing and are not built (\cref{sup:negative}).
+
+\paragraph{Rows and profiles.}
+The stage is a second value of the residual axis of the staged pipelines, beside MDZ.
+It needs an exact base, so it meets eleven of the thirteen base stacks in two orders: $22$ rows for meshes and the same $22$ for observed fields (\cref{tab:catalogue}); the computed-rank base of \cref{sup:spectrum} adds two rows to each.
+The profiles \code{with-sparse} put sparse rows beside the dense candidates that win somewhere on the design data; \code{sparse}, \code{sparse-thorough} and \code{sparse-rig} hold only the rows that need no installed program (\cref{sup:catalogue}).
+
+\paragraph{Side information.}
+The archives of these rows store their side information compactly, and it is part of every size reported for them: the triangle list in the smallest of three exact packets ($16$ to $22$ bits per triangle where the plain storage takes about $38$), row identities as differences, and, for a tiled field whose identities are the row numbers, those numbers once, as the placement of the rows in the tiles, where the plain format stores them in every tile as well.
+
+\paragraph{Code.}
+The stage is one module of $680$ lines and a predictor of $200$; the staged selector that runs the rows in the generic loop is $320$ lines and the tiled mesh $300$.
+The loop and the audit hold no code for the stage, and the decoder registry has one route for it.
+
+\subsection{The rank of the linear base}
+\label{sup:spectrum}
+
+\paragraph{Idea.}
+Rows that hold the linear base at rank $16$, $32$ and $64$ differ in one integer, and a selector must encode all three to find the smallest.
+A linear base under sparse corrections trades a model for exceptions: every further curve costs coefficients and saves corrections.
+Where the sum is smallest depends on how fast the singular values of the field fall and on the tolerance, and one decomposition of the field gives its truncation at every rank.
+The rank can therefore be read from the spectrum before anything is encoded.
+
+\paragraph{The estimate.}
+The model fit already computes a singular value decomposition of the centred field, one row per point and three columns per frame.
+For a grid of ranks in half-octave steps from $1$ to $512$ (\code{trajectory\_codec/native/spectrum\_rank.py}, $185$ lines) and for each coefficient step the encoder will try, the estimate adds four entropy counts: the zero-order entropy of each quantized coefficient column; the zero-order entropy of the time differences of each quantized curve; the binary entropy of the share of samples that the truncated, quantized base leaves outside the tolerance; and the zero-order entropy of the lattice values those samples would be corrected by.
+The rank with the smallest sum is used.
+No constant is fitted.
+The count overstates the bytes the coders reach, which predict coefficients from neighbouring rows, but it orders ranks as the measured archives do (\cref{fig:spectrum}).
+The grid is walked upwards and stops where the model alone costs more than the best sum found; since the model only grows with the rank, this changes no result.
+A rank whose estimated model exceeds the model cap is not offered.
+The rank is stored in the model, and the decoder accepts an integer from $1$ to $\min(512, N, 3T)$ and nothing else; up to $512$ terms the base's integer products stay at or below $2^{53}$ and are exact.
+In a point field every visibility interval gets its own rank.
+The coefficient step and the coefficient storage are chosen by measured bytes, as in \cref{sup:sparse}.
+
+\paragraph{Rows and profiles.}
+The base \code{basis} is admitted by the sparse coder only, since the estimate counts sparse corrections.
+It gives two rows per scope, \code{basis+sparse} and \code{morton+basis+sparse}.
+In the profiles \code{with-sparse}, \code{sparse}, \code{sparse-thorough}, \code{with-sparse-rig} and \code{sparse-rig} these stand in place of the rows at fixed ranks, so the list \code{sparse-thorough} for a mesh has four rows where a list at fixed ranks has six, and the point-field default four where it has seven; \code{fast} is \code{basis+sparse} alone.
+The rig stacks keep a linear base of rank $64$ over the rig.
+
+\paragraph{Limits.}
+The estimate does not choose between a linear base and a rig: that is decided by encoding both.
+It does not set the rank above a rig, which is fixed at $64$.
 
 \section{Archive Format and Decoder Registry}
 \label{sup:format}
@@ -434,20 +655,100 @@ A deadline inside Python cannot interrupt a native call that is already running,
 Pairwise geometry is computed in small tiles, never as a whole-field matrix.
 When a process is stopped, final resource totals may be unknown; they are then recorded as unknown, not estimated.
 
-\section{How the Selectors Grew}
+\section{Evaluation Protocol, Data and Tolerances}
+\label{sup:protocol}
+
+\paragraph{The study.}
+The study of the main paper has thirteen fields, listed in its table of fields.
+\emph{Cloth} is six simulations of the ClothTransformer dataset \cite{zhang2026clothtransformer,clothtransformerdata}, simulated with GIPC \cite{huang2024gipc}: two garments, two grasped cloths and two cloths in collision.
+\emph{DeformingThings4D} \cite{li2021dt4d} is six animations of animals and humanoid characters.
+\emph{GrowFields} is one point field with births.
+It is not measured data.
+It is the output of a reduced GrowFields model \cite{gajardo2026growfields}, a shared network with sine activations \cite{sitzmann2020siren}, that this project trained locally on the maize sequence of the processed TrackPlant3D release \cite{gajardo2026trackplantdata,li2024trackplant3d}, whose scans come from Pheno4D \cite{schunck2021pheno4d}; it is neither an author checkpoint nor a reproduction of the published model.
+All positions are 32-bit floats.
+
+\paragraph{Further DeformingThings4D fields.}
+Nineteen further fields are selected by a rule that is written down and hashed before any vertex coordinate of those fields is decoded (\code{paper/data/basis\_holdout\_plan.json}).
+The rule reuses the header inventory and the size limits by which the six fields of the study were selected (60 to 240 frames, at most $8{,}192$ vertices and $1{,}048{,}576$ vertex-frames).
+It excludes those six fields and the four fields of the shared-breakpoint experiment (\cref{sup:negative}), together with all animations of their seven humanoid characters, and takes the lexicographically first eligible animation of each of the sixteen remaining characters.
+The only eligible animals are the three rigs of the study, so their first unused animations form a separate group, reported as new motions of known rigs.
+The fields are prepared exactly as those of the study (the reader reproduces one of them byte for byte).
+The nineteen fields hold $11.1$ million positions.
+\code{make\_assets.py} verifies that their names are disjoint from every field used before.
+
+\paragraph{Captured sequences.}
+The ten sequences of Vlasic et al.\ \cite{vlasic2008ama} show people recorded by a camera array and tracked with a template mesh of about $10{,}000$ vertices over $150$ to $250$ frames; tables call them AMA.
+A sequence exceeds the limit of $8{,}192$ vertices of one mesh selection.
+For the comparisons under MDZ each is cut into two or three ranges of consecutive vertices, 24 fields with $20.0$ million positions in all, and each range is given its own rig.
+The data ship no skeleton or weights that we could use; every rig in this report is fitted.
+
+\paragraph{Classic meshes.}
+Five animations of Sumner and Popovi\'c \cite{sumner2004deformation}: the gallop and the collapse of a horse and of a camel, and the gallop of an elephant.
+We read the animation frames in numeric order and leave out the separate reference pose.
+Each mesh has more than $8{,}192$ vertices and is cut into the smallest number of contiguous ranges of its vertex list that fit: two for the horse, three for the camel, six for the elephant, sixteen ranges in all.
+A triangle whose vertices lie in one range goes with that range; the others ($538$ to $44{,}746$ per sequence) are counted at $12$ bytes each in every total.
+All ranges of a sequence use the tolerance of the whole mesh.
+The five meshes, and the ten captured sequences, are also sent whole through the tiled mesh selector (\cref{sup:tiling}).
+
+\paragraph{Gaussian scenes.}
+Six scenes of Dynamic 3D Gaussians \cite{luiten2024dynamic}, reconstructed from recordings of the CMU Panoptic Studio \cite{joo2015panoptic}.
+We read the released parameter file of each scene, keep every Gaussian that the release marks as foreground, and take the centres over all $150$ frames; $D_0$ is the diagonal of the foreground's bounding box in the first frame.
+One scene (tennis: $52{,}387$ foreground Gaussians, $15$ tiles) is design data; the other five are test data (\cref{sup:design-test}).
+
+\paragraph{Fluid particles.}
+The first four records of the test file of Water-3D \cite{sanchezgonzalez2020learning}, in file order, with every particle and all $801$ positions.
+The file format is read directly, without the simulation framework.
+
+\paragraph{Tolerances.}
+For meshes and tiled fields $\epsilon$ is a fraction of $D_0$, and tables give it as $10^{4}\,\epsilon/D_0$.
+The study uses five \emph{strict} tolerances ($1$, $2$, $5$, $7.5$ and $10$ in that unit) and eight \emph{coarse} ones ($\epsilon/D_0$ from $0.002$ to $0.5$); for GrowFields the strict tolerances are $0.125$ to $2$ data units.
+The \emph{middle} tolerance is $5$, or $0.5$ data units for GrowFields.
+The comparisons on further meshes use eight tolerances: $1$, $2$, $5$, $7.5$, $10$, $20$, $100$ and $500$.
+Tiled fields and whole meshes use four: $1$, $5$, $10$ and $100$.
+
+\paragraph{Named configurations.}
+The component studies compare lists of candidates.
+We use the following names throughout.
+\begin{itemize}
+\item \emph{The published compositions}: plain MDZ, MDZ with a lattice, MDZ in Morton order, and MDZ with both; four candidates for a mesh.
+\item \emph{MDZ with the linear base}: those four and the linear base of rank $64$ under MDZ; five candidates.
+\item \emph{MDZ with the linear base and the rig}: those five and a rig of $64$ bones followed by the linear base, under MDZ; six candidates (profile \code{six}).
+\item \emph{The MDZ list with HRTC}, for point fields: five native rows, plain MDZ, its three compositions and HRTC, ten candidates (profile \code{balanced}); with the linear base under MDZ in the given and in Morton order, twelve candidates (profile \code{with-bases}).
+\item \emph{Sparse corrections at fixed ranks 16, 32 and 64}: lists without an installed program in which the linear base stands at those three ranks: six paths for a mesh (the three ranks and three stacks with a rig), seven rows for a point field.
+\item \emph{Four paths with rigs fitted on all vertices}: the mesh list \code{sparse-thorough} (the linear base at its computed rank, a rig of $64$ bones, and rigs of $32$ and $64$ bones under a linear base of rank $64$, all with sparse corrections), with every rig fitted on all vertices.
+\item \emph{The default}: for a mesh, two of those four paths with the rig fitted on a subset of the vertices (\cref{sec:rig}); for a point field, four rows (\cref{sup:overview}).
+\end{itemize}
+The point-field default is the same in the last two configurations.
+
+\paragraph{The study driver.}
+\code{benchmarks/rd\_study.py} declares every series (method, datasets, settings and required programs) in one table and runs each case through one worker, \code{rd\_worker.py}, in a fresh supervised process: encode with verification, then a cold decode in another process, then an independent audit (\code{field\_audit.py}) against the source.
+The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
+A dataset point is reported only when all of its fields passed.
+
+\paragraph{Fixed plans.}
+Every comparison on test data follows a plan.
+The fields, the tolerances, the lists to compare and the limits are fixed and hashed before the data are read by any encoder; every cell is reported; a failure or a timeout is a failed cell and is not repeated with a larger budget.
+The plans are kept in \code{paper/data}: \code{basis\_holdout\_plan.json}, \code{rig\_holdout\_plan.json}, \code{further\_plan.json}, \code{sparse\_plan*.json}, \code{spectrum\_plan.json} and \code{spectrum\_study\_plan.json}.
+A plan names the code revision, the hashes of the run scripts and of the prepared fields, the tolerances, the lists to compare and the limits.
+The limits of \code{further\_plan.json} are the defaults: $256$\,MiB and $120$\,s per tile, $1$\,GiB and one hour per tiled field, $88$\,s per mesh selection, $3$\,GiB of address space per process.
+When that plan is fixed, only shapes, counts and bounding boxes of the Gaussian scenes, the fluids and the classic meshes have been read; the hashes of the five Gaussian archives are in a second file (\code{further\_gaussian\_inputs.json}), fixed before any Gaussian job.
+Two amendments are kept beside it, both dated before the jobs they concern produce a result: one replaces relative by absolute paths in the list of prepared mesh fields (the arrays and their hashes are unchanged), the other assigns the mesh jobs and the rig check to the machine's faster cores.
+The plan in the repository is a second copy; the first was replaced before any job started, because the job launcher, one of the hashed scripts, could not start a process.
+Every job runs from a snapshot of the code revision named in its plan, one process per core, with one numerical thread.
+
+\section{Component Studies}
 \label{sup:growth}
 
-The selectors of the main paper are the fifth generation.
-The study began with a mesh selector of four members: plain MDZ and its compositions with a Morton order, a lattice model, and both.
-This section records how a fifth and a sixth were found, what was measured before each was added, and how each was tested on fields it had not been developed on.
-It then records how the linear base reached the point-field selector, which began with ten members and came to have twelve, how a second residual stage, sparse corrections, replaced MDZ under the bases, and how the rank of the linear base under that stage came to be computed, which gave the selectors the main paper reports.
-The tables here compare a selector at each stage with the one before it.
+Each subsection takes one component of the default paths, states what it is compared with, and gives the result on design data and on test data.
+The configurations are those named in \cref{sup:protocol}.
+\Cref{sup:design-test} gathers which fields serve to design each component and which to test it.
+Every rig in the measurements of this section is fitted on all vertices.
 
-\subsection{A fifth member: the linear base}
+\subsection{The linear base under MDZ}
 \label{sec:basis}
 
 \begin{table}
-\caption{The mesh selector with its four members and with the linear base as a fifth: bits per position, the size with five members relative to four, and the number of the six fields on which the base is chosen. The tolerance is $10^{4}\,\epsilon/D_0$. A separate measurement on the twelve mesh fields of the main paper.}
+\caption{The published compositions (``comp.'') and MDZ with the linear base (``+base'') on the twelve mesh fields of the study: bits per position, the size of the second relative to the first, and the number of the six fields on which the base is chosen. The tolerance is $10^{4}\,\epsilon/D_0$. These fields are design data for the base.}
 \label{tab:basis}
 \small
 \setlength{\tabcolsep}{3.4pt}
@@ -455,7 +756,7 @@ The tables here compare a selector at each stage with the one before it.
 \toprule
  & \multicolumn{4}{c}{Cloth} & \multicolumn{4}{c}{DeformingThings4D}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
-Tol. & four & five & rel. & base & four & five & rel. & base\\
+Tol. & comp. & +base & rel. & base & comp. & +base & rel. & base\\
 \midrule
 \tableinput{generated/table_basis}
 \bottomrule
@@ -465,43 +766,26 @@ Tol. & four & five & rel. & base & four & five & rel. & base\\
 \begin{figure}
 \centering
 \includegraphics[width=\linewidth]{generated/rd_basis.pdf}
-\caption{Rate against measured RMS error for the mesh selector with four members and with the linear base as a fifth, at the eight tolerances of \cref{tab:basis}. Each point sums six audited archives.}
+\caption{Rate against measured RMS error for the published compositions (four candidates) and for MDZ with the linear base (five), at the eight tolerances of \cref{tab:basis}. Each point sums six audited archives.}
 \label{fig:basis}
 \end{figure}
 
-Refining single encoders changed little (main paper, Section~6.5).
-The other way to improve a catalogue is to add to it.
-The learned pilots of \cref{sup:learned} had a by-product: among the bases we fitted for comparison, a plain linear one did what the networks did not.
-
-\paragraph{The candidate.}
-Subtract from every vertex the mean position of its frame, and approximate what remains by $64$ curves in time that all vertices share, with one coefficient per vertex and curve: the principal components of the field \cite{alexa2000pca}.
-Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no vertex by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$.
-The decoder multiplies them in integer arithmetic, so the base is the same on every machine to the last bit, which the residual rule of the main paper (Section~4.5) requires.
-MDZ then stores the residual to the decoded base under the tolerance.
-The base alone promises nothing; the bound comes from the residual, and the audit checks the sum.
-The composition competes as a fifth member of the mesh selector.
-
-\paragraph{Result.}
-\Cref{tab:basis,fig:basis} compare the selector with and without the new member.
-On DeformingThings4D the base is chosen on all six fields at every strict tolerance, and the archives shrink to between $41\%$ and $48\%$ of their size; at the middle tolerance from $7.46$ to $3.41$ bits per position ($2.36$ to $1.08$\,MB), with single fields between $32\%$ and $65\%$.
-On cloth it is never chosen at the two tightest tolerances, saves $2$ to $4\%$ at the next three, and $13$ to $30\%$ at loose ones.
-At the same tolerance the archives with the base also have a lower RMS error (\cref{fig:basis}), so the gain at equal RMS error is larger than \cref{tab:basis} shows.
-
-The difference between the datasets has a plain reason.
-The characters of DeformingThings4D are animated by a skeleton, so the motion of several thousand vertices is a combination of the motions of far fewer bones, and a moderate number of shared curves captures most of it.
-A simulated garment has no such structure: at a tight tolerance the residual of its base costs as much as the original, and the base only starts to pay when the tolerance is loose enough that $64$ curves explain most of what is left.
-
-\paragraph{What it shows.}
-This is the main paper's argument in one example.
-A different composition was worth a factor of two where it fits, against a few percent for every refinement in Section~6.5 of the main paper.
-And we did not have to decide where it fits.
-The four earlier members stay on the list and still win on four of six cloth fields at the middle tolerance; a member that is wrong for a field costs encoding time and nothing else.
-The time is real: with five members the selection took $31$\,s instead of $22$\,s on cloth and $24$\,s instead of $17$\,s on DeformingThings4D at the middle tolerance.
-Adding the member took one new module of about $200$ lines, some sixty changed lines in the composition code and one profile name in an existing archive format; the loop, the audit and the decoder registry did not change.
-
-\paragraph{Held-out check.}
 \begin{table}
-\caption{The comparison of \cref{tab:basis} on nineteen DeformingThings4D fields that were not used in development: sixteen new characters, and three new motions of the animal rigs of the main paper's Table~1. Columns as in \cref{tab:basis}; ``base'' counts fields of 16 and of 3.}
+\caption{Every mesh field of the study at the middle tolerance: archive bytes with the published compositions (``comp.'') and with MDZ with the linear base (``+base''), the candidate chosen among the five (M: Morton, L: lattice), the relative size, and the time of selection and one decode in seconds with four and with five candidates.}
+\label{tab:basis-fields}
+\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{@{}lrrlrrr@{}}
+\toprule
+Field & comp. & +base & chosen & rel. & s (4) & s (5)\\
+\midrule
+\tableinput{generated/table_basis_fields}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{The comparison of \cref{tab:basis} on the nineteen further DeformingThings4D fields: sixteen new characters, and three new motions of the animal rigs of the study. Columns as in \cref{tab:basis}; ``base'' counts fields of 16 and of 3. Test data for the base.}
 \label{tab:holdout}
 \small
 \setlength{\tabcolsep}{3.4pt}
@@ -509,28 +793,65 @@ Adding the member took one new module of about $200$ lines, some sixty changed l
 \toprule
  & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
-Tol. & four & five & rel. & base & four & five & rel. & base\\
+Tol. & comp. & +base & rel. & base & comp. & +base & rel. & base\\
 \midrule
 \tableinput{generated/table_basis_holdout}
 \bottomrule
 \end{tabular}
 \end{table}
-The rank and the two precisions were chosen on the twelve fields of \cref{tab:basis}, so that table is a result on development data.
-We therefore froze the code and the settings and ran the same comparison on nineteen further DeformingThings4D fields, chosen by a written rule from file names and headers before any of their geometry was read: the first eligible animation of each of the sixteen humanoid characters that no earlier experiment of ours had touched, and the first unused animation of each of the three animal rigs.
-\Cref{tab:holdout} gives the result.
-On the sixteen new characters the base is chosen on every field at every tolerance, and the archives are between $43\%$ and $51\%$ of their four-member size; at the middle tolerance $8.49$ bits per position become $4.06$, with single fields between $34\%$ and $65\%$.
+
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{generated/winner_map.pdf}
+\caption{The candidate chosen from MDZ with the linear base (five candidates) for every field and tolerance: the twelve design fields (top two groups) and the nineteen test fields. The linear base takes the animated characters almost everywhere; on cloth the choice changes with the field and with the tolerance.}
+\label{fig:winner-map}
+\end{figure}
+
+\paragraph{Comparison.}
+\Cref{tab:basis,fig:basis} compare the published compositions with and without the linear base of rank $64$ under MDZ as a fifth candidate.
+The script \code{basis\_sweep.py} in \code{benchmarks} runs the twelve mesh fields at eight tolerances, once with four and once with five candidates, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
+Its record, \code{basis\_sweep.csv}, is kept with the paper.
+
+\paragraph{Result on design data.}
+On DeformingThings4D the base is chosen on all six fields at every strict tolerance, and the archives shrink to between $41\%$ and $48\%$ of their size; at the middle tolerance from $7.46$ to $3.41$ bits per position ($2.36$ to $1.08$\,MB), with single fields between $32\%$ and $65\%$.
+On cloth it is never chosen at the two tightest tolerances, saves $2$ to $4\%$ at the next three, and $13$ to $30\%$ at loose ones.
+At the same tolerance the archives with the base also have a lower RMS error (\cref{fig:basis}), so the gain at equal RMS error is larger than \cref{tab:basis} shows.
+
+The difference between the datasets has a plain reason.
+The characters of DeformingThings4D are animated by a skeleton, so the motion of several thousand vertices is a combination of the motions of far fewer bones, and a moderate number of shared curves captures most of it.
+A simulated garment has no such structure: at a tight tolerance the residual of its base costs as much as the original, and under MDZ the base only starts to pay when the tolerance is loose enough that $64$ curves explain most of what is left.
+
+\paragraph{What a stage value is worth.}
+A further composition is worth a factor of two where it fits, against a few percent for every refinement of a single encoder (\cref{sup:negative}).
+Where it fits need not be decided beforehand.
+The four published compositions stay on the list and win on four of six cloth fields at the middle tolerance (\cref{tab:basis-fields}); a candidate that is wrong for a field costs encoding time and nothing else.
+The time is real: with five candidates the selection takes $31$\,s instead of $22$\,s on cloth and $24$\,s instead of $17$\,s on DeformingThings4D at the middle tolerance.
+
+\paragraph{Settings.}
+Rank and precisions are chosen on the twelve mesh fields at the middle tolerance, with a floating-point version of the base.
+Relative to the published compositions, DeformingThings4D comes to $0.91$, $0.68$, $0.56$ and $0.66$ of its size at ranks 16, 32, 64 and 128 with a coefficient step of $\epsilon$, and to $0.78$ and $0.71$ at rank 64 with steps of $\epsilon/4$ and $4\epsilon$.
+On cloth every one of these settings is larger than the published compositions at this tolerance ($1.08$ to $1.43$), so under MDZ the base is one candidate among others and not a replacement for them.
+The integer version at rank 64 reaches $0.46$ where the floating-point version gives $0.56$ (\cref{tab:basis-fields}).
+These fields are therefore design data for the base.
+
+\paragraph{Consistency with the study.}
+The asset script checks the record against the selector points of the study: the sizes of the published compositions are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputes $D_0$ and obtains a tolerance one unit in the last place away from the study's on two fields.
+Times in this sweep cover the selection and one decode in the same process, without the separate audit, and are not taken under the controlled conditions of \cref{sup:repro}.
+The decoding of the base under MDZ is not timed on its own.
+
+\paragraph{Test.}
+\Cref{tab:holdout} repeats the comparison on the nineteen further DeformingThings4D fields of \cref{sup:protocol}, with the code and the settings fixed: the code is the committed revision that produced \cref{tab:basis}, and the script checks before and after the run that the source tree is unchanged.
+All $304$ archives pass the audit.
+On the sixteen new characters the base is chosen on every field at every tolerance, and the archives are between $43\%$ and $51\%$ of their size with the published compositions; at the middle tolerance $8.49$ bits per position become $4.06$, with single fields between $34\%$ and $65\%$.
 The new motions of known rigs behave alike ($48\%$ to $55\%$) except at the loosest tolerance.
-The result on development data ($46\%$ of the four-member size at the middle tolerance) was not an artifact of choosing the settings there.
+The result on design data ($46\%$ at the middle tolerance) is not an artifact of choosing the settings there.
+\Cref{fig:winner-map} shows the chosen candidate for every field and tolerance of both runs.
 
-\paragraph{Status.}
-After this test the base became the fifth member of the mesh selector.
-The four-member columns reproduce the selector of the first study: byte for byte on DeformingThings4D, and within $0.05\%$ on cloth, where two fields received a tolerance that differs from the study's in the last binary digit.
-
-\subsection{A sixth member: a fitted rig}
-\label{sec:rig}
+\subsection{The fitted rig}
+\label{sup:rig-study}
 
 \begin{table}
-\caption{The mesh selector with the linear base (``five'') and with a fitted rig of 64 bones as a sixth member: bits per position and the size with six members relative to five. AMA is 24 vertex ranges of ten captured sequences; DT4D (DeformingThings4D) and cloth are the fields of \cref{tab:basis}. The tolerance is $10^{4}\,\epsilon/D_0$. Development data.}
+\caption{MDZ with the linear base (``+base'') and with a fitted rig of 64 bones as a sixth candidate (``+rig''): bits per position and the size of the second relative to the first. AMA is 24 vertex ranges of ten captured sequences; DT4D (DeformingThings4D) and cloth are the fields of \cref{tab:basis}. The tolerance is $10^{4}\,\epsilon/D_0$. Design data for the rig.}
 \label{tab:rig}
 \small
 \setlength{\tabcolsep}{2.6pt}
@@ -538,7 +859,7 @@ The four-member columns reproduce the selector of the first study: byte for byte
 \toprule
  & \multicolumn{3}{c}{AMA} & \multicolumn{3}{c}{DT4D} & \multicolumn{3}{c}{Cloth}\\
 \cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
-Tol. & five & six & rel. & five & six & rel. & five & six & rel.\\
+Tol. & +base & +rig & rel. & +base & +rig & rel. & +base & +rig & rel.\\
 \midrule
 \tableinput{generated/table_rig}
 \bottomrule
@@ -546,7 +867,7 @@ Tol. & five & six & rel. & five & six & rel. & five & six & rel.\\
 \end{table}
 
 \begin{table}
-\caption{The comparison of \cref{tab:rig} on the nineteen fields of \cref{tab:holdout}, on which no rig code had been run. ``rig'' counts the fields, of 16 and of 3, on which the rig member is chosen.}
+\caption{The comparison of \cref{tab:rig} on the nineteen fields of \cref{tab:holdout}, to which no rig had been fitted. ``rig'' counts the fields, of 16 and of 3, on which the candidate with the rig is chosen.}
 \label{tab:righoldout}
 \small
 \setlength{\tabcolsep}{3.4pt}
@@ -554,68 +875,127 @@ Tol. & five & six & rel. & five & six & rel. & five & six & rel.\\
 \toprule
  & \multicolumn{4}{c}{New characters} & \multicolumn{4}{c}{New motions}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
-Tol. & five & six & rel. & rig & five & six & rel. & rig\\
+Tol. & +base & +rig & rel. & rig & +base & +rig & rel. & rig\\
 \midrule
 \tableinput{generated/table_rig_holdout}
 \bottomrule
 \end{tabular}
 \end{table}
 
-The explanation we gave for the linear base suggests a second candidate.
-If the vertices of a character follow a few bones, the bones can be stored directly.
+\paragraph{Comparison.}
+The candidate is the rig of \cref{sec:rig}, followed by the linear base of rank $64$, under MDZ.
+The design comparison covers the twelve mesh fields and the 24 vertex ranges of the captured sequences at eight tolerances, without the candidate and with it at 16, 32, 64 and 128 bones: $1{,}440$ selections (\code{paper/data/rig\_sweep.csv}).
 
-\paragraph{The candidate.}
-We fit a rig to the field, as skinning decomposition does \cite{james2005skinning,le2012ssdr}: a number of rigid bones, and for every vertex up to four of them with weights that are positive and sum to one.
-The rest pose is the first frame.
-Bones are found by clustering vertices that move rigidly together; weights and bone motions are then improved in turn.
-Nothing about the result is assumed to be good, so the fit can stay simple.
-The rig is stored as integers: rest pose and translations in steps of half the tolerance, weights in 255ths, and each rotation as a quaternion with integer components that is not normalized.
-The decoder never evaluates a sine or a cosine.
-A rotation matrix multiplied by the squared length of its quaternion has integer entries, so rotating a rest position is an integer product, followed by one division and a fixed sequence of additions and multiplications in double precision.
-The base is therefore the same on every machine, as the residual rule requires.
-The linear base of \cref{sec:basis} is then fitted to what the decoded rig leaves, and MDZ stores the rest under the tolerance.
-This composition competes as a sixth member.
-
-\paragraph{Data.}
-Besides the twelve mesh fields we use real captures here: the ten sequences of Vlasic et al.\ \cite{vlasic2008ama}, people recorded by a camera array and tracked with a template mesh of about $10{,}000$ vertices over $150$ to $250$ frames.
-A sequence exceeds the selector's limit of $8{,}192$ vertices, so each is cut into two or three ranges of consecutive vertices, 24 fields with $20.0$ million positions in all, and each range is given its own rig.
-The data ship no skeleton or weights that we could use; every rig in this section is fitted.
-
-\paragraph{Result.}
+\paragraph{Result on design data.}
 \Cref{tab:rig} gives the result for 64 bones.
-On the captures the member is chosen on 23 of the 24 fields at the middle tolerance and the archives shrink to $89\%$ of their five-member size, from $6.68$ to $5.94$ bits per position; the gain is largest, $82$ to $86\%$, at the next three tolerances, and vanishes at the tightest and the loosest.
-On DeformingThings4D the six-member archives are $84$ to $90\%$ of the five-member ones at the six stricter tolerances.
-The rig does not replace the linear base.
-In our pilot a rig alone under MDZ was larger than the linear base alone on these characters; the gain comes from the two in sequence.
-On cloth the member is chosen on at most two fields and changes the total by $3\%$ or less.
+On the captures the candidate is chosen on 23 of the 24 fields at the middle tolerance and the archives shrink to $89\%$ of their size without it, from $6.68$ to $5.94$ bits per position; the gain is largest, $82$ to $86\%$, at the next three tolerances, and vanishes at the tightest and the loosest.
+On DeformingThings4D the archives with the rig are $84$ to $90\%$ of those without it at the six stricter tolerances.
+On cloth the candidate is chosen on at most two fields and changes the total by $3\%$ or less.
 A garment has no bones to find.
 
-The number of bones matters less than we expected.
+The rig does not replace the linear base.
+A rig alone under MDZ is larger than the linear base alone on these characters, in a comparison that is not part of the recorded sweep; the gain comes from the two in sequence.
+
+\paragraph{Number of bones.}
+The number of bones matters little.
 Choosing the best of 16, 32, 64 and 128 bones for each field, which costs four fits, gives $84\%$ instead of $89\%$ on the captures and $84\%$ instead of $85\%$ on DeformingThings4D at the middle tolerance.
 
-\paragraph{Held-out check.}
-The bone count, the precisions and the fitting schedule were chosen on the fields of \cref{tab:rig}.
-We then fixed the code and the plan and ran the comparison once on the nineteen fields of \cref{tab:holdout}.
-Those fields are not new to us, since the linear base was tested on them, but no rig had been fitted to any of them.
+\paragraph{Test.}
+The bone count, the precisions and the fitting schedule are chosen on the fields of \cref{tab:rig}.
+The test is one run of the comparison on the nineteen fields of \cref{tab:holdout}, from the committed revision, under a plan fixed and hashed before the run (\code{paper/data/rig\_holdout\_plan.json}): 64 bones as the comparison to report, the other bone counts as secondary, default limits, and no repetition of a failed cell with a larger budget.
+Its record is \code{paper/data/rig\_holdout.csv}.
+These fields are new to the rig, but they are the test fields of the linear base.
 \Cref{tab:righoldout} gives the result.
-On the sixteen new characters the rig member is chosen on every field at the three middle tolerances, and the archives are $81$ to $84\%$ of their five-member size there; at the middle tolerance $4.06$ bits per position become $3.43$, with single fields between $72\%$ and $96\%$.
+On the sixteen new characters the candidate with the rig is chosen on every field at the three middle tolerances, and the archives are $81$ to $84\%$ of their size without it there; at the middle tolerance $4.06$ bits per position become $3.43$, with single fields between $72\%$ and $96\%$.
 On the three new motions of known rigs they are $75$ to $77\%$ at the five stricter tolerances.
-All $760$ archives passed the audit, none failed or ran out of time, and the five-member sizes are those of \cref{tab:holdout} byte for byte.
-Taken with \cref{tab:holdout}, the two added members bring these sixteen characters from $8.49$ to $3.43$ bits per position.
+All $760$ archives pass the audit, none fails or runs out of time, and the sizes without the rig are those of \cref{tab:holdout} byte for byte.
+Taken with \cref{tab:holdout}, the two bases under MDZ bring these sixteen characters from $8.49$ to $3.43$ bits per position.
+\code{make\_assets.py} verifies that the list without the rig reproduces every size of the two records of \cref{sec:basis}, and that no archive with the rig candidate is larger than the one without it.
 
-\paragraph{Cost and status.}
+\paragraph{Cost.}
 Fitting is slow.
-In the held-out run a selection with the rig took a median of $37$\,s per field against $9$\,s without it, on one core that was not controlled as in the main study; with 128 bones single fields came within a second of the $88$\,s limit.
-After this test the rig with 64 bones became the sixth member.
-Under the conditions of the main study the fit is faster than in these runs; the main paper's cost section gives those times.
-It took two modules of about $580$ lines and some forty changed lines elsewhere; the loop, the audit and the decoder registry again did not change.
-A rig that is supplied with the data, rather than fitted, would cost no fitting time and could be stored the same way; we have not tested that case.
+In the test a selection with the rig takes a median of $37$\,s per field against $9$\,s without it, on one core that is not controlled as in the study; with 128 bones single fields come within a second of the $88$\,s limit.
+Under the conditions of the study the fit is faster than in these runs; the cost section of the main paper gives those times.
+The times of the design comparison include an overloaded run (\cref{sup:repro}), so only the medians of the test are quoted.
 
-\subsection{The bases in the point-field selector}
+\paragraph{The fit on a subset of the vertices.}
+The shipped encoder fits the bone motions on a subset of the vertices (\cref{sec:rig}).
+The rigs of \cref{tab:rig,tab:righoldout}, and of every measurement in this supplement that names four paths, are fitted on all vertices.
+The fit dominates the encoding time of a path with a rig, so two questions are measured on the $436$ mesh selections for which the size and time of all four paths are on record (the twelve meshes of the study at thirteen tolerances, the nineteen further characters and the sixteen ranges of classic meshes at eight): whether the paths with a rig can be chosen without encoding them, and how much a cheaper fit gives up.
+\Cref{tab:design} lists the answers against the smallest of the four paths.
+
+\begin{table}
+\caption{Ways to choose among the four mesh paths, on $436$ selections with rigs fitted on all vertices: total size and largest excess against the smallest of the four paths, the number of selections in which that path is found, and encoding time as a fraction of the time of all four (projected from recorded times; dashes where the fit of both rigs on all vertices is still needed). The last two rows encode \code{basis+sparse} and \code{rig32+basis64+sparse} with the bones fitted on a subset.}
+\label{tab:design}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Choice & Size & Worst & Found & Time\\
+\midrule
+\tableinput{generated/table_design}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Choosing by estimate.}
+The count of \cref{sup:spectrum} can be applied to every path: the zero-order entropy of the rig's stored integers, the terms of the linear base at rank $64$ on what the decoded rig leaves, and the corrections.
+Picking the path with the smallest count is worse than always taking the single path, because the count takes every coefficient column as it is while the coder stores coefficients after predicting each vertex from its mesh neighbours, which favours the linear base alone.
+Counting the coefficients in the smallest of the three forms the coder may store removes the bias with no fitted constant: the pick is then $0.25\%$ above the smallest of four paths, and a factor of $0.9$ or $1.1$ on the estimates of the paths with a rig makes it worse ($0.50\%$ and $0.93\%$).
+This count needs the fitted rigs, however, and from rigs fitted to a quarter or an eighth of the vertices, which have no neighbour form, it is not reliable.
+As the rank estimate of the single path, the corrected count changes $55$ of the $436$ archives, $53$ of them to a higher rank, and their total by $0.01\%$; the shipped estimate keeps the plain count.
+
+\emph{A cheaper fit.}
+Fitting only the bone motions on a subset keeps what the rig wins.
+With bones from every fourth vertex, the two paths \code{basis+sparse} and \code{rig32+basis64+sparse} are $0.31\%$ above the smallest of four paths with rigs fitted on all vertices, and $8.1\%$ on the worst selection, in a third of their time; with every eighth vertex the loss is $0.98\%$ and $20\%$.
+The path with the rig is itself $0.6$ to $4\%$ larger than with the fit on all vertices (median of each source at tolerances up to $2\times10^{-3}D_0$), and the fit takes $45\%$ of the time.
+A third path with $64$ bones and the same fit gains a further $0.13\%$ on these selections.
+These $47$ fields are therefore design fields of the default list.
+
+\paragraph{Test of the default.}
+\begin{table}
+\caption{The single path, the default and four paths with rigs fitted on all vertices: bits per position, the default's excess over the four paths, and the number of fields on which the default chooses the path with a rig. The seventeen test sequences were read by no encoder before the default was fixed; the other fields are design fields of the default. The tolerance is $10^{4}\,\epsilon/D_0$.}
+\label{tab:quick-meshes}
+\small
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Fields & Tol. & single & default & four & excess & rig\\
+\midrule
+\tableinput{generated/table_quick_meshes}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}
+\caption{Whole meshes through the tiled selector, whose tiles are offered rigs of $64$ bones: bits per position with the bones fitted on a subset and on all vertices, the number of tiles, and the slowest tile in seconds.}
+\label{tab:quick-whole}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Source & Tol. & subset & all & tiles & slowest\\
+\midrule
+\tableinput{generated/table_quick_whole}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The default is tested on seventeen further DeformingThings4D sequences, chosen by a written rule from file names and headers among the sequences that no encoder of this project had read (\code{paper/data/quick\_fields\_plan.json}): for each character or rig, the first eligible sequence.
+They are new motions of characters that appear elsewhere in this supplement, not new characters.
+Each sequence is encoded on one core, one configuration after the other, at eight tolerances.
+Over the $136$ selections the default is $0.5\%$ larger than four paths with rigs fitted on all vertices and takes $0.32$ of their time; it is smaller in $10$ selections, the same to the byte in $86$ and larger in $40$, by $8.0\%$ at most.
+With four paths the rig of $64$ bones under the linear base is chosen in $20$ selections; with the quick fit it is chosen in none, and \code{sparse-thorough} writes the same $136$ archives as the default at $1.8$ times its time.
+The single path alone is $3.3\%$ above the default in total and $35\%$ on one selection.
+\Cref{tab:quick-meshes} gives the sizes per tolerance, with the design fields below the test sequences: on the nineteen further characters the default is $0.7\%$ above the four paths in total, and on the classic ranges the two are equal to within $0.01\%$.
+In the study the six characters are between $0.0\%$ and $0.8\%$ larger at the thirteen tolerances, and cloth and GrowFields are unchanged to the byte, since no garment chooses a rig.
+The tiles of a whole mesh keep their list; with the quick fit their archives are within $0.02\%$ of those with the fit on all vertices, in $0.65$ and $0.70$ of the time, and the slowest tile takes $46$\,s (\cref{tab:quick-whole}).
+The records are \code{paper/data/quick\_test.csv}, \code{quick\_meshes.csv}, \code{quick\_tiled\_meshes.csv} and \code{rig\_pilot\_cells.csv}, with the plans beside them.
+
+\subsection{The bases in point fields}
 \label{sup:pointbases}
 
 \begin{table}
-\caption{Development of the point-field members: four base profiles on six tiles of one Gaussian scene (tennis), as the median size relative to the winner of the ten-member selector on the same tile. In parentheses, the number of tiles measured. The tolerance is $10^{4}\,\epsilon/D_0$.}
+\caption{Design comparison for point fields: four base stacks under MDZ on six tiles of one Gaussian scene (tennis), as the median size relative to the winner of the MDZ list with HRTC (ten candidates) on the same tile. In parentheses, the number of tiles measured. The tolerance is $10^{4}\,\epsilon/D_0$.}
 \label{tab:pointdev}
 \small
 \setlength{\tabcolsep}{3pt}
@@ -630,79 +1010,30 @@ Tol. & given order & Morton & given order & Morton\\
 \end{tabular}
 \end{table}
 
-\paragraph{The candidates.}
-Neither base needs triangles.
-After both had joined the mesh selector we made them available in the compositions for observed fields: the linear base, and the rig with the linear base, each with the rows of a visibility group in their given order or in Morton order.
-Ranks, bone counts and precisions are those of the mesh members and were not tuned again.
+\paragraph{Comparison.}
+The candidates are the linear base, and the rig with the linear base, under MDZ inside each visibility group, with the rows of the group in their given order or in Morton order (\cref{sup:basis}).
+The design field is the tennis scene, which is also the design field of tiling.
+The four stacks run on six of its tiles at four tolerances and are compared with the winner of the MDZ list with HRTC (ten candidates) on the same tile (\cref{tab:pointdev}).
 
-\paragraph{Development.}
-One scene of Dynamic 3D Gaussians (tennis: $52{,}387$ foreground Gaussians, $150$ frames, $15$ tiles), which we had used before to test tiling, was the development field.
-The four profiles were run on six of its tiles at four tolerances and compared with the winner of the ten-member selector on the same tile (\cref{tab:pointdev}).
-A linear base was smaller than that winner on $4$, $5$, $6$ and $6$ of the six tiles, from the tightest tolerance to the loosest.
-Morton order made the linear base smaller on every tile at the three tighter tolerances and on three of six at the loosest.
-The rig with the linear base was larger than the linear base alone in all $47$ comparisons, and took several times as long; a forty-eighth rig run reached the $88$\,s limit while it shared a core and has no size.
-We therefore put the two linear-base rows into a new profile, \code{with-bases}, and left the two rig rows in the catalogue to be named explicitly.
-No existing profile changed.
-On the whole scene the twelve members give $9.13$, $4.06$, $2.77$ and $0.95$ bits per position where the ten give $9.65$, $5.46$, $4.35$ and $1.99$ (\cref{tab:further-gaussians}).
+\paragraph{Result on design data.}
+A linear base is smaller than that winner on $4$, $5$, $6$ and $6$ of the six tiles, from the tightest tolerance to the loosest.
+Morton order makes the linear base smaller on every tile at the three tighter tolerances and on three of six at the loosest.
+The rig with the linear base is larger than the linear base alone (\cref{sup:negative}).
+The profile \code{with-bases} therefore holds the two linear-base rows beside the ten candidates; the two rig rows are in the catalogue and can be named explicitly.
+On the whole scene the twelve candidates give $9.13$, $4.06$, $2.77$ and $0.95$ bits per position where the ten give $9.65$, $5.46$, $4.35$ and $1.99$ (\cref{tab:further-gaussians}).
 
 \paragraph{GrowFields.}
-The study had run the ten-member profile on GrowFields.
-With twelve, the middle-tolerance archive falls from $138{,}915$ to $80{,}492$ bytes, $4.71$ to $2.73$ bits per position.
-GrowFields had no part in choosing the members, but it is a field we have had throughout, so this is a result on known data.
-The main paper's GrowFields selector points come from a repetition of the driver's selector series with the twelve members (\cref{sup:results}).
+With the twelve candidates in place of the ten, the middle-tolerance archive of GrowFields falls from $138{,}915$ to $80{,}492$ bytes, $4.71$ to $2.73$ bits per position.
+GrowFields has no part in choosing the two rows, but it is a field of the study, so this is a result on known data.
 
-\paragraph{Status.}
-The change is one module of the observed compositions (about sixty changed lines), four catalogue rows and one profile.
-The five captured scenes of \cref{sup:further} are the test on fields the members were not chosen on.
+\paragraph{Test.}
+The five other Gaussian scenes and the four fluid trajectories are the test of the two rows on fields they are not chosen on; \cref{sup:further} gives the result field by field.
 
-\subsection{A second residual stage: sparse corrections}
-\label{sup:sparse}
-
-\begin{table*}
-\caption{The tiled point fields of \cref{sup:further} with the sparse stage, field by field: bits per position with the twelve-member selector of \cref{tab:further-gaussians} (``12''), with the profile that keeps the author rows beside the sparse ones (``full''), and with the self-contained default of the main paper (``now''), at four tolerances ($10^{4}\,\epsilon/D_0$).}
-\label{tab:sparse-fields}
-\small
-\setlength{\tabcolsep}{2.6pt}
-\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
-\toprule
- & \multicolumn{3}{c}{$1$} & \multicolumn{3}{c}{$5$} & \multicolumn{3}{c}{$10$} & \multicolumn{3}{c}{$100$}\\
-\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
-Field & 12 & full & now & 12 & full & now & 12 & full & now & 12 & full & now\\
-\midrule
-\tableinput{generated/table_sparse_fields}
-\bottomrule
-\end{tabular}
-\end{table*}
+\subsection{Sparse corrections}
+\label{sup:sparse-study}
 
 \begin{table}
-\caption{Whole meshes through the tiled mesh selector, with the profile that keeps two MDZ rows (``full'') and with the self-contained default (``now''): bits per position over all meshes of a group, the number of tiles, and the slowest tile in seconds. Five classic animations and ten captured sequences; the tolerance is $10^{4}\,\epsilon/D_0$.}
-\label{tab:sparse-whole}
-\small
-\begin{tabular}{@{}lrrrrr@{}}
-\toprule
-Meshes & Tol. & full & now & tiles & s\\
-\midrule
-\tableinput{generated/table_sparse_whole}
-\bottomrule
-\end{tabular}
-\end{table}
-
-The six mesh members of \cref{sec:rig} and the two bases of \cref{sup:pointbases} differ in their order and their base and share their last stage: MDZ codes what the decoded base leaves.
-The selectors of the main paper replace that stage.
-
-\paragraph{Observation.}
-A coder that quantizes every coordinate of a residual pays for every coordinate.
-Under a bound on the worst point that is more than the bound asks for.
-A good base already places many samples within $\epsilon$ of their source, and for those samples nothing has to be stored at all.
-\Cref{tab:corrections} counts them in the archives the selector chose in the study of the main paper.
-At the middle tolerance $99\%$ of the samples of the six characters lie within the tolerance of their base, and the corrections of the other $1\%$ are $6\%$ of the archive.
-What a dense coder spends on the $99\%$ is spent on making a good value slightly better.
-Cloth is the other case, and it depends on the rank of the base.
-With a base of rank $64$ at most, as this stage was first run, a third of the cloth samples needed a correction at the middle tolerance and two thirds at the tightest, where the corrections were $78\%$ of the archive and a dense coder was nearly as good (\cref{tab:strict-cloth}).
-With the rank the spectrum asks for (\cref{sup:spectrum}), between $128$ and $384$ at the tightest tolerance, it is an eighth and a quarter of the samples, and a third of the archive.
-
-\begin{table}
-\caption{Sparse corrections in the archives the selector chose on the twelve meshes of the study: the share of samples that carry a correction, and the share of the archive that the corrections take, both in percent. ``Cloth, rank $\le 64$'' is the selector before the rank was computed (\cref{sup:spectrum}). The tolerance is $10^{4}\,\epsilon/D_0$.}
+\caption{Sparse corrections in the archives chosen by the default selector on the twelve meshes of the study: the share of samples that carry a correction, and the share of the archive that the corrections take, both in percent. ``Cloth, rank $\le 64$'' is sparse corrections at fixed ranks. The tolerance is $10^{4}\,\epsilon/D_0$.}
 \label{tab:corrections}
 \small
 \begin{tabular}{@{}rrrrrrr@{}}
@@ -716,84 +1047,78 @@ Tol. & samples & bytes & samples & bytes & samples & bytes\\
 \end{tabular}
 \end{table}
 
-\paragraph{The stage.}
-The archive holds, for every group of rows that are visible over the same interval, an optional Morton order of the rows, an exact base, and corrections.
-The base is one of the integer bases of \cref{sec:basis,sec:rig}: the linear base, a rig, or a rig under the linear base.
-It is fitted to the group, serialized and decoded, as the residual rule requires.
-For each sample the decoder forms $\mathrm{float32}(b + k\,s)$, where $b$ is the decoded base, $k$ a vector of three integers and $s = 0.999\cdot 2\epsilon/\sqrt{3}$ the side of a cube that fits inside the sphere of radius $\epsilon$.
-The encoder sets $k = 0$ wherever that value already lies within $\epsilon$ of the source.
-Elsewhere it corrects the worst coordinate, then the next, and tests again after each; if three such steps do not suffice it rounds all three coordinates to multiples of $s$, which always does.
-Only the samples with a nonzero $k$ are stored: their positions in the stored order as differences, and their three components, in byte planes under Zstandard.
-The encoder tests the very 32-bit value the decoder will form, so no margin is reserved for rounding, and the fresh decode and the audit of the loop follow all the same.
-Decoding is integer arithmetic and a fixed sequence of double-precision operations.
-It needs no external program and gives the same bits on every machine.
+\begin{table*}
+\caption{The tiled point fields of \cref{sup:further} with sparse corrections at fixed ranks, field by field: bits per position with the MDZ list with HRTC (twelve candidates, ``12''), with the author rows beside the sparse rows (profile \code{with-sparse}, ``both''), and with the sparse and native rows alone (profile \code{sparse}, ``sparse''), at four tolerances ($10^{4}\,\epsilon/D_0$).}
+\label{tab:sparse-fields}
+\small
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{$1$} & \multicolumn{3}{c}{$5$} & \multicolumn{3}{c}{$10$} & \multicolumn{3}{c}{$100$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(lr){8-10}\cmidrule(l){11-13}
+Field & 12 & both & sparse & 12 & both & sparse & 12 & both & sparse & 12 & both & sparse\\
+\midrule
+\tableinput{generated/table_sparse_fields}
+\bottomrule
+\end{tabular}
+\end{table*}
 
-\paragraph{Choices inside a row.}
-With corrections this cheap, the base became most of the archive: on one character at the middle tolerance the model was $78\%$ of the bytes, the triangles $14\%$ and the corrections $7\%$.
-Two properties of the model are therefore chosen by measured bytes inside every row, without adding rows.
-The first is the step of the linear base's coefficients.
-A coarser base is cheaper and leaves more samples to correct, so one fit is serialized at steps of $1$, $2$, $3$, $4$ and $6$ tolerances, from fine to coarse, and the search stops when a coarser step no longer makes model and corrections smaller together.
-The second is how the coefficients are stored: as they are, or as differences from the rounded mean of the coefficients of earlier rows.
-On a mesh those rows can be the neighbours along the triangle edges that precede a vertex in the stored order; the archive carries the triangles exactly in any case, and the decoder reads them first.
-For any field they can be the four earlier rows that are nearest in the three leading coefficients, which are close to the rows' positions.
-The decoder reads those three columns first and builds the same graph, so nothing is stored for it.
-The distances are sums of products of integers that double precision holds exactly, and equal distances go to the earlier row, so encoder and decoder agree on every machine.
-The storage that is smallest at the finest step is kept.
-We measured three further refinements and built none: other ranks of the linear base ($8$, $24$, $48$, $96$, $128$) were within $3\%$ of the three in the profile, predicting the bones and weights of a rig from neighbours gained nothing, and predicting a row from the previous row in Morton order gained nothing.
+\paragraph{How many samples need a correction.}
+\Cref{tab:corrections} counts the corrected samples in the archives the default selector chooses in the study.
+At the middle tolerance $99\%$ of the samples of the six characters lie within the tolerance of their base, and the corrections of the other $1\%$ are $7\%$ of the archive.
+Cloth is the other case, and it depends on the rank of the base.
+With a base of rank $64$ at most, a third of the cloth samples need a correction at the middle tolerance and two thirds at the tightest, where the corrections are $78\%$ of the archive and a dense coder is nearly as good (\cref{tab:strict-cloth}).
+With the rank the spectrum asks for (\cref{sup:spectrum}), between $128$ and $384$ at the tightest tolerance, it is an eighth and a quarter of the samples, and a third of the archive.
 
-\paragraph{Rows and profiles.}
-The stage is a second value of the residual axis of the staged pipelines, beside MDZ.
-It needs an exact base, so it meets eleven of the thirteen base stacks in two orders: $22$ rows for meshes and the same $22$ for observed fields (\cref{tab:catalogue}).
-The profiles \code{with-sparse} put sparse rows beside the dense candidates that still won somewhere on the development data; \code{sparse} and \code{sparse-rig} are those profiles without the rows that need an installed program (\cref{sup:catalogue}).
-The side information was compacted at the same time and is part of every figure in this section: the triangle list in the smallest of three exact packets ($16$ to $22$ bits per triangle where the earlier storage took about $38$), row identities as differences, and, for a tiled field whose identities are the row numbers, those numbers once, as the placement of the rows in the tiles, where the earlier format stored them in every tile as well.
+\paragraph{Runs.}
+The comparisons below run on the further meshes and on the tiled fields under fixed plans (\code{paper/data/sparse\_plan*.json}).
+None of these fields is new when the runs start; \cref{sup:design-test} lists the design fields of the stage and the prior use of the test fields.
+All sparse lists in these runs hold the linear base at fixed ranks 16, 32 and 64.
 
-\paragraph{Development data.}
-The stage and its profiles were developed on the twelve mesh fields of the main paper, on GrowFields, on five tiles of the tennis scene of \cref{sup:pointbases} and on two tiles of the first fluid trajectory.
-The prediction from triangle neighbours was designed on one of the nineteen held-out characters of \cref{tab:holdout} (Ironman, a pose-to-idle motion), and the timing of the tile profile on one tile of the collapsing camel.
-The two packets for the row placement of a tiled field were compared on three scenes, two of them among the five test scenes; no selection was run for that.
-The tables of the main paper that include a design field say so.
+\paragraph{Sparse rows against MDZ rows on meshes.}
+The profile \code{with-sparse} runs on the nineteen further characters and on the sixteen ranges of the classic meshes at four tolerances.
+Of $140$ selections among six MDZ and six sparse pipelines, no MDZ pipeline wins one.
+That is why the lists without the author rows are offered on their own.
 
-\paragraph{Tests.}
-None of the other fields is new: the held-out characters, the classic meshes, the five scenes and the four trajectories had all been used to test earlier members.
-What makes the runs on them a test is that they had no part in designing the stage, and that each run followed a plan written before its jobs started (\code{paper/data/sparse\_plan*.json}), with the rule that every cell is reported and none is repeated with a larger budget.
-There were three rounds.
-In the first, \code{with-sparse} ran on the nineteen held-out characters and on the sixteen ranges of the classic meshes at four tolerances: of $140$ selections among six MDZ and six sparse pipelines, no MDZ pipeline won one.
-That is why \code{sparse} is offered on its own.
-The second round, after the coefficient prediction had been added, ran \code{sparse} on the same meshes, \code{with-sparse} on the five scenes and the four trajectories, and both tile profiles on fifteen whole meshes; every cell on the final code passed.
-The third round is the one the main paper reports as ``fixed'': the selectors with no profile and no program named, on the nineteen characters and the sixteen ranges at the eight tolerances of \cref{tab:holdout} and on the nine tiled fields at four.
-All $280$ mesh selections and all $36$ cells of the tiled fields passed, and the $140$ mesh selections at the four tolerances of the second round reproduced its archives byte for byte.
-\Cref{tab:sparse-fields} gives the tiled fields with all three profiles, and \cref{tab:sparse-whole} the whole meshes.
+\paragraph{The lists without an installed program.}
+With the prediction of coefficients in place, \code{sparse} runs on the same meshes, \code{with-sparse} on the five scenes and the four trajectories, and both tile profiles on fifteen whole meshes; every cell on the code revision of the plan passes.
+The reported comparison runs the selectors with no profile and no program named, on the nineteen characters and the sixteen ranges at the eight tolerances of \cref{tab:holdout} and on the nine tiled fields at four (\code{paper/data/sparse\_plan.json}).
+All $280$ mesh selections, among them the $128$ of the sixteen ranges, and all $36$ cells of the tiled fields pass, and the $140$ mesh selections at the four tolerances that the two runs share are the same archives byte for byte.
+\Cref{tab:spectrum} takes its ``fixed'' columns from this comparison.
+\Cref{tab:sparse-fields} gives the tiled fields with all three lists, and \cref{tab:sparse-whole} the whole meshes.
 
-\paragraph{What failed.}
-Three things, each kept as recorded.
-The first tile profile for meshes had twelve rows and fitted four rigs per tile; on the machine's slower cores it ran out of the $120$\,s a tile is allowed on $13$ of $15$ whole meshes.
-Those cells stay failed.
-The profile now has nine rows and its two rig rows share one fit, and it was run as a new profile under a new plan.
-The first version of the prediction from nearest rows made a sparse row slower, and one Gaussian cell ran out of time; the search for the nearest rows was vectorized, the archives stayed the same to the byte, and the run was started again from its first cell under a new plan.
-And time depends on what else the machine does: with $21$ selections running at once the slower cores took $25$ to $35$\,s longer per tile than the same code takes alone.
-From then on eight ran at a time on those cores and the cells at the tightest tolerance on the faster cores, with no limit changed; that cells at tight tolerances pass is therefore a statement about that load.
+\paragraph{Stopped runs.}
+Two runs of these comparisons stopped before their end, and their cells are kept as recorded.
+With a slower form of the search for the nearest rows, one Gaussian cell ran out of time; the vectorized search writes the same archives to the byte, and the run with it starts again from its first cell under a new plan.
+A tile profile of twelve rows failed on whole meshes (\cref{sup:negative}); the profile that replaces it runs under a new plan.
 
-\paragraph{Cost and status.}
-A sparse row is fitted and searched in Python and is slower than an MDZ row on the same base.
-The $169$ selections of the study took $4{,}968$ core-seconds with these selectors and $2{,}247$ with the earlier ones; at the middle tolerance a garment took $54$\,s where the six MDZ compositions took $17$, a character $22$\,s against $11$, and GrowFields $5.5$\,s against $12.9$.
-The slowest tile of a fluid field took $106$ of its $120$\,s with the twelve rows of \code{with-sparse} and $78$ with the seven of \code{sparse}.
-The stage is one module of $680$ lines and a predictor of $200$; the staged selector that runs the rows in the generic loop is $320$ lines and the tiled mesh $300$.
-The loop and the audit did not change, and the decoder registry gained one route.
-After the third round the two \code{sparse} profiles became what the selectors run when no profile is named.
-They have since been shortened: \cref{sup:spectrum} replaces their rows at fixed ranks by one row whose rank is computed.
+\paragraph{Gaussian scenes and fluids.}
+On the Gaussian scenes the list without the author rows is within $0.3\%$ of the list with them at the three looser tolerances and $5.5\%$ larger at the tightest, where a Morton order with plain MDZ wins $30$ of the $115$ tiles and the lattice under it one (\cref{tab:sparse-fields}).
+On the fluids the two lists choose the same row on every tile.
 
-\subsection{The rank of the linear base, from its spectrum}
-\label{sup:spectrum}
+\paragraph{Mesh ranges.}
+On the sixteen ranges of the classic meshes the archives are $73$, $70$, $67$, $65$, $63$, $59$, $56$ and $52\%$ of those of MDZ with the linear base and the rig at the eight tolerances of \cref{tab:further-mesh-pooled}, between $14\%$ and $79\%$ on single ranges.
+A rig row wins $4$, $3$, $2$, $1$ and $1$ of the sixteen ranges at the five tighter tolerances and none at the three looser.
+
+\paragraph{Cost.}
+A sparse row is fitted and searched in Python with NumPy and is slower than an MDZ row on the same base.
+The $169$ selections of the study take $4{,}968$ core-seconds with sparse corrections at fixed ranks, and $2{,}247$ with MDZ with the linear base and the rig for the meshes and the twelve-candidate MDZ list with HRTC for GrowFields.
+At the middle tolerance a garment takes $54$\,s where the six MDZ compositions take $17$, a character $22$\,s against $11$, and GrowFields $5.5$\,s against $12.9$.
+On the tiled fields the seven rows without author encoders take $4{,}014$, $3{,}573$, $2{,}964$ and $2{,}416$ core-seconds on the five scenes at the four tolerances and $2{,}090$, $2{,}929$, $2{,}641$ and $1{,}347$ on the four trajectories, with eight selections at a time on the slower cores and the tightest tolerance on the faster ones.
+The slowest tile of a fluid field takes $106$ of its $120$\,s with the twelve rows of \code{with-sparse} and $78$ with the seven of \code{sparse}; $78$\,s is also the slowest tile of all fields with the seven rows.
+
+\subsection{The rank estimate}
+\label{sup:spectrum-study}
 
 \begin{figure*}
 \centering
 \includegraphics[width=\textwidth]{generated/spectrum_rank.pdf}
-\caption{Size of the complete archive against the rank of the linear base under sparse corrections, on the twelve mesh fields of the main paper at the middle tolerance, relative to rank 64. Solid: measured archives (rank 16, 32 and 64 from the third rerun of the study, the others encoded with the rank table overridden). Dashed: the estimate of \cref{sup:spectrum}, relative to its own value at rank 64. The square is the rank the estimate names. Cloth (top) wants ranks the earlier list did not hold; the characters (bottom) are flat beyond rank 48.}
+\caption{Size of the complete archive against the rank of the linear base under sparse corrections, on the twelve mesh fields of the study at the middle tolerance, relative to rank 64. Solid: measured archives (rank 16, 32 and 64 from the study with sparse corrections at fixed ranks, the others encoded with the rank table overridden). Dashed: the estimate of \cref{sup:spectrum}, relative to its own value at rank 64. The square is the rank the estimate names. Cloth (top) asks for ranks above 64; the characters (bottom) are flat beyond rank 48.}
 \label{fig:spectrum}
 \end{figure*}
 
 \begin{table*}
-\caption{The selectors with the linear base at rank 16, 32 and 64 (``fixed'') and with one row at the computed rank (``computed''), on every source outside the thirteen-field study: bits per position at four tolerances ($10^{4}\,\epsilon/D_0$). Same fields, tolerances, scripts and limits; the fixed columns are the third round of \cref{sup:sparse}.}
+\caption{The linear base at rank 16, 32 and 64 (``fixed'') and one row at the computed rank (``computed''), on every source outside the thirteen-field study: bits per position at four tolerances ($10^{4}\,\epsilon/D_0$). Same fields, tolerances, scripts and limits; the fixed columns are the reported comparison of \cref{sup:sparse-study}. In the mesh rows ``computed'' is four paths with rigs fitted on all vertices, and in the whole-mesh rows the profile \code{sparse-rig} with such rigs.}
 \label{tab:spectrum}
 \small
 \begin{tabular}{@{}lrrrrrrrr@{}}
@@ -807,300 +1132,92 @@ Source & fixed & computed & fixed & computed & fixed & computed & fixed & comput
 \end{tabular}
 \end{table*}
 
-\paragraph{Observation.}
-The lists of \cref{sup:sparse} offered the linear base at rank $16$, $32$ and $64$ as three rows, and the selector encoded all three to find the smallest.
-The three rows differ in one integer.
-A linear base under sparse corrections trades a model for exceptions: every further curve costs coefficients and saves corrections.
-Where the sum is smallest depends on how fast the singular values of the field fall and on the tolerance, and one decomposition of the field gives its truncation at every rank.
-The rank can therefore be read from the spectrum before anything is encoded.
-The records of the third round also said that the list stopped too early: on cloth the largest rank won at nearly every strict tolerance.
+\paragraph{Three fixed ranks stop too early.}
+With sparse corrections at fixed ranks, the largest of the three ranks wins on cloth at nearly every strict tolerance.
 
-\paragraph{The estimate.}
-The model fit already computes a singular value decomposition of the centred field, one row per point and three columns per frame.
-For a grid of ranks in half-octave steps from $1$ to $512$ (\code{trajectory\_codec/native/spectrum\_rank.py}, $185$ lines) and for each coefficient step the encoder will try, the estimate adds four entropy counts: the zero-order entropy of each quantized coefficient column; the zero-order entropy of the time differences of each quantized curve; the binary entropy of the share of samples that the truncated, quantized base leaves outside the tolerance; and the zero-order entropy of the lattice values those samples would be corrected by.
-The rank with the smallest sum is used.
-No constant is fitted.
-The count overstates the bytes the coders reach, which predict coefficients from neighbouring rows, but it orders ranks as the measured archives do (\cref{fig:spectrum}).
-The grid is walked upwards and stops where the model alone costs more than the best sum found; since the model only grows with the rank, this changes no result.
-A rank whose estimated model exceeds the model cap is not offered.
-The rank is stored in the model, and the decoder accepts an integer from $1$ to $\min(512, N, 3T)$ and nothing else; up to $512$ terms the base's integer products stay at or below $2^{53}$ and are exact.
-In a point field every visibility interval gets its own rank.
-The coefficient step and the coefficient storage are still chosen by measured bytes, as before.
+\paragraph{The estimate against measured sizes.}
+The form of the estimate is fixed before it is compared with any measured size, and it has no fitted constant; \code{paper/data/spectrum\_pilot\_estimate.py} is that form.
+Two comparisons use it.
+The first is with sizes on record.
+On the nineteen further DeformingThings4D fields at eight tolerances the estimate names the smallest of the three rows at rank 16, 32 and 64 in $150$ of $152$ cases; the two misses cost $0.3\%$ and $1.3\%$.
+The second is with archives encoded for the purpose, at ranks from $16$ to $384$, on the twelve mesh fields of the study at the tightest, the middle and the loosest strict tolerance, with the rank table overridden in the encoding process.
+On cloth the smallest archive lies at a rank above $64$ in $16$ of $18$ cases, as high as $384$; on the characters no rank beats the best of 16, 32 and 64 by more than $2.1\%$.
+The estimate names the rank of the smallest measured archive in $31$ of the $36$ cases; its worst miss costs $4.4\%$ (one garment at the middle tolerance, rank $192$ where $128$ is smallest).
+\Cref{fig:spectrum} shows the curves at the middle tolerance.
 
-\paragraph{Pilot.}
-The estimate was written once, before its first result (\code{paper/data/spectrum\_pilot\_estimate.py}), and its form has not been changed.
-It was first compared with sizes already on record.
-On the nineteen held-out characters at eight tolerances it named the smallest of the three recorded rows in $150$ of $152$ cases; the two misses cost $0.3\%$ and $1.3\%$.
-We then encoded real archives at ranks from $16$ to $384$ on the twelve mesh fields of the main paper at the tightest, the middle and the loosest strict tolerance, by overriding the rank table in the encoding process.
-On cloth the smallest archive lay at a rank above $64$ in $16$ of $18$ cases, as high as $384$; on the characters no rank beat the best listed one by more than $2.1\%$.
-The estimate named the rank of the smallest measured archive in $31$ of the $36$ cases; its worst miss cost $4.4\%$ (one garment at the middle tolerance, rank $192$ where $128$ was smallest).
+\paragraph{What the comparisons set.}
+The shipped estimate differs from the compared form in two points only.
+Its grid runs from $1$ to $512$, where the two grids of the comparisons ($4$ to $128$ and $16$ to $384$) have picks at both ends, and it has the early stop of \cref{sup:spectrum}.
+The twelve mesh fields are therefore design data for the grid.
 
-\paragraph{Rows and profiles.}
-The base \code{basis} is admitted by the sparse coder only, since the estimate counts sparse corrections.
-It gives two rows per scope, \code{basis+sparse} and \code{morton+basis+sparse}.
-In the profiles \code{with-sparse}, \code{sparse}, \code{with-sparse-rig} and \code{sparse-rig} these stand in place of the rows at fixed ranks, so the mesh selector has four rows where it had six and the point-field selector four where it had seven; \code{fast} is \code{basis+sparse} alone.
-The rig stacks keep a linear base of rank $64$ over the rig.
-
-\paragraph{Development.}
-After the pilot the grid was extended from the pilot's two grids ($4$ to $128$ and $16$ to $384$) to $1$ to $512$, because picks sat at both ends, and the early stop was added.
-Nothing else was changed.
-The shipped row was then encoded on the thirteen fields of the study at all thirteen settings: $169$ archives, all passed.
-Alone, it was $14$ to $17\%$ smaller than the whole earlier selection on cloth at the strict tolerances and $1$ to $6\%$ smaller on GrowFields; on the characters it was $3$ to $5\%$ larger alone, and with the three rig rows beside it no field was more than $0.5\%$ larger than before.
+\paragraph{The row alone on the study.}
+The row \code{basis+sparse} alone, on the thirteen fields of the study at all thirteen settings, gives $169$ archives, and all pass.
+Alone, it is $14$ to $17\%$ smaller than the whole selection at fixed ranks on cloth at the strict tolerances and $1$ to $6\%$ smaller on GrowFields.
+On the characters it is $3$ to $5\%$ larger alone, and with the three rig rows beside it no field is more than $0.5\%$ larger than at fixed ranks.
 
 \paragraph{Test.}
-A fourth round repeated the third (\cref{sup:sparse}) with the new lists: the same fields, tolerances, scripts, limits and core assignment, under a plan written before its jobs started (\code{paper/data/spectrum\_plan.json}).
-None of the fields is new.
-With respect to the estimate, the nineteen characters had been used in the pilot's comparison with recorded sizes; the sixteen ranges of the classic meshes, the five scenes, the four trajectories and the fifteen whole meshes had not been touched by it in any form.
-All $280$ mesh selections, all $36$ cells of the tiled fields and all $60$ cells of the whole meshes passed (\cref{tab:spectrum}).
-Of the $280$ mesh selections $179$ became smaller, $87$ stayed the same to the byte and $14$ became larger, none by more than $2.0\%$; the three rows with a rig reproduced their earlier archives byte for byte in every one.
+The test repeats the reported comparison of \cref{sup:sparse-study} with the computed rank: the same fields, tolerances, scripts, limits and core assignment, under its own plan (\code{paper/data/spectrum\_plan.json}).
+The mesh list is four paths with rigs fitted on all vertices.
+None of the fields is new (\cref{sup:design-test}).
+All $280$ mesh selections, all $36$ cells of the tiled fields and all $60$ cells of the whole meshes pass (\cref{tab:spectrum}).
+Of the $280$ mesh selections $179$ are smaller than at fixed ranks, $87$ are the same to the byte and $14$ are larger, none by more than $2.0\%$; the three rows with a rig reproduce their archives byte for byte in every one.
 The largest gains are at the tightest tolerance: $16\%$ on the further characters and $39\%$ on the ten captured sequences, whose surface noise a base of rank $64$ leaves to the corrections.
-Of the $36$ tiled cells four became larger, by at most $0.7\%$, and of the $60$ whole-mesh cells three, by at most $0.4\%$.
+Of the $36$ tiled cells four are larger, by at most $0.7\%$, and of the $60$ whole-mesh cells three, by at most $0.4\%$.
 
 \paragraph{Fluids.}
-The earlier rounds recorded that no base helps a fluid at a strict tolerance, and the polynomial row won there.
-That was a statement about ranks up to $64$.
+With ranks up to $64$ a base helps a fluid little at a strict tolerance, and the polynomial row wins most tiles there (\cref{sup:negative}).
 With the computed rank the fluid trajectories cost $10.9$, $5.2$ and $3.6$ bits per position at the three strict tolerances, against $13.4$, $7.3$ and $5.4$: a fifth to a third less.
-On one tile of $614$ particles (tile $0$ of the first trajectory, a development tile of \cref{sup:sparse}) the estimate asks for rank $256$, $192$, $128$ and $64$ at the four tolerances, and the model is $60$ to $74\%$ of the archive.
-At such ranks the base is no longer a description of a few degrees of freedom; it is a transform of the tile that keeps a tenth to two fifths of its coefficients.
-The linear row wins $199$ of the $200$ fluid tiles; the polynomial row, which had won $125$ of the $150$ at the three strict tolerances, wins one.
+On one tile of $614$ particles (tile $0$ of the first trajectory, a design tile of \cref{sup:sparse-study}) the estimate asks for rank $256$, $192$, $128$ and $64$ at the four tolerances, and the model is $60$ to $74\%$ of the archive.
+At such ranks the base is not a description of a few degrees of freedom; it is a transform of the tile that keeps a tenth to two fifths of its coefficients.
+The linear row wins $199$ of the $200$ fluid tiles; the polynomial row, which wins $125$ of the $150$ at the three strict tolerances when the ranks are fixed, wins one.
 
-\paragraph{Cost and status.}
-The estimate reuses the decomposition of the fit and adds between one and a few seconds to a row; the list is shorter by two rows on a mesh and three on a point field.
-In the study of the main paper, on one quiet core, the $169$ selections took $4{,}152$ core-seconds where the lists with fixed ranks had taken $4{,}968$: $42$\,s for a garment at the middle tolerance where it had been $54$, and $18$\,s for a character where it had been $22$.
-The row itself is slower than a row of rank $64$, since it codes more coefficients: alone it took $57$\,s on the six garments and $20$\,s on the six characters at the middle tolerance, where rank $64$ took $41$ and $15$.
-Decoding rebuilds the base, and costs more where the rank is higher: $2.2$\,s for the six garments at the middle tolerance and $3.4$\,s at the tightest, where archives of rank $64$ decoded in $1.5$\,s.
-In that study the row wins $148$ of the $169$ selections, among them every garment at every tolerance; each dataset total is smaller than with fixed ranks at every tolerance except the characters at the middle one, which are $33$ bytes larger, and of the single selections five are larger, by $0.6\%$ at most.
-On the tiled fields, which ran in the same pool of cores as in the third round, the slowest tile took $52$\,s of its $120$ where it had taken $78$, and the $660$ tiles took $15{,}000$ core-seconds in all against $22{,}000$.
-What the row cannot do is choose between a linear base and a rig: that is still decided by encoding both, and the rig stacks still carry a fixed rank of $64$.
+\paragraph{Cost.}
+The estimate reuses the decomposition of the fit and adds between one and a few seconds to a row; a list with it is shorter by two rows on a mesh and three on a point field than a list at fixed ranks.
+In the study, on one quiet core, the $169$ selections take $4{,}152$ core-seconds with four paths with rigs fitted on all vertices, where the lists at fixed ranks take $4{,}968$: $42$\,s for a garment at the middle tolerance against $54$, and $18$\,s for a character against $22$.
+The row itself is slower than a row of rank $64$, since it codes more coefficients: alone it takes $57$\,s on the six garments and $20$\,s on the six characters at the middle tolerance, where rank $64$ takes $41$ and $15$.
+Decoding rebuilds the base, and costs more where the rank is higher: $2.2$\,s for the six garments at the middle tolerance and $3.4$\,s at the tightest, where archives of rank $64$ decode in $1.5$\,s.
+In that study the row wins $148$ of the $169$ selections, among them every garment at every tolerance.
+The default, with two mesh paths and the rig fitted on a subset (\cref{sup:rig-study}), takes $1{,}372$ core-seconds for the same selections, $15$\,s for a garment and $6$\,s for a character at the middle tolerance; its single path alone takes $40$\,s and $16$\,s on the two mesh datasets, and the six garments decode in $0.93$\,s.
+Each dataset total is smaller than with fixed ranks at every tolerance except the characters at the middle one, which are $33$ bytes larger, and of the single selections five are larger, by $0.6\%$ at most.
+On the tiled point fields, in the same pool of cores as the comparison at fixed ranks, the slowest tile takes $52$\,s of its $120$ against $78$, and the $660$ tiles take $15{,}000$ core-seconds in all against $22{,}000$.
 
-\section{Three Further Sources}
-\label{sup:further}
-
-\begin{table*}
-\caption{Gaussian scenes and fluid particles of the main paper's test on three further sources, field by field: bits per position with the ten-member point-field selector and with the twelve-member one, at four tolerances ($10^{4}\,\epsilon/D_0$). The first row is the development scene and is not part of the test.}
-\label{tab:further-gaussians}
-\small
-\begin{tabular}{@{}lrrrrrrrrrr@{}}
-\toprule
- & & & \multicolumn{2}{c}{$1$} & \multicolumn{2}{c}{$5$} & \multicolumn{2}{c}{$10$} & \multicolumn{2}{c}{$100$}\\
-\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
-Field & Tracks & Tiles & ten & twelve & ten & twelve & ten & twelve & ten & twelve\\
-\midrule
-\multicolumn{11}{@{}l}{\emph{Dynamic 3D Gaussians, foreground centres, 150 frames}}\\
-\tableinput{generated/table_further_gaussians}
-\midrule
-\multicolumn{11}{@{}l}{\emph{Water-3D, test split, 801 frames}}\\
-\tableinput{generated/table_further_particles}
-\bottomrule
-\end{tabular}
-\end{table*}
-
-\begin{table*}
-\caption{Classic meshes at the middle tolerance: bits per position with four, five and six members, the number of vertex ranges on which the rig won, the KG error of the six-member archive in percent, and the time of the six-member selections in seconds.}
-\label{tab:further-meshes}
-\small
-\begin{tabular}{@{}lrrrrrrrrr@{}}
-\toprule
-Sequence & Vertices & Frames & Ranges & four & five & six & rig wins & KG & s\\
-\midrule
-\tableinput{generated/table_further_meshes}
-\bottomrule
-\end{tabular}
-\end{table*}
+\subsection{Tiling}
+\label{sup:tiling}
 
 \begin{table}
-\caption{Classic meshes, all five sequences together, at the eight tolerances of the plan ($10^{4}\,\epsilon/D_0$): bits per position, the six-member size relative to five and to four members, ranges won by the rig (of $16$), and KG error in percent.}
-\label{tab:further-mesh-pooled}
+\caption{Whole meshes through the tiled mesh selector with sparse corrections at fixed ranks, with two MDZ rows kept (profile \code{with-sparse-rig}, ``both'') and without them (profile \code{sparse-rig}, ``sparse''): bits per position over all meshes of a group, the number of tiles, and the slowest tile in seconds. Five classic animations and ten captured sequences; the tolerance is $10^{4}\,\epsilon/D_0$.}
+\label{tab:sparse-whole}
 \small
-\setlength{\tabcolsep}{3pt}
-\begin{tabular}{@{}rrrrrrrr@{}}
+\begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Tol. & four & five & six & 6/5 & 6/4 & rig & KG\\
+Meshes & Tol. & both & sparse & tiles & s\\
 \midrule
-\tableinput{generated/table_further_mesh_pooled}
+\tableinput{generated/table_sparse_whole}
 \bottomrule
 \end{tabular}
 \end{table}
 
-This section gives the protocol and the field-by-field results behind the main paper's subsection of the same name.
-Its plan, preparation and runs are those of the single run with the bases under MDZ; the last paragraph gives the later runs with the sparse coder on the same fields.
+\paragraph{Point fields.}
+Tiling (\cref{sup:loop}) encodes a field above the limits of one selection with no limit changed.
+Its design field is the tennis scene; the five other scenes and the four fluid trajectories are its test (\cref{sup:further}).
+Tiles share no model, so the cost of a model is paid once per tile.
 
-\paragraph{Plan.}
-The plan (\code{paper/data/further\_plan.json}) names the code revision, the hashes of the run scripts and of the prepared mesh and particle fields, the tolerances, the two profiles or three member sets to compare, the limits (all defaults: $256$\,MiB and $120$\,s per tile, $1$\,GiB and one hour per tiled field, $88$\,s per mesh selection, $3$\,GiB of address space per process) and the rule that every cell is reported and none is rerun with a larger budget.
-It was written when only shapes, counts and bounding boxes of the new data had been read.
-The five Gaussian archives were still downloading; their hashes were recorded in a second file before any Gaussian job started.
-Two amendments are kept beside the plan, both written before the jobs they concern produced a result: the list of prepared mesh fields had relative paths and was rewritten with absolute ones (the arrays and their hashes are unchanged), and the mesh jobs and the rig check were moved to the machine's faster cores.
-A first copy of the plan was replaced before any job had started, because the job launcher, one of the hashed scripts, could not start a process.
-
-\paragraph{Preparation.}
-For the Gaussian scenes we read the released parameter file of each scene, kept every Gaussian that the release marks as foreground, and took the centres over all $150$ frames; $D_0$ is the diagonal of the foreground's bounding box in the first frame.
-For the fluids we took the first four records of the test file in file order, with every particle and all $801$ positions; the file format was read directly, without the simulation framework.
-For the meshes we read the animation frames in numeric order and left out the separate reference pose.
-Each mesh has more than $8{,}192$ vertices and was cut into the smallest number of contiguous ranges of its vertex list that fit: two for the horse, three for the camel, six for the elephant.
-A triangle whose vertices lie in one range goes with that range; the others ($538$ to $44{,}746$ per sequence) are counted at $12$ bytes each in every total.
-All ranges of a sequence use the tolerance of the whole mesh.
-
-\paragraph{Runs.}
-Every job ran from a snapshot of the code revision named in the plan, one process per core, one numerical thread.
-The Gaussian and fluid jobs ran on sixteen efficiency cores of the study's machine, the mesh jobs and the rig check on five performance cores, so times are comparable within a source and not with the main study.
-The test comprises $40$ Gaussian cells, $32$ fluid cells and $384$ mesh cells; all passed.
-The four twelve-member runs of the development scene and the five rig checks are extra.
-
-\paragraph{Gaussian scenes.}
-\Cref{tab:further-gaussians} lists the scenes.
-At the middle tolerance the twelve-member selector chose the linear base with Morton-ordered rows on $110$ of $115$ tiles and a Morton order with plain MDZ on the other five; at the loosest, the linear base in the given order won $77$ tiles and in Morton order $36$.
-For the rig check, every tile was selected again at the middle tolerance from two candidates only, the linear base and the rig with the linear base, both in Morton order.
-The linear base won all $115$ tiles.
-Summed over the five scenes, the twelve-member selections took $10{,}695$, $6{,}166$, $5{,}104$ and $3{,}119$ seconds at the four tolerances, against $9{,}960$, $5{,}451$, $4{,}342$ and $2{,}388$ with ten members.
-The slowest tile took $108$\,s.
-
-\paragraph{Fluid particles.}
-The four trajectories are in \cref{tab:further-gaussians}.
-At the three tighter tolerances every tile but one went to the native polynomial encoder under both profiles; at the tightest, one tile of one trajectory went to the linear base and saved $3{,}087$ bytes.
-At the loosest tolerance the linear base in the given order won $47$ of $50$ tiles.
-A tile here has about $640$ tracks of $801$ frames and took up to $91$\,s.
-
-\paragraph{Classic meshes.}
-\Cref{tab:further-meshes} lists the sequences at the middle tolerance and \cref{tab:further-mesh-pooled} all tolerances.
-The six-member selector is never larger than the five-member one, by construction, and the rig stops winning between $\epsilon = 2\times10^{-3}D_0$ and $10^{-2}D_0$.
-The elephant's vertex list is not spatially ordered, so $44{,}746$ of its $84{,}638$ triangles join two ranges; they are $2.1$ of the $5.5$ bits in its row.
-
-The animated-mesh literature reports the KG error, $100\,\lVert A-\widehat{A}\rVert_F / \lVert A - E(A)\rVert_F$, where $A$ holds all coordinates and $E(A)$ the mean position of each frame.
-We computed it over each whole mesh from the squared errors of the audits.
-At the middle tolerance it is $0.05$ to $0.07$ at $4.6$ to $6.4$ bits per vertex and frame.
-We have not compared these with published rates.
-Those are obtained by minimizing the average error and without a bound on the worst vertex, so we would expect them to be lower at equal KG error.
-
-\paragraph{The sparse coder on these sources.}
-The current selectors were run on the same fields under the plan \code{paper/data/sparse\_plan.json}, with no profile, identity storage or program named: $36$ tiled selections of the Gaussian scenes and the fluids at four tolerances and $128$ selections of the sixteen mesh ranges at eight, all passed.
-\Cref{tab:sparse-fields} gives the tiled fields.
-On the Gaussian scenes the default is the profile with the author rows to within $0.3\%$ at the three looser tolerances and $5.5\%$ larger at the tightest, where a Morton order with plain MDZ wins $30$ of the $115$ tiles and the lattice under it one.
-On the fluids the two profiles choose the same row on every tile.
-The seven rows of the default took $4{,}014$, $3{,}573$, $2{,}964$ and $2{,}416$ core-seconds on the five scenes at the four tolerances and $2{,}090$, $2{,}929$, $2{,}641$ and $1{,}347$ on the four trajectories, with eight selections at a time on the slower cores and the tightest tolerance on the faster ones; the slowest tile took $78$\,s.
-On the mesh ranges the current archives are $73$, $70$, $67$, $65$, $63$, $59$, $56$ and $52\%$ of the six-member ones at the eight tolerances of \cref{tab:further-mesh-pooled}, between $14\%$ and $79\%$ on single ranges, and a rig row wins $4$, $3$, $2$, $1$ and $1$ of the sixteen ranges at the five tighter tolerances and none at the three looser.
-\Cref{tab:sparse-whole} gives the same five meshes, and the ten captured sequences of \cref{sec:rig}, sent whole through the tiled mesh selector: $4.79$, $2.81$, $2.23$ and $1.14$ bits per position for the classic meshes at the four tolerances, where the ranges with their raw crossing triangles need $5.73$, $3.60$, $2.96$ and $1.82$.
+\paragraph{Whole meshes.}
+A mesh above $8{,}192$ vertices can be cut by hand into ranges of its vertex list, as in \cref{sup:protocol}, or sent whole through the tiled mesh selector, which stores the triangle list once.
+\Cref{tab:sparse-whole} gives the five classic meshes and the ten captured sequences sent whole.
+The classic meshes need $4.79$, $2.81$, $2.23$ and $1.14$ bits per position at the four tolerances, where their sixteen ranges with the crossing triangles stored raw need $5.73$, $3.60$, $2.96$ and $1.82$, also under sparse corrections at fixed ranks.
 At the loosest of them the triangle list is $56\%$ of a classic mesh's archive.
+\Cref{tab:spectrum} gives the same meshes with the computed rank.
 
-\section{The Linear Base}
-\label{sup:basis}
+\paragraph{Time per tile.}
+A tile is allowed $120$\,s for all its rows, and a tile that fails takes its field with it.
+The slowest tile takes $108$\,s with the MDZ list with HRTC on the Gaussian scenes, $106$\,s with the twelve rows of \code{with-sparse} at fixed ranks, $78$\,s with the seven rows at fixed ranks and $52$\,s with the four rows of the point-field default.
+These times depend on the load of the machine (\cref{sup:repro}).
 
-This section gives the details of the fifth mesh candidate of \cref{sec:basis} (\code{native/integer\_basis.py}, composed with MDZ in \code{author/reference\_mdz\_models.py}).
+\section{Additional Result Tables}
+\label{sup:tables}
 
-\paragraph{Fit.}
-The field is written as an $M\times 3T$ matrix in 64-bit floats.
-Its column means (one centre per frame and axis) are stored as 32-bit floats and subtracted.
-A singular value decomposition of the centred matrix gives the $k=\min(64, M, 3T)$ leading temporal curves, each a unit vector of length $3T$.
-
-\paragraph{Integers.}
-Curve $j$ is rounded to multiples of $2^{-b_j}$.
-If $r_j$ is the largest coefficient magnitude of that curve over all vertices, rounding one entry by half a unit moves a vertex by at most $r_j\,2^{-b_j}/2$, and
-\begin{equation}
-b_j = \Bigl\lceil \log_2 \frac{r_j}{2\cdot 0.25\,\epsilon} \Bigr\rceil ,\qquad 0\le b_j\le 20,
-\end{equation}
-keeps that under a quarter of $\epsilon$ per coordinate.
-Weak curves therefore get few bits, and a curve that no vertex uses gets none.
-The coefficients are then fitted again, by least squares against the \emph{rounded} curves, and rounded to multiples of $\epsilon$.
-A coefficient beyond $2^{24}$ steps rejects the candidate.
-None of this is a guarantee on the error of the base, and none is needed: the residual carries the bound.
-
-\paragraph{Storage.}
-The curves are stored as differences along time and the coefficients curve by curve; both are mapped to unsigned integers, split into bit planes and compressed with Zstandard.
-Storing the coefficients as plain 32-bit integers instead costs $27\%$ more for them.
-The model packet is limited to 2\,MiB and is counted in the archive like every other part.
-
-\paragraph{Exact decoding.}
-The decoder shifts every curve to the finest precision present, $2^{-b_{\max}}$, and forms the product of coefficients and curves, a product of integers.
-With coefficients of at most $2^{24}$, curve entries of at most $2^{20}$ and at most $512$ terms ($64$ at a fixed rank), every sum and every partial sum, in any order, is an integer of at most $2^{53}$ and is exact in a 64-bit float as it is in a 64-bit integer.
-The product is therefore formed in 64-bit floats by the matrix product of the linear-algebra library, on one thread; arrays outside these ranges, which no accepted model holds, would be multiplied as integers.
-One multiplication by $\epsilon\,2^{-b_{\max}}$ and one addition of the centre follow, each a single correctly rounded IEEE operation.
-The base is thus identical on every conforming machine, whichever linear-algebra library forms the product and in whichever order it adds; the singular value decomposition, which is not reproducible in this sense, runs only in the encoder.
-On decoding, the stored settings must equal the frozen ones for the profile, and values outside the ranges above reject the archive.
-
-\paragraph{Residual.}
-The encoder serializes the model, decodes it, forms the residual to the decoded base in 64-bit floats and passes it to MDZ as 32-bit floats with a tolerance of $0.999\,\epsilon$; the margin covers the conversions.
-The archive is an instance of the existing shared-model format with a new profile name (\code{basis16}, \code{basis32} or \code{basis64}), so no decoder route was added.
-The selector then decodes the complete archive and audits it like any other member.
-
-\paragraph{Choice of settings.}
-\begin{table}
-\caption{Every mesh field at the middle tolerance: archive bytes with four and with five members, the member chosen among five (M: Morton, L: lattice), the relative size, and the time of selection and one decode in seconds.}
-\label{tab:basis-fields}
-\footnotesize
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{@{}lrrlrrr@{}}
-\toprule
-Field & four & five & chosen & rel. & s (4) & s (5)\\
-\midrule
-\tableinput{generated/table_basis_fields}
-\bottomrule
-\end{tabular}
-\end{table}
-Rank and precisions were chosen on the twelve mesh fields at the middle tolerance, in a pilot with a floating-point base.
-Relative to the four-member selector, DeformingThings4D came to $0.91$, $0.68$, $0.56$ and $0.66$ of its size at ranks 16, 32, 64 and 128 with a coefficient step of $\epsilon$, and to $0.78$ and $0.71$ at rank 64 with steps of $\epsilon/4$ and $4\epsilon$.
-On cloth every one of these settings was larger than the selector at this tolerance ($1.08$ to $1.43$), which is why the base is a candidate and not a default.
-The integer version at rank 64 improves on the pilot's $0.56$ and reaches $0.46$ (\cref{tab:basis-fields}).
-These fields are therefore development data for this member.
-
-\paragraph{The sweep.}
-\Cref{tab:basis,fig:basis} come from the script \code{basis\_sweep.py} in \code{benchmarks}: twelve fields at eight tolerances, the selector once with four and once with five members, each archive decoded and compared with every source position, on one core under a 2\,GiB address-space limit.
-The record of the sweep, \code{basis\_sweep.csv}, is kept with the paper, and the asset script checks it against the study's selector points: the four-member sizes are identical on DeformingThings4D, and within $0.05\%$ on cloth, where the sweep recomputed $D_0$ and obtained a tolerance one unit in the last place away from the study's on two fields.
-Times in this sweep cover the selection and one decode in the same process, without the separate audit, and were not taken under the controlled conditions of the timing rerun below.
-We did not time the decoding of the new member on its own.
-
-\begin{figure}
-\centering
-\includegraphics[width=\linewidth]{generated/winner_map.pdf}
-\caption{The member chosen by the five-member mesh selector for every field and tolerance: the twelve development fields (top two groups) and the nineteen held-out fields. The linear base takes the animated characters almost everywhere; on cloth the choice still changes with the field and with the tolerance.}
-\label{fig:winner-map}
-\end{figure}
-
-\paragraph{The held-out run.}
-\Cref{tab:holdout} repeats the sweep on nineteen fields selected by a recipe that was written down and hashed before any vertex coordinate of those fields was decoded (\code{paper/data/basis\_holdout\_plan.json}).
-The recipe reuses the header inventory and the size limits of the development selection (60 to 240 frames, at most $8{,}192$ vertices and $1{,}048{,}576$ vertex-frames).
-It excludes the six development fields and the four fields of the earlier shared-breakpoint experiment, together with all animations of their seven humanoid characters, and takes the lexicographically first eligible animation of each of the sixteen remaining characters.
-The only eligible animals are the three rigs already used, so their first unused animations form a separate group, reported as new motions of known rigs.
-Fields were prepared exactly as the development fields (the reader reproduces one of them byte for byte), the code was the committed revision that produced \cref{tab:basis}, and the script checks before and after the run that the source tree is unchanged.
-All $304$ archives passed the audit; the nineteen fields hold $11.1$ million positions.
-\Cref{fig:winner-map} shows the chosen member for every field and tolerance of both runs.
-\code{make\_assets.py} verifies that the held-out names are disjoint from every field used before.
-
-\paragraph{The rig runs.}
-The development comparison of the rig member covers the twelve mesh fields and the 24 vertex ranges of the captured sequences at eight tolerances, without the member and with it at 16, 32, 64 and 128 bones: $1{,}440$ selections (\code{paper/data/rig\_sweep.csv}).
-The first run started twenty processes at once, and $54$ selections exceeded the $88$\,s wall limit; these were repeated from the same source snapshot with one process per pinned core and are marked in the file.
-One of them, a cloth field with 128 bones at the middle tolerance, exceeded the limit again and has no size; no table uses it.
-The held-out comparison (\code{paper/data/rig\_holdout.csv}) ran once, from the committed revision, under a plan written and hashed before the run (\code{paper/data/rig\_holdout\_plan.json}): 64 bones as the comparison to report, the other bone counts as secondary, default limits, and no repetition of a failed cell with a larger budget.
-None failed.
-\code{make\_assets.py} verifies that the selector without the rig reproduces every five-member size of the two earlier files, and that no archive with the rig member is larger than the one without it.
-Times in these runs were taken on efficiency cores of the same processor without the controls of the main study, and the development times include the overloaded run; we quote only the held-out medians.
-
-\section{Learned Components}
-\label{sup:learned}
-
-The pilots of Section~6.5 used the twelve mesh fields at the middle tolerance, with the four-member selector as the reference and as the residual coder.
-Every reconstruction was decoded and audited, and all bytes, including weights, were counted.
-Networks were trained on a GPU outside the bounded environment; they are not candidates of the system.
-
-\paragraph{How much room is there?}
-Before training anything we coded each field in two layers with the selector alone: a loose archive, then its residual to the middle tolerance.
-The two layers together were $1.21\times$ to $1.64\times$ the size of the direct archive, and the residual layer by itself was about as large as the direct archive.
-A learned model of that residual would have to predict most of it to break even.
-
-\paragraph{Network bases.}
-A coordinate network maps a vertex's rest position and the time, lifted by six octaves of Fourier features, through four layers of width 128 to a displacement; a second network maps time to 32 or 64 shared curves, with free per-vertex coefficients.
-Weights were stored as 16-bit integers, the base was rebuilt from exactly those integers, and the selector coded the residual.
-The totals were $2.00\times$ (coordinate), $2.03\times$ and $2.08\times$ (32 and 64 curves) the selector's size on cloth, and $1.35\times$, $1.20\times$ and $1.29\times$ on DeformingThings4D, after about 20 seconds of training per field.
-A linear base with the same number of curves was smaller than its network counterpart on every dataset, which led to \cref{sup:basis}.
-
-\paragraph{Enhancer.}
-Following the recipe of NeurLZ \cite{jia2024neurlz}, a small network is trained during compression to predict the error of a conventional archive from its decoded output, and its weights travel with the archive.
-No author implementation was available to us, so ours is a reimplementation from the paper's text: a U-shaped convolutional network with four levels and 8 channels over the vertex--time array in Morton order, about $8{,}300$ weights charged as 32-bit floats ($33$\,kB), $4{,}000$ training steps per field; a position whose enhanced error exceeds the tolerance reverts to the base and its index is charged at $\log_2(MT)$ bits.
-Bases were selector archives at $\epsilon/D_0$ of $0.002$, $0.01$ and $0.05$, and the comparison is at equal RMS error against the selector's own curve for the same field, interpolated between measured tolerances.
-The enhanced archives were $1.10\times$, $1.15\times$ and $1.23\times$ the selector's size on cloth and $1.12\times$, $1.15\times$ and $1.20\times$ on DeformingThings4D; the best single field was $1.05\times$.
-Not counting the weights, the ratios are $1.00$, $0.98$, $0.95$ and $1.00$, $0.98$, $0.96$.
-At the middle tolerance itself the enhancer reduced the RMS error by at most $0.11\%$.
-These are pilots with one architecture and one training schedule; they show that this recipe does not help on fields of this size, not that no learned component could.
-
-\section{Complete Results}
+\subsection{The study}
 \label{sup:results}
 
 \begin{table}
@@ -1145,7 +1262,7 @@ Method & $0.125$ & $0.25$ & $0.5$ & $1$ & $2$\\
 \end{table}
 
 \begin{table}
-\caption{The selector at the eight coarse tolerances, and under each row the selector before the sparse coder: bits per observed position. For meshes the column is $\epsilon/D_0$; GrowFields uses the same fractions of its $D_0$.}
+\caption{The selector at the eight coarse tolerances, and under each row the lists whose paths end in MDZ: bits per observed position. For meshes the column is $\epsilon/D_0$; GrowFields uses the same fractions of its $D_0$.}
 \label{tab:coarse}
 \small
 \setlength{\tabcolsep}{3.5pt}
@@ -1161,63 +1278,310 @@ Dataset & $.002$ & $.005$ & $.01$ & $.02$ & $.05$ & $.1$ & $.2$ & $.5$\\
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{generated/rd_max.pdf}
-\caption{Rate against the \emph{worst} error over all fields of a dataset, for the same points as Figure~2 of the main paper. The lossy video configurations (crosses) move far to the right: their worst error is one to two orders of magnitude above their RMS error.}
+\caption{Rate against the \emph{worst} error over all fields of a dataset, for the same points as the rate figure of the main paper. The lossy video configurations (crosses) move far to the right: their worst error is one to two orders of magnitude above their RMS error.}
 \label{fig:rd-max}
 \end{figure*}
 
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{generated/rd_rms_all.pdf}
-\caption{Rate against RMS error for every series of the study: Figure~2 of the main paper with the compositions, our native encoders and the remaining video configurations added.}
+\caption{Rate against RMS error for every series of the study: the rate figure of the main paper with the compositions, our native encoders and the remaining video configurations added.}
 \label{fig:rd-all}
 \end{figure*}
 
 \Cref{tab:strict-cloth,tab:strict-dt4d,tab:strict-growfields} give every strict-tolerance point, \cref{tab:coarse} the selector's coarse points, \cref{fig:rd-all} the rate figure with every series, and \cref{fig:rd-max} its worst-error view.
-All sizes and errors are generated by the script \code{make\_assets.py} from the published point file (\code{points.csv} of the current study); no number in these tables was typed by hand.
+All sizes and errors are generated by the script \code{make\_assets.py} from the point files of the study; no number in these tables is typed by hand.
 
-\paragraph{The study driver.}
-\code{benchmarks/rd\_study.py} declares every series (method, datasets, settings and required programs) in one table and runs each case through one worker, \code{rd\_worker.py}, in a fresh supervised process: encode with verification, then a cold decode in another process, then an independent audit (\code{field\_audit.py}) against the source.
-The driver records hashes of the inputs, the programs and the source tree, and stops if the source tree changes during the run.
-A dataset point is reported only when all of its fields passed.
+\paragraph{Reading the selector rows.}
+In these tables and figures the selector is the default: two paths for a mesh dataset, with the rig fitted on a subset of the vertices, and the point-field default for GrowFields.
+The row ``four paths, full rig fit'' is the list of \code{sparse-thorough} with rigs fitted on all vertices, and ``six paths, ranks 16, 32, 64'' is sparse corrections at fixed ranks.
+The selector whose paths end in MDZ is MDZ with the linear base and the rig for a mesh, and the twelve-candidate MDZ list with HRTC for GrowFields.
 
-\paragraph{The repetitions with later selectors.}
-The study ran when the mesh selector had four members and the point-field selector ten.
-After the two bases had joined the mesh selector (\cref{sup:growth}) we ran the driver's selector series again, on all thirteen fields and thirteen tolerances ($169$ cases, all passed), and ran the two added compositions as fixed series at the five strict tolerances ($120$ cases, all passed).
-After the linear base had joined the point-field selector (\cref{sup:pointbases}) we ran the selector series a second time ($169$ cases, all passed).
-A third repetition, after the sparse coder had replaced MDZ under the bases (\cref{sup:sparse}), ran the selector series with the selectors as shipped at the time, with no profile and no program named ($169$ cases, all passed), and two of the mesh selector's six pipelines as fixed series at the five strict tolerances ($120$ cases, all passed).
-A fourth, after the rank of the linear base had become a computed one (\cref{sup:spectrum}), ran the selector series the same way ($169$ cases, all passed) and the computed-rank row alone on the twelve meshes at the five strict tolerances ($60$ cases, all passed).
-The thirteen fields are development fields of the rank estimate, and the plan of that run (\code{paper/data/spectrum\_study\_plan.json}) says so.
-From the third repetition on the mesh selector is the staged one of \cref{sup:loop}; a staged selection has $150$\,s of the $180$\,s of a trial, a limit set before a trial run on three of the thirteen fields, in which the slowest selection took $102$\,s.
-The main paper uses the fourth repetition for the selector's points and for the computed-rank row, the third for the selector with fixed ranks and its two pipelines, the second for the row of the earlier selector, the first fixed-series run for the two MDZ compositions with a base, and the original study for everything else.
-\code{make\_assets.py} checks that the first repetition reproduces the GrowFields selector of the study byte for byte, that its six-member total is not larger than the four-member one at any tolerance on either mesh dataset and not larger than either added composition run alone, and that the second repetition reproduces the first on every mesh case, in size and in winner, and is not larger on any GrowFields case.
-It also checks that the selector of the third repetition is not larger than either of its two pipelines run alone, and that it is smaller than the selector of the second repetition in $167$ of the $169$ cases.
+\paragraph{Series of the study.}
+The study has one set of fields and tolerances and several series, all run by the driver of \cref{sup:protocol}.
+\begin{itemize}
+\item The baseline series: the fixed encoders and the video configurations of the main paper, and the selector with the published compositions for a mesh and the ten-candidate MDZ list with HRTC for GrowFields. Its $1{,}021$ cases give $201$ points (\code{points.csv} of the study).
+\item MDZ with the linear base and the rig: the selector series on all thirteen fields and thirteen tolerances ($169$ cases, all pass), and the two compositions with a base as fixed series at the five strict tolerances ($120$ cases, all pass). Files \code{selector6\_*.csv} and \code{bases\_points.csv}.
+\item The same with the twelve-candidate list for GrowFields: the selector series ($169$ cases, all pass). Files \code{selector12\_*.csv}.
+\item Sparse corrections at fixed ranks: the selector series with no profile and no program named ($169$ cases, all pass), and two of the six mesh paths as fixed series at the five strict tolerances ($120$ cases, all pass). Files \code{selector\_sparse\_*.csv} and \code{sparse\_points.csv}.
+\item Four paths with rigs fitted on all vertices, and the point-field default: the selector series ($169$ cases, all pass), and the computed-rank row alone on the twelve meshes at the five strict tolerances ($60$ cases, all pass). Files \code{selector\_spectrum\_*.csv} and \code{spectrum\_points.csv}.
+\item The default: the selector series ($169$ cases, all pass), and the single path alone on the twelve meshes at the five strict tolerances ($60$ cases, all pass). Files \code{selector\_quick\_*.csv}, \code{quick\_alone\_points.csv} and \code{quick\_corrections.csv}.
+\end{itemize}
+The thirteen fields are design fields of the rank estimate, and the plan of the series with four paths (\code{paper/data/spectrum\_study\_plan.json}) says so.
+In the two series with sparse corrections the mesh selector is the staged one of \cref{sup:loop}; a staged selection has $150$\,s of the $180$\,s of a trial, a limit fixed before a check on three of the thirteen fields in which the slowest selection takes $102$\,s.
+The main paper takes the selector's points and the single path from the series of the default, the points at fixed ranks and its two paths from the series at fixed ranks, the row of the lists whose paths end in MDZ from the series with twelve candidates for GrowFields, the two MDZ compositions with a base from their fixed series, and everything else from the baseline series.
+The point files and the per-case winners are kept in \code{paper/data}.
+All series run on the machine and under the conditions of \cref{sup:repro}.
+
+\paragraph{Checks between the series.}
+\code{make\_assets.py} checks the following relations each time the tables are built.
+The series of MDZ with the linear base and the rig reproduces the GrowFields selector of the baseline series byte for byte; its total with six candidates is not larger than the total with the four published compositions at any tolerance on either mesh dataset, and not larger than either added composition run alone.
+The series with twelve candidates for GrowFields reproduces the series with ten on every mesh case, in size and in winner, and is not larger on any GrowFields case.
+The selector at fixed ranks is not larger than either of its two paths run alone, and it is smaller than the selector of the series with twelve candidates in $167$ of the $169$ cases.
 The two exceptions are garments at the tightest tolerance, where a Morton order with MDZ, with and without a lattice, is $0.9\%$ and $1.3\%$ smaller.
-For the fourth repetition it checks that the selector is not larger than its computed-rank row alone and equals it on cloth, that it is smaller than the selector of the second repetition in all $169$ cases, by $6\%$ at least, and how it compares with the third: smaller in $146$ cases, equal in $18$ that a rig row wins in both, and larger in five, by $0.6\%$ at most.
-The number of samples that carry a correction in each of the $169$ archives (\cref{tab:corrections}), and the computed ranks, were read from the archives of the third and the fourth repetition and are kept as \code{sparse\_corrections.csv} and \code{spectrum\_corrections.csv}.
-The point files and the per-case winners are kept in \code{paper/data}: the files \code{selector6\_*.csv}, \code{selector12\_*.csv}, \code{selector\_sparse\_*.csv} and \code{selector\_spectrum\_*.csv} for the four repetitions, and \code{bases\_points.csv}, \code{sparse\_points.csv} and \code{spectrum\_points.csv} for the three fixed-series runs.
-All of these runs used the machine and the conditions of the timing rerun below.
+The selector with four paths is not larger than its computed-rank row alone and equals it on cloth; it is smaller than the selector of the series with twelve candidates in all $169$ cases, by $6\%$ at least; and against the selector at fixed ranks it is smaller in $146$ cases, equal in $18$ that a rig row wins in both, and larger in five, by $0.6\%$ at most.
+The default equals the series with four paths to the byte on cloth and on GrowFields, and wherever both choose the linear base alone; on the characters its dataset totals are between $0.0\%$ and $0.8\%$ larger; and the single path writes the same archives in both series.
+The number of samples that carry a correction in each of the $169$ archives (\cref{tab:corrections}), and the computed ranks, are read from the archives of the two series with sparse corrections and are kept as \code{sparse\_corrections.csv} and \code{spectrum\_corrections.csv}.
 
-\paragraph{Earlier studies.}
-Three results quoted in the main paper come from earlier recorded studies with their own frozen source snapshots, and were not rerun for this paper:
-the breakpoint optimization on cloth windows, the shared-breakpoint experiment on four held-out DeformingThings4D subjects, and the 12-bit video sweep.
-Their data are in the repository's evidence folder, indexed by \code{docs/evidence.md}.
+\subsection{Gaussian scenes, fluid particles and classic meshes under MDZ}
+\label{sup:further}
 
-\paragraph{Timing.}
-The published point file records encoding time for only two series, so the times in the main paper and its rate--time figure come from one complete rerun of the study with the current code, whose point file is kept as \code{paper/data/timing\_points.csv}.
-The rerun reproduces all 201 archive sizes exactly, and \code{make\_assets.py} checks this before plotting.
-It ran on one core of an Intel Core i9-14900K with Turbo Boost disabled, one case at a time.
-Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
-Decoding time is one cold source-free decode in a separate process.
-Each time is a single measurement without warm-up, so the first case of the study also pays for just-in-time compilation: this is the selector's GrowFields point at $35$\,s, where its neighbours take about $13$\,s.
+\begin{table*}
+\caption{Gaussian scenes and fluid particles, field by field: bits per position with the MDZ list with HRTC, without the linear base (``ten'' candidates) and with it (``twelve''), at four tolerances ($10^{4}\,\epsilon/D_0$). The first row is the design scene and is not part of the test.}
+\label{tab:further-gaussians}
+\small
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{2}{c}{$1$} & \multicolumn{2}{c}{$5$} & \multicolumn{2}{c}{$10$} & \multicolumn{2}{c}{$100$}\\
+\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-9}\cmidrule(l){10-11}
+Field & Tracks & Tiles & ten & twelve & ten & twelve & ten & twelve & ten & twelve\\
+\midrule
+\multicolumn{11}{@{}l}{\emph{Dynamic 3D Gaussians \cite{luiten2024dynamic}, foreground centres, 150 frames}}\\
+\tableinput{generated/table_further_gaussians}
+\midrule
+\multicolumn{11}{@{}l}{\emph{Water-3D \cite{sanchezgonzalez2020learning}, test split, 801 frames}}\\
+\tableinput{generated/table_further_particles}
+\bottomrule
+\end{tabular}
+\end{table*}
 
-\section{Reproducing the Study}
+\begin{table*}
+\caption{Classic meshes \cite{sumner2004deformation} at the middle tolerance: bits per position with the published compositions (``comp.''), MDZ with the linear base (``+base'') and MDZ with the linear base and the rig (``+rig''), the number of vertex ranges on which the rig wins, the KG error of the archive with the rig in percent, and the time of the selections with six candidates in seconds.}
+\label{tab:further-meshes}
+\small
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+Sequence & Vertices & Frames & Ranges & comp. & +base & +rig & rig wins & KG & s\\
+\midrule
+\tableinput{generated/table_further_meshes}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\caption{Classic meshes, all five sequences together, at the eight tolerances of the plan ($10^{4}\,\epsilon/D_0$): bits per position with the three lists of \cref{tab:further-meshes}, the size with the rig relative to the list with the linear base (``r/b'') and to the published compositions (``r/c''), ranges won by the rig (of $16$), and KG error in percent.}
+\label{tab:further-mesh-pooled}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Tol. & comp. & +base & +rig & r/b & r/c & rig & KG\\
+\midrule
+\tableinput{generated/table_further_mesh_pooled}
+\bottomrule
+\end{tabular}
+\end{table}
+
+This subsection gives the field-by-field results of the lists whose paths end in MDZ on the Gaussian scenes, the fluid particles and the classic meshes of \cref{sup:protocol}.
+It is the test of the two bases on these sources, under the plan \code{paper/data/further\_plan.json}.
+The same fields under sparse corrections are in \cref{tab:sparse-fields,tab:sparse-whole,tab:spectrum}.
+
+\paragraph{Runs.}
+The test comprises $40$ Gaussian cells, $32$ fluid cells and $384$ mesh cells; all pass.
+The four twelve-candidate runs of the design scene and the five rig checks are extra.
+The Gaussian and fluid jobs run on sixteen efficiency cores of the study's machine, the mesh jobs and the rig check on five performance cores, so times are comparable within a source and not with the study.
+
+\paragraph{Gaussian scenes.}
+\Cref{tab:further-gaussians} lists the scenes.
+At the middle tolerance the twelve-candidate list chooses the linear base with Morton-ordered rows on $110$ of $115$ tiles and a Morton order with plain MDZ on the other five; at the loosest, the linear base in the given order wins $77$ tiles and in Morton order $36$.
+Summed over the five scenes, the selections with twelve candidates take $10{,}695$, $6{,}166$, $5{,}104$ and $3{,}119$ seconds at the four tolerances, against $9{,}960$, $5{,}451$, $4{,}342$ and $2{,}388$ with ten.
+The slowest tile takes $108$\,s.
+
+\paragraph{Fluid particles.}
+The four trajectories are in \cref{tab:further-gaussians}.
+At the three tighter tolerances every tile but one goes to the native polynomial encoder under both lists; at the tightest, one tile of one trajectory goes to the linear base and saves $3{,}087$ bytes.
+At the loosest tolerance the linear base in the given order wins $47$ of $50$ tiles.
+A tile here has about $640$ tracks of $801$ frames and takes up to $91$\,s.
+\Cref{sup:spectrum-study} gives what the computed rank changes on these fields.
+
+\paragraph{Classic meshes.}
+\Cref{tab:further-meshes} lists the sequences at the middle tolerance and \cref{tab:further-mesh-pooled} all tolerances.
+The list with the rig is never larger than the list without it, by construction, and the rig stops winning between $\epsilon = 2\times10^{-3}D_0$ and $10^{-2}D_0$.
+The elephant's vertex list is not spatially ordered, so $44{,}746$ of its $84{,}638$ triangles join two ranges; they are $2.1$ of the $5.5$ bits in its row.
+
+\paragraph{The error measure of the mesh literature.}
+The animated-mesh literature reports the KG error, $100\,\lVert A-\widehat{A}\rVert_F / \lVert A - E(A)\rVert_F$, where $A$ holds all coordinates and $E(A)$ the mean position of each frame.
+We compute it over each whole mesh from the squared errors of the audits.
+At the middle tolerance it is $0.05$ to $0.07$ at $4.6$ to $6.4$ bits per vertex and frame.
+These rates are not compared with published ones.
+Published rates are obtained by minimizing the average error and without a bound on the worst vertex, so we would expect them to be lower at equal KG error.
+
+\section{Data Used for Design and for Testing}
+\label{sup:design-test}
+
+\begin{table*}
+\caption{Design data and test data of each component. Design data are the fields on which the form or the settings of a component are chosen. Test data are fields on which the component then runs with code and settings fixed, under a fixed plan (\cref{sup:protocol}). The last column states how the test fields were used before that run.}
+\label{tab:design-test}
+\footnotesize
+\begin{tabular}{@{}p{0.16\textwidth}p{0.28\textwidth}p{0.24\textwidth}p{0.24\textwidth}@{}}
+\toprule
+Component & Design data & Test data & Prior use of the test data\\
+\midrule
+Linear base under MDZ (rank, precisions) & The twelve mesh fields of the study & Nineteen further DeformingThings4D fields: sixteen new characters, three new motions of known rigs & None; chosen by a rule from names and headers before their geometry is read\\
+\addlinespace
+Fitted rig (bone count, precisions, fitting schedule) & The twelve mesh fields; 24 vertex ranges of the ten captured sequences & The same nineteen fields & Test fields of the linear base; no rig fitted to them before\\
+\addlinespace
+Tiling; the linear base in point fields (which rows join the list) & The tennis scene (six of its tiles for the rows) & Five Gaussian scenes; four fluid trajectories & None\\
+\addlinespace
+The two bases on meshes of another source & As in the first two rows & Sixteen vertex ranges of five classic meshes & None\\
+\addlinespace
+Sparse corrections (the stage, the choices inside a row, the profiles) & The thirteen fields of the study; five tiles of the tennis scene; two tiles of the first fluid trajectory; one of the nineteen further fields (prediction from triangle neighbours); one tile of the collapsing camel (timing); three scenes, two of them test scenes, for the size of the row-placement packets (no selection) & The nineteen further fields; sixteen ranges and five whole classic meshes; ten whole captured sequences; five Gaussian scenes; four fluid trajectories & All are test fields of the bases under MDZ, or design fields of the rig (the captured sequences); none is new\\
+\addlinespace
+Rank estimate & Form fixed before any comparison, no fitted constant; grid and early stop set after comparing with archives of the twelve mesh fields; the thirteen fields of the study & As for sparse corrections & All are test fields of sparse corrections; the nineteen further fields also enter a comparison of the estimate with recorded sizes, without encoding\\
+\addlinespace
+Rig fitted on a subset of the vertices; two paths as the mesh default & 47 mesh fields used before: the twelve of the study, the nineteen further fields, the sixteen ranges & Seventeen further DeformingThings4D sequences & None; chosen by a rule from names and headers among the sequences no encoder had read. They are new motions of characters used before\\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\Cref{tab:design-test} gathers, for each component, the fields on which it is designed and those on which it is tested.
+The paragraphs below state what follows for the strength of each result.
+
+\paragraph{The study is design data.}
+All thirteen fields of the study are design data for every component.
+The results on them show that the system works on these fields and which path wins; they are not an estimate of performance on unseen data.
+The tables of the main paper that include a design field say so.
+
+\paragraph{The bases.}
+The test fields of the linear base under MDZ, and those of the bases and of tiling on the Gaussian scenes, the fluids and the classic meshes, are read by no encoder before their test.
+The test fields of the rig are new to the rig, but they are the test fields of the linear base.
+The test on characters covers one dataset, and the three other sources are chosen by us, not sampled.
+
+\paragraph{Sparse corrections.}
+The stage and its profiles are designed on the twelve mesh fields of the study, on GrowFields, on five tiles of the tennis scene and on two tiles of the first fluid trajectory.
+The prediction from triangle neighbours is designed on one of the nineteen further DeformingThings4D fields (Ironman, a pose-to-idle motion), and the timing of the tile profile on one tile of the collapsing camel.
+The two packets for the row placement of a tiled field are compared on three scenes, two of them among the five test scenes; no selection is run for that.
+None of the test fields is new: the nineteen further characters, the classic meshes, the five scenes and the four trajectories all serve to test the bases under MDZ before sparse corrections run on them.
+What makes the runs on them a test is that they have no part in designing the stage beyond the fields just named, and that each run follows a fixed plan.
+The results are weaker evidence than those of the bases.
+
+\paragraph{The rank estimate.}
+The estimate has no fitted constant, and its form is fixed before any comparison with measured sizes.
+The twelve mesh fields of the study set its grid and its early stop (\cref{sup:spectrum-study}), and the thirteen fields of the study are its design fields.
+None of its test fields is new.
+With respect to the estimate, the nineteen further characters are used in the comparison with recorded sizes; the sixteen ranges of the classic meshes, the five scenes, the four trajectories and the fifteen whole meshes are not touched by it in any form before the test.
+
+\paragraph{Cloth.}
+There is no test data for cloth.
+The six garments are design data in every comparison.
+
+\paragraph{What did not help.}
+The components of \cref{sup:negative} are measured on the fields named there and have no separate test.
+
+\section{What Did Not Help}
+\label{sup:negative}
+
+Each entry states what is tried, on what data, and what it gives.
+Sizes count the complete archive, as everywhere.
+
+\subsection{Refinements of single encoders}
+
+\paragraph{Byte-optimal breakpoints, shared breakpoints, lossy video.}
+The main paper reports three refinements: byte-optimal breakpoints (\code{dp-mixed}, \cref{sup:native}) on windows of cloth, shared breakpoints (\code{shared-temporal}) on four DeformingThings4D subjects that no other comparison uses, and lossy video in a sweep with 12-bit samples (\cref{sup:video}).
+None changes which family of encoders wins, and the lossy video configurations fail the bound.
+These three measurements have their own source snapshots and records in the repository's evidence folder, indexed by \code{docs/evidence.md}; they are not series of the study driver and are not run again for this report.
+
+\paragraph{A per-tile choice of the motion model.}
+\emph{Tried:} the per-tile mix of \cref{sup:native}, in which five native motion models compete tile by tile inside one archive.
+\emph{Data:} the twelve mesh fields of the study at the middle tolerance.
+\emph{Result:} the totals are $5.65$\,MB for cloth and $3.05$\,MB for DeformingThings4D, against $5.77$\,MB and $3.35$\,MB for the best single model (rigid groups and spatial basis), $3.35$\,MB and $2.36$\,MB for the published compositions, and $1{,}002$\,s and $447$\,s of encoding against $22$\,s and $17$\,s.
+The per-field numbers are in \code{paper/data/tile\_mix.csv}.
+
+\subsection{Variants of the bases and of the sparse rows}
+
+\paragraph{A rig in the tiles of a point field.}
+\emph{Tried:} the rig with the linear base under MDZ, beside the linear base alone, with the rows in the given and in Morton order.
+\emph{Data:} six tiles of the tennis scene at four tolerances (\cref{tab:pointdev}), and all tiles of the five test scenes at the middle tolerance, each selected from two candidates only, the linear base and the rig with the linear base, both in Morton order.
+\emph{Result:} on the tennis tiles the rig with the linear base is larger than the linear base alone in all $47$ comparisons, and takes several times as long; a forty-eighth rig run reaches the $88$\,s limit while it shares a core and has no size.
+On the test scenes the linear base wins all $115$ tiles.
+
+\paragraph{A rig without the linear base, under MDZ.}
+\emph{Tried:} a rig alone under MDZ.
+\emph{Data:} the characters of \cref{tab:rig}, in a comparison that is not part of the recorded sweep.
+\emph{Result:} larger than the linear base alone; the gain of the rig comes from the two in sequence (\cref{sup:rig-study}).
+
+\paragraph{Further fixed ranks and two further predictions.}
+\emph{Tried:} ranks of the linear base other than 16, 32 and 64 under sparse corrections ($8$, $24$, $48$, $96$, $128$); predicting the bones and weights of a rig from neighbours; predicting a row from the previous row in Morton order.
+\emph{Data:} the design fields of sparse corrections (\cref{sup:sparse-study}).
+\emph{Result:} the other ranks are within $3\%$ of the three; each of the two predictions gains nothing.
+None is built.
+The rank is instead computed (\cref{sup:spectrum}), which reaches ranks far above this grid.
+
+\paragraph{A long tile profile.}
+\emph{Tried:} a tile profile for meshes with twelve rows that fits four rigs per tile.
+\emph{Data:} the five classic meshes and the ten captured sequences, sent whole.
+\emph{Result:} on the machine's slower cores it runs out of the $120$\,s a tile is allowed on $13$ of $15$ whole meshes.
+Those cells stay failed.
+The tile profile \code{with-sparse-rig} has nine rows at fixed ranks, and its two rig rows share one fit.
+
+\paragraph{A base of rank up to 64 on a fluid.}
+\emph{Tried:} the linear base at rank 64 under MDZ, and at rank 16, 32 and 64 under sparse corrections.
+\emph{Data:} the four fluid trajectories.
+\emph{Result:} under MDZ every tile but one goes to the polynomial row at the three tighter tolerances (\cref{tab:further-gaussians}).
+Under sparse corrections at fixed ranks the polynomial row wins $125$ of the $150$ tiles there (\cref{tab:sparse-fields}).
+The computed rank changes this (\cref{sup:spectrum-study}).
+
+\subsection{Learned components}
+\label{sup:learned}
+
+Two learned components are measured on the twelve mesh fields of the study at the middle tolerance.
+The reference, and the coder of every residual, is the selector with the four published compositions; ``the selector'' in this subsection means that list.
+Every reconstruction is decoded and audited, and all bytes, including weights, are counted.
+Networks are trained on a GPU outside the bounded environment; they are not candidates of the system.
+
+\paragraph{Two layers without a network.}
+\emph{Tried:} each field coded in two layers with the selector alone, a loose archive and then its residual to the middle tolerance.
+\emph{Result:} the two layers together are $1.21\times$ to $1.64\times$ the size of the direct archive, and the residual layer by itself is about as large as the direct archive.
+A learned model of that residual would have to predict most of it to break even.
+
+\paragraph{Network bases.}
+\emph{Tried:} a coordinate network \cite{sitzmann2020siren} that maps a vertex's rest position and the time, lifted by six octaves of Fourier features \cite{tancik2020fourier}, through four layers of width 128 to a displacement; and a second network that maps time to 32 or 64 shared curves, with free per-vertex coefficients.
+Weights are stored as 16-bit integers, the base is rebuilt from exactly those integers, and the selector codes the residual.
+\emph{Result:} the totals are $2.00\times$ (coordinate), $2.03\times$ and $2.08\times$ (32 and 64 curves) the selector's size on cloth, and $1.35\times$, $1.20\times$ and $1.29\times$ on DeformingThings4D, after about 20 seconds of training per field.
+A linear base with the same number of curves is smaller than its network counterpart on every dataset; it is the linear base of \cref{sup:basis}.
+
+\paragraph{Enhancer.}
+\emph{Tried:} following the recipe of NeurLZ \cite{jia2025neurlz}, a small network trained during compression to predict the error of a conventional archive from its decoded output, with its weights in the archive.
+No author implementation was available to us, so ours is a reimplementation from the paper's text: a U-shaped convolutional network \cite{ronneberger2015unet} with four levels and 8 channels over the vertex--time array in Morton order, about $8{,}300$ weights charged as 32-bit floats ($33$\,kB), $4{,}000$ training steps per field; a position whose enhanced error exceeds the tolerance reverts to the base and its index is charged at $\log_2(MT)$ bits.
+Bases are selector archives at $\epsilon/D_0$ of $0.002$, $0.01$ and $0.05$, and the comparison is at equal RMS error against the selector's own curve for the same field, interpolated between measured tolerances.
+\emph{Result:} the enhanced archives are $1.10\times$, $1.15\times$ and $1.23\times$ the selector's size on cloth and $1.12\times$, $1.15\times$ and $1.20\times$ on DeformingThings4D; the best single field is $1.05\times$.
+Not counting the weights, the ratios are $1.00$, $0.98$, $0.95$ and $1.00$, $0.98$, $0.96$.
+At the middle tolerance itself the enhancer reduces the RMS error by at most $0.11\%$.
+These measurements use one architecture and one training schedule; they show that this recipe does not help on fields of this size, not that no learned component could.
+
+\section{Reproducibility and Limits of the Timings}
 \label{sup:repro}
 
+\paragraph{Reproducing the study.}
 The complete study is one command and takes under two hours, running its cases one at a time.
-Because every encoder is deterministic and every case runs under the same limits, a rerun must reproduce the published sizes and errors exactly, and it does: three complete reruns on different revisions of the implementation each passed all 1{,}021 cases and matched all 201 aggregated points in archive size and in measured RMS and maximum error.
-Those reruns were of the study with its first selectors; the later repetitions above each ran once.
+Because every encoder is deterministic and every case runs under the same limits, repeating the study must reproduce the published sizes and errors exactly, and it does: three complete runs on different revisions of the implementation each pass all 1{,}021 cases and match all 201 aggregated points in archive size and in measured RMS and maximum error.
+Those three runs are of the baseline series; each other series of \cref{sup:results} ran once.
 The test suite has 105 modules, each run in its own process under a memory and CPU cap.
 We use the pair as the acceptance test for any change that is meant to leave results alone.
+
+\paragraph{Timing of the study.}
+The point file of the baseline series records encoding time for only two series, so the times in the main paper and its rate--time figure come from one complete run of that series, whose point file is kept as \code{paper/data/timing\_points.csv}.
+That run reproduces all 201 archive sizes exactly, and \code{make\_assets.py} checks this before plotting.
+It uses one core of an Intel Core i9-14900K with Turbo Boost disabled, one case at a time.
+Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
+Decoding time is one cold source-free decode in a separate process.
+Each time is a single measurement without warm-up, so the first case of the study also pays for just-in-time compilation by Numba \cite{lam2015numba}: this is the selector's GrowFields point at $35$\,s, where its neighbours take about $13$\,s.
+
+\paragraph{Timing outside the study.}
+The comparisons of \cref{sup:growth,sup:further} that are not series of the study driver are not timed under these controls.
+Most of them run several processes at once, one per core, on efficiency or performance cores of the same processor.
+Their times are comparable within one comparison and not with the study.
+Time depends on what else the machine does: with $21$ selections running at once the slower cores take $25$ to $35$\,s longer per tile than the same code takes alone.
+The tiled comparisons with sparse corrections therefore run eight selections at a time on those cores and the cells at the tightest tolerance on the faster cores, with no limit changed.
+That cells at tight tolerances pass is a statement about that load.
+
+\paragraph{Selections that exceeded a limit under load.}
+In the design comparison of the rig (\cref{sup:rig-study}), one run starts twenty processes at once, and $54$ selections exceed the $88$\,s wall limit.
+Their sizes in \code{rig\_sweep.csv} come from a repetition from the same source snapshot with one process per pinned core, and the file marks them.
+One of them, a cloth field with 128 bones at the middle tolerance, exceeds the limit again and has no size; no table uses it.
+This repetition concerns design data only.
+On test data a failed cell stays failed (\cref{sup:protocol}).
+No cell fails in the reported comparisons; the cells of the two stopped runs of \cref{sup:sparse-study} are kept as recorded.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

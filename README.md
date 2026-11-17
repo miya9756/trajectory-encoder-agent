@@ -4,7 +4,7 @@
 
 The default candidates are deterministic CPU code in this repository and need no installed program, no hosted model and no API key. Published encoders (MDZ, HRTC, SPERR, PFPL, Mix-Piece) and a PLAS + HEVC video route stay available as optional candidates with their own pinned binaries.
 
-**[The paper (PDF)](paper/trajectory-encoder-agent.pdf)** is the one document for readers: method, formats, every measurement and how each part was found and tested, main text and supplement in one file. · [Architecture map](ARCHITECTURE.md) · [Evidence index](docs/evidence.md)
+**[The paper (PDF)](paper/trajectory-encoder-agent.pdf)** is the technical report: the method as shipped, its formats and every measurement, main text and supplement in one file. **[ROADMAP.md](ROADMAP.md)** records how it got there: the order of the experiments, what was dropped, and the decisions that steered the work. · [Architecture map](ARCHITECTURE.md) · [Evidence index](docs/evidence.md)
 
 ## Quick start
 
@@ -62,7 +62,7 @@ Inputs are C-order `.npy` arrays. `--times` and `--valid` are optional; births, 
 | --- | --- | --- | --- |
 | `trajectory` | a streamed point field | no other flag applies | `balanced`: native encoders, chosen on a pilot |
 | `observed-field` | points with identities, labels, births or retirement | `--track-ids`, `--organ-labels`, `--decoder`, `--candidate`, `--objective` or `--plas-python` is given | `sparse`: four rows, no installed program |
-| `mesh` | a fully visible fixed-topology mesh | `--triangles` is given | `sparse`: four staged pipelines, no installed program |
+| `mesh` | a fully visible fixed-topology mesh | `--triangles` is given | `sparse`: two staged pipelines, no installed program |
 | `mesh-sequence` | a long mesh sequence in indexed temporal blocks | `--block-frames` or `--codec` is given | one named codec per run |
 
 To see what can run on your data before loading anything numerical:
@@ -115,7 +115,7 @@ trajectory compress mesh-example/X.npy \
   --epsilon 0.002 -o mesh-example.trc --output-dir mesh-example.run
 ```
 
-The default measures the four `sparse` pipelines: a linear base at the rank its spectrum asks for, a fitted rig of 64 bones, and rigs of 32 and 64 bones under a linear base of rank 64, each closed by sparse corrections. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--pipelines fast` measures only the linear base with sparse corrections, in about a fifth of the time ([what that costs](#the-fast-profile)). `--profile balanced` measures the older native mesh codecs instead and accepts float64.
+The default measures the two `sparse` pipelines: a linear base at the rank its spectrum asks for, and a fitted rig of 32 bones under a linear base of rank 64, each closed by sparse corrections. `--pipelines sparse-thorough` adds a rig of 64 bones, alone and under the linear base, for about 1.8 times the time. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--pipelines fast` measures only the linear base with sparse corrections, in under half of the time ([what that costs](#the-fast-profile)). `--profile balanced` measures the older native mesh codecs instead and accepts float64.
 
 From Python, and for a mesh above 8,192 vertices (its vertices are tiled, its triangle list is stored once):
 
@@ -199,62 +199,75 @@ All numbers are complete archives that passed the audit on every observation. Ra
 
 **The study: thirteen fields the system was developed on.**
 
-| Dataset | Default selector, MB | bits | Earlier selector, MB | Best published encoder alone, MB | Encode, s | Decode, s |
+| Dataset | Default selector, MB | bits | MDZ compositions with both bases, MB | Best published encoder alone, MB | Encode, s | Decode, s |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GrowFields (1 point field with births) | **0.038** | **1.29** | 0.080 | 0.141 (HRTC) | 3.8 | 0.08 |
-| Cloth (6 meshes) | **2.239** | **3.40** | 3.285 | 4.403 (MDZ) | 253 | 2.23 |
-| DeformingThings4D (6 meshes) | **0.591** | **1.87** | 0.918 | 2.539 (MDZ) | 111 | 1.00 |
+| GrowFields (1 point field with births) | **0.038** | **1.29** | 0.080 | 0.141 (HRTC) | 3.3 | 0.08 |
+| Cloth (6 meshes) | **2.239** | **3.40** | 3.285 | 4.403 (MDZ) | 90 | 0.93 |
+| DeformingThings4D (6 meshes) | **0.593** | **1.87** | 0.918 | 2.539 (MDZ) | 36 | 0.77 |
 
-`Default selector` is what `trajectory compress` runs when no profile is named. `Earlier selector` is the list before the sparse coder: the same bases followed by MDZ, plus HRTC for points. Encode time covers every candidate, a fresh decode and the audit, summed over the fields of a dataset on one CPU core.
+`Default selector` is what `trajectory compress` runs when no profile is named. The comparison list is the strongest one built on a published encoder: the same bases followed by MDZ, plus HRTC for points; it takes 12.9, 103 and 66 s to encode. Encode time covers every candidate, a fresh decode and the audit, summed over the fields of a dataset on one CPU core.
 
 ![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 
-**Data the additions were not developed on.**
+**Other data.**
 
-| Source | First selectors | Bases under MDZ | Sparse, ranks 16/32/64 | Default now |
+| Source | Published candidates only | With both bases under MDZ | Sparse, ranks 16/32/64 | Default |
 | --- | ---: | ---: | ---: | ---: |
-| 16 new animated characters (DeformingThings4D) | 8.49 | 3.43 | 2.27 | 2.23 |
+| 16 new animated characters (DeformingThings4D) | 8.49 | 3.43 | 2.27 | 2.24 |
 | 5 captured Gaussian scenes (Dynamic 3D Gaussians, 393,883 foreground centres) | 4.69 | 3.64 | 2.31 | 2.29 |
 | 5 classic mesh animations (Sumner and Popović), cut into vertex ranges | 8.81 | 5.40 | 3.60 | 3.57 |
-| the same five meshes sent whole through the tiled selector | – | – | 2.81 | 2.77 |
+| the same five meshes sent whole through the tiled selector | – | – | 2.81 | 2.78 |
 | 4 fluid trajectories (Water-3D) | 7.27 | 7.27 | 7.26 | 5.17 |
 
-The first two columns were run once on data that was new at the time, under plans written beforehand. The last two were run under the same rule, but after those sources had been used to test the earlier lists, so they are weaker evidence; the paper says which fields the sparse coder and the rank estimate were designed on. At this tolerance the computed rank matters most for the fluids; at the tightest one (`0.0001 ×` diagonal) it takes the new characters from 4.39 bits to 3.64 and the fluids from 13.4 to 10.9.
+The first two columns were run once on data that was new to those lists, under plans fixed beforehand. The last two were run under the same rule on fields that had been used before, so they are weaker evidence; the paper's supplement lists, for every component, the fields it was designed on and those it was tested on. At this tolerance the computed rank matters most for the fluids; at the tightest one (`0.0001 ×` diagonal) it takes the new characters from 4.39 bits to 3.64 and the fluids from 13.4 to 10.9.
 
 <a id="the-fast-profile"></a>
-**The `fast` profile: one path, no choice.** `fast` holds the single row `basis+sparse` in both the observed-field and the staged-mesh scope: the linear base at its computed rank, with sparse corrections. It wins 148 of the 169 selections of the study on its own. Size is relative to the default selection of the same input, as a total over the fields of a source.
+**The `fast` profile: one path, no choice.** `fast` holds the single row `basis+sparse` in both the observed-field and the staged-mesh scope: the linear base at its computed rank, with sparse corrections. It wins 154 of the 169 selections of the study on its own. Size is relative to the default selection of the same input, as a total over the fields of a source.
 
 | Source | Size at strict tolerances | Worst single field or tile | Encode time, middle tolerance |
 | --- | ---: | ---: | ---: |
-| Cloth (6 meshes, the study) | 1.000 | 1.00 | 57 s against 253 s |
-| DeformingThings4D (6 meshes, the study) | 1.03 to 1.05 | 1.18 | 20 s against 111 s |
-| 19 further characters | 1.02 to 1.08 | 1.30 | not timed alone |
-| 16 ranges of the classic meshes | 1.00 to 1.01 | 1.07 | not timed alone |
+| Cloth (6 meshes, the study) | 1.000 | 1.00 | 40 s against 90 s |
+| DeformingThings4D (6 meshes, the study) | 1.03 to 1.05 | 1.17 | 16 s against 36 s |
+| 17 test sequences of characters | 1.01 to 1.06 | 1.35 | 0.36 of the default's time |
+| 19 further characters | 1.01 to 1.07 | 1.27 | not timed alone |
+| 16 ranges of the classic meshes | 1.00 to 1.01 | 1.08 | not timed alone |
 | GrowFields (1 field) | 1.00 to 1.01 | 1.01 | not timed alone |
 | 5 Gaussian scenes, tiled | 1.01 to 1.02 | 1.07 | not timed alone |
 | 4 fluid trajectories, tiled | 1.000 | 1.01 | not timed alone |
 
-The two study rows were measured as their own series; the others are read from the sizes the default selection recorded for this row on every input, so no new data was touched. Use `fast` when encoding time matters and a few percent do not; it is the wrong choice for a character whose motion a rig describes much better than a linear base (the 1.30). What the full list adds over it is the rig for skinned characters and the Morton order for point fields.
+The two study rows were measured as their own series and the test sequences in one job per sequence; the others are read from the sizes the default selection recorded for this row on every input. Use `fast` when encoding time matters and a few percent do not; it is the wrong choice for a character whose motion a rig describes much better than a linear base (the 1.35). What the full list adds over it is the rig for skinned characters and the Morton order for point fields.
+
+<a id="the-mesh-profiles"></a>
+**The mesh default: two paths, a rig fitted quickly.** A mesh selection measures `basis+sparse` and `rig32+basis64+sparse`, and the bones of the rig are fitted on every fourth vertex (where at least 512 remain) before every vertex takes its bones and weights. On 17 DeformingThings4D sequences that no encoder had read before this list was fixed (136 selections, eight tolerances):
+
+| Profile | Size against the default | Largest excess on one selection | Time against the default |
+| --- | ---: | ---: | ---: |
+| `fast` (one path) | +3.3% | +34.9% | 0.36 |
+| `sparse` (default, two paths) | 0 | 0 | 1.00 |
+| `sparse-thorough` (four paths) | 0.0% | 0.0% | 1.79 |
+| four paths with rigs fitted on all vertices (the earlier default) | −0.5% | +8.3% | 3.16 |
+
+The earlier default is half a percent smaller at three times the time; on 10 of the 136 selections the quick fit is the smaller one. `sparse-thorough` writes the same archives as the default on these sequences and is 0.1% smaller on the fields the list was chosen on. Choosing the path from an estimate instead of encoding it was measured and dropped: the estimate needs the fitted rig, which is most of the cost ([ROADMAP.md](ROADMAP.md)).
 
 ## Conclusions
 
-- **One path wins most selections, once its rank is computed.** With published encoders and compositions of them on the list, eight different candidates won across the 169 selections of the study, none in a majority, and the choice was worth a factor of up to 2.9 between datasets. With sparse corrections and the linear base at three fixed ranks, seven won. With the rank computed from the spectrum, the linear base with sparse corrections wins 148 of 169: every garment at every tolerance. What the loop still decides is a rig for skinned characters (18 selections) and the order of a point field (3).
+- **One path wins most selections, once its rank is computed.** With published encoders and compositions of them on the list, eight different candidates won across the 169 selections of the study, none in a majority, and the choice was worth a factor of up to 2.9 between datasets. With sparse corrections and the linear base at three fixed ranks, seven won. With the rank computed from the spectrum, the linear base with sparse corrections wins 154 of 169: every garment at every tolerance. What the loop still decides is a rig for skinned characters (12 selections) and the order of a point field (3).
 - **A choice on the list can turn out to be a parameter.** The three rows at rank 16, 32 and 64 were three samples of a quantity that runs from 1 to 384 on this data. Computing it made the list shorter and faster and the archives smaller: cloth went from 4.11 bits to 3.40, and fluid particles, which we had recorded as out of reach of any base, from 7.26 to 5.17.
 - **What is on the list matters more than refining one member.** Optimal breakpoints, shared breakpoints, lossy video, a per-tile choice of motion model and two learned components each moved a result by a few percent or made it worse. Three added stage values (the linear base, the fitted rig, sparse corrections) each cut archives by a sixth to a half where they fit.
 - **A hard bound rewards storing nothing.** Under a bound on the worst point, a sample the base already places within `epsilon` needs no bits. On animated characters at the middle tolerance that is 99% of the samples, and on cloth 87%.
-- **The default no longer needs anyone else's binary.** The self-contained lists produce 47%, 68% and 64% of the earlier selector's bytes on the three datasets, are smaller than it in every one of the 169 cases, and decode on any machine to the same bits.
-- **Where it does not help is recorded.** At the tightest tolerance (`0.0001 ×` diagonal) on Gaussian scenes most samples need a correction, and the earlier `with-sparse` list, which kept the MDZ rows beside sparse rows of fixed rank, was 1.8% smaller than the default is now. The rank estimate is an estimate: 5 of the 169 study selections and 14 of 280 selections on further meshes are larger than with three fixed ranks, by 0.6% and 2.0% at most. Fluids remain the most expensive data here at every strict tolerance. Lossy video fails the bound on the worst point by an order of magnitude.
-- **Selection costs time.** The default selectors took 1.8 times as long as the earlier ones on the study (about 42 s for a garment of 3,600 vertices and 240 frames, on one core), and a high rank costs decoding time (0.37 s for that garment where rank 64 took 0.26). This is an encode-once tool. Since those runs the base's product and the rank estimate were made faster without changing a byte of any archive: on 48 check encodes of the study's fields, encoding takes 24% less time and decoding 54% less (that garment through `basis+sparse` alone: 7.6 to 5.5 s and 0.38 to 0.14 s). The tables keep the study's timings, which have not been measured again.
+- **The default no longer needs anyone else's binary.** The self-contained lists produce 47%, 68% and 65% of the bytes of the MDZ compositions on the three datasets, are smaller than them in every one of the 169 cases, and decode on any machine to the same bits.
+- **Where it does not help is recorded.** At the tightest tolerance (`0.0001 ×` diagonal) on Gaussian scenes most samples need a correction, and a `with-sparse` list that kept the MDZ rows beside sparse rows of fixed rank was 1.8% smaller than the default. The rank estimate is an estimate: 5 of the 169 study selections and 14 of 280 selections on further meshes are larger than with three fixed ranks, by 0.6% and 2.0% at most. Fluids remain the most expensive data here at every strict tolerance. Lossy video fails the bound on the worst point by an order of magnitude.
+- **Selection is affordable.** The default selectors take 1,372 core-seconds for the 169 selections of the study, where the MDZ compositions take 2,247 and four paths with fully fitted rigs took 4,152: about 15 s for a garment of 3,600 vertices and 240 frames and 6 s for a character, on one core. A garment decodes in 0.15 s. The rig is what costs time, and fitting its bones on a quarter of the vertices keeps all but half a percent of what it wins. This is still an encode-once tool.
 
 ## What is next
 
 1. **The rest of a dynamic Gaussian scene.** Positions with births and retirement are one attribute. Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality come next; this is the route by which the tool becomes a module of a dynamic Gaussian system.
-2. **The other choices that may be parameters.** The rank of the base above a rig is still fixed at 64, the bone count is still two rows, and whether a rig lies under the base is still decided by encoding both. Each is a candidate for the treatment the rank got: an estimate from the fit, checked against measured archives before it replaces rows.
+2. **The other choices that may be parameters.** The rank of the base above a rig is still fixed at 64 and the bone count at 32. Whether a rig lies under the base is decided by encoding both: an estimate can make that choice (within 0.25% of the best of four paths), but only from the fitted rig, so it saves nothing. A statistic that says "no rig here" before any fit would halve the time on cloth.
 3. **Contract questions that are worth bytes.** If the consumer does not need the triangle list in its original order, 16 to 22 bits per triangle become about 2 to 4. If the rows of a Gaussian field may be reordered, the stored row placement (7 to 8% of a tile) disappears. Both are decisions for the caller, not the codec.
-4. **Selection time.** The sparse rows are Python and NumPy; the rig fits and the search over coefficient steps dominate, and a tile is allowed 120 s of which the slowest measured tile used 52. The profile `fast` answers this for a caller who accepts one path. For the full list, what remains is a compiled inner loop and one decomposition shared between the rows that differ only in order.
+4. **Selection time.** The sparse rows are Python and NumPy; the rig fit and the level-19 entropy coding of every coefficient step dominate, and a tile is allowed 120 s of which the slowest measured tile used 52. The profile `fast` answers this for a caller who accepts one path. What remains is a compiled inner loop, one decomposition shared between the rows that differ only in order, and a path that stops as soon as it cannot win.
 5. **Models shared across tiles.** A large field stores one base per tile. A rig or a basis shared by the whole field is the obvious next stage value.
 6. **Fluids.** A base of rank 128 to 256 on a tile of 600 particles is a transform, not a model of the motion. A candidate built on neighbourhood prediction is still the missing row.
-7. **Stronger evidence.** A test of the sparse coder and of the rank estimate on data that is new when it runs, held-out cloth, and a comparison with published animated-mesh rates in the error measure of that literature.
+7. **Stronger evidence.** The default list is tested on sequences nothing had read, but they are new motions of known characters. Still missing: a test of the sparse coder and of the rank estimate on data that is new when it runs, held-out cloth, new characters, and a comparison with published animated-mesh rates in the error measure of that literature.
 8. **A supplied rig.** When the data comes with a skeleton, use it instead of fitting one.
 
 <a id="reproducing-the-study"></a>
@@ -287,5 +300,6 @@ python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
 ## More
 
 - [AGENTS.md](AGENTS.md): rules for changing the code, and the test commands.
+- [ROADMAP.md](ROADMAP.md): the development record and the open directions.
 - [Selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md): for an external coding agent driving a selection.
 - [Source provenance](SOURCE_PROVENANCE.json): extraction history and attribution. The published encoders keep their references; see the paper's bibliography.

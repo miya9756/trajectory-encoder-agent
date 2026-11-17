@@ -1,0 +1,30 @@
+{
+ "schema": 1,
+ "status": "written before any job of this pilot started",
+ "code_commit": "45e0b5482b005a83b30d45bfcd68533f9cedd4ea",
+ "scripts": {
+  "rig_pilot.py": "90d359dc71309e4e6fbaa4372c2332ce69d9a11faa8f660f6628475991515689"
+ },
+ "job_list": {
+  "jobs.txt": "b5e6d3b9c569e0f871c37566e3cea480a65e51a125152ff313b1db0be4134ebf"
+ },
+ "question": "The staged mesh selector encodes four rows (basis+sparse, rig32+basis64+sparse, rig64+sparse, rig64+basis64+sparse) and keeps the smallest. The three rig rows take 85% of the study's mesh selection time and a rig fit is 70 to 80% of a rig row. Can the row be picked from estimates before anything is encoded, and can those estimates come from a rig fitted to a fraction of the vertices?",
+ "fields": "47 mesh fields, 436 cells: the twelve study meshes at the study's thirteen ratios, the nineteen held-out DeformingThings4D characters and the sixteen Sumner vertex ranges at the eight ratios of the held-out runs. The recorded sizes and times of all four rows on every cell are those of the fourth round (spectrum/study-selector, spectrum/held, spectrum/classic; commit 1fab40f). The pilot writes no archive.",
+ "estimate": {
+  "basis+sparse": "the shipped rank estimate: smallest total over coefficient steps and ranks of curve bits + coefficient bits + correction bits, among models within the 2 MiB cap",
+  "rig32+basis64+sparse and rig64+basis64+sparse": "entropy count of the rig's stored integers (rotation and translation second differences per component, bone centres; bone slots, weights, rest-pose differences per column) + the shipped estimate's terms at rank 64 (the largest grid rank at most 64 if the field is smaller), smallest over coefficient steps, on what the serialized and decoded rig leaves, cast to float32 as the layered base does",
+  "rig64+sparse": "the same entropy count of the rig + correction bits (choice of samples and lattice values) on what the decoded rig leaves",
+  "subsets": "variant 'all' uses every vertex; 'quarter' and 'eighth' use every 4th and every 8th vertex in the given order, the stride lowered so that at least 512 stay. Bits are split into those shared by all vertices (curves; bone motions and centres) and those that grow with the vertices (coefficients, corrections; bone slots, weights, rest pose); a subset's estimate is shared + (vertices / kept vertices) * growing. On a subset all four rows are estimated from the subset.",
+  "constants": "none fitted: the rule compares the four estimates as they are"
+ },
+ "primary_rule": "for each variant, pick the row with the smallest estimate (ties keep the earlier row in the order above) and count the recorded bytes of that row",
+ "reported": [
+  "per source and overall: recorded bytes of the picked row against the recorded smallest row (total and worst cell), the number of cells where the pick is the smallest row, and the same for always picking basis+sparse (the profile fast)",
+  "projected selection time: the variant's measured decision time (fits, serialization, estimates) + the recorded time of the picked row, against the recorded time of all four rows and of basis+sparse alone; recorded times are from before commit 45e0b54",
+  "secondary, declared now: (a) encode the two rows with the smallest estimates and keep the smaller; (b) the rig's actual model bytes in place of its entropy count, variant 'all' only; (c) the rank the estimate would choose above each rig, recorded and not used; (d) a sweep of a factor on the rig estimates, reported as a fitted constant if it is ever proposed"
+ ],
+ "looked_at_before": "the recorded winners and sizes of the four rows on these 436 cells (rig rows win 105, never on cloth; basis+sparse alone is 2.8% larger in total on the study's characters, 4.0% on the sixteen new characters, 9.2% on the three known rigs, 0.5% on the Sumner ranges, 30% on the worst cell); profiles of one rig row on a study character and on a garment; a smoke run of this script on elephantLN0_act1 at two ratios, of which only run times and that the numbers are finite were read",
+ "prior_use": "Every field has been used in earlier rounds; none is new. All 47 are development fields of whatever rule comes out of this pilot, which is therefore not a test.",
+ "cores": "performance cores 0,2,4,6,14, one job per core (newdata-nov15/scripts/pool.py); decision times are for projection only",
+ "rule": "every cell reported; a failed job is a failed field and is not rerun with a larger budget"
+}
