@@ -324,44 +324,6 @@ class RegistryArchives(unittest.TestCase):
                 registry.close()
 
 
-class PlatformLimits(unittest.TestCase):
-    """A platform that refuses the address-space limit (macOS)."""
-
-    def refuse(self):
-        import resource
-
-        def setrlimit(kind, limits):
-            if kind == resource.RLIMIT_AS:
-                raise ValueError('current limit exceeds maximum limit')
-
-        return mock.patch.object(resource, 'setrlimit', side_effect=setrlimit)
-
-    def test_a_measurement_stops_and_the_player_runs_and_says_so(self):
-        from trajectory_codec.cli import set_limits
-
-        affinity = mock.patch('os.sched_setaffinity', create=True)
-        with self.refuse(), affinity, mock.patch.dict('os.environ'):
-            with self.assertRaisesRegex(OSError, 'need Linux'):
-                set_limits(1, 2048, 60)
-            self.assertFalse(set_limits(1, 2048, 60, require_memory_limit=False))
-        with mock.patch('resource.setrlimit'), affinity, mock.patch.dict('os.environ'):
-            self.assertTrue(set_limits(1, 2048, 60))
-        X = np.cumsum(np.full((6, 5, 3), 0.01, np.float32), axis=1)
-        times = np.arange(5, dtype=np.float64)
-        with tempfile.TemporaryDirectory() as d:
-            archive(Path(d) / 'a.trc', X, times, np.ones((6, 5), bool))
-            errors = io.StringIO()
-            with self.refuse(), affinity, mock.patch.dict('os.environ'), mock.patch(
-                'sys.stderr', errors
-            ), mock.patch('sys.stdout', io.StringIO()):
-                code = player.main(
-                    ['export', str(Path(d) / 'a.trc'), '-o', str(Path(d) / 'a.tview')]
-                )
-            self.assertEqual(code, 0, errors.getvalue())
-            self.assertIn('does not enforce the address-space limit', errors.getvalue())
-            self.assertTrue((Path(d) / 'a.tview').is_file())
-
-
 class PlayerHTTP(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

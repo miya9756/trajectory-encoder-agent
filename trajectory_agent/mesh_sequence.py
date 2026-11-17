@@ -21,6 +21,7 @@ import stat
 import tempfile
 import time
 
+from trajectory_common import platform_limits
 from trajectory_common.archive_registry import decoder_route
 from trajectory_common.budget import work_bytes
 
@@ -540,8 +541,7 @@ def main(argv=None):
         def timeout(signum, frame):
             raise TimeoutError('Mesh sequence whole-action wall limit exhausted')
 
-        signal.signal(signal.SIGALRM, timeout)
-        signal.setitimer(signal.ITIMER_REAL, args.wall_seconds)
+        platform_limits.alarm(timeout, args.wall_seconds)
         limits = dict(
             max_work_bytes=args.work_mib << 20,
             max_total_bytes=args.archive_limit_mib << 20,
@@ -632,7 +632,7 @@ def main(argv=None):
                         interpolated=interpolated,
                         scope='Original-sample error bound; interpolated-time accuracy is uncertified',
                     )
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        platform_limits.alarm_off()
         print(json.dumps(result, sort_keys=True, allow_nan=False))
         return 0
     except (OSError, ValueError, MemoryError, RuntimeError, TimeoutError) as error:
@@ -642,7 +642,7 @@ def main(argv=None):
         print(json.dumps(failure), file=__import__('sys').stderr)
         return 1
     finally:
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        platform_limits.alarm_off()
 
 
 if __name__ == '__main__':

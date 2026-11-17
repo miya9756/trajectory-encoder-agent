@@ -8,7 +8,7 @@ The default candidates are deterministic CPU code in this repository and need no
 
 ## Quick start
 
-Python 3.10 or newer. Selection, encoding and decoding run under hard process limits and need Linux. The viewer also runs on macOS, where the system refuses an address-space limit; it says so and keeps its working-memory caps. From this checkout:
+Python 3.10 or newer, on Linux, macOS or Windows. The budget that decides a result (working-memory accounting and deadlines) is enforced in the code and is the same everywhere, so the same input gives the same archive. Linux adds hard process limits around it (address space, CPU time, file size, one CPU). macOS and Windows offer only some of them: there the program installs what exists, says once which are missing, and records it in the run's evidence. The measurements of the report are from Linux; the other two platforms are covered by tests that hide those limits, and Windows has not been run natively. The author encoders and the GPU sorter are Linux programs. From this checkout:
 
 ```bash
 python -m venv .venv

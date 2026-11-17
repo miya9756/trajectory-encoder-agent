@@ -18,6 +18,7 @@ from pathlib import Path
 import signal
 import sys
 import time
+from trajectory_common import platform_limits
 from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
 
@@ -622,8 +623,7 @@ def main(argv=None):
         def timeout(_signum, _frame):
             raise TimeoutError("Whole mesh action wall deadline exhausted")
 
-        signal.signal(signal.SIGALRM, timeout)
-        signal.setitimer(signal.ITIMER_REAL, args.wall_seconds)
+        platform_limits.alarm(timeout, args.wall_seconds)
         alarm_installed = True
         inputs = {
             "positions": args.input.resolve(strict=True),
@@ -705,11 +705,12 @@ def main(argv=None):
         _unchanged(identities)
         if _source_fingerprints() != plan["source_code_end_sha256"]:
             raise ValueError("Source code changed before mesh archive publication")
-        import resource
+        from trajectory_common import platform_limits as resource
 
         resources = dict(
             threads=1,
-            affinity=sorted(os.sched_getaffinity(0)),
+            affinity=resource.affinity(),
+            platform_limits=resource.report(),
             hard_address_space_bytes=resource.getrlimit(resource.RLIMIT_AS)[0],
             hard_cpu_seconds=resource.getrlimit(resource.RLIMIT_CPU)[0],
             whole_action_wall_seconds=args.wall_seconds,
@@ -760,7 +761,7 @@ def main(argv=None):
         return 0
     except (ValueError, TypeError, OSError, MemoryError, TimeoutError, ImportError) as error:
         if alarm_installed:
-            signal.setitimer(signal.ITIMER_REAL, 0)
+            platform_limits.alarm_off()
         if run_owned and run is not None and run.is_dir():
             try:
                 failure = dict(status="failed", error_type=type(error).__name__, error=str(error))
@@ -774,7 +775,7 @@ def main(argv=None):
         return 2
     finally:
         if alarm_installed:
-            signal.setitimer(signal.ITIMER_REAL, 0)
+            platform_limits.alarm_off()
 
 
 if __name__ == "__main__":

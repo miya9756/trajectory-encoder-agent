@@ -15,7 +15,7 @@ import json
 import math
 import os
 from pathlib import Path
-import resource
+from trajectory_common import platform_limits as resource
 import shutil
 import signal
 import stat
@@ -128,7 +128,7 @@ def _stamp(st):
 
 
 def _input(path, *, expected=None, read=False):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+    fd = os.open(path, os.O_RDONLY | resource.NOFOLLOW)
     with os.fdopen(fd, 'rb', buffering=0) as handle:
         before = os.fstat(handle.fileno())
         if not stat.S_ISREG(before.st_mode) or not 0 < before.st_size <= MAX_INPUT_BYTES:
@@ -154,8 +154,7 @@ def _input(path, *, expected=None, read=False):
 
 
 def _limits(request, *, worker):
-    allowed = os.sched_getaffinity(0)
-    os.sched_setaffinity(0, {min(allowed)})
+    resource.pin(1)
     for name in THREAD_ENVIRONMENT:
         os.environ[name] = '1'
     os.environ['PYTHONDONTWRITEBYTECODE'] = '1'
@@ -183,7 +182,8 @@ def _limits(request, *, worker):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     return dict(
         stage='before-numerical-imports',
-        affinity=sorted(os.sched_getaffinity(0)),
+        affinity=resource.affinity(),
+        platform_limits=resource.report(),
         address_space_bytes=list(resource.getrlimit(resource.RLIMIT_AS)),
         cpu_seconds=list(resource.getrlimit(resource.RLIMIT_CPU)),
         file_bytes=list(resource.getrlimit(resource.RLIMIT_FSIZE)),
@@ -284,7 +284,9 @@ def _worker(request_path):
         if blob.startswith(b'MSEQ0001'):
             raise ValueError('Indexed mesh sequences use trajectory decode INPUT -o NEW.npy')
         if blob.startswith(b'TVIEW001'):
-            raise ValueError('A .tview file is a display preview for trajectory player, not an archive')
+            raise ValueError(
+                'A .tview file is a display preview for trajectory player, not an archive'
+            )
         wall = request['deadline'] - time.monotonic()
         if wall <= 0:
             raise TimeoutError('Archive action exhausted its whole-action wall budget')
@@ -401,7 +403,8 @@ def run(args):
         action=args.command,
     )
     parent_limits = _limits(request, worker=False)
-    previous = {s: signal.signal(s, _signal) for s in (signal.SIGTERM, signal.SIGXCPU)}
+    resource.notice()
+    previous = {s: signal.signal(s, _signal) for s in resource.TERMINATION_SIGNALS}
     temporary = None
     process = None
     try:
@@ -464,7 +467,7 @@ def run(args):
                 except subprocess.TimeoutExpired:
                     pass
         try:
-            os.killpg(process.pid, signal.SIGKILL)
+            resource.kill_group(process)
         except ProcessLookupError:
             pass
         result_path = temporary / 'result.json'
@@ -518,7 +521,7 @@ def run(args):
     finally:
         if process is not None and process.poll() is None:
             try:
-                os.killpg(process.pid, signal.SIGKILL)
+                resource.kill_group(process)
             except ProcessLookupError:
                 pass
             process.wait()

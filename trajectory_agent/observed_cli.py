@@ -8,7 +8,7 @@ import json
 import math
 import os
 from pathlib import Path
-import resource
+from trajectory_common import platform_limits as resource
 import shutil
 import stat
 import sys
@@ -125,7 +125,7 @@ def _stamp(info):
 
 
 def _input(path, deadline, *, expected=None):
-    fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK)
+    fd = os.open(path, os.O_RDONLY | resource.NOFOLLOW | resource.NONBLOCK)
     with os.fdopen(fd, 'rb', buffering=0) as handle:
         before = os.fstat(handle.fileno())
         if not stat.S_ISREG(before.st_mode) or not 0 < before.st_size <= MAX_FILE_BYTES:
@@ -213,7 +213,8 @@ def _limits(request, *, worker):
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
     return dict(
         installed_before_numerical_imports=True,
-        affinity=sorted(os.sched_getaffinity(0)),
+        affinity=resource.affinity(),
+        platform_limits=resource.report(),
         address_space_bytes=list(resource.getrlimit(resource.RLIMIT_AS)),
         cpu_seconds=list(resource.getrlimit(resource.RLIMIT_CPU)),
         file_bytes=list(resource.getrlimit(resource.RLIMIT_FSIZE)),
@@ -380,6 +381,7 @@ def run(args):
         str(args.plas_python.absolute()) if args.plas_python is not None else None
     )
     parent_limits = _limits(request, worker=False)
+    resource.notice()
     target = _path(args.output_dir, new=True)
     inputs = {
         name: _input(_path(getattr(args, name)), request['deadline'])

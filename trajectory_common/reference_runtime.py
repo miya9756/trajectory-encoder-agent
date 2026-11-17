@@ -10,7 +10,7 @@ import hashlib
 import math
 import os
 from pathlib import Path
-import resource
+from trajectory_common import platform_limits as resource
 import subprocess
 import sys
 import tempfile

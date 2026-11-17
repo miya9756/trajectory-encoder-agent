@@ -16,7 +16,7 @@ from __future__ import annotations
 
 import os
 from pathlib import Path
-import resource
+from trajectory_common import platform_limits as resource
 
 from trajectory_common.archive_registry import MAX_DECODER_BINARY_BYTES
 from trajectory_common.budget import DEFAULT_WORK_BYTES

@@ -9,7 +9,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import resource
+from trajectory_common import platform_limits as resource
 import signal
 import subprocess
 import sys
@@ -79,7 +79,7 @@ def install_limits(worker=False, *, limits=None, parent_cpu_seconds=180):
         p['author_child_address_space_bytes'],
         gpu_helper_bytes=p.get('gpu_helper_hard_address_space_bytes'),
     )
-    os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    resource.pin(1)
     # A supervisor must retain enough hard-limit headroom for an explicitly
     # configured larger child. Its own soft cap remains small. Existing callers
     # keep the 2 GiB supervisor default; inherited hard caps are never raised.
@@ -165,7 +165,7 @@ def execute_worker(folder, *, root, worker_module, wall_seconds, scratch=None, m
         except subprocess.TimeoutExpired:
             timed_out = True
             try:
-                os.killpg(process.pid, signal.SIGKILL)
+                resource.kill_group(process)
             except ProcessLookupError:
                 pass
             process.wait()
@@ -176,7 +176,7 @@ def execute_worker(folder, *, root, worker_module, wall_seconds, scratch=None, m
         finally:
             if process is not None:
                 try:
-                    os.killpg(process.pid, signal.SIGKILL)
+                    resource.kill_group(process)
                 except ProcessLookupError:
                     pass
                 if process.poll() is None:

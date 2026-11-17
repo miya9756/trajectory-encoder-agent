@@ -835,15 +835,7 @@ def main(argv=None):
             )
         from trajectory_codec.cli import set_limits
 
-        # The player only displays. Where the platform refuses an address-space
-        # limit it runs under its working-memory caps and says so.
-        limited = set_limits(1, args.memory_mib, args.cpu_seconds, require_memory_limit=False)
-        if not limited:
-            print(
-                'trajectory-player: this platform does not enforce the address-space limit; '
-                'the working-memory caps still apply',
-                file=__import__('sys').stderr,
-            )
+        limited = set_limits(1, args.memory_mib, args.cpu_seconds)
         if args.command == 'export':
             index = open_archive(args.archive, max_work_bytes=args.work_mib << 20)
             data = make_preview(index, args.packet, max_tracks=args.max_tracks)

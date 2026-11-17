@@ -17,12 +17,12 @@ ARCHIVE_MAGIC = b'TRCSTREAM1\n'
 U64 = struct.Struct('<Q')
 
 
-def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600, *, require_memory_limit=True):
-    """Install the process limits; return whether the address-space limit is in force.
+def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600):
+    """Install the process limits; return whether the address-space cap is in force.
 
-    Some platforms (macOS) refuse an address-space limit. A measurement must
-    not run without it, so that is an error unless the caller, a tool that
-    only displays, passes ``require_memory_limit=False`` and reports it.
+    On Linux every limit is installed or the call fails. Elsewhere the limits
+    the platform offers are installed and the others are reported once
+    (``trajectory_common.platform_limits``).
     """
     if not 1 <= threads <= 8 or memory_mib < 256 or cpu_seconds < 1:
         raise ValueError('Require threads in [1,8], memory >=256 MiB, CPU seconds >=1')
@@ -35,27 +35,17 @@ def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600, *, require_memory_l
     ):
         os.environ[key] = '1'
     os.environ['NUMBA_NUM_THREADS'] = str(threads)
-    if hasattr(os, 'sched_getaffinity'):
-        cpus = sorted(os.sched_getaffinity(0))[:threads]
-        os.sched_setaffinity(0, cpus)
-    import resource
+    from trajectory_common import platform_limits as resource
 
+    resource.pin(threads)
     requested = int(memory_mib) * (1 << 20)
     _, hard = resource.getrlimit(resource.RLIMIT_AS)
     requested = min(requested, hard) if hard != resource.RLIM_INFINITY else requested
-    enforced = True
-    try:
-        resource.setrlimit(resource.RLIMIT_AS, (requested, requested))
-    except (ValueError, OSError) as error:
-        if require_memory_limit:
-            raise OSError(
-                'This platform cannot enforce the address-space limit (%s); '
-                'selection, encoding and decoding need Linux' % error
-            ) from error
-        enforced = False
+    enforced = resource.setrlimit(resource.RLIMIT_AS, (requested, requested))
     _, hard_cpu = resource.getrlimit(resource.RLIMIT_CPU)
     cpu = min(cpu_seconds, hard_cpu) if hard_cpu != resource.RLIM_INFINITY else cpu_seconds
     resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
+    resource.notice()
     return enforced
 
 
@@ -393,7 +383,7 @@ def main(argv=None):
         raise ValueError('batch-tracks must be in [1,4096]')
     set_limits(args.threads, args.memory_mib, args.cpu_seconds)
     answer = encode_file(args) if args.command == 'encode' else decode_file(args)
-    import resource
+    from trajectory_common import platform_limits as resource
 
     answer['peak_rss_mib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
     print(json.dumps(answer, sort_keys=True))

@@ -49,6 +49,7 @@ Scopes are distinct and so are their profiles: `trajectory` (native streaming po
 - Keep pairwise geometry inside small tiles.
 - Charge caches and search ledgers to the same workspace cap.
 - Preserve failures and interruptions; never silently enlarge budgets to rescue a candidate.
+- Every call that only some operating systems offer (resource limits, CPU affinity, alarm signals, process groups) goes through `trajectory_common/platform_limits.py`. On Linux a limit that cannot be installed is an error; elsewhere it is noted, reported once and written into the run's record. Do not call `resource`, `os.sched_setaffinity`, `signal.setitimer` or `os.killpg` directly in product code.
 - Ordinary encoders are deterministic CPU software. The explicit PLAS CUDA + HEVC branch runs pinned upstream sorting in a bounded GPU helper; keep its allocator cap, context exclusions and external environment explicit. Never silently substitute the CPU port or raise a memory limit. Decoding requires FFmpeg but no GPU.
 - An external coding agent can drive saved plans and evidence; no external LLM or API key is required inside the compression loop.
 

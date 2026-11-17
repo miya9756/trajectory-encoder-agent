@@ -7,6 +7,7 @@ The planner runs locally; no external model or service is required.
 from __future__ import annotations
 import argparse, hashlib, html, json, math, os, signal, sys, tempfile, time
 from pathlib import Path
+from trajectory_common import platform_limits
 
 
 def parser():
@@ -449,8 +450,7 @@ def main(argv=None):
         def timeout(signum, frame):
             raise TimeoutError('Whole-action wall deadline exhausted')
 
-        signal.signal(signal.SIGALRM, timeout)
-        signal.setitimer(signal.ITIMER_REAL, args.wall_seconds)
+        platform_limits.alarm(timeout, args.wall_seconds)
         args.input = args.input.resolve(strict=True)
         if args.times:
             args.times = args.times.resolve(strict=True)
@@ -489,7 +489,7 @@ def main(argv=None):
         run_owned = True
         h, v, times, ids, ranges, x, mask = _source(args)
         from .selection import profile_field, select_encoder
-        import resource
+        from trajectory_common import platform_limits as resource
 
         resources = dict(
             threads=args.threads,
@@ -497,7 +497,8 @@ def main(argv=None):
             packet_work_mib=args.work_mib,
             whole_action_cpu_seconds=resource.getrlimit(resource.RLIMIT_CPU)[0],
             whole_action_wall_seconds=args.wall_seconds,
-            affinity=sorted(os.sched_getaffinity(0)),
+            affinity=resource.affinity(),
+            platform_limits=resource.report(),
             requested_limits=dict(memory_mib=args.memory_mib, cpu_seconds=args.cpu_seconds),
         )
         common = dict(
@@ -563,13 +564,13 @@ def main(argv=None):
             _render(run, decision)
             if args.command == 'compress':
                 summary = _compress(args, run, decision, h, v, times, ids, started)
-                import resource
+                from trajectory_common import platform_limits as resource
 
                 summary['peak_rss_mib'] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1024
                 _json(run / 'summary.json', summary)
                 _render(run, decision, summary)
         _unchanged(ids)
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        platform_limits.alarm_off()
         print(
             json.dumps(
                 dict(
@@ -583,7 +584,7 @@ def main(argv=None):
         )
         return 0
     except (ValueError, TypeError, OSError, MemoryError, TimeoutError) as error:
-        signal.setitimer(signal.ITIMER_REAL, 0)
+        platform_limits.alarm_off()
         if run_owned and run.is_dir():
             try:
                 failure = dict(

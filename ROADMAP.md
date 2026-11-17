@@ -53,7 +53,9 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C19 | 17 Nov | `db4c653` | Rig-or-not from estimates; cheaply fitted rig; two mesh rows | Estimates dropped; on 17 unread sequences 0.5% larger, 3.2 times faster |
 | C20 | 17 Nov | `8cc5457` | Fifth repetition of the study; the paper becomes a report on the shipped method; this file | 169 selections in 1,372 core-seconds; history moved here |
 | C21 | 17 Nov | `e56403d` | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
-| C22 | 17 Nov | this commit | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
+| C22 | 17 Nov | `d0b3c20` | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
+| C23 | 17 Nov | `35e3843` | Seven archives of CC BY data under `archives/`, with Git LFS | Six cloth meshes and the GrowFields field at the tightest tolerance, 4.6 MB |
+| C24 | 17 Nov | this commit | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
 
 ## Selector lists over time
 
@@ -290,6 +292,15 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Removed: `trajectory_agent/web/growfields` and `web/mesh` with their JavaScript decoders, the browser bundle bridge `trajectory_agent/browser_codec.py` (format BTRJ), the scripts that baked and built the two pages, their tests and fixtures, and the bundled GrowFields trajectories. They remain in the git history up to `e56403d`.
 - Kept: the bake's record and provenance, now `docs/demos/growfields/report.json` and `provenance.json`; the browser validation records under `docs/`; `scripts/train_growfields_demo.py` and `scripts/verify_growfields_bake.py`, which prepare and check the GrowFields field of the study.
 - Consequence: archives are decoded by Python only. A page that decodes in the browser without a server no longer exists; `trajectory player export` still writes a preview that the player page opens offline. `AGENTS.md` no longer lists a browser interface and asks for one viewer and one decoder.
+
+### C23. Archives passed on with the repository (17 November; `dba125d`, `35e3843`)
+- The owner asked for the archives at the lowest error of the rate curves, through Git LFS. At the tightest tolerance the default's archives are 73 files and 119 MB over all sources; only the 13 of the study existed as files. Only cloth (ClothTransformer, CC BY 4.0) and the GrowFields field (CC BY 4.0 source data) may be passed on; the owner chose those.
+- Added: `archives/` with seven `.trc` files (4.6 MB), each decoded from its bytes and checked against its source first, a manifest with tolerance, measured error and hash, and the credits. The other sources are not included.
+
+### C24. Platforms (17 November)
+- On the owner's Mac every command stopped: macOS refuses an address-space limit. First the viewer alone was let through (`63628cb`); the owner then asked that the program run on macOS and Windows.
+- All calls that only some systems offer now go through `trajectory_common/platform_limits.py`. Linux is strict as before. Elsewhere the limits that exist are installed, the missing ones are named once on stderr and written into the run's record (`platform_limits`). Without alarm signals a deadline is delivered by a timer thread and takes effect between Python instructions.
+- Checked by hiding capabilities in fresh processes on Linux (`tests/test_platform_limits.py`): the quick start for points and for a mesh, decoding and the viewer's export run with the limits of macOS and of Windows hidden, and the archives are byte-identical to those written with all limits. The owner ran the viewer on a Mac. Windows has not been run natively; the author encoders and the GPU sorter remain Linux programs.
 
 ## Negative results in one list
 

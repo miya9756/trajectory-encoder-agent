@@ -21,10 +21,10 @@ trajectory player serve --archive-dir archives
 ```
 
 ```bash
-trajectory decode archives/cloth-garment-23.trc -o garment-23.npy
+trajectory decode archives/cloth-garment-23.trc --output-dir garment-23
 ```
 
-Decoding runs under hard process limits and needs Linux; the viewer also runs on macOS.
+The second command writes the positions, times and triangles as `.npy` files into a new folder.
 
 ## Getting the files
 
