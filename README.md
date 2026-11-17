@@ -153,7 +153,29 @@ from trajectory_agent.archive import decode_archive
 record = decode_archive(open('example.trc', 'rb').read())
 ```
 
-`trajectory player serve --archive-dir DIR` starts the local viewer. It opens every archive this system writes through the one decoder registry: a streamed point field packet by packet, and a mesh, a field with births or a tiled field as a whole (an archive that needs an author's program is reported, not decoded). A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. `trajectory player export field.trc -o preview.tview` writes the same bounded preview as a file the page opens without a server.
+### Viewing an archive
+
+The viewer is a web page served by the same program on your own machine. It listens on `127.0.0.1` only and sends nothing anywhere.
+
+```bash
+trajectory player serve --archive-dir .
+```
+
+The command prints the address, `http://127.0.0.1:8766` unless `--port` names another. Open it in a browser and choose an archive from the list, which holds every `.trc` file of the directory, or use *Open file* for one that lies elsewhere. Stop the server with Ctrl+C.
+
+The viewer opens every archive this system writes, through the one decoder registry: a streamed point field packet by packet, and a mesh, a field with births or a tiled field as a whole. An archive that needs an author's program is reported, not decoded. A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. One view shows at most 1,024 tracks and 262,144 positions, sampled evenly over the tracks, at the original sample times.
+
+To look at an archive without a server, export a preview and build it into one HTML file:
+
+```bash
+trajectory player export example.trc -o preview.tview
+```
+
+```bash
+python scripts/build_player.py --output player-site --demo preview.tview --standalone preview.html
+```
+
+`preview.html` holds the page and the preview and opens by double-click. The `.tview` file alone also opens in the served page through *Open file*. A preview is a display copy in float32, not an archive.
 
 ## How it works
 
