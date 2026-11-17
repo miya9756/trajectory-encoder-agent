@@ -293,6 +293,14 @@ class RegistryArchives(unittest.TestCase):
             (Path(d) / 'mesh.trc').write_bytes(mesh + b'x')
             with self.assertRaises(ValueError):
                 player.make_preview(index)
+            (Path(d) / 'pointer.trc').write_bytes(
+                b'version https://git-lfs.github.com/spec/v1\noid sha256:'
+                + b'0' * 64
+                + b'\nsize 5\n'
+            )
+            with self.assertRaisesRegex(ValueError, 'git lfs pull'):
+                player_fields.open_archive(Path(d) / 'pointer.trc')
+            (Path(d) / 'pointer.trc').unlink()
             index = player_fields.open_archive(Path(d) / 'points.trc')
             self.assertEqual(index.packets[0].codec, 'morton+basis+sparse')
             meta, arrays = preview(player.make_preview(index))

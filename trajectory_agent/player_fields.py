@@ -18,6 +18,8 @@ from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 # Edges of a mesh drawn in a preview, among the tracks the preview keeps.
 MAX_EDGES = 16384
+# What a checkout without Git LFS holds in place of an archive.
+LFS_POINTER = b'version https://git-lfs.github.com/spec/'
 
 
 def _label(meta, scope):
@@ -135,7 +137,10 @@ def open_archive(path, *, max_packets=None, **options):
     if path.is_symlink() or not path.is_file():
         raise ValueError('Archive must be a regular file, not a symlink')
     with path.open('rb') as handle:
-        native = handle.read(len(player.ARCHIVE_MAGIC)) == player.ARCHIVE_MAGIC
+        start = handle.read(max(len(player.ARCHIVE_MAGIC), len(LFS_POINTER)))
+    if start.startswith(LFS_POINTER):
+        raise ValueError('This file is a Git LFS pointer, not the archive; run git lfs pull')
+    native = start.startswith(player.ARCHIVE_MAGIC)
     if native:
         if max_packets is not None:
             options['max_packets'] = max_packets

@@ -1,6 +1,6 @@
 # Preserve archived evidence byte identities and encoded binary payloads.
 docs/** -text
 *.tview -text
-
 # Keep third-party license notices byte-for-byte, including upstream whitespace.
 benchmarks/reference_drivers/licenses/* -text -whitespace
+archives/*.trc filter=lfs diff=lfs merge=lfs -text
