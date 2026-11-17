@@ -42,18 +42,24 @@ class CatalogueTests(unittest.TestCase):
                 catalogue.profile(*bad)
         # The sparse profiles are their with-sparse parents without the rows
         # that need an installed program.
-        for scope, name in (
-            ('observed-field', 'sparse'),
-            ('observed-field', 'sparse-rig'),
-            ('mesh-staged', 'sparse'),
+        for scope, name, parent in (
+            ('observed-field', 'sparse', 'with-sparse'),
+            ('observed-field', 'sparse-rig', 'with-sparse-rig'),
+            ('mesh-staged', 'sparse-thorough', 'with-sparse'),
         ):
             rows = catalogue.profile(scope, name)
-            parent = catalogue.profile(scope, 'with-' + name)
+            parent = catalogue.profile(scope, parent)
             self.assertTrue(rows and all('family' not in row for row in rows))
             self.assertEqual(
                 [row['label'] for row in parent if 'family' not in row],
                 [row['label'] for row in rows],
             )
+        # The staged default is two of those rows, the single path first.
+        thorough = catalogue.PROFILES['mesh-staged']['sparse-thorough']
+        default = catalogue.PROFILES['mesh-staged']['sparse']
+        self.assertEqual(default, ('basis+sparse', 'rig32+basis64+sparse'))
+        self.assertEqual(default, thorough[:2])
+        self.assertEqual(default[:1], catalogue.PROFILES['mesh-staged']['fast'])
         # Every scope has a default, and the staged and observed ones are self-contained.
         self.assertEqual(set(catalogue.DEFAULT_PROFILES), set(catalogue.SCOPES))
         for scope, name in catalogue.DEFAULT_PROFILES.items():

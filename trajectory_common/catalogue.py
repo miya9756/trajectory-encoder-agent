@@ -318,7 +318,10 @@ def _self_contained(scope, profile):
 # integer decoder. What that gives up is measured in the paper's supplement.
 _PROFILES['observed-field']['sparse'] = _self_contained('observed-field', 'with-sparse')
 _PROFILES['observed-field']['sparse-rig'] = _self_contained('observed-field', 'with-sparse-rig')
-_PROFILES['mesh-staged']['sparse'] = _self_contained('mesh-staged', 'with-sparse')
+_PROFILES['mesh-staged']['sparse-thorough'] = _self_contained('mesh-staged', 'with-sparse')
+# The two of those rows that keep nearly all of it: the linear base at its
+# computed rank, and the smaller rig under a linear base for articulated meshes.
+_PROFILES['mesh-staged']['sparse'] = ('basis+sparse', 'rig32+basis64+sparse')
 
 # One row and so no choice: the path that alone stays closest to the selection
 # over the measured inputs, for a caller who cannot afford to measure the others.

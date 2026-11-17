@@ -51,7 +51,8 @@ class StagedMeshSelection(unittest.TestCase):
             for residual in catalogue.STAGE_RESIDUALS
             for bases in catalogue.STAGE_BASES + catalogue.STAGE_COMPUTED_BASES
             for order in catalogue.STAGE_ORDERS
-            if bases in (catalogue.STAGE_BASES if residual == 'mdz' else catalogue.STAGE_EXACT_BASES)
+            if bases
+            in (catalogue.STAGE_BASES if residual == 'mdz' else catalogue.STAGE_EXACT_BASES)
         ]
         self.assertEqual([(r['order'], r['bases'], r['residual']) for r in rows], expected)
         self.assertEqual(len({r['label'] for r in rows}), len(rows))
@@ -281,10 +282,19 @@ class StagedMeshSelection(unittest.TestCase):
         self.assertEqual(run('e.trc', '--pipelines', 'sparse'), 0)
         decision = json.loads((folder / 'e.run' / 'decision.json').read_text())
         self.assertEqual(
-            [row['status'] for row in decision['candidates']], ['pass'] * 4, decision['candidates']
+            [row['status'] for row in decision['candidates']], ['pass'] * 2, decision['candidates']
         )
         record = decode_archive((folder / 'e.trc').read_bytes())
         self.assertEqual(record.triangles.tobytes(), self.faces.tobytes())
+        # The thorough list holds those two rows and two more, so it is never larger.
+        self.assertEqual(run('h.trc', '--pipelines', 'sparse-thorough'), 0)
+        thorough = json.loads((folder / 'h.run' / 'decision.json').read_text())
+        self.assertEqual(
+            [row['label'] for row in thorough['candidates']],
+            list(staged.PROFILES['sparse-thorough']),
+        )
+        self.assertEqual([row['status'] for row in thorough['candidates']], ['pass'] * 4)
+        self.assertLessEqual((folder / 'h.trc').stat().st_size, (folder / 'e.trc').stat().st_size)
         # It is what the command measures when nothing is named.
         self.assertEqual(run('f.trc'), 0)
         self.assertEqual((folder / 'f.trc').read_bytes(), (folder / 'e.trc').read_bytes())

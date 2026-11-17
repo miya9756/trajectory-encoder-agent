@@ -27,12 +27,12 @@ EPSILON = 0.005
 WORK = 256 << 20
 
 
-def jointed_fixture():
+def jointed_fixture(vertices=96):
     """Two rigid halves turning about different axes, with a blended seam."""
     rng = np.random.default_rng(11)
-    rest = rng.uniform(-1, 1, (96, 3))
+    rest = rng.uniform(-1, 1, (vertices, 3))
     clock = np.linspace(0.0, 1.0, 9)
-    x = np.empty((96, 9, 3))
+    x = np.empty((vertices, 9, 3))
     for frame, s in enumerate(clock):
         a, b = 0.9 * s, -0.6 * s
         left = np.array([[np.cos(a), -np.sin(a), 0], [np.sin(a), np.cos(a), 0], [0, 0, 1]])
@@ -99,6 +99,34 @@ class IntegerRigModel(unittest.TestCase):
         still = np.sqrt(((self.x - self.x[:, :1]) ** 2).sum(axis=-1))
         self.assertGreater(still.max(), 0.5)
         self.assertLess(error.max(), 8 * EPSILON)
+
+    def test_bones_are_fitted_on_a_part_of_a_large_field(self):
+        cases = ((96, 16), (511, 32), (1024, 32), (1535, 64), (2048, 64), (8192, 64))
+        self.assertEqual([rig.fit_stride(n, bones) for n, bones in cases], [1, 1, 2, 2, 4, 4])
+        # More bones need more vertices to be fitted on.
+        self.assertEqual([rig.fit_stride(n, 128) for n in (1023, 2048, 4096)], [1, 2, 4])
+        x, _ = jointed_fixture(2300)
+        with mock.patch.object(rig, '_fit_vertices', wraps=rig._fit_vertices) as fit:
+            blob = rig.fit_model(x, 'rig16', EPSILON)
+        self.assertEqual(fit.call_count, 1)
+        part, bones = fit.call_args[0]
+        self.assertEqual(bones, 16)
+        np.testing.assert_array_equal(part, x[::4].astype(np.float64))
+        self.assertEqual(blob, rig.fit_model(x.copy(), 'rig16', EPSILON))
+        arrays, step = rig.decode_model(blob, x.shape, 'rig16', WORK)
+        # Every vertex has its own rest position, bones and weights.
+        self.assertEqual(arrays['weight'].shape, (2300, rig.INFLUENCES))
+        self.assertTrue((arrays['weight'].sum(axis=1) == 255).all())
+        error = np.sqrt(((x - rig.predict(arrays, step)) ** 2).sum(axis=-1))
+        # The fit on all vertices is closer, by less than a factor of two here.
+        with mock.patch.object(rig, 'FIT_STRIDE', 1):
+            full = rig.fit_model(x, 'rig16', EPSILON)
+        self.assertNotEqual(full, blob)
+        arrays, step = rig.decode_model(full, x.shape, 'rig16', WORK)
+        closer = np.sqrt(((x - rig.predict(arrays, step)) ** 2).sum(axis=-1))
+        self.assertLess(np.sqrt((closer**2).mean()), np.sqrt((error**2).mean()))
+        self.assertLess(np.sqrt((error**2).mean()), 2 * np.sqrt((closer**2).mean()))
+        self.assertLess(error.max(), 2 * closer.max())
 
     def test_bones_are_limited_by_the_field_and_precision_follows_tolerance(self):
         blob, (arrays, _) = self.model('rig128')

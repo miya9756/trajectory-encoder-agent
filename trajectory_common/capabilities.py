@@ -15,7 +15,7 @@ from copy import deepcopy
 from .contracts import POINTS_CONTRACT, MESH_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 16
+CATALOGUE_VERSION = 17
 SCOPES = (
     'trajectory',
     'mesh',
@@ -1102,6 +1102,8 @@ _CARDS['mesh-staged/portfolio'] = dict(
         'An order is a stored vertex permutation; a base is fitted to what the decoded base before it leaves; the residual coder bounds the remainder',
         'Every order meets every base stack; a profile is a choice among at most twelve of these rows',
         'basis is the linear base at a rank computed from the spectrum of the mesh for the sparse correction that follows; basis16/32/64 fix the rank and remain selectable by label',
+        'sparse, the default, is two pipelines: basis+sparse and rig32+basis64+sparse; sparse-thorough adds rig64+sparse and rig64+basis64+sparse',
+        'A rig is fitted to every fourth vertex where at least 512 remain, and every vertex then takes its bones and weights from that fit',
         'fast is the one pipeline basis+sparse: no rig is fitted and nothing is compared',
         'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
         'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',

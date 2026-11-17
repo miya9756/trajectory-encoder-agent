@@ -5,7 +5,12 @@ skinning; the fit is in the style of smooth skinning decomposition):
 
     x_i(t) ~ sum_k w_ik (R_b(t) (p_i - c_b) + c_b + d_b(t)),  b = bone of slot k
 
-The rest pose ``p`` is the first frame. Everything is stored as integers:
+The rest pose ``p`` is the first frame. The bones' motions are fitted on
+every ``FIT_STRIDE``-th vertex (on more, down to all, where a mesh is small);
+the bones and weights of every vertex are then solved once against those
+motions. The fit on all vertices takes several times as long and makes the
+archives of the paper's meshes a few percent smaller where a rig wins.
+Everything is stored as integers:
 
 - rest pose, bone centres and bone translations in steps of ``STEP``
   tolerances;
@@ -49,6 +54,9 @@ MIN_VERTICES_PER_BONE = 8
 CLUSTER_PASSES = 8
 ROUNDS = 6
 WEIGHT_ITERATIONS = 300
+# Bones are fitted on every FIT_STRIDE-th vertex while FIT_VERTICES remain.
+FIT_STRIDE = 4
+FIT_VERTICES = 512
 _shape = ReferenceRuntime(ReferencePolicy('Integer rig model')).shape
 
 
@@ -180,8 +188,30 @@ def _blend(p, r, d, slots, w):
     return out
 
 
+def fit_stride(vertices, bones):
+    """Every how many vertices the bones are fitted on."""
+    enough = max(FIT_VERTICES, bones * MIN_VERTICES_PER_BONE)
+    return min(FIT_STRIDE, max(1, vertices // enough))
+
+
 def _fit(x, bones):
     """Rest pose, bone motions, bone slots and weights for float64 ``x``."""
+    import numpy as np
+
+    stride = fit_stride(len(x), bones)
+    if stride == 1:
+        return _fit_vertices(x, bones)
+    # The bones move as a part of the vertices says; every vertex then takes
+    # the bones that carry it best and its weights over them.
+    _, r, d, _, _ = _fit_vertices(np.ascontiguousarray(x[::stride]), bones)
+    p = x[:, 0].copy()
+    slots = np.argsort(_errors(p, x.reshape(len(x), -1), r, d), axis=1)
+    slots = slots[:, : min(INFLUENCES, bones)]
+    return p, r, d, slots, _weights(p, x, r, d, slots)
+
+
+def _fit_vertices(x, bones):
+    """The fit on all of ``x``: rigid clusters, then weights and bones in turn."""
     import numpy as np
 
     n, frames, _ = x.shape
