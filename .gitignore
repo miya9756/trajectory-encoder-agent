@@ -9,6 +9,8 @@ dist/
 trajectory-agent-run/
 *.run/
 *.trc
+# The archives that are passed on with the repository (Git LFS).
+!archives/*.trc
 *.partial
 example-data/
 public/
