@@ -18,9 +18,10 @@ nearest to it in the first ``LEADING`` columns, which are stored as they are
 and are close to the rows' positions. The smallest model is returned; the
 integers are the same in every storage.
 
-The decoder forms the product in 64-bit integers, where it is exact, and then
-applies one multiplication and one addition per sample in IEEE double
-precision. The base is therefore bit-identical on every machine, which the
+The product of the two factors is exact in 64-bit integers, and the bounds on
+rank, curves and coefficients keep it exact in IEEE doubles as well, where the
+decoder forms it; one multiplication and one addition per sample follow in
+double precision. The base is therefore bit-identical on every machine, which the
 caller needs because it stores a bounded correction against this base. The
 base itself guarantees no error bound.
 
@@ -339,6 +340,8 @@ def predict(arrays, step):
     """The float64 base, identical wherever IEEE double arithmetic is."""
     import numpy as np
 
+    from threadpoolctl import threadpool_limits
+
     curves, bits = arrays['curves'], arrays['bits'].astype(np.int64)
     rank, t, _ = curves.shape
     top = int(bits.max(initial=0))
@@ -349,9 +352,22 @@ def predict(arrays, step):
     scale = step * 2.0**-top
     centre = arrays['centre'].astype(np.float64).reshape(1, 3 * t)
     predictor = np.empty((len(weights), 3 * t), np.float64)
-    for first in range(0, len(weights), 128):
-        product = weights[first : first + 128].astype(np.int64) @ aligned
-        predictor[first : first + 128] = product.astype(np.float64) * scale + centre
+    # Within that bound every partial sum is an integer a double holds, in
+    # any order, so the product is formed in float64 (one library thread) and
+    # equals the int64 one. Arrays outside the bound keep the integer product.
+    largest = max(int(weights.max(initial=0)), -int(weights.min(initial=0)))
+    if rank * largest * int(np.abs(aligned).max(initial=0)) <= 1 << 53:
+        aligned = aligned.astype(np.float64)
+        with threadpool_limits(limits=1):
+            for first in range(0, len(weights), 128):
+                rows = predictor[first : first + 128]
+                np.matmul(weights[first : first + 128].astype(np.float64), aligned, out=rows)
+                rows *= scale
+                rows += centre
+    else:
+        for first in range(0, len(weights), 128):
+            product = weights[first : first + 128].astype(np.int64) @ aligned
+            predictor[first : first + 128] = product.astype(np.float64) * scale + centre
     if not np.all(np.isfinite(predictor)):
         raise ValueError('Integer basis predictor is nonfinite')
     return predictor.reshape(len(weights), t, 3)

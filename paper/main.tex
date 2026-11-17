@@ -313,7 +313,7 @@ Each layer is serialized and decoded \emph{first}, and the next layer is formed 
 Forming a residual against a model as it was fitted, at higher precision than it is stored, would leave the decoder with a slightly different prediction than the encoder assumed, and the bound would silently no longer hold.
 
 For the bases we added last the rule is stricter: the decoded base must be the same on every machine, to the last bit, because the residual is bounded against exactly those numbers.
-They are therefore stored as integers and rebuilt with integer arithmetic, followed by a fixed, short sequence of double-precision operations that the IEEE standard defines exactly.
+They are therefore stored as integers and rebuilt from products and sums of integers small enough to be exact in whatever order they are formed, followed by a fixed, short sequence of double-precision operations that the IEEE standard defines exactly.
 No decoder of a base calls a library function whose result may differ between systems.
 The audit would catch a violation of either rule on the machine that encodes; the rules prevent it on the machines that decode.
 

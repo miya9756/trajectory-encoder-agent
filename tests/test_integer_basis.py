@@ -72,6 +72,47 @@ class IntegerBasisModel(unittest.TestCase):
             expected = float(total) * scale + float(arrays['centre'][t, d])
             self.assertEqual(predicted[n, t, d], expected)
 
+    def test_the_product_equals_the_integer_one_up_to_its_bound(self):
+        rng = np.random.default_rng(11)
+        for n, t, rank, extreme in ((70, 9, 64, False), (9, 3, 512, True), (300, 4, 512, False)):
+            bits = np.full(rank, basis.MAX_BITS, 'u1') if extreme else rng.integers(0, 21, rank)
+            bits = bits.astype('u1')
+            limit = (np.int64(1) << bits.astype(np.int64))[:, None, None]
+            curves = rng.integers(-limit, limit + 1, (rank, t, 3)).astype(np.int64)
+            weights = rng.integers(-basis.MAX_WEIGHT, basis.MAX_WEIGHT + 1, (n, rank))
+            if extreme:
+                # Every term at its largest: the sum is exactly 2**53.
+                curves[:] = limit
+                weights[:] = basis.MAX_WEIGHT
+                weights[1] = -basis.MAX_WEIGHT
+            arrays = dict(
+                curves=curves,
+                bits=bits,
+                weights=weights.astype('<i4'),
+                centre=rng.normal(size=(t, 3)).astype('<f4'),
+            )
+            step = 0.00037
+            top = int(bits.max())
+            aligned = (curves << (top - bits.astype(np.int64))[:, None, None]).reshape(rank, -1)
+            product = weights.astype(np.int64) @ aligned
+            expected = product.astype(np.float64) * (step * 2.0**-top) + arrays['centre'].astype(
+                np.float64
+            ).reshape(1, -1)
+            with self.subTest(rank=rank, extreme=extreme):
+                self.assertLessEqual(int(np.abs(product).max()), 1 << 53)
+                if extreme:
+                    self.assertEqual(int(product[0, 0]), 1 << 53)
+                predicted = basis.predict(arrays, step)
+                self.assertEqual(predicted.tobytes(), expected.reshape(n, t, 3).tobytes())
+        # Arrays outside the bound, which no decoded model holds, keep the integer product.
+        arrays = dict(
+            curves=np.full((1, 2, 3), 1 << 31, np.int64),
+            bits=np.zeros(1, 'u1'),
+            weights=np.full((3, 1), (1 << 31) - 1, '<i4'),
+            centre=np.zeros((2, 3), '<f4'),
+        )
+        self.assertEqual(basis.predict(arrays, 1.0)[0, 0, 0], float(((1 << 31) - 1) * (1 << 31)))
+
     def test_base_is_close_when_the_rank_covers_the_motion(self):
         _, (arrays, step) = self.model()
         error = np.sqrt(((self.x - basis.predict(arrays, step)) ** 2).sum(axis=-1)).max()

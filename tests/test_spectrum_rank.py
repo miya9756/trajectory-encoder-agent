@@ -3,6 +3,7 @@
 import copy
 import math
 import unittest
+from unittest import mock
 
 import numpy as np
 
@@ -119,6 +120,44 @@ class ComputedRank(unittest.TestCase):
             self.assertEqual(rank, expected)
             self.assertAlmostEqual(record['estimated_bytes'] * 8, total, places=6)
             self.assertLess(record['estimates'], len(FACTORS) * record['ranks_offered'])
+
+    def test_corrections_are_counted_as_the_plain_formulas_count_them(self):
+        rng = np.random.default_rng(8)
+        n, t = 2500, 7
+        for scale, step in ((1.0, 0.004), (0.004, 0.004), (0.0005, 0.004), (30.0, 0.0001)):
+            residual = rng.normal(size=(n, 3 * t)) * scale
+            # Samples whose norm is the tolerance exactly, and its neighbours.
+            residual[:3, :3] = [[EPSILON, 0, 0], [np.nextafter(EPSILON, 1), 0, 0], [0, -EPSILON, 0]]
+            kept = residual.copy()
+            block = residual.reshape(n, t, 3)
+            outside = np.sqrt((block * block).sum(axis=2)) > EPSILON
+            values = np.rint(block[outside] / step).astype(np.int64)
+            expected = int(outside.sum()), spectrum_rank._entropy_bits(values)
+            buffer = np.empty((n, t), bool)
+            limit = spectrum_rank._square_limit(EPSILON)
+            for bins in (spectrum_rank._BINS, 8):
+                # A histogram too narrow for the field counts the values themselves.
+                with self.subTest(scale=scale, bins=bins), mock.patch.object(
+                    spectrum_rank, '_BINS', bins
+                ):
+                    self.assertEqual(
+                        spectrum_rank._correction_bits(residual, t, limit, step, buffer), expected
+                    )
+                    np.testing.assert_array_equal(buffer, outside)
+                    np.testing.assert_array_equal(residual, kept)
+        self.assertEqual(
+            spectrum_rank._correction_bits(
+                np.zeros((5, 6)), 2, limit, 0.004, np.empty((5, 2), bool)
+            ),
+            (0, 0.0),
+        )
+
+    def test_the_squared_limit_decides_as_the_root_does(self):
+        rng = np.random.default_rng(9)
+        for epsilon in [EPSILON, 0.125, 2.0, 1e-200, 1e200, *rng.uniform(1e-6, 10, 200)]:
+            limit = spectrum_rank._square_limit(float(epsilon))
+            self.assertLessEqual(math.sqrt(limit), epsilon)
+            self.assertGreater(math.sqrt(math.nextafter(limit, math.inf)), epsilon)
 
     def test_a_model_cap_removes_ranks_or_fails(self):
         x = low_rank(32)

@@ -30,6 +30,15 @@ import math
 GRID = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64, 96, 128, 192, 256, 384, 512)
 MAX_RANK = GRID[-1]
 _ROWS = 1024
+_BINS = 1 << 22
+
+
+def _count_bits(counts, size):
+    """The entropy of ``size`` values that fall into bins of these counts, in bits."""
+    import numpy as np
+
+    counts = counts[counts > 0]
+    return float(-(counts * np.log2(counts / size)).sum())
 
 
 def _entropy_bits(values):
@@ -41,12 +50,11 @@ def _entropy_bits(values):
         return 0.0
     low = int(values.min())
     span = int(values.max()) - low + 1
-    if span <= 1 << 22:
-        counts = np.bincount((values - low).astype(np.int64), minlength=span)
-        counts = counts[counts > 0]
+    if span <= _BINS:
+        counts = np.bincount((values - low).astype(np.int64, copy=False), minlength=span)
     else:
         counts = np.unique(values, return_counts=True)[1]
-    return float(-(counts * np.log2(counts / values.size)).sum())
+    return _count_bits(counts, values.size)
 
 
 def _binary_bits(count, total):
@@ -54,6 +62,63 @@ def _binary_bits(count, total):
         return 0.0
     p = count / total
     return total * -(p * math.log2(p) + (1 - p) * math.log2(1 - p))
+
+
+def _square_limit(epsilon):
+    """The largest double whose square root does not exceed ``epsilon``."""
+    limit = epsilon * epsilon
+    while math.sqrt(limit) > epsilon:
+        limit = math.nextafter(limit, 0.0)
+    while math.sqrt(math.nextafter(limit, math.inf)) <= epsilon:
+        limit = math.nextafter(limit, math.inf)
+    return limit
+
+
+def _correction_bits(residual, t, limit, correction_step, outside):
+    """Samples outside the tolerance and the entropy of their lattice values.
+
+    A sample is outside where its squared norm exceeds ``limit``. The values
+    are counted block by block in one histogram around zero, wide enough for
+    the largest norm; a field too wide for it is counted from the values
+    themselves. ``outside`` is a boolean buffer of ``(rows, t)``.
+    """
+    import numpy as np
+
+    n = len(residual)
+    peak = 0.0
+    for first in range(0, n, _ROWS):
+        block = residual[first : first + _ROWS].reshape(-1, t, 3)
+        x, y, z = block[:, :, 0], block[:, :, 1], block[:, :, 2]
+        # In this order the sum is the one a reduction over the axis forms.
+        square = x * x
+        square += y * y
+        square += z * z
+        np.greater(square, limit, out=outside[first : first + _ROWS])
+        peak = max(peak, float(square.max(initial=0.0)))
+    count = int(np.count_nonzero(outside))
+    if not count:
+        return 0, 0.0
+    # No coordinate is longer than the norm of its sample.
+    reach = math.sqrt(peak) / correction_step + 2
+    bins = 2 * int(reach) + 1 if reach < _BINS else _BINS + 1
+    histogram = np.zeros(bins, np.int64) if bins <= _BINS else None
+    values = []
+    for first in range(0, n, _ROWS):
+        rows = np.flatnonzero(outside[first : first + _ROWS])
+        if not rows.size:
+            continue
+        value = residual[first : first + _ROWS].reshape(-1, 3)[rows]
+        value /= correction_step
+        np.rint(value, out=value)
+        if histogram is None:
+            values.append(value.astype(np.int64))
+            continue
+        value += bins // 2
+        counted = np.bincount(value.ravel().astype(np.intp))
+        histogram[: len(counted)] += counted
+    if histogram is None:
+        return count, _entropy_bits(np.concatenate(values))
+    return count, _count_bits(histogram, 3 * count)
 
 
 def choose(a, coefficients, curves, bits, epsilon, factors, correction_step, *, max_model_bytes):
@@ -80,11 +145,15 @@ def choose(a, coefficients, curves, bits, epsilon, factors, correction_step, *, 
             for row in curves[: grid[-1]]
         ]
     )
+    limit = _square_limit(float(epsilon))
+    residual = np.empty_like(a)
+    product = np.empty_like(a)
+    outside = np.empty((n, t), bool)
     best = None
     evaluated = 0
     for factor in factors:
         step = float(epsilon) * factor
-        residual = a.copy()
+        np.copyto(residual, a)
         done, weight_bits = 0, 0.0
         for rank in grid:
             weights = np.rint(coefficients[:, done:rank] / step)
@@ -93,15 +162,12 @@ def choose(a, coefficients, curves, bits, epsilon, factors, correction_step, *, 
             if model > 8 * max_model_bytes or best is not None and model >= best[0]:
                 # Every higher rank has a larger model still.
                 break
-            residual -= (weights * step) @ decoded[done:rank]
+            weights *= step
+            np.matmul(weights, decoded[done:rank], out=product)
+            residual -= product
             done = rank
-            count, values = 0, []
-            for first in range(0, n, _ROWS):
-                block = residual[first : first + _ROWS].reshape(-1, t, 3)
-                outside = np.sqrt((block * block).sum(axis=2)) > epsilon
-                count += int(outside.sum())
-                values.append(np.rint(block[outside] / correction_step).astype(np.int64))
-            total = model + _binary_bits(count, n * t) + _entropy_bits(np.concatenate(values))
+            count, value_bits = _correction_bits(residual, t, limit, correction_step, outside)
+            total = model + _binary_bits(count, n * t) + value_bits
             evaluated += 1
             if best is None or total < best[0]:
                 best = (total, rank, factor, count / (n * t), model)

@@ -817,7 +817,7 @@ The records of the third round also said that the list stopped too early: on clo
 
 \paragraph{The estimate.}
 The model fit already computes a singular value decomposition of the centred field, one row per point and three columns per frame.
-For a grid of ranks in half-octave steps from $1$ to $512$ (\code{trajectory\_codec/native/spectrum\_rank.py}, $119$ lines) and for each coefficient step the encoder will try, the estimate adds four entropy counts: the zero-order entropy of each quantized coefficient column; the zero-order entropy of the time differences of each quantized curve; the binary entropy of the share of samples that the truncated, quantized base leaves outside the tolerance; and the zero-order entropy of the lattice values those samples would be corrected by.
+For a grid of ranks in half-octave steps from $1$ to $512$ (\code{trajectory\_codec/native/spectrum\_rank.py}, $185$ lines) and for each coefficient step the encoder will try, the estimate adds four entropy counts: the zero-order entropy of each quantized coefficient column; the zero-order entropy of the time differences of each quantized curve; the binary entropy of the share of samples that the truncated, quantized base leaves outside the tolerance; and the zero-order entropy of the lattice values those samples would be corrected by.
 The rank with the smallest sum is used.
 No constant is fitted.
 The count overstates the bytes the coders reach, which predict coefficients from neighbouring rows, but it orders ranks as the measured archives do (\cref{fig:spectrum}).
@@ -1009,10 +1009,11 @@ Storing the coefficients as plain 32-bit integers instead costs $27\%$ more for 
 The model packet is limited to 2\,MiB and is counted in the archive like every other part.
 
 \paragraph{Exact decoding.}
-The decoder shifts every curve to the finest precision present, $2^{-b_{\max}}$, and forms the product of coefficients and curves in 64-bit integers.
-With coefficients below $2^{24}$, curve entries at most $2^{20}$ and at most 64 terms, every sum stays below $2^{50}$ and is exact, both as an integer and when converted to a 64-bit float.
+The decoder shifts every curve to the finest precision present, $2^{-b_{\max}}$, and forms the product of coefficients and curves, a product of integers.
+With coefficients of at most $2^{24}$, curve entries of at most $2^{20}$ and at most $512$ terms ($64$ at a fixed rank), every sum and every partial sum, in any order, is an integer of at most $2^{53}$ and is exact in a 64-bit float as it is in a 64-bit integer.
+The product is therefore formed in 64-bit floats by the matrix product of the linear-algebra library, on one thread; arrays outside these ranges, which no accepted model holds, would be multiplied as integers.
 One multiplication by $\epsilon\,2^{-b_{\max}}$ and one addition of the centre follow, each a single correctly rounded IEEE operation.
-The base is thus identical on every conforming machine, with no dependence on the linear-algebra library or its threading; the singular value decomposition, which is not reproducible in this sense, runs only in the encoder.
+The base is thus identical on every conforming machine, whichever linear-algebra library forms the product and in whichever order it adds; the singular value decomposition, which is not reproducible in this sense, runs only in the encoder.
 On decoding, the stored settings must equal the frozen ones for the profile, and values outside the ranges above reject the archive.
 
 \paragraph{Residual.}
