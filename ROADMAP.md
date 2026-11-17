@@ -51,7 +51,8 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C17 | 16 Nov | `1fab40f`, `873acd2` | Rank of the linear base computed from its spectrum; fourth repetition | Cloth 4.11 to 3.40; fluids 7.26 to 5.17 b/p |
 | C18 | 17 Nov | `45e0b54` | Exact speed-ups | Encoding 24% less, decoding 54% less, same bytes |
 | C19 | 17 Nov | `db4c653` | Rig-or-not from estimates; cheaply fitted rig; two mesh rows | Estimates dropped; on 17 unread sequences 0.5% larger, 3.2 times faster |
-| C20 | 17 Nov | this commit | Fifth repetition of the study; the paper becomes a report on the shipped method; this file | 169 selections in 1,372 core-seconds; history moved here |
+| C20 | 17 Nov | `8cc5457` | Fifth repetition of the study; the paper becomes a report on the shipped method; this file | 169 selections in 1,372 core-seconds; history moved here |
+| C21 | 17 Nov | this commit | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
 
 ## Selector lists over time
 
@@ -274,7 +275,14 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - The owner asked for the paper to describe the shipped method as a formal report and for the history to move here. The main text was reorganized (problem, method, system, evaluation, limitations); the supplement was rewritten in the present tense with earlier lists as named comparison configurations and one table of design data and test data per component; this file was written.
 - Citations were audited against publisher records. Three entries were corrected (HRTC's author list, PFPL's paper, the published version of NeurLZ), twelve completed, and seventeen added. Two facts changed the text: the cloth meshes are six simulations of the ClothTransformer dataset, and the "GrowFields" field is the output of a reduced GrowFields model trained locally on a maize sequence of the processed TrackPlant3D release, not measured data.
 - Evidence: `paper/data/selector_quick_*.csv`, `quick_alone_points.csv`, `quick_corrections.csv`, `quick_study_plan.json`; every number the paper quotes for the default is pinned in `QUOTED` in `paper/make_assets.py`.
-- Open after the audit, for the owner: the DeformingThings4D terms of use against the tracked `paper/video/points.npz`; attribution of the plant data on the demo page; ACM article numbers of four entries; the versions of FFmpeg and x265; what "4d-relight" in `trajectory_codec/video/reference_hevc.py` refers to.
+- Open after the audit: ACM article numbers of four bibliography entries, and the versions of FFmpeg and x265 behind the recorded video runs (the build's version string is stored in every archive; the bibliography names no version).
+
+### C21. One viewer, the data notice, dead references (17 November)
+- The owner's decisions after the audit: delete dead files of earlier rounds; one viewer for the compressed files instead of a page built for GrowFields; follow the licences of the data; keep the project self-contained; affiliation ETH Zurich; keep the author statement as long as it does not inflate.
+- Viewer: `trajectory player` opened only native streams. It now opens every archive of the common decoder registry (`trajectory_agent/player_fields.py`): a mesh, a field with births or a tiled field is decoded whole and shown as one packet; the preview carries mesh edges among the displayed vertices and labels (TVIEW header version 2). Checked in a browser on three archives of the fifth repetition (a character, a garment, GrowFields). The GrowFields and mesh demo pages, which decode their own bundles in JavaScript, are unchanged apart from the credits.
+- Data: `paper/video` (a console animation of the first four-member selector, with a vertex sample of one DeformingThings4D character) was not referenced anywhere and is deleted; it remains in the git history. After that the only third-party geometry in the repository is the GrowFields demo bundle, derived from CC BY 4.0 data; `LICENSES/DATA-NOTICE.md` and the page footer now credit the dataset, TrackPlant3D and Pheno4D and state the changes made.
+- Dead references: the requirements file that repeated `pyproject.toml`, two personal fallback paths to Node, and the unexplained "4d-relight" in the video adapter's docstring.
+- Author statement: reworded so that the directions the owner set are credited to the owner.
 
 ## Negative results in one list
 

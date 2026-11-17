@@ -63,9 +63,9 @@ def audit_js(bundle, source, times, valid, organ_ids, root, output_dir, epsilon)
     import numpy as np
     from trajectory_codec import api
 
-    node = (
-        __import__('shutil').which('node') or '/home/mingyang/.nvm/versions/node/v22.17.0/bin/node'
-    )
+    node = __import__('shutil').which('node')
+    if not node:
+        raise RuntimeError('Node is required to audit the browser decoder')
     script = r'''
 import fs from 'node:fs';
 const dir=process.argv[1],source=fs.readFileSync(process.argv[2],'utf8');

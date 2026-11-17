@@ -38,11 +38,33 @@ test('identity and coverage inconsistencies are rejected',()=>{
 });
 test('truncation, unsupported versions, oversized declarations and nonfinite visible samples are rejected',()=>{
   assert.throws(()=>parsePreview(fixture().slice(0,-1)),/length/);
-  assert.throws(()=>parsePreview(fixture({header:{v:2}})),/version/);
+  assert.throws(()=>parsePreview(fixture({header:{v:3}})),/version/);
   assert.throws(()=>parsePreview(fixture({header:{shape:[1025,3,3]}})),/track count/);
   assert.throws(()=>parsePreview(fixture({positions:[Infinity]})),/finite/);
   assert.throws(()=>parsePreview(new ArrayBuffer(LIMITS.bytes+1)),/limit/);
 });
+function extended(labels, edges, header={}) {
+  const base=new Uint8Array(fixture({header:{v:2,labels:labels!==null,edges:edges.length/2,...header}}));
+  const out=new Uint8Array(base.length+(labels?labels.length*4:0)+edges.length*4), view=new DataView(out.buffer);
+  out.set(base); let at=base.length;
+  for (const v of labels??[]) { view.setInt32(at,v,true); at+=4; }
+  for (const v of edges) { view.setUint32(at,v,true); at+=4; }
+  return out.buffer;
+}
+test('version 2 carries labels of the tracks and mesh edges among them',()=>{
+  const p=parsePreview(extended([7,-3],[0,1]));
+  assert.deepEqual([...p.labels],[7,-3]); assert.deepEqual([...p.edges],[0,1]); assert.equal(p.n,2);
+  const plain=parsePreview(extended(null,[]));
+  assert.equal(plain.labels,null); assert.equal(plain.edges.length,0);
+  assert.equal(parsePreview(fixture()).edges.length,0);
+  assert.throws(()=>parsePreview(extended(null,[0,2])),/edge/);
+  assert.throws(()=>parsePreview(extended(null,[1,1])),/edge/);
+  assert.throws(()=>parsePreview(extended([1,2],[0,1]).slice(0,-4)),/length/);
+  assert.throws(()=>parsePreview(extended(null,[0,1],{edges:LIMITS.edges+1})),/edge count/);
+  // A version 1 preview has neither, whatever its header says.
+  assert.throws(()=>parsePreview(new Uint8Array([...new Uint8Array(fixture({header:{labels:true}})),0,0,0,0,0,0,0,0]).buffer),/length/);
+});
+
 test('timestamps are original ordered samples, not a uniform synthetic time axis',()=>{
   const p=parsePreview(fixture());
   assert.equal(frameAtTime(p.times,0),0);assert.equal(frameAtTime(p.times,1.04),0);

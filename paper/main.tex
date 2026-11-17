@@ -6,7 +6,7 @@
 \title{Trajectory Encoder Agent: Error-Bounded Compression of Dense Trajectories with Exact Bases, Sparse Corrections and Measured Selection}
 
 \author{Mingyang Song}
-\affiliation{\institution{\todo{affiliation}}\country{\todo{country}}}
+\affiliation{\institution{ETH Zurich}\country{Switzerland}}
 \author{Claude}
 \affiliation{\institution{Anthropic}\country{USA}}
 \author{GPT}
@@ -856,10 +856,9 @@ The mesh data used in this project was made available by Robert Sumner and Jovan
 We thank the authors of the datasets and encoders cited above for making their work available.
 
 \paragraph{Author contributions.}
-Mingyang Song proposed the project, chose the methods to combine and directed the work.
+Mingyang Song proposed the project, chose the methods to combine, set the direction of each extension (splitting the encoders into stages, fitting a rig where none is given, reading the rank from the data, trading a slightly larger archive for a faster selection) and directed the work.
 GPT wrote the original implementation and ran the first experiments.
-Claude restructured the implementation into the design described here, added the staged paths (the two bases, the sparse coder, the rank estimate and the quick fit of the rig), ran the later experiments, and drafted this text.
-\todo{Check this statement, and note that ACM venues do not currently accept AI systems as authors if this is ever submitted.}
+Claude restructured the implementation into the design described here, implemented and measured the staged paths under that direction, and drafted this text.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

@@ -17,7 +17,7 @@ from trajectory_codec import api, container
 from trajectory_agent import browser_codec as b
 
 ROOT = Path(__file__).resolve().parents[1]
-NODE = shutil.which('node') or '/home/mingyang/.nvm/versions/node/v22.17.0/bin/node'
+NODE = shutil.which('node') or ''
 
 
 def fixture(dtype=np.float32):
@@ -47,7 +47,7 @@ def fixture(dtype=np.float32):
 
 def js_decode(blob, sample_times=None):
     """Node's real DecompressionStream runs the same browser ES module."""
-    if not Path(NODE).is_file():
+    if not NODE or not Path(NODE).is_file():
         raise unittest.SkipTest(
             'Node is required for browser cross-runtime checks; Node CI runs browser-codec.test.mjs'
         )

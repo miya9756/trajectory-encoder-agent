@@ -240,6 +240,82 @@ class NativePlayer(unittest.TestCase):
                 time.sleep(0.04)
 
 
+class RegistryArchives(unittest.TestCase):
+    """Archives of the common decoder registry open in the same player."""
+
+    def test_a_mesh_and_a_labelled_field_open_as_one_packet_with_edges_and_labels(self):
+        from tests.test_sparse_archive import field
+        from trajectory_agent import player_fields
+        from trajectory_codec import sparse_archive as sparse
+
+        x, times = field()
+        faces = np.array([[i, i + 1, i + 2] for i in range(len(x) - 2)], np.uint32)
+        everywhere = np.ones(x.shape[:2], bool)
+        mesh = sparse.encode_candidate(x, times, everywhere, 0.004, base='basis', triangles=faces)[
+            0
+        ]
+        seen = everywhere.copy()
+        seen[:20, :9] = False
+        hidden = x.copy()
+        hidden[~seen] = np.nan
+        labels = (np.arange(len(x)) % 5).astype(np.uint16)
+        points = sparse.encode_candidate(
+            hidden, times, seen, 0.004, order='morton', base='basis', organ_labels=labels
+        )[0]
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / 'mesh.trc').write_bytes(mesh)
+            (Path(d) / 'points.trc').write_bytes(points)
+            index = player_fields.open_archive(Path(d) / 'mesh.trc')
+            self.assertIsInstance(index, player_fields.FieldArchive)
+            self.assertEqual(index.metadata()['scope'], 'mesh')
+            self.assertEqual(index.metadata()['shape'], list(x.shape))
+            self.assertEqual(index.packets[0].codec, 'basis+sparse')
+            self.assertEqual(index.packets[0].epsilon, 0.004)
+            meta, arrays = preview(player.make_preview(index))
+            self.assertEqual((meta['v'], meta['labels'], meta['shape'][0]), (2, False, len(x)))
+            self.assertEqual([row['name'] for row in meta['layout']][-1], 'edges')
+            edges = arrays['edges']
+            # Every vertex is kept, so every edge of the triangles is there once.
+            expected = {
+                tuple(sorted(e)) for f in faces for e in ((f[0], f[1]), (f[1], f[2]), (f[2], f[0]))
+            }
+            self.assertEqual({tuple(map(int, e)) for e in edges}, expected)
+            self.assertEqual(meta['edges'], len(expected))
+            self.assertTrue(arrays['valid'].all())
+            self.assertLessEqual(float(np.abs(arrays['positions'] - x).max()), 0.004)
+            # Fewer tracks keep only the edges among them.
+            few, some = preview(player.make_preview(index, max_tracks=30))
+            self.assertEqual(few['shape'][0], 30)
+            self.assertLess(few['edges'], len(expected))
+            self.assertTrue((some['edges'] < 30).all() if few['edges'] else True)
+            with self.assertRaises(ValueError):
+                player.make_preview(index, 1)
+            (Path(d) / 'mesh.trc').write_bytes(mesh + b'x')
+            with self.assertRaises(ValueError):
+                player.make_preview(index)
+            index = player_fields.open_archive(Path(d) / 'points.trc')
+            self.assertEqual(index.packets[0].codec, 'morton+basis+sparse')
+            meta, arrays = preview(player.make_preview(index))
+            self.assertEqual((meta['v'], meta['labels'], meta['edges']), (2, True, 0))
+            np.testing.assert_array_equal(arrays['labels'], labels)
+            np.testing.assert_array_equal(arrays['valid'].astype(bool), seen)
+            self.assertTrue(np.isnan(arrays['positions'][~seen]).all())
+            # The registry lists and opens both kinds of archive.
+            archive(Path(d) / 'native.trc', x[:8], times, everywhere[:8])
+            registry = player.ArchiveRegistry(d)
+            try:
+                listed = {row['name']: row['id'] for row in registry.refresh()}
+                self.assertEqual(set(listed), {'mesh.trc', 'points.trc', 'native.trc'})
+                self.assertIsInstance(
+                    registry.index(listed['points.trc']), player_fields.FieldArchive
+                )
+                self.assertIsInstance(registry.index(listed['native.trc']), player.ArchiveIndex)
+                with self.assertRaises(ValueError):
+                    registry.index(listed['mesh.trc'])
+            finally:
+                registry.close()
+
+
 class PlayerHTTP(unittest.TestCase):
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()

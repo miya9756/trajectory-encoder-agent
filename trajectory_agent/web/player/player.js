@@ -1,5 +1,5 @@
 /* Dependency-free, bounded display of decoded trajectory previews. */
-export const LIMITS = Object.freeze({tracks: 1024, frames: 4096, samples: 262144, bytes: 8 * 1024 * 1024, header: 256 * 1024, renderSegments: 32768});
+export const LIMITS = Object.freeze({tracks: 1024, frames: 4096, samples: 262144, bytes: 8 * 1024 * 1024, header: 256 * 1024, renderSegments: 32768, edges: 16384});
 
 function fail(message) { throw new Error(message); }
 function integer(value, min, max, label) {
@@ -24,14 +24,17 @@ export function parsePreview(buffer) {
   if (!Array.isArray(sourceShape) || sourceShape.length !== 3) fail('Missing original field shape.');
   integer(sourceShape[0], n, Number.MAX_SAFE_INTEGER, 'source track count');
   if (sourceShape[1] !== frames || sourceShape[2] !== dimensions) fail('Preview and source dimensions disagree.');
-  if (meta.v !== 1 || !['float32', 'float64'].includes(meta.source_dtype)) fail('Unsupported preview version or source dtype.');
+  if (![1, 2].includes(meta.v) || !['float32', 'float64'].includes(meta.source_dtype)) fail('Unsupported preview version or source dtype.');
+  // Version 2 may carry labels of the tracks and mesh edges among them.
+  const hasLabels = meta.v === 2 && meta.labels === true;
+  const edgeCount = meta.v === 2 ? integer(meta.edges ?? 0, 0, LIMITS.edges, 'edge count') : 0;
   const ids = meta.original_ids;
   const rowStart = integer(meta.packet_row_start, 0, Number.MAX_SAFE_INTEGER, 'packet row start');
   const rowStop = integer(meta.packet_row_stop, rowStart + n, Number.MAX_SAFE_INTEGER, 'packet row stop');
   if (rowStop - rowStart !== sourceShape[0]) fail('Packet rows and source shape disagree.');
   if (!Array.isArray(ids) || ids.length !== n || new Set(ids).size !== n || ids.some(id => !Number.isSafeInteger(id) || id < rowStart || id >= rowStop)) fail('Invalid original track identities.');
   const samples = n * frames;
-  const expected = 12 + headerLength + frames * 8 + samples * dimensions * 4 + samples * 2 + n;
+  const expected = 12 + headerLength + frames * 8 + samples * dimensions * 4 + samples * 2 + n + (hasLabels ? n * 4 : 0) + edgeCount * 8;
   if (buffer.byteLength !== expected) fail('Preview payload length does not match its shape.');
   let cursor = 12 + headerLength;
   const times = new Float64Array(frames);
@@ -43,7 +46,14 @@ export function parsePreview(buffer) {
   for (let k = 0; k < positions.length; k++, cursor += 4) positions[k] = view.getFloat32(cursor, true);
   const valid = bytes.slice(cursor, cursor += samples);
   const sourceValid = bytes.slice(cursor, cursor += samples);
-  const retained = bytes.slice(cursor, cursor + n);
+  const retained = bytes.slice(cursor, cursor += n);
+  const labels = hasLabels ? new Int32Array(n) : null;
+  if (labels) for (let i = 0; i < n; i++, cursor += 4) labels[i] = view.getInt32(cursor, true);
+  const edges = new Uint32Array(edgeCount * 2);
+  for (let k = 0; k < edges.length; k++, cursor += 4) {
+    edges[k] = view.getUint32(cursor, true);
+    if (edges[k] >= n || (k % 2 && edges[k] === edges[k - 1])) fail('Invalid mesh edge.');
+  }
   for (let i = 0; i < n; i++) {
     if (retained[i] > 1) fail('Invalid retained-track mask.');
     for (let t = 0; t < frames; t++) {
@@ -52,7 +62,7 @@ export function parsePreview(buffer) {
       if (valid[k]) for (let d = 0; d < dimensions; d++) if (!Number.isFinite(positions[k * dimensions + d])) fail('Visible preview coordinates must be finite.');
     }
   }
-  return {meta, n, frames, dimensions, times, positions, valid, sourceValid, retained, ids};
+  return {meta, n, frames, dimensions, times, positions, valid, sourceValid, retained, ids, labels, edges};
 }
 
 export function frameAtTime(times, time) {
@@ -186,6 +196,15 @@ function startPlayer() {
         ctx.stroke();
       }
     }
+    if (p.edges.length && state.mode !== 'paths') {
+      // Mesh edges whose two ends are both in the preview and visible in this frame.
+      ctx.lineWidth = .7; ctx.strokeStyle = 'rgba(190,206,222,.34)'; ctx.beginPath();
+      for (let e = 0; e < p.edges.length; e += 2) {
+        const a = p.edges[e], b = p.edges[e + 1];
+        if (p.valid[a * p.frames + f] && p.valid[b * p.frames + f]) line(pointAt(a, f), pointAt(b, f));
+      }
+      ctx.stroke();
+    }
     let visible = 0;
     for (let i = 0; i < p.n; i++) if (p.valid[i * p.frames + f]) {
       visible++;
@@ -193,7 +212,7 @@ function startPlayer() {
         const q = pointAt(i, f); ctx.fillStyle = state.colors[i].point; ctx.beginPath(); ctx.arc(q[0], q[1], Number(els['point-size'].value), 0, Math.PI * 2); ctx.fill();
       }
     }
-    els['render-note'].textContent = `${visible.toLocaleString()} visible / ${p.n.toLocaleString()} displayed tracks · ${trail} sample trails${trail < requestedTrail ? ' (render cap)' : ''} · colors follow original IDs`;
+    els['render-note'].textContent = `${visible.toLocaleString()} visible / ${p.n.toLocaleString()} displayed tracks · ${trail} sample trails${trail < requestedTrail ? ' (render cap)' : ''}${p.edges.length ? ` · ${(p.edges.length / 2).toLocaleString()} mesh edges` : ''} · colors follow ${p.labels ? 'labels' : 'original IDs'}`;
   }
 
   function setFrame(frame, updateClock = true) {
@@ -258,7 +277,7 @@ function startPlayer() {
 
   function applyPreview(preview, offline = false) {
     setPlaying(false); state.preview = preview; state.offline = offline;
-    state.colors = preview.ids.map(id => ({point:trackColor(id),trail:trackColor(id,.5)}));
+    state.colors = preview.ids.map((id, i) => { const key = preview.labels ? preview.labels[i] : id; return {point:trackColor(key),trail:trackColor(key,.5)}; });
     els['empty-state'].hidden = true; els.play.disabled = preview.frames < 2; els.timeline.disabled = false;
     els.timeline.max = preview.frames - 1; els['time-first'].textContent = number(preview.times[0]); els['time-last'].textContent = number(preview.times.at(-1));
     if (offline) { state.archive = preview.meta.archive || null; els.packet.value = Number(preview.meta.packet_index ?? 0) + 1; els.packet.disabled = true; els['packet-count'].textContent = '(preview)'; }

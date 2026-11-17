@@ -153,7 +153,7 @@ from trajectory_agent.archive import decode_archive
 record = decode_archive(open('example.trc', 'rb').read())
 ```
 
-`trajectory player serve --archive-dir DIR` starts a local viewer, and `trajectory player export field.trc -o preview.tview` writes a bounded preview for it.
+`trajectory player serve --archive-dir DIR` starts the local viewer. It opens every archive this system writes through the one decoder registry: a streamed point field packet by packet, and a mesh, a field with births or a tiled field as a whole (an archive that needs an author's program is reported, not decoded). A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. `trajectory player export field.trc -o preview.tview` writes the same bounded preview as a file the page opens without a server.
 
 ## How it works
 
@@ -303,3 +303,4 @@ python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
 - [ROADMAP.md](ROADMAP.md): the development record and the open directions.
 - [Selection skill](.agents/skills/choose-trajectory-encoder/SKILL.md): for an external coding agent driving a selection.
 - [Source provenance](SOURCE_PROVENANCE.json): extraction history and attribution. The published encoders keep their references; see the paper's bibliography.
+- [Third-party data](LICENSES/DATA-NOTICE.md): which data the repository contains, under which licence, and whom to credit. The only third-party geometry it holds is the GrowFields demo bundle (CC BY 4.0 source data); every other dataset is measured, not included.

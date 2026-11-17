@@ -6,9 +6,10 @@ lossless mode; every encoded plane is freshly decoded and compared byte-for-byte
 The final archive is independently decoded and audited against source positions.
 PLAS supplies only a stored permutation. Decoding needs no sorter or source data.
 
-This adapter follows the image/video packing design used by 4d-relight. Its
-PLAS backend is selected explicitly: the attributed NumPy CPU port or the
-external upstream CUDA implementation. The decoder uses neither backend.
+Sorting the tracks into a grid and coding the grid as images follows
+Self-Organizing Gaussians (Morgenstern et al., ECCV 2024). The PLAS backend is
+selected explicitly: the attributed NumPy CPU port or the external upstream
+CUDA implementation. The decoder uses neither backend.
 The HEVC numerical core remains FFmpeg/libx265. CRF is not a geometry guarantee.
 """
 

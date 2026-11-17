@@ -15,7 +15,7 @@ variables:
 codec-and-agent-tests:
   stage: test
   before_script:
-    - python -m pip install -r requirements-trajectories.txt
+    - python -m pip install -e .
   script:
     - python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
     - python -m trajectory_agent --help

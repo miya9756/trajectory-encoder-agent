@@ -1,9 +1,14 @@
-"""Local, bounded inspection of native trajectory archives and portable previews.
+"""Local, bounded inspection of every archive the system writes, and portable previews.
 
 Native TRCSTREAM1 packets are decoded by the ordinary codec, one packet at a
-time. TVIEW001 is a visualization export, not a replacement compressed archive:
-8-byte magic, uint32 LE JSON length, UTF-8 JSON, float64 times, float32 positions,
-then uint8 covered/source visibility and retained-track arrays, all C order.
+time. Every other archive (a mesh, an observed field, a tiled field) is
+decoded whole by the common decoder registry and shown as one packet
+(``player_fields``). TVIEW001 is a visualization export, not a replacement
+compressed archive: 8-byte magic, uint32 LE JSON length, UTF-8 JSON, float64
+times, float32 positions, then uint8 covered/source visibility and
+retained-track arrays, all C order. Version 2 of its header adds, for
+registry archives, int32 labels of the kept tracks and uint32 pairs of mesh
+edges among them.
 """
 
 from __future__ import annotations
@@ -24,6 +29,7 @@ import struct
 import tempfile
 import threading
 from urllib.parse import parse_qs, urlsplit
+from trajectory_agent.player_fields import open_archive
 from trajectory_common.budget import DEFAULT_WORK_BYTES
 
 ARCHIVE_MAGIC = b'TRCSTREAM1\n'
@@ -338,9 +344,15 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
     max_tracks = _int(max_tracks, 'max_tracks', 1, MAX_TRACKS)
     _int(packet_index, 'packet index', 0, len(archive.packets) - 1)
     info = archive.packets[packet_index]
-    decoded = api.decode(
-        archive.packet_bytes(packet_index), threads=1, max_work_bytes=archive.max_work_bytes
-    )
+    whole = hasattr(archive, 'record')
+    if whole:
+        # Decoded once by the registry when the archive was opened.
+        archive.check_unchanged()
+        decoded = archive.record
+    else:
+        decoded = api.decode(
+            archive.packet_bytes(packet_index), threads=1, max_work_bytes=archive.max_work_bytes
+        )
     shape = (info.row_stop - info.row_start, *archive.shape[1:])
     if decoded.positions.shape != shape or decoded.positions.dtype.str != archive.dtype:
         raise ValueError('Decoded packet shape/dtype differs from indexed identity')
@@ -350,14 +362,16 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
         raise ValueError('Native archive packets have different timestamps')
     retained = decoded.retained_tracks
     retained = np.ones(shape[0], bool) if retained is None else retained
+    # A record without a mask shows every sample (a mesh).
+    valid = np.ones(shape[:2], bool) if decoded.valid is None else decoded.valid
     source_valid = decoded.source_valid
-    source_valid = decoded.valid if source_valid is None else source_valid
+    source_valid = valid if source_valid is None else source_valid
     if (
         retained.dtype != bool
         or retained.shape != (shape[0],)
         or source_valid.dtype != bool
         or source_valid.shape != shape[:2]
-        or not np.array_equal(decoded.valid, source_valid & retained[:, None])
+        or not np.array_equal(valid, source_valid & retained[:, None])
     ):
         raise ValueError('Decoded coverage does not preserve original mask/identities')
     count = min(shape[0], max_tracks, MAX_POSITIONS // shape[1])
@@ -365,7 +379,7 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
     # across every frame and no timestamp is silently removed.
     local = np.linspace(0, shape[0] - 1, count, dtype=np.int64)
     values = decoded.positions[local]
-    covered = decoded.valid[local]
+    covered = valid[local]
     source = source_valid[local]
     kept = retained[local]
     with np.errstate(over='ignore', invalid='ignore'):
@@ -384,6 +398,13 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
         ('source_valid', np.ascontiguousarray(source, dtype='u1')),
         ('retained', np.ascontiguousarray(kept, dtype='u1')),
     ]
+    labels = edges = None
+    if whole:
+        labels, edges = archive.extras(local)
+        if labels is not None:
+            arrays.append(('labels', labels))
+        if edges is not None:
+            arrays.append(('edges', edges))
     layout = []
     parts = []
     offset = 0
@@ -400,7 +421,7 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
         parts.append(array.tobytes(order='C'))
         offset += array.nbytes
     meta = dict(
-        v=1,
+        v=2 if whole else 1,
         archive=archive.metadata(),
         packet_index=packet_index,
         packet_row_start=info.row_start,
@@ -412,10 +433,10 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
         epsilon=info.epsilon,
         original_ids=(local + info.row_start).tolist(),
         extra_float32_max_error=extra,
-        preview_position_error_bound=info.epsilon + extra,
+        preview_position_error_bound=None if info.epsilon is None else info.epsilon + extra,
         preview_contract='float32 visualization; native tolerance applies before preview cast',
         coverage_scope='native packet before preview sampling',
-        coverage=_coverage(source_valid, decoded.valid, retained),
+        coverage=_coverage(source_valid, valid, retained),
         preview_coverage=_coverage(source, covered, kept),
         layout=layout,
         preview_sampling=dict(
@@ -426,6 +447,8 @@ def make_preview(archive, packet_index=0, *, max_tracks=MAX_TRACKS):
             max_positions=MAX_POSITIONS,
         ),
     )
+    if whole:
+        meta.update(labels=labels is not None, edges=0 if edges is None else len(edges))
     header = json.dumps(meta, separators=(',', ':'), sort_keys=True, allow_nan=False).encode()
     if len(header) > MAX_TVIEW_HEADER:
         raise ValueError('Preview metadata exceeds header limit')
@@ -502,7 +525,7 @@ class ArchiveRegistry:
             return self._cache
         path, name = self._entries[key]
         self._cache = None
-        self._cache = ArchiveIndex(
+        self._cache = open_archive(
             path, name=name, archive_id=key, max_work_bytes=self.max_work_bytes
         )
         return self._cache
@@ -538,7 +561,7 @@ class ArchiveRegistry:
                     remaining -= len(chunk)
                 handle.flush()
             key = hashlib.sha256(repr((path.name, _fingerprint(path))).encode()).hexdigest()[:24]
-            index = ArchiveIndex(
+            index = open_archive(
                 path, name=name, archive_id=key, max_work_bytes=self.max_work_bytes
             )
         except BaseException:
@@ -814,7 +837,7 @@ def main(argv=None):
 
         set_limits(1, args.memory_mib, args.cpu_seconds)
         if args.command == 'export':
-            index = ArchiveIndex(args.archive, max_work_bytes=args.work_mib << 20)
+            index = open_archive(args.archive, max_work_bytes=args.work_mib << 20)
             data = make_preview(index, args.packet, max_tracks=args.max_tracks)
             if args.output.exists() or args.output.is_symlink():
                 raise ValueError('Preview output must be a new file')

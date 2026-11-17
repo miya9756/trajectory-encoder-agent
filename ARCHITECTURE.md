@@ -26,7 +26,7 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | --- | --- |
 | `trajectory_common` | Static tables and shared runtime. No numerical imports at module import time. |
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
-| `trajectory_agent` | Selection loops, file workflows, CLIs and the local player. |
+| `trajectory_agent` | Selection loops, file workflows, CLIs and the local player, which opens every archive through the decoder registry (`player.py`, `player_fields.py`). |
 | `benchmarks` | One rate-distortion driver: `rd_study` (controller) runs every series through `rd_worker` (one supervised case) and `field_audit`. Also holds the build sources for the pinned author binaries. |
 | `scripts` | Cookbook builder, example data, player and demo builders (including the GrowFields browser bake), the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |

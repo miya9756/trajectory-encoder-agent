@@ -68,7 +68,7 @@
       <div id="status" class="status" role="status" aria-live="polite">Ready.</div>
     </section>
   </main>
-  <footer id="about" class="about"><span class="eyebrow">BEHIND THE VIEW</span><p>The local server decodes one compressed packet at a time. The player retains one preview, bounds displayed samples, and draws only when the view changes. Display coordinates use float32; the codec's error contract is audited in the stored source dtype. The view shows original observations without filling visibility gaps or interpolating between sample times. At 1×, playback advances one source timestamp unit per second.</p><code>python -m trajectory_agent.player serve --archive-dir /path/to/archives</code></footer>
+  <footer id="about" class="about"><span class="eyebrow">BEHIND THE VIEW</span><p>The local server opens every archive this system writes through its one decoder registry: a streamed point field one packet at a time, and a mesh, a field with births or a tiled field as a whole. A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. The player retains one preview, bounds displayed samples, and draws only when the view changes. Display coordinates use float32; the codec's error contract is audited in the stored source dtype. The view shows original observations without filling visibility gaps or interpolating between sample times. At 1×, playback advances one source timestamp unit per second.</p><code>trajectory player serve --archive-dir /path/to/archives</code></footer>
   <script type="module" src="./player.js"></script>
 </body>
 </html>
