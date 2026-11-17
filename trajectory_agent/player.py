@@ -835,7 +835,15 @@ def main(argv=None):
             )
         from trajectory_codec.cli import set_limits
 
-        set_limits(1, args.memory_mib, args.cpu_seconds)
+        # The player only displays. Where the platform refuses an address-space
+        # limit it runs under its working-memory caps and says so.
+        limited = set_limits(1, args.memory_mib, args.cpu_seconds, require_memory_limit=False)
+        if not limited:
+            print(
+                'trajectory-player: this platform does not enforce the address-space limit; '
+                'the working-memory caps still apply',
+                file=__import__('sys').stderr,
+            )
         if args.command == 'export':
             index = open_archive(args.archive, max_work_bytes=args.work_mib << 20)
             data = make_preview(index, args.packet, max_tracks=args.max_tracks)
@@ -879,6 +887,7 @@ def main(argv=None):
                     dict(
                         url=f'http://127.0.0.1:{server.server_port}',
                         single_decoder=True,
+                        address_space_limit=limited,
                         max_upload_bytes=server.registry.max_upload_bytes,
                         max_preview_tracks=MAX_TRACKS,
                         max_preview_positions=MAX_POSITIONS,

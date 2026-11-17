@@ -17,7 +17,13 @@ ARCHIVE_MAGIC = b'TRCSTREAM1\n'
 U64 = struct.Struct('<Q')
 
 
-def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600):
+def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600, *, require_memory_limit=True):
+    """Install the process limits; return whether the address-space limit is in force.
+
+    Some platforms (macOS) refuse an address-space limit. A measurement must
+    not run without it, so that is an error unless the caller, a tool that
+    only displays, passes ``require_memory_limit=False`` and reports it.
+    """
     if not 1 <= threads <= 8 or memory_mib < 256 or cpu_seconds < 1:
         raise ValueError('Require threads in [1,8], memory >=256 MiB, CPU seconds >=1')
     for key in (
@@ -37,10 +43,20 @@ def set_limits(threads=1, memory_mib=2048, cpu_seconds=3600):
     requested = int(memory_mib) * (1 << 20)
     _, hard = resource.getrlimit(resource.RLIMIT_AS)
     requested = min(requested, hard) if hard != resource.RLIM_INFINITY else requested
-    resource.setrlimit(resource.RLIMIT_AS, (requested, requested))
+    enforced = True
+    try:
+        resource.setrlimit(resource.RLIMIT_AS, (requested, requested))
+    except (ValueError, OSError) as error:
+        if require_memory_limit:
+            raise OSError(
+                'This platform cannot enforce the address-space limit (%s); '
+                'selection, encoding and decoding need Linux' % error
+            ) from error
+        enforced = False
     _, hard_cpu = resource.getrlimit(resource.RLIMIT_CPU)
     cpu = min(cpu_seconds, hard_cpu) if hard_cpu != resource.RLIM_INFINITY else cpu_seconds
     resource.setrlimit(resource.RLIMIT_CPU, (cpu, cpu))
+    return enforced
 
 
 def _read_exact(handle, size):

@@ -8,7 +8,7 @@ The default candidates are deterministic CPU code in this repository and need no
 
 ## Quick start
 
-Python 3.10 or newer. The hard process limits need Linux. From this checkout:
+Python 3.10 or newer. Selection, encoding and decoding run under hard process limits and need Linux. The viewer also runs on macOS, where the system refuses an address-space limit; it says so and keeps its working-memory caps. From this checkout:
 
 ```bash
 python -m venv .venv
