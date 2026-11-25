@@ -23,18 +23,20 @@ Only `index.html`, `garden.js` and `data/` are needed to serve the page.
 
 Every path in the page is relative, so the folder works at any depth.
 
-**As a sub-page of the project site.** Copy the three items into the source of
-`joaquin-gajardo.github.io/growfields` under a folder of your choice, for example `garden/`:
+**As a sub-page of your own site.** Copy the three items into the source of the site under a
+folder of your choice, for example `garden/`. For a GitHub Pages homepage that source is the
+repository behind `<your-name>.github.io`:
 
 ```bash
 cp -r index.html garden.js data  <your-pages-source>/garden/
 ```
 
-Commit and push; it is then live at `https://joaquin-gajardo.github.io/growfields/garden/`.
-Link to it from the project page with an ordinary `<a href="garden/">`.
+Commit and push; it is then live at `https://<your-name>.github.io/garden/`. Link to it with an
+ordinary `<a href="garden/">`. The GrowFields project page
+(`joaquin-gajardo.github.io/growfields`) can host it the same way.
 
-**Inside the existing project page.** The `?embed` switch drops the title block and keeps the scene,
-the labels and the timeline, which is what you want in a frame:
+**Inside another page.** The `?embed` switch drops the title block and keeps the scene, the
+labels and the timeline, which is what you want in a frame:
 
 ```html
 <iframe src="garden/?embed" title="GrowFields Garden" loading="lazy"
@@ -56,7 +58,7 @@ with `Content-Encoding: gzip`, the page notices the data is already unpacked and
 
 | File | What it is |
 |---|---|
-| `media/growfields-garden-title-4k.png` | 3840×2160 still with the title and authors, no controls. |
+| `media/growfields-garden-title-4k.png` | 3840×2160 still with the title and authors (Sergey Prokudin's name set large), no controls. |
 | `media/growfields-garden-clean-4k.png` | The same view with no text at all. |
 | `media/growfields-garden-1080p.mp4` | 14 s, 1920×1080, 30 fps, H.264: the whole bed growing while the camera orbits. |
 | `media/growfields-four-species-square-720.gif` | 720×720 looping GIF, small title only: maize, sorghum, tobacco and tomato growing together. |
@@ -71,8 +73,9 @@ is why the video is rendered at that size. All of these were captured from the p
 
 ## Things you may want to change
 
-- The dedication line at the bottom right is the `<p id="dedication">` element in `index.html`.
-  Delete it for a neutral page.
+- The dedication line at the bottom right ("for Sergey") is the `<p id="dedication">` element in
+  `index.html`. Delete it for a neutral page. The author list keeps the paper's order; the name
+  in bold is the `<b>` in `<p class="authors">`.
 - Title, authors and link pills are plain HTML in `<header id="hero">`.
 - Colours per species are the `SPECIES` table in `garden.js`; growth speed and the pause at the end
   are `GROW_SECONDS` and `HOLD_SECONDS`.
@@ -104,9 +107,10 @@ The exact command is in `tools/grow_garden.sh`; the values used are recorded in
 ## Before publishing
 
 - **Data permission.** The first frame of every organ is its TrackPlant3D scan, and every later
-  frame is derived from it. Your README says the processed dataset is redistributed with the
-  permission of the TrackPlant3D and Pheno4D authors, and that the Conn et al. scans are CC BY 4.0.
-  You are the one who knows whether showing these eight plants on a public page falls within that.
+  frame is derived from it. The GrowFields README says the processed dataset is redistributed with
+  the permission of the TrackPlant3D and Pheno4D authors, and that the Conn et al. scans are
+  CC BY 4.0. Whether showing these eight plants on a public page falls within that is for the
+  paper's authors to confirm.
 - **WebGPU.** The WebGL2 renderer was checked on screen. The WebGPU renderer was checked off
   screen: in Chrome with a software Vulkan adapter it compiles, builds its pipelines, and a frame
   rendered to a texture and read back shows the same scene as WebGL2 (`?backend=webgpu&debug=readback`
