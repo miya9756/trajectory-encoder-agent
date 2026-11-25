@@ -447,6 +447,8 @@ async function main() {
   badge.onclick = () => { const p = new URLSearchParams(location.search); p.set('backend', be.name === 'WebGPU' ? 'webgl2' : 'webgpu'); location.search = p.toString(); };
 
   const garden = await (await fetch('data/garden.json')).json();
+  // ?only=name,name… keeps just those plants; the bed re-arranges itself around them
+  if (params.has('only')) { const keep = params.get('only').split(','); garden.plants = garden.plants.filter((p) => keep.includes(p.name)); }
   $('#stat-steps').textContent = garden.n_steps ? `${(garden.n_steps / 1000).toFixed(0)}k steps each` : '';
   state.totalBytes = garden.plants.reduce((s, p) => s + p.bytes, 0);
 
@@ -526,7 +528,8 @@ async function main() {
     const eye = [c.target[0] + c.dist * Math.cos(c.pitch) * Math.sin(c.yaw), c.target[1] + c.dist * Math.sin(c.pitch), c.target[2] + c.dist * Math.cos(c.pitch) * Math.cos(c.yaw)];
     const fovy = 0.62, proj = M4.persp(fovy, w / h, 0.1, 80, be.zo), view = M4.lookAt(eye, c.target, [0, 1, 0]);
     const wide = w / h > 1.25, wantShift = state.shift != null ? state.shift : !wide ? 0 : state.focus >= 0 ? 0.16 : state.embed ? 0 : -Math.min(0.32, 330 / canvas.clientWidth);
-    state.shiftNow = state.poster || state.shiftNow == null ? wantShift : lerp(state.shiftNow, wantShift, k); proj[8] = state.shiftNow; // room for the title, or for the plant card proj[9] = state.lift != null ? state.lift : (w < h && state.focus >= 0 ? -0.3 : 0.06); // bed sits right of the title, slightly low; on a phone a focused plant rides above its card
+    state.shiftNow = state.poster || state.shiftNow == null ? wantShift : lerp(state.shiftNow, wantShift, k); proj[8] = state.shiftNow; // room for the title, or for the plant card
+    proj[9] = state.lift != null ? state.lift : (w < h && state.focus >= 0 ? -0.3 : 0.06); // slightly low; on a phone a focused plant rides above its card
     const vp = M4.mul(proj, view);
     const projPx = (h / 2) / Math.tan(fovy / 2);
 

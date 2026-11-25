@@ -13,7 +13,7 @@ step and no server side, so it can live anywhere a folder of files can.
 | `garden.js` | The scene. Two renderers over the same data: WebGPU when the browser has it, WebGL2 otherwise. |
 | `data/garden.json` | One entry per plant: scan days, organs, bounding box, file name. |
 | `data/*.bin.gz` | One packed point trajectory per plant (positions and normals for every frame). |
-| `media/` | A 4K still, a 1080p video and a square GIF for slides. |
+| `media/` | 4K stills, a 1080p video and square GIFs for slides. |
 | `tools/grow_garden.sh` | Regrows `data/` from a GrowFields checkout. |
 | `tools/export_garden.py` | Packs the dense-interpolation PLYs into `data/`. |
 
@@ -59,9 +59,10 @@ with `Content-Encoding: gzip`, the page notices the data is already unpacked and
 | `media/growfields-garden-title-4k.png` | 3840×2160 still with the title and authors, no controls. |
 | `media/growfields-garden-clean-4k.png` | The same view with no text at all. |
 | `media/growfields-garden-1080p.mp4` | 14 s, 1920×1080, 30 fps, H.264: the whole bed growing while the camera orbits. |
+| `media/growfields-four-species-square-720.gif` | 720×720 looping GIF, small title only: maize, sorghum, tobacco and tomato growing together. |
 | `media/growfields-maize-square-720.gif` | 720×720 looping GIF of one maize plant growing, small title only. |
-| `media/growfields-maize-square-540.gif` | The same at 540×540, for when file size matters. |
-| `media/growfields-maize-square-720.mp4` | The same frames as H.264, a fraction of the GIF's size. |
+| `media/*-square-540.gif` | The same two at 540×540, for when file size matters. |
+| `media/*-square-720.mp4` | The same frames as H.264, a fraction of the GIF's size. |
 
 In Google Slides a GIF goes in with Insert → Image and loops by itself. A video has to be uploaded
 to Google Drive first and inserted with Insert → Video; Drive plays it back at up to 1080p, which
@@ -78,7 +79,8 @@ is why the video is rendered at that size. All of these were captured from the p
 - URL switches: `?backend=webgl2` or `?backend=webgpu` forces a renderer (the badge at the top
   right does the same), `?u=0.8` opens paused at 80 % of the growth, `?embed` is described above,
   and `?poster` hides the controls for a screenshot (`?poster=title` keeps the title and
-  authors, `?poster=name` only a small title; add `&solo=<sequence name>` to show one plant alone).
+  authors, `?poster=name` only a small title; add `&solo=<sequence name>` to show one plant alone). `?only=<name>,<name>` keeps a chosen few
+  plants and re-arranges the bed around them.
 
 ## How the plants were made
 
