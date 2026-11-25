@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GrowFields Garden</title>
+<meta name="description" content="A living point-cloud garden grown with GrowFields (ECCV 2026): every plant is a fresh run of the released code, rendered with WebGPU and WebGL2.">
+<meta name="theme-color" content="#03060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#eaf3e6; --dim:#9db3a4; --faint:#5f7568; --line:rgba(190,230,200,.16);
+  --glass:rgba(8,18,17,.58); --leaf:#b9ef5a; --teal:#3fd0a4; --amber:#f0c06a; --bg:#03060a;
+  --serif:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;background:var(--bg);color:var(--ink);overflow:hidden;font-family:var(--mono);font-size:12px;-webkit-font-smoothing:antialiased}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;opacity:0;transition:opacity 1.6s ease}
+body.poster #scene{transition:none}
+#scene:active{cursor:grabbing}
+body.ready #scene{opacity:1}
+#vignette{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(120% 90% at 50% 46%,transparent 42%,rgba(2,5,8,.72) 100%),
+  linear-gradient(180deg,rgba(3,6,10,.72) 0%,transparent 26%,transparent 70%,rgba(3,6,10,.86) 100%)}
+#tags{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;left:0;top:0;pointer-events:auto;cursor:pointer;background:none;border:0;color:var(--ink);font:inherit;
+  padding:4px 8px 12px;text-align:center;white-space:nowrap;opacity:0;transition:opacity .25s;will-change:transform}
+.tag::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:10px;background:linear-gradient(var(--line),transparent)}
+.tag b{font-family:var(--serif);font-weight:500;font-size:14px;letter-spacing:.01em;margin-right:6px}
+.tag i{font-style:normal;color:var(--dim);font-size:10px;text-transform:uppercase;letter-spacing:.14em}
+.tag .day{display:block;color:var(--dim);font-size:10px;margin-top:1px;font-variant-numeric:tabular-nums;opacity:0;transition:opacity .2s}
+.tag:hover .day,.tag.on .day,.tag:focus-visible .day{opacity:1}
+.tag:hover b,.tag.on b{color:var(--leaf)} .tag.on .day{color:var(--dim)}
+.tag:focus-visible{outline:1px solid var(--leaf);outline-offset:2px;border-radius:6px}
+
+#hero{position:fixed;left:clamp(16px,3.2vw,44px);top:clamp(14px,3vh,36px);max-width:min(560px,82vw);pointer-events:none}
+#hero > *{pointer-events:auto}
+.eyebrow{display:flex;gap:10px;align-items:center;color:var(--dim);letter-spacing:.22em;text-transform:uppercase;font-size:10.5px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--leaf)}
+h1{font-family:var(--serif);font-weight:340;font-size:clamp(44px,7.4vw,96px);line-height:.92;letter-spacing:-.035em;margin:.16em 0 .12em;
+  font-variation-settings:"opsz" 144;text-wrap:balance}
+h1 span{font-style:italic;font-weight:300;color:var(--leaf)}
+.sub{font-family:var(--serif);font-size:clamp(14px,1.5vw,18px);line-height:1.35;color:#cfe0d2;margin:0 0 .9em;max-width:32em;font-weight:340}
+.authors{color:var(--dim);line-height:1.7;margin:0 0 1em;max-width:46em;font-size:11px}
+.authors b{color:var(--ink);font-weight:500}
+.links{display:flex;flex-wrap:wrap;gap:6px}
+.links a{color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:5px 11px;border-radius:999px;background:var(--glass);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:border-color .2s,color .2s,background .2s}
+.links a:hover,.links a:focus-visible{border-color:var(--leaf);color:var(--leaf);outline:none}
+.links a.main{background:var(--leaf);color:#08130a;border-color:var(--leaf);font-weight:500}
+.links a.main:hover{background:#d4ff86;color:#08130a}
+
+.sub,.authors,.links,#method,.hint{transition:opacity .5s}
+body.focused .sub,body.focused .authors,body.focused .links,body.focused #method,body.focused .hint{opacity:0;pointer-events:none}
+#panel{position:fixed;right:clamp(12px,2.4vw,32px);top:clamp(14px,3vh,34px);display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:999px;background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:2px}
+.seg button,.chip{font:inherit;color:var(--dim);background:none;border:0;padding:5px 11px;border-radius:999px;cursor:pointer;letter-spacing:.04em}
+.seg button.on{background:rgba(185,239,90,.16);color:var(--leaf)}
+.seg button:hover{color:var(--ink)}
+.chip{border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.chip.on{color:var(--amber);border-color:rgba(240,192,106,.45)}
+#backend{color:var(--teal);border-color:rgba(63,208,164,.4)}
+#backend::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:currentColor;margin-right:7px;box-shadow:0 0 8px currentColor;vertical-align:1px}
+#backend[data-be="WebGL2"]{color:var(--amber);border-color:rgba(240,192,106,.4)}
+button:focus-visible{outline:1px solid var(--leaf);outline-offset:2px}
+
+#method{position:fixed;left:clamp(16px,3.2vw,44px);bottom:92px;width:min(330px,80vw);padding:14px 16px 13px;border:1px solid var(--line);border-radius:14px;
+  background:var(--glass);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#method .eq{font-family:var(--serif);font-size:21px;font-style:italic;letter-spacing:.01em;margin:0 0 8px;color:var(--ink);font-weight:340}
+#method .eq sub{font-size:.62em;font-style:normal} #method .eq em{color:var(--leaf)}
+#method p{margin:0;color:var(--dim);line-height:1.6;font-size:11px}
+#method .stats{display:flex;gap:14px;margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+#method .stats div{display:flex;flex-direction:column;gap:1px}
+#method .stats b{font-family:var(--serif);font-weight:400;font-size:19px;color:var(--ink);font-variant-numeric:tabular-nums}
+#method .stats span{color:var(--faint);font-size:9.5px;text-transform:uppercase;letter-spacing:.14em}
+#method .fine{margin-top:9px;color:var(--faint);font-size:10px;line-height:1.55}
+
+#card{position:fixed;right:clamp(12px,2.4vw,32px);top:50%;width:min(300px,84vw);transform:translate(24px,-50%);opacity:0;pointer-events:none;
+  transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1);padding:16px 18px;border:1px solid var(--line);border-radius:14px;
+  background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#card.show{opacity:1;transform:translate(0,-50%);pointer-events:auto}
+#card h3{font-family:var(--serif);font-weight:400;font-size:26px;margin:0;letter-spacing:-.01em}
+#card h3 em{display:block;font-size:13px;color:var(--dim);font-weight:340;margin-top:2px}
+#card .seq{color:var(--faint);margin:6px 0 12px;font-size:10.5px}
+#card dl{margin:0;display:grid;gap:7px}
+#card dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1px solid var(--line);padding-top:7px}
+#card dt{color:var(--faint);text-transform:uppercase;letter-spacing:.14em;font-size:9.5px}
+#card dd{margin:0;text-align:right;color:var(--ink)} #card dd small{color:var(--dim);font-size:10px;margin-left:4px}
+#card .note{color:var(--faint);font-size:10px;line-height:1.55;margin:12px 0 0}
+#card .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--dim);font-size:20px;cursor:pointer;line-height:1;padding:4px 6px}
+#card .x:hover{color:var(--leaf)}
+
+#timeline{position:fixed;left:clamp(16px,3.2vw,44px);right:clamp(12px,2.4vw,32px);bottom:clamp(14px,3vh,30px);display:flex;align-items:center;gap:14px}
+#play{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--glass);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  cursor:pointer;position:relative;color:var(--leaf)}
+#play::before,#play::after{content:"";position:absolute;top:13px;width:4px;height:14px;background:currentColor;border-radius:1px}
+#play::before{left:14px} #play::after{right:14px}
+#play.paused::before{left:16px;top:12px;width:0;height:0;background:none;border-left:11px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;border-radius:0}
+#play.paused::after{display:none}
+#play:hover{border-color:var(--leaf)}
+#bar{flex:1;position:relative;height:40px;display:flex;align-items:center;--p:0}
+#bar::before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--line)}
+#bar::after{content:"";position:absolute;left:0;height:2px;width:calc(var(--p)*100%);background:linear-gradient(90deg,var(--teal),var(--leaf));box-shadow:0 0 12px rgba(185,239,90,.5)}
+#time{position:relative;z-index:1;width:100%;margin:0;appearance:none;-webkit-appearance:none;background:none;height:40px;cursor:pointer}
+#time::-webkit-slider-runnable-track{height:40px;background:none}
+#time::-moz-range-track{height:40px;background:none}
+#time::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:var(--leaf);margin-top:13.5px;box-shadow:0 0 0 4px rgba(185,239,90,.16),0 0 16px rgba(185,239,90,.7)}
+#time::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--leaf);box-shadow:0 0 0 4px rgba(185,239,90,.16),0 0 16px rgba(185,239,90,.7)}
+.readout{flex:none;text-align:right;min-width:92px;line-height:1.35}
+.readout b{display:block;font-family:var(--serif);font-weight:340;font-size:24px;font-variant-numeric:tabular-nums;color:var(--ink)}
+.readout span{color:var(--faint);text-transform:uppercase;letter-spacing:.16em;font-size:9.5px}
+#loading{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);color:var(--dim);letter-spacing:.2em;text-transform:uppercase;font-size:10px;transition:opacity .6s}
+#loading.done{opacity:0} #loading.error{color:#ff9d8a;letter-spacing:.02em;text-transform:none;max-width:80vw;text-align:center}
+#dedication{position:fixed;right:clamp(12px,2.4vw,32px);bottom:86px;margin:0;font-family:var(--serif);font-style:italic;font-size:14px;color:var(--dim);text-align:right;font-weight:340}
+#dedication b{font-weight:400;color:var(--amber);font-style:normal}
+.hint{position:fixed;left:50%;bottom:70px;transform:translateX(-50%);color:var(--faint);letter-spacing:.16em;text-transform:uppercase;font-size:9.5px;white-space:nowrap}
+body.embed #hero,body.embed #method,body.embed #dedication{display:none}
+body.poster #panel,body.poster #method,body.poster #timeline,body.poster .hint,body.poster #loading,body.poster #card,body.poster #dedication{display:none}
+body.poster-clean #hero{display:none} body.poster .links{display:none}
+body.poster-name .eyebrow,body.poster-name .sub,body.poster-name .authors{display:none}
+body.poster-name #hero{left:5vw;top:3.6vw} body.poster-name h1{font-size:8.6vw;margin:0}
+body.poster-title #hero{max-width:none;left:4.2vw;top:5.4vh}
+body.poster-title .eyebrow{font-size:1.02vw;letter-spacing:.3em} body.poster .eyebrow .tail{display:none}
+body.poster-title h1{font-size:11.2vw;margin:.1em 0 .1em -.04em}
+body.poster-title .sub{font-size:1.9vw;max-width:19em;margin-bottom:1.15em;color:#dbe9dc;line-height:1.25}
+body.poster-title .authors{font-size:1.06vw;line-height:1.95;max-width:37vw;color:#b4c7b9}
+body.poster-title #vignette{background:linear-gradient(90deg,rgba(2,5,8,.8) 0%,rgba(2,5,8,.35) 34%,transparent 58%),radial-gradient(120% 90% at 58% 50%,transparent 45%,rgba(2,5,8,.7) 100%)}
+body.poster-title .authors b{font-size:1.55em;color:#fff;font-family:var(--serif);font-weight:400;letter-spacing:.005em;margin-right:.15em}
+body.poster-title .authors .aff{display:block;color:#7d9486;font-size:.88em;letter-spacing:.08em;margin-top:.3em}
+body.poster-title .authors br{display:none}
+@media (max-width:820px){
+  #method,.hint,.authors,.eyebrow .tail{display:none}
+  #panel{top:auto;bottom:74px;left:16px;right:12px;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:6px}
+  .seg button,.chip{padding:5px 9px}
+  #dedication{left:16px;right:auto;bottom:112px;font-size:12px;text-align:left}
+  #card{top:auto;bottom:140px;left:12px;right:12px;width:auto;transform:translate(0,16px);padding:12px 14px}
+  #card.show{transform:none} #card .note{display:none} #card h3{font-size:21px} #card .seq{margin:4px 0 8px}
+  .readout{min-width:64px} .readout span{display:none}
+}
+@media (max-height:620px){ #method{display:none} }
+@media (prefers-reduced-motion:reduce){ #scene{transition:none} }
+</style>
+</head>
+<body>
+<canvas id="scene" aria-label="Twelve point-cloud plants growing on a dark circular bed"></canvas>
+<div id="vignette"></div>
+<div id="tags"></div>
+
+<header id="hero">
+  <div class="eyebrow">ECCV 2026<span class="tail"> · a garden grown from the released code</span></div>
+  <h1>Grow<span>Fields</span></h1>
+  <p class="sub">Compositional 4D neural fields for topology-changing plant growth.</p>
+  <p class="authors"><b>Joaquin Gajardo</b>, Michele Volpi, Marko Mihajlovic, Siyu Tang, Lukas Roth, Sergey Prokudin<br><span class="aff">ETH Zürich · Swiss Data Science Center · Martin-Luther-Universität Halle-Wittenberg</span></p>
+  <nav class="links">
+    <a class="main" href="https://joaquin-gajardo.github.io/growfields">Project page</a>
+    <a href="https://link.springer.com/chapter/10.1007/978-3-032-37393-9_22">Paper</a>
+    <a href="https://arxiv.org/abs/2607.03330">arXiv</a>
+    <a href="https://github.com/Joaquin-Gajardo/growfields">Code</a>
+    <a href="https://www.youtube.com/watch?v=louiQX7MIqM">Video</a>
+    <a href="https://hdl.handle.net/20.500.11850/806887">Data</a>
+  </nav>
+</header>
+
+<div class="hint">drag to orbit · scroll to zoom · click a plant</div>
+
+<aside id="panel">
+  <button id="backend" class="chip" type="button">…</button>
+  <div class="seg" id="modes" role="group" aria-label="Colour">
+    <button type="button" class="on" data-mode="0">organs</button>
+    <button type="button" data-mode="1">velocity</button>
+    <button type="button" data-mode="2">normals</button>
+  </div>
+  <button id="glow" class="chip on" type="button">growth glow</button>
+</aside>
+
+<section id="method">
+  <p class="eq">dx/dt = f<sub>θ</sub>(x, t, <em>z<sub>i</sub></em>)</p>
+  <p>One SIREN velocity field per plant, shared by every organ and told apart only by a learned code <em style="color:var(--leaf);font-style:normal">z</em>. Each stem and leaf is integrated forward from its own first scan, so new leaves simply join the field when they emerge.</p>
+  <div class="stats">
+    <div><b id="stat-plants">–</b><span>plants</span></div>
+    <div><b id="stat-organs">–</b><span>organs</span></div>
+    <div><b id="stat-points">–</b><span>points</span></div>
+  </div>
+  <p class="fine">Trained for this page with the public repository on TrackPlant3D, <span id="stat-steps"></span> (the paper trains 50k). The glow marks where the field is moving fastest.</p>
+</section>
+
+<aside id="card" aria-live="polite"></aside>
+<p id="dedication">for <b>Joaquin</b> — congratulations on ECCV 2026</p>
+<div id="loading">sowing…</div>
+
+<footer id="timeline">
+  <button id="play" type="button" aria-label="Pause"></button>
+  <div id="bar"><input id="time" type="range" min="0" max="1000" value="0" aria-label="Growth, from first scan to last"></div>
+  <div class="readout"><b id="clock">00%</b><span>first → last scan</span></div>
+</footer>
+
+<script type="module" src="garden.js"></script>
+</body>
+</html>
