@@ -26,6 +26,7 @@
   },
   "notes": [
     "No original trajectory arrays copied; frozen reports and prepared-data fingerprints only.",
-    "No upstream license was present in the source checkout; no new licensing terms assigned."
+    "No upstream license was present in the source checkout; no new licensing terms assigned.",
+    "trajectory_codec/primitives/ ports viewer/compress_4ever.py, written by the repository owner for the 4EVER repository (fork miya9756/4EVER, branch compressed-streams, commit 2d61f98033cad4d32909c20b8e5e118eb79f87f3); the .4evs v1 bytes are kept identical, and tests/test_primitives_codec.py checks them against that script."
   ]
 }

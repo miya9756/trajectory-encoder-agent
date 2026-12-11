@@ -1,6 +1,6 @@
 # Recorded evidence
 
-This folder holds measurements, not guidance. To use the system, read the [README](../README.md). To understand the method and the results, read the [paper](../paper/trajectory-encoder-agent.pdf), which is the one document for human readers.
+This folder holds measurements, not guidance. To use the system, read the [README](../README.md) and the [full reference](../README.agent.md). To understand the method and the results, read the [paper](../paper/trajectory-encoder-agent.pdf), which is the one document for human readers.
 
 | Path | Contents | Read it when |
 | --- | --- | --- |

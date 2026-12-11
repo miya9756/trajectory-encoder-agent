@@ -76,6 +76,12 @@ vertex ranges, through the mesh selector with four, five and six members.
 ``further_tiles_dev.csv`` and the ``dyn3dgs-dev`` rows are the development
 scene on which the two added point-field members were chosen.
 
+``paper/data/fever4d_scenes.csv`` and ``fever4d_summary.json`` copy
+``docs/benchmarks/4ever-scenes``: the seventeen scenes of the 4EVER release,
+written as ``.4evs`` files with the default settings by ``compress_4ever.py``
+of the 4EVER repository and rendered against the original files, and Bike 1
+written again by this system (``trajectory compress``) to the identical file.
+
     python paper/make_assets.py
 """
 
@@ -298,6 +304,34 @@ QUOTED = {
         ('growfields', 'morton+basis+sparse', 'strict', 2),
     ],
     'wins of the single path': 154,
+}
+# Scenes of 4D ellipsoids, the ``primitives`` scope (see the module text).
+FEVER4D_SHA256 = {
+    'fever4d_scenes.csv': '8b0f5dc96c369539f2eb289e0de01454b6ce599798dd6687a7a72b84f311a909',
+    'fever4d_summary.json': 'b0a3db27fa24831252d3a9f064ca5f2b8b8a1d7f1e5c9bb473cef208834e37c3',
+}
+FEVER4D_GROUPS = (
+    ('Neural 3D Video', 'Neural 3D Video'),
+    ('Google Immersive', 'Google Immersive'),
+    ('SelfCap', 'SelfCap'),
+    ('SelfCap, benchmark windows', 'SelfCap windows'),
+)
+# Every number the text quotes for them; checked by ``fever4d_tables``.
+QUOTED_FEVER4D = {
+    'scenes': 17,
+    'primitives per scene, millions': ['1.0', '3.0'],
+    'source MB, archive MB, percent, ratio': ['1{,}260.8', '349.2', '27.7', '3.61'],
+    'mean PSNR of a scene, dB': ['35.0', '44.0'],
+    'first segment, MB': ['8.2', '15.8'],
+    'Coffee Martini, every code kept: MB, dB, SH percent': ['27.4', '55.2', '45'],
+    'Coffee Martini, palette: MB, dB, SH percent, geometry and motion percent': [
+        '18.0',
+        '38.2',
+        '17',
+        '69',
+    ],
+    'Bike 1 by this system: s, palette s, GB, estimate GB': ['683', '563', '1.46', '1.59'],
+    'Bike 1 by the 4EVER script: s, GB': ['652', '2.59'],
 }
 # The sparse residual stage on the fields outside the thirteen-field study:
 # the shipped defaults under ``sparse_plan.json`` (``adopt-nov16``), and the
@@ -2366,6 +2400,126 @@ def study_checks(
         raise AssertionError(sorted(k for k in set(q) | set(QUOTED) if q.get(k) != QUOTED.get(k)))
 
 
+def _range(values, fmt):
+    low, high = fmt % min(values), fmt % max(values)
+    return low if low == high else low + '--' + high
+
+
+def fever4d_tables():
+    """The 4EVER scenes per group (main text) and per scene (supplement)."""
+    for name, digest in FEVER4D_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    scenes = _table('fever4d_scenes.csv')
+    summary = json.loads((DATA / 'fever4d_summary.json').read_text())
+    for r in scenes:
+        for key in ('primitives', 'source_bytes', 'archive_bytes', 'start_bytes', 'max_seek_bytes'):
+            r[key] = int(r[key])
+        for key in ('seconds', 'segment_seconds', 'psnr_mean_db', 'psnr_min_db'):
+            r[key] = float(r[key])
+        assert int(r['psnr_views']) == 10
+    assert len({r['slug'] for r in scenes}) == len(scenes)
+    assert [g for g, _ in FEVER4D_GROUPS] == list(dict.fromkeys(r['group'] for r in scenes))
+    source = sum(r['source_bytes'] for r in scenes)
+    archive = sum(r['archive_bytes'] for r in scenes)
+    totals = summary['totals']
+    assert (source, archive) == (totals['source_bytes'], totals['archive_bytes'])
+    # Bike 1 written again by this system and by the script: the recorded file.
+    again, script = summary['reencoded_here'], summary['reference_script_bike_1']
+    bike = next(r for r in scenes if r['slug'] == again['scene'])
+    assert again['archive_sha256'] == script['archive_sha256'] == bike['archive_sha256']
+    assert again['archive_bytes'] == bike['archive_bytes']
+    mb = 1e6
+
+    def row(title, part):
+        return '%s & %d & %s & %s & %s & %.2f & %s & %s \\\\' % (
+            title,
+            len(part),
+            _range([r['primitives'] / mb for r in part], '%.1f'),
+            '{:,.1f}'.format(sum(r['source_bytes'] for r in part) / mb).replace(',', '{,}'),
+            '%.1f' % (sum(r['archive_bytes'] for r in part) / mb),
+            sum(r['source_bytes'] for r in part) / sum(r['archive_bytes'] for r in part),
+            _range([r['start_bytes'] / mb for r in part], '%.1f'),
+            _range([r['psnr_mean_db'] for r in part], '%.1f'),
+        )
+
+    lines = [row(t, [r for r in scenes if r['group'] == g]) for g, t in FEVER4D_GROUPS]
+    lines += [r'\midrule', row('All', scenes)]
+    (OUT / 'table_fever4d.tex').write_text('\n'.join(lines) + '\n')
+    lines = []
+    for group, title in FEVER4D_GROUPS:
+        if lines:
+            lines.append(r'\midrule')
+        lines.append(r'\multicolumn{9}{@{}l}{\emph{%s}}\\' % group)
+        for r in (r for r in scenes if r['group'] == group):
+            lines.append(
+                '%s & %s & %.2f & %.1f & %.1f & %.1f & %.1f & %.1f & %.1f \\\\'
+                % (
+                    r['scene'],
+                    '{:,}'.format(r['primitives']).replace(',', '{,}'),
+                    r['seconds'],
+                    r['segment_seconds'],
+                    r['archive_bytes'] / mb,
+                    r['start_bytes'] / mb,
+                    r['max_seek_bytes'] / mb,
+                    r['psnr_mean_db'],
+                    r['psnr_min_db'],
+                )
+            )
+    (OUT / 'table_fever4d_scenes.tex').write_text('\n'.join(lines) + '\n')
+    exact, parts = summary['coffee_martini_exact_sh'], summary['coffee_martini_bytes_by_part']
+    coffee = next(r for r in scenes if r['slug'] == 'coffee_martini')
+    raw, palette = parts['lossless_sh'], parts['palette_65536']
+    assert sum(raw.values()) == exact['archive_bytes']
+    assert sum(palette.values()) == coffee['archive_bytes']
+    q = {
+        'scenes': len(scenes),
+        'primitives per scene, millions': [
+            '%.1f' % (min(r['primitives'] for r in scenes) / mb),
+            '%.1f' % (max(r['primitives'] for r in scenes) / mb),
+        ],
+        'source MB, archive MB, percent, ratio': [
+            '{:,.1f}'.format(source / mb).replace(',', '{,}'),
+            '%.1f' % (archive / mb),
+            '%.1f' % (100 * archive / source),
+            '%.2f' % (source / archive),
+        ],
+        'mean PSNR of a scene, dB': [
+            '%.1f' % min(r['psnr_mean_db'] for r in scenes),
+            '%.1f' % max(r['psnr_mean_db'] for r in scenes),
+        ],
+        'first segment, MB': [
+            '%.1f' % (min(r['start_bytes'] for r in scenes) / mb),
+            '%.1f' % (max(r['start_bytes'] for r in scenes) / mb),
+        ],
+        'Coffee Martini, every code kept: MB, dB, SH percent': [
+            '%.1f' % (exact['archive_bytes'] / mb),
+            '%.1f' % exact['psnr_mean_db'],
+            '%.0f' % (100 * raw['SH'] / exact['archive_bytes']),
+        ],
+        'Coffee Martini, palette: MB, dB, SH percent, geometry and motion percent': [
+            '%.1f' % (coffee['archive_bytes'] / mb),
+            '%.1f' % coffee['psnr_mean_db'],
+            '%.0f' % (100 * palette['SH'] / coffee['archive_bytes']),
+            '%.0f' % (100 * (palette['Geometry'] + palette['Motion']) / coffee['archive_bytes']),
+        ],
+        'Bike 1 by this system: s, palette s, GB, estimate GB': [
+            '%.0f' % again['wall_seconds'],
+            '%.0f' % again['palette_seconds'],
+            '%.2f' % (again['peak_resident_bytes'] / 1e9),
+            '%.2f' % (again['estimated_workspace_mib'] * 2**20 / 1e9),
+        ],
+        'Bike 1 by the 4EVER script: s, GB': [
+            '%.0f' % script['wall_seconds'],
+            '%.2f' % (script['peak_resident_bytes'] / 1e9),
+        ],
+    }
+    if q != QUOTED_FEVER4D:
+        import pprint
+
+        pprint.pprint(q, width=96)
+        raise AssertionError(sorted(k for k in q if q[k] != QUOTED_FEVER4D.get(k)))
+
+
 def main():
     OUT.mkdir(exist_ok=True)
     rows = load()
@@ -2437,6 +2591,7 @@ def main():
     further_fields_table(tiled, ('water3d',), 'table_further_particles.tex')
     further_mesh_tables(meshes, meta)
     further_dev_table(dev)
+    fever4d_tables()
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 

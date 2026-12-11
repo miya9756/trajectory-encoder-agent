@@ -13,6 +13,9 @@ dependencies = ["numpy>=1.24", "scipy>=1.11", "numba>=0.59", "zstandard>=0.22", 
 reports = ["matplotlib>=3.6"]
 # The optional ZFP comparison of the native benchmarks.
 zfp = ["zfpy==1.0.1"]
+# 4EVER scenes (scope primitives): lossless WebP planes. The bytes of an archive depend on the
+# libwebp inside Pillow; the conformance test pins the version it was recorded with.
+primitives = ["Pillow>=10.1"]
 
 [project.scripts]
 trajectory = "trajectory_agent.main:main"

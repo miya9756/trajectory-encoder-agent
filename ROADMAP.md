@@ -55,7 +55,8 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C21 | 17 Nov | `e56403d` | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
 | C22 | 17 Nov | `d0b3c20` | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
 | C23 | 17 Nov | `35e3843` | Seven archives of CC BY data under `archives/`, with Git LFS | Six cloth meshes and the GrowFields field at the tightest tolerance, 4.6 MB |
-| C24 | 17 Nov | this commit | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
+| C24 | 17 Nov | `2c5d0ed` | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
+| D1 | 11 Dec | this commit | 4EVER scenes as the sixth scope, `primitives` | The 4EVER compressor's bytes, audited per attribute on every primitive |
 
 ## Selector lists over time
 
@@ -302,6 +303,18 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - All calls that only some systems offer now go through `trajectory_common/platform_limits.py`. Linux is strict as before. Elsewhere the limits that exist are installed, the missing ones are named once on stderr and written into the run's record (`platform_limits`). Without alarm signals a deadline is delivered by a timer thread and takes effect between Python instructions.
 - Checked by hiding capabilities in fresh processes on Linux (`tests/test_platform_limits.py`): the quick start for points and for a mesh, decoding and the viewer's export run with the limits of macOS and of Windows hidden, and the archives are byte-identical to those written with all limits. The owner ran the viewer on a Mac. Windows has not been run natively; the author encoders and the GPU sorter remain Linux programs.
 
+## Phase D: scenes of primitives (from 11 December)
+
+### D1. 4EVER scenes as a scope (11 December)
+- Before this round, outside this repository (8 to 10 December, *session record*): the owner compressed the 17 scenes of the 4EVER release (Hahlbohm et al., 2026), 1 to 3 million dynamic 4D ellipsoids each, into a streamable format of their own, `.4evs` version 1, and offered it to the 4EVER authors as `viewer/compress_4ever.py` with a browser decoder (fork `miya9756/4EVER`, branch `compressed-streams`, `2d61f98`). Positions were not the problem there: each primitive moves on one linear segment, so the trajectory codecs had nothing to fit. The working route was a space-time Morton order, a k-means palette of the spherical-harmonic codes and lossless WebP planes, cut into blocks by the one-second segments in which primitives are visible. 1,260.8 MB became 349.2 MB (3.61 times) at 35.0 to 44.0 dB against renders of the original files. In that work, PLAS inside 64-by-64 tiles saved 2.3% on Coffee Martini; predicting a short-lived primitive from the one it replaces cost more bits than storing it.
+- The owner's question: should that compressor live in this repository, and does it differ so much that it should be a branch at the top? The reply: a sixth scope, beside the others, since `compress_scope` already branches by scope. Below that branch it shares the loop, the catalogue, the adapter, the decoder registry, the capability cards and the limits. What is its own is the record (`PrimitiveSet`, not `Field`), the acceptance (per attribute instead of `epsilon`) and a permission to reorder, as coverage loss needs one.
+- Built: `trajectory_codec/primitives/` (the `.4ever` file, palette, orders, planes, lifespan blocks, archive, audit), the selector `trajectory_agent/primitives.py`, its command line, catalogue rows `morton` and `morton+plas` (profiles `fast` and `thorough`), a decoder route, a capability card and contract `primitives-fever4d-exact-geometry-v1`. Catalogue version 18. The ported code raises errors instead of exiting, checks every length and index of an archive before it allocates, and groups blocks with one sort instead of a scan per segment pair; the bytes it writes are unchanged.
+- Acceptance: each candidate is decoded from its bytes, packed into the `.4ever` file the viewer reads, parsed again and compared with its source through the permutation the encoder wrote: header and every geometry code bit-exact, SH codes exact or their palette entry, every block inside the visible span of its primitives. The palette's error is reported per degree, not bounded.
+- Test: `fast` writes the bytes of `compress_4ever.py` on a synthetic scene (both SH modes; also checked against a live run of the script) and on Bike 1, the one 4EVER scene re-encoded here: the file equals the recorded one (sha256 `f7a227de`), written in 683 s on one core, 563 s of them for the palette. PLAS on the synthetic scene: 1% smaller.
+- Memory: the 4EVER script peaks at 2.6 GB resident on Bike 1, and the first port, which also audits, at 3.0 GB; the estimate checked before the run said 1.2 GB. Most of it was unpacking the SH codes of the whole scene at once (about 1.2 kB per primitive) and the audit's float64 copies. Unpacking, packing and the audit now take 32,768 primitives at a time and write the same bytes; the peak is 1.4 GB, and the estimate (1.5 GB) is calibrated on measured stages so that it covers it.
+- Evidence: `docs/benchmarks/4ever-scenes/` (sizes, hashes and PSNR of the 17 scenes, no scene data); `tests/test_primitives_codec.py`, `tests/test_primitives_selector.py`.
+- Not done: the paper does not describe this scope yet. The 17 scenes are development data for every later change to it; nothing about it has been tested on a scene that was new when it ran.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -329,6 +342,7 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 | Sparse corrections | study fields, tennis tiles, two fluid tiles | no: every test field had been used before (C14) |
 | Rank estimate | written before its first result; first compared on the twelve study meshes | no (C17) |
 | Cheap rig, two mesh rows | 47 mesh fields of the pilots | 17 unread DT4D sequences, new motions of known characters: 0.5% larger than four rows with full fits, 3.2 times faster (C19) |
+| 4EVER scope (`primitives`) | the 17 scenes of the 4EVER release | no: the scope reproduces a compressor designed on those scenes (D1) |
 
 There is no held-out cloth in any round.
 
@@ -358,14 +372,15 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 17 Nov | "do you think we need a new round of refactoring and some optimization to the speeds?" | A profile of where the time goes; the exact speed-ups; no broad refactor (C18) |
 | 17 Nov | "If we can have faster selection of rank with minimal worse rate, then this balance is acceptable." | Two mesh rows with a cheaply fitted rig, accepted at 0.31% more bytes in the pilots (C19) |
 | 17 Nov | "Now it still reads like a post that contains our COT. We can have a separate file to document our experiment order and our key conversations that steered the direction. ... make it into a formal tech report ... remove some text like 'after xxx new datasets we xxx', which contains no information for a reader." | The paper rewritten as a report on the shipped method; this file |
+| 11 Dec | "Can we also have how we compress 4EVER in this repo, as part of the TEA ... should it be an 'if-else' at the highest level?" and "Yes, build phase 1" | 4EVER scenes as a sixth scope sharing the loop, tables and limits; the compressor's bytes kept (D1) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 
 ## Open directions
 
-From the "What is next" list of `README.md`, in its order.
+From the "What is next" list of `README.agent.md`, in its order.
 
-1. **The rest of a dynamic Gaussian scene.** Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality.
+1. **The rest of a dynamic Gaussian scene.** For 4EVER scenes every attribute is stored, geometry exactly (D1). Open: bounds per attribute, so geometry bytes can be traded for appearance; a palette with sparse corrections; evaluation by rendered image quality inside the selector.
 2. **The other choices that may be parameters.** The rank of the base above a rig is fixed at 64 and the bone count at 32. Whether a rig lies under the base is decided by encoding both; an estimate can make that choice only from the fitted rig (C19). A statistic that says "no rig here" before any fit is open.
 3. **Contract questions that are worth bytes.** A triangle list that may be reordered costs about 2 to 4 bits per triangle instead of 16 to 22; a Gaussian field whose rows may be reordered saves the stored row placement (7 to 8% of a tile).
 4. **Selection time.** A compiled inner loop, one decomposition shared between rows that differ only in order, and a path that stops as soon as it cannot win.

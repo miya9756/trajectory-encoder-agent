@@ -1,0 +1,69 @@
+{
+  "schema": "fever4d-scene-measurements-v1",
+  "what": "The 17 scenes of the 4EVER release, each in its Epanechnikov variant (the viewer's default; the release also has Gaussian and constant kernels), compressed to .4evs v1 with the default settings (palette 65,536, 5 k-means iterations, segments of 30 frames, one second at 30 fps and half a second for the SelfCap scenes at 60 fps, Morton order), then rendered at their test cameras.",
+  "encoder": {
+    "program": "viewer/compress_4ever.py of the 4EVER repository, branch compressed-streams of the fork miya9756/4EVER",
+    "sha256_now": "7b641575dbcd0ac69d1cfef01b3e36565114dae7bc17ebfa33942cf7d21dc010",
+    "note": "The files were written before that branch was squashed. Bike 1 was re-encoded from the squashed script and by this repository (trajectory compress, profile fast) on 11 Dec 2026; both files equal the recorded archive_sha256 byte for byte."
+  },
+  "quality": {
+    "measure": "PSNR of renders of the decoded .4ever against renders of the original .4ever at the same test cameras, through a local copy of the 4EVER WebGL viewer; not against captured video",
+    "views_per_scene": "psnr_views"
+  },
+  "timing": "encode_seconds_three_at_once: wall seconds with three encodes running at once on a 24 GB Mac; Coffee Martini was encoded on its own and its time is not recorded. Bike 1 alone took 652 s and 2.59 GB peak resident memory.",
+  "totals": {
+    "source_bytes": 1260762444,
+    "archive_bytes": 349215347,
+    "ratio": 3.6103,
+    "psnr_mean_db_range": [
+      34.98,
+      43.98
+    ]
+  },
+  "coffee_martini_bytes_by_part": {
+    "lossless_sh": {
+      "Colour + opacity": 2502334,
+      "Geometry": 8221206,
+      "Motion": 4147494,
+      "SH": 12423940,
+      "Header": 62522
+    },
+    "palette_65536": {
+      "Colour + opacity": 2502334,
+      "Geometry": 8221206,
+      "Motion": 4147494,
+      "SH": 3134157,
+      "Header": 32222
+    }
+  },
+  "data": "The scenes are not in this repository: Hugging Face dataset fhahlbohm/4ever, no licence stated on its card. This record holds sizes, hashes and scores only.",
+  "reference": "Hahlbohm, Franke, Golyanik, Eisemann and Magnor. 4EVER: Efficient and Exact Rendering for Volumetric Video with 4D Ellipsoids. arXiv:2611.37956, 2026.",
+  "reencoded_here": {
+    "scene": "bike_1",
+    "command": "trajectory compress bike_1.4ever --allow-reorder (profile fast, default limits)",
+    "date": "2026-12-11",
+    "archive_sha256": "f7a227de0fcef75811941252d02c07cb825d79456a93ee3ac1141f04afc89fea",
+    "archive_bytes": 16627474,
+    "wall_seconds": 683.2,
+    "palette_seconds": 562.8,
+    "peak_resident_mib": 1395.1,
+    "estimated_workspace_mib": 1512.4,
+    "machine": "Apple Mac, one core, macOS (no address-space cap available)",
+    "peak_resident_bytes": 1462829056
+  },
+  "coffee_martini_exact_sh": {
+    "what": "Coffee Martini written with --sh raw: every code kept, so the decoded primitives equal the source in another order; the renders differ only through that order, on which the viewer's stochastic transparency draws its samples",
+    "archive_bytes": 27357496,
+    "archive_sha256": "ecb12bb2949c4cde4aadff08dff30389c3daed373c907ef91f7bfe488ae76ef1",
+    "psnr_mean_db": 55.1898,
+    "psnr_min_db": 54.986,
+    "psnr_views": 10
+  },
+  "reference_script_bike_1": {
+    "program": "viewer/compress_4ever.py at 2d61f98, default settings",
+    "wall_seconds": 652.42,
+    "peak_resident_bytes": 2589589504,
+    "measured_by": "/usr/bin/time -l, alone on one core of the same Mac, 11 Dec 2026",
+    "archive_sha256": "f7a227de0fcef75811941252d02c07cb825d79456a93ee3ac1141f04afc89fea"
+  }
+}

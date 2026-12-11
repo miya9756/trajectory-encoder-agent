@@ -9,7 +9,7 @@ Use the repository's inspect/select/compress workflow. The acceptance, evidence 
 
 ## 1. Establish the request
 
-Record shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Read the [guarantees](../../../README.md#what-is-guaranteed).
+Record shape, dtype, coordinate units, timestamps, visibility, maximum position error and resource budget. Read the [guarantees](../../../README.agent.md#what-is-guaranteed).
 
 ## 2. Pick the scope
 
@@ -17,10 +17,11 @@ Profile names are per scope and not interchangeable.
 
 | Data | Scope | Guide |
 | --- | --- | --- |
-| Point tracks, any size, streamed in batches | `trajectory` | [point fields](../../../README.md#point-fields) |
-| Complete bounded XYZ field with births, retirement or gaps; optional author codecs | `observed-field` | [observed fields](../../../README.md#observed-fields) |
-| Fully visible fixed-topology mesh | `mesh` | [meshes](../../../README.md#meshes) |
-| Long fixed-topology sequence | `mesh-sequence` | [long mesh sequences](../../../README.md#long-mesh-sequences) |
+| Point tracks, any size, streamed in batches | `trajectory` | [point fields](../../../README.agent.md#point-fields) |
+| Complete bounded XYZ field with births, retirement or gaps; optional author codecs | `observed-field` | [observed fields](../../../README.agent.md#observed-fields) |
+| Fully visible fixed-topology mesh | `mesh` | [meshes](../../../README.agent.md#meshes) |
+| Long fixed-topology sequence | `mesh-sequence` | [long mesh sequences](../../../README.agent.md#long-mesh-sequences) |
+| 4EVER scene of dynamic 4D ellipsoids (`.4ever`) | `primitives` | [4EVER scenes](../../../README.agent.md#4ever-scenes) |
 
 Discover the scope without loading numerical implementations:
 
@@ -35,6 +36,7 @@ Scope notes:
 
 - **Observed field.** The finite portfolio compares complete visibility-preserving archives with exact IDs and optional labels. The default profile, `sparse`, needs no installed program: the native difference and polynomial rows and an exact linear base with sparse corrections, whose rank is computed from the spectrum of each visibility interval. `with-sparse` adds the MDZ and HRTC rows that still win somewhere when their binaries are supplied. `fast` is the one row `basis+sparse`: no selection and a fraction of the time (see the README's results). Missing or incompatible author candidates are explicit skips. Generic native streaming and whole-field selection retain distinct limits.
 - **Mesh.** `compress --triangles` measures the two staged pipelines of profile `sparse`, `basis+sparse` and `rig32+basis64+sparse` (float32 positions, no installed program); `--pipelines` names another staged profile (`fast` is the single pipeline `basis+sparse`, a linear base at its computed rank; `sparse-thorough` adds two rows with a rig of 64 bones for a slightly smaller archive at about three times the time) and `--profile` the native mesh codecs, which also accept float64. A mesh above 8,192 vertices goes through `select_tiled_mesh`.
+- **Primitives.** There is no `epsilon`: header and geometry are kept bit-exactly, the SH codes exactly (`--sh raw`) or as a palette entry whose error is reported. The primitive order changes, so ask the owner before passing `--allow-reorder`. `fast` writes the bytes of the 4EVER repository's compressor; `thorough` also measures PLAS inside aligned runs of 4096. A scene above about a million primitives needs larger `--work-mib`, `--memory-mib` and `--wall-seconds`; the preflight names the amount instead of starting.
 - **Mesh sequence.** Use bounded temporal windows without mapping the full NPY. Keep one absolute epsilon for the complete sequence, nonoverlapping original-frame ownership and every vertex. Count the complete index, global metadata and independent payload bytes. Original-position audits occur before publication; seeking without source arrays cannot certify distortion again.
 
 ## 3. Run a pilot

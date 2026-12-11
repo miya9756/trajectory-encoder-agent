@@ -14,6 +14,8 @@ Engines:
 - ``hevc``         PLAS grid ordering plus HEVC planes
 - ``staged``       a path through the stage axes below, on a complete mesh
 - ``sparse``       an exact base with sparse corrections, on an observed field
+- ``primitives``   a 4EVER scene as a streamable .4evs archive; rows differ in the
+                   order of the primitives inside each block
 
 A staged row is not a named method but a pipeline: an order of the vertices,
 a stack of bases (each fitted to what the decoded one before it leaves) and
@@ -30,7 +32,7 @@ from types import MappingProxyType
 
 from trajectory_common.mdz_policy import LOGICAL_SAFE_PROFILE
 
-SCOPES = ('trajectory', 'mesh', 'observed-field', 'mesh-staged')
+SCOPES = ('trajectory', 'mesh', 'observed-field', 'mesh-staged', 'primitives')
 MAX_CANDIDATES = 12
 
 # The stage axes of the staged mesh pipelines.
@@ -60,6 +62,9 @@ STAGE_COMPUTED_BASES = (('basis',),)
 STAGE_EXACT_BASES = (
     tuple(stack for stack in STAGE_BASES if stack and stack != ('lattice',)) + STAGE_COMPUTED_BASES
 )
+
+# The orders of the primitives inside a block of a .4evs archive.
+PRIMITIVE_ORDERS = ('morton', 'morton+plas')
 
 
 def stage_label(order, bases, residual):
@@ -185,6 +190,12 @@ _ROWS = {
         for bases in (STAGE_BASES if residual == 'mdz' else STAGE_EXACT_BASES)
         for order in STAGE_ORDERS
     ),
+    # A scene of parametric primitives: every row keeps the same values and
+    # differs only in which primitives become neighbours in the images.
+    'primitives': tuple(
+        dict(label=order, engine='primitives', order=order, options={})
+        for order in PRIMITIVE_ORDERS
+    ),
 }
 
 
@@ -305,6 +316,12 @@ _PROFILES = {
             'rig64+basis64+sparse',
         ),
     },
+    # ``fast`` writes the bytes of the 4EVER repository's compress_4ever.py;
+    # ``thorough`` adds PLAS inside every aligned run of 4096 primitives.
+    'primitives': {
+        'fast': ('morton',),
+        'thorough': PRIMITIVE_ORDERS,
+    },
 }
 
 
@@ -337,6 +354,7 @@ _DEFAULTS = {
     'mesh': 'balanced',
     'observed-field': 'sparse',
     'mesh-staged': 'sparse',
+    'primitives': 'fast',
 }
 # Tiles of a large mesh are articulated fields: the rig rows are worth their time.
 TILED_MESH_PROFILE = 'sparse-rig'

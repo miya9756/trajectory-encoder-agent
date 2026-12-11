@@ -13,6 +13,7 @@ from types import MappingProxyType
 POINTS_CONTRACT = 'points-observed-euclidean-v1'
 MESH_CONTRACT = 'mesh-full-euclidean-v1'
 KNOT_PILOT_CONTRACT = 'knot-pilot-euclidean-v1'
+PRIMITIVES_CONTRACT = 'primitives-fever4d-exact-geometry-v1'
 TRIAL_RESULT_SCHEMA = 'trajectory-trial-result-v1'
 
 
@@ -59,6 +60,18 @@ CONTRACTS = MappingProxyType(
             'all selected original tracks at all timestamps in the declared window',
             'not a mesh',
             'explicit original uint32 track IDs and exact float64 timestamps',
+        ),
+        PRIMITIVES_CONTRACT: ObservationContract(
+            PRIMITIVES_CONTRACT,
+            (3,),
+            ('float16',),
+            'each primitive over the time span its own parameters give',
+            'none: a set of 4D ellipsoids',
+            'not kept: the primitive order changes, which needs the caller\'s explicit permission',
+            coverage_policy='strict; every primitive kept',
+            error='header, fp16 means, temporal means, quaternions, scales, base colour and opacity bit-exact; SH codes exact or the nearest entry of a stored palette, whose error is reported, not bounded',
+            audit='fresh decode of every primitive through the .4ever bytes the viewer reads, paired with its source row by the encoder permutation; streaming blocks checked against every visible span',
+            byte_scope='complete .4evs file: index, header, palette and every image',
         ),
     }
 )

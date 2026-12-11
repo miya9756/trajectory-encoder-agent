@@ -12,10 +12,10 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from .contracts import POINTS_CONTRACT, MESH_CONTRACT
+from .contracts import POINTS_CONTRACT, MESH_CONTRACT, PRIMITIVES_CONTRACT
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 17
+CATALOGUE_VERSION = 18
 SCOPES = (
     'trajectory',
     'mesh',
@@ -24,6 +24,7 @@ SCOPES = (
     'mesh-sequence',
     'observed-field',
     'mesh-staged',
+    'primitives',
 )
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -346,7 +347,7 @@ def _native_card(method):
             authority=backend + ':encode',
             note='Descriptive metadata, not an option validator',
         ),
-        docs=['README.md#point-fields', 'paper/trajectory-encoder-agent.pdf'],
+        docs=['README.agent.md#point-fields', 'paper/trajectory-encoder-agent.pdf'],
     )
     if method in LIBRARY_ONLY_METHODS:
         card['execution_scope'] = (
@@ -505,7 +506,7 @@ for policy in _MESH_POLICIES:
             if method != 'mesh-graph'
             else {'temporal_orders': {'default': [1, 2]}},
         ),
-        docs=['README.md#usage', 'paper/trajectory-encoder-agent.pdf'],
+        docs=['README.agent.md#usage', 'paper/trajectory-encoder-agent.pdf'],
     )
     _CARDS[card['id']] = card
 
@@ -627,7 +628,7 @@ for suffix, variants, role in (
             source_required=False,
             identity='pinned MDZ decoder; stored native witness uses its native decoder',
         ),
-        docs=['README.md#usage', 'docs/demos/cloth/mdz-hybrids/attribution.md'],
+        docs=['README.agent.md#usage', 'docs/demos/cloth/mdz-hybrids/attribution.md'],
     )
     card['limits']['max_configurable_work_bytes'] = 256 << 20
     card['options'] = (
@@ -803,7 +804,7 @@ for name in ('quick', 'balanced', 'thorough'):
             else 'Recorded base order; field coherence does not change this profile'
         ),
         note='Existing profile alias only; library/CLI pilot defaults differ. All configured outer candidates are measured',
-        docs=['README.md#point-fields'],
+        docs=['README.agent.md#point-fields'],
     )
     members = [
         dict(p, capability_id='mesh/' + p['label']) for p in _plain(catalogue.profile('mesh', name))
@@ -819,7 +820,7 @@ for name in ('quick', 'balanced', 'thorough'):
         candidate_count=len(members),
         ordering='Recorded policy order; stable ties',
         note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
-        docs=['README.md#usage'],
+        docs=['README.agent.md#usage'],
     )
 
 _CARDS['mesh-sequence/indexed'] = dict(
@@ -891,7 +892,7 @@ _CARDS['mesh-sequence/indexed'] = dict(
         'Linear playback interpolates canonical adjacent decoded frames; between-sample error is uncertified',
         'Source-free decode verifies integrity/identity and cannot re-audit original-source distortion',
     ],
-    docs=['README.md#long-mesh-sequences'],
+    docs=['README.agent.md#long-mesh-sequences'],
 )
 
 _CARDS['pilot/shared-temporal-knots'] = dict(
@@ -1037,7 +1038,7 @@ _CARDS['observed-field/portfolio'] = dict(
         'Whole-field bounded selection is distinct from the generic native streaming pilot',
         'A whole-action deadline raises with its incomplete plan; failed/partial bytes cannot win',
     ],
-    docs=['README.md#observed-fields', 'README.md#what-is-guaranteed'],
+    docs=['README.agent.md#observed-fields', 'README.agent.md#what-is-guaranteed'],
 )
 
 # Staged mesh pipelines: the rows are the product of the catalogue's stage axes.
@@ -1108,7 +1109,7 @@ _CARDS['mesh-staged/portfolio'] = dict(
         'The generic search loop measures each pipeline alone: no shared fits and no early pruning, so every row has a size on record',
         'Original clock, triangle dtype, triangle order and all vertices are retained; the winner is decoded and audited once more',
     ],
-    docs=['README.md#usage', 'README.md#what-is-guaranteed'],
+    docs=['README.agent.md#usage', 'README.agent.md#what-is-guaranteed'],
 )
 
 _CARDS['mesh-staged/tiled'] = dict(
@@ -1173,7 +1174,7 @@ _CARDS['mesh-staged/tiled'] = dict(
         'Tiles always use the compact identity packet: the format is new and has no earlier bytes to reproduce',
         'A tile without an accepted winner fails the whole mesh and returns the plan so far',
     ],
-    docs=['README.md#usage', 'README.md#what-is-guaranteed'],
+    docs=['README.agent.md#usage', 'README.agent.md#what-is-guaranteed'],
 )
 
 _CARDS['observed-field/tiled'] = dict(
@@ -1245,7 +1246,7 @@ _CARDS['observed-field/tiled'] = dict(
         'Tiles decode one at a time through iter_tiles; decode_tiled_field needs declared room for the dense field',
         'Tiles share no model or prediction, so a field that fits one bounded selection is usually smaller there',
     ],
-    docs=['README.md#observed-fields', 'README.md#what-is-guaranteed'],
+    docs=['README.agent.md#observed-fields', 'README.agent.md#what-is-guaranteed'],
 )
 
 _CARDS['reference/mdz-observed-spatial'] = dict(
@@ -1294,7 +1295,7 @@ _CARDS['reference/mdz-observed-spatial'] = dict(
         'Version-2 spatial kind records actual full/batch10 profile; adp-safe selects batch10 for eligible11..18-frame runs',
         'All-exact fields retain the existing direct observed packet; final original-source audit is mandatory',
     ],
-    docs=['README.md#observed-fields', 'paper/trajectory-encoder-agent.pdf'],
+    docs=['README.agent.md#observed-fields', 'paper/trajectory-encoder-agent.pdf'],
 )
 
 _CARDS['reference/hevc'] = dict(
@@ -1358,7 +1359,7 @@ _CARDS['reference/hevc'] = dict(
         'Source-free decoding reconstructs original rows, clock and source dtype; it does not repeat an original-source error audit',
         'Existing generic/native/mesh and observed quick/balanced/thorough defaults do not automatically run HEVC',
     ],
-    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
+    docs=['README.agent.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
 )
 
 _CARDS['reference/hevc-mesh'] = deepcopy(_CARDS['reference/hevc'])
@@ -1450,7 +1451,7 @@ _CARDS['reference/hevc-native'] = dict(
         'Parent codec workspace is 256 MiB; optional external CUDA Python has separately declared 8 GiB hard address space',
         'No CRF setting is promoted into existing observed, mesh or generic selector profiles',
     ],
-    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
+    docs=['README.agent.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
 )
 
 _CARDS['reference/hevc-native-mesh'] = deepcopy(_CARDS['reference/hevc-native'])
@@ -1523,7 +1524,67 @@ _CARDS['observed-field/base-sparse'] = dict(
         'Clock, mask, row identities, labels, routes and triangles use the compact exact packets',
         'On data where no base fits, such as a fluid at a strict tolerance, nearly every sample is corrected and a dense coder is smaller',
     ],
-    docs=['README.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
+    docs=['README.agent.md#observed-fields', 'ARCHITECTURE.md#where-to-change-things'],
+)
+
+# Scenes of parametric primitives: a 4EVER (FEVER4D) .4ever file as a .4evs archive.
+PRIMITIVE_PROFILES = catalogue.PROFILES['primitives']
+
+_CARDS['primitives/stream-4evs'] = dict(
+    id='primitives/stream-4evs',
+    name='streamable 4EVER scene',
+    kind='field-selector',
+    family='lifespan-blocks-of-lossless-image-planes',
+    scope='primitives',
+    maturity='experimental',
+    contract_id=PRIMITIVES_CONTRACT,
+    execution_scope='One complete .4ever file of dynamic 4D ellipsoids with the SH appearance model',
+    supports=dict(dimensions=[3], dtypes=['float16'], visibility=['complete'], topology=['none']),
+    selectable_in=[],
+    entrypoint='trajectory_agent.primitives:select_primitive_encoder',
+    decoder=dict(
+        entrypoint='trajectory_codec.primitives.stream_archive:decode_archive',
+        external=False,
+        source_required=False,
+        identity='No external program; the same file plays in the 4EVER viewer through its stream.js',
+    ),
+    dependencies=dict(python=['numpy', 'Pillow with WebP'], optional=[], availability='not-probed'),
+    orders=list(catalogue.PRIMITIVE_ORDERS),
+    profiles=list(PRIMITIVE_PROFILES),
+    profile_members={name: list(labels) for name, labels in PRIMITIVE_PROFILES.items()},
+    candidate_descriptions=catalogue.candidates('primitives'),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_primitives=1 << 24,
+        max_source_bytes=1 << 30,
+        max_segments=1 << 10,
+        default_max_work_bytes=3 << 30,
+        default_wall_seconds=3600,
+        max_wall_seconds=6 * 3600,
+        max_candidates=12,
+    ),
+    options=dict(
+        profile=dict(
+            default=catalogue.DEFAULT_PROFILES['primitives'], values=list(PRIMITIVE_PROFILES)
+        ),
+        allow_reorder='Required: the archive does not keep the order of the primitives',
+        sh=dict(default='palette', values=['palette', 'raw']),
+        palette_size=dict(default=65536, minimum=1, maximum=65536),
+        kmeans_iters=dict(default=5, minimum=0, maximum=64),
+        segment_frames=dict(default=30, minimum=1),
+    ),
+    objective='Smallest freshly decoded complete archive whose every primitive passed the audit',
+    input_notes=[
+        'The header and every geometry, opacity and base-colour code are kept bit-exactly',
+        'sh=palette replaces each SH residual by the nearest of a k-means palette fitted once on the source order; its error is measured and reported, not bounded. sh=raw keeps the SH codes exactly',
+        'The primitive order is not kept: the viewer stochastic transparency samples in primitive order, so the noise differs',
+        'Primitives are grouped into blocks by the segments in which they are visible, so a player can start at any segment and stream the rest',
+        'fast is the one order of compress_4ever.py in the 4EVER repository and writes its bytes; thorough adds PLAS inside every aligned run of 4096 primitives',
+        'The audit packs every decoded primitive into the .4ever bytes the viewer reads and compares it with its source row through the encoder permutation',
+        'The 4EVER viewer, not the trajectory player, renders a .4evs scene',
+    ],
+    docs=['README.agent.md#4ever-scenes', 'README.agent.md#what-is-guaranteed'],
 )
 
 for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:

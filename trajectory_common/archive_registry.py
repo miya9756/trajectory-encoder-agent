@@ -199,6 +199,15 @@ _ROUTES = (
         'hevc',
         'mesh',
     ),
+    # A .4evs file is not a container archive: ``trajectory decode`` recognises
+    # its magic and names this kind, so the file still never names a module.
+    DecoderRoute(
+        'primitive-stream-4evs-v1',
+        'trajectory_codec.primitives.stream_archive',
+        'decode_archive',
+        None,
+        'primitives',
+    ),
 )
 ARCHIVE_DECODERS = MappingProxyType({route.kind: route for route in _ROUTES})
 AUTHOR_DECODER_KINDS = MappingProxyType(
