@@ -4,7 +4,7 @@ This file states which third-party data the repository contains, under which ter
 
 ## Data contained in the repository
 
-Seven compressed archives under `archives/`: six cloth meshes of the ClothTransformer dataset and the GrowFields field. Both derive from data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and are passed on under it; `archives/README.md` gives the credits and states what was changed (lossy compression within a stated tolerance). The same seven files are published as a [Hugging Face dataset](https://huggingface.co/datasets/HF-USER/trajectory-encoder-agent-archives) under the same licence and credits.
+Seven compressed archives under `archives/`: six cloth meshes of the ClothTransformer dataset and the GrowFields field. Both derive from data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and are passed on under it; `archives/README.md` gives the credits and states what was changed (lossy compression within a stated tolerance). The same seven files are published as a [Hugging Face dataset](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives) under the same licence and credits.
 
 Nothing else in the repository is third-party geometry. `trajectory_agent/web/player/demo.tview`, the fixtures under `tests/fixtures` and the scenes written by `scripts/make_primitive_example.py` are synthetic. The records under `docs/` and `paper/data` hold sizes, times, hashes, logs and plans of the measurements, not the measured geometry.
 

@@ -35,7 +35,7 @@ trajectory decode example.trc -o restored.npy
 trajectory player serve --archive-dir archives
 ```
 
-The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them); they are also [on Hugging Face](https://huggingface.co/datasets/HF-USER/trajectory-encoder-agent-archives).
+The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them); they are also [on Hugging Face](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives).
 
 Meshes, fields with births, long sequences and 4EVER scenes have their own commands; [README.agent.md](README.agent.md) lists them all.
 

@@ -350,6 +350,7 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
   - 11 modules fail, as they do at `1384923`: their tests install Linux limits in their own children (an address-space cap, CPU affinity, a Python `preexec_fn`) or need CUDA.
   - The two tests of the archive command that the rename fixes now pass.
   - Linux has not been run since the change.
+- Viewer: 4EVER's viewer decodes its scenes in the browser; this player decodes only in Python, and its server answers only `127.0.0.1`. The viewer is therefore a static Hugging Face Space: the page of `build_player.py`, a preview exported from each of the seven archives (float32, at most 1,024 tracks), and a page that opens each through `?preview=`. The previews sit below the player page, because the host's firewall refuses a query that contains `../` (a CloudFront 403 on the first upload). On such a page, with no decoder behind it, the player now calls the view a hosted preview instead of offering a local server it does not have.
 
 ## Negative results in one list
 
