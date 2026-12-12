@@ -35,7 +35,7 @@ trajectory decode example.trc -o restored.npy
 trajectory player serve --archive-dir archives
 ```
 
-The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them).
+The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them); they are also [on Hugging Face](https://huggingface.co/datasets/HF-USER/trajectory-encoder-agent-archives).
 
 Meshes, fields with births, long sequences and 4EVER scenes have their own commands; [README.agent.md](README.agent.md) lists them all.
 
@@ -67,3 +67,7 @@ The 17 scenes of the 4EVER release take 349.2 MB instead of 1,260.8 MB (3.61 tim
 - [ARCHITECTURE.md](ARCHITECTURE.md): where everything is in the code. [AGENTS.md](AGENTS.md): the rules for changing it.
 - [ROADMAP.md](ROADMAP.md): how the work went, what was tried and dropped, and what is next.
 - [Third-party data](LICENSES/DATA-NOTICE.md): what data the repository holds and whom to credit.
+
+## Licence
+
+The code is under the [Apache License 2.0](LICENSE), copyright 2026 Mingyang Song. The PLAS port keeps its author's notice ([PLAS-NOTICE.md](LICENSES/PLAS-NOTICE.md)), and the reference drivers under `benchmarks/reference_drivers/` keep the terms of the encoders they adapt: the HRTC driver is GPL-3.0-or-later ([NOTICE.txt](benchmarks/reference_drivers/NOTICE.txt)). The seven archives are compressed third-party data, passed on under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) with the credits in [archives/README.md](archives/README.md).

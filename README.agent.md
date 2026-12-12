@@ -377,6 +377,8 @@ Tests, each module in its own bounded process:
 python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
 ```
 
+The suite is written for Linux. On macOS it runs, but 11 modules fail because their tests install Linux process limits in their own child processes or need CUDA. Set `TMPDIR` to a folder whose path has no symlinks, because the archive commands refuse such paths and macOS keeps its temporary folder under one.
+
 ## More
 
 - [README.md](README.md): the short introduction for people.

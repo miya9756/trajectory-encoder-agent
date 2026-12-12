@@ -229,6 +229,41 @@ def kill_group(process):
         pass
 
 
+def rename_noreplace(source, target):
+    """Rename ``source`` to ``target`` in one step; refuse a target that exists.
+
+    ``os.rename`` can replace an existing empty directory on Linux and macOS.
+    Linux has ``renameat2`` with ``RENAME_NOREPLACE`` and macOS ``renamex_np``
+    with ``RENAME_EXCL``: both refuse an existing target, races included.
+    Windows never replaces an existing target in ``os.rename``. Elsewhere there
+    is no such call and the rename is refused.
+    """
+    if sys.platform == 'win32':
+        os.rename(source, target)
+        return
+    import ctypes
+    import errno
+
+    libc = ctypes.CDLL(None, use_errno=True)
+    paths = (os.fsencode(source), os.fsencode(target))
+    if sys.platform == 'darwin':
+        operation = getattr(libc, 'renamex_np', None)
+        argtypes = [ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint]
+        arguments = (*paths, 0x4)  # RENAME_EXCL
+    else:
+        operation = getattr(libc, 'renameat2', None)
+        argtypes = [ctypes.c_int, ctypes.c_char_p, ctypes.c_int, ctypes.c_char_p, ctypes.c_uint]
+        arguments = (-100, paths[0], -100, paths[1], 1)  # AT_FDCWD, RENAME_NOREPLACE
+    if operation is None:
+        raise OSError(errno.ENOSYS, 'This platform has no rename that refuses an existing target')
+    operation.argtypes = argtypes
+    operation.restype = ctypes.c_int
+    if operation(*arguments):
+        code = ctypes.get_errno()
+        error = FileExistsError if code == errno.EEXIST else OSError
+        raise error(code, os.strerror(code), str(target))
+
+
 def report():
     """What goes into the record of a run."""
     return dict(

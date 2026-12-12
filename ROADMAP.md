@@ -5,6 +5,7 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 ## Reading this file
 
 - Dates are commit dates (UTC+1), all in 2026. Commit ids are short hashes on `master` unless a branch is named.
+- The public repository starts from one snapshot of this history, taken after `1384923`. The commit ids cited here and in the evidence refer to the development history, which is not public.
 - *The study* is the comparison on thirteen fields: one GrowFields point field with births, six cloth meshes and six DeformingThings4D (DT4D) meshes, each at thirteen tolerances (169 selections).
 - Rates are bits per observed position (b/p); raw float32 positions cost 96. The *middle tolerance* is `0.0005 x` the diagonal of the first frame's bounding box (0.5 source units for GrowFields).
 - Every number is copied from a commit message, a frozen plan, the paper and README as of commit `db4c653`, or a file under `paper/data` or `docs/`. Items marked *session record* come from the log of the working sessions and have no file in the repository.
@@ -56,7 +57,10 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C22 | 17 Nov | `d0b3c20` | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
 | C23 | 17 Nov | `35e3843` | Seven archives of CC BY data under `archives/`, with Git LFS | Six cloth meshes and the GrowFields field at the tightest tolerance, 4.6 MB |
 | C24 | 17 Nov | `2c5d0ed` | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
-| D1 | 11 Dec | this commit | 4EVER scenes as the sixth scope, `primitives` | The 4EVER compressor's bytes, audited per attribute on every primitive |
+| D1 | 11 Dec | `15d810c` | 4EVER scenes as the sixth scope, `primitives` | The 4EVER compressor's bytes, audited per attribute on every primitive |
+| D2 | 11 Dec | `1384923` | Bounds on appearance and on centres | The appearance bound dropped; an optional bound on the centres, a few percent |
+| D3 | 11 Dec | `1384923` | The working-memory estimate recalibrated | Same archives; peaks below the estimate on four scenes |
+| D4 | 12 Dec | after `1384923` | The public release prepared | Apache-2.0, a public snapshot, the archives on Hugging Face; directory publication works on macOS and Windows |
 
 ## Selector lists over time
 
@@ -331,6 +335,22 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Run: three selections through `trajectory compress`, one at a time on the M2. Bike 1: the recorded file in 396 s, 278 s of them for the palette (683 s and 563 s in D1), at 996 MiB against 1,291 MiB. Coffee Martini: the recorded file in 621 s (933 s in D2) at 1,022 MiB (1,644 MiB in D2) against 1,289 MiB. Coffee Martini with a bound of 0.004 units: the archive of D2 again (`9c984fe8`), in 633 s at 1,008 MiB (1,532 MiB in D2) against 1,313 MiB.
 - Evidence: `docs/benchmarks/4ever-scenes/memory/` (the probes before and after each change, the three decisions, the scripts). The runs of D1 and D2 stay as they were measured; the paper and `README.agent.md` quote the new ones.
 
+### D4. The public release prepared (12 December)
+- Asked: put the compressed assets that may be passed on on Hugging Face, open the code, and announce it in a post.
+- Licence: the code is under Apache-2.0 (`LICENSE`, `pyproject.toml`). The PLAS port keeps its author's notice, and the reference drivers keep the terms of the encoders they adapt (the HRTC driver is GPL-3.0-or-later). The seven archives of C23 go to a Hugging Face dataset under CC BY 4.0, with the same credits. The other sources, the 4EVER scenes included, either state no licence or forbid passing the data on.
+- The public repository is one snapshot of this history, taken after `1384923`, not the history itself. The history holds a vertex sample of a DT4D character (`paper/video/points.npz`, deleted in `e56403d`), whose terms forbid passing it on. Checked in the snapshot:
+  - No run of 3,000 or more numbers in any text file, zip member or gzip file.
+  - The only large base64 payloads are PNG and SVG charts in the retired reports.
+  - No e-mail address except the upstream licence contacts, and no token or key.
+  - Workstation paths remain in the evidence, which is kept as it was measured.
+- Found while installing the snapshot afresh on the Mac: `trajectory decode --output-dir` and the observed-field command stopped on macOS, and would have stopped on Windows. Publishing a new directory called Linux `renameat2` directly, and the hidden capabilities of C24 could not simulate that call.
+  - `platform_limits.rename_noreplace` now refuses an existing target on every platform: `renamex_np` with `RENAME_EXCL` on macOS, `os.rename` on Windows. A test runs the real call.
+  - `scripts/run_tests.py` called `resource` directly and stopped on macOS before any test. It now uses the platform layer.
+- The whole suite on the M2: 106 modules, 938 tests, 197 s, with `TMPDIR` set to a path without symlinks (the default temporary folder of macOS lies under a symlink, which the archive commands refuse).
+  - 11 modules fail, as they do at `1384923`: their tests install Linux limits in their own children (an address-space cap, CPU affinity, a Python `preexec_fn`) or need CUDA.
+  - The two tests of the archive command that the rename fixes now pass.
+  - Linux has not been run since the change.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -395,6 +415,7 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 11 Dec | "Can we also have how we compress 4EVER in this repo, as part of the TEA ... should it be an 'if-else' at the highest level?" and "Yes, build phase 1" | 4EVER scenes as a sixth scope sharing the loop, tables and limits; the compressor's bytes kept (D1) |
 | 11 Dec | "Let's start phase 2: palette with sparse corrections", then "Bounded geometry" and "Ship the position bound" | The appearance bound measured and dropped; the centre bound measured, reported as small and shipped as an option (D2) |
 | 11 Dec | "Yes, recalibrate" | The palette fit's resident memory found and removed, and the estimate made to cover four scenes of the release (D3) |
+| 12 Dec | "Do you think we can create a Hugging Face to host assets compressed by TEA (with the assets under a friendly license)? Then we can open source the code and make a Twitter post." and "Yes, prepare it" | The licence, a public snapshot without the history and the Hugging Face dataset prepared; two macOS failures found and fixed (D4) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 

@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,6 +7,8 @@ name = "trajectory-encoder-agent"
 version = "0.3.0"
 description = "Bounded, evidence-driven encoder selection for dense trajectory fields"
 requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE", "LICENSES/*"]
 dependencies = ["numpy>=1.24", "scipy>=1.11", "numba>=0.59", "zstandard>=0.22", "threadpoolctl>=3.1"]
 
 [project.optional-dependencies]
@@ -19,9 +21,6 @@ primitives = ["Pillow>=10.1"]
 
 [project.scripts]
 trajectory = "trajectory_agent.main:main"
-
-[tool.setuptools]
-license-files = ["LICENSES/PLAS-Apache-2.0.txt", "LICENSES/PLAS-NOTICE.md", "LICENSES/DATA-NOTICE.md"]
 
 [tool.setuptools.packages.find]
 include = ["trajectory_agent*", "trajectory_codec*", "trajectory_common*", "benchmarks*"]

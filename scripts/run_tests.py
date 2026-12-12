@@ -2,7 +2,13 @@
 """Run tests on one CPU with bounded, isolated numerical runtime lifetimes."""
 
 from pathlib import Path
-import argparse, os, resource, signal, subprocess, sys, time, unittest
+import argparse, os, signal, subprocess, sys, time, unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+# The calls that only some operating systems offer go through the platform
+# layer: strict on Linux as before, elsewhere a missing limit is noted.
+from trajectory_common import platform_limits as resource  # noqa: E402
 
 
 def main():
@@ -29,8 +35,7 @@ def main():
         os.environ[k] = '1'
     # Existing tests change Numba thread count; affinity still occupies one CPU.
     os.environ['NUMBA_NUM_THREADS'] = '8'
-    if hasattr(os, 'sched_getaffinity'):
-        os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+    resource.pin(1)
     resource.setrlimit(resource.RLIMIT_AS, (a.memory_mib << 20, a.memory_mib << 20))
     old_hard = resource.getrlimit(resource.RLIMIT_CPU)[1]
     hard = (
@@ -39,9 +44,9 @@ def main():
         else min(a.cpu_seconds + 5, old_hard)
     )
     resource.setrlimit(resource.RLIMIT_CPU, (min(a.cpu_seconds, hard), hard))
-    root = Path(__file__).resolve().parents[1]
+    root = ROOT
     os.chdir(root)
-    sys.path.insert(0, str(root))
+    resource.notice('run_tests')
     os.environ.setdefault('NUMBA_CACHE_DIR', str(root / '.cache/numba'))
     if a.module or a.single_process:
         if a.module and (
@@ -52,8 +57,9 @@ def main():
             p.error('Invalid worker test module')
         # A kernel deadline survives Python/native interpreter teardown and
         # bounds a worker even if its supervisor disappears unexpectedly.
-        signal.signal(signal.SIGALRM, signal.SIG_DFL)
-        signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
+        if hasattr(signal, 'setitimer'):
+            signal.signal(signal.SIGALRM, signal.SIG_DFL)
+            signal.setitimer(signal.ITIMER_REAL, a.wall_seconds)
         result = unittest.TextTestRunner(verbosity=2).run(
             unittest.defaultTestLoader.discover('tests', pattern=a.module or 'test*.py')
         )
@@ -105,7 +111,7 @@ def main():
             return 2
         finally:
             try:
-                os.killpg(worker.pid, signal.SIGKILL)
+                resource.kill_group(worker)
             except ProcessLookupError:
                 pass
             worker.wait()
