@@ -8,7 +8,11 @@ primitives in their source order, so it does not depend on how a candidate
 later orders them, and every candidate of one selection shares it.
 
 The arithmetic is that of ``viewer/compress_4ever.py`` in the 4EVER repository,
-so both write the same palette. Deadlines are checked between bounded chunks.
+so both write the same palette. The codes are scaled into one array, and every
+chunk of distances is written into one buffer allocated once per fit, with the
+same operations in the same order: fresh 256 MiB matrices per chunk stayed
+resident after they were freed, by an amount that varied from scene to scene.
+Deadlines are checked between bounded chunks.
 """
 
 from __future__ import annotations
@@ -32,14 +36,13 @@ def chunk_rows(k):
 def workspace_bytes(n, coefficients, k):
     """Bytes the fit holds beyond its input codes.
 
-    The float codes twice (the degrees are joined into one copy), labels and the
-    float64 weights of one sum, three distance matrices of one chunk, the sums
-    and two copies of the centres.
+    The float codes, labels and the float64 weights of one sum, the one
+    distance buffer, the sums and two copies of the centres.
     """
     k = min(k, n)
-    distances = chunk_rows(k) * k * 4 * 3  # product, scaled product and difference, float32
+    distances = chunk_rows(k) * k * 4  # float32, written in place for every chunk
     sums = k * (coefficients + 2) * 8
-    return n * coefficients * 4 * 2 + n * 8 * 2 + distances + sums + k * coefficients * 4 * 2
+    return n * coefficients * 4 + n * 8 * 2 + distances + sums + k * coefficients * 4 * 2
 
 
 def kmeans(x, k, iters, *, seed=0, deadline=None, progress=None):
@@ -50,11 +53,17 @@ def kmeans(x, k, iters, *, seed=0, deadline=None, progress=None):
     rng = np.random.default_rng(seed)
     centers = x[rng.choice(len(x), k, replace=False)].copy()
     labels = np.empty(len(x), np.int64)
+    buffer = np.empty((min(chunk, len(x)), k), np.float32)
     for it in range(iters + 1):
         norms = (centers * centers).sum(1)
         for s in range(0, len(x), chunk):
             _check(deadline)
-            labels[s : s + chunk] = (norms[None, :] - 2.0 * x[s : s + chunk] @ centers.T).argmin(1)
+            rows = x[s : s + chunk]
+            distances = buffer[: len(rows)]
+            # norms - (2 x) @ centers.T, as compress_4ever.py computes it
+            np.matmul(2.0 * rows, centers.T, out=distances)
+            np.subtract(norms[None, :], distances, out=distances)
+            labels[s : s + chunk] = distances.argmin(1)
         if it == iters:
             return centers, labels
         count = np.bincount(labels, minlength=k)
@@ -90,7 +99,13 @@ def fit(sh, levels, sh_scales, k, iters, *, deadline=None, progress=None):
     if type(iters) is not int or not 0 <= iters <= 64:
         raise ValueError('k-means iterations must be an integer from 0 to 64')
     step = steps(levels, sh_scales)
-    x = np.concatenate([v.astype(np.float32) * step[li] for li, v in enumerate(sh)], 1)
+    # The values of np.concatenate([v.astype(np.float32) * step[li] ...], 1), as
+    # compress_4ever.py forms them, written into one array without temporaries.
+    x = np.empty((len(sh[0]), sum(v.shape[1] for v in sh)), np.float32)
+    s = 0
+    for li, v in enumerate(sh):
+        np.multiply(v, np.float32(step[li]), out=x[:, s : s + v.shape[1]], dtype=np.float32)
+        s += v.shape[1]
     centers, labels = kmeans(x, min(k, len(x)), iters, deadline=deadline, progress=progress)
     codes, s = [], 0
     for li, (degree, bits, _) in enumerate(levels):

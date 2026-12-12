@@ -11,7 +11,11 @@ and audited once more.
 The acceptance is per attribute, not a Euclidean ``epsilon``: the header and
 every geometry, opacity and base-colour code are kept bit-exactly; the SH
 codes are kept exactly (``sh='raw'``) or replaced by their palette entry
-(``sh='palette'``), whose error is measured and reported. The primitive order
+(``sh='palette'``), whose error is measured and reported. A
+``position_bound`` relaxes one attribute under its own contract: each spatial
+mean may move within the bound (in scene units, or as a fraction of the
+primitive's smallest spatial scale), and the audit checks every one against
+its source. The primitive order
 is not kept, so the caller must allow reordering explicitly: the viewer's
 stochastic transparency draws its samples in primitive order, so a reordered
 scene renders with other sampling noise.
@@ -34,7 +38,7 @@ from trajectory_agent.candidate_search import (
     search,
 )
 from trajectory_common import budget, catalogue
-from trajectory_common.contracts import PRIMITIVES_CONTRACT
+from trajectory_common.contracts import PRIMITIVES_BOUNDED_CONTRACT, PRIMITIVES_CONTRACT
 
 SCOPE = 'primitives'
 PROFILES = catalogue.PROFILES[SCOPE]
@@ -84,7 +88,14 @@ def _webp():
     return None
 
 
-def preflight(source, *, sh='palette', palette_size=65536, max_work_bytes=DEFAULT_WORK_BYTES):
+def preflight(
+    source,
+    *,
+    sh='palette',
+    palette_size=65536,
+    position_bound=None,
+    max_work_bytes=DEFAULT_WORK_BYTES,
+):
     """What a selection on ``source`` would hold, without running it; MemoryError if over budget."""
     from trajectory_codec.primitives import fever4d, stream_archive
 
@@ -97,6 +108,7 @@ def preflight(source, *, sh='palette', palette_size=65536, max_work_bytes=DEFAUL
         sh=sh,
         palette_size=min(palette_size, h['n']),
         source_bytes=len(source),
+        position_bound=position_bound is not None,
     )
     if need['total'] > max_work_bytes:
         raise MemoryError(
@@ -114,6 +126,8 @@ def select_primitive_encoder(
     palette_size=65536,
     kmeans_iters=5,
     segment_frames=30,
+    position_bound=None,
+    position_bound_unit='scene',
     profile=DEFAULT_PROFILE,
     candidates=None,
     max_work_bytes=DEFAULT_WORK_BYTES,
@@ -122,12 +136,15 @@ def select_primitive_encoder(
 ):
     """Measure the requested candidates on a ``.4ever`` file; return ``(archive, plan)``.
 
+    ``position_bound`` (with ``position_bound_unit``, ``'scene'`` or
+    ``'smallest-axis'``) lets each spatial mean move within it, under the
+    bounded-centres contract; None keeps every geometry code bit-exact.
     Byte ties keep the earlier candidate. A failed candidate is recorded and
     never wins. Without a passing candidate the plan travels with the raised
     ``PrimitiveSelectionFailure`` (or ``PrimitiveSelectionTimeout``).
     """
     from trajectory_agent import candidates as adapter
-    from trajectory_codec.primitives import audit, stream_archive
+    from trajectory_codec.primitives import audit, bounded_positions, stream_archive
 
     started = time.monotonic()
     if allow_reorder is not True:
@@ -136,13 +153,23 @@ def select_primitive_encoder(
     deadline = started + budget.wall_seconds(wall_seconds, maximum=MAX_WALL_SECONDS)
     if sh not in stream_archive.SH_MODES:
         raise ValueError('sh must be palette or raw')
+    if position_bound is not None:
+        position_bound, position_bound_unit = bounded_positions.check(
+            position_bound, position_bound_unit
+        )
     if progress is not None and not callable(progress):
         raise ValueError('progress must be an observational callable or None')
     definitions = _labels(profile, candidates)
     missing = _webp()
     if missing is not None:
         raise RuntimeError(missing)
-    h, need = preflight(source, sh=sh, palette_size=palette_size, max_work_bytes=max_work_bytes)
+    h, need = preflight(
+        source,
+        sh=sh,
+        palette_size=palette_size,
+        position_bound=position_bound,
+        max_work_bytes=max_work_bytes,
+    )
     fingerprints = implementation_fingerprints()
 
     def expired():
@@ -155,14 +182,22 @@ def select_primitive_encoder(
     plan = dict(
         schema='primitive-selection-v1',
         scope=SCOPE,
-        contract_id=PRIMITIVES_CONTRACT,
+        contract_id=PRIMITIVES_CONTRACT if position_bound is None else PRIMITIVES_BOUNDED_CONTRACT,
         status='running',
         profile=profile if candidates is None else None,
         requested_candidates=[row['label'] for row in definitions],
         selection_basis='smallest freshly decoded complete archive whose every primitive passed the audit; stable order ties',
         contract=dict(
             header='bit-exact',
-            geometry='bit-exact: fp16 means, temporal means, quaternions, spatial and temporal scales',
+            geometry='bit-exact: fp16 means, temporal means, quaternions, spatial and temporal scales'
+            if position_bound is None
+            else 'fp16 spatial means within %g %s of the source (Euclidean); temporal means, quaternions, spatial and temporal scales bit-exact'
+            % (
+                position_bound,
+                'scene units'
+                if position_bound_unit == 'scene'
+                else 'times the smallest spatial scale',
+            ),
             colour='bit-exact base colour and opacity',
             sh='exact'
             if sh == 'raw' or not h['levels']
@@ -175,6 +210,8 @@ def select_primitive_encoder(
             palette_size=palette_size,
             kmeans_iters=kmeans_iters,
             segment_frames=segment_frames,
+            position_bound=position_bound,
+            position_bound_unit=None if position_bound is None else position_bound_unit,
         ),
         source=dict(
             bytes=len(source),
@@ -207,6 +244,8 @@ def select_primitive_encoder(
             palette_size=palette_size,
             kmeans_iters=kmeans_iters,
             segment_frames=segment_frames,
+            position_bound=position_bound,
+            position_bound_unit=position_bound_unit,
             deadline=deadline,
             progress=report,
         )

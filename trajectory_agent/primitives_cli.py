@@ -1,6 +1,8 @@
 """``trajectory compress|decode|inspect`` for 4EVER scenes, the ``primitives`` scope.
 
     trajectory compress scene.4ever --allow-reorder -o scene.4evs
+    trajectory compress scene.4ever --allow-reorder --position-bound 0.25 \
+        --position-bound-unit smallest-axis -o scene.4evs
     trajectory decode scene.4evs -o scene.4ever
     trajectory inspect scene.4evs
 
@@ -53,6 +55,16 @@ def _seconds(value):
     return number
 
 
+def _bound(value):
+    try:
+        number = float(value)
+    except ValueError as error:
+        raise argparse.ArgumentTypeError('position-bound must be a number') from error
+    if not math.isfinite(number) or number <= 0:
+        raise argparse.ArgumentTypeError('position-bound must be finite and positive')
+    return number
+
+
 def parser():
     from trajectory_common import catalogue
 
@@ -80,6 +92,18 @@ def parser():
         s.add_argument('--palette-size', type=_integer(1, 65536, 'palette-size'), default=65536)
         s.add_argument('--kmeans-iters', type=_integer(0, 64, 'kmeans-iters'), default=5)
         s.add_argument('--segment-frames', type=_integer(1, 65536, 'segment-frames'), default=30)
+        s.add_argument(
+            '--position-bound',
+            type=_bound,
+            default=None,
+            help='let each centre move by at most this distance (default: keep it bit-exact)',
+        )
+        s.add_argument(
+            '--position-bound-unit',
+            choices=('scene', 'smallest-axis'),
+            default=None,
+            help='scene units (the default) or a fraction of the primitive\'s smallest scale',
+        )
         s.add_argument(
             '--profile',
             choices=tuple(catalogue.PROFILES['primitives']),
@@ -171,6 +195,8 @@ def compress(args, limits):
         from trajectory_agent.primitives import REORDER_REQUIRED
 
         raise PermissionError(REORDER_REQUIRED)
+    if args.position_bound_unit is not None and args.position_bound is None:
+        raise ValueError('--position-bound-unit needs --position-bound')
     output = _new(args.output)
     run = _new(args.output_dir if args.output_dir is not None else Path(str(output) + '.run'))
     source, identity = _read(args.input, FEVER_MAGIC)
@@ -184,6 +210,8 @@ def compress(args, limits):
             palette_size=args.palette_size,
             kmeans_iters=args.kmeans_iters,
             segment_frames=args.segment_frames,
+            position_bound=args.position_bound,
+            position_bound_unit=args.position_bound_unit or 'scene',
             profile=args.profile,
             candidates=args.candidate,
             max_work_bytes=args.work_mib << 20,
@@ -209,6 +237,7 @@ def compress(args, limits):
     summary = dict(
         status='pass',
         scope='primitives',
+        contract_id=plan['contract_id'],
         input=identity,
         output=dict(path=str(output), bytes=len(blob), sha256=plan['selected']['archive_sha256']),
         selected=plan['selected']['label'],
@@ -217,6 +246,7 @@ def compress(args, limits):
         sh=plan['shared']['sh_mode'],
         palette_entries=plan['shared']['palette_entries'],
         sh_error=plan['selected']['audit']['sh_error'],
+        positions=plan['selected']['audit']['positions'],
         audit='every primitive decoded afresh and checked; see decision.json',
         elapsed_seconds=time.monotonic() - started,
         cpu_seconds=usage.ru_utime + usage.ru_stime,

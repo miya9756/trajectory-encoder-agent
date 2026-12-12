@@ -1,5 +1,6 @@
 """The .4evs codec of 4EVER scenes: format, round trip, audit and conformance."""
 
+import dataclasses
 import hashlib
 import importlib.util
 import json
@@ -13,7 +14,8 @@ import unittest
 
 import numpy as np
 
-from trajectory_codec.primitives import audit, fever4d, lifespan_blocks, ordering, planes
+from trajectory_codec.primitives import audit, bounded_positions, fever4d, lifespan_blocks
+from trajectory_codec.primitives import ordering, planes
 from trajectory_codec.primitives import stream_archive
 from trajectory_common import catalogue
 
@@ -201,6 +203,113 @@ class RoundTrip(unittest.TestCase):
         inverse[permutation] = np.arange(len(permutation))
         restored = fever4d.select(fields, inverse)
         self.assertEqual(fever4d.pack_fields(restored, h['header'], h['levels']), self.source)
+
+
+class BoundedCentres(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = scene()
+        cls.exact = stream_archive.prepare(cls.source, sh='raw', segment_frames=10)
+
+    def prepared(self, bound, unit='scene'):
+        return stream_archive.prepare(
+            self.source,
+            sh='raw',
+            segment_frames=10,
+            position_bound=bound,
+            position_bound_unit=unit,
+        )
+
+    def test_snapping_stays_within_the_bound_on_every_kind_of_fp16_value(self):
+        rng = np.random.default_rng(3)
+        pos = rng.integers(0, 0x10000, (20000, 3)).astype(np.uint16)
+        pos[:6] = [
+            [0x0000, 0x8000, 0x0001],  # +0, -0, smallest subnormal
+            [0x8001, 0x7BFF, 0xFBFF],  # largest finite values
+            [0x03FF, 0x83FF, 0x0400],  # around the smallest normal
+            [0x3C00, 0xBC00, 0x0000],
+            [0x7C00, 0xFC00, 0x7E00],  # infinities and a NaN stay as they are
+            [0x7BFE, 0xFBFE, 0x8000],
+        ]
+        scales = rng.integers(0, 256, (20000, 3)).astype(np.uint8)
+        for bound, unit in ((1e-3, 'scene'), (10.0, 'scene'), (0.5, 'smallest-axis')):
+            with self.subTest(bound=bound, unit=unit):
+                moved = bounded_positions.snap(pos, scales, bound, unit)
+                limit = bounded_positions.limits(scales, bound, unit)
+                self.assertTrue(bounded_positions.within(pos, moved, limit).all())
+                self.assertTrue(np.array_equal(moved[4], pos[4]))
+                self.assertGreater(np.mean(np.any(moved != pos, 1)), 0.3)
+                finite = np.isfinite(pos.view(np.float16)).all(1)
+                self.assertTrue(np.isfinite(moved[finite].view(np.float16)).all())
+        # A scale code of 0 is a zero scale: a relative bound cannot move that centre.
+        zero = scales.copy()
+        zero[:, 0] = 0
+        same = bounded_positions.snap(pos, zero, 0.5, 'smallest-axis')
+        self.assertTrue(np.array_equal(same.view(np.float16), pos.view(np.float16), True))
+
+    def test_bounds_must_be_finite_positive_numbers_in_a_known_unit(self):
+        for bound, unit in (
+            (0, 'scene'),
+            (-1.0, 'scene'),
+            (float('nan'), 'scene'),
+            (float('inf'), 'scene'),
+            (True, 'scene'),
+            ('0.1', 'scene'),
+            (0.1, 'metres'),
+        ):
+            with self.subTest(bound=bound, unit=unit):
+                with self.assertRaises(ValueError):
+                    bounded_positions.check(bound, unit)
+                with self.assertRaises(ValueError):
+                    stream_archive.prepare(
+                        self.source, sh='raw', position_bound=bound, position_bound_unit=unit
+                    )
+
+    def test_a_bounded_archive_is_version_1_audited_against_the_source_centres(self):
+        exact_blob, exact_metrics = stream_archive.encode(self.exact)
+        for bound, unit in ((0.01, 'scene'), (0.5, 'smallest-axis')):
+            with self.subTest(bound=bound, unit=unit):
+                prepared = self.prepared(bound, unit)
+                blob, metrics = stream_archive.encode(prepared)
+                permutation = metrics.pop('permutation')
+                record = stream_archive.decode_archive(blob)
+                self.assertEqual(stream_archive.read_index(blob)[0]['version'], 1)
+                report = audit.audit(prepared, record, permutation)
+                self.assertNotIn('pos', report['exact_fields'])
+                self.assertEqual(report['positions']['unit'], unit)
+                self.assertGreater(report['positions']['moved_primitives'], 0)
+                self.assertLessEqual(report['positions']['max_error_over_limit'], 1.0)
+                self.assertLessEqual(
+                    metrics['part_bytes']['pos_lo'], exact_metrics['part_bytes']['pos_lo']
+                )
+                # Every other field equals the source; the centres differ only within the bound.
+                for name in fever4d.FIELD_NAMES:
+                    same = np.array_equal(
+                        record.attributes[name], self.exact.fields[name][permutation]
+                    )
+                    self.assertEqual(same, name != 'pos', name)
+        report = audit.audit(
+            self.exact, stream_archive.decode_archive(exact_blob), exact_metrics['permutation']
+        )
+        self.assertIsNone(report['positions'])
+        self.assertIn('pos', report['exact_fields'])
+
+    def test_the_audit_refuses_a_centre_outside_its_bound(self):
+        prepared = self.prepared(0.01)
+        pos = prepared.fields['pos'].copy()
+        pos[7] = planes.ordered_to_half(planes.half_to_ordered(pos[7:8]) ^ 0x0400)[0]
+        wrong = dataclasses.replace(prepared, fields=dict(prepared.fields, pos=pos))
+        blob, metrics = stream_archive.encode(wrong)
+        with self.assertRaisesRegex(ValueError, 'outside the position bound'):
+            audit.audit(wrong, stream_archive.decode_archive(blob), metrics['permutation'])
+        # The archive must also hold exactly the centres the encoder assigned.
+        blob, metrics = stream_archive.encode(prepared)
+        with self.assertRaisesRegex(ValueError, 'field pos'):
+            audit.audit(
+                dataclasses.replace(prepared, fields=dict(prepared.fields, pos=pos)),
+                stream_archive.decode_archive(blob),
+                metrics['permutation'],
+            )
 
 
 class Index(unittest.TestCase):

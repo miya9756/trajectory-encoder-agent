@@ -1,0 +1,180 @@
+{
+ "schema": "fever4d-position-bound-measurement-v1",
+ "what": "The position bound of the primitives scope on Coffee Martini (Epanechnikov variant): first with only the centres moved (positions.csv), then as complete selections with the default palette (selections). Recorded on 11 Dec 2026 on an Apple M2 with 24 GB; the two selections ran at the same time.",
+ "scene": {
+  "slug": "coffee_martini",
+  "primitives": 997882,
+  "source_sha256": "68bc70be64d79e086f757014bb570966aadcdfaa6a4310ca9befc37fd086cdc2",
+  "median_fp16_spacing": 0.0009765625,
+  "median_smallest_scale": 0.007523199398828368
+ },
+ "baseline": {
+  "note": "the default archive of ../scenes.csv: palette 65,536, Morton order, no bound",
+  "archive_bytes": 18037413,
+  "archive_sha256": "50dd531ac3fb215fa80d7de5d524578f966a865a3a2c5e876610316e40df78b2",
+  "psnr_mean_db": 38.2009,
+  "position_image_bytes": 3954130,
+  "misc_image_bytes": 2894646
+ },
+ "centres_alone": {
+  "file": "positions.csv",
+  "how": "Each variant changes only the fp16 centres of the source .4ever file (scripts/variants.py, the same rounding as trajectory_codec/primitives/bounded_positions.py) and keeps the order and every other value, so its renders differ from the original renders only by the moved centres; the row exact is a byte-identical copy, rendered again: every view equal. position_image_bytes are the two position images of the default archive layout with the moved centres (scripts/positions.py); a selection also orders by the moved centres, which changes the other images slightly.",
+  "scripts_sha256_as_run": {
+   "positions.py": "cc08532c93f83fe850e346590f6da729a090d6e114c28006a47227c66b45dbad",
+   "variants.py": "fb0e3d77a8a10e5ab771d7e5306beea185c07c68db4c5ec0f3880015c4828265"
+  }
+ },
+ "renumbered_palette": {
+  "how": "The palette and labels of the default archive renumbered, the opacity and label image (misc) re-encoded; the decoded scene is unchanged (scripts/relabel.py)",
+  "script_sha256_as_run": "3c8b3e93133a54c0230218a3ae6fcf46f400bdf91ba66bd656dcb58d51a635ad",
+  "misc_bytes": {
+   "current": 2894646,
+   "first_use": 2763330,
+   "user_rank": 2794632,
+   "colour": 2846666
+  }
+ },
+ "quality": {
+  "measure": "PSNR of renders of the decoded .4ever against renders of the original .4ever at ten test cameras, 128 samples per pixel, through a local copy of the 4EVER WebGL viewer; the same protocol as ../summary.json"
+ },
+ "selections": [
+  {
+   "setting": "rel0p25",
+   "bound": 0.25,
+   "unit": "smallest-axis",
+   "contract_id": "primitives-fever4d-bounded-centres-v1",
+   "archive_bytes": 17635278,
+   "archive_sha256": "108a7fde0e49895a6ae93d8432d0e6a7a3fb6fc9fad1e5ce15e645ca41383654",
+   "decoded_4ever_sha256": "9558d85b426ba2cc5c6a6a56f7f54149b6c154febb3343e5726363217ef11450",
+   "positions": {
+    "bound": 0.25,
+    "checked_against": "source spatial means; the archive holds exactly the assigned ones",
+    "max_error": 1.987386985780575,
+    "max_error_over_limit": 0.9892335109557574,
+    "mean_error": 0.001782498522211122,
+    "moved_primitives": 838275,
+    "unit": "smallest-axis"
+   },
+   "sh_error": {
+    "degrees": [
+     {
+      "degree": 1,
+      "largest_source_coefficient": 2.2719390392303467,
+      "max_abs": 0.9376256352379209,
+      "rms": 0.0334446272555202
+     },
+     {
+      "degree": 2,
+      "largest_source_coefficient": 2.3541669845581055,
+      "max_abs": 1.0936681266844743,
+      "rms": 0.03332947366603853
+     },
+     {
+      "degree": 3,
+      "largest_source_coefficient": 2.6118321418762207,
+      "max_abs": 1.0952844465932539,
+      "rms": 0.04495034549960338
+     }
+    ],
+    "max_primitive_l2": 3.0399713763460943
+   },
+   "psnr_mean_db": 37.8713,
+   "psnr_min_db": 37.81,
+   "psnr_views": 10,
+   "psnr_per_view": {
+    "0": 37.816,
+    "33": 37.944,
+    "66": 37.869,
+    "100": 37.847,
+    "133": 37.811,
+    "166": 37.81,
+    "199": 37.854,
+    "233": 37.887,
+    "266": 37.949,
+    "299": 37.926
+   },
+   "elapsed_seconds": 1059.5,
+   "cpu_seconds": 1046.0,
+   "peak_rss_mib": 1557.4,
+   "estimated_workspace_bytes": 1590731638,
+   "decision": "decision_rel0p25.json",
+   "source_code_fingerprint": "da63d69679dc90c780e560ea7766cdbdba3769351fbe6d95391bf82169badaa8"
+  },
+  {
+   "setting": "abs0p004",
+   "bound": 0.004,
+   "unit": "scene",
+   "contract_id": "primitives-fever4d-bounded-centres-v1",
+   "archive_bytes": 17243271,
+   "archive_sha256": "9c984fe8f5fa824cd25fbb4bfa6c5fd746e9bf1f2302f746d8914ad69ba26c6e",
+   "decoded_4ever_sha256": "9c8996ed62428e1036e002f3eda671a2c96e569ec00b6fd8454d01edb485e775",
+   "positions": {
+    "bound": 0.004,
+    "checked_against": "source spatial means; the archive holds exactly the assigned ones",
+    "max_error": 0.00370710074195806,
+    "max_error_over_limit": 0.926775185489515,
+    "mean_error": 0.0018838624700914521,
+    "moved_primitives": 967406,
+    "unit": "scene"
+   },
+   "sh_error": {
+    "degrees": [
+     {
+      "degree": 1,
+      "largest_source_coefficient": 2.2719390392303467,
+      "max_abs": 0.9376256352379209,
+      "rms": 0.03344462725552021
+     },
+     {
+      "degree": 2,
+      "largest_source_coefficient": 2.3541669845581055,
+      "max_abs": 1.0936681266844743,
+      "rms": 0.033329473666038535
+     },
+     {
+      "degree": 3,
+      "largest_source_coefficient": 2.6118321418762207,
+      "max_abs": 1.0952844465932539,
+      "rms": 0.044950345499603375
+     }
+    ],
+    "max_primitive_l2": 3.0399713763460943
+   },
+   "psnr_mean_db": 37.4525,
+   "psnr_min_db": 37.366,
+   "psnr_views": 10,
+   "psnr_per_view": {
+    "0": 37.533,
+    "33": 37.501,
+    "66": 37.43,
+    "100": 37.394,
+    "133": 37.366,
+    "166": 37.37,
+    "199": 37.392,
+    "233": 37.438,
+    "266": 37.522,
+    "299": 37.579
+   },
+   "elapsed_seconds": 1043.0,
+   "cpu_seconds": 1029.3,
+   "peak_rss_mib": 1532.4,
+   "estimated_workspace_bytes": 1590731638,
+   "decision": "decision_abs0p004.json",
+   "source_code_fingerprint": "da63d69679dc90c780e560ea7766cdbdba3769351fbe6d95391bf82169badaa8"
+  }
+ ],
+ "code": {
+  "note": "trajectory compress of this repository, profile fast, in the working tree that the commit adding this file records; source_code_fingerprint is sha256 of the sorted JSON of the per-file hashes in the decision",
+  "command": "trajectory compress coffee_martini.4ever --allow-reorder --position-bound 0.25 --position-bound-unit smallest-axis (and --position-bound 0.004)"
+ },
+ "scripts_note": "The copies under scripts/ replace the absolute repository path in sys.path by \".\"; nothing else differs from the hashes as run.",
+ "without_bound_here": {
+  "note": "The same scene through trajectory compress without a bound, alone on the machine: the recorded archive byte for byte. Its peak resident memory is above the workspace estimate made before the run, as are the peaks of the two selections; the estimate covers Bike 1 but not this scene, with or without the bound.",
+  "archive_bytes": 18037413,
+  "archive_sha256": "50dd531ac3fb215fa80d7de5d524578f966a865a3a2c5e876610316e40df78b2",
+  "elapsed_seconds": 932.9,
+  "shared_seconds": 582.4,
+  "peak_rss_mib": 1643.9,
+  "estimated_workspace_bytes": 1584744346
+ }
+}

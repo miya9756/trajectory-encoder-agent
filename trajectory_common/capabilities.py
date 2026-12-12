@@ -12,7 +12,12 @@ from __future__ import annotations
 
 from copy import deepcopy
 
-from .contracts import POINTS_CONTRACT, MESH_CONTRACT, PRIMITIVES_CONTRACT
+from .contracts import (
+    POINTS_CONTRACT,
+    MESH_CONTRACT,
+    PRIMITIVES_BOUNDED_CONTRACT,
+    PRIMITIVES_CONTRACT,
+)
 from .archive_registry import REFERENCE_MODULES
 
 CATALOGUE_VERSION = 18
@@ -1573,10 +1578,18 @@ _CARDS['primitives/stream-4evs'] = dict(
         palette_size=dict(default=65536, minimum=1, maximum=65536),
         kmeans_iters=dict(default=5, minimum=0, maximum=64),
         segment_frames=dict(default=30, minimum=1),
+        position_bound=dict(
+            default=None,
+            note='A finite positive distance: each centre may move by at most this much, under '
+            + PRIMITIVES_BOUNDED_CONTRACT
+            + '; None keeps every centre bit-exact',
+        ),
+        position_bound_unit=dict(default='scene', values=['scene', 'smallest-axis']),
     ),
     objective='Smallest freshly decoded complete archive whose every primitive passed the audit',
     input_notes=[
         'The header and every geometry, opacity and base-colour code are kept bit-exactly',
+        'position_bound relaxes the centres only: each fp16 spatial mean is rounded to a value with cleared low bits within the bound, so the file is still version 1 and plays unchanged; the audit checks every centre against its source. On Coffee Martini 0.004 scene units saved 4.4% of the archive and lowered the render PSNR with the palette from 38.2 to 37.5 dB',
         'sh=palette replaces each SH residual by the nearest of a k-means palette fitted once on the source order; its error is measured and reported, not bounded. sh=raw keeps the SH codes exactly',
         'The primitive order is not kept: the viewer stochastic transparency samples in primitive order, so the noise differs',
         'Primitives are grouped into blocks by the segments in which they are visible, so a player can start at any segment and stream the rest',

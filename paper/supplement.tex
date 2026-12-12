@@ -635,9 +635,17 @@ In the exact mode, the codes of the spherical harmonics are stored, offset by $1
 \paragraph{Palette.}
 \code{sh\_palette.py} fits the palette to all primitives of a scene, in the source order.
 The codes are converted to values with the scale of each degree and clustered by Lloyd iterations \cite{lloyd1982least}: by default $65{,}536$ entries, initialized at distinct primitives drawn with seed $0$, and five iterations.
-Distances are computed in single precision in chunks of $2^{26}$ entries; an entry that loses every primitive is placed again at a random primitive.
+Distances are computed in single precision in chunks of $2^{26}$ entries, every chunk in one buffer allocated once, with the operations of the 4EVER compressor in its order; an entry that loses every primitive is placed again at a random primitive.
 The entries are rounded back to codes of each degree's width and stored as signed bytes.
 Each primitive stores the label of its nearest entry, $16$ bits.
+
+\paragraph{Bounded centres.}
+\code{bounded\_positions.py} applies a position bound $D$.
+Each half-precision code of a centre is rounded, in the integer order of the values the codes encode, to the coarsest multiple of $2^j$, $j\le12$, whose value lies within $D/\sqrt3$ of the source on that axis, so the centre moves by at most $D$.
+A centre whose Euclidean move, computed as the audit computes it, would still exceed $D$ keeps its source codes, and so do infinities and NaNs.
+With the unit of the smallest scale, $D$ is multiplied by the smallest of the three decoded spatial scales of the primitive, which are kept exactly.
+The cleared low bits make the image of the centres' low bytes cheaper; the codes are still half-precision floats, so the file keeps version $1$ and plays in the viewer unchanged.
+The centres are rounded once, in the shared stage and in slices of $65{,}536$ primitives, and the source centres are kept for the audit.
 
 \paragraph{Archive.}
 \code{stream\_archive.py} writes \code{4EVS} and four zero bytes, a 4-byte version ($1$), a 4-byte index length, an index in JSON and the data.
@@ -649,15 +657,30 @@ The decoder checks every index entry and every range against the file before it 
 
 \paragraph{Audit.}
 \code{audit.py} packs the decoded record into a \code{.4ever} file, parses it again, and pairs each of its primitives with its source row through the permutation the encoder wrote, not by sorting fields, which can pair two primitives that share every field but the spherical harmonics the wrong way round.
-The header must be identical, and so must every field but the spherical harmonics.
-Those must equal the source in the exact mode and the assigned palette entry in the palette mode; their RMS and largest error, in the units of the viewer, are reported.
+The header must be identical, and so must every field but the spherical harmonics and, under a position bound, the centres.
+Under a position bound the centres must equal the ones the encoder assigned, and each must equal its source or lie within its bound of it; the largest error and its ratio to the bound are reported.
+The spherical harmonics must equal the source in the exact mode and the assigned palette entry in the palette mode; their RMS and largest error, in the units of the viewer, are reported.
 Every primitive must lie in a block that begins in the segment in which it is first drawn and lasts at least until it is last drawn.
 The audit unpacks and compares slices of $32{,}768$ primitives.
 
 \paragraph{Memory.}
-The selector states the working memory of a scene before anything runs: the source, its unpacked codes, the palette fit (two copies of the values, the labels, three distance matrices of one chunk and the sums), the images of one block, one decoded record, the file packed from it, one slice of the audit, and $128$\,MiB for the interpreter and libraries.
+The selector states the working memory of a scene before anything runs: the source, its unpacked codes, the palette fit (the values, the labels, the distance buffer and the sums), the images of one block, one decoded record, the file packed from it, one slice of the audit, and $128$\,MiB for the interpreter and libraries.
+The fit runs once, before the candidates, and memory it frees may stay resident, so its share is added to that of a candidate rather than compared with it.
 Unpacking, packing and the audit work in slices of $32{,}768$ primitives; without the slices the unpacked bits alone take about $40$ bytes per code of a whole scene.
-On Bike 1 the estimate, made before the selection starts, is above the measured peak; the main paper gives both.
+\Cref{tab:fever4d-memory} compares the estimate with the peak on four scenes of one to three million primitives; the main paper gives both for a selection on Bike 1, and a selection on Coffee Martini with a position bound of $0.004$ units peaks at $1.06$\,GB against an estimate of $1.38$\,GB.
+
+\begin{table}
+\caption{Working memory of the \code{primitives} scope on one core of an Apple M2: the peak resident memory of one candidate taken through the fit of the palette, encoding, decoding and the audit, then decoded and audited a second time, and the estimate the selector makes before it starts, in GB. Primitives in millions.}
+\label{tab:fever4d-memory}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scene & Primitives & Peak & Estimate\\
+\midrule
+\tableinput{generated/table_fever4d_memory}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section{Archive Format and Decoder Registry}
 \label{sup:format}
@@ -1506,6 +1529,22 @@ Scene & Primitives & s & Seg. & MB & Start & Seek & Mean & Min\\
 \Cref{tab:fever4d-scenes} lists the scenes one by one.
 The scene with the most primitives, Face Paint 1, has the lowest score: one palette of $65{,}536$ entries serves three times as many primitives there.
 
+\begin{table}
+\caption{The position bound on Coffee Martini, with only the centres moved: every other code and the order of the primitives are kept, so a render differs from the original's only by the centres, and a byte-identical copy renders identically. The bound is in scene units or in units of the primitive's smallest scale $\sigma_{\min}$. Moved: share of primitives whose centre changes, in \%; mean error in scene units; saved: smaller images of the centres, in \% of the $18.0$\,MB archive; PSNR over ten views, in dB.}
+\label{tab:fever4d-bounds}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bound & Moved & Mean error & Saved & PSNR\\
+\midrule
+\tableinput{generated/table_fever4d_bounds}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:fever4d-bounds} measures the position bound.
+The images of the centres hold $3.95$\,MB of the archive, and half-precision floats already space the coordinates about $0.001$ apart there, so a bound small enough to leave the renders close to the original clears few bits.
+
 \section{Data Used for Design and for Testing}
 \label{sup:design-test}
 
@@ -1592,6 +1631,23 @@ These three measurements have their own source snapshots and records in the repo
 \emph{Data:} the twelve mesh fields of the study at the middle tolerance.
 \emph{Result:} the totals are $5.65$\,MB for cloth and $3.05$\,MB for DeformingThings4D, against $5.77$\,MB and $3.35$\,MB for the best single model (rigid groups and spatial basis), $3.35$\,MB and $2.36$\,MB for the published compositions, and $1{,}002$\,s and $447$\,s of encoding against $22$\,s and $17$\,s.
 The per-field numbers are in \code{paper/data/tile\_mix.csv}.
+
+\subsection{Scenes of 4D ellipsoids}
+
+\paragraph{A bound on the error of the appearance.}
+\emph{Tried:} a palette with sparse corrections, which would store the exact codes of the spherical harmonics only for the primitives whose palette entry is too far off.
+The bound per primitive: the squared spherical harmonics of degree $l$ sum to $(2l+1)/4\pi$ in every direction (Unsöld's theorem), and the viewer's activations of the residual colour change no difference by more than its size, so $\sqrt{15/4\pi}$ times the largest norm, over the three channels, of a primitive's error in coefficients bounds its error of colour in every direction of view.
+\emph{Data:} Coffee Martini with its palette of $65{,}536$ entries.
+\emph{Result:} the median primitive is $0.144$ off in colour units of $[0,1]$, and at a tolerance of $16/255$, $79\%$ of the primitives need a correction; their exact codes take $10.3$\,MB, where all codes of the spherical harmonics take $12.4$\,MB.
+The corrections become sparse only at $128/255$.
+A bound per primitive in every direction is far stricter than the PSNR of a render, which averages over many primitives and views.
+Not built.
+
+\paragraph{A renumbered palette.}
+\emph{Tried:} the palette entries numbered by their first use in the archive, by the mean place of the primitives that use them, or along a Morton curve of their first-degree codes, so that neighbouring primitives get nearby labels; the decoded scene is unchanged.
+\emph{Data:} Coffee Martini.
+\emph{Result:} at best $0.7\%$ of the archive (first use); the labels are close to random in any numbering.
+Not built.
 
 \subsection{Variants of the bases and of the sparse rows}
 

@@ -25,7 +25,7 @@ The default paths need no external program.
 On thirteen fields from three datasets the archives take $1.3$ to $3.4$ bits per point per frame at a tolerance of $0.05\%$ of the object size, which is $47\%$, $68\%$ and $65\%$ of the size reached by the strongest lists built on the published encoder MDZ.
 On sixteen animated characters outside the design data they take $2.2$ bits where the published compositions take $8.5$; on captured Gaussian scenes, classic mesh animations and fluid particles, $2.3$, $3.6$ and $5.2$ bits where those take $4.7$, $8.8$ and $7.3$.
 On seventeen sequences that nothing had read before the defaults were fixed, the two default mesh paths are within $0.5\%$ of four paths with rigs fitted on all vertices, in a third of the time.
-The same loop stores scenes of 4D ellipsoids as archives that a player can stream: every geometric value is kept, the appearance coefficients are taken from a shared palette, and seventeen released scenes take $27.7\%$ of their original size.
+The same loop stores scenes of 4D ellipsoids as archives that a player can stream: by default every geometric value is kept, the appearance coefficients are taken from a shared palette, and seventeen released scenes take $27.7\%$ of their original size.
 We also report what does not help under a hard bound: optimal and shared breakpoints, lossy video coding, a per-tile choice of motion model, and two learned components.
 \end{abstract}
 
@@ -90,7 +90,7 @@ In summary, the contributions are:
 \item an estimate that computes the rank of the base from the spectrum of the field, with no fitted constant;
 \item integer formats for a linear base and for a fitted rig that decode to the same bits on every machine, the rig without evaluating a trigonometric function;
 \item a selection system in which a failed, partial or unverified candidate cannot win and archive bytes cannot select code;
-\item a streamable archive for scenes of 4D ellipsoids that keeps every geometric value, selected and audited by the same loop;
+\item a streamable archive for scenes of 4D ellipsoids that keeps every geometric value, or moves the centres within a bound the caller sets, selected and audited by the same loop;
 \item an evaluation on six kinds of data, including what did not help.
 \end{itemize}
 
@@ -508,6 +508,8 @@ A primitive is one set of parameters, not a sequence of positions, so the bases 
 Acceptance is per attribute, not by $\epsilon$.
 The header and every code of the centre, the time, the rotations, the scales, the colour and the opacity come back bit for bit.
 The codes of the spherical harmonics come back exactly or, by default, as the palette entry the encoder assigned; their error is measured in the units of the viewer and reported, not bounded.
+A caller may relax one attribute under a contract of its own: with a position bound, each centre may move by at most a given distance, in scene units or as a fraction of the primitive's smallest scale.
+The rest of a primitive's motion follows from codes kept exactly, so its centre moves by the same vector at every time.
 The order of the primitives is not kept.
 Like dropping tracks in the other scopes (\cref{sec:contract}), this needs the caller's explicit permission, and it is not without effect: the viewer's stochastic transparency draws its samples in primitive order, so a reordered scene renders with other sampling noise.
 
@@ -526,6 +528,7 @@ The format is shared with a stand-alone compressor and a browser decoder written
 \paragraph{Candidates and the audit.}
 Reading the file, fitting the palette and forming the blocks happen once per selection, in the source order, so the candidates differ only in the order inside each block: the Morton order (\code{morton}, the default), or that order with every aligned square of $64\times64$ primitives sorted again by PLAS \cite{morgenstern2024sog} on their centres (\code{morton+plas}).
 A trial writes the archive and decodes it from its bytes, packs the result into the file the viewer reads, parses that file again, and compares every primitive with its source through the permutation the encoder wrote.
+Under a position bound it also checks that the archive holds exactly the centres the encoder assigned and that each lies within its bound of the source.
 It also checks that every primitive lies in a block that holds it in every segment in which it is drawn.
 The registry maps the archive's magic bytes to one decoder like any other format, and the budgets of \cref{sec:design} apply: scenes are unpacked, packed and audited in slices of $32{,}768$ primitives, so that the memory a selection needs is known before it starts.
 
@@ -795,9 +798,11 @@ Quality is measured by rendering.
 The decoded file and the original are rendered at ten test views of each scene by the 4EVER viewer, and the PSNR between the two images is $35.0$ to $44.0$\,dB as the mean of a scene.
 This is a comparison with the original model, not with the captured video, and it includes the noise of the stochastic transparency: on Coffee Martini the exact mode, whose primitives differ from the source only in their order, scores $55.2$\,dB with an archive of $27.4$\,MB, and that is the highest score this measurement gives a reordered scene.
 There the spherical harmonics are $45\%$ of the exact archive; the palette brings them to $17\%$ of an $18.0$\,MB archive and the score to $38.2$\,dB.
-The codes of geometry and motion, all exact, are then $69\%$ of the archive, so a further gain has to come from them.
+The codes of geometry and motion, all exact, are then $69\%$ of the archive.
+A bound on the centres buys little of that, since half-precision floats already space their coordinates about $0.001$ apart: moving only the centres saves at most $4.4\%$ of the archive, and the renders then differ from the original's at $45.1$\,dB; a bound of $0.001$ units saves $0.9\%$ at $59.1$\,dB.
+With the palette, a bound of a quarter of each primitive's smallest scale gives $17.64$\,MB, $2.2\%$ less, at $37.9$\,dB, and a bound of $0.004$ units gives $17.24$\,MB, $4.4\%$ less, at $37.5$\,dB.
 
-A selection on Bike 1, a scene of one million primitives, takes $683$\,s on one core of an Apple M2, $563$\,s of it in the fit of the palette, with a peak of $1.46$\,GB of resident memory against an estimate of $1.59$\,GB made before it starts.
+A selection on Bike 1, a scene of one million primitives, takes $396$\,s on one core of an Apple M2, $278$\,s of it in the fit of the palette, with a peak of $1.04$\,GB of resident memory against an estimate of $1.35$\,GB made before it starts.
 The stand-alone compressor writes the same bytes in $652$\,s and peaks at $2.59$\,GB, because it unpacks the whole scene at once.
 
 \subsection{Time}
@@ -922,8 +927,8 @@ They are indicative, not a benchmark of the underlying encoders.
 \paragraph{Toward dynamic Gaussians.}
 The motivating application is the compression of dynamic Gaussian scenes, where positions with births and retirement are one attribute among several.
 We handle that attribute, and \cref{sec:further} measures it on captured scenes, for the foreground only.
-For scenes of 4D ellipsoids every attribute is stored, but by another route: the geometry is kept exactly, the appearance is approximated without a bound on its error, and quality is measured against renders of the original model rather than the captured video.
-The exact geometry is now most of those archives; storing it under a bound, with the stages of \cref{sec:method}, is future work.
+For scenes of 4D ellipsoids every attribute is stored, but by another route: the geometry is kept exactly unless the caller bounds the centres, the appearance is approximated without a bound on its error, and quality is measured against renders of the original model rather than the captured video.
+The geometry is most of those archives, yet a bound on the centres saves little of it (\cref{sec:primitives-results}); the larger gap is in appearance, between the palette and the exact codes, and a bound on the appearance error of each primitive in every direction of view would need a correction for most primitives (supplement).
 
 \section{Conclusion}
 

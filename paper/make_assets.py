@@ -81,6 +81,14 @@ scene on which the two added point-field members were chosen.
 written as ``.4evs`` files with the default settings by ``compress_4ever.py``
 of the 4EVER repository and rendered against the original files, and Bike 1
 written again by this system (``trajectory compress``) to the identical file.
+``fever4d_bounds_positions.csv``, ``fever4d_bounds_summary.json`` and
+``fever4d_bounds_appearance.json`` copy ``docs/benchmarks/4ever-scenes/bounds``:
+the position bound on Coffee Martini, with only the centres moved and as two
+complete selections, the renumbered palette, and the bound on the appearance
+that was measured and not built. ``fever4d_memory.json`` copies the summary of
+``docs/benchmarks/4ever-scenes/memory``: the peak resident memory of one
+candidate on four scenes and of three selections through the command, against
+the estimate the selector makes before it starts.
 
     python paper/make_assets.py
 """
@@ -316,6 +324,39 @@ FEVER4D_GROUPS = (
     ('SelfCap', 'SelfCap'),
     ('SelfCap, benchmark windows', 'SelfCap windows'),
 )
+# The position bound on Coffee Martini (``docs/benchmarks/4ever-scenes/bounds``):
+# only the centres moved, order and every other value kept, rendered at the
+# ten test views; and the selections with a bound, rendered the same way.
+FEVER4D_BOUNDS_SHA256 = {
+    'fever4d_bounds_positions.csv': '956aa3eb2f34ef2725b74b72a4e3d0b24858283b1aba0e3c8509fbf7de751667',
+    'fever4d_bounds_summary.json': '47234db9443157f9b52f3877384d29d2d43e7874dd02389916ffcce41891fcb6',
+    'fever4d_bounds_appearance.json': '5517823e30990c4452533f996ff3f762b0366b6d7422e1ee67b8335c09c600a3',
+}
+QUOTED_FEVER4D_BOUNDS = {
+    'centres alone, largest saving: percent, dB': ['4.4', '45.1'],
+    'centres alone at 0.001 units: percent, dB': ['0.9', '59.1'],
+    'median spacing of fp16 coordinates': '0.001',
+    'selection rel0p25: MB, percent saved, dB': ['17.64', '2.2', '37.9'],
+    'selection abs0p004: MB, percent saved, dB': ['17.24', '4.4', '37.5'],
+    'position images MB, archive MB': ['3.95', '18.0'],
+    'renumbered palette, best saving percent': '0.7',
+    'appearance: median error, percent corrected at 16/255, correction MB, all SH MB': [
+        '0.144',
+        '79',
+        '10.3',
+        '12.4',
+    ],
+}
+# Working memory of the scope (``docs/benchmarks/4ever-scenes/memory``): one
+# candidate per scene through the whole chain, and three selections through the
+# command, each against the estimate made before it starts.
+FEVER4D_MEMORY_SHA256 = {
+    'fever4d_memory.json': 'd007cbc278bf450e8ab68ebbb9a5e13dfd60e24954876f0cd33a20678387eb90',
+}
+QUOTED_FEVER4D_MEMORY = {
+    'Bike 1 by this system: s, palette s, GB, estimate GB': ['396', '278', '1.04', '1.35'],
+    'Coffee Martini bounded at 0.004 units: GB, estimate GB': ['1.06', '1.38'],
+}
 # Every number the text quotes for them; checked by ``fever4d_tables``.
 QUOTED_FEVER4D = {
     'scenes': 17,
@@ -330,7 +371,6 @@ QUOTED_FEVER4D = {
         '17',
         '69',
     ],
-    'Bike 1 by this system: s, palette s, GB, estimate GB': ['683', '563', '1.46', '1.59'],
     'Bike 1 by the 4EVER script: s, GB': ['652', '2.59'],
 }
 # The sparse residual stage on the fields outside the thirteen-field study:
@@ -2502,12 +2542,6 @@ def fever4d_tables():
             '%.0f' % (100 * palette['SH'] / coffee['archive_bytes']),
             '%.0f' % (100 * (palette['Geometry'] + palette['Motion']) / coffee['archive_bytes']),
         ],
-        'Bike 1 by this system: s, palette s, GB, estimate GB': [
-            '%.0f' % again['wall_seconds'],
-            '%.0f' % again['palette_seconds'],
-            '%.2f' % (again['peak_resident_bytes'] / 1e9),
-            '%.2f' % (again['estimated_workspace_mib'] * 2**20 / 1e9),
-        ],
         'Bike 1 by the 4EVER script: s, GB': [
             '%.0f' % script['wall_seconds'],
             '%.2f' % (script['peak_resident_bytes'] / 1e9),
@@ -2518,6 +2552,137 @@ def fever4d_tables():
 
         pprint.pprint(q, width=96)
         raise AssertionError(sorted(k for k in q if q[k] != QUOTED_FEVER4D.get(k)))
+
+
+def fever4d_memory():
+    """Peak resident memory against the estimate: a supplement table and the quoted numbers."""
+    for name, digest in FEVER4D_MEMORY_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    memory = json.loads((DATA / 'fever4d_memory.json').read_text())
+    scenes = {r['slug']: r for r in _table('fever4d_scenes.csv')}
+    probes = sorted(memory['probes']['scenes'].items(), key=lambda kv: kv[1]['primitives'])
+    lines = []
+    for slug, probe in probes:
+        assert probe['source_sha256'] == scenes[slug]['source_sha256'], slug
+        assert probe['primitives'] == int(scenes[slug]['primitives']), slug
+        peak = probe['peak_resident_mib']['inplace']['whole_selection'] * 2**20
+        estimate = probe['estimate_mib']['exact'] * 2**20
+        assert peak < estimate, slug
+        lines.append(
+            '%s & %.1f & %.2f & %.2f \\\\'
+            % (scenes[slug]['scene'], probe['primitives'] / 1e6, peak / 1e9, estimate / 1e9)
+        )
+    (OUT / 'table_fever4d_memory.tex').write_text('\n'.join(lines) + '\n')
+    runs = memory['selections']['runs']
+    for name, run in runs.items():
+        assert run['status'] == 'pass', name
+        assert run['peak_resident_bytes'] < run['estimated_workspace_bytes'], name
+        assert run['source_sha256'] == scenes[name.split('_abs')[0]]['source_sha256'], name
+    # Without a bound the command writes the recorded archives byte for byte.
+    for slug in ('bike_1', 'coffee_martini'):
+        assert runs[slug]['archive_sha256'] == scenes[slug]['archive_sha256'], slug
+    bike, bounded = runs['bike_1'], runs['coffee_martini_abs0p004']
+    q = {
+        'Bike 1 by this system: s, palette s, GB, estimate GB': [
+            '%.0f' % bike['elapsed_seconds'],
+            '%.0f' % bike['shared_stage_seconds'],
+            '%.2f' % (bike['peak_resident_bytes'] / 1e9),
+            '%.2f' % (bike['estimated_workspace_bytes'] / 1e9),
+        ],
+        'Coffee Martini bounded at 0.004 units: GB, estimate GB': [
+            '%.2f' % (bounded['peak_resident_bytes'] / 1e9),
+            '%.2f' % (bounded['estimated_workspace_bytes'] / 1e9),
+        ],
+    }
+    if q != QUOTED_FEVER4D_MEMORY:
+        import pprint
+
+        pprint.pprint(q, width=96)
+        raise AssertionError('quoted numbers of the working memory differ')
+
+
+def _bound_label(row):
+    value = float(row['bound'])
+    if row['unit'] == 'scene':
+        return '$%g$ units' % value
+    return '$%g\\,\\sigma_{\\min}$' % value
+
+
+def fever4d_bounds():
+    """The position bound on Coffee Martini: a supplement table and the quoted numbers."""
+    for name, digest in FEVER4D_BOUNDS_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    rows = _table('fever4d_bounds_positions.csv')
+    summary = json.loads((DATA / 'fever4d_bounds_summary.json').read_text())
+    coffee = next(r for r in _table('fever4d_scenes.csv') if r['slug'] == 'coffee_martini')
+    archive = int(coffee['archive_bytes'])
+    assert summary['baseline']['archive_bytes'] == archive
+    assert summary['baseline']['archive_sha256'] == coffee['archive_sha256']
+    exact = next(r for r in rows if r['setting'] == 'exact')
+    # The control: a byte-identical copy of the source renders identically.
+    assert exact['psnr_mean_db'] == 'inf' and exact['variant_sha256'] == coffee['source_sha256']
+    base = int(exact['position_image_bytes'])
+    rendered = [r for r in rows if r['setting'] != 'exact' and r['psnr_mean_db']]
+    assert all(int(r['psnr_views']) == 10 for r in rendered)
+
+    def saved(r):
+        return 100 * (base - int(r['position_image_bytes'])) / archive
+
+    rendered.sort(key=saved)
+    lines = [
+        '%s & %.1f & %.4f & %.1f & %.1f \\\\'
+        % (
+            _bound_label(r),
+            float(r['moved_percent']),
+            float(r['mean_error']),
+            saved(r),
+            float(r['psnr_mean_db']),
+        )
+        for r in rendered
+    ]
+    (OUT / 'table_fever4d_bounds.tex').write_text('\n'.join(lines) + '\n')
+    most = rendered[-1]
+    by = {r['setting']: r for r in rendered}
+    q = {
+        'centres alone, largest saving: percent, dB': [
+            '%.1f' % saved(most),
+            '%.1f' % float(most['psnr_mean_db']),
+        ],
+        'centres alone at 0.001 units: percent, dB': [
+            '%.1f' % saved(by['abs0p001']),
+            '%.1f' % float(by['abs0p001']['psnr_mean_db']),
+        ],
+        'median spacing of fp16 coordinates': '%.3f' % summary['scene']['median_fp16_spacing'],
+    }
+    for run in summary['selections']:
+        q['selection %s: MB, percent saved, dB' % run['setting']] = [
+            '%.2f' % (run['archive_bytes'] / 1e6),
+            '%.1f' % (100 * (archive - run['archive_bytes']) / archive),
+            '%.1f' % run['psnr_mean_db'],
+        ]
+    q['position images MB, archive MB'] = ['%.2f' % (base / 1e6), '%.1f' % (archive / 1e6)]
+    misc = summary['renumbered_palette']['misc_bytes']
+    q['renumbered palette, best saving percent'] = '%.1f' % (
+        100 * (misc['current'] - min(misc.values())) / archive
+    )
+    # The bound on the appearance, measured and not built.
+    appearance = json.loads((DATA / 'fever4d_bounds_appearance.json').read_text())
+    assert appearance['scene']['archive_sha256'] == coffee['archive_sha256']
+    assert appearance['for_scale']['archive_bytes'] == archive
+    table = {r[0]: r for r in appearance['corrections']['rows']}
+    primitives = appearance['scene']['primitives']
+    assert table[128][1] / primitives < 0.02 < table[96][1] / primitives
+    q['appearance: median error, percent corrected at 16/255, correction MB, all SH MB'] = [
+        '%.3f' % appearance['percentiles_colour_units']['50'],
+        '%.0f' % (100 * table[16][1] / primitives),
+        '%.1f' % (table[16][2] / 1e6),
+        '%.1f' % (appearance['for_scale']['exact_sh_image_bytes'] / 1e6),
+    ]
+    if q != QUOTED_FEVER4D_BOUNDS:
+        import pprint
+
+        pprint.pprint(q, width=96)
+        raise AssertionError('quoted numbers of the position bound differ')
 
 
 def main():
@@ -2592,6 +2757,8 @@ def main():
     further_mesh_tables(meshes, meta)
     further_dev_table(dev)
     fever4d_tables()
+    fever4d_bounds()
+    fever4d_memory()
     print('wrote', sorted(p.name for p in OUT.iterdir()))
 
 

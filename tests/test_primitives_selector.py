@@ -64,6 +64,31 @@ class Selection(unittest.TestCase):
         record = stream_archive.decode_archive(blob)
         self.assertEqual(record.count, 9000)
 
+    def test_a_position_bound_selects_under_its_own_contract(self):
+        blob, plan = select_primitive_encoder(
+            self.source,
+            allow_reorder=True,
+            position_bound=0.25,
+            position_bound_unit='smallest-axis',
+            **QUICK,
+        )
+        self.assertEqual(plan['contract_id'], 'primitives-fever4d-bounded-centres-v1')
+        self.assertEqual(plan['options']['position_bound'], 0.25)
+        self.assertEqual(plan['options']['position_bound_unit'], 'smallest-axis')
+        self.assertIn('within 0.25 times the smallest', plan['contract']['geometry'])
+        positions = plan['selected']['audit']['positions']
+        self.assertGreater(positions['moved_primitives'], 0)
+        self.assertLessEqual(positions['max_error_over_limit'], 1.0)
+        json.dumps(plan, allow_nan=False)
+        _, exact = select_primitive_encoder(self.source, allow_reorder=True, **QUICK)
+        self.assertIsNone(exact['options']['position_bound'])
+        self.assertIsNone(exact['selected']['audit']['positions'])
+        self.assertLess(len(blob), exact['selected']['complete_bytes'])
+        with self.assertRaises(ValueError):
+            select_primitive_encoder(
+                self.source, allow_reorder=True, position_bound=float('nan'), **QUICK
+            )
+
     def test_failed_candidates_are_evidence_and_never_win(self):
         original = adapter.encode
 
@@ -178,6 +203,34 @@ class CommandLine(unittest.TestCase):
             )
             self.assertEqual(again.returncode, 1)
             self.assertIn('must be new', again.stderr)
+
+            unit_alone = trajectory(
+                'compress',
+                scene,
+                '--allow-reorder',
+                '--position-bound-unit',
+                'scene',
+                '-o',
+                work / 'unit.4evs',
+                *quick,
+            )
+            self.assertEqual(unit_alone.returncode, 1)
+            self.assertIn('needs --position-bound', unit_alone.stderr)
+            bounded = trajectory(
+                'compress',
+                scene,
+                '--allow-reorder',
+                '--position-bound',
+                '0.002',
+                '-o',
+                work / 'bounded.4evs',
+                *quick,
+            )
+            self.assertEqual(bounded.returncode, 0, bounded.stderr)
+            summary = json.loads(bounded.stdout)
+            self.assertEqual(summary['contract_id'], 'primitives-fever4d-bounded-centres-v1')
+            self.assertEqual(summary['positions']['unit'], 'scene')
+            self.assertLessEqual(summary['positions']['max_error'], 0.002)
 
             decoded = trajectory('decode', work / 'scene.4evs', '-o', work / 'decoded.4ever')
             self.assertEqual(decoded.returncode, 0, decoded.stderr)

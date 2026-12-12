@@ -7,6 +7,9 @@ packed into the ``.4ever`` bytes the viewer reads and parsed again, so the audit
 covers the whole path to the renderer:
 
 - the header is identical, and so is every non-SH field of every primitive;
+- with a position bound, the spatial means are exactly the ones the encoder
+  assigned, and each lies within its bound of the source mean (unchanged, or
+  moved by at most its limit in Euclidean distance); their error is reported;
 - the SH codes are identical (exact mode) or are exactly the palette entry the
   encoder assigned (palette mode); their error against the source is measured
   in the viewer's units and reported, not bounded;
@@ -40,7 +43,7 @@ def audit(prepared, record, permutation):
     """Measurements of a passing audit of ``record`` against ``prepared``; ValueError otherwise."""
     import numpy as np
 
-    from trajectory_codec.primitives import fever4d
+    from trajectory_codec.primitives import bounded_positions, fever4d
     from trajectory_codec.primitives.lifespan_blocks import segments
     from trajectory_codec.primitives.sh_palette import expand, steps
     from trajectory_codec.primitives.stream_archive import to_4ever
@@ -64,6 +67,8 @@ def audit(prepared, record, permutation):
     max_abs = [0.0] * len(levels)
     largest = [0.0] * len(levels)
     worst = 0.0
+    bound = prepared.position_bound
+    moved = dict(count=0, total=0.0, largest=0.0, largest_ratio=0.0)
     chunk = fever4d.UNPACK_ROWS
     for start in range(0, n, chunk):
         rows = slice(start, min(n, start + chunk))
@@ -74,6 +79,19 @@ def audit(prepared, record, permutation):
         for name in FIELD_NAMES:
             if not np.array_equal(decoded[name], source[name][index]):
                 raise ValueError('Decoded field %s differs from the source' % name)
+        if bound is not None:
+            original_pos = prepared.source_pos[index]
+            limit = bounded_positions.limits(source['scale'][index], *bound)
+            if not np.all(bounded_positions.within(original_pos, decoded['pos'], limit)):
+                raise ValueError('A decoded centre lies outside the position bound')
+            changed = np.any(decoded['pos'] != original_pos, 1)
+            error = np.where(changed, bounded_positions.errors(original_pos, decoded['pos']), 0.0)
+            moved['count'] += int(changed.sum())
+            moved['total'] += float(error.sum())
+            if changed.any():
+                moved['largest'] = max(moved['largest'], float(error.max()))
+                ratio = error[changed] / np.where(limit[changed] > 0, limit[changed], 1.0)
+                moved['largest_ratio'] = max(moved['largest_ratio'], float(ratio.max()))
         original = [v[index] for v in source['sh']]
         expected = (
             original
@@ -105,10 +123,22 @@ def audit(prepared, record, permutation):
         )
         for li, (degree, _, _) in enumerate(levels)
     ]
+    positions = None
+    if bound is not None:
+        positions = dict(
+            bound=bound[0],
+            unit=bound[1],
+            moved_primitives=moved['count'],
+            max_error=moved['largest'],
+            mean_error=moved['total'] / n if n else 0.0,
+            max_error_over_limit=moved['largest_ratio'],
+            checked_against='source spatial means; the archive holds exactly the assigned ones',
+        )
     return dict(
         primitives=n,
         header_identical=True,
-        exact_fields=list(FIELD_NAMES),
+        exact_fields=[name for name in FIELD_NAMES if bound is None or name != 'pos'],
+        positions=positions,
         sh_mode=prepared.sh_mode,
         sh_codes='identical to the source'
         if prepared.palette is None

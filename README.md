@@ -2,7 +2,7 @@
 
 **A compressor for moving points and meshes that keeps a promise on every point.** You give it positions over time and the largest error you accept. It tries a short list of encoders, decodes every result from its bytes, checks every original position against your bound, and keeps the smallest file that passes. Decoding needs only that file.
 
-It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact.
+It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound.
 
 ![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 

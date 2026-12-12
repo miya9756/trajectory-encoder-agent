@@ -16,7 +16,9 @@ deflate, and the lossless WebP images of every block.
 The bytes are those of ``viewer/compress_4ever.py`` in the 4EVER repository
 (the same file plays in the 4EVER viewer through its ``stream.js``), given the
 same Pillow/libwebp and zlib. Every field except the SH residual is kept
-bit-exactly; the primitive order is not kept, which needs the caller's
+bit-exactly, unless the caller gives a position bound: then each spatial mean
+may move within it (``bounded_positions``), and the file is still version 1
+and plays unchanged. The primitive order is not kept, which needs the caller's
 permission.
 """
 
@@ -51,8 +53,10 @@ MAX_HEADER_BYTES = 16 << 20
 MAX_BLOCKS = 1 << 16
 # libwebp's own buffers while coding one lossless image, per pixel (generous).
 WEBP_BYTES_PER_PIXEL = 48
-# The interpreter, numpy and Pillow, and memory the allocator keeps after a free:
-# Bike 1 peaked at 1,392 MiB resident on macOS against 852 MiB of numpy buffers.
+# The interpreter, numpy and Pillow, and memory the allocator keeps after a free.
+# Freed buffers may stay resident, so ``workspace`` adds the shared stage to the
+# later ones. On macOS four 4EVER scenes of one to three million primitives
+# peaked at 1,011 to 1,615 MiB resident against estimates of 1,289 to 2,716 MiB.
 RUNTIME_BYTES = 128 << 20
 
 
@@ -88,6 +92,10 @@ class Prepared:
     n_segments: int
     segment_frames: int
     source_bytes: int
+    # With a position bound, ``fields['pos']`` holds the moved centres the
+    # archive stores and ``source_pos`` the source ones the audit checks against.
+    position_bound: tuple | None = None
+    source_pos: object = None
 
     @property
     def scope(self):
@@ -98,9 +106,14 @@ class Prepared:
         return self.h['n']
 
 
-def workspace(n, levels, *, sh, palette_size, source_bytes):
-    """Conservative bytes a selection holds, by stage; ``total`` is what it must be granted."""
-    from trajectory_codec.primitives import sh_palette
+def workspace(n, levels, *, sh, palette_size, source_bytes, position_bound=False):
+    """Conservative bytes a selection holds, by stage; ``total`` is what it must be granted.
+
+    The shared stage (palette, bounded centres) runs once before the
+    candidates, and the memory it frees may stay resident, so it is added to
+    the larger of encoding and decoding rather than compared with them.
+    """
+    from trajectory_codec.primitives import bounded_positions, sh_palette
 
     coefficients = sh_coefficients(levels)
     row = FIELD_BYTES + coefficients
@@ -108,10 +121,17 @@ def workspace(n, levels, *, sh, palette_size, source_bytes):
     pixels = width * height
     archive = file_bytes(n, levels, 0) + (64 << 10)
     held = source_bytes + n * (row + 8 + 8) + palette_size * coefficients
-    stages = dict(
+    if position_bound:
+        held += n * 6  # the source centres, kept for the audit
+    shared = dict(
         palette=sh_palette.workspace_bytes(n, coefficients, palette_size)
         if sh == 'palette' and levels
         else 0,
+        positions=min(n, bounded_positions.ROWS) * bounded_positions.BYTES_PER_ROW
+        if position_bound
+        else 0,
+    )
+    later = dict(
         # one block's fields, keys and order, its image and libwebp's buffers
         encode=n * (row + 8 * 8) + pixels * (3 * 2 + WEBP_BYTES_PER_PIXEL) + archive,
         # a fresh decode (the record and one block's image), the .4ever bytes it
@@ -124,8 +144,14 @@ def workspace(n, levels, *, sh, palette_size, source_bytes):
         + n * 8 * 4
         + UNPACK_ROWS * (coefficients * 72 + 512),
     )
-    total = RUNTIME_BYTES + held + max(stages.values()) + archive + n * 8
-    return dict(held=held, stages=stages, incumbent=archive, runtime=RUNTIME_BYTES, total=total)
+    total = RUNTIME_BYTES + held + sum(shared.values()) + max(later.values()) + archive + n * 8
+    return dict(
+        held=held,
+        stages=dict(shared, **later),
+        incumbent=archive,
+        runtime=RUNTIME_BYTES,
+        total=total,
+    )
 
 
 def prepare(
@@ -135,20 +161,35 @@ def prepare(
     palette_size=65536,
     kmeans_iters=5,
     segment_frames=30,
+    position_bound=None,
+    position_bound_unit='scene',
     deadline=None,
     progress=None,
 ):
-    """Parse a ``.4ever`` file and run the stages every candidate shares."""
-    from trajectory_codec.primitives import fever4d, sh_palette
+    """Parse a ``.4ever`` file and run the stages every candidate shares.
+
+    ``position_bound`` (with ``position_bound_unit``) lets each spatial mean
+    move within it; None keeps every field bit-exact.
+    """
+    from trajectory_codec.primitives import bounded_positions, fever4d, sh_palette
     from trajectory_codec.primitives.lifespan_blocks import segment_blocks
 
     import numpy as np
 
     if sh not in SH_MODES:
         raise ValueError('sh must be palette or raw')
+    if position_bound is not None:
+        position_bound = bounded_positions.check(position_bound, position_bound_unit)
     h, splat, motion, sh_words = fever4d.parse(source)
     fields = fever4d.unpack_fields(splat, motion, sh_words, h['levels'])
     _check(deadline)
+    source_pos = None
+    if position_bound is not None:
+        source_pos = fields['pos']
+        fields['pos'] = bounded_positions.snap(
+            source_pos, fields['scale'], *position_bound, deadline=deadline
+        )
+        _check(deadline)
     palette = None
     if sh == 'palette' and h['levels']:
         palette, labels = sh_palette.fit(
@@ -166,7 +207,18 @@ def prepare(
     _check(deadline)
     blocks, frames, n_segments = segment_blocks(fields, h, segment_frames)
     return Prepared(
-        h, fields, sh, palette, labels, blocks, frames, n_segments, segment_frames, len(source)
+        h,
+        fields,
+        sh,
+        palette,
+        labels,
+        blocks,
+        frames,
+        n_segments,
+        segment_frames,
+        len(source),
+        position_bound,
+        source_pos,
     )
 
 
