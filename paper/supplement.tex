@@ -14,7 +14,7 @@
 
 \begin{abstract}
 This supplement documents the system of the main paper as it is shipped.
-The first part gives the formats and parameters of every stage and container: the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the exact bases, the sparse corrections and the rank estimate that make up the default paths, the archive format with its decoder registry, and the resource limits.
+The first part gives the formats and parameters of every stage and container: the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the exact bases, the sparse corrections and the rank estimate that make up the default paths, the archive of scenes of 4D ellipsoids, the archive format with its decoder registry, and the resource limits.
 The second part gives the evaluation protocol with the data and the tolerances, a study of each component of the default paths, the complete result tables, the data used to design and to test each component, what did not help, and the conditions under which the results reproduce and the times hold.
 File names refer to the accompanying code.
 \end{abstract}
@@ -48,7 +48,7 @@ Rates are bits per observed position.
 $D_0$ is the diagonal of the bounding box of the first frame, and tolerances are given as fractions of it; the \emph{middle} tolerance is $5\times10^{-4}D_0$ (\cref{sup:protocol}).
 
 \paragraph{Organization.}
-\Cref{sup:contract,sup:catalogue,sup:loop,sup:native,sup:author,sup:video,sup:paths,sup:format,sup:limits} describe the system.
+\Cref{sup:contract,sup:catalogue,sup:loop,sup:native,sup:author,sup:video,sup:paths,sup:primitives,sup:format,sup:limits} describe the system.
 \Cref{sup:protocol} gives the protocol of the measurements, \cref{sup:growth} studies the components of the default paths one by one, and \cref{sup:tables} holds the remaining tables.
 \Cref{sup:design-test} states which data were used to design each component and which to test it.
 \Cref{sup:negative} collects what did not help, and \cref{sup:repro} the conditions of reproduction and of the timings.
@@ -146,6 +146,10 @@ morton+\emph{bases}+sparse & sparse & the same in Morton order ($11$, and \code{
 {[morton+]}\emph{bases}+mdz & staged & $13$ base stacks, two orders ($26$ rows)\\
 {[morton+]}\emph{bases}+sparse & staged & the $11$ exact stacks, two orders ($22$ rows)\\
 {[morton+]}basis+sparse & staged & the linear base at its computed rank, two orders\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{primitives} \emph{(scenes of 4D ellipsoids)}}\\
+morton & primitives & Morton order over space and time\\
+morton+plas & primitives & then PLAS in squares of $64\times64$\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -163,6 +167,7 @@ The profiles are:
 \item \code{mesh-staged}: \code{six} is six MDZ pipelines (plain MDZ, a lattice, a Morton order, both, the linear base of rank 64, and a rig of 64 bones under that base); \code{dense} adds six more MDZ pipelines; \code{with-sparse} is \code{six} and four sparse pipelines (the linear base at its computed rank, a rig of 64 bones, and rigs of 32 and 64 bones under the linear base of rank 64); \code{sparse-thorough} is those four alone.
 \code{sparse}, the default for meshes, is two of the four: basis+sparse and rig32+basis64+sparse.
 \code{fast} is the one pipeline basis+sparse.
+\item \code{primitives}: \code{fast}, the default, is morton; \code{thorough} is both rows.
 \end{itemize}
 A table in the same module names the profile each selector runs when the caller names none: \code{sparse} for observed fields and staged meshes.
 The profiles \code{sparse} and \code{sparse-rig} of observed fields and \code{sparse-thorough} of staged meshes are not typed in: they are derived from their \code{with-sparse} parents by dropping every row that names a program family.
@@ -234,6 +239,12 @@ The default mesh list runs in this selector, and the mesh results of the main pa
 No order or base reads the triangles, so a mesh above the vertex limit is cut like a large point field: its vertices go through the tiled observed-field selector, and its triangle list is stored once for the whole mesh, in its original row order, corner order and integer type.
 The vertices are cut along a Morton curve or in their given order, whichever separates fewer triangles; that choice needs no encoding.
 The complete archive is decoded once more and every vertex sample and the triangle bytes are compared with the source.
+
+\paragraph{Scenes of 4D ellipsoids (\code{primitives.py}).}
+The shared stages run once: the file is read, the palette fitted in the source order and the blocks formed (\cref{sup:primitives}).
+A trial encodes one order, decodes the archive from its bytes and audits every primitive; the winner is decoded and audited once more.
+Before anything runs, the selector compares the memory the scene needs with the working memory it is given and refuses the scene if it does not fit.
+The caller must allow reordering, or the selector refuses to start.
 
 \paragraph{The nested MDZ selector.}
 \code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} under MDZ when the caller names a profile for them; the study driver names both.
@@ -588,6 +599,89 @@ The rig stacks keep a linear base of rank $64$ over the rig.
 The estimate does not choose between a linear base and a rig: that is decided by encoding both.
 It does not set the rank above a rig, which is fixed at $64$.
 
+\section{Scenes of 4D Ellipsoids}
+\label{sup:primitives}
+
+The modules are in \code{trajectory\_codec/primitives/}; the record is \code{PrimitiveSet}.
+
+\paragraph{The source file.}
+\code{fever4d.py} reads a \code{.4ever} file of dynamic ellipsoids with the appearance model of spherical harmonics, and refuses every other kind with a message.
+The file is an 8-byte magic string, a header and textures $2{,}048$ texels wide.
+For each primitive it holds the base colour and the opacity ($4\times8$ bits), the centre (three half-precision floats), a left and a right isoclinic rotation of $24$ bits each, three spatial and one temporal scale ($8$ bits each, logarithmic between $e^{-12}$ and $e^{9}$), the temporal mean ($16$ bits), and the codes of spherical harmonics of degree one, two and three at $7$, $8$ and $6$ bits ($9$, $15$ and $21$ codes).
+The header is kept as bytes up to and including the count of weight texels.
+The viewer draws a primitive at normalized time $t$ while $1-(t-\mu_t)^2/m_{44} > 0.01$, where $\mu_t$ is the temporal mean and $m_{44}$ the temporal variance of its 4D shape; \code{visible\_spans} computes that interval from the decoded rotations and scales.
+
+\paragraph{Segments and blocks.}
+\code{lifespan\_blocks.py} cuts the clock into segments of $30$ frames, at most $1{,}024$ of them.
+The first and the last segment of a primitive come from its drawn interval widened by half a frame on each side, which covers the difference between the single-precision cutoff on the GPU and the double-precision one here.
+Primitives with the same first and last segment form a group.
+For each first segment, groups are taken in ascending last segment and joined until they hold $4{,}096$ primitives; a remainder joins the last block of that first segment and extends its span.
+Merging only lengthens the time for which a block is held.
+Blocks are written in ascending first segment and, among those, the longest-living first.
+Every primitive is in exactly one block.
+
+\paragraph{Order.}
+\code{ordering.py} orders the primitives of each block.
+The Morton key interleaves $16$ bits of each of the three coordinates and of the temporal mean, each quantized between its $0.5$th and $99.5$th percentile in the block; the sort is stable.
+The images place the primitives of a block on a Z-order curve, so that a run of $4{,}096$ consecutive primitives is one aligned square of $64\times64$ pixels.
+The order \code{morton+plas} sorts each complete run again by the bounded CPU port of PLAS of \cref{sup:video}, on the three coordinates of the centres, with at most $88$\,s per square; a shorter tail keeps its Morton order.
+
+\paragraph{Images.}
+\code{planes.py} writes each attribute byte as one channel of an RGB image without alpha, so that browsers decode it exactly, and stores the image as lossless WebP \cite{zern2024webp} (quality $100$, method $6$).
+The grid is a power of two on each side, as wide as high or twice as wide, at most $16{,}383$ pixels on a side.
+The eight images of a block are: the base colour; the opacity with the low and the high byte of the palette label; the high bytes and the low bytes of the centre, after its half-precision patterns have been mapped to integers in the order of the values they encode; the high and low byte of the temporal mean with the temporal scale; the left rotation; the right rotation; and the spatial scales.
+In the exact mode, the codes of the spherical harmonics are stored, offset by $128$, three to an image.
+
+\paragraph{Palette.}
+\code{sh\_palette.py} fits the palette to all primitives of a scene, in the source order.
+The codes are converted to values with the scale of each degree and clustered by Lloyd iterations \cite{lloyd1982least}: by default $65{,}536$ entries, initialized at distinct primitives drawn with seed $0$, and five iterations.
+Distances are computed in single precision in chunks of $2^{26}$ entries, every chunk in one buffer allocated once, with the operations of the 4EVER compressor in its order; an entry that loses every primitive is placed again at a random primitive.
+The entries are rounded back to codes of each degree's width and stored as signed bytes.
+Each primitive stores the label of its nearest entry, $16$ bits.
+
+\paragraph{Bounded centres.}
+\code{bounded\_positions.py} applies a position bound $D$.
+Each half-precision code of a centre is rounded, in the integer order of the values the codes encode, to the coarsest multiple of $2^j$, $j\le12$, whose value lies within $D/\sqrt3$ of the source on that axis, so the centre moves by at most $D$.
+A centre whose Euclidean move, computed as the audit computes it, would still exceed $D$ keeps its source codes, and so do infinities and NaNs.
+With the unit of the smallest scale, $D$ is multiplied by the smallest of the three decoded spatial scales of the primitive, which are kept exactly.
+The cleared low bits make the image of the centres' low bytes cheaper; the codes are still half-precision floats, so the file keeps version $1$ and plays in the viewer unchanged.
+The centres are rounded once, in the shared stage and in slices of $65{,}536$ primitives, and the source centres are kept for the audit.
+
+\paragraph{Archive.}
+\code{stream\_archive.py} writes \code{4EVS} and four zero bytes, a 4-byte version ($1$), a 4-byte index length, an index in JSON and the data.
+The index names the format, the version, the primitive count, the frame count, the frame rate, the segment length, the number of segments, the mode of the spherical harmonics with the palette's size and place, the place of the header, and for every block its first and last segment, its count, the size of its images and the place and length of each image.
+Offsets count from the end of the index.
+The header and the palette are raw DEFLATE \cite{deutsch1996deflate}.
+The decoder checks every index entry and every range against the file before it reads a payload, inflates with a limit on the output, and refuses a label outside the palette.
+\code{to\_4ever} writes the decoded record as the file the viewer opens.
+
+\paragraph{Audit.}
+\code{audit.py} packs the decoded record into a \code{.4ever} file, parses it again, and pairs each of its primitives with its source row through the permutation the encoder wrote, not by sorting fields, which can pair two primitives that share every field but the spherical harmonics the wrong way round.
+The header must be identical, and so must every field but the spherical harmonics and, under a position bound, the centres.
+Under a position bound the centres must equal the ones the encoder assigned, and each must equal its source or lie within its bound of it; the largest error and its ratio to the bound are reported.
+The spherical harmonics must equal the source in the exact mode and the assigned palette entry in the palette mode; their RMS and largest error, in the units of the viewer, are reported.
+Every primitive must lie in a block that begins in the segment in which it is first drawn and lasts at least until it is last drawn.
+The audit unpacks and compares slices of $32{,}768$ primitives.
+
+\paragraph{Memory.}
+The selector states the working memory of a scene before anything runs: the source, its unpacked codes, the palette fit (the values, the labels, the distance buffer and the sums), the images of one block, one decoded record, the file packed from it, one slice of the audit, and $128$\,MiB for the interpreter and libraries.
+The fit runs once, before the candidates, and memory it frees may stay resident, so its share is added to that of a candidate rather than compared with it.
+Unpacking, packing and the audit work in slices of $32{,}768$ primitives; without the slices the unpacked bits alone take about $40$ bytes per code of a whole scene.
+\Cref{tab:fever4d-memory} compares the estimate with the peak on four scenes of one to three million primitives; the main paper gives both for a selection on Bike 1, and a selection on Coffee Martini with a position bound of $0.004$ units peaks at $1.06$\,GB against an estimate of $1.38$\,GB.
+
+\begin{table}
+\caption{Working memory of the \code{primitives} scope on one core of an Apple M2: the peak resident memory of one candidate taken through the fit of the palette, encoding, decoding and the audit, then decoded and audited a second time, and the estimate the selector makes before it starts, in GB. Primitives in millions.}
+\label{tab:fever4d-memory}
+\footnotesize
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Scene & Primitives & Peak & Estimate\\
+\midrule
+\tableinput{generated/table_fever4d_memory}
+\bottomrule
+\end{tabular}
+\end{table}
+
 \section{Archive Format and Decoder Registry}
 \label{sup:format}
 
@@ -614,10 +708,11 @@ Every archive type in the system, including the wrappers around author output, i
 \item A \emph{base-sparse archive} holds, for each group of rows visible over the same interval, an exact base and the sparse corrections of \cref{sup:sparse}, with the clock, the visibility, the identities and, for a mesh, the triangles; it decodes to an observed field or to a mesh.
 \item A \emph{native stream} is an ordered sequence of packets for large point fields.
 \item An \emph{indexed mesh sequence} holds a global index and independent mesh archives per block of frames.
+\item A \emph{primitive stream} (\code{.4evs}) holds a scene of 4D ellipsoids in blocks by segments of time (\cref{sup:primitives}).
 \end{itemize}
 The first four are single packets and decode through one function, \code{decode\_archive}.
 A tiled field and a tiled mesh are containers of such archives with their own readers.
-Streams and sequences have their own readers because they are not single packets.
+Streams, sequences and primitive streams have their own readers because they are not single packets; a primitive stream is recognized by its magic bytes.
 
 \paragraph{Registry.}
 \code{trajectory\_common/archive\_registry.py} is a static table of routes.
@@ -644,6 +739,7 @@ Author child process & its own 768\,MiB\\
 GPU helper & 8\,GiB address space, 512\,MiB allocator\\
 Decoded record held in memory & 64\,MiB\\
 Candidates per profile & 12\\
+Scene of 4D ellipsoids & 3\,GiB working, 4\,GiB process, 1\,h\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -698,6 +794,13 @@ One scene (tennis: $52{,}387$ foreground Gaussians, $15$ tiles) is design data; 
 \paragraph{Fluid particles.}
 The first four records of the test file of Water-3D \cite{sanchezgonzalez2020learning}, in file order, with every particle and all $801$ positions.
 The file format is read directly, without the simulation framework.
+
+\paragraph{Scenes of 4D ellipsoids.}
+The seventeen scenes of the 4EVER release \cite{fever4ddata}, each in the variant with the Epanechnikov kernel, which the viewer opens by default; the release also has scenes with Gaussian and constant kernels.
+Every scene is written with the default settings: a palette of $65{,}536$ entries, five iterations, segments of $30$ frames (one second at $30$ frames per second, half a second for the SelfCap scenes at $60$) and the Morton order.
+The archives were written by the stand-alone compressor; Bike 1 is written again by this system and gives the same file (\code{docs/benchmarks/4ever-scenes}).
+For each scene, ten test cameras evenly spaced over those the file holds are rendered from the original file and from the decoded file by a local copy of the 4EVER viewer, with $128$ samples of the stochastic transparency per pixel, and the PSNR of the two 8-bit RGB images is computed.
+The source files are not in the repository; the record holds their sizes and hashes.
 
 \paragraph{Tolerances.}
 For meshes and tiled fields $\epsilon$ is a fraction of $D_0$, and tables give it as $10^{4}\,\epsilon/D_0$.
@@ -1406,6 +1509,42 @@ At the middle tolerance it is $0.05$ to $0.07$ at $4.6$ to $6.4$ bits per vertex
 These rates are not compared with published ones.
 Published rates are obtained by minimizing the average error and without a bound on the worst vertex, so we would expect them to be lower at equal KG error.
 
+\subsection{Scenes of 4D ellipsoids}
+\label{sup:fever4d}
+
+\begin{table}
+\caption{The seventeen scenes, one by one: primitives, duration in seconds, segment length in seconds, archive size, what a player reads before the first frame (``start'') and the largest read for a start at a later segment (``seek''), all in MB, and the mean and the smallest PSNR over ten views, in dB.}
+\label{tab:fever4d-scenes}
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Scene & Primitives & s & Seg. & MB & Start & Seek & Mean & Min\\
+\midrule
+\tableinput{generated/table_fever4d_scenes}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:fever4d-scenes} lists the scenes one by one.
+The scene with the most primitives, Face Paint 1, has the lowest score: one palette of $65{,}536$ entries serves three times as many primitives there.
+
+\begin{table}
+\caption{The position bound on Coffee Martini, with only the centres moved: every other code and the order of the primitives are kept, so a render differs from the original's only by the centres, and a byte-identical copy renders identically. The bound is in scene units or in units of the primitive's smallest scale $\sigma_{\min}$. Moved: share of primitives whose centre changes, in \%; mean error in scene units; saved: smaller images of the centres, in \% of the $18.0$\,MB archive; PSNR over ten views, in dB.}
+\label{tab:fever4d-bounds}
+\footnotesize
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Bound & Moved & Mean error & Saved & PSNR\\
+\midrule
+\tableinput{generated/table_fever4d_bounds}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:fever4d-bounds} measures the position bound.
+The images of the centres hold $3.95$\,MB of the archive, and half-precision floats already space the coordinates about $0.001$ apart there, so a bound small enough to leave the renders close to the original clears few bits.
+
 \section{Data Used for Design and for Testing}
 \label{sup:design-test}
 
@@ -1428,6 +1567,8 @@ The two bases on meshes of another source & As in the first two rows & Sixteen v
 Sparse corrections (the stage, the choices inside a row, the profiles) & The thirteen fields of the study; five tiles of the tennis scene; two tiles of the first fluid trajectory; one of the nineteen further fields (prediction from triangle neighbours); one tile of the collapsing camel (timing); three scenes, two of them test scenes, for the size of the row-placement packets (no selection) & The nineteen further fields; sixteen ranges and five whole classic meshes; ten whole captured sequences; five Gaussian scenes; four fluid trajectories & All are test fields of the bases under MDZ, or design fields of the rig (the captured sequences); none is new\\
 \addlinespace
 Rank estimate & Form fixed before any comparison, no fitted constant; grid and early stop set after comparing with archives of the twelve mesh fields; the thirteen fields of the study & As for sparse corrections & All are test fields of sparse corrections; the nineteen further fields also enter a comparison of the estimate with recorded sizes, without encoding\\
+\addlinespace
+Archive of scenes of 4D ellipsoids (size of the palette, order) & The seventeen scenes of the 4EVER release, measured in full & None & --\\
 \addlinespace
 Rig fitted on a subset of the vertices; two paths as the mesh default & 47 mesh fields used before: the twelve of the study, the nineteen further fields, the sixteen ranges & Seventeen further DeformingThings4D sequences & None; chosen by a rule from names and headers among the sequences no encoder had read. They are new motions of characters used before\\
 \bottomrule
@@ -1465,6 +1606,10 @@ With respect to the estimate, the nineteen further characters are used in the co
 There is no test data for cloth.
 The six garments are design data in every comparison.
 
+\paragraph{Scenes of 4D ellipsoids.}
+There is no test data for them.
+The seventeen scenes are the only scenes of 4D ellipsoids we measure, and the size of the palette was chosen on them.
+
 \paragraph{What did not help.}
 The components of \cref{sup:negative} are measured on the fields named there and have no separate test.
 
@@ -1486,6 +1631,23 @@ These three measurements have their own source snapshots and records in the repo
 \emph{Data:} the twelve mesh fields of the study at the middle tolerance.
 \emph{Result:} the totals are $5.65$\,MB for cloth and $3.05$\,MB for DeformingThings4D, against $5.77$\,MB and $3.35$\,MB for the best single model (rigid groups and spatial basis), $3.35$\,MB and $2.36$\,MB for the published compositions, and $1{,}002$\,s and $447$\,s of encoding against $22$\,s and $17$\,s.
 The per-field numbers are in \code{paper/data/tile\_mix.csv}.
+
+\subsection{Scenes of 4D ellipsoids}
+
+\paragraph{A bound on the error of the appearance.}
+\emph{Tried:} a palette with sparse corrections, which would store the exact codes of the spherical harmonics only for the primitives whose palette entry is too far off.
+The bound per primitive: the squared spherical harmonics of degree $l$ sum to $(2l+1)/4\pi$ in every direction (Unsöld's theorem), and the viewer's activations of the residual colour change no difference by more than its size, so $\sqrt{15/4\pi}$ times the largest norm, over the three channels, of a primitive's error in coefficients bounds its error of colour in every direction of view.
+\emph{Data:} Coffee Martini with its palette of $65{,}536$ entries.
+\emph{Result:} the median primitive is $0.144$ off in colour units of $[0,1]$, and at a tolerance of $16/255$, $79\%$ of the primitives need a correction; their exact codes take $10.3$\,MB, where all codes of the spherical harmonics take $12.4$\,MB.
+The corrections become sparse only at $128/255$.
+A bound per primitive in every direction is far stricter than the PSNR of a render, which averages over many primitives and views.
+Not built.
+
+\paragraph{A renumbered palette.}
+\emph{Tried:} the palette entries numbered by their first use in the archive, by the mean place of the primitives that use them, or along a Morton curve of their first-degree codes, so that neighbouring primitives get nearby labels; the decoded scene is unchanged.
+\emph{Data:} Coffee Martini.
+\emph{Result:} at best $0.7\%$ of the archive (first use); the labels are close to random in any numbering.
+Not built.
 
 \subsection{Variants of the bases and of the sparse rows}
 
@@ -1574,6 +1736,7 @@ Their times are comparable within one comparison and not with the study.
 Time depends on what else the machine does: with $21$ selections running at once the slower cores take $25$ to $35$\,s longer per tile than the same code takes alone.
 The tiled comparisons with sparse corrections therefore run eight selections at a time on those cores and the cells at the tightest tolerance on the faster cores, with no limit changed.
 That cells at tight tolerances pass is a statement about that load.
+The scenes of 4D ellipsoids are encoded on another machine, a Mac with an Apple M2 and $24$\,GB of memory, three scenes at a time; the times of Bike 1 in the main paper are single runs alone on that machine.
 
 \paragraph{Selections that exceeded a limit under load.}
 In the design comparison of the rig (\cref{sup:rig-study}), one run starts twenty processes at once, and $54$ selections exceed the $88$\,s wall limit.

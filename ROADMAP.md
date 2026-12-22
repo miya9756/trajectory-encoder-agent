@@ -5,6 +5,7 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 ## Reading this file
 
 - Dates are commit dates (UTC+1), all in 2026. Commit ids are short hashes on `master` unless a branch is named.
+- The public repository starts from one snapshot of this history, taken after `1384923`. The commit ids cited here and in the evidence refer to the development history, which is not public.
 - *The study* is the comparison on thirteen fields: one GrowFields point field with births, six cloth meshes and six DeformingThings4D (DT4D) meshes, each at thirteen tolerances (169 selections).
 - Rates are bits per observed position (b/p); raw float32 positions cost 96. The *middle tolerance* is `0.0005 x` the diagonal of the first frame's bounding box (0.5 source units for GrowFields).
 - Every number is copied from a commit message, a frozen plan, the paper and README as of commit `db4c653`, or a file under `paper/data` or `docs/`. Items marked *session record* come from the log of the working sessions and have no file in the repository.
@@ -55,7 +56,11 @@ This file records how the Trajectory Encoder Agent reached its present form: the
 | C21 | 17 Nov | `e56403d` | One viewer for every archive; data notice; dead references removed | The player opens meshes, fields with births and tiled fields through the registry |
 | C22 | 17 Nov | `d0b3c20` | The GrowFields and mesh demo pages retired | One viewer, one decoder; no third-party geometry in the repository |
 | C23 | 17 Nov | `35e3843` | Seven archives of CC BY data under `archives/`, with Git LFS | Six cloth meshes and the GrowFields field at the tightest tolerance, 4.6 MB |
-| C24 | 17 Nov | this commit | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
+| C24 | 17 Nov | `2c5d0ed` | The program runs on macOS and Windows | Same archives; missing operating-system limits are reported and recorded |
+| D1 | 11 Dec | `15d810c` | 4EVER scenes as the sixth scope, `primitives` | The 4EVER compressor's bytes, audited per attribute on every primitive |
+| D2 | 11 Dec | `1384923` | Bounds on appearance and on centres | The appearance bound dropped; an optional bound on the centres, a few percent |
+| D3 | 11 Dec | `1384923` | The working-memory estimate recalibrated | Same archives; peaks below the estimate on four scenes |
+| D4 | 12 Dec | after `1384923` | The public release prepared | Apache-2.0, a public snapshot, the archives on Hugging Face; directory publication works on macOS and Windows |
 
 ## Selector lists over time
 
@@ -302,6 +307,51 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - All calls that only some systems offer now go through `trajectory_common/platform_limits.py`. Linux is strict as before. Elsewhere the limits that exist are installed, the missing ones are named once on stderr and written into the run's record (`platform_limits`). Without alarm signals a deadline is delivered by a timer thread and takes effect between Python instructions.
 - Checked by hiding capabilities in fresh processes on Linux (`tests/test_platform_limits.py`): the quick start for points and for a mesh, decoding and the viewer's export run with the limits of macOS and of Windows hidden, and the archives are byte-identical to those written with all limits. The owner ran the viewer on a Mac. Windows has not been run natively; the author encoders and the GPU sorter remain Linux programs.
 
+## Phase D: scenes of primitives (from 11 December)
+
+### D1. 4EVER scenes as a scope (11 December)
+- Before this round, outside this repository (8 to 10 December, *session record*): the owner compressed the 17 scenes of the 4EVER release (Hahlbohm et al., 2026), 1 to 3 million dynamic 4D ellipsoids each, into a streamable format of their own, `.4evs` version 1, and offered it to the 4EVER authors as `viewer/compress_4ever.py` with a browser decoder (fork `miya9756/4EVER`, branch `compressed-streams`, `2d61f98`). Positions were not the problem there: each primitive moves on one linear segment, so the trajectory codecs had nothing to fit. The working route was a space-time Morton order, a k-means palette of the spherical-harmonic codes and lossless WebP planes, cut into blocks by the one-second segments in which primitives are visible. 1,260.8 MB became 349.2 MB (3.61 times) at 35.0 to 44.0 dB against renders of the original files. In that work, PLAS inside 64-by-64 tiles saved 2.3% on Coffee Martini; predicting a short-lived primitive from the one it replaces cost more bits than storing it.
+- The owner's question: should that compressor live in this repository, and does it differ so much that it should be a branch at the top? The reply: a sixth scope, beside the others, since `compress_scope` already branches by scope. Below that branch it shares the loop, the catalogue, the adapter, the decoder registry, the capability cards and the limits. What is its own is the record (`PrimitiveSet`, not `Field`), the acceptance (per attribute instead of `epsilon`) and a permission to reorder, as coverage loss needs one.
+- Built: `trajectory_codec/primitives/` (the `.4ever` file, palette, orders, planes, lifespan blocks, archive, audit), the selector `trajectory_agent/primitives.py`, its command line, catalogue rows `morton` and `morton+plas` (profiles `fast` and `thorough`), a decoder route, a capability card and contract `primitives-fever4d-exact-geometry-v1`. Catalogue version 18. The ported code raises errors instead of exiting, checks every length and index of an archive before it allocates, and groups blocks with one sort instead of a scan per segment pair; the bytes it writes are unchanged.
+- Acceptance: each candidate is decoded from its bytes, packed into the `.4ever` file the viewer reads, parsed again and compared with its source through the permutation the encoder wrote: header and every geometry code bit-exact, SH codes exact or their palette entry, every block inside the visible span of its primitives. The palette's error is reported per degree, not bounded.
+- Test: `fast` writes the bytes of `compress_4ever.py` on a synthetic scene (both SH modes; also checked against a live run of the script) and on Bike 1, the one 4EVER scene re-encoded here: the file equals the recorded one (sha256 `f7a227de`), written in 683 s on one core, 563 s of them for the palette. PLAS on the synthetic scene: 1% smaller.
+- Memory: the 4EVER script peaks at 2.6 GB resident on Bike 1, and the first port, which also audits, at 3.0 GB; the estimate checked before the run said 1.2 GB. Most of it was unpacking the SH codes of the whole scene at once (about 1.2 kB per primitive) and the audit's float64 copies. Unpacking, packing and the audit now take 32,768 primitives at a time and write the same bytes; the peak is 1.4 GB, and the estimate (1.5 GB) is calibrated on measured stages so that it covers it.
+- Evidence: `docs/benchmarks/4ever-scenes/` (sizes, hashes and PSNR of the 17 scenes, no scene data); `tests/test_primitives_codec.py`, `tests/test_primitives_selector.py`.
+- The paper describes the scope (a section of the main text and of the supplement), and the README became two, a short one for people and `README.agent.md`. The 17 scenes are development data for every later change to it; nothing about it has been tested on a scene that was new when it ran.
+
+### D2. Bounds on appearance and on centres (11 December)
+- Asked first: a palette with sparse corrections, which would bound the appearance error the way the sparse coder bounds positions. The bound: by Unsöld's theorem the squared spherical harmonics of one degree sum to (2l+1)/4π in every direction, and the viewer's residual activations are 1-Lipschitz, so sqrt(15/4π) times the largest per-channel norm of a primitive's coefficient error bounds its colour error in every viewing direction. Measured on Coffee Martini against its 65,536-entry palette (`docs/benchmarks/4ever-scenes/bounds/appearance.json`): the median primitive is 0.144 colour units off (37/255), the 99th percentile 142/255. At 16/255, 79% of the primitives need a correction and the exact corrections take 10.3 MB, against 12.4 MB for every SH code; only at 128/255 are the corrections sparse (1.7%, 0.36 MB). Weighting by opacity moves this by about one row. Dropped: the bound per primitive is far stricter than anything the render PSNR responds to, and corrections that meet it rebuild the exact mode.
+- Then, with the owner's choice of bounded geometry: where the geometry bytes are. On Coffee Martini the position images are 3.95 MB of 18.0 (the low bytes 3.0 MB, nearly random), the rotations 4.6 MB and the scales 2.0 MB, both already 8-bit codes. fp16 spaces the coordinates there about 0.001 apart (median), and the median smallest scale of a primitive is 0.0075.
+- Measured: each centre moved within a bound by clearing low bits of its fp16 codes, every other value and the primitive order kept, so the renders differ from the original's only by the moved centres; a byte-identical copy rendered identically (`docs/benchmarks/4ever-scenes/bounds/positions.csv`). 0.001 scene units saved 0.9% of the archive at 59.1 dB; 0.004 saved 4.4% at 45.1 dB; a quarter of the smallest scale saved 2.2% at 48.4 dB. Renumbering the palette so that neighbours get nearby labels, which is lossless, saved at most 0.7% of the archive (by first use): the labels are nearly random in any numbering.
+- Reported to the owner as not worth building; the owner chose to ship it as an option. Built: `trajectory_codec/primitives/bounded_positions.py`; `prepare(position_bound=..., position_bound_unit=...)` keeps the source centres for the audit and encodes the moved ones; the audit checks that the archive holds exactly the assigned centres and that each lies within its bound of the source, and reports the largest error; contract `primitives-fever4d-bounded-centres-v1`; `--position-bound` and `--position-bound-unit` on the command line. The file stays version 1, so the 4EVER viewer plays it unchanged; without a bound the bytes are those of `compress_4ever.py` as before. The snapping runs in slices of 65,536 primitives and is counted in the workspace estimate.
+- Run: Coffee Martini through `trajectory compress` with the default palette, at a quarter of the smallest scale and at 0.004 scene units, two runs at once on the M2: 17.64 MB (2.2% less than without the bound) and 17.24 MB (4.4% less), both audited, the largest error 0.99 and 0.93 of the bound, 1,059 s and 1,043 s. Without a bound the same command wrote the recorded archive byte for byte (933 s alone). Memory: the peaks, 1.63 GB and 1.61 GB with the bound and 1.72 GB without, are all above the estimate made before the run (1.59 and 1.58 GB), which covers Bike 1 but not this scene; resolved in D3. Rendered: 37.9 and 37.5 dB against 38.2 dB without the bound, as the two measured errors predict when added (`docs/benchmarks/4ever-scenes/bounds/summary.json`). The archives and decoded files stay outside the repository; the paper reports the bound in the results and in a supplement table.
+- Test: snapping on every kind of fp16 value (zeros, subnormals, the largest finite values, infinities and a NaN), both units, the audit's refusal of a centre outside its bound and of one the archive does not hold, a version-1 round trip, the selection under the new contract and the command line (`tests/test_primitives_codec.py`, `tests/test_primitives_selector.py`).
+
+### D3. The working-memory estimate recalibrated (11 December)
+- The finding left open in D2: on Coffee Martini every selection peaked above the estimate made before it (1.72 GB without a bound against 1.58 GB), although the same estimate covered Bike 1.
+- Measured per stage with a probe that takes one candidate through the fit, encoding, decoding and the audit and reads the resident peak and the live numpy buffers after each (`docs/benchmarks/4ever-scenes/memory/scripts/probe.py`): the peak was in the palette fit, and it differed between the two scenes of one size, 1,380 and 1,637 MiB after two iterations, for the same 851 MiB of live buffers. Two kinds of allocation stayed resident after they were freed: the three 256 MiB distance matrices formed for every chunk, and the two float copies of every code made while the degrees were joined (a 514 MiB rise for 171 MiB of values on Coffee Martini, `scripts/fine.py`).
+- Changed: the fit writes the distances of every chunk into one buffer allocated once and scales the codes into one array, with the same operations in the same order, so the palette and the archives are unchanged (the conformance tests against `compress_4ever.py`, recorded and live, pass, and both scenes below rewrite their recorded files). The peak after the fit fell to 876 and 878 MiB, and the fit takes half the time, since the fresh matrices had to be faulted in for every chunk.
+- The estimate compared the fit with the later stages and took the larger, which held only while freed memory was reused. The fit's share is now added to the larger of encoding and decoding, and the fit counts its float codes once. On four scenes of 1.0 to 3.0 million primitives (Bike 1, Coffee Martini, Flames, Face Paint 1) one candidate peaks at 1,011 to 1,615 MiB against estimates of 1,289 to 2,716 MiB, so the largest scene of the release stays within the default 3,072 MiB.
+- Run: three selections through `trajectory compress`, one at a time on the M2. Bike 1: the recorded file in 396 s, 278 s of them for the palette (683 s and 563 s in D1), at 996 MiB against 1,291 MiB. Coffee Martini: the recorded file in 621 s (933 s in D2) at 1,022 MiB (1,644 MiB in D2) against 1,289 MiB. Coffee Martini with a bound of 0.004 units: the archive of D2 again (`9c984fe8`), in 633 s at 1,008 MiB (1,532 MiB in D2) against 1,313 MiB.
+- Evidence: `docs/benchmarks/4ever-scenes/memory/` (the probes before and after each change, the three decisions, the scripts). The runs of D1 and D2 stay as they were measured; the paper and `README.agent.md` quote the new ones.
+
+### D4. The public release prepared (12 December)
+- Asked: put the compressed assets that may be passed on on Hugging Face, open the code, and announce it in a post.
+- Licence: the code is under Apache-2.0 (`LICENSE`, `pyproject.toml`). The PLAS port keeps its author's notice, and the reference drivers keep the terms of the encoders they adapt (the HRTC driver is GPL-3.0-or-later). The seven archives of C23 go to a Hugging Face dataset under CC BY 4.0, with the same credits. The other sources, the 4EVER scenes included, either state no licence or forbid passing the data on.
+- The public repository is one snapshot of this history, taken after `1384923`, not the history itself. The history holds a vertex sample of a DT4D character (`paper/video/points.npz`, deleted in `e56403d`), whose terms forbid passing it on. Checked in the snapshot:
+  - No run of 3,000 or more numbers in any text file, zip member or gzip file.
+  - The only large base64 payloads are PNG and SVG charts in the retired reports.
+  - No e-mail address except the upstream licence contacts, and no token or key.
+  - Workstation paths remain in the evidence, which is kept as it was measured.
+- Found while installing the snapshot afresh on the Mac: `trajectory decode --output-dir` and the observed-field command stopped on macOS, and would have stopped on Windows. Publishing a new directory called Linux `renameat2` directly, and the hidden capabilities of C24 could not simulate that call.
+  - `platform_limits.rename_noreplace` now refuses an existing target on every platform: `renamex_np` with `RENAME_EXCL` on macOS, `os.rename` on Windows. A test runs the real call.
+  - `scripts/run_tests.py` called `resource` directly and stopped on macOS before any test. It now uses the platform layer.
+- The whole suite on the M2: 106 modules, 938 tests, 197 s, with `TMPDIR` set to a path without symlinks (the default temporary folder of macOS lies under a symlink, which the archive commands refuse).
+  - 11 modules fail, as they do at `1384923`: their tests install Linux limits in their own children (an address-space cap, CPU affinity, a Python `preexec_fn`) or need CUDA.
+  - The two tests of the archive command that the rename fixes now pass.
+  - Linux has not been run since the change.
+- Viewer: 4EVER's viewer decodes its scenes in the browser; this player decodes only in Python, and its server answers only `127.0.0.1`. The viewer is therefore a static Hugging Face Space: the page of `build_player.py`, a preview exported from each of the seven archives (float32, at most 1,024 tracks), and a page that opens each through `?preview=`. The previews sit below the player page, because the host's firewall refuses a query that contains `../` (a CloudFront 403 on the first upload). On such a page, with no decoder behind it, the player now calls the view a hosted preview instead of offering a local server it does not have.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -318,6 +368,8 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 | Simple entropy estimate in place of running candidates | C11 | right in 38 of 60 mesh cases |
 | Estimates to choose between rig and linear base | C19 | no cheaper than encoding the cheap rig row |
 | Rig fitted on every eighth vertex | C19 | loss triples for little extra speed |
+| Palette with sparse corrections under a worst-direction appearance bound | D2 | 79% of Coffee Martini's primitives corrected at 16/255; 10.3 MB of corrections against 12.4 MB of exact SH |
+| Palette renumbered so that neighbours get nearby labels | D2 | 0.7% of the archive at best |
 
 ## What each addition was tested on
 
@@ -329,6 +381,9 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 | Sparse corrections | study fields, tennis tiles, two fluid tiles | no: every test field had been used before (C14) |
 | Rank estimate | written before its first result; first compared on the twelve study meshes | no (C17) |
 | Cheap rig, two mesh rows | 47 mesh fields of the pilots | 17 unread DT4D sequences, new motions of known characters: 0.5% larger than four rows with full fits, 3.2 times faster (C19) |
+| 4EVER scope (`primitives`) | the 17 scenes of the 4EVER release | no: the scope reproduces a compressor designed on those scenes (D1) |
+| Position bound | Coffee Martini, one of those scenes | no (D2) |
+| Working-memory estimate | Bike 1, Coffee Martini | Flames and Face Paint 1, measured once the estimate was fixed, but scenes of the same release (D3) |
 
 There is no held-out cloth in any round.
 
@@ -358,14 +413,18 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 17 Nov | "do you think we need a new round of refactoring and some optimization to the speeds?" | A profile of where the time goes; the exact speed-ups; no broad refactor (C18) |
 | 17 Nov | "If we can have faster selection of rank with minimal worse rate, then this balance is acceptable." | Two mesh rows with a cheaply fitted rig, accepted at 0.31% more bytes in the pilots (C19) |
 | 17 Nov | "Now it still reads like a post that contains our COT. We can have a separate file to document our experiment order and our key conversations that steered the direction. ... make it into a formal tech report ... remove some text like 'after xxx new datasets we xxx', which contains no information for a reader." | The paper rewritten as a report on the shipped method; this file |
+| 11 Dec | "Can we also have how we compress 4EVER in this repo, as part of the TEA ... should it be an 'if-else' at the highest level?" and "Yes, build phase 1" | 4EVER scenes as a sixth scope sharing the loop, tables and limits; the compressor's bytes kept (D1) |
+| 11 Dec | "Let's start phase 2: palette with sparse corrections", then "Bounded geometry" and "Ship the position bound" | The appearance bound measured and dropped; the centre bound measured, reported as small and shipped as an option (D2) |
+| 11 Dec | "Yes, recalibrate" | The palette fit's resident memory found and removed, and the estimate made to cover four scenes of the release (D3) |
+| 12 Dec | "Do you think we can create a Hugging Face to host assets compressed by TEA (with the assets under a friendly license)? Then we can open source the code and make a Twitter post." and "Yes, prepare it" | The licence, a public snapshot without the history and the Hugging Face dataset prepared; two macOS failures found and fixed (D4) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 
 ## Open directions
 
-From the "What is next" list of `README.md`, in its order.
+From the "What is next" list of `README.agent.md`, in its order.
 
-1. **The rest of a dynamic Gaussian scene.** Scales, rotations, opacity and appearance, the background Gaussians, and evaluation by rendered image quality.
+1. **The rest of a dynamic Gaussian scene.** For 4EVER scenes every attribute is stored, geometry exactly unless the caller bounds the centres (D1, D2). A bound on the centres buys a few percent and sparse corrections cannot bound the appearance cheaply (D2). Open: appearance quality between the palette (38.2 dB on Coffee Martini) and exact SH (55.2 dB) at bytes in between; evaluation by rendered image quality inside the selector.
 2. **The other choices that may be parameters.** The rank of the base above a rig is fixed at 64 and the bone count at 32. Whether a rig lies under the base is decided by encoding both; an estimate can make that choice only from the fitted rig (C19). A statistic that says "no rig here" before any fit is open.
 3. **Contract questions that are worth bytes.** A triangle list that may be reordered costs about 2 to 4 bits per triangle instead of 16 to 22; a Gaussian field whose rows may be reordered saves the stored row placement (7 to 8% of a tile).
 4. **Selection time.** A compiled inner loop, one decomposition shared between rows that differ only in order, and a path that stops as soon as it cannot win.

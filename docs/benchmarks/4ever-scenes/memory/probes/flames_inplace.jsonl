@@ -1,0 +1,13 @@
+{"stage": "imports", "peak_mib": 35.4, "traced_peak_mib": 0.0, "t": 0.1}
+{"stage": "read", "peak_mib": 138.8, "traced_peak_mib": 103.7, "t": 0.1, "bytes": 108715020}
+{"held": 240.8, "stages": {"palette": 910.6, "positions": 0.0, "encode": 423.7, "decode": 683.3}, "incumbent": 103.7, "runtime": 128.0, "total": 2079.4}
+{"stage": "palette", "peak_mib": 1053.1, "traced_peak_mib": 849.5, "t": 87.7, "iteration": 1}
+{"stage": "palette", "peak_mib": 1075.5, "traced_peak_mib": 853.4, "t": 180.1, "iteration": 2}
+{"stage": "palette", "peak_mib": 1098.0, "traced_peak_mib": 853.5, "t": 283.5, "iteration": 3}
+{"stage": "palette", "peak_mib": 1098.5, "traced_peak_mib": 853.5, "t": 385.0, "iteration": 4}
+{"stage": "palette", "peak_mib": 1098.5, "traced_peak_mib": 853.5, "t": 483.4, "iteration": 5}
+{"stage": "prepared", "peak_mib": 1098.5, "traced_peak_mib": 819.5, "t": 581.8}
+{"stage": "encoded", "peak_mib": 1098.5, "traced_peak_mib": 329.0, "t": 1295.6, "bytes": 30276159}
+{"stage": "decoded", "peak_mib": 1098.5, "traced_peak_mib": 459.4, "t": 1296.4}
+{"stage": "audited", "peak_mib": 1370.0, "traced_peak_mib": 607.1, "t": 1300.2}
+{"stage": "re-audited", "peak_mib": 1370.0, "traced_peak_mib": 607.1, "t": 1305.0}

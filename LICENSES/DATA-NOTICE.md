@@ -4,9 +4,9 @@ This file states which third-party data the repository contains, under which ter
 
 ## Data contained in the repository
 
-Seven compressed archives under `archives/`: six cloth meshes of the ClothTransformer dataset and the GrowFields field. Both derive from data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and are passed on under it; `archives/README.md` gives the credits and states what was changed (lossy compression within a stated tolerance).
+Seven compressed archives under `archives/`: six cloth meshes of the ClothTransformer dataset and the GrowFields field. Both derive from data under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and are passed on under it; `archives/README.md` gives the credits and states what was changed (lossy compression within a stated tolerance). The same seven files are published as a [Hugging Face dataset](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives) under the same licence and credits.
 
-Nothing else in the repository is third-party geometry. `trajectory_agent/web/player/demo.tview` and the fixtures under `tests/fixtures` are synthetic. The records under `docs/` and `paper/data` hold sizes, times, hashes, logs and plans of the measurements, not the measured geometry.
+Nothing else in the repository is third-party geometry. `trajectory_agent/web/player/demo.tview`, the fixtures under `tests/fixtures` and the scenes written by `scripts/make_primitive_example.py` are synthetic. The records under `docs/` and `paper/data` hold sizes, times, hashes, logs and plans of the measurements, not the measured geometry.
 
 ## Data that is measured but not contained
 
@@ -19,6 +19,7 @@ Nothing else in the repository is third-party geometry. `trajectory_agent/web/pl
 | Sumner and Popović meshes | five classic animations | Sumner and Popović, ACM TOG 2004 | no licence stated; an acknowledgement is requested |
 | MIT articulated mesh animation | ten captured sequences | Vlasic et al., ACM TOG 2008 | no licence stated |
 | Water-3D | four fluid trajectories | Sanchez-Gonzalez et al., ICML 2020 | no licence stated on the dataset page |
+| 4EVER scenes | 17 scenes of dynamic 4D ellipsoids, compressed in the `primitives` scope (`docs/benchmarks/4ever-scenes`) | Hahlbohm et al., arXiv:2611.37956, 2026; https://huggingface.co/datasets/fhahlbohm/4ever | no licence stated on the dataset card; the 4EVER code and viewer are Apache-2.0 |
 
 The mesh data used in this project was made available by Robert Sumner and Jovan Popović from the Computer Graphics Group at MIT.
 

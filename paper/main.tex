@@ -25,6 +25,7 @@ The default paths need no external program.
 On thirteen fields from three datasets the archives take $1.3$ to $3.4$ bits per point per frame at a tolerance of $0.05\%$ of the object size, which is $47\%$, $68\%$ and $65\%$ of the size reached by the strongest lists built on the published encoder MDZ.
 On sixteen animated characters outside the design data they take $2.2$ bits where the published compositions take $8.5$; on captured Gaussian scenes, classic mesh animations and fluid particles, $2.3$, $3.6$ and $5.2$ bits where those take $4.7$, $8.8$ and $7.3$.
 On seventeen sequences that nothing had read before the defaults were fixed, the two default mesh paths are within $0.5\%$ of four paths with rigs fitted on all vertices, in a third of the time.
+The same loop stores scenes of 4D ellipsoids as archives that a player can stream: by default every geometric value is kept, the appearance coefficients are taken from a shared palette, and seventeen released scenes take $27.7\%$ of their original size.
 We also report what does not help under a hard bound: optimal and shared breakpoints, lossy video coding, a per-tile choice of motion model, and two learned components.
 \end{abstract}
 
@@ -69,7 +70,7 @@ The system is built so that those mistakes are hard to make.
 It has five parts, each of which exists exactly once (\cref{sec:design}):
 
 \begin{itemize}
-\item one \textbf{record}, \code{Field}, for every input and every decoded output;
+\item one \textbf{record}, \code{Field}, for every input field and every decoded output;
 \item one \textbf{catalogue} of candidates, stored as plain data, in which a candidate is a path through a few stages;
 \item one \textbf{adapter} that runs any catalogue row on any field;
 \item one \textbf{search loop} whose failure and timeout rules are written down;
@@ -79,16 +80,21 @@ It has five parts, each of which exists exactly once (\cref{sec:design}):
 Around these sit a small number of rules that we treat as non-negotiable: sizes count everything the decoder needs; a candidate that fails, times out or is only partly finished can never win; resource limits are explicit and are never raised to rescue a candidate.
 Published encoders remain in the catalogue as optional candidates, and they are the comparisons of the evaluation.
 
+The loop does not depend on what a trial measures.
+A scene of 4D ellipsoids, as 4EVER \cite{hahlbohm2026fever} writes it for its viewer, is not a trajectory field: each primitive is one set of parameters, drawn for a span of time, and there are no tracks for a base to share.
+Its candidates are built from known parts, an order of the primitives, a palette of appearance coefficients and lossless images, arranged in blocks by the time in which the primitives are drawn; the same loop decodes and audits each of them, against a contract that names what every attribute must keep (\cref{sec:primitives}).
+
 In summary, the contributions are:
 \begin{itemize}
 \item a three-stage representation for dense trajectories under a hard bound on every position: an exact shared base, sparse corrections, and an order;
 \item an estimate that computes the rank of the base from the spectrum of the field, with no fitted constant;
 \item integer formats for a linear base and for a fitted rig that decode to the same bits on every machine, the rig without evaluating a trigonometric function;
 \item a selection system in which a failed, partial or unverified candidate cannot win and archive bytes cannot select code;
+\item a streamable archive for scenes of 4D ellipsoids that keeps every geometric value, or moves the centres within a bound the caller sets, selected and audited by the same loop;
 \item an evaluation on six kinds of data, including what did not help.
 \end{itemize}
 
-\Cref{sec:contract} states the problem and what an archive guarantees, \cref{sec:method} describes the stages, and \cref{sec:design} the system.
+\Cref{sec:contract} states the problem and what an archive guarantees, \cref{sec:method} describes the stages, \cref{sec:design} the system, and \cref{sec:primitives} the scenes of 4D ellipsoids.
 Formats, parameters and implementation details are in the supplementary material.
 \Cref{sec:results} reports the measurements, and \cref{sec:limits} states what the evidence does and does not support.
 
@@ -120,6 +126,12 @@ We instead enforce a hard maximum on every vertex at every frame, which is the g
 \paragraph{Grids and video codecs.}
 Self-Organizing Gaussians \cite{morgenstern2024sog} sort the attributes of a Gaussian scene into a smooth 2D grid (PLAS) and compress the grid as images.
 We adapt the idea to positions over time with HEVC \cite{sullivan2012hevc}, and measure where it helps and where a hard error bound defeats it.
+The SOG format of PlayCanvas \cite{playcanvas2026sog} stores each attribute of a static Gaussian scene as a lossless image, positions in two images of eight bits each and the higher spherical harmonics as labels into a palette.
+
+\paragraph{Dynamic primitives.}
+A dynamic scene can also be represented by primitives in space and time.
+4EVER \cite{hahlbohm2026fever} uses 4D ellipsoids, renders them exactly with a rasterizer, and plays its scenes in a WebGL viewer; its scenes are released as files of quantized textures \cite{fever4ddata}.
+We store those files in the manner of SOG, with a clock added: the primitives are cut into blocks by the time in which they are drawn, so that a player can start anywhere.
 
 \paragraph{Learned compression.}
 Neural networks enter error-bounded compression in two ways: as the representation itself, a network that maps coordinates to values \cite{sitzmann2020siren}, or as an enhancer trained during compression to predict the error of a conventional compressor from its decoded output, as in NeurLZ \cite{jia2025neurlz}.
@@ -319,7 +331,7 @@ The grid sort is the only part of the system that can use a GPU, and decoding ne
 \begin{figure*}
 \centering
 \input{fig_overview}
-\caption{The system. Every input becomes one \code{Field}. A profile names rows of the catalogue; the adapter runs a row; the loop decodes the result from its bytes and audits it against the source, and keeps the smallest archive that passes. Decoding (bottom) needs only the archive: a fixed registry maps the format name stored in the archive to one decoder. Parts drawn with a double border exist exactly once in the code.}
+\caption{The system. Every input field becomes one \code{Field}. A profile names rows of the catalogue; the adapter runs a row; the loop decodes the result from its bytes and audits it against the source, and keeps the smallest archive that passes. Decoding (bottom) needs only the archive: a fixed registry maps the format name stored in the archive to one decoder. Parts drawn with a double border exist exactly once in the code.}
 \label{fig:overview}
 \end{figure*}
 
@@ -336,6 +348,7 @@ This sounds trivial.
 Its value is that nothing is converted: every conversion between record types is a place where an identity array or a number type can be lost.
 With one record, ``the decoder returned what the encoder was given'' is a single comparison.
 A decoder never invents a member the archive does not hold: a point archive decodes to a field without triangles, not to one with an empty triangle list.
+A scene of 4D ellipsoids (\cref{sec:primitives}) is not a field and has a record of its own, which holds the integer codes of every primitive; the loop, the adapter and the registry treat it like the first.
 
 \subsection{One catalogue}
 
@@ -448,6 +461,7 @@ A mesh above the limits is cut the same way: its vertices are tiled as points, a
 Long mesh sequences are cut into blocks of frames, each of which is a small mesh problem.
 Only a \emph{point field} that is processed as a stream is treated differently: a trial runs on a sample of tracks, the loop picks a method, the stream is then encoded in batches with that method, and every batch is decoded and audited as it is written.
 There the pilot proposes; it does not certify.
+Scenes of 4D ellipsoids are a fourth kind of input, and a trial runs on the complete scene (\cref{sec:primitives}).
 
 \subsection{One decoder registry}
 
@@ -476,8 +490,47 @@ Limits are never raised automatically so that a favored candidate can finish, be
 
 The user-facing surface is one program with a handful of verbs: \code{inspect}, \code{compress}, \code{decode}, and a few more for sequences and for viewing.
 The viewer, \code{player}, opens every archive through the decoder registry of \cref{sec:design}, so there is no second decoder to keep in step.
-\code{compress} decides the scope from the inputs it is given (triangles mean a mesh, identities mean an observed field); \code{decode} reads the format name from the file.
+\code{compress} decides the scope from the inputs it is given (triangles mean a mesh, identities mean an observed field, the first bytes of a 4EVER file a scene of ellipsoids); \code{decode} reads the format name from the file.
 Each run writes into a new directory and refuses to overwrite an old one, so the evidence of an earlier decision is never lost by accident.
+
+\section{Scenes of 4D Ellipsoids}
+\label{sec:primitives}
+
+The loop of \cref{alg:search} also serves an input that is not a trajectory field: a scene of 4D ellipsoids, as 4EVER \cite{hahlbohm2026fever} writes it for its viewer.
+
+\paragraph{The input.}
+Each primitive is an ellipsoid in space and time.
+Cut at a frame it is a 3D ellipsoid whose centre moves along a straight line, and the viewer draws it only near its temporal mean.
+The file stores for every primitive a centre in half-precision floats, a temporal mean and extent, two rotations, three scales, a base colour with opacity and up to $45$ codes of spherical harmonics, all as integers in the textures the viewer uploads.
+A primitive is one set of parameters, not a sequence of positions, so the bases of \cref{sec:method} have nothing to share, and the viewer needs its codes back, not positions within a tolerance.
+
+\paragraph{The contract.}
+Acceptance is per attribute, not by $\epsilon$.
+The header and every code of the centre, the time, the rotations, the scales, the colour and the opacity come back bit for bit.
+The codes of the spherical harmonics come back exactly or, by default, as the palette entry the encoder assigned; their error is measured in the units of the viewer and reported, not bounded.
+A caller may relax one attribute under a contract of its own: with a position bound, each centre may move by at most a given distance, in scene units or as a fraction of the primitive's smallest scale.
+The rest of a primitive's motion follows from codes kept exactly, so its centre moves by the same vector at every time.
+The order of the primitives is not kept.
+Like dropping tracks in the other scopes (\cref{sec:contract}), this needs the caller's explicit permission, and it is not without effect: the viewer's stochastic transparency draws its samples in primitive order, so a reordered scene renders with other sampling noise.
+
+\paragraph{The archive.}
+An archive is a short index followed by the data it points to.
+Time is cut into segments of $30$ frames.
+A primitive belongs to the segments in which the viewer draws it, and the primitives that begin and end in the same segments form a block; a block of fewer than $4{,}096$ primitives joins one that begins in the same segment and lasts longer.
+A player that starts at a segment reads the blocks that cover it, and then at each new segment only the blocks that begin there.
+This is the grouping by the interval of visibility that the archives of observed fields use, at the grain of segments.
+Inside a block the primitives follow a Morton curve \cite{morton1966} over the three coordinates and the temporal mean and are laid out in Z order on a square, so that neighbours in the image are neighbours in space and time.
+As in SOG \cite{playcanvas2026sog}, each attribute becomes a lossless WebP image \cite{zern2024webp}, and the centre takes two, for the high and the low byte of its codes.
+By default the spherical harmonics are replaced by labels into a palette of $65{,}536$ entries, fitted to all primitives of the scene by five Lloyd iterations \cite{lloyd1982least}: each primitive stores a 16-bit label, and the palette is stored once beside the header, both deflated \cite{deutsch1996deflate}.
+The exact mode stores the codes themselves as images.
+The format is shared with a stand-alone compressor and a browser decoder written for the 4EVER viewer, and for the same input the two compressors write the same bytes.
+
+\paragraph{Candidates and the audit.}
+Reading the file, fitting the palette and forming the blocks happen once per selection, in the source order, so the candidates differ only in the order inside each block: the Morton order (\code{morton}, the default), or that order with every aligned square of $64\times64$ primitives sorted again by PLAS \cite{morgenstern2024sog} on their centres (\code{morton+plas}).
+A trial writes the archive and decodes it from its bytes, packs the result into the file the viewer reads, parses that file again, and compares every primitive with its source through the permutation the encoder wrote.
+Under a position bound it also checks that the archive holds exactly the centres the encoder assigned and that each lies within its bound of the source.
+It also checks that every primitive lies in a block that holds it in every segment in which it is drawn.
+The registry maps the archive's magic bytes to one decoder like any other format, and the budgets of \cref{sec:design} apply: scenes are unpacked, packed and audited in slices of $32{,}768$ primitives, so that the memory a selection needs is known before it starts.
 
 \section{Evaluation}
 \label{sec:results}
@@ -720,6 +773,38 @@ At such ranks the base is not a description of a few degrees of freedom; it is a
 At the loosest tolerance, $1\%$ of the box, the rank on that tile falls to $64$ and the fluids cost $1.01$ bits per position against $2.29$: seen that coarsely, water sloshing in a box is a smooth motion of low rank.
 The fluids remain the most expensive data in this paper at every strict tolerance.
 
+\subsection{Scenes of 4D ellipsoids}
+\label{sec:primitives-results}
+
+\begin{table}
+\caption{The seventeen scenes of the 4EVER release, in the variant with the Epanechnikov kernel, written by the default profile. Primitives in millions, sizes in MB ($10^6$ bytes); ``start'' is what a player reads before it shows the first frame. PSNR is the mean over ten test views of a scene, against renders of the original file; ranges are over the scenes of a group.}
+\label{tab:fever4d}
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Source & Sc. & Prim. & File & Archive & Ratio & Start & PSNR\\
+\midrule
+\tableinput{generated/table_fever4d}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:fever4d} reports the seventeen scenes of the 4EVER release \cite{fever4ddata}: six of Neural 3D Video \cite{li2022n3dv}, three of the immersive light-field videos of Google \cite{broxton2020immersive}, two of SelfCap \cite{xu2024longvolcap} and six one-second windows of SelfCap sequences, with $1.0$ to $3.0$ million primitives each.
+With the default settings the archives hold $349.2$\,MB where the files hold $1{,}260.8$\,MB, $27.7\%$ or a factor of $3.61$, and a player needs $8.2$ to $15.8$\,MB before the first frame.
+Every geometric code is kept; the palette is the only loss.
+
+Quality is measured by rendering.
+The decoded file and the original are rendered at ten test views of each scene by the 4EVER viewer, and the PSNR between the two images is $35.0$ to $44.0$\,dB as the mean of a scene.
+This is a comparison with the original model, not with the captured video, and it includes the noise of the stochastic transparency: on Coffee Martini the exact mode, whose primitives differ from the source only in their order, scores $55.2$\,dB with an archive of $27.4$\,MB, and that is the highest score this measurement gives a reordered scene.
+There the spherical harmonics are $45\%$ of the exact archive; the palette brings them to $17\%$ of an $18.0$\,MB archive and the score to $38.2$\,dB.
+The codes of geometry and motion, all exact, are then $69\%$ of the archive.
+A bound on the centres buys little of that, since half-precision floats already space their coordinates about $0.001$ apart: moving only the centres saves at most $4.4\%$ of the archive, and the renders then differ from the original's at $45.1$\,dB; a bound of $0.001$ units saves $0.9\%$ at $59.1$\,dB.
+With the palette, a bound of a quarter of each primitive's smallest scale gives $17.64$\,MB, $2.2\%$ less, at $37.9$\,dB, and a bound of $0.004$ units gives $17.24$\,MB, $4.4\%$ less, at $37.5$\,dB.
+
+A selection on Bike 1, a scene of one million primitives, takes $396$\,s on one core of an Apple M2, $278$\,s of it in the fit of the palette, with a peak of $1.04$\,GB of resident memory against an estimate of $1.35$\,GB made before it starts.
+The stand-alone compressor writes the same bytes in $652$\,s and peaks at $2.59$\,GB, because it unpacks the whole scene at once.
+
 \subsection{Time}
 \label{sec:cost}
 
@@ -814,6 +899,7 @@ The linear base and the rig were each run, unchanged, on the nineteen further ch
 The sparse coder and the rank estimate were then run on those same fields, which had no part in their design apart from one of the sixteen characters, two fluid tiles and a sixth Gaussian scene that is not counted, but which were no longer new.
 The two default mesh paths and the quick fit of the rig were chosen on the mesh fields above and then tested on seventeen sequences that nothing had read before (\cref{tab:profiles-cost}); these are new motions of characters seen before, not new characters.
 There is no held-out cloth, and all sources were picked by us, not sampled.
+The seventeen scenes of 4D ellipsoids are design data: the size of the palette was chosen on them, and there is no test data for them.
 The supplement lists, for every component, the fields it was designed on and those it was tested on.
 
 \paragraph{Best on the list, not best possible.}
@@ -841,7 +927,8 @@ They are indicative, not a benchmark of the underlying encoders.
 \paragraph{Toward dynamic Gaussians.}
 The motivating application is the compression of dynamic Gaussian scenes, where positions with births and retirement are one attribute among several.
 We handle that attribute, and \cref{sec:further} measures it on captured scenes, for the foreground only.
-Scales, rotations, opacity and appearance, and evaluation by rendered image quality, are future work.
+For scenes of 4D ellipsoids every attribute is stored, but by another route: the geometry is kept exactly unless the caller bounds the centres, the appearance is approximated without a bound on its error, and quality is measured against renders of the original model rather than the captured video.
+The geometry is most of those archives, yet a bound on the centres saves little of it (\cref{sec:primitives-results}); the larger gap is in appearance, between the palette and the exact codes, and a bound on the appearance error of each primitive in every direction of view would need a correction for most primitives (supplement).
 
 \section{Conclusion}
 
@@ -849,7 +936,7 @@ Dense trajectories can be stored within a hard bound on every position by three 
 A short list of such paths is measured on each field, every result is decoded from its bytes and audited against the source, and the smallest archive that passes is kept.
 The archives need $1.29$, $3.40$ and $1.87$ bits per position on the three datasets of the study at a tolerance of $0.05\%$ of the object size, which is $47\%$, $68\%$ and $65\%$ of what the strongest lists built on published encoders need, and the method carries over to characters it was not designed on, to captured Gaussian scenes, to classic mesh animations and, through high ranks, to fluid particles.
 The structure around the paths is what makes the result trustworthy: one record, one catalogue, one adapter, one loop and one registry, with rules that keep failed, partial or unverified results from ever looking like winners.
-It also makes the system easy to extend, because a new value of one stage meets every value of the others under the same audit.
+It also makes the system easy to extend, because a new value of one stage meets every value of the others under the same audit, and it carries a different kind of input: with a contract per attribute, the same loop stores scenes of 4D ellipsoids in archives that a player can stream, at $27.7\%$ of their size, with every geometric value exact.
 What the selection still decides by encoding is whether a rig lies under the base and how the points are ordered, and at the tightest tolerance on Gaussian scenes a published encoder is still slightly ahead; both are places for further work.
 
 \paragraph{Acknowledgments.}
@@ -860,6 +947,7 @@ We thank the authors of the datasets and encoders cited above for making their w
 Mingyang Song proposed the project, chose the methods to combine, set the direction of each extension (splitting the encoders into stages, fitting a rig where none is given, reading the rank from the data, trading a slightly larger archive for a faster selection) and directed the work.
 GPT wrote the original implementation and ran the first experiments.
 Claude restructured the implementation into the design described here, implemented and measured the staged paths under that direction, and drafted this text.
+For the scenes of 4D ellipsoids, Mingyang Song chose the format to target, the streaming layout and the size of the palette; Claude wrote the compressor and its place in the system.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

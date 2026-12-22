@@ -37,6 +37,12 @@ def unavailable(row, source, binaries, plas_python=None):
     engine = row['engine']
     if engine in ('native', 'mesh-graph'):
         return None
+    if engine == 'primitives':
+        from importlib.util import find_spec
+
+        if find_spec('PIL') is None:
+            return ('missing_dependency', 'The primitives scope needs Pillow with WebP')
+        return None
     if engine != 'hevc' and source.positions.dtype.str != '<f4':
         return (
             'incompatible_dtype',
@@ -242,6 +248,16 @@ def encode(
     engine, options = row['engine'], dict(row['options'])
     scope = source.scope if scope is None else scope
     binaries = binaries or {}
+    if engine == 'primitives':
+        # ``source`` is a scene prepared once per selection; ``epsilon`` does not apply.
+        if scope != 'primitives':
+            raise ValueError('Candidate %s needs a prepared primitive scene' % row['label'])
+        import time
+
+        from trajectory_codec.primitives import stream_archive
+
+        deadline = None if wall_seconds is None else time.monotonic() + wall_seconds
+        return stream_archive.encode(source, order=row['order'], deadline=deadline)
     if engine == 'mesh-graph':
         from trajectory_codec.mesh import mesh_graph
 

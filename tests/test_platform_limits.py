@@ -104,6 +104,24 @@ class Layer(unittest.TestCase):
             done = python(code, hidden)
             self.assertEqual(done.stdout.strip(), 'True', done.stderr)
 
+    def test_a_rename_moves_a_directory_but_never_replaces_one(self):
+        # Runs the real call of the platform the tests run on: hiding
+        # capabilities cannot simulate it.
+        with tempfile.TemporaryDirectory() as folder:
+            staged = Path(folder) / 'staged'
+            staged.mkdir()
+            (staged / 'data').write_bytes(b'new')
+            empty = Path(folder) / 'empty'
+            empty.mkdir()
+            with self.assertRaises(FileExistsError):
+                platform_limits.rename_noreplace(staged, empty)
+            self.assertEqual((staged / 'data').read_bytes(), b'new')
+            self.assertEqual(list(empty.iterdir()), [])
+            target = Path(folder) / 'target'
+            platform_limits.rename_noreplace(staged, target)
+            self.assertFalse(staged.exists())
+            self.assertEqual((target / 'data').read_bytes(), b'new')
+
 
 class Commands(unittest.TestCase):
     """The quick start of the README gives the same archives on every platform."""

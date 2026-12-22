@@ -28,7 +28,7 @@ The second command writes the positions, times and triangles as `.npy` files int
 
 ## Getting the files
 
-The `.trc` files are stored with Git LFS. After `git clone`, run `git lfs pull` once if your Git does not fetch them by itself. A ZIP downloaded from the repository page holds small pointer files instead of the archives, unless the repository's setting "Include Git LFS objects in archives" is switched on; the viewer says so when it meets one.
+The same files, with `manifest.json` and these credits, are [on Hugging Face](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives). In the repository the `.trc` files are stored with Git LFS. After `git clone`, run `git lfs pull` once if your Git does not fetch them by itself. A ZIP downloaded from the repository page holds small pointer files instead of the archives, unless the repository's setting "Include Git LFS objects in archives" is switched on; the viewer says so when it meets one.
 
 ## Credits and licence
 

@@ -7,6 +7,8 @@ from trajectory_common.contracts import (
     MESH_CONTRACT,
     POINTS_CONTRACT,
     KNOT_PILOT_CONTRACT,
+    PRIMITIVES_BOUNDED_CONTRACT,
+    PRIMITIVES_CONTRACT,
     attach_trial_result,
     describe_contract,
     normalize_trial_result,
@@ -15,7 +17,16 @@ from trajectory_common.contracts import (
 
 class SharedContractTests(unittest.TestCase):
     def test_domains_remain_distinct_and_descriptions_cannot_mutate_registry(self):
-        self.assertEqual(set(CONTRACTS), {MESH_CONTRACT, POINTS_CONTRACT, KNOT_PILOT_CONTRACT})
+        self.assertEqual(
+            set(CONTRACTS),
+            {
+                MESH_CONTRACT,
+                POINTS_CONTRACT,
+                KNOT_PILOT_CONTRACT,
+                PRIMITIVES_CONTRACT,
+                PRIMITIVES_BOUNDED_CONTRACT,
+            },
+        )
         self.assertEqual(describe_contract(POINTS_CONTRACT)['dimensions'], (2, 3))
         self.assertNotEqual(
             describe_contract(MESH_CONTRACT)['topology'],

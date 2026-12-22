@@ -1,0 +1,122 @@
+{
+ "schema": "fever4d-appearance-bound-measurement-v1",
+ "what": "Whether a palette with sparse corrections can bound the appearance error of a 4EVER scene: the worst-direction colour error the 65,536-entry SH palette leaves on each primitive of Coffee Martini, and the bytes of exact corrections for the primitives above a tolerance. Dropped: at any tolerance that means something as a guarantee, nearly every primitive needs a correction and the corrections cost about as much as exact SH.",
+ "date": "2026-12-11",
+ "scene": {
+  "slug": "coffee_martini",
+  "primitives": 997882,
+  "source_sha256": "68bc70be64d79e086f757014bb570966aadcdfaa6a4310ca9befc37fd086cdc2",
+  "archive_sha256": "50dd531ac3fb215fa80d7de5d524578f966a865a3a2c5e876610316e40df78b2"
+ },
+ "bound": {
+  "measure": "E = sqrt(15 / (4 pi)) * max over channels of the L2 norm of (source code - palette code) * dequantization step, over the 15 SH coefficients of degrees 1 to 3",
+  "why": "Unsold: sum over m of Y_lm(d)^2 = (2l + 1) / (4 pi) for every direction d, and the viewer's residual activations (tanh, softplus, identity) are 1-Lipschitz, so E bounds the colour error of the primitive in every viewing direction. Compositing weights do not depend on colour and sum to at most one, so the largest E on a ray also bounds the pixel error; that step is derived from the shader, not tested in a render.",
+  "steps": [
+   0.03606,
+   0.01854,
+   0.08425
+  ]
+ },
+ "percentiles_colour_units": {
+  "50": 0.1437,
+  "75": 0.2226,
+  "90": 0.3163,
+  "95": 0.3857,
+  "99": 0.5582,
+  "99.9": 0.8606,
+  "100": 2.1294
+ },
+ "corrections": {
+  "columns": [
+   "tau_255",
+   "flagged_E",
+   "exact_correction_bytes_E",
+   "flagged_alpha_E",
+   "exact_correction_bytes_alpha_E"
+  ],
+  "note": "exact correction bytes: zlib level 6 of the flagged residual codes as int8, column-major; alpha_E weights E by the primitive's opacity; the cost of marking which primitives are corrected is not included",
+  "rows": [
+   [
+    4,
+    988076,
+    11518279,
+    913923,
+    10839285
+   ],
+   [
+    8,
+    940902,
+    11288757,
+    785667,
+    9764567
+   ],
+   [
+    16,
+    786905,
+    10307031,
+    568378,
+    7690451
+   ],
+   [
+    32,
+    559007,
+    8272282,
+    315923,
+    4755083
+   ],
+   [
+    64,
+    190930,
+    3433022,
+    68391,
+    1241796
+   ],
+   [
+    96,
+    54549,
+    1106322,
+    14077,
+    291230
+   ],
+   [
+    128,
+    16506,
+    363897,
+    3553,
+    80691
+   ],
+   [
+    192,
+    2123,
+    53010,
+    394,
+    10234
+   ],
+   [
+    256,
+    382,
+    10462,
+    62,
+    1721
+   ]
+  ],
+  "all_residuals_bytes": 11566688
+ },
+ "for_scale": {
+  "exact_sh_image_bytes": 12423940,
+  "palette_part_bytes": 3134157,
+  "archive_bytes": 18037413,
+  "exact_sh_archive_bytes": 27357496
+ },
+ "scripts": {
+  "residuals": "scripts/residuals.py",
+  "analyse": "scripts/analyse.py (percentiles; its tolerance rows below 4/255 were stopped as too slow)",
+  "analyse_wide": "scripts/analyse_wide.py (the correction rows)",
+  "sha256_as_run": {
+   "residuals.py": "3fca2c15d5d58d6f4af5d7553889fe48bb800f2c564e16df9a5350cba50522ec",
+   "analyse.py": "8d1336abfbb513258dcdeaf4aff5be1f0a20f05752739812d077ef490eaed4da",
+   "analyse_wide.py": "2731c0eafea5fdbbac418781644296a0d84bd18af9d5c030633458c84a0b7727"
+  },
+  "snapshot_note": "The copies here replace the absolute repository path in sys.path by \".\", which changes their hash; nothing else differs."
+ }
+}

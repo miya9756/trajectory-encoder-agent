@@ -1,7 +1,7 @@
 # Architecture map
 
 Read this first to find where something lives. Rules for changing the code are in
-[AGENTS.md](AGENTS.md); usage is in the [README](README.md), and methods and
+[AGENTS.md](AGENTS.md); usage is in the [agent README](README.agent.md), and methods and
 measurements are in the [paper](paper/trajectory-encoder-agent.pdf).
 
 ## What the system does
@@ -11,6 +11,13 @@ error `epsilon`. An encoder is chosen by measurement: a finite list of candidate
 encoded, each result is freshly decoded and audited against the original
 observations, and the smallest complete passing archive wins. Decoding needs only
 the archive (and, for author codecs, a trusted decoder binary).
+
+One scope is not a field of positions: `primitives` takes a 4EVER scene, a set of
+parametric 4D ellipsoids, and writes it as a streamable `.4evs` archive. Its
+acceptance is per attribute (geometry bit-exact, appearance exact or a stored
+palette entry) instead of `epsilon`, and its record is a `PrimitiveSet`, not a
+`Field`. It shares the loop, the catalogue, the adapter, the registry and the
+limits; only what one candidate is and how it is audited are its own.
 
 ```
 source arrays ─► selector (trajectory_agent) ─► candidate encoders (trajectory_codec)
@@ -74,15 +81,18 @@ written:
 | `mesh-staged` (a complete mesh through staged pipelines) | [staged_mesh.py](trajectory_agent/staged_mesh.py) `select_staged_mesh` | every requested pipeline on the complete mesh, each decoded through the public decoder and audited | archive bytes and plan |
 | a mesh above the selector's limits | [tiled_mesh.py](trajectory_agent/tiled_mesh.py) `select_tiled_mesh` | the vertices as a tiled observed field; the triangle list once, in the compact packet | one container of the tiled field and the triangle packet, and plan |
 | `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
+| `primitives` (a 4EVER scene) | [primitives.py](trajectory_agent/primitives.py) `select_primitive_encoder` | every requested order on the complete scene, after the shared palette and lifespan blocks; each decoded and audited on every primitive | `.4evs` bytes and plan |
 
 The mesh and observed-field selectors charge the retained incumbent to the
 workspace and freshly decode and audit the winner once more before returning it.
 The three plans are different saved formats and are not interchangeable.
 
 Complete archives decode through [archive.py](trajectory_agent/archive.py)
-`decode_archive`. Three paths have their own readers because their files are not
+`decode_archive`. Four paths have their own readers because their files are not
 single archives: native file streams (`trajectory_codec/cli.py`), indexed mesh
-sequences (`trajectory_codec/mesh/mesh_sequence.py`) and the local player.
+sequences (`trajectory_codec/mesh/mesh_sequence.py`), `.4evs` scenes
+(`trajectory_codec/primitives/stream_archive.py`, through its registry route)
+and the local player.
 Tiled fields and tiled meshes are containers of archives with their own entry
 points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
 
@@ -95,6 +105,7 @@ points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
 | `mesh/` | Mesh archives, mesh-graph codec, exact topology identity and its transports, the triangle packet (`topology_packet`: legacy or compact, always exact and in order), mesh metrics, indexed sequences | `pack_mesh`/`unpack_mesh -> Field`; `mesh_identity.finalize` is the public mesh acceptance |
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
 | `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
+| `primitives/` | 4EVER scenes: the `.4ever` file (`fever4d`), the SH palette, orders, byte planes as lossless WebP, lifespan blocks, centres within an optional bound (`bounded_positions`), the `.4evs` archive and its audit; byte-compatible with `viewer/compress_4ever.py` of the 4EVER repository when no bound is given | `stream_archive.prepare(bytes, position_bound=None) -> Prepared`, `encode(prepared, order=...) -> (bytes, metrics)`, `decode_archive(bytes) -> PrimitiveSet`, `audit.audit(prepared, record, permutation)` |
 
 ### Stages inside the native tile backends
 
@@ -161,10 +172,12 @@ selector's `six` profile returns the same bytes. The study driver
 profile. Point fields use the same order and base
 stages inside each visibility interval (`author/reference_observed_mdz.py`).
 
-Every decoder returns one record, [`Field`](trajectory_codec/field.py): positions and
+Every decoder of positions returns one record, [`Field`](trajectory_codec/field.py): positions and
 times, plus the optional members the archive carries (`valid`, `triangles`,
 `track_ids`, `labels`, and the two coverage members). `Field.scope` is `points`,
 `mesh` or `observed`. A decoder never invents a member the archive does not hold.
+A `.4evs` scene decodes to a [`PrimitiveSet`](trajectory_codec/primitive_set.py):
+the header, one integer row per primitive and the SH codes, in archive order.
 
 ## `trajectory_common` layout
 
@@ -190,7 +203,8 @@ times, plus the optional members the archive carries (`valid`, `triangles`,
 | Change which candidates a profile tries | `trajectory_common/catalogue.py` |
 | Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |
 | Change how a candidate is encoded | `trajectory_agent/candidates.py` |
-| Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
+| Change the 4EVER codec or add an order of the primitives | `trajectory_codec/primitives/`, the order in `ordering.py` and `catalogue.PRIMITIVE_ORDERS`; a new format is a new `.4evs` version, and `fast` must keep writing the bytes of the 4EVER repository's `compress_4ever.py` (`tests/test_primitives_codec.py`) |
+| Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `primitives_cli.py` (4EVER scenes, by file magic), `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
 
 ## What not to read by default
 

@@ -127,7 +127,7 @@ function startPlayer() {
   const $ = id => document.getElementById(id);
   const els = Object.fromEntries(['archive','packet','packet-count','file','open-file','refresh','max-tracks','connection','scene','canvas-wrap','empty-state','busy','status','view-name','dimension-badge','stat-bytes','stat-tracks','stat-shape','stat-epsilon','stat-codec','stat-coverage','window-note','trail','trail-value','point-size','point-value','show-grid','loop','reset-camera','play','timeline','speed','time-current','frame-current','time-first','time-last','render-note','view-corner'].map(id => [id, $(id)]));
   const canvas = els.scene, ctx = canvas.getContext('2d', {alpha: false});
-  const state = {archive: null, preview: null, frame: 0, clock: 0, playing: false, playRaf: 0, mode: 'both', offline: false, camera: null, request: null, requestId: 0, renderQueued: false, lastTick: 0, lastDraw: 0, pointer: null, width: 1, height: 1, colors: []};
+  const state = {archive: null, preview: null, frame: 0, clock: 0, playing: false, playRaf: 0, mode: 'both', offline: false, hosted: false, camera: null, request: null, requestId: 0, renderQueued: false, lastTick: 0, lastDraw: 0, pointer: null, width: 1, height: 1, colors: []};
   const number = x => Number.isFinite(x) ? x.toLocaleString(undefined, {maximumSignificantDigits: 7}) : '—';
   const status = (message, error = false) => { els.status.textContent = message; els.status.classList.toggle('error', error); };
   const setBusy = busy => { els.busy.hidden = !busy; };
@@ -353,8 +353,16 @@ function startPlayer() {
       else if (data.archives.length === 1) els.archive.value = data.archives[0].id;
       if (autoLoad && revision === state.requestId && els.archive.value) await loadArchive(els.archive.value);
     } catch (_) {
-      els.archive.innerHTML = ''; els.archive.add(new Option('Offline · open a .tview preview', ''));
-      els.connection.textContent = 'Offline: open a .tview preview ≤8 MiB. Native .trc requires python -m trajectory_agent.player serve --archive-dir PATH. Upload limit: 256 MiB.';
+      els.archive.innerHTML = '';
+      if (state.hosted) {
+        // A page opened with ?preview= and no decoder behind it: a preview hosted as a static file.
+        els.archive.add(new Option('Hosted preview', ''));
+        els.connection.textContent = 'Hosted preview: an archive decoded by the Python decoder and exported for display. Native .trc archives open in the player on your own machine (trajectory player serve). Your own .tview previews ≤8 MiB open here.';
+        document.getElementById('mode-label').textContent = 'HOSTED PREVIEW';
+      } else {
+        els.archive.add(new Option('Offline · open a .tview preview', ''));
+        els.connection.textContent = 'Offline: open a .tview preview ≤8 MiB. Native .trc requires python -m trajectory_agent.player serve --archive-dir PATH. Upload limit: 256 MiB.';
+      }
     }
   }
 
@@ -407,6 +415,7 @@ function startPlayer() {
   new ResizeObserver(resize).observe(els['canvas-wrap']);
   resetCamera(); resize();
   const previewUrl = new URLSearchParams(location.search).get('preview');
+  state.hosted = Boolean(previewUrl);
   const embedded = document.getElementById('trajectory-demo');
   let embeddedLoaded = false;
   if (embedded && !previewUrl) {
