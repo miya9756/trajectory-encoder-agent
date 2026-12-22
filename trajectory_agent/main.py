@@ -13,7 +13,8 @@ arguments to that workflow unchanged:
     trajectory player ...         local viewer (serve, export)
 
 ``compress`` picks the scope from ``--scope`` or, without it, from the inputs:
-a ``.4ever`` scene means primitives, ``--block-frames``/``--codec`` a mesh
+a ``.4ever`` scene means primitives, ``--ply`` a Gaussian scene (splats),
+``--block-frames``/``--codec`` a mesh
 sequence, ``--triangles`` a mesh, identity or author-decoder options an
 observed field, otherwise a streamed point field. ``decode`` and ``inspect``
 pick the format from the file's magic.
@@ -26,7 +27,7 @@ from __future__ import annotations
 
 import sys
 
-SCOPES = ('trajectory', 'mesh', 'mesh-sequence', 'observed-field', 'primitives')
+SCOPES = ('trajectory', 'mesh', 'mesh-sequence', 'observed-field', 'primitives', 'splats')
 COMMANDS = (
     'capabilities',
     'inspect',
@@ -50,6 +51,8 @@ _MAGIC_BYTES = 16
 # A 4EVER scene and its streamable archive (the ``primitives`` scope).
 _FEVER_MAGIC = b'4EVER\0\0\0'
 _STREAM_MAGIC = b'4EVS\0\0\0\0'
+# A dynamic Gaussian scene as a .tgs file (the ``splats`` scope).
+_SPLATS_MAGIC = b'TGSQ0001'
 
 
 def _has(arguments, flags):
@@ -81,6 +84,8 @@ def compress_scope(arguments):
     if scope is None:
         if _magic(rest).startswith(_FEVER_MAGIC):
             scope = 'primitives'
+        elif _has(rest, ('--ply',)):
+            scope = 'splats'
         elif _has(rest, _SEQUENCE_FLAGS):
             scope = 'mesh-sequence'
         elif _has(rest, ('--triangles',)):
@@ -128,11 +133,14 @@ def route(argv):
             'mesh-sequence': 'trajectory_agent.mesh_sequence',
             'observed-field': 'trajectory_agent.observed_cli',
             'primitives': 'trajectory_agent.primitives_cli',
+            'splats': 'trajectory_agent.splats_cli',
         }[scope]
         return module, [command] + rest
     magic = _magic(rest)
     if magic.startswith((_FEVER_MAGIC, _STREAM_MAGIC)):
         return 'trajectory_agent.primitives_cli', [command] + rest
+    if magic.startswith(_SPLATS_MAGIC):
+        return 'trajectory_agent.splats_cli', [command] + rest
     if magic.startswith(b'MSEQ0001'):
         return 'trajectory_agent.mesh_sequence', [command] + rest
     if command == 'inspect':

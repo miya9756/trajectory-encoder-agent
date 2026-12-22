@@ -16,6 +16,8 @@ Engines:
 - ``sparse``       an exact base with sparse corrections, on an observed field
 - ``primitives``   a 4EVER scene as a streamable .4evs archive; rows differ in the
                    order of the primitives inside each block
+- ``splats``       a dynamic 3D Gaussian scene as a .tgs file; rows differ in the
+                   frames of one time block
 
 A staged row is not a named method but a pipeline: an order of the vertices,
 a stack of bases (each fitted to what the decoded one before it leaves) and
@@ -32,7 +34,7 @@ from types import MappingProxyType
 
 from trajectory_common.mdz_policy import LOGICAL_SAFE_PROFILE
 
-SCOPES = ('trajectory', 'mesh', 'observed-field', 'mesh-staged', 'primitives')
+SCOPES = ('trajectory', 'mesh', 'observed-field', 'mesh-staged', 'primitives', 'splats')
 MAX_CANDIDATES = 12
 
 # The stage axes of the staged mesh pipelines.
@@ -65,6 +67,8 @@ STAGE_EXACT_BASES = (
 
 # The orders of the primitives inside a block of a .4evs archive.
 PRIMITIVE_ORDERS = ('morton', 'morton+plas')
+# Frames per time block of a Gaussian scene (the ``splats`` scope).
+SPLAT_BLOCK_FRAMES = (15, 30, 60)
 
 
 def stage_label(order, bases, residual):
@@ -196,6 +200,12 @@ _ROWS = {
         dict(label=order, engine='primitives', order=order, options={})
         for order in PRIMITIVE_ORDERS
     ),
+    # A dynamic 3D Gaussian scene: every row codes the same moving fields with the
+    # same coder and differs only in the frames one time block holds.
+    'splats': tuple(
+        dict(label='blocks%d' % frames, engine='splats', options=dict(block_frames=frames))
+        for frames in SPLAT_BLOCK_FRAMES
+    ),
 }
 
 
@@ -322,6 +332,13 @@ _PROFILES = {
         'fast': ('morton',),
         'thorough': PRIMITIVE_ORDERS,
     },
+    # Longer blocks share a base over more frames; a viewer then waits longer
+    # for its first block and holds more per block.
+    'splats': {
+        'fast': ('blocks30',),
+        'balanced': ('blocks30', 'blocks60'),
+        'thorough': ('blocks15', 'blocks30', 'blocks60'),
+    },
 }
 
 
@@ -355,6 +372,7 @@ _DEFAULTS = {
     'observed-field': 'sparse',
     'mesh-staged': 'sparse',
     'primitives': 'fast',
+    'splats': 'balanced',
 }
 # Tiles of a large mesh are articulated fields: the rig rows are worth their time.
 TILED_MESH_PROFILE = 'sparse-rig'
