@@ -37,6 +37,7 @@ class CatalogueTests(unittest.TestCase):
                         'staged',
                         'sparse',
                         'primitives',
+                        'splats',
                     ),
                 )
                 self.assertIsInstance(row['options'], dict)

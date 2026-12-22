@@ -208,6 +208,14 @@ _ROUTES = (
         None,
         'primitives',
     ),
+    # A .tgs file is named in the same way: by its magic, never by a module.
+    DecoderRoute(
+        'gaussian-sequence-tgs-v1',
+        'trajectory_codec.splats.archive',
+        'decode_archive',
+        None,
+        'splats',
+    ),
 )
 ARCHIVE_DECODERS = MappingProxyType({route.kind: route for route in _ROUTES})
 AUTHOR_DECODER_KINDS = MappingProxyType(

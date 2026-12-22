@@ -15,6 +15,7 @@ MESH_CONTRACT = 'mesh-full-euclidean-v1'
 KNOT_PILOT_CONTRACT = 'knot-pilot-euclidean-v1'
 PRIMITIVES_CONTRACT = 'primitives-fever4d-exact-geometry-v1'
 PRIMITIVES_BOUNDED_CONTRACT = 'primitives-fever4d-bounded-centres-v1'
+SPLATS_CONTRACT = 'splats-gaussian-sequence-bounded-motion-v1'
 TRIAL_RESULT_SCHEMA = 'trajectory-trial-result-v1'
 
 
@@ -85,6 +86,18 @@ CONTRACTS = MappingProxyType(
             error='each fp16 spatial mean unchanged or within the caller\'s bound of its source in Euclidean distance (in scene units, or a fraction of the primitive\'s smallest spatial scale), so the centre moves by the same vector at every time; header, temporal means, quaternions, scales, base colour and opacity bit-exact; SH codes exact or the nearest entry of a stored palette, whose error is reported, not bounded',
             audit='fresh decode of every primitive through the .4ever bytes the viewer reads, paired with its source row by the encoder permutation; every spatial mean checked against its source and its bound; streaming blocks checked against every visible span',
             byte_scope='complete .4evs file: index, header, palette and every image',
+        ),
+        SPLATS_CONTRACT: ObservationContract(
+            SPLATS_CONTRACT,
+            (3,),
+            ('float32',),
+            'every Gaussian at every frame of its clock',
+            'none: a set of 3D Gaussians whose positions and rotations change over time',
+            'kept through a stored permutation from the stored rows back to the source rows; the reorder needs the caller\'s explicit permission',
+            coverage_policy='strict; every Gaussian and frame kept',
+            error='position Euclidean distance at most epsilon position and rotation vector Euclidean distance at most epsilon rotvec, which bounds the rotation angle, at every Gaussian and frame; appearance (scale, opacity, colour and SH) is coded once, its error reported, not bounded',
+            audit='fresh decode of every block and the static rows; every Gaussian and frame checked through the stored permutation, with the rotation angle measured as well',
+            byte_scope='complete .tgs file: index, appearance, static rows, row order and every block field',
         ),
     }
 )

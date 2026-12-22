@@ -13,8 +13,11 @@ started at quantiles, so it follows the distribution instead of the range.
 None of these attributes moves in a scene of this scope; each is reported
 against its source per attribute.
 
-Static rows: the frame-0 position and rotation vector of every static row on a
-grid of step ``2 h / sqrt(3) * 0.999`` from a stored origin, ``h`` half the
+In a file whose Gaussians change size, the scale is a block field instead, and
+the appearance packet holds no log-scales.
+
+Static rows: the frame-0 position and rotation vector (and scale, when the file
+has a scale field) of every static row on a grid of step ``2 h / sqrt(3) * 0.999`` from a stored origin, ``h`` half the
 field's bound, so a decoded value ``float32(origin + q * step)`` lies within
 ``h`` of frame 0. The integers are stored as differences along the stored
 order, in byte planes. The caller keeps a row static only if the decoded
@@ -35,7 +38,13 @@ SH_CODE = 127
 ATTRIBUTES_KIND = 'tgs-reference-attributes'
 STATIC_KIND = 'tgs-static-rows'
 ORDER_KIND = 'tgs-row-order'
-STATIC_FIELDS = (('position', ('px', 'py', 'pz')), ('rotvec', ('rx', 'ry', 'rz')))
+STATIC_FIELDS = (
+    ('position', ('px', 'py', 'pz')),
+    ('rotvec', ('rx', 'ry', 'rz')),
+    ('scale', ('sx', 'sy', 'sz')),
+)
+SCALE_CODES = 'log-scale codes into scale_book'
+SCALE_FIELD = 'none: the scale field and the static rows hold the linear scale'
 
 
 def grid_step(half_bound):
@@ -74,8 +83,13 @@ def _sigmoid(x):
     return 1.0 / (1.0 + np.exp(-x.astype(np.float64)))
 
 
-def encode_attributes(ply, order, *, palette_entries, iterations, seed=0, deadline=None):
-    """``(packet, report)`` of the appearance of the rows ``order`` of a read PLY."""
+def encode_attributes(
+    ply, order, *, palette_entries, iterations, seed=0, deadline=None, scale_field=False
+):
+    """``(packet, report)`` of the appearance of the rows ``order`` of a read PLY.
+
+    With ``scale_field`` the log-scales are left out: the file codes the scale over time.
+    """
     import numpy as np
 
     from trajectory_codec import container
@@ -83,24 +97,19 @@ def encode_attributes(ply, order, *, palette_entries, iterations, seed=0, deadli
     from trajectory_codec.splats.ply import sh_degree
 
     n = len(order)
-    scale_book, scale = codebook(ply['scale'][order])
     dc_book, dc = codebook(ply['dc'][order])
     alpha = _sigmoid(ply['opacity'][order])
     opacity = np.clip(np.rint(alpha * 255), 0, 255).astype(np.uint8)
-    arrays = dict(
-        scale=np.ascontiguousarray(scale.T),
-        scale_book=scale_book,
-        dc=np.ascontiguousarray(dc.T),
-        dc_book=dc_book,
-        opacity=opacity,
-    )
+    arrays = dict(dc=np.ascontiguousarray(dc.T), dc_book=dc_book, opacity=opacity)
     degree = sh_degree(ply['rest'])
-    report = dict(
-        rows=n,
-        sh_degree=degree,
-        log_scale_max_error=float(
+    report = dict(rows=n, sh_degree=degree)
+    if not scale_field:
+        scale_book, scale = codebook(ply['scale'][order])
+        arrays = dict(scale=np.ascontiguousarray(scale.T), scale_book=scale_book, **arrays)
+        report['log_scale_max_error'] = float(
             np.abs(scale_book[scale].astype(np.float64) - ply['scale'][order]).max()
-        ),
+        )
+    report.update(
         dc_max_error=float(np.abs(dc_book[dc].astype(np.float64) - ply['dc'][order]).max()),
         opacity_max_error=float(np.abs(opacity / 255.0 - alpha).max()),
     )
@@ -109,7 +118,7 @@ def encode_attributes(ply, order, *, palette_entries, iterations, seed=0, deadli
         kind=ATTRIBUTES_KIND,
         rows=n,
         sh_degree=degree,
-        scale='log-scale codes into scale_book',
+        scale=SCALE_FIELD if scale_field else SCALE_CODES,
         dc='SH DC codes into dc_book',
         opacity='round(255 * sigmoid(logit))',
         palette_entries=0,
@@ -155,14 +164,17 @@ def decode_attributes(packet, rows):
     if not isinstance(meta, dict) or meta.get('kind') != ATTRIBUTES_KIND or meta['rows'] != rows:
         raise ValueError('Not the .tgs appearance of %d rows' % rows)
     degree, k = meta['sh_degree'], meta['palette_entries']
+    if meta.get('scale') not in (SCALE_CODES, SCALE_FIELD):
+        raise ValueError('Malformed .tgs appearance packet')
+    coded = meta['scale'] == SCALE_CODES
     coefficients = 3 * ((degree + 1) ** 2 - 1)
     expected = {
-        'scale': ((3, rows), np.dtype('u1')),
-        'scale_book': ((BOOK,), np.dtype('<f4')),
         'dc': ((3, rows), np.dtype('u1')),
         'dc_book': ((BOOK,), np.dtype('<f4')),
         'opacity': ((rows,), np.dtype('u1')),
     }
+    if coded:
+        expected.update(scale=((3, rows), np.dtype('u1')), scale_book=((BOOK,), np.dtype('<f4')))
     if degree:
         expected.update(
             sh_palette=((k, coefficients), np.dtype('i1')),
@@ -173,7 +185,7 @@ def decode_attributes(packet, rows):
         raise ValueError('Malformed .tgs appearance packet')
     a = container.unpack(packet, max_bytes=info['uncompressed_payload_bytes'])[0]
     out = dict(
-        log_scale=a['scale_book'][a['scale'].T],
+        log_scale=a['scale_book'][a['scale'].T] if coded else None,
         dc=a['dc_book'][a['dc'].T],
         opacity=(a['opacity'].astype(np.float32) / np.float32(255)),
         sh_degree=degree,
@@ -209,15 +221,23 @@ def static_grid(values, half_bound):
     return [float(v) for v in values.astype(np.float64).min(axis=0)], grid_step(half_bound)
 
 
-def encode_static(position, rotvec, grids):
-    """The packet of the static rows' frame-0 state; ``grids`` from ``static_grid``."""
+def encode_static(state, grids):
+    """The packet of the static rows' frame-0 state.
+
+    ``state`` maps each field (position, rotvec and optionally scale) to its
+    ``(rows, 3)`` frame-0 values; ``grids`` comes from ``static_grid``.
+    """
     import numpy as np
 
     from trajectory_codec import container
     from trajectory_codec.integer_planes import planes
 
-    arrays, meta = {}, dict(schema=1, kind=STATIC_KIND, rows=len(position))
-    for (field, names), values in zip(STATIC_FIELDS, (position, rotvec)):
+    rows = len(state['position'])
+    arrays, meta = {}, dict(schema=1, kind=STATIC_KIND, rows=rows)
+    for field, names in STATIC_FIELDS:
+        if field not in state:
+            continue
+        values = state[field]
         origin, step = grids[field]
         q = quantize(values, origin, step)[0]
         for axis, name in enumerate(names):
@@ -230,29 +250,34 @@ def encode_static(position, rotvec, grids):
 
 
 def decode_static(packet, rows):
-    """``(position, rotvec)`` float32 ``(rows, 3)`` of the static rows."""
+    """Per field, float32 ``(rows, 3)``: the frame-0 state of the static rows."""
     import numpy as np
 
     from trajectory_codec import container
     from trajectory_codec.integer_planes import integers
 
-    info, descriptors = container.layout(packet, max_arrays=6, max_rank=2)[:2]
+    info, descriptors = container.layout(packet, max_arrays=9, max_rank=2)[:2]
     meta = info['metadata']
     if not isinstance(meta, dict) or meta.get('kind') != STATIC_KIND or meta['rows'] != rows:
         raise ValueError('Not the .tgs static part of %d rows' % rows)
-    names = {name for _, group in STATIC_FIELDS for name in group}
-    if set(descriptors) != names or any(
-        d[1] != np.uint8 or len(d[0]) != 2 or d[0][0] not in (1, 2, 4) or d[0][1] != rows
-        for d in descriptors.values()
+    fields = [(f, g) for f, g in STATIC_FIELDS if f in meta]
+    names = {name for _, group in fields for name in group}
+    if (
+        [f for f, _ in fields][:2] != ['position', 'rotvec']
+        or set(descriptors) != names
+        or any(
+            d[1] != np.uint8 or len(d[0]) != 2 or d[0][0] not in (1, 2, 4) or d[0][1] != rows
+            for d in descriptors.values()
+        )
     ):
         raise ValueError('Malformed .tgs static packet')
     arrays = container.unpack(packet, max_bytes=info['uncompressed_payload_bytes'])[0]
-    out = []
-    for field, group in STATIC_FIELDS:
+    out = {}
+    for field, group in fields:
         grid = meta[field]
         q = np.stack([np.cumsum(integers(arrays[name])) for name in group], axis=1)
-        out.append(dequantize(q, grid['origin'], grid['step']))
-    return tuple(out)
+        out[field] = dequantize(q, grid['origin'], grid['step'])
+    return out
 
 
 def encode_order(order):

@@ -8,11 +8,14 @@
 ``FIELDS`` is a directory with ``position.npy`` (rows, frames, 3) and either
 ``rotvec.npy`` (rows, frames, 3) or ``rotation.npy`` (rows, frames, 4; w, x, y,
 z), all float32, rows in the order of ``point_cloud.ply``, and optionally
-``times.npy`` (frames,). ``compress`` runs the selection of
+``times.npy`` (frames,) and, for Gaussians that change size, ``scale.npy``
+(rows, frames, 3; the linear scale a renderer squares), which needs
+``--epsilon-scale``. ``compress`` runs the selection of
 ``trajectory_agent.splats`` and writes the accepted file and, in a fresh run
 directory, ``decision.json`` (every candidate and its audit) and
 ``summary.json``. ``decode`` writes ``position.npy``, ``rotvec.npy``,
-``times.npy`` and ``appearance.npz`` in the original row order; ``inspect``
+``scale.npy`` when the file has a scale field, ``times.npy`` and
+``appearance.npz`` in the original row order; ``inspect``
 describes a ``.tgs`` file. Outputs must be new: nothing is overwritten.
 
 Process limits are installed before any numerical import.
@@ -76,6 +79,12 @@ def parser():
         )
         s.add_argument('--epsilon-position', type=_positive('epsilon-position'), required=True)
         s.add_argument('--epsilon-rotvec', type=_positive('epsilon-rotvec'), required=True)
+        s.add_argument(
+            '--epsilon-scale',
+            type=_positive('epsilon-scale'),
+            default=None,
+            help='bound of the scale field, in source units; needed with scale.npy',
+        )
         s.add_argument('--fps', type=_positive('fps'), default=30.0)
         s.add_argument('--camera', type=Path, help='JSON of an opening camera, stored as given')
         s.add_argument(
@@ -143,7 +152,13 @@ def _sources(directory, run):
     if (directory / 'times.npy').exists():
         times = np.load(directory / 'times.npy', allow_pickle=False).astype(np.float64)
         identities['times'] = _file_identity(directory / 'times.npy')
-    return position, rotvec, times, identities
+    scale = None
+    if (directory / 'scale.npy').exists():
+        scale = _array(directory / 'scale.npy', (None, None, 3))
+        identities['scale'] = _file_identity(directory / 'scale.npy')
+        if scale.shape != position.shape:
+            raise ValueError('The scale field and the positions differ in shape')
+    return position, rotvec, scale, times, identities
 
 
 def compress(args, limits):
@@ -159,7 +174,12 @@ def compress(args, limits):
     camera = None
     if args.camera is not None:
         camera = json.loads(Path(args.camera).read_text())
-    position, rotvec, times, identities = _sources(args.input, run)
+    position, rotvec, scale, times, identities = _sources(args.input, run)
+    if (scale is None) != (args.epsilon_scale is None):
+        raise ValueError('--epsilon-scale is needed exactly when the fields hold scale.npy')
+    epsilon = dict(position=args.epsilon_position, rotvec=args.epsilon_rotvec)
+    if scale is not None:
+        epsilon['scale'] = args.epsilon_scale
     cloud = ply_reader.read(args.ply)
     identities['ply'] = _file_identity(args.ply)
     try:
@@ -167,7 +187,8 @@ def compress(args, limits):
             position,
             rotvec,
             cloud,
-            dict(position=args.epsilon_position, rotvec=args.epsilon_rotvec),
+            epsilon,
+            scale=scale,
             times=times,
             fps=args.fps,
             camera=camera,
@@ -211,6 +232,7 @@ def compress(args, limits):
         storage=selected['audit']['storage'],
         position=selected['audit']['position'],
         rotvec=selected['audit']['rotvec'],
+        **({'scale': selected['audit']['scale']} if scale is not None else {}),
         appearance=selected['audit'].get('appearance'),
         audit='every row and frame decoded afresh and checked; see decision.json',
         elapsed_seconds=time.monotonic() - started,
@@ -259,13 +281,18 @@ def decode(args, limits):
     output = _new(args.output)
     index, start = archive.read(blob)
     n, s, frames = index['rows'], index['static_rows'], index['frames']
-    if n * 256 + archive.moving_rows(index) * frames * 48 + (64 << 20) > args.work_mib << 20:
+    names = archive.field_names(index)
+    per_sample = 24 * len(names)
+    if (
+        n * 256 + archive.moving_rows(index) * frames * per_sample + (64 << 20)
+        > args.work_mib << 20
+    ):
         raise MemoryError('Decoding this .tgs file needs more workspace')
     output.mkdir()
     ref = archive.reference(blob, index, start)
     order = ref['order']
     fields = {}
-    for name in ('position', 'rotvec'):
+    for name in names:
         fields[name] = np.lib.format.open_memmap(
             output / (name + '.npy'), mode='w+', dtype=np.float32, shape=(n, frames, 3)
         )
@@ -280,7 +307,9 @@ def decode(args, limits):
     np.save(output / 'times.npy', np.asarray(index['times'], np.float64))
     back = np.argsort(order)
     a = ref['attributes']
-    appearance = dict(log_scale=a['log_scale'][back], dc=a['dc'][back], opacity=a['opacity'][back])
+    appearance = dict(dc=a['dc'][back], opacity=a['opacity'][back])
+    if a['log_scale'] is not None:
+        appearance['log_scale'] = a['log_scale'][back]
     if a['sh_degree']:
         appearance['rest'] = a['rest'][back]
     np.savez(output / 'appearance.npz', **appearance)

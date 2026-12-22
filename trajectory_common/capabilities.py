@@ -17,10 +17,11 @@ from .contracts import (
     MESH_CONTRACT,
     PRIMITIVES_BOUNDED_CONTRACT,
     PRIMITIVES_CONTRACT,
+    SPLATS_CONTRACT,
 )
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 18
+CATALOGUE_VERSION = 19
 SCOPES = (
     'trajectory',
     'mesh',
@@ -30,6 +31,7 @@ SCOPES = (
     'observed-field',
     'mesh-staged',
     'primitives',
+    'splats',
 )
 MATURITIES = ('production', 'experimental', 'reference-only', 'historical')
 VISIBILITY = ('complete', 'gaps')
@@ -1598,6 +1600,69 @@ _CARDS['primitives/stream-4evs'] = dict(
         'The 4EVER viewer, not the trajectory player, renders a .4evs scene',
     ],
     docs=['README.agent.md#4ever-scenes', 'README.agent.md#what-is-guaranteed'],
+)
+
+# Sequences of 3D Gaussians: a reference stored once and TEA tiled fields per time block.
+SPLAT_PROFILES = catalogue.PROFILES['splats']
+
+_CARDS['splats/sequence-tgs'] = dict(
+    id='splats/sequence-tgs',
+    name='streamable Gaussian splat sequence',
+    kind='field-selector',
+    family='reference-once-and-tiled-fields-per-block',
+    scope='splats',
+    maturity='experimental',
+    contract_id=SPLATS_CONTRACT,
+    execution_scope='One sequence of 3D Gaussians: dense positions and rotations per frame and a canonical 3DGS point cloud for their appearance',
+    supports=dict(dimensions=[3], dtypes=['float32'], visibility=['complete'], topology=['none']),
+    selectable_in=[],
+    entrypoint='trajectory_agent.splats:select_splat_encoder',
+    decoder=dict(
+        entrypoint='trajectory_codec.splats.archive:decode_archive',
+        external=False,
+        source_required=False,
+        identity='No external program; the same file plays in the TEA splat viewer, whose decoder forms every sample bit for bit',
+    ),
+    dependencies=dict(python=['numpy', 'zstandard'], optional=[], availability='not-probed'),
+    block_frames=list(catalogue.SPLAT_BLOCK_FRAMES),
+    profiles=list(SPLAT_PROFILES),
+    profile_members={name: list(labels) for name, labels in SPLAT_PROFILES.items()},
+    candidate_descriptions=catalogue.candidates('splats'),
+    limits=dict(
+        process_limits_required=True,
+        workspace_preflight_required=True,
+        max_rows=1 << 24,
+        max_frames=1 << 16,
+        default_max_work_bytes=3 << 30,
+        default_wall_seconds=4 * 3600,
+        max_candidates=12,
+    ),
+    options=dict(
+        profile=dict(default=catalogue.DEFAULT_PROFILES['splats'], values=list(SPLAT_PROFILES)),
+        allow_reorder='Required: rows are stored static first, then by Morton order of their first-frame position; the permutation back is stored and counted',
+        epsilon=dict(
+            note='A mapping with a positive bound for position (source units) and for rotvec (radians)'
+        ),
+        palette_entries=dict(
+            default=None,
+            minimum=1,
+            maximum=65536,
+            note='SH palette size; None takes one entry per about 24 Gaussians, a power of two from 256 to 4096',
+        ),
+        kmeans_iters=dict(default=10, minimum=0, maximum=64),
+        fps=dict(default=30.0, note='Stored for players; the clock itself is stored exactly'),
+        camera=dict(default=None, note='An opening camera, stored in the index as given'),
+    ),
+    objective='Smallest freshly decoded complete file whose every Gaussian and frame passed the audit',
+    input_notes=[
+        'Positions and rotation vectors are bounded at every Gaussian and frame; rotations are given as unwrapped rotation vectors or as unit quaternions (w, x, y, z), which are converted',
+        'A Gaussian whose position and rotation vector stay within half their bounds of the first frame is static: its first-frame state is stored once on a grid of half the bound',
+        'Each block of frames holds one TEA tiled field per attribute for the moving rows only, restricted to raw and linear-integer-basis tiles with sparse corrections, so a browser decoder stays small',
+        'The appearance is coded once: 256-entry codebooks for log-scales and base colour, 8-bit opacity and a k-means SH palette with a 16-bit label per Gaussian; their errors are reported, not bounded',
+        'The block length is the measured choice; longer blocks share each basis across more frames but delay the start of playback',
+        'The TEA splat viewer (a separate repository) plays a .tgs file by HTTP range requests, one block at a time',
+    ],
+    docs=['README.agent.md#splat-sequences', 'README.agent.md#what-is-guaranteed'],
 )
 
 for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:

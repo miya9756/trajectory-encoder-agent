@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from trajectory_codec.splats import container
-from trajectory_codec.splats.container import FIELDS, KIND
+from trajectory_codec.splats.container import KIND, fields as field_names
 
 
 @dataclass
@@ -26,6 +26,7 @@ class SplatSequence:
     times: object
     attributes: dict
     metadata: dict = field(default_factory=dict)
+    scale: object = None
 
 
 def read(blob):
@@ -50,8 +51,10 @@ def reference(blob, index, start):
         ),
     )
     if s:
-        position, rotvec = ref.decode_static(container.part(blob, index, start, parts['static']), s)
-        out.update(static_position=position, static_rotvec=rotvec)
+        state = ref.decode_static(container.part(blob, index, start, parts['static']), s)
+        if list(state) != list(field_names(index)):
+            raise ValueError('The .tgs static part holds other fields than the blocks')
+        out.update({'static_' + name: values for name, values in state.items()})
     return out
 
 
@@ -75,9 +78,10 @@ def decode_field(packet, name, start, stop, rows, epsilon):
     return out
 
 
-def iter_blocks(blob, index, start, fields=FIELDS):
+def iter_blocks(blob, index, start, fields=None):
     """Yield ``(block, {field: float32 [moving rows, frames, 3]})`` in time order."""
     rows = moving_rows(index)
+    fields = field_names(index) if fields is None else fields
     for block in index['blocks']:
         decoded = {}
         for name in fields:
@@ -89,7 +93,8 @@ def iter_blocks(blob, index, start, fields=FIELDS):
 
 
 def workspace(index):
-    return index['rows'] * index['frames'] * 3 * 4 * 2 + index['rows'] * 256 + (64 << 20)
+    count = len(field_names(index))
+    return index['rows'] * index['frames'] * 3 * 4 * count + index['rows'] * 256 + (64 << 20)
 
 
 def decode_archive(blob, *, max_work_bytes=1 << 30, threads=1, deadline=None):
@@ -107,17 +112,17 @@ def decode_archive(blob, *, max_work_bytes=1 << 30, threads=1, deadline=None):
     n, s, frames = index['rows'], index['static_rows'], index['frames']
     ref = reference(blob, index, start)
     order = ref['order']
-    position = np.empty((n, frames, 3), np.float32)
-    rotvec = np.empty((n, frames, 3), np.float32)
+    names = field_names(index)
+    out = {name: np.empty((n, frames, 3), np.float32) for name in names}
     if s:
-        position[order[:s]] = ref['static_position'][:, None, :]
-        rotvec[order[:s]] = ref['static_rotvec'][:, None, :]
+        for name in names:
+            out[name][order[:s]] = ref['static_' + name][:, None, :]
     moving = order[s:]
     for block, decoded in iter_blocks(blob, index, start):
         if deadline is not None and time.monotonic() > deadline:
             raise TimeoutError('.tgs decoding deadline exhausted')
-        position[moving, block['start'] : block['stop']] = decoded['position']
-        rotvec[moving, block['start'] : block['stop']] = decoded['rotvec']
+        for name in names:
+            out[name][moving, block['start'] : block['stop']] = decoded[name]
     attributes = {
         key: (value[np.argsort(order)] if isinstance(value, np.ndarray) else value)
         for key, value in ref['attributes'].items()
@@ -133,5 +138,10 @@ def decode_archive(blob, *, max_work_bytes=1 << 30, threads=1, deadline=None):
         camera=index['camera'],
     )
     return SplatSequence(
-        position, rotvec, np.asarray(index['times'], np.float64), attributes, metadata
+        out['position'],
+        out['rotvec'],
+        np.asarray(index['times'], np.float64),
+        attributes,
+        metadata,
+        out.get('scale'),
     )

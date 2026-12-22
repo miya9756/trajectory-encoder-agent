@@ -185,15 +185,16 @@ def _field(X, name, start, stop, epsilon, *, work, wall, progress):
     )
 
 
-def _prepare(position, rotvec, ply, epsilon, palette_entries, kmeans_iters, deadline, report):
+def _prepare(sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report):
     import numpy as np
 
     from trajectory_codec.splats import reference, rows
 
     started = time.monotonic()
-    dx, dr = rows.motion(position, rotvec, deadline=deadline)
+    deviation = rows.motion(sources, deadline=deadline)
     report(dict(stage='motion', seconds=time.monotonic() - started))
-    static, grids = rows.static_rows(position, rotvec, epsilon, dx, dr, deadline=deadline)
+    static, grids = rows.static_rows(sources, epsilon, deviation, deadline=deadline)
+    position = sources['position']
     first = np.asarray(position[:, 0], np.float64)
     order = rows.stored_order(first, static)
     s = int(static.sum())
@@ -203,27 +204,28 @@ def _prepare(position, rotvec, ply, epsilon, palette_entries, kmeans_iters, dead
         static=None,
     )
     if s:
-        parts['static'] = reference.encode_static(
-            np.asarray(position[order[:s], 0]), np.asarray(rotvec[order[:s], 0]), grids
-        )
+        state = {name: np.asarray(source[order[:s], 0]) for name, source in sources.items()}
+        parts['static'] = reference.encode_static(state, grids)
     report(dict(stage='rows', static_rows=s, moving_rows=len(order) - s))
     parts['attributes'], appearance = reference.encode_attributes(
-        ply, order, palette_entries=palette_entries, iterations=kmeans_iters, deadline=deadline
+        ply,
+        order,
+        palette_entries=palette_entries,
+        iterations=kmeans_iters,
+        deadline=deadline,
+        scale_field='scale' in sources,
     )
     low = np.percentile(first, 0.5, axis=0)
     high = np.percentile(first, 99.5, axis=0)
     shared = dict(
         static_rows=s,
         moving_rows=len(order) - s,
-        static_candidates=int(
-            ((dx <= epsilon['position'] / 2) & (dr <= epsilon['rotvec'] / 2)).sum()
-        ),
-        motion=dict(
-            position_max=float(dx.max()),
-            position_median=float(np.median(dx)),
-            rotvec_max=float(dr.max()),
-            rotvec_median=float(np.median(dr)),
-        ),
+        static_candidates=len(rows.static_candidates(deviation, epsilon)),
+        motion={
+            name + suffix: float(f(values))
+            for name, values in deviation.items()
+            for suffix, f in (('_max', np.max), ('_median', np.median))
+        },
         appearance=appearance,
         reference_bytes={k: (0 if v is None else len(v)) for k, v in parts.items()},
         seconds=time.monotonic() - started,
@@ -241,6 +243,7 @@ def select_splat_encoder(
     times=None,
     fps=30.0,
     camera=None,
+    scale=None,
     allow_reorder=False,
     palette_entries=None,
     kmeans_iters=DEFAULT_KMEANS_ITERS,
@@ -254,7 +257,9 @@ def select_splat_encoder(
 
     ``position`` and ``rotvec`` are float32 ``(rows, frames, 3)`` arrays (memory
     maps are read in row chunks), rows in the point cloud's order; ``ply`` is
-    ``trajectory_codec.splats.ply.read`` of that cloud. Byte ties keep the
+    ``trajectory_codec.splats.ply.read`` of that cloud. ``scale``, for a scene
+    whose Gaussians change size, is the linear scale a renderer squares (signed),
+    of the same shape, with its own bound ``epsilon['scale']``. Byte ties keep the
     earlier candidate; a failed candidate is recorded and never wins.
     """
     import numpy as np
@@ -276,13 +281,21 @@ def select_splat_encoder(
         or rotvec.dtype != np.float32
     ):
         raise ValueError('position and rotvec must be float32 (rows, frames, 3) of one shape')
+    if scale is not None and (scale.shape != position.shape or scale.dtype != np.float32):
+        raise ValueError('scale must be float32 of the shape of position')
+    sources = dict(position=position, rotvec=rotvec)
+    if scale is not None:
+        sources['scale'] = scale
     n, frames, _ = position.shape
     if len(ply['xyz']) != n:
         raise ValueError('The point cloud has %d rows, the fields %d' % (len(ply['xyz']), n))
-    if set(epsilon) != {'position', 'rotvec'} or not all(
+    if set(epsilon) != set(sources) or not all(
         isinstance(v, float) and math.isfinite(v) and v > 0 for v in epsilon.values()
     ):
-        raise ValueError('epsilon must give positive finite position and rotvec bounds')
+        raise ValueError(
+            'epsilon must give a positive finite bound for every field: ' + ', '.join(sources)
+        )
+    epsilon = {name: epsilon[name] for name in sources}
     clock = np.arange(frames, dtype=np.float64) if times is None else np.asarray(times)
     if clock.shape != (frames,) or not np.isfinite(clock).all() or np.any(np.diff(clock) <= 0):
         raise ValueError('times must ascend, one per frame')
@@ -317,6 +330,11 @@ def select_splat_encoder(
             appearance='codebooks and a palette, error reported per attribute',
             order='stored static first and along a Morton curve; the original order is stored',
             coverage='strict: every row and frame kept',
+            **(
+                {'scale': 'Euclidean distance at most epsilon.scale on every row and frame'}
+                if scale is not None
+                else {}
+            ),
         ),
         epsilon=dict(epsilon),
         options=dict(palette_entries=palette_entries, kmeans_iters=kmeans_iters, fps=fps),
@@ -338,7 +356,7 @@ def select_splat_encoder(
     plan['source']['sh_degree'] = sh_degree(ply['rest'])
     try:
         order, s, reference_parts, shared, bounds = _prepare(
-            position, rotvec, ply, epsilon, palette_entries, kmeans_iters, deadline, report
+            sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report
         )
         plan['shared'] = shared
         report(dict(stage='shared', **{k: v for k, v in shared.items() if k != 'appearance'}))
@@ -354,7 +372,7 @@ def select_splat_encoder(
             fps=float(fps),
             sh_degree=plan['source']['sh_degree'],
             epsilon=dict(epsilon),
-            static_rule=container.STATIC_RULE,
+            static_rule=container.static_rule(tuple(sources)),
             bounds=bounds,
             camera=camera,
         )
@@ -377,7 +395,7 @@ def select_splat_encoder(
             if len(moving):
                 for b, (first, last) in enumerate(block_ranges(frames, length)):
                     block = dict(start=first, stop=last)
-                    for name, source in (('position', position), ('rotvec', rotvec)):
+                    for name, source in sources.items():
                         if expired():
                             raise TimeoutError(_DEADLINE)
                         X = gather(source, moving, first, last)
@@ -407,7 +425,7 @@ def select_splat_encoder(
             parts.append(('order', reference_parts['order']))
             blob = container.pack(dict(index_base, reference=ref, blocks=blocks), parts)
             encoded = time.perf_counter()
-            measured = audit.audit(blob, position, rotvec, ply, deadline=deadline)
+            measured = audit.audit(blob, position, rotvec, ply, scale=scale, deadline=deadline)
             if not measured['audit_passed']:
                 raise ValueError('The decoded file exceeds a bound: %s' % json.dumps(measured))
             row.update(

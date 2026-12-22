@@ -199,9 +199,33 @@ The bound buys little. On Coffee Martini, where fp16 already spaces the centres 
 
 On the 17 scenes of the 4EVER release, this compressor turned 1,260.8 MB into 349.2 MB (3.61 times), at 35.0 to 44.0 dB PSNR against renders of the original files ([every scene](docs/benchmarks/4ever-scenes/scenes.csv)). On Coffee Martini, geometry and motion are 69% of the bytes and the palette 17%. Those runs used the 4EVER repository's script, which writes the same files; this repository has re-encoded one scene (Bike 1) to the identical file.
 
+<a id="splat-sequences"></a>
+### Splat sequences
+
+A dynamic 3D Gaussian scene, such as a deformation-field model evaluated at every frame, is a set of Gaussians whose appearance is fixed and whose positions and rotations change. The `splats` scope writes it as a `.tgs` file: the appearance once, then one block of frames after another, each holding a [TEA tiled field](#observed-fields) for the positions and one for the rotation vectors of the Gaussians that move. The TEA splat viewer, a separate repository, plays the file in a browser by HTTP range requests, one block at a time, and decodes every sample bit for bit as `trajectory decode` does.
+
+```bash
+trajectory compress --scope splats fields/ --ply point_cloud.ply --allow-reorder \
+    --epsilon-position 0.0014 --epsilon-rotvec 0.0087 -o scene.tgs
+trajectory inspect scene.tgs
+trajectory decode scene.tgs -o decoded/
+```
+
+`fields/` holds `position.npy` (Gaussians, frames, 3) and either `rotvec.npy` (Gaussians, frames, 3) or `rotation.npy` (Gaussians, frames, 4; unit quaternions w, x, y, z), all float32 and in the row order of `point_cloud.ply`, and optionally `times.npy`. Rotation vectors should be unwrapped along time (each the representative nearest the previous frame's), which keeps them smooth; quaternions are converted that way.
+
+What is kept and what is not:
+
+- Every position is within `--epsilon-position` of its source in Euclidean distance, and every rotation vector within `--epsilon-rotvec`, at every Gaussian and frame. The rotation vector's error bounds the rotation angle's; the audit measures both.
+- A Gaussian whose position and rotation vector stay within half their bounds of the first frame is static: its first-frame state is stored once, on a grid of half the bound, and its blocks hold nothing.
+- Rows are stored static first and then in Morton order of their first-frame position, so `--allow-reorder` is required. The permutation back to the source order is stored and counted, and `trajectory decode` writes the original order.
+- The appearance is coded once and its error reported, not bounded: 256-entry codebooks for the log-scales and the base colour, 8-bit opacity, and a k-means palette of the higher spherical-harmonic coefficients with a 16-bit label per Gaussian (one entry per about 24 Gaussians, 256 to 4,096, unless `--palette-size` says otherwise).
+- Tiles are restricted to raw samples and the linear integer basis with sparse corrections; the encoder refuses anything else by name, so the browser decoder stays small.
+
+The selection measures block lengths of 15, 30 and 60 frames (`--profile fast` measures 30, the default `balanced` 30 and 60, `thorough` all three) and keeps the smallest complete file that passed the audit. A longer block shares each basis across more frames but makes a player wait longer before the first frame.
+
 ### Decoding and playback
 
-`trajectory decode` reads the format name from the file and looks it up in a fixed registry; a `.4evs` file decodes to the `.4ever` file it came from, in another primitive order. An archive written by an author encoder needs that encoder's binary named again (`--decoder NAME=PATH`); archives of the default profiles need nothing. With `--output-dir` it writes `X.npy`, `times.npy` and `metadata.json`, plus visibility, identities, labels or triangles when the archive holds them.
+`trajectory decode` reads the format name from the file and looks it up in a fixed registry; a `.4evs` file decodes to the `.4ever` file it came from, in another primitive order. A `.tgs` file decodes to dense positions, rotation vectors, its clock and its appearance, in the original row order. An archive written by an author encoder needs that encoder's binary named again (`--decoder NAME=PATH`); archives of the default profiles need nothing. With `--output-dir` it writes `X.npy`, `times.npy` and `metadata.json`, plus visibility, identities, labels or triangles when the archive holds them.
 
 ```python
 from trajectory_agent.archive import decode_archive
@@ -219,7 +243,7 @@ trajectory player serve --archive-dir .
 
 [archives/](archives/README.md) holds seven real archives to try it on (`--archive-dir archives`; they are stored with Git LFS). The command prints the address, `http://127.0.0.1:8766` unless `--port` names another. Open it in a browser and choose an archive from the list, which holds every `.trc` file of the directory, or use *Open file* for one that lies elsewhere. Stop the server with Ctrl+C.
 
-The viewer opens every `.trc` archive this system writes, through the one decoder registry: a streamed point field packet by packet, and a mesh, a field with births or a tiled field as a whole. An archive that needs an author's program is reported, not decoded. A `.4evs` scene is rendered by the 4EVER viewer, not by this one. A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. One view shows at most 1,024 tracks and 262,144 positions, sampled evenly over the tracks, at the original sample times.
+The viewer opens every `.trc` archive this system writes, through the one decoder registry: a streamed point field packet by packet, and a mesh, a field with births or a tiled field as a whole. An archive that needs an author's program is reported, not decoded. A `.4evs` scene is rendered by the 4EVER viewer, and a `.tgs` scene by the TEA splat viewer, not by this one. A mesh shows its edges where both ends are displayed, and a labelled field is coloured by label. One view shows at most 1,024 tracks and 262,144 positions, sampled evenly over the tracks, at the original sample times.
 
 To look at an archive without a server, export a preview and build it into one HTML file:
 

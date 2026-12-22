@@ -84,12 +84,17 @@ def storage(index, start):
         position=sum(names[b['position']] for b in index['blocks']),
         rotvec=sum(names[b['rotvec']] for b in index['blocks']),
     )
+    if 'scale' in index['epsilon']:
+        out['scale'] = sum(names[b['scale']] for b in index['blocks'])
     out['total'] = sum(out.values())
     return out
 
 
-def audit(blob, position, rotvec, ply=None, *, deadline=None):
-    """Decode ``blob`` afresh and compare it with the dense source fields (original order)."""
+def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
+    """Decode ``blob`` afresh and compare it with the dense source fields (original order).
+
+    ``scale`` is the source of the scale field, required exactly when the file has one.
+    """
     import time
 
     import numpy as np
@@ -99,18 +104,22 @@ def audit(blob, position, rotvec, ply=None, *, deadline=None):
 
     index, start = archive.read(blob)
     n, s, frames = index['rows'], index['static_rows'], index['frames']
-    if position.shape != (n, frames, 3) or rotvec.shape != (n, frames, 3):
+    sources = dict(position=position, rotvec=rotvec)
+    if scale is not None:
+        sources['scale'] = scale
+    if tuple(sources) != archive.field_names(index) or any(
+        source.shape != (n, frames, 3) for source in sources.values()
+    ):
         raise ValueError('The source fields differ from the file identity')
     ref = archive.reference(blob, index, start)
     order = ref['order']
-    errors = {name: _Errors(index['epsilon'][name]) for name in ('position', 'rotvec')}
+    errors = {name: _Errors(index['epsilon'][name]) for name in sources}
     step = chunk_rows(frames)
 
     def check():
         if deadline is not None and time.monotonic() > deadline:
             raise TimeoutError('.tgs audit deadline exhausted')
 
-    sources = dict(position=position, rotvec=rotvec)
     for at in range(0, s, step):
         check()
         rows = order[at : min(s, at + step)]
@@ -144,6 +153,7 @@ def audit(blob, position, rotvec, ply=None, *, deadline=None):
     report = dict(
         position=errors['position'].report(),
         rotvec=errors['rotvec'].report(angles=True),
+        **({'scale': errors['scale'].report()} if 'scale' in errors else {}),
         rows=n,
         static_rows=s,
         moving_rows=n - s,
@@ -156,8 +166,12 @@ def audit(blob, position, rotvec, ply=None, *, deadline=None):
     if ply is not None:
         a = ref['attributes']
         back = np.argsort(order)
-        report['appearance'] = dict(
-            log_scale_max_error=float(np.abs(a['log_scale'][back] - ply['scale']).max()),
+        report['appearance'] = {}
+        if a['log_scale'] is not None:
+            report['appearance']['log_scale_max_error'] = float(
+                np.abs(a['log_scale'][back] - ply['scale']).max()
+            )
+        report['appearance'].update(
             dc_max_error=float(np.abs(a['dc'][back] - ply['dc']).max()),
             opacity_max_error=float(
                 np.abs(
@@ -171,5 +185,5 @@ def audit(blob, position, rotvec, ply=None, *, deadline=None):
                 sh_rest_rms_error=float(np.sqrt(np.mean(e * e))),
                 sh_rest_max_error=float(np.abs(e).max()),
             )
-    report['audit_passed'] = report['position']['passed'] and report['rotvec']['passed']
+    report['audit_passed'] = all(report[name]['passed'] for name in sources)
     return report

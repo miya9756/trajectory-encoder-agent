@@ -9,6 +9,10 @@ one part with an HTTP range request and check it on its own.
 The parts are TEA packets (``trajectory_codec.container``): the reference
 attributes, the static rows, the stored-to-original row order and, for every
 time block and moving field, a packet of the TEA tile archives that code it.
+The fields are ``position`` and ``rotvec`` and, when ``epsilon`` names it,
+``scale``: the linear scale a renderer squares, signed, for a scene whose
+Gaussians change size. A file with a scale field stores no scale in its
+attributes; its static rows keep their frame-0 scale.
 A viewer fetches the reference first and then the blocks in time order; it
 never needs the row order, which only restores the original identities.
 
@@ -32,6 +36,7 @@ MAX_ROWS = 1 << 24
 MAX_FRAMES = 1 << 16
 MAX_BLOCKS = 4096
 FIELDS = ('position', 'rotvec')
+OPTIONAL_FIELDS = ('scale',)
 INDEX_KEYS = (
     'format',
     'version',
@@ -55,6 +60,20 @@ STATIC_RULE = (
     'rotation vector within epsilon.rotvec / 2 of frame 0, and the frame-0 state coded at '
     'half the bound stays within the whole bound at every frame'
 )
+STATIC_RULE_SCALE = (
+    'a row is static when every frame keeps its position within epsilon.position / 2, its '
+    'rotation vector within epsilon.rotvec / 2 and its scale within epsilon.scale / 2 of frame 0, '
+    'and the frame-0 state coded at half the bound stays within the whole bound at every frame'
+)
+
+
+def fields(index):
+    """The block fields of a file: position and rotvec, then scale when it has one."""
+    return FIELDS + tuple(name for name in OPTIONAL_FIELDS if name in index['epsilon'])
+
+
+def static_rule(names):
+    return STATIC_RULE_SCALE if 'scale' in names else STATIC_RULE
 
 
 def _canonical(value):
@@ -147,11 +166,12 @@ def parse_index(text, data_bytes):
     _number(index['fps'], 'fps')
     _integer(index['sh_degree'], 0, 3, 'sh degree')
     epsilon = index['epsilon']
-    if not isinstance(epsilon, dict) or tuple(sorted(epsilon)) != FIELDS:
+    if not isinstance(epsilon, dict) or set(epsilon) - set(OPTIONAL_FIELDS) != set(FIELDS):
         raise ValueError('Invalid .tgs index: epsilon')
-    for name in FIELDS:
+    names = fields(index)
+    for name in names:
         _number(epsilon[name], 'epsilon')
-    if index['static_rule'] != STATIC_RULE:
+    if index['static_rule'] != static_rule(names):
         raise ValueError('Invalid .tgs index: static rule')
     bounds = index['bounds']
     if (
@@ -200,17 +220,17 @@ def parse_index(text, data_bytes):
         raise ValueError('Invalid .tgs index: blocks')
     at = 0
     for block in blocks:
-        if not isinstance(block, dict) or tuple(block) != ('start', 'stop') + FIELDS:
+        if not isinstance(block, dict) or tuple(block) != ('start', 'stop') + names:
             raise ValueError('Invalid .tgs index: block')
         if block['start'] != at:
             raise ValueError('Invalid .tgs index: blocks must cover the frames in order')
         at = _integer(block['stop'], at + 1, frames, 'block stop')
-        for name in FIELDS:
+        for name in names:
             if block[name] not in parts:
                 raise ValueError('Invalid .tgs index: unknown block part')
     if blocks and at != frames:
         raise ValueError('Invalid .tgs index: blocks must cover every frame')
-    used = list(reference.values()) + [b[name] for b in blocks for name in FIELDS]
+    used = list(reference.values()) + [b[name] for b in blocks for name in names]
     if sorted(used) != sorted(parts):
         raise ValueError('Invalid .tgs index: every part must be used exactly once')
     return index

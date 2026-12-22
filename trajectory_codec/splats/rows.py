@@ -22,29 +22,44 @@ def chunk_rows(frames, width=3, itemsize=4):
     return max(1, CHUNK_BYTES // (frames * width * itemsize))
 
 
-def motion(position, rotvec, *, deadline=None):
-    """``(dx, dr)`` float64 per row: the largest distance of any frame from frame 0."""
+def motion(sources, *, deadline=None):
+    """Per field, float64 per row: the largest distance of any frame from frame 0.
+
+    ``sources`` maps field names to ``(rows, frames, 3)`` arrays or memory maps.
+    """
     import time
 
     import numpy as np
 
-    n, frames, _ = position.shape
-    dx, dr = np.empty(n), np.empty(n)
+    first_source = next(iter(sources.values()))
+    n, frames, _ = first_source.shape
+    out = {name: np.empty(n) for name in sources}
     step = chunk_rows(frames)
     for first in range(0, n, step):
         if deadline is not None and time.monotonic() > deadline:
             raise TimeoutError('Motion statistics deadline exhausted')
-        for source, out in ((position, dx), (rotvec, dr)):
+        for name, source in sources.items():
             block = np.asarray(source[first : first + step], np.float64)
             if not np.isfinite(block).all():
                 raise ValueError('The fields must be finite')
-            out[first : first + step] = np.sqrt(((block - block[:, :1]) ** 2).sum(axis=2)).max(
-                axis=1
-            )
-    return dx, dr
+            out[name][first : first + step] = np.sqrt(
+                ((block - block[:, :1]) ** 2).sum(axis=2)
+            ).max(axis=1)
+    return out
 
 
-def static_rows(position, rotvec, epsilon, dx, dr, *, deadline=None):
+def static_candidates(deviation, epsilon):
+    """Rows whose every field stays within half its bound of frame 0."""
+    import numpy as np
+
+    names = list(deviation)
+    keep = deviation[names[0]] <= epsilon[names[0]] / 2
+    for name in names[1:]:
+        keep = keep & (deviation[name] <= epsilon[name] / 2)
+    return np.flatnonzero(keep)
+
+
+def static_rows(sources, epsilon, deviation, *, deadline=None):
     """``(mask, grids)``: the rows kept static and the grids of their frame-0 state."""
     import time
 
@@ -52,15 +67,15 @@ def static_rows(position, rotvec, epsilon, dx, dr, *, deadline=None):
 
     from trajectory_codec.splats.reference import quantize, static_grid
 
-    candidates = np.flatnonzero((dx <= epsilon['position'] / 2) & (dr <= epsilon['rotvec'] / 2))
-    mask = np.zeros(len(dx), bool)
+    candidates = static_candidates(deviation, epsilon)
+    n = len(next(iter(deviation.values())))
+    mask = np.zeros(n, bool)
     if not len(candidates):
         return mask, None
-    sources = dict(position=position, rotvec=rotvec)
     first = {name: np.asarray(src[candidates, 0], np.float64) for name, src in sources.items()}
     grids = {name: static_grid(first[name], epsilon[name] / 2) for name in sources}
     keep = np.ones(len(candidates), bool)
-    frames = position.shape[1]
+    frames = next(iter(sources.values())).shape[1]
     step = chunk_rows(frames)
     for name, source in sources.items():
         decoded = quantize(first[name], *grids[name])[1].astype(np.float64)
