@@ -211,12 +211,12 @@ trajectory inspect scene.tgs
 trajectory decode scene.tgs -o decoded/
 ```
 
-`fields/` holds `position.npy` (Gaussians, frames, 3) and either `rotvec.npy` (Gaussians, frames, 3) or `rotation.npy` (Gaussians, frames, 4; unit quaternions w, x, y, z), all float32 and in the row order of `point_cloud.ply`, and optionally `times.npy`. Rotation vectors should be unwrapped along time (each the representative nearest the previous frame's), which keeps them smooth; quaternions are converted that way.
+`fields/` holds `position.npy` (Gaussians, frames, 3) and either `rotvec.npy` (Gaussians, frames, 3) or `rotation.npy` (Gaussians, frames, 4; unit quaternions w, x, y, z), all float32 and in the row order of `point_cloud.ply`, and optionally `times.npy`. Rotation vectors should be unwrapped along time (each the representative nearest the previous frame's), which keeps them smooth; quaternions are converted that way. Gaussians that also change size add `scale.npy` (Gaussians, frames, 3; the linear scale the renderer receives, whose sign it squares away), and then `--epsilon-scale` is required: the scales become a third block field, and the appearance no longer stores a log-scale codebook.
 
 What is kept and what is not:
 
-- Every position is within `--epsilon-position` of its source in Euclidean distance, and every rotation vector within `--epsilon-rotvec`, at every Gaussian and frame. The rotation vector's error bounds the rotation angle's; the audit measures both.
-- A Gaussian whose position and rotation vector stay within half their bounds of the first frame is static: its first-frame state is stored once, on a grid of half the bound, and its blocks hold nothing.
+- Every position is within `--epsilon-position` of its source in Euclidean distance, every rotation vector within `--epsilon-rotvec` and every scale within `--epsilon-scale`, at every Gaussian and frame. The rotation vector's error bounds the rotation angle's; the audit measures both.
+- A Gaussian whose position and rotation vector (and scale, when the file has one) stay within half their bounds of the first frame is static: its first-frame state is stored once, on a grid of half the bound, and its blocks hold nothing.
 - Rows are stored static first and then in Morton order of their first-frame position, so `--allow-reorder` is required. The permutation back to the source order is stored and counted, and `trajectory decode` writes the original order.
 - The appearance is coded once and its error reported, not bounded: 256-entry codebooks for the log-scales and the base colour, 8-bit opacity, and a k-means palette of the higher spherical-harmonic coefficients with a 16-bit label per Gaussian (one entry per about 24 Gaussians, 256 to 4,096, unless `--palette-size` says otherwise).
 - Tiles are restricted to raw samples and the linear integer basis with sparse corrections; the encoder refuses anything else by name, so the browser decoder stays small.

@@ -9,6 +9,7 @@ from trajectory_common.contracts import (
     KNOT_PILOT_CONTRACT,
     PRIMITIVES_BOUNDED_CONTRACT,
     PRIMITIVES_CONTRACT,
+    SPLATS_CONTRACT,
     attach_trial_result,
     describe_contract,
     normalize_trial_result,
@@ -25,6 +26,7 @@ class SharedContractTests(unittest.TestCase):
                 KNOT_PILOT_CONTRACT,
                 PRIMITIVES_CONTRACT,
                 PRIMITIVES_BOUNDED_CONTRACT,
+                SPLATS_CONTRACT,
             },
         )
         self.assertEqual(describe_contract(POINTS_CONTRACT)['dimensions'], (2, 3))

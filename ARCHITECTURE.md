@@ -19,6 +19,14 @@ palette entry) instead of `epsilon`, and its record is a `PrimitiveSet`, not a
 `Field`. It shares the loop, the catalogue, the adapter, the registry and the
 limits; only what one candidate is and how it is audited are its own.
 
+`splats` takes a dynamic 3D Gaussian scene (dense positions and rotations, and
+optionally scales, of Gaussians with a fixed appearance) and writes a `.tgs`
+file: the appearance and the static Gaussians once, then one block of frames
+after another, each a tiled field per moving attribute. Positions, rotations and
+scales are bounded by `epsilon`; the appearance is coded once and its error
+reported. It reuses the tiled field's tile archives, restricted to two tile
+kinds so that the browser decoder of the TEA splat viewer stays small.
+
 ```
 source arrays ─► selector (trajectory_agent) ─► candidate encoders (trajectory_codec)
                       │                               │
@@ -82,6 +90,7 @@ written:
 | a mesh above the selector's limits | [tiled_mesh.py](trajectory_agent/tiled_mesh.py) `select_tiled_mesh` | the vertices as a tiled observed field; the triangle list once, in the compact packet | one container of the tiled field and the triangle packet, and plan |
 | `mesh-sequence` (long sequences) | [mesh_sequence.py](trajectory_agent/mesh_sequence.py) `compress_file` | bounded temporal blocks, each one mesh candidate or the mesh selector | indexed sequence file |
 | `primitives` (a 4EVER scene) | [primitives.py](trajectory_agent/primitives.py) `select_primitive_encoder` | every requested order on the complete scene, after the shared palette and lifespan blocks; each decoded and audited on every primitive | `.4evs` bytes and plan |
+| `splats` (a dynamic 3D Gaussian scene) | [splats.py](trajectory_agent/splats.py) `select_splat_encoder` | every requested block length on the complete scene, after the shared reference; each file decoded afresh and audited on every Gaussian and frame | `.tgs` bytes and plan |
 
 The mesh and observed-field selectors charge the retained incumbent to the
 workspace and freshly decode and audit the winner once more before returning it.
@@ -91,7 +100,8 @@ Complete archives decode through [archive.py](trajectory_agent/archive.py)
 `decode_archive`. Four paths have their own readers because their files are not
 single archives: native file streams (`trajectory_codec/cli.py`), indexed mesh
 sequences (`trajectory_codec/mesh/mesh_sequence.py`), `.4evs` scenes
-(`trajectory_codec/primitives/stream_archive.py`, through its registry route)
+(`trajectory_codec/primitives/stream_archive.py`, through its registry route),
+`.tgs` scenes (`trajectory_codec/splats/archive.py`, through its registry route)
 and the local player.
 Tiled fields and tiled meshes are containers of archives with their own entry
 points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
@@ -106,6 +116,7 @@ points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
 | `author/` | Adapters around pinned external codecs (MDZ, HRTC, PFPL, SPERR, Mix-Piece) and their compositions | `encode_candidate(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=...) -> Field` |
 | `video/` | PLAS grid ordering (CPU port and bounded CUDA helper) and HEVC plane codecs, unified grid formats | `encode(...) -> (bytes, metrics)`, `decode_archive(bytes, binary=ffmpeg)` |
 | `primitives/` | 4EVER scenes: the `.4ever` file (`fever4d`), the SH palette, orders, byte planes as lossless WebP, lifespan blocks, centres within an optional bound (`bounded_positions`), the `.4evs` archive and its audit; byte-compatible with `viewer/compress_4ever.py` of the 4EVER repository when no bound is given | `stream_archive.prepare(bytes, position_bound=None) -> Prepared`, `encode(prepared, order=...) -> (bytes, metrics)`, `decode_archive(bytes) -> PrimitiveSet`, `audit.audit(prepared, record, permutation)` |
+| `splats/` | Dynamic 3D Gaussian scenes: the `.tgs` container (`container`: the index and checksummed parts), the static rule and row order (`rows`), the appearance, row order and static state stored once (`reference`), the block fields as restricted tile archives (`tiles`), the canonical 3DGS PLY (`ply`), the reader (`archive`) and the audit; version 1 is decoded bit for bit by the TEA splat viewer | `archive.decode_archive(bytes) -> SplatSequence`, `audit.audit(bytes, position, rotvec, ply, scale=None)` |
 
 ### Stages inside the native tile backends
 
@@ -204,7 +215,8 @@ the header, one integer row per primitive and the SH codes, in archive order.
 | Change selection behaviour | shared rules in `candidate_search.py`; what one scope measures in its selector above |
 | Change how a candidate is encoded | `trajectory_agent/candidates.py` |
 | Change the 4EVER codec or add an order of the primitives | `trajectory_codec/primitives/`, the order in `ordering.py` and `catalogue.PRIMITIVE_ORDERS`; a new format is a new `.4evs` version, and `fast` must keep writing the bytes of the 4EVER repository's `compress_4ever.py` (`tests/test_primitives_codec.py`) |
-| Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `primitives_cli.py` (4EVER scenes, by file magic), `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
+| Change the splat-sequence codec | `trajectory_codec/splats/` and the selector `trajectory_agent/splats.py`; a change to the bytes is a new `.tgs` version, and the TEA splat viewer must decode it bit for bit (`tests/test_splats_selector.py` runs the viewer's decoder when `TEA_SPLAT_VIEWER_DIR` is set) |
+| Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `primitives_cli.py` (4EVER scenes, by file magic), `splats_cli.py` (splat sequences, by file magic), `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
 
 ## What not to read by default
 
