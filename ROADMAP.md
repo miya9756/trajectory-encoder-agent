@@ -401,6 +401,13 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Tests: the field's round trip, the static rule and refusals (`tests/test_splats_codec.py`), the command line with `sh.npy` and the viewer's decoder on a file with the field (`tests/test_splats_selector.py`); the whole suite passes on Linux (108 modules, 968 tests).
 - Designed on sear_steak; the other scenes come from the same project and are not new data for it.
 
+### D7. Trajectories in the splat viewer (23 December)
+- Asked: "can we add trajectories visualization to HF? And we can control the number of frames to track (max is the entire video".
+- Built in the viewer (tea-splat-viewer b8344ee), not in TEA: a *tracks* button and a slider that set a trail of 2 frames up to the whole sequence for at most 4,096 moving Gaussians, fewer when the sequence is long (hand1-dense-v2: 2,308, keeping the history under 48 MB). They are spread evenly in the file's spatial order among the Gaussians at least 30% opaque. A Gaussian whose positions over the trail's blocks span less than 16 position bounds (about 8 pixels at the median depth, by the half-pixel bound of D5) is not drawn: on cook_spinach 333 of 4,096 remain, the cook and the pan; on the HyperNeRF scenes nearly all do, the background included.
+- The trails use the decoded positions. Playback records them as frames are formed; a separate worker decodes the frames playback has not formed from the position field alone, evaluating only the sampled rows of each tile (`evalRows`, checked bit for bit against whole frames). Whole-video trails filled in 1.3 s a block on slice-banana and 1.7 s on hand1-dense-v2, 45 s for its 29 blocks.
+- Cost: vertices, not line width. On torchocolate the splats took 9.6 ms a frame on the integrated GPU and 4,096 whole-video trails 4.5 to 7.7 ms more; drawing each trail as one strip and capping all trails at 480,000 points kept the frame near 17 ms. With 30-frame trails the scenes played as before (29.7 to 30.4 fps); with whole-video trails torchocolate played at 29.9 fps without a stall for 10 s and at 28.6 fps with 5 across the loop.
+- The gallery gives every scene a *Tracks* link that opens it with trails shown.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -477,6 +484,7 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 22 Dec | "do we have any way to fix the darkened and semitransparent background sheet in sear_steak?" (shortened) and "All six scenes" | The box opened at the back on the six Neu3D scenes (D5) |
 | 23 Dec | "now do the nine moving-SH scenes" and "We can drop 3rd order if it is not compressible, and say it explicitly in the hugging face" (shortened), then "Base colour only" | The SH DC as a bounded block field, degrees 1 to 3 held at their time mean and the cost stated on the gallery (D6) |
 | 23 Dec | "we can skip cut lemon, since hyper-nerf this dataset is somehow wrong" and "keep slice-banana and torchocolate" | cut-lemon1 stopped; eight scenes (D6) |
+| 23 Dec | "can we add trajectories visualization to HF? And we can control the number of frames to track (max is the entire video" | Trails in the splat viewer, 2 frames to the whole sequence, and a Tracks link per scene (D7) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 
