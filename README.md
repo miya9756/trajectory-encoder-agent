@@ -8,7 +8,7 @@
 
 **A compressor for moving points and meshes that keeps a promise on every point.** You give it positions over time and the largest error you accept. It tries a short list of encoders, decodes every result from its bytes, checks every original position against your bound, and keeps the smallest file that passes. Decoding needs only that file.
 
-It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound, and writes dynamic 3D Gaussian scenes as `.tgs` files that a browser plays block by block. The [gallery on Hugging Face](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) plays seven animations and 32 dynamic Gaussian scenes compressed by it.
+It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound, and writes dynamic 3D Gaussian scenes as `.tgs` files that the [TEA splat viewer](https://github.com/miya9756/tea-splat-viewer) plays in a browser block by block. The [gallery on Hugging Face](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) plays seven animations and 32 dynamic Gaussian scenes compressed by it.
 
 ![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 

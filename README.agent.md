@@ -202,7 +202,7 @@ On the 17 scenes of the 4EVER release, this compressor turned 1,260.8 MB into 34
 <a id="splat-sequences"></a>
 ### Splat sequences
 
-A dynamic 3D Gaussian scene, such as a deformation-field model evaluated at every frame, is a set of Gaussians whose appearance is fixed and whose positions and rotations change. The `splats` scope writes it as a `.tgs` file: the appearance once, then one block of frames after another, each holding a [TEA tiled field](#observed-fields) for the positions and one for the rotation vectors of the Gaussians that move. The TEA splat viewer, a separate repository, plays the file in a browser by HTTP range requests, one block at a time, and decodes every sample bit for bit as `trajectory decode` does.
+A dynamic 3D Gaussian scene, such as a deformation-field model evaluated at every frame, is a set of Gaussians whose appearance is fixed and whose positions and rotations change. The `splats` scope writes it as a `.tgs` file: the appearance once, then one block of frames after another, each holding a [TEA tiled field](#observed-fields) for the positions and one for the rotation vectors of the Gaussians that move. The [TEA splat viewer](https://github.com/miya9756/tea-splat-viewer), a separate repository, plays the file in a browser by HTTP range requests, one block at a time, and decodes every sample bit for bit as `trajectory decode` does.
 
 ```bash
 trajectory compress --scope splats fields/ --ply point_cloud.ply --allow-reorder \
