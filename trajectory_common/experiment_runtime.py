@@ -10,7 +10,6 @@ import json
 import os
 from pathlib import Path
 from trajectory_common import platform_limits as resource
-import signal
 import subprocess
 import sys
 import time

@@ -408,6 +408,13 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Cost: vertices, not line width. On torchocolate the splats took 9.6 ms a frame on the integrated GPU and 4,096 whole-video trails 4.5 to 7.7 ms more; drawing each trail as one strip and capping all trails at 480,000 points kept the frame near 17 ms. With 30-frame trails the scenes played as before (29.7 to 30.4 fps); with whole-video trails torchocolate played at 29.9 fps without a stall for 10 s and at 28.6 fps with 5 across the loop.
 - The gallery gives every scene a *Tracks* link that opens it with trails shown.
 
+### D8. A health pass for agents (23 December)
+- Asked whether the project needed a code review: "whether the documents are clear for AI use, whether the components are well modularized". The documents held up: every link, anchor and module or function they name exists, and discovery imports no numerical library. Three things an agent would trip on were fixed.
+- Discovery. The profiles of `observed-field`, `mesh-staged`, `primitives` and `splats` were listed only inside their selector's card, so `capabilities --scope` showed none and `--describe SCOPE/PROFILE`, the form the agent README prescribes, refused every default it names (`observed-field/sparse`, `mesh-staged/fast`, `primitives/fast`). They are now profiles like the point and mesh ones, each marked `selector_default` where it is the one its selector runs; catalogue version 20. A test describes every profile of the catalogue.
+- The test runner. `--cpu-seconds` and `--wall-seconds` were budgets for the whole suite, and the documented command stopped after 91 of 106 modules on the workstation, among the unrun the API round trip that AGENTS.md names. They now bound each module; a module that exceeds one fails with the reason (CPU budget, wall deadline) and the rest still run. The whole suite: 108 modules, 969 tests, 310 s.
+- Documents: stale scope counts, and `splats` missing from the scope tables of the agent README and the skill. Unused imports and variables removed, two files formatted.
+- Found and left as they are: no single Python entry point across the selectors, whose signatures and return values differ; `trajectory_common/reference_transport.py` and `reference_encoding.py` import from `trajectory_codec`; about 110 calls to another module's private functions, most within the MDZ compositions; the CI file is GitLab's while the repository is on GitHub.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |

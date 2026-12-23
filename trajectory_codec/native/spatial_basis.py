@@ -179,7 +179,6 @@ def _decode_model(arrays, details, times, valid, threads, max_work_bytes):
 
 
 def _decode_block(arrays, details, times, valid, threads, max_work_bytes):
-
     if details.get("v") != 1 or details.get("kind") != "local-basis":
         raise ValueError("unknown spatial basis block")
     predictor = _decode_model(arrays, details, times, valid, threads, max_work_bytes)

@@ -5,7 +5,7 @@ The planner runs locally; no external model or service is required.
 """
 
 from __future__ import annotations
-import argparse, hashlib, html, json, math, os, signal, sys, tempfile, time
+import argparse, hashlib, html, json, math, os, sys, tempfile, time
 from pathlib import Path
 from trajectory_common import platform_limits
 
@@ -53,7 +53,7 @@ def parser():
                 '--drop-fraction',
                 type=float,
                 default=0.0,
-                help='explicit maximum nonempty-track removal per packet, default0',
+                help='explicit maximum nonempty-track removal per packet, default 0',
             )
             s.add_argument('--batch-tracks', type=int, default=128)
             s.add_argument(

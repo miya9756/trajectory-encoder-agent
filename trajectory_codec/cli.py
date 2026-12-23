@@ -112,7 +112,7 @@ def encode_file(args):
         ),
         separators=(',', ':'),
     ).encode()
-    total, maximum = 0, 0.0
+    total = 0
     try:
         with temporary.open('wb') as handle:
             handle.write(ARCHIVE_MAGIC)

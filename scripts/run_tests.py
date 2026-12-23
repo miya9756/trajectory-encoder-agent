@@ -2,7 +2,7 @@
 """Run tests on one CPU with bounded, isolated numerical runtime lifetimes."""
 
 from pathlib import Path
-import argparse, os, signal, subprocess, sys, time, unittest
+import argparse, os, signal, subprocess, sys, unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -13,15 +13,17 @@ from trajectory_common import platform_limits as resource  # noqa: E402
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--memory-mib', type=int, default=2048)
-    p.add_argument('--cpu-seconds', type=int, default=240)
-    p.add_argument('--wall-seconds', type=float, default=300.0)
+    p.add_argument('--memory-mib', type=int, default=2048, help='address space of each test module')
+    p.add_argument('--cpu-seconds', type=int, default=240, help='CPU time of each test module')
+    p.add_argument(
+        '--wall-seconds', type=float, default=300.0, help='wall time of each test module'
+    )
     p.add_argument(
         '--single-process',
         action='store_true',
         help='Diagnostic mode: share native runtimes across all test modules',
     )
-    p.add_argument('--module', help=argparse.SUPPRESS)
+    p.add_argument('--module', help='run one module of tests/ (a file name) in this process')
     a = p.parse_args()
     if a.memory_mib < 512 or a.cpu_seconds < 1 or not 0 < a.wall_seconds < float('inf'):
         p.error('Require memory >=512MiB and finite positive CPU/wall budgets')
@@ -72,24 +74,12 @@ def main():
         raise KeyboardInterrupt
 
     signal.signal(signal.SIGTERM, interrupted)
-    started = time.monotonic()
     failed = []
-
-    def cpu():
-        own, child = (
-            resource.getrusage(resource.RUSAGE_SELF),
-            resource.getrusage(resource.RUSAGE_CHILDREN),
-        )
-        return own.ru_utime + own.ru_stime + child.ru_utime + child.ru_stime
-
-    cpu_start = cpu()
+    # Every module gets the same budget, so the suite is bounded by the number
+    # of modules times that budget. A module that exceeds it fails on its own,
+    # with the reason, and the remaining modules still run.
     modules = sorted((root / 'tests').glob('test*.py'))
     for module in modules:
-        remaining_wall = a.wall_seconds - (time.monotonic() - started)
-        remaining_cpu = int(a.cpu_seconds - (cpu() - cpu_start))
-        if remaining_wall <= 0 or remaining_cpu < 1:
-            print('Suite resource budget exhausted before ' + module.name, flush=True)
-            return 2
         command = [
             sys.executable,
             str(Path(__file__).resolve()),
@@ -98,25 +88,32 @@ def main():
             '--memory-mib',
             str(a.memory_mib),
             '--cpu-seconds',
-            str(remaining_cpu),
+            str(a.cpu_seconds),
             '--wall-seconds',
-            str(remaining_wall),
+            str(a.wall_seconds),
         ]
         print('\nWorker: ' + module.name, flush=True)
         worker = subprocess.Popen(command, start_new_session=True)
         try:
-            code = worker.wait(timeout=remaining_wall)
+            # The worker's own alarm fires first; this only catches a worker
+            # that cannot end itself.
+            code = worker.wait(timeout=a.wall_seconds + 10)
         except subprocess.TimeoutExpired:
-            print('Suite wall deadline exhausted in ' + module.name, flush=True)
-            return 2
+            code = 'wall deadline'
         finally:
             try:
                 resource.kill_group(worker)
             except ProcessLookupError:
                 pass
             worker.wait()
+        if code == -getattr(signal, 'SIGXCPU', 0):
+            code = 'CPU budget'
+        elif code == -getattr(signal, 'SIGALRM', 0):
+            code = 'wall deadline'
         if code:
-            failed.append(module.name)
+            reason = code if isinstance(code, str) else 'exit code ' + str(code)
+            print('Module ' + module.name + ' failed: ' + reason, flush=True)
+            failed.append(module.name + ' (' + reason + ')')
     print('\nIsolated modules: ' + str(len(modules)) + '; failed: ' + str(len(failed)), flush=True)
     if failed:
         print('Failed modules: ' + ', '.join(failed), flush=True)

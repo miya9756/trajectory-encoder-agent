@@ -54,7 +54,7 @@ raise SystemExit(main(sys.argv[1:]))
 
     def test_metadata_cli_imports_no_numerical_or_backend_libraries(self):
         result = self.discovery('--scope', 'reference')
-        self.assertEqual(result['catalogue_version'], 19)
+        self.assertEqual(result['catalogue_version'], 20)
         self.assertGreater(result['count'], 0)
         self.assertTrue(all(card['scope'] == 'reference' for card in result['capabilities']))
         detailed = self.discovery('--describe', 'reference/sperr')['capability']
@@ -145,11 +145,17 @@ raise SystemExit(main(sys.argv[1:]))
         from trajectory_agent.selection import recommend_candidates
         from trajectory_agent import mesh
 
+        from trajectory_common import catalogue
+
         registry = c.profiles()
         self.assertEqual(
             set(registry),
-            {'trajectory/' + n for n in ('quick', 'balanced', 'thorough')}
-            | {'mesh/' + n for n in ('quick', 'balanced', 'thorough')},
+            {
+                scope + '/' + name
+                for scope, names in catalogue.PROFILES.items()
+                if scope in c.SCOPES
+                for name in names
+            },
         )
         for name in ('quick', 'balanced', 'thorough'):
             profile = registry['trajectory/' + name]
@@ -181,6 +187,42 @@ raise SystemExit(main(sys.argv[1:]))
         self.assertEqual(registry['trajectory/balanced']['candidate_count'], 5)
         self.assertEqual(registry['mesh/balanced']['candidate_count'], 7)
 
+    def test_every_selector_profile_is_described_by_scope_and_name(self):
+        from trajectory_common import catalogue
+
+        for scope in ('observed-field', 'mesh-staged', 'primitives', 'splats'):
+            listed = self.discovery('--scope', scope)
+            self.assertEqual(
+                [p['id'] for p in listed['profiles']],
+                [scope + '/' + name for name in catalogue.PROFILES[scope]],
+            )
+            defaults = []
+            for name in catalogue.PROFILES[scope]:
+                detail = self.discovery('--describe', scope + '/' + name)['capability']
+                self.assertEqual(detail['kind'], 'profile')
+                self.assertEqual(
+                    [
+                        {k: v for k, v in m.items() if k != 'capability_id'}
+                        for m in detail['members']
+                    ],
+                    catalogue.profile(scope, name),
+                )
+                self.assertEqual(detail['candidate_count'], len(catalogue.PROFILES[scope][name]))
+                card = c.describe_capability(detail['members'][0]['capability_id'])
+                self.assertEqual(card['scope'], scope)
+                self.assertEqual(detail['selector'], card['entrypoint'])
+                for documentation in detail['docs']:
+                    path, _, anchor = documentation.partition('#')
+                    self.assertTrue((ROOT / path).is_file(), documentation)
+                    if anchor:
+                        self.assertIn('id="' + anchor + '"', (ROOT / path).read_text())
+                if detail['selector_default']:
+                    defaults.append(name)
+            self.assertEqual(defaults, [catalogue.DEFAULT_PROFILES[scope]])
+        for scope in ('trajectory', 'mesh'):
+            defaults = [k for k, v in c.profiles(scope).items() if v['selector_default']]
+            self.assertEqual(defaults, [scope + '/' + catalogue.DEFAULT_PROFILES[scope]])
+
     def test_shared_temporal_experiment_is_discoverable_without_profile_promotion(self):
         detail = self.discovery('--describe', 'pilot/shared-temporal-knots')['capability']
         self.assertEqual(detail['scope'], 'pilot')
@@ -196,7 +238,10 @@ raise SystemExit(main(sys.argv[1:]))
         for profile in c.profiles().values():
             for member in profile['members']:
                 detail = c.describe_capability(member['capability_id'])
-                self.assertIn(detail['scope'], ('trajectory', 'mesh'))
+                self.assertIn(
+                    detail['scope'],
+                    ('trajectory', 'mesh', 'observed-field', 'mesh-staged', 'primitives', 'splats'),
+                )
                 self.assertNotEqual(detail['maturity'], 'reference-only')
         for card in c.list_capabilities(scope='reference') + c.list_capabilities(scope='pilot'):
             detail = c.describe_capability(card['id'])
@@ -229,10 +274,13 @@ raise SystemExit(main(sys.argv[1:]))
         self.assertTrue(
             all(x['scope'] == 'trajectory' or x['id'] == 'pilot/temporal-refinement' for x in found)
         )
+        from trajectory_common import catalogue
+
         result = self.discovery('--visibility', 'gaps')
         self.assertEqual(
             {p['id'] for p in result['profiles']},
-            {'trajectory/quick', 'trajectory/balanced', 'trajectory/thorough'},
+            {'trajectory/quick', 'trajectory/balanced', 'trajectory/thorough'}
+            | {'observed-field/' + name for name in catalogue.PROFILES['observed-field']},
         )
         self.assertEqual(self.discovery('--maturity', 'reference-only')['profiles'], [])
         self.discovery('--describe', 'reference/pfpl', '--dtype', 'float64', expected=2)

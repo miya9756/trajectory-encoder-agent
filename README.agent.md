@@ -5,7 +5,7 @@ This is the complete reference for driving the tool: every command, scope, profi
 <a id="procedure"></a>
 ## Procedure
 
-1. **Name the input.** Find its scope in the [scope table](#usage): a streamed point field, an observed field (identities, births, retirement or gaps), a mesh, a long mesh sequence, or a 4EVER scene.
+1. **Name the input.** Find its scope in the [scope table](#usage): a streamed point field, an observed field (identities, births, retirement or gaps), a mesh, a long mesh sequence, a 4EVER scene, or a dynamic 3D Gaussian scene.
 2. **Discover before importing.** `trajectory capabilities --scope SCOPE` and `trajectory capabilities --describe SCOPE/PROFILE` list the candidates and profiles without loading any codec. Use them, not the code, to learn what can run.
 3. **Settle the contract with the caller.** `--epsilon` is the largest Euclidean error of any observed position, in the units of the data. Losing tracks or samples, reordering primitives (`--allow-reorder`) and author encoders (`--decoder NAME=PATH`) are the caller's decisions. Never assume them.
 4. **State the limits.** Pass `--memory-mib`, `--work-mib`, `--cpu-seconds` and `--wall-seconds`. A candidate that hits a limit fails; it is never rescued by a larger budget.
@@ -77,7 +77,7 @@ trajectory decode example.trc -o restored.npy
 | `trajectory frame FILE` | read one frame of a mesh sequence |
 | `trajectory player` | local viewer (serve, export) |
 
-`compress` works on five kinds of input, called scopes. `--scope` sets one explicitly; otherwise the inputs decide.
+`compress` works on six kinds of input, called scopes. `--scope` sets one explicitly; otherwise the inputs decide.
 
 | Scope | Input | Chosen when | Default candidates |
 | --- | --- | --- | --- |
@@ -86,13 +86,17 @@ trajectory decode example.trc -o restored.npy
 | `mesh` | a fully visible fixed-topology mesh | `--triangles` is given | `sparse`: two staged pipelines, no installed program |
 | `mesh-sequence` | a long mesh sequence in indexed temporal blocks | `--block-frames` or `--codec` is given | one named codec per run |
 | `primitives` | a 4EVER `.4ever` scene of dynamic 4D ellipsoids | the input is a `.4ever` file | `fast`: one order, the bytes of the 4EVER compressor |
+| `splats` | a dynamic 3D Gaussian scene: per-frame fields and a `.ply` point cloud | `--ply` is given | `balanced`: blocks of 30 and 60 frames |
 
 To see what can run on your data before loading anything numerical:
 
 ```bash
 trajectory capabilities --scope observed-field
+trajectory capabilities --describe observed-field/sparse
 trajectory capabilities --describe mesh-staged/portfolio
 ```
+
+A profile is named `SCOPE/NAME`, and `selector_default` marks the one a selector runs when none is named. The catalogue has three scopes that are not values of `--scope`: `mesh-staged` holds the staged pipelines that a `mesh` run measures (its profiles are the values of `--pipelines`), and `reference` and `pilot` describe author encoders and experimental helpers, which have no selector of their own.
 
 Each workflow keeps its own options; `trajectory compress --scope mesh --help` shows them. Every run takes explicit limits (`--memory-mib`, `--work-mib`, `--cpu-seconds`, `--wall-seconds`), and a limit is never raised to rescue a candidate.
 
@@ -397,7 +401,7 @@ make -C paper
 
 That runs `paper/make_assets.py`, builds the main text and the supplement, and joins them into `paper/trajectory-encoder-agent.pdf`. The recorded runs behind every earlier result are under `docs/`, indexed by [docs/evidence.md](docs/evidence.md).
 
-Tests, each module in its own bounded process:
+Tests, each module in its own process under the limits given:
 
 ```bash
 python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240

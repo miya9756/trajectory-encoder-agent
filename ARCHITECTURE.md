@@ -63,7 +63,7 @@ Native packet methods have one more table, `NATIVE_METHODS` in
 [api.py](trajectory_codec/api.py): method name → backend module and which shared
 budgets its `encode`/`decode` receive.
 
-## The loop: one search, three scopes
+## The loop: one search for every scope
 
 [candidate_search.py](trajectory_agent/candidate_search.py) `search` is the only
 selection loop. It measures an ordered finite candidate list and keeps the
@@ -94,7 +94,7 @@ written:
 
 The mesh and observed-field selectors charge the retained incumbent to the
 workspace and freshly decode and audit the winner once more before returning it.
-The three plans are different saved formats and are not interchangeable.
+The plans of different scopes are different saved formats and are not interchangeable.
 
 Complete archives decode through [archive.py](trajectory_agent/archive.py)
 `decode_archive`. Four paths have their own readers because their files are not

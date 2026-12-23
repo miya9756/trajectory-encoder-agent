@@ -13,9 +13,7 @@ import copy
 import hashlib
 import json
 import math
-import os
 from pathlib import Path
-import signal
 import sys
 import time
 from trajectory_common import platform_limits

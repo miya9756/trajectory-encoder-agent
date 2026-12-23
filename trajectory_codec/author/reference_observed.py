@@ -407,12 +407,7 @@ def _unpack(blob, max_work_bytes):
     identity = observed_identity.unpack(
         arrays['identity'].tobytes(), n, t, max_bytes=MAX_IDENTITY_BYTES, max_routes=MAX_ROUTES
     )
-    clock, valid, ids, labels = (
-        identity['times'],
-        identity['valid'],
-        identity['track_ids'],
-        identity.get('organ_labels'),
-    )
+    clock, valid, ids = identity['times'], identity['valid'], identity['track_ids']
     if not np.all(np.isfinite(clock)) or not np.all(clock[1:] > clock[:-1]):
         raise ValueError('Malformed exact observed timestamps')
     _ids(ids, n, 'track IDs', unique=True)

@@ -21,7 +21,7 @@ from .contracts import (
 )
 from .archive_registry import REFERENCE_MODULES
 
-CATALOGUE_VERSION = 19
+CATALOGUE_VERSION = 20
 SCOPES = (
     'trajectory',
     'mesh',
@@ -801,6 +801,7 @@ for name in ('quick', 'balanced', 'thorough'):
         kind='profile',
         scope='trajectory',
         legacy_alias=name,
+        selector_default=name == catalogue.DEFAULT_PROFILES['trajectory'],
         contract_id=POINTS_CONTRACT,
         selector='trajectory_agent.selection:select_encoder',
         members=members,
@@ -821,12 +822,16 @@ for name in ('quick', 'balanced', 'thorough'):
         kind='profile',
         scope='mesh',
         legacy_alias=name,
+        selector_default=name == catalogue.DEFAULT_PROFILES['mesh'],
         contract_id=MESH_CONTRACT,
         selector='trajectory_agent.mesh:select_mesh_encoder',
         members=members,
         candidate_count=len(members),
         ordering='Recorded policy order; stable ties',
-        note='Existing complete-mesh profile alias, separate from generic trajectory profiles',
+        note=(
+            'Native mesh codecs, separate from generic trajectory profiles; trajectory compress '
+            '--triangles measures mesh-staged/sparse unless --profile names one of these'
+        ),
         docs=['README.agent.md#usage'],
     )
 
@@ -1679,6 +1684,32 @@ for _member in _CARDS['observed-field/portfolio']['candidate_descriptions']:
     _member['capability_id'] = _component
     if 'observed-field/portfolio' not in _CARDS[_component]['selectable_in']:
         _CARDS[_component]['selectable_in'].append('observed-field/portfolio')
+
+# The profiles of the selectors that measure catalogue rows on a complete input are
+# discoverable as SCOPE/NAME like the point and mesh profiles above. Their members
+# are rows of the selector's card, not separate encoder cards.
+for _scope, _card_id in (
+    ('observed-field', 'observed-field/portfolio'),
+    ('mesh-staged', 'mesh-staged/portfolio'),
+    ('primitives', 'primitives/stream-4evs'),
+    ('splats', 'splats/sequence-tgs'),
+):
+    _card = _CARDS[_card_id]
+    for _name in catalogue.PROFILES[_scope]:
+        _members = [dict(row, capability_id=_card_id) for row in catalogue.profile(_scope, _name)]
+        _PROFILE_MAP[_scope + '/' + _name] = dict(
+            id=_scope + '/' + _name,
+            kind='profile',
+            scope=_scope,
+            selector_default=_name == catalogue.DEFAULT_PROFILES[_scope],
+            contract_id=_card['contract_id'],
+            selector=_card['entrypoint'],
+            members=_members,
+            candidate_count=len(_members),
+            ordering='Recorded row order; byte ties keep the earlier row',
+            note='Rows of ' + _card_id + ', whose options, limits and dependencies apply',
+            docs=list(_card['docs']),
+        )
 
 PROFILE_IDS = tuple(_PROFILE_MAP)
 CAPABILITY_IDS = tuple(_CARDS)

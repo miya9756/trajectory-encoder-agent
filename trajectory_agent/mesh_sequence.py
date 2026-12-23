@@ -16,7 +16,6 @@ import json
 import math
 import os
 from pathlib import Path
-import signal
 import stat
 import tempfile
 import time
