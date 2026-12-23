@@ -1,5 +1,6 @@
 # Trajectory Encoder Agent
 
+[![Tests](https://github.com/miya9756/trajectory-encoder-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/miya9756/trajectory-encoder-agent/actions/workflows/tests.yml)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Paper (PDF)](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](paper/trajectory-encoder-agent.pdf)
@@ -50,7 +51,7 @@ Meshes, fields with births, long sequences, 4EVER scenes and dynamic Gaussian sc
 - Every original position comes back within your bound. This is checked, not estimated.
 - The size counts everything the decoder needs.
 - A candidate that crashes, times out or stops halfway can never win.
-- The default needs no other program, no GPU and no network, and gives the same file on every machine.
+- The default needs no other program, no GPU and no network. Every machine decodes a file to the same numbers; the encoder fits its models in floating point, so machines with different linear-algebra libraries (MKL, OpenBLAS) can write slightly different files, each checked against your bound.
 
 ## Results
 

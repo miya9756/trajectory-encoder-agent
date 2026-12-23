@@ -32,6 +32,9 @@ _DTYPES = {"<i4": np.dtype("<i4"), "<i8": np.dtype("<i8")}
 _BLOCK = 4096
 _BITPLANE_NAMES = ("zigzag-bitplanes", "delta-zigzag-bitplanes")
 _BITPLANE_BLOCK_VALUES = 4096
+# A Python float: an integer read from a header compares with it exactly, where
+# NumPy 2 refuses to convert an integer beyond float64 for the comparison.
+_FLOAT64_MAX = float(np.finfo(np.float64).max)
 
 
 def _integer(value):
@@ -64,7 +67,7 @@ def _base(details, valid):
             not isinstance(q, (int, float))
             or isinstance(q, bool)
             or q <= 0
-            or q > np.finfo(np.float64).max
+            or q > _FLOAT64_MAX
             or not math.isfinite(q)
         ):
             raise ValueError("invalid temporal layout quantization step")
@@ -74,7 +77,7 @@ def _base(details, valid):
             or len(origin) != shape[2]
             or any(
                 not isinstance(v, (int, float, np.integer, np.floating))
-                or abs(v) > np.finfo(np.float64).max
+                or abs(v) > _FLOAT64_MAX
                 or not np.isfinite(v)
                 for v in origin
             )

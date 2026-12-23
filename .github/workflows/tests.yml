@@ -1,0 +1,75 @@
+# The checks of AGENTS.md on every push and pull request. Tests that need
+# FFmpeg, CUDA, zfpy or a pinned author binary skip themselves here.
+name: tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PYTHONUNBUFFERED: "1"
+
+jobs:
+  suite:
+    name: Python ${{ matrix.python }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        # The oldest supported Python and a current one.
+        python: ["3.10", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+          cache: pip
+      - name: Install with the 4EVER extra
+        run: python -m pip install -e '.[primitives]'
+      - name: Command line and discovery
+        run: |
+          python -m trajectory_agent --help
+          python -m trajectory_agent.mesh --help
+          python -m trajectory_agent capabilities --describe observed-field/sparse > /dev/null
+      - name: Tests, each module in its own bounded process
+        run: python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
+
+  format:
+    name: ruff format
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install ruff==0.7.4
+      # paper/data and docs hold hash-pinned scripts that stay as recorded.
+      - run: ruff format --check trajectory_common trajectory_codec trajectory_agent benchmarks scripts tests
+
+  player:
+    name: Player
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Browser contracts
+        run: node --max-old-space-size=256 tests/player.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build the static page
+        run: python scripts/build_player.py --output public

@@ -72,5 +72,6 @@ python scripts/run_tests.py --memory-mib 2048 --cpu-seconds 240
 python scripts/run_tests.py --module test_trajectory_api.py
 ```
 
+- GitHub Actions ([tests.yml](.github/workflows/tests.yml)) runs the same suite on Python 3.10 and 3.12, the format check and the player's browser contracts on every push and pull request. Tests that need FFmpeg, CUDA, zfpy or an author binary skip there, so run those locally when a change touches them.
 - Inspect normalized trial results and the search ledger: an outer profile count is not the number of numerical subtrials.
 - Use the [reproduction commands](README.agent.md#reproducing-the-study) for recorded experiments.
