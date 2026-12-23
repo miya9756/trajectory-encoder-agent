@@ -152,6 +152,84 @@ class ScaleField(unittest.TestCase):
             )
 
 
+class DcField(unittest.TestCase):
+    """A scene whose base colour changes: the SH DC is a field, the rest is held still."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.position, cls.rotvec, _, _, cls.ply = example.scene(900, 16)
+        sh = example.sh_field(cls.ply, 16)
+        cls.dc = np.ascontiguousarray(sh[:, :, 0, :])
+        # Held still: the time mean, shifted so that it differs clearly from the cloud's.
+        cls.rest = (sh[:, :, 1:, :].mean(axis=1).transpose(0, 2, 1) + 0.3).astype(np.float32)
+        cls.epsilon = dict(EPSILON, dc=0.02)
+        cls.blob, cls.plan = select_splat_encoder(
+            cls.position,
+            cls.rotvec,
+            cls.ply,
+            dict(cls.epsilon),
+            dc=cls.dc,
+            rest=cls.rest,
+            allow_reorder=True,
+            candidates=['blocks15'],
+            palette_entries=64,
+            kmeans_iters=2,
+        )
+
+    def test_the_dc_is_a_block_field_within_its_bound_and_static_rows_keep_theirs(self):
+        index, start = archive.read(self.blob)
+        self.assertEqual(container.fields(index), ('position', 'rotvec', 'dc'))
+        self.assertEqual(index['static_rule'], container.static_rule(('position', 'rotvec', 'dc')))
+        self.assertIn('its SH DC within epsilon.dc / 2', index['static_rule'])
+        # Rows 0, 3, 6, ... stand still, and the odd ones among them change colour: a row
+        # whose colour changes is not static, so only rows 0, 6, 12, ... are.
+        self.assertEqual(index['static_rows'], 150)
+        decoded = archive.decode_archive(self.blob)
+        error = np.linalg.norm(decoded.dc.astype(np.float64) - self.dc, axis=-1)
+        self.assertLessEqual(float(error.max()), 0.02)
+        self.assertIsNone(decoded.attributes['dc'])
+        rms = lambda a, b: float(np.sqrt(np.mean((a.astype(np.float64) - b) ** 2)))  # noqa: E731
+        self.assertLess(rms(decoded.attributes['rest'], self.rest), 0.05)
+        self.assertGreater(rms(decoded.attributes['rest'], self.ply['rest']), 0.2)
+        measured = audit(
+            self.blob, self.position, self.rotvec, self.ply, dc=self.dc, rest=self.rest
+        )
+        self.assertTrue(measured['audit_passed'])
+        self.assertEqual(measured['dc']['samples'], 900 * 16)
+        self.assertGreater(storage(index, start)['dc'], 0)
+        self.assertIn('dc', self.plan['contract'])
+
+    def test_the_dc_and_the_held_rest_go_together_and_need_their_bound(self):
+        with self.assertRaises(ValueError):
+            audit(self.blob, self.position, self.rotvec, self.ply)
+        for options, epsilon in (
+            (dict(dc=self.dc), self.epsilon),
+            (dict(rest=self.rest), dict(EPSILON)),
+            (dict(dc=self.dc, rest=self.rest), dict(EPSILON)),
+            (dict(dc=self.dc, rest=self.rest[:, :, :1]), self.epsilon),
+        ):
+            with self.assertRaises(ValueError):
+                select_splat_encoder(
+                    self.position,
+                    self.rotvec,
+                    self.ply,
+                    dict(epsilon),
+                    allow_reorder=True,
+                    **options,
+                )
+
+    def test_a_file_without_a_dc_field_keeps_its_rule_and_its_coded_dc(self):
+        self.assertEqual(
+            container.static_rule(('position', 'rotvec')),
+            'a row is static when every frame keeps its position within epsilon.position / 2 '
+            'and its rotation vector within epsilon.rotvec / 2 of frame 0, and the frame-0 '
+            'state coded at half the bound stays within the whole bound at every frame',
+        )
+        position, rotvec, _, _, ply = example.scene(300, 8)
+        blob, _ = encode(position, rotvec, ply)
+        self.assertIsNotNone(archive.decode_archive(blob).attributes['dc'])
+
+
 class Container(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

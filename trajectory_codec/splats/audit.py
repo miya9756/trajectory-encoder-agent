@@ -3,8 +3,10 @@
 Every original row and frame is checked: the Euclidean distance between the
 decoded and source position must be at most ``epsilon.position`` and between the
 rotation vectors at most ``epsilon.rotvec``, which also bounds the angle between
-the two rotations. The angle itself is reported. Appearance is reported per
-attribute against the source point cloud when one is given. The row order must
+the two rotations, and so on for the scale and SH DC fields a file has. The angle
+itself is reported. Appearance is reported per attribute against the source point
+cloud when one is given; the SH rest coefficients of a file with a dc field against
+the values the encoder held still. The row order must
 be a permutation and the storage is counted part by part.
 
 No numerical package is imported at module level.
@@ -84,16 +86,19 @@ def storage(index, start):
         position=sum(names[b['position']] for b in index['blocks']),
         rotvec=sum(names[b['rotvec']] for b in index['blocks']),
     )
-    if 'scale' in index['epsilon']:
-        out['scale'] = sum(names[b['scale']] for b in index['blocks'])
+    for name in ('scale', 'dc'):
+        if name in index['epsilon']:
+            out[name] = sum(names[b[name]] for b in index['blocks'])
     out['total'] = sum(out.values())
     return out
 
 
-def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
+def audit(blob, position, rotvec, ply=None, *, scale=None, dc=None, rest=None, deadline=None):
     """Decode ``blob`` afresh and compare it with the dense source fields (original order).
 
-    ``scale`` is the source of the scale field, required exactly when the file has one.
+    ``scale`` and ``dc`` are the sources of those fields, each required exactly when the
+    file has it. ``rest`` (rows, 3, k) is what the encoder held still in place of the
+    cloud's SH rest coefficients.
     """
     import time
 
@@ -107,6 +112,8 @@ def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
     sources = dict(position=position, rotvec=rotvec)
     if scale is not None:
         sources['scale'] = scale
+    if dc is not None:
+        sources['dc'] = dc
     if tuple(sources) != archive.field_names(index) or any(
         source.shape != (n, frames, 3) for source in sources.values()
     ):
@@ -153,7 +160,7 @@ def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
     report = dict(
         position=errors['position'].report(),
         rotvec=errors['rotvec'].report(angles=True),
-        **({'scale': errors['scale'].report()} if 'scale' in errors else {}),
+        **{name: errors[name].report() for name in ('scale', 'dc') if name in errors},
         rows=n,
         static_rows=s,
         moving_rows=n - s,
@@ -171,8 +178,9 @@ def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
             report['appearance']['log_scale_max_error'] = float(
                 np.abs(a['log_scale'][back] - ply['scale']).max()
             )
+        if a['dc'] is not None:
+            report['appearance']['dc_max_error'] = float(np.abs(a['dc'][back] - ply['dc']).max())
         report['appearance'].update(
-            dc_max_error=float(np.abs(a['dc'][back] - ply['dc']).max()),
             opacity_max_error=float(
                 np.abs(
                     a['opacity'][back] - 1 / (1 + np.exp(-ply['opacity'].astype(np.float64)))
@@ -180,7 +188,7 @@ def audit(blob, position, rotvec, ply=None, *, scale=None, deadline=None):
             ),
         )
         if a['sh_degree']:
-            e = a['rest'][back].astype(np.float64) - ply['rest']
+            e = a['rest'][back].astype(np.float64) - (ply['rest'] if rest is None else rest)
             report['appearance'].update(
                 sh_rest_rms_error=float(np.sqrt(np.mean(e * e))),
                 sh_rest_max_error=float(np.abs(e).max()),

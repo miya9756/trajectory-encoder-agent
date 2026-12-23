@@ -9,10 +9,14 @@ one part with an HTTP range request and check it on its own.
 The parts are TEA packets (``trajectory_codec.container``): the reference
 attributes, the static rows, the stored-to-original row order and, for every
 time block and moving field, a packet of the TEA tile archives that code it.
-The fields are ``position`` and ``rotvec`` and, when ``epsilon`` names it,
+The fields are ``position`` and ``rotvec`` and, when ``epsilon`` names them,
 ``scale``: the linear scale a renderer squares, signed, for a scene whose
-Gaussians change size. A file with a scale field stores no scale in its
-attributes; its static rows keep their frame-0 scale.
+Gaussians change size, and ``dc``: the SH DC coefficients (r, g, b), for a
+scene whose base colour changes. A file with a scale field stores no scale in
+its attributes, a file with a dc field no SH DC; its static rows keep their
+frame-0 values. A file with a dc field holds its SH rest coefficients (degree
+1 to 3) still: the attributes store one value per row, which the encoder takes
+from the caller, as the time mean of the rest coefficients.
 A viewer fetches the reference first and then the blocks in time order; it
 never needs the row order, which only restores the original identities.
 
@@ -36,7 +40,7 @@ MAX_ROWS = 1 << 24
 MAX_FRAMES = 1 << 16
 MAX_BLOCKS = 4096
 FIELDS = ('position', 'rotvec')
-OPTIONAL_FIELDS = ('scale',)
+OPTIONAL_FIELDS = ('scale', 'dc')
 INDEX_KEYS = (
     'format',
     'version',
@@ -55,25 +59,34 @@ INDEX_KEYS = (
     'blocks',
     'parts',
 )
-STATIC_RULE = (
-    'a row is static when every frame keeps its position within epsilon.position / 2 and its '
-    'rotation vector within epsilon.rotvec / 2 of frame 0, and the frame-0 state coded at '
-    'half the bound stays within the whole bound at every frame'
-)
-STATIC_RULE_SCALE = (
-    'a row is static when every frame keeps its position within epsilon.position / 2, its '
-    'rotation vector within epsilon.rotvec / 2 and its scale within epsilon.scale / 2 of frame 0, '
-    'and the frame-0 state coded at half the bound stays within the whole bound at every frame'
+_RULE_CLAUSES = dict(
+    position='its position within epsilon.position / 2',
+    rotvec='its rotation vector within epsilon.rotvec / 2',
+    scale='its scale within epsilon.scale / 2',
+    dc='its SH DC within epsilon.dc / 2',
 )
 
 
 def fields(index):
-    """The block fields of a file: position and rotvec, then scale when it has one."""
+    """The block fields of a file: position and rotvec, then scale and dc when it has them."""
     return FIELDS + tuple(name for name in OPTIONAL_FIELDS if name in index['epsilon'])
 
 
 def static_rule(names):
-    return STATIC_RULE_SCALE if 'scale' in names else STATIC_RULE
+    """The static rule a file of these fields states, word for word."""
+    clauses = [_RULE_CLAUSES[name] for name in FIELDS + OPTIONAL_FIELDS if name in names]
+    return (
+        'a row is static when every frame keeps '
+        + ', '.join(clauses[:-1])
+        + ' and '
+        + clauses[-1]
+        + ' of frame 0, and the frame-0 state coded at half the bound stays within the whole '
+        'bound at every frame'
+    )
+
+
+STATIC_RULE = static_rule(FIELDS)
+STATIC_RULE_SCALE = static_rule(FIELDS + ('scale',))
 
 
 def _canonical(value):

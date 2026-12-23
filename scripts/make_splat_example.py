@@ -2,7 +2,8 @@
 """Create a small deterministic dynamic 3D Gaussian scene, with no external data.
 
 Writes ``fields/`` (``position.npy``, ``rotation.npy`` as unit quaternions
-w, x, y, z, ``times.npy`` and, with ``--scale``, ``scale.npy``) and
+w, x, y, z, ``times.npy`` and, with ``--scale``, ``scale.npy``, with ``--sh``,
+``sh.npy``: SH over time whose DC changes for some Gaussians) and
 ``point_cloud.ply`` in the layout the reference 3DGS code writes. A third of the Gaussians stand still, the rest
 swing and turn, so a ``.tgs`` file has static rows and moving blocks. It is
 made for tests and the quick start; it is not a trained scene.
@@ -73,6 +74,24 @@ def scale_field(ply, frames, *, seed=4):
     return (base[:, None, :] + swing).astype(np.float32)
 
 
+def sh_field(ply, frames, *, seed=5):
+    """SH over time (rows, frames, 1 + k, 3), DC first: the canonical coefficients plus a
+    flicker. The DC of every odd row swings, still or not; the rest coefficients of every row
+    wobble a little around the canonical ones, as a deformation field adds them."""
+    import numpy as np
+
+    rng = np.random.default_rng(seed)
+    rows = len(ply['xyz'])
+    t = np.linspace(0.0, 1.0, frames)
+    canonical = np.concatenate([ply['dc'][:, None, :], ply['rest'].transpose(0, 2, 1)], axis=1)
+    sh = np.repeat(canonical[:, None].astype(np.float64), frames, axis=1)
+    swing = rng.uniform(0.05, 0.3, size=(rows, 1, 3)) * np.sin(2 * np.pi * t)[None, :, None]
+    swing[np.arange(rows) % 2 == 0] = 0.0
+    sh[:, :, 0, :] += swing
+    sh[:, :, 1:, :] += rng.normal(scale=0.01, size=sh[:, :, 1:, :].shape)
+    return sh.astype(np.float32)
+
+
 def write_ply(path, ply):
     import numpy as np
 
@@ -91,7 +110,7 @@ def write_ply(path, ply):
         handle.write(data.tobytes())
 
 
-def write(directory, *, scale=False, **options):
+def write(directory, *, scale=False, sh=False, **options):
     """Write ``fields/`` and ``point_cloud.ply`` under a new ``directory``."""
     import numpy as np
 
@@ -103,6 +122,8 @@ def write(directory, *, scale=False, **options):
     np.save(directory / 'fields' / 'times.npy', times)
     if scale:
         np.save(directory / 'fields' / 'scale.npy', scale_field(ply, position.shape[1]))
+    if sh:
+        np.save(directory / 'fields' / 'sh.npy', sh_field(ply, position.shape[1]))
     write_ply(directory / 'point_cloud.ply', ply)
     return directory
 
@@ -113,10 +134,11 @@ def main():
     p.add_argument('--rows', type=int, default=1500)
     p.add_argument('--frames', type=int, default=24)
     p.add_argument('--scale', action='store_true', help='Gaussians that also change size')
+    p.add_argument('--sh', action='store_true', help='Gaussians whose colour changes')
     a = p.parse_args()
     if a.output_dir.exists():
         raise SystemExit('%s exists; give a new directory' % a.output_dir)
-    write(a.output_dir, rows=a.rows, frames=a.frames, scale=a.scale)
+    write(a.output_dir, rows=a.rows, frames=a.frames, scale=a.scale, sh=a.sh)
     print(a.output_dir)
 
 

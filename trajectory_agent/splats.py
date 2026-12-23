@@ -14,7 +14,9 @@ the one search loop keeps the smallest that passes.
 
 The bound is Euclidean per field: ``epsilon['position']`` on every centre and
 ``epsilon['rotvec']`` on every rotation vector (which bounds the rotation
-angle). Appearance is not bounded but reported per attribute. The row order
+angle), and likewise for the optional scale and SH DC fields. Appearance is not
+bounded but reported per attribute. A scene whose SH changes over time moves
+only its SH DC (a field); the caller gives the rest coefficients to hold still. The row order
 is not kept in the file's layout, so the caller must allow reordering; the
 original order is stored and audited.
 
@@ -185,7 +187,7 @@ def _field(X, name, start, stop, epsilon, *, work, wall, progress):
     )
 
 
-def _prepare(sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report):
+def _prepare(sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report, rest=None):
     import numpy as np
 
     from trajectory_codec.splats import reference, rows
@@ -214,6 +216,8 @@ def _prepare(sources, ply, epsilon, palette_entries, kmeans_iters, deadline, rep
         iterations=kmeans_iters,
         deadline=deadline,
         scale_field='scale' in sources,
+        dc_field='dc' in sources,
+        rest=rest,
     )
     low = np.percentile(first, 0.5, axis=0)
     high = np.percentile(first, 99.5, axis=0)
@@ -244,6 +248,8 @@ def select_splat_encoder(
     fps=30.0,
     camera=None,
     scale=None,
+    dc=None,
+    rest=None,
     allow_reorder=False,
     palette_entries=None,
     kmeans_iters=DEFAULT_KMEANS_ITERS,
@@ -259,8 +265,11 @@ def select_splat_encoder(
     maps are read in row chunks), rows in the point cloud's order; ``ply`` is
     ``trajectory_codec.splats.ply.read`` of that cloud. ``scale``, for a scene
     whose Gaussians change size, is the linear scale a renderer squares (signed),
-    of the same shape, with its own bound ``epsilon['scale']``. Byte ties keep the
-    earlier candidate; a failed candidate is recorded and never wins.
+    of the same shape, with its own bound ``epsilon['scale']``. ``dc``, for a scene
+    whose base colour changes, is the SH DC (r, g, b) over time, of the same shape,
+    with ``epsilon['dc']``; it needs ``rest`` (rows, 3, k), the SH rest coefficients
+    the file holds still in place of the cloud's (as a rule their time mean). Byte ties
+    keep the earlier candidate; a failed candidate is recorded and never wins.
     """
     import numpy as np
 
@@ -283,9 +292,17 @@ def select_splat_encoder(
         raise ValueError('position and rotvec must be float32 (rows, frames, 3) of one shape')
     if scale is not None and (scale.shape != position.shape or scale.dtype != np.float32):
         raise ValueError('scale must be float32 of the shape of position')
+    if dc is not None and (dc.shape != position.shape or dc.dtype != np.float32):
+        raise ValueError('dc must be float32 of the shape of position')
+    if (dc is None) != (rest is None):
+        raise ValueError('A dc field needs the rest coefficients held still, and only it does')
+    if rest is not None and (rest.shape != ply['rest'].shape or not np.isfinite(rest).all()):
+        raise ValueError('rest must be finite and of the shape of the cloud\'s rest coefficients')
     sources = dict(position=position, rotvec=rotvec)
     if scale is not None:
         sources['scale'] = scale
+    if dc is not None:
+        sources['dc'] = dc
     n, frames, _ = position.shape
     if len(ply['xyz']) != n:
         raise ValueError('The point cloud has %d rows, the fields %d' % (len(ply['xyz']), n))
@@ -335,6 +352,15 @@ def select_splat_encoder(
                 if scale is not None
                 else {}
             ),
+            **(
+                {
+                    'dc': 'Euclidean distance at most epsilon.dc on every row and frame',
+                    'sh_rest': 'held still: the given rest coefficients in a palette, '
+                    'error reported against them',
+                }
+                if dc is not None
+                else {}
+            ),
         ),
         epsilon=dict(epsilon),
         options=dict(palette_entries=palette_entries, kmeans_iters=kmeans_iters, fps=fps),
@@ -356,7 +382,7 @@ def select_splat_encoder(
     plan['source']['sh_degree'] = sh_degree(ply['rest'])
     try:
         order, s, reference_parts, shared, bounds = _prepare(
-            sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report
+            sources, ply, epsilon, palette_entries, kmeans_iters, deadline, report, rest=rest
         )
         plan['shared'] = shared
         report(dict(stage='shared', **{k: v for k, v in shared.items() if k != 'appearance'}))
@@ -425,7 +451,9 @@ def select_splat_encoder(
             parts.append(('order', reference_parts['order']))
             blob = container.pack(dict(index_base, reference=ref, blocks=blocks), parts)
             encoded = time.perf_counter()
-            measured = audit.audit(blob, position, rotvec, ply, scale=scale, deadline=deadline)
+            measured = audit.audit(
+                blob, position, rotvec, ply, scale=scale, dc=dc, rest=rest, deadline=deadline
+            )
             if not measured['audit_passed']:
                 raise ValueError('The decoded file exceeds a bound: %s' % json.dumps(measured))
             row.update(

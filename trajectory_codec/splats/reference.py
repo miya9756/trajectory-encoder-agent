@@ -14,10 +14,12 @@ None of these attributes moves in a scene of this scope; each is reported
 against its source per attribute.
 
 In a file whose Gaussians change size, the scale is a block field instead, and
-the appearance packet holds no log-scales.
+the appearance packet holds no log-scales. In a file whose base colour changes,
+the SH DC is a block field instead, the appearance packet holds no DC, and its
+palette codes the rest coefficients the caller holds still (their time mean).
 
-Static rows: the frame-0 position and rotation vector (and scale, when the file
-has a scale field) of every static row on a grid of step ``2 h / sqrt(3) * 0.999`` from a stored origin, ``h`` half the
+Static rows: the frame-0 position and rotation vector (and scale and SH DC, when
+the file has those fields) of every static row on a grid of step ``2 h / sqrt(3) * 0.999`` from a stored origin, ``h`` half the
 field's bound, so a decoded value ``float32(origin + q * step)`` lies within
 ``h`` of frame 0. The integers are stored as differences along the stored
 order, in byte planes. The caller keeps a row static only if the decoded
@@ -42,9 +44,12 @@ STATIC_FIELDS = (
     ('position', ('px', 'py', 'pz')),
     ('rotvec', ('rx', 'ry', 'rz')),
     ('scale', ('sx', 'sy', 'sz')),
+    ('dc', ('cr', 'cg', 'cb')),
 )
 SCALE_CODES = 'log-scale codes into scale_book'
 SCALE_FIELD = 'none: the scale field and the static rows hold the linear scale'
+DC_CODES = 'SH DC codes into dc_book'
+DC_FIELD = 'none: the dc field and the static rows hold the SH DC'
 
 
 def grid_step(half_bound):
@@ -84,11 +89,23 @@ def _sigmoid(x):
 
 
 def encode_attributes(
-    ply, order, *, palette_entries, iterations, seed=0, deadline=None, scale_field=False
+    ply,
+    order,
+    *,
+    palette_entries,
+    iterations,
+    seed=0,
+    deadline=None,
+    scale_field=False,
+    dc_field=False,
+    rest=None,
 ):
     """``(packet, report)`` of the appearance of the rows ``order`` of a read PLY.
 
-    With ``scale_field`` the log-scales are left out: the file codes the scale over time.
+    With ``scale_field`` the log-scales are left out: the file codes the scale over time;
+    with ``dc_field`` the SH DC is left out likewise. ``rest`` (rows, 3, k), in the cloud's
+    row order, replaces the cloud's SH rest coefficients: the values a file with a dc field
+    holds still.
     """
     import numpy as np
 
@@ -97,11 +114,17 @@ def encode_attributes(
     from trajectory_codec.splats.ply import sh_degree
 
     n = len(order)
-    dc_book, dc = codebook(ply['dc'][order])
+    if rest is None:
+        rest = ply['rest']
+    elif rest.shape != ply['rest'].shape:
+        raise ValueError('The rest coefficients held still differ in shape from the cloud\'s')
     alpha = _sigmoid(ply['opacity'][order])
     opacity = np.clip(np.rint(alpha * 255), 0, 255).astype(np.uint8)
-    arrays = dict(dc=np.ascontiguousarray(dc.T), dc_book=dc_book, opacity=opacity)
-    degree = sh_degree(ply['rest'])
+    arrays = dict(opacity=opacity)
+    if not dc_field:
+        dc_book, dc = codebook(ply['dc'][order])
+        arrays = dict(dc=np.ascontiguousarray(dc.T), dc_book=dc_book, **arrays)
+    degree = sh_degree(rest)
     report = dict(rows=n, sh_degree=degree)
     if not scale_field:
         scale_book, scale = codebook(ply['scale'][order])
@@ -109,22 +132,23 @@ def encode_attributes(
         report['log_scale_max_error'] = float(
             np.abs(scale_book[scale].astype(np.float64) - ply['scale'][order]).max()
         )
-    report.update(
-        dc_max_error=float(np.abs(dc_book[dc].astype(np.float64) - ply['dc'][order]).max()),
-        opacity_max_error=float(np.abs(opacity / 255.0 - alpha).max()),
-    )
+    if not dc_field:
+        report['dc_max_error'] = float(
+            np.abs(dc_book[dc].astype(np.float64) - ply['dc'][order]).max()
+        )
+    report['opacity_max_error'] = float(np.abs(opacity / 255.0 - alpha).max())
     meta = dict(
         schema=1,
         kind=ATTRIBUTES_KIND,
         rows=n,
         sh_degree=degree,
         scale=SCALE_FIELD if scale_field else SCALE_CODES,
-        dc='SH DC codes into dc_book',
+        dc=DC_FIELD if dc_field else DC_CODES,
         opacity='round(255 * sigmoid(logit))',
         palette_entries=0,
     )
     if degree:
-        rest = np.ascontiguousarray(ply['rest'][order].reshape(n, -1), np.float32)
+        rest = np.ascontiguousarray(rest[order].reshape(n, -1), np.float32)
         k = min(palette_entries, n)
         centres, labels = kmeans(rest, k, iterations, seed=seed, deadline=deadline)
         peak = np.abs(centres).max(axis=0).astype(np.float32)
@@ -164,15 +188,17 @@ def decode_attributes(packet, rows):
     if not isinstance(meta, dict) or meta.get('kind') != ATTRIBUTES_KIND or meta['rows'] != rows:
         raise ValueError('Not the .tgs appearance of %d rows' % rows)
     degree, k = meta['sh_degree'], meta['palette_entries']
-    if meta.get('scale') not in (SCALE_CODES, SCALE_FIELD):
+    if meta.get('scale') not in (SCALE_CODES, SCALE_FIELD) or meta.get('dc') not in (
+        DC_CODES,
+        DC_FIELD,
+    ):
         raise ValueError('Malformed .tgs appearance packet')
     coded = meta['scale'] == SCALE_CODES
+    coded_dc = meta['dc'] == DC_CODES
     coefficients = 3 * ((degree + 1) ** 2 - 1)
-    expected = {
-        'dc': ((3, rows), np.dtype('u1')),
-        'dc_book': ((BOOK,), np.dtype('<f4')),
-        'opacity': ((rows,), np.dtype('u1')),
-    }
+    expected = {'opacity': ((rows,), np.dtype('u1'))}
+    if coded_dc:
+        expected.update(dc=((3, rows), np.dtype('u1')), dc_book=((BOOK,), np.dtype('<f4')))
     if coded:
         expected.update(scale=((3, rows), np.dtype('u1')), scale_book=((BOOK,), np.dtype('<f4')))
     if degree:
@@ -186,7 +212,7 @@ def decode_attributes(packet, rows):
     a = container.unpack(packet, max_bytes=info['uncompressed_payload_bytes'])[0]
     out = dict(
         log_scale=a['scale_book'][a['scale'].T] if coded else None,
-        dc=a['dc_book'][a['dc'].T],
+        dc=a['dc_book'][a['dc'].T] if coded_dc else None,
         opacity=(a['opacity'].astype(np.float32) / np.float32(255)),
         sh_degree=degree,
     )
@@ -224,7 +250,7 @@ def static_grid(values, half_bound):
 def encode_static(state, grids):
     """The packet of the static rows' frame-0 state.
 
-    ``state`` maps each field (position, rotvec and optionally scale) to its
+    ``state`` maps each field (position, rotvec and optionally scale and dc) to its
     ``(rows, 3)`` frame-0 values; ``grids`` comes from ``static_grid``.
     """
     import numpy as np
@@ -256,7 +282,7 @@ def decode_static(packet, rows):
     from trajectory_codec import container
     from trajectory_codec.integer_planes import integers
 
-    info, descriptors = container.layout(packet, max_arrays=9, max_rank=2)[:2]
+    info, descriptors = container.layout(packet, max_arrays=12, max_rank=2)[:2]
     meta = info['metadata']
     if not isinstance(meta, dict) or meta.get('kind') != STATIC_KIND or meta['rows'] != rows:
         raise ValueError('Not the .tgs static part of %d rows' % rows)

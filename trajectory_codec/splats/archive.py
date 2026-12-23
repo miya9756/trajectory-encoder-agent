@@ -27,6 +27,7 @@ class SplatSequence:
     attributes: dict
     metadata: dict = field(default_factory=dict)
     scale: object = None
+    dc: object = None
 
 
 def read(blob):
@@ -144,4 +145,5 @@ def decode_archive(blob, *, max_work_bytes=1 << 30, threads=1, deadline=None):
         attributes,
         metadata,
         out.get('scale'),
+        out.get('dc'),
     )

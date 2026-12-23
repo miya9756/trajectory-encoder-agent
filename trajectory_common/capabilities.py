@@ -1641,7 +1641,7 @@ _CARDS['splats/sequence-tgs'] = dict(
         profile=dict(default=catalogue.DEFAULT_PROFILES['splats'], values=list(SPLAT_PROFILES)),
         allow_reorder='Required: rows are stored static first, then by Morton order of their first-frame position; the permutation back is stored and counted',
         epsilon=dict(
-            note='A mapping with a positive bound for position (source units) and for rotvec (radians)'
+            note='A mapping with a positive bound for position (source units) and for rotvec (radians), and for scale and dc when those fields are given'
         ),
         palette_entries=dict(
             default=None,
@@ -1659,6 +1659,7 @@ _CARDS['splats/sequence-tgs'] = dict(
         'A Gaussian whose position and rotation vector stay within half their bounds of the first frame is static: its first-frame state is stored once on a grid of half the bound',
         'Each block of frames holds one TEA tiled field per attribute for the moving rows only, restricted to raw and linear-integer-basis tiles with sparse corrections, so a browser decoder stays small',
         'The appearance is coded once: 256-entry codebooks for log-scales and base colour, 8-bit opacity and a k-means SH palette with a 16-bit label per Gaussian; their errors are reported, not bounded',
+        'Gaussians that change size give the linear scale over time as a third bounded field; Gaussians whose colour changes give the SH DC (r, g, b) over time as a bounded field, and their SH rest coefficients are held still (the caller gives them, as a rule their time mean), the departure reported',
         'The block length is the measured choice; longer blocks share each basis across more frames but delay the start of playback',
         'The TEA splat viewer (a separate repository) plays a .tgs file by HTTP range requests, one block at a time',
     ],

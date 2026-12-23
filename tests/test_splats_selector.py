@@ -235,6 +235,34 @@ class CommandLine(unittest.TestCase):
                 float(np.linalg.norm(scale.astype(np.float64) - source, axis=-1).max()), 0.0005
             )
 
+    def test_sh_over_time_moves_the_dc_holds_the_rest_and_decodes_to_dc_npy(self):
+        with tempfile.TemporaryDirectory() as name:
+            work = Path(name)
+            example.write(work / 'example', rows=400, frames=12, sh=True)
+            fields, ply = work / 'example' / 'fields', work / 'example' / 'point_cloud.ply'
+            common = ['--ply', ply, '--allow-reorder', '--epsilon-position', '0.002']
+            common += ['--epsilon-rotvec', '0.004', '--palette-size', '32', '--profile', 'fast']
+            missing = trajectory('compress', fields, '-o', work / 'no.tgs', *common)
+            self.assertEqual(missing.returncode, 1)
+            self.assertIn('--epsilon-dc', missing.stderr)
+            done = trajectory(
+                'compress', fields, '-o', work / 'scene.tgs', '--epsilon-dc', '0.02', *common
+            )
+            self.assertEqual(done.returncode, 0, done.stderr)
+            summary = json.loads(done.stdout)
+            self.assertTrue(summary['dc']['passed'])
+            sh = np.load(fields / 'sh.npy')
+            mean = sh[:, :, 1:, :].astype(np.float64).mean(axis=1)
+            away = np.abs(sh[:, :, 1:, :] - mean[:, None])
+            self.assertAlmostEqual(summary['sh_held']['rest_max_departure'], float(away.max()), 6)
+            decoded = trajectory('decode', work / 'scene.tgs', '-o', work / 'decoded')
+            self.assertEqual(decoded.returncode, 0, decoded.stderr)
+            dc = np.load(work / 'decoded' / 'dc.npy')
+            self.assertLessEqual(
+                float(np.linalg.norm(dc.astype(np.float64) - sh[:, :, 0, :], axis=-1).max()), 0.02
+            )
+            self.assertNotIn('dc', np.load(work / 'decoded' / 'appearance.npz').files)
+
 
 VIEWER = os.environ.get('TEA_SPLAT_VIEWER_DIR')
 CHECK = r"""
@@ -271,12 +299,15 @@ console.log(JSON.stringify({ words, differing }));
 class ViewerDecoder(unittest.TestCase):
     def test_the_viewer_forms_every_sample_bit_for_bit(self):
         position, rotvec, _, _, ply = example.scene(15000, 20)
+        sh = example.sh_field(ply, 20)
         blob, _ = select_splat_encoder(
             position,
             rotvec,
             ply,
-            dict(EPSILON, scale=0.0005),
+            dict(EPSILON, scale=0.0005, dc=0.02),
             scale=example.scale_field(ply, 20),
+            dc=np.ascontiguousarray(sh[:, :, 0, :]),
+            rest=sh[:, :, 1:, :].mean(axis=1).transpose(0, 2, 1).astype(np.float32),
             allow_reorder=True,
             profile='fast',
             **QUICK,
