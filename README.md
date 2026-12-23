@@ -1,8 +1,14 @@
 # Trajectory Encoder Agent
 
+[![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+[![Paper (PDF)](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](paper/trajectory-encoder-agent.pdf)
+[![Gallery on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20gallery-Space-yellow.svg)](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer)
+[![Archives on Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20archives-dataset-yellow.svg)](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives)
+
 **A compressor for moving points and meshes that keeps a promise on every point.** You give it positions over time and the largest error you accept. It tries a short list of encoders, decodes every result from its bytes, checks every original position against your bound, and keeps the smallest file that passes. Decoding needs only that file.
 
-It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound.
+It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound, and writes dynamic 3D Gaussian scenes as `.tgs` files that a browser plays block by block. The [gallery on Hugging Face](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) plays seven animations and 32 dynamic Gaussian scenes compressed by it.
 
 ![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 
@@ -37,7 +43,7 @@ trajectory player serve --archive-dir archives
 
 The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them); they are also [on Hugging Face](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives).
 
-Meshes, fields with births, long sequences and 4EVER scenes have their own commands; [README.agent.md](README.agent.md) lists them all.
+Meshes, fields with births, long sequences, 4EVER scenes and dynamic Gaussian scenes have their own commands; [README.agent.md](README.agent.md) lists them all.
 
 ## What you can rely on
 
@@ -67,6 +73,10 @@ The 17 scenes of the 4EVER release take 349.2 MB instead of 1,260.8 MB (3.61 tim
 - [ARCHITECTURE.md](ARCHITECTURE.md): where everything is in the code. [AGENTS.md](AGENTS.md): the rules for changing it.
 - [ROADMAP.md](ROADMAP.md): how the work went, what was tried and dropped, and what is next.
 - [Third-party data](LICENSES/DATA-NOTICE.md): what data the repository holds and whom to credit.
+
+## Contributors
+
+Mingyang Song designed the project, directs it and maintains it. Claude (Anthropic), working through Claude Code, contributed code, experiments and documents under that direction; the commits it helped write name it as co-author.
 
 ## Licence
 

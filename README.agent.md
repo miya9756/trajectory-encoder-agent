@@ -257,7 +257,7 @@ python scripts/build_player.py --output player-site --demo preview.tview --stand
 
 `preview.html` holds the page and the preview and opens by double-click. The `.tview` file alone also opens in the served page through *Open file*. A preview is a display copy in float32, not an archive.
 
-A static web host can serve the page that `build_player.py --output` writes, with previews beside it: `index.html?preview=previews/garment.tview` opens one from the same site, and the page calls it a hosted preview. Keep the previews in the page's folder or below it: some hosts refuse a query that contains `../`. The viewer Space of this project's Hugging Face dataset is built this way.
+A static web host can serve the page that `build_player.py --output` writes, with previews beside it: `index.html?preview=previews/garment.tview` opens one from the same site, and the page calls it a hosted preview. Keep the previews in the page's folder or below it: some hosts refuse a query that contains `../`. The [viewer Space](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) of this project's Hugging Face dataset is built this way; its gallery also plays dynamic Gaussian scenes in the TEA splat viewer.
 
 ## How it works
 
