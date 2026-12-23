@@ -1,0 +1,157 @@
+{
+ "export": "/media/disk1/experiments/siggraph25-tea/exports-sh/neu3d__sf_resfields/sear_steak",
+ "grouping": "rgb",
+ "colour_255": 2.0,
+ "epsilon": 0.001863464861341909,
+ "rows": 21897,
+ "start": 0,
+ "stop": 60,
+ "fields": [
+  {
+   "name": "sh00",
+   "bytes": 156825,
+   "seconds": 14.75,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh01",
+   "bytes": 154934,
+   "seconds": 13.33,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh02",
+   "bytes": 115573,
+   "seconds": 14.18,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh03",
+   "bytes": 131050,
+   "seconds": 13.15,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh04",
+   "bytes": 152372,
+   "seconds": 13.93,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh05",
+   "bytes": 140132,
+   "seconds": 14.23,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh06",
+   "bytes": 136211,
+   "seconds": 14.51,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh07",
+   "bytes": 139183,
+   "seconds": 14.45,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh08",
+   "bytes": 161078,
+   "seconds": 13.3,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh09",
+   "bytes": 179680,
+   "seconds": 13.82,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh10",
+   "bytes": 147704,
+   "seconds": 13.14,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh11",
+   "bytes": 144793,
+   "seconds": 12.74,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh12",
+   "bytes": 151852,
+   "seconds": 12.74,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh13",
+   "bytes": 155008,
+   "seconds": 13.51,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh14",
+   "bytes": 159567,
+   "seconds": 12.91,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh15",
+   "bytes": 188661,
+   "seconds": 12.22,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  }
+ ],
+ "bytes": 2414623,
+ "bits_per_row_frame": 14.702915163416602
+}

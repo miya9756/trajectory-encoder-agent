@@ -1,0 +1,94 @@
+{
+ "export": "/media/disk1/experiments/siggraph25-tea/exports-sh/neu3d__sf_resfields/sear_steak",
+ "grouping": "channel2",
+ "colour_255": 2.0,
+ "epsilon": 0.004209498311991177,
+ "rows": 21897,
+ "start": 0,
+ "stop": 60,
+ "fields": [
+  {
+   "name": "dc",
+   "bytes": 116078,
+   "seconds": 7.15,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r123",
+   "bytes": 97168,
+   "seconds": 7.39,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r456",
+   "bytes": 111469,
+   "seconds": 7.44,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g123",
+   "bytes": 95449,
+   "seconds": 7.72,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g456",
+   "bytes": 101708,
+   "seconds": 7.17,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b123",
+   "bytes": 95683,
+   "seconds": 6.93,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b456",
+   "bytes": 99084,
+   "seconds": 7.18,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh07",
+   "bytes": 91745,
+   "seconds": 7.05,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "sh08",
+   "bytes": 106668,
+   "seconds": 7.24,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  }
+ ],
+ "bytes": 915052,
+ "bits_per_row_frame": 5.571856114231782
+}

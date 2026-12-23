@@ -1,0 +1,114 @@
+{
+ "appearance": {
+  "dc_max_error": 0.8307595252990723,
+  "opacity_max_error": 0.001960785848202473,
+  "sh_rest_max_error": 0.5158806145191193,
+  "sh_rest_rms_error": 0.02001291773907437
+ },
+ "audit": "every row and frame decoded afresh and checked; see decision.json",
+ "candidates": {
+  "blocks60": 101527150
+ },
+ "cpu_seconds": 12207.093107,
+ "elapsed_seconds": 17444.711675493047,
+ "epsilon": {
+  "position": 0.00039738321887614053,
+  "rotvec": 0.002845349319231463,
+  "scale": 0.0001324610729587135
+ },
+ "frames": 1733,
+ "input": {
+  "ply": {
+   "bytes": 56563635,
+   "mtime_ns": 1734940909961101000,
+   "path": "/media/disk1/experiments/experiments_siggraph_25/hyper_interp/sf_resfields/sf_pe_resfields_w_acc/hand1-dense-v2/point_cloud/iteration_30000/point_cloud.ply"
+  },
+  "position": {
+   "bytes": 4743006236,
+   "mtime_ns": 1797943013969271680,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/hand1-dense-v2/position.npy"
+  },
+  "rotvec": {
+   "bytes": 4743006236,
+   "mtime_ns": 1797943014013272478,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/hand1-dense-v2/rotvec.npy"
+  },
+  "scale": {
+   "bytes": 4743006236,
+   "mtime_ns": 1797943014031272805,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/hand1-dense-v2/scale.npy"
+  },
+  "times": {
+   "bytes": 13992,
+   "mtime_ns": 1797942717559804869,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/hand1-dense-v2/times.npy"
+  }
+ },
+ "limits": {
+  "cpu_seconds": 86400,
+  "memory_mib": 24576,
+  "threads": 1,
+  "wall_seconds": 86400.0,
+  "work_mib": 3072
+ },
+ "output": {
+  "bytes": 101527150,
+  "path": "/media/disk1/experiments/siggraph25-tea/tgs-px/hyper__sf_resfields/hand1-dense-v2.tgs",
+  "sha256": "8f2f5862eb2e5873e913492cd92c02368c73044779736999e3e6d7c95dabac41"
+ },
+ "peak_rss_mib": 10770.49609375,
+ "platform_limits": {
+  "mode": "strict",
+  "not_enforced": {},
+  "platform": "linux"
+ },
+ "position": {
+  "epsilon": 0.00039738321887614053,
+  "max_error": 0.0003973832172367347,
+  "passed": true,
+  "rms_error": 0.0001597846684696086,
+  "samples": 395250509,
+  "worst_row_frame": [
+   13549,
+   120
+  ]
+ },
+ "rotvec": {
+  "epsilon": 0.002845349319231463,
+  "max_angle_radians": 0.002844158404967817,
+  "max_error": 0.002845346193238778,
+  "passed": true,
+  "rms_error": 0.001111963452507073,
+  "samples": 395250509,
+  "worst_row_frame": [
+   227082,
+   500
+  ]
+ },
+ "rows": 228073,
+ "scale": {
+  "epsilon": 0.0001324610729587135,
+  "max_error": 0.0001324610584392854,
+  "passed": true,
+  "rms_error": 5.3493431468237845e-05,
+  "samples": 395250509,
+  "worst_row_frame": [
+   64167,
+   958
+  ]
+ },
+ "scope": "splats",
+ "selected": "blocks60",
+ "static_rows": 0,
+ "status": "pass",
+ "storage": {
+  "appearance": 1379733,
+  "index": 48972,
+  "position": 24600182,
+  "rotvec": 28299723,
+  "row_order": 529569,
+  "scale": 46668971,
+  "static": 0,
+  "total": 101527150
+ }
+}

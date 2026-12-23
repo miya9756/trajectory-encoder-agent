@@ -1,0 +1,157 @@
+{
+ "export": "/media/disk1/experiments/siggraph25-tea/exports-sh/neu3d__sf_resfields/sear_steak",
+ "grouping": "channel",
+ "colour_255": 2.0,
+ "epsilon": 0.002882658502977786,
+ "rows": 21897,
+ "start": 0,
+ "stop": 60,
+ "fields": [
+  {
+   "name": "dc",
+   "bytes": 131473,
+   "seconds": 13.07,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r123",
+   "bytes": 116835,
+   "seconds": 13.48,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r456",
+   "bytes": 135274,
+   "seconds": 13.64,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r789",
+   "bytes": 150404,
+   "seconds": 13.67,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r101112",
+   "bytes": 145836,
+   "seconds": 14.17,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "r131415",
+   "bytes": 166273,
+   "seconds": 14.66,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g123",
+   "bytes": 114233,
+   "seconds": 13.79,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g456",
+   "bytes": 121610,
+   "seconds": 14.17,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g789",
+   "bytes": 135745,
+   "seconds": 12.78,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g101112",
+   "bytes": 128326,
+   "seconds": 13.12,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "g131415",
+   "bytes": 147728,
+   "seconds": 13.05,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b123",
+   "bytes": 115234,
+   "seconds": 12.15,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b456",
+   "bytes": 119810,
+   "seconds": 14.22,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b789",
+   "bytes": 132509,
+   "seconds": 12.99,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b101112",
+   "bytes": 120781,
+   "seconds": 12.54,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  },
+  {
+   "name": "b131415",
+   "bytes": 135248,
+   "seconds": 12.36,
+   "tiles": 3,
+   "storages": {
+    "rows": 3
+   }
+  }
+ ],
+ "bytes": 2117319,
+ "bits_per_row_frame": 12.892597159428231
+}

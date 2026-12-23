@@ -14,8 +14,8 @@
 
 \begin{abstract}
 This supplement documents the system of the main paper as it is shipped.
-The first part gives the formats and parameters of every stage and container: the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the exact bases, the sparse corrections and the rank estimate that make up the default paths, the archive of scenes of 4D ellipsoids, the archive format with its decoder registry, and the resource limits.
-The second part gives the evaluation protocol with the data and the tolerances, a study of each component of the default paths, the complete result tables, the data used to design and to test each component, what did not help, and the conditions under which the results reproduce and the times hold.
+The first part gives the formats and parameters of every stage and container: the data contract, the catalogue and its profiles, the selection loop in each scope, the native encoders, the adapters around author encoders and their compositions, the grid-and-video route, the exact bases, the sparse corrections and the rank estimate that make up the default paths, the archive of scenes of 4D ellipsoids, the file of dynamic Gaussian scenes, the archive format with its decoder registry, and the resource limits.
+The second part gives the evaluation protocol with the data and the tolerances, a study of each component of the default paths, the complete result tables with the times and the dynamic scenes scene by scene, the data used to design and to test each component, what did not help, and the conditions under which the results reproduce and the times hold.
 File names refer to the accompanying code.
 \end{abstract}
 
@@ -23,10 +23,6 @@ File names refer to the accompanying code.
 
 \section{Overview and Terms}
 \label{sup:overview}
-
-\paragraph{The system.}
-The system compresses a dense trajectory field under a bound $\epsilon$ on the Euclidean error of every observed position.
-It runs a fixed list of candidates, decodes each result from its stored bytes, audits it against the source, and keeps the smallest complete archive that passes.
 
 \paragraph{Terms.}
 A \emph{candidate} is one row of the catalogue (\cref{sup:catalogue}).
@@ -36,20 +32,15 @@ The order is the given one or a Morton order \cite{morton1966}.
 A \emph{base} describes motion that many points share and promises nothing about its error.
 The exact bases are the \emph{linear base} (\cref{sup:basis}), at a fixed rank or at a rank computed from the spectrum of the field (\code{basis}, \cref{sup:spectrum}), and the \emph{rig} (\cref{sec:rig}), a fitted set of bones that may be followed by a linear base of rank $64$.
 \emph{Sparse corrections} (\cref{sup:sparse}) close a path: they store a correction only for the samples that the decoded base leaves outside the tolerance.
-
-\paragraph{The default lists.}
-For a mesh the default holds two paths: the linear base at its computed rank with sparse corrections (\code{basis+sparse}), and a rig of $32$ bones followed by a linear base of rank $64$ with sparse corrections (\code{rig32+basis64+sparse}).
-For a point field the default holds four rows: differences in time, polynomial pieces, and the linear base with sparse corrections in the given and in Morton order.
-Neither list needs an installed program.
-The author encoders MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{fallin2025pfpl} and Mix-Piece \cite{kitsios2024mixpiece,kitsios2023simpiece}, the native encoders and the video route stay in the catalogue as optional candidates and serve as comparisons.
+The default lists, two paths for a mesh and four rows for a point field, need no installed program (\cref{sup:catalogue}); the author encoders MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{fallin2025pfpl} and Mix-Piece \cite{kitsios2024mixpiece,kitsios2023simpiece}, the native encoders and the video route stay in the catalogue as optional candidates and serve as comparisons.
 
 \paragraph{Units.}
 Rates are bits per observed position.
 $D_0$ is the diagonal of the bounding box of the first frame, and tolerances are given as fractions of it; the \emph{middle} tolerance is $5\times10^{-4}D_0$ (\cref{sup:protocol}).
 
 \paragraph{Organization.}
-\Cref{sup:contract,sup:catalogue,sup:loop,sup:native,sup:author,sup:video,sup:paths,sup:primitives,sup:format,sup:limits} describe the system.
-\Cref{sup:protocol} gives the protocol of the measurements, \cref{sup:growth} studies the components of the default paths one by one, and \cref{sup:tables} holds the remaining tables.
+\Cref{sup:contract,sup:catalogue,sup:loop,sup:native,sup:author,sup:video,sup:paths,sup:primitives,sup:splats,sup:format,sup:limits} describe the system.
+\Cref{sup:protocol} gives the protocol of the measurements, \cref{sup:growth} studies the components of the default paths one by one, and \cref{sup:tables} holds the remaining tables, the times of the study and the dynamic scenes scene by scene.
 \Cref{sup:design-test} states which data were used to design each component and which to test it.
 \Cref{sup:negative} collects what did not help, and \cref{sup:repro} the conditions of reproduction and of the timings.
 
@@ -150,6 +141,9 @@ morton+\emph{bases}+sparse & sparse & the same in Morton order ($11$, and \code{
 \multicolumn{3}{@{}l}{\emph{Scope} \code{primitives} \emph{(scenes of 4D ellipsoids)}}\\
 morton & primitives & Morton order over space and time\\
 morton+plas & primitives & then PLAS in squares of $64\times64$\\
+\midrule
+\multicolumn{3}{@{}l}{\emph{Scope} \code{splats} \emph{(dynamic Gaussian scenes)}}\\
+blocks15, 30, 60 & splats & blocks of 15, 30 or 60 frames\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -168,6 +162,7 @@ The profiles are:
 \code{sparse}, the default for meshes, is two of the four: basis+sparse and rig32+basis64+sparse.
 \code{fast} is the one pipeline basis+sparse.
 \item \code{primitives}: \code{fast}, the default, is morton; \code{thorough} is both rows.
+\item \code{splats}: \code{fast} is blocks30; \code{balanced}, the default, is blocks30 and blocks60; \code{thorough} is all three.
 \end{itemize}
 A table in the same module names the profile each selector runs when the caller names none: \code{sparse} for observed fields and staged meshes.
 The profiles \code{sparse} and \code{sparse-rig} of observed fields and \code{sparse-thorough} of staged meshes are not typed in: they are derived from their \code{with-sparse} parents by dropping every row that names a program family.
@@ -245,6 +240,13 @@ The shared stages run once: the file is read, the palette fitted in the source o
 A trial encodes one order, decodes the archive from its bytes and audits every primitive; the winner is decoded and audited once more.
 Before anything runs, the selector compares the memory the scene needs with the working memory it is given and refuses the scene if it does not fit.
 The caller must allow reordering, or the selector refuses to start.
+
+\paragraph{Dynamic Gaussian scenes (\code{splats.py}).}
+The shared stages run once: the static rows are found, the rows ordered and the appearance coded (\cref{sup:splats}).
+A trial cuts time into blocks of its length and codes each moving field of each block with the tiled-field selector above, profile \code{fast} in the given order; every tile it returns is checked against the subset of the file before it is packed.
+The trial then writes the complete file, decodes it from its bytes and audits every row and frame of every field.
+The fields are read as memory maps, the search for static rows a chunk of rows at a time.
+The caller must allow reordering.
 
 \paragraph{The nested MDZ selector.}
 \code{author/reference\_mdz\_pipeline.py} selects among plain MDZ, Morton, lattice and Morton-with-lattice on a complete mesh, and among the linear base of \cref{sup:basis} and the rig of \cref{sec:rig} under MDZ when the caller names a profile for them; the study driver names both.
@@ -413,7 +415,7 @@ One compatibility detail: with the pinned encoder build, the nominal lossless mo
 \paragraph{Whole-sample variants.}
 Splitting an integer into bytes and coding the bytes lossily makes no sense, because an error of one in the high byte is an error of 256 in the value.
 The lossy configurations therefore map each axis to a single 8-, 10- or 12-bit sample.
-These are the configurations of the video table in the main paper.
+These are the configurations of \cref{tab:video}.
 They are audited like everything else, and under a hard bound they fail.
 
 \paragraph{Decoding.}
@@ -433,11 +435,6 @@ The bound comes from the stage that closes the path, and the audit checks the su
 \label{sup:basis}
 
 The base is \code{native/integer\_basis.py}; its composition with MDZ is in \code{author/reference\_mdz\_models.py}.
-
-\paragraph{Idea.}
-Subtract from every vertex the mean position of its frame, and approximate what remains by $k$ curves in time that all vertices share, with one coefficient per vertex and curve: the principal components of the field \cite{alexa2000pca}.
-Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no vertex by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$ or coarser.
-The decoder multiplies them in integer arithmetic.
 
 \paragraph{Fit.}
 The field is written as an $M\times 3T$ matrix in 64-bit floats.
@@ -490,12 +487,10 @@ The loop, the audit and the decoder registry hold no code that is specific to it
 
 The rig is \code{native/integer\_rig.py}.
 
-\paragraph{Idea.}
-If the vertices of a character follow a few bones, the bones can be stored directly.
+\paragraph{Model.}
 The rig is a skinning decomposition \cite{james2005skinning,le2012ssdr}: a number of rigid bones, and for every vertex up to four of them with weights that are positive and sum to one.
-The rest pose is the first frame.
-No rig has to come with the data.
-Nothing about the result is assumed to be good, so the fit can stay simple: a poor rig makes a large archive, never a wrong one.
+The rest pose is the first frame, and no rig has to come with the data.
+A poor rig makes a large archive, never a wrong one, so the fit can stay simple.
 
 \paragraph{Fit.}
 Bones are found by clustering vertices that move rigidly together; weights and bone motions are then improved in turn.
@@ -523,13 +518,6 @@ A rig that is supplied with the data, rather than fitted, would cost no fitting 
 
 \subsection{Sparse corrections}
 \label{sup:sparse}
-
-\paragraph{Idea.}
-A coder that quantizes every coordinate of a residual pays for every coordinate.
-Under a bound on the worst point that is more than the bound asks for.
-A good base already places many samples within $\epsilon$ of their source, and for those samples nothing has to be stored at all.
-What a dense coder spends on them is spent on making a good value slightly better.
-SPERR \cite{li2023sperr} corrects the outliers of a wavelet approximation in the same spirit; here the approximation is an exact base.
 
 \paragraph{The stage.}
 The archive holds, for every group of rows that are visible over the same interval, an optional Morton order of the rows, an exact base, and corrections.
@@ -570,12 +558,6 @@ The loop and the audit hold no code for the stage, and the decoder registry has 
 
 \subsection{The rank of the linear base}
 \label{sup:spectrum}
-
-\paragraph{Idea.}
-Rows that hold the linear base at rank $16$, $32$ and $64$ differ in one integer, and a selector must encode all three to find the smallest.
-A linear base under sparse corrections trades a model for exceptions: every further curve costs coefficients and saves corrections.
-Where the sum is smallest depends on how fast the singular values of the field fall and on the tolerance, and one decomposition of the field gives its truncation at every rank.
-The rank can therefore be read from the spectrum before anything is encoded.
 
 \paragraph{The estimate.}
 The model fit already computes a singular value decomposition of the centred field, one row per point and three columns per frame.
@@ -682,6 +664,50 @@ Scene & Primitives & Peak & Estimate\\
 \end{tabular}
 \end{table}
 
+\section{Dynamic Gaussian Scenes}
+\label{sup:splats}
+
+The format is \code{trajectory\_codec/splats/} and the selector \code{trajectory\_agent/splats.py}.
+
+\paragraph{The source.}
+A scene arrives as dense fields of shape (Gaussians, frames, $3$) in 32-bit floats, in the row order of a point cloud that holds the canonical attributes.
+The centres and the rotations are always fields; rotations given as unit quaternions are converted to rotation vectors, each the representative nearest to that of the previous frame, so that they stay smooth along time.
+A scene whose Gaussians change size adds the linear scale the renderer receives, which may be negative because the renderer squares it, and a scene whose colour changes adds its spherical harmonics.
+Of those only the DC, the base colour, becomes a field; degrees $1$ to $3$ are held at each Gaussian's mean over time and coded with the appearance.
+Each field has its own bound; the opacity is fixed.
+
+\paragraph{Static rows.}
+A Gaussian is static when every field stays within half its bound of the first frame and its first-frame state, as the static part decodes it, lies within the whole bound of every frame.
+That state is stored once, on a grid of half the bound, and the blocks hold nothing for the Gaussian.
+
+\paragraph{Order.}
+The static rows come first and then the moving rows, each group along a Morton curve of the first-frame centres, so that neighbours in the file, in a tile and on a texture of the viewer are near in space.
+The permutation back to the source order is a part of its own, counted in every total; the decoder applies it, and a player never needs it.
+
+\paragraph{Appearance.}
+The appearance is coded once, in stored order, and its error is reported, not bounded: codebooks of $256$ entries for the logarithms of the scales and for the base colour, each left out when its attribute is a field; eight bits of opacity; and a palette of the higher harmonics fitted by ten Lloyd iterations \cite{lloyd1982least}, one entry per about $24$ Gaussians and $256$ to $4{,}096$ entries, with a 16-bit label per Gaussian.
+The codebook of the scales is a one-dimensional $k$-means weighted by count.
+
+\paragraph{Blocks and tiles.}
+Time is cut into blocks of the candidate's length, the last one shorter.
+For each block and moving field the moving rows form a field of shape (rows, frames, $3$), coded by the tiled-field selector (\cref{sup:loop}) in runs of rows that fill $524{,}288$ row-frames, $17{,}476$ rows for blocks of $30$ frames.
+Each tile is a base-sparse archive (\cref{sup:sparse}) restricted to a subset that a small decoder in another language reproduces bit for bit: one visibility group covering every row and frame, the clock $0,1,\dots$, the given order, and either raw 32-bit samples, for a tile too small for a base, or the linear base whose coefficients are stored as they are or against the four nearest earlier rows, with products of at most $2^{53}$.
+Anything else is refused by name.
+The browser viewer written for the format, a separate program, forms every sample of its test files bit for bit as this decoder does.
+
+\paragraph{The file.}
+\code{container.py} writes the magic \code{TGSQ0001}, a 4-byte version ($1$), a 4-byte index length, an index in JSON and the parts back to back.
+The index names the rows, the static rows, the frames with their times and rate, the degree of the harmonics, the bound of every field and the static rule, a box around the first-frame centres and an opening camera for a viewer, and every part with its offset, length and SHA-256.
+Offsets count from the end of the index.
+Every part is a packet of \cref{sup:format}: the appearance, the static rows, the row order, and one per block and field holding its tile archives unchanged.
+A player reads the index, the appearance and the static rows, and then the blocks in time order by range requests, checking each part on its own.
+The reader accepts files of at most $4$\,GiB, $2^{24}$ rows, $65{,}536$ frames and $4{,}096$ blocks.
+
+\paragraph{Audit.}
+\code{audit.py} decodes the file afresh and compares every row and frame of every field with its source in Euclidean distance; the rotation angle between source and decoded rotation is reported beside the error of the rotation vector, which bounds it.
+The row order must be a permutation, the appearance is compared attribute by attribute with the point cloud, and in a file with a moving base colour the higher harmonics with the values the encoder held.
+The storage is counted part by part.
+
 \section{Archive Format and Decoder Registry}
 \label{sup:format}
 
@@ -709,10 +735,11 @@ Every archive type in the system, including the wrappers around author output, i
 \item A \emph{native stream} is an ordered sequence of packets for large point fields.
 \item An \emph{indexed mesh sequence} holds a global index and independent mesh archives per block of frames.
 \item A \emph{primitive stream} (\code{.4evs}) holds a scene of 4D ellipsoids in blocks by segments of time (\cref{sup:primitives}).
+\item A \emph{Gaussian sequence} (\code{.tgs}) holds the appearance and the static rows of a dynamic Gaussian scene once and then, for each block of frames and moving field, a packet of tile archives (\cref{sup:splats}).
 \end{itemize}
 The first four are single packets and decode through one function, \code{decode\_archive}.
 A tiled field and a tiled mesh are containers of such archives with their own readers.
-Streams, sequences and primitive streams have their own readers because they are not single packets; a primitive stream is recognized by its magic bytes.
+Streams, sequences, primitive streams and Gaussian sequences have their own readers because they are not single packets; the last two are recognized by their magic bytes, and the registry maps each to one decoder.
 
 \paragraph{Registry.}
 \code{trajectory\_common/archive\_registry.py} is a static table of routes.
@@ -740,6 +767,7 @@ GPU helper & 8\,GiB address space, 512\,MiB allocator\\
 Decoded record held in memory & 64\,MiB\\
 Candidates per profile & 12\\
 Scene of 4D ellipsoids & 3\,GiB working, 4\,GiB process, 1\,h\\
+Dynamic Gaussian scene & 3\,GiB working, 4\,h; 120\,s per tile\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -802,6 +830,26 @@ The archives were written by the stand-alone compressor; Bike 1 is written again
 For each scene, ten test cameras evenly spaced over those the file holds are rendered from the original file and from the decoded file by a local copy of the 4EVER viewer, with $128$ samples of the stochastic transparency per pixel, and the PSNR of the two 8-bit RGB images is computed.
 The source files are not in the repository; the record holds their sizes and hashes.
 
+\paragraph{Trained dynamic Gaussian scenes.}
+Thirty-two scenes that one of us trained in an earlier project: canonical Gaussians moved by a learned deformation field \cite{wu2024gaussians}, in one variant on tri-planes \cite{chan2022eg3d} and one with ResFields \cite{mihajlovic2024resfields}.
+They are the eight synthetic scenes of D-NeRF \cite{pumarola2021dnerf} in both variants, four captured scenes of HyperNeRF \cite{park2021hypernerf} with ResFields, and the six scenes of Neural 3D Video \cite{li2022n3dv} in both variants.
+Each model is evaluated at the time of every frame and exported as dense fields.
+In $24$ scenes the field moves the centres and rotations, and in one of them, hand1-dense-v2, also the scales.
+In the other eight, the ResFields variants of the six Neural 3D Video scenes and two HyperNeRF scenes, it also changes the spherical harmonics, and their files hold the scales and the base colour as fields too.
+A ninth such scene, cut-lemon1, is not reported: its source data are considered faulty, and its encoding was stopped.
+The Neural 3D Video scenes are cut to a box around the room, the $0.5$ to $99.5$ percentile range of the opaque canonical Gaussians between depths $7$ and $30$, widened by $2\%$ and open at the back, because the Gaussians behind the semi-transparent blinds give them their colour.
+A Gaussian is kept when it stays inside at every frame.
+The box drops $5.6$ to $8.4\%$ of the Gaussians of the four kitchen scenes and $15.0$ to $17.3\%$ of the two scenes with windows, whose side windows then stay dark; the Gaussians dropped are counted per scene, and every other scene keeps all of its Gaussians.
+
+\paragraph{Bounds of the Gaussian scenes.}
+The bounds come from the images, not from the extent of the scene, whose far background would otherwise set the tolerance: a bound at $5\times10^{-4}$ of the first frame's diagonal is a quarter to half a pixel on D-NeRF and $14$ to $46$ pixels on the two scenes with windows.
+Seen from the first test camera of the scene at the training resolution, the position bound is half a pixel at the median depth of the moving Gaussians, $\epsilon_{\mathrm{pos}} = 0.5\,z_{\mathrm{med}}/f_{\mathrm{px}}$.
+The rotation bound is $\epsilon_{\mathrm{pos}}$ over three times the $99$th percentile of the largest canonical scale, clipped to $[0.001, 0.05]$\,rad, so that the $3\sigma$ edge of all but the largest Gaussians moves by at most $\epsilon_{\mathrm{pos}}$; the scale bound is $\epsilon_{\mathrm{pos}}/3$ by the same reasoning.
+The base colour is bounded by $(2/255)/0.28209$, the inverse of the constant of the zeroth harmonic, so that it alone moves the displayed colour by at most $2/255$ per channel.
+The displayed colour of the eight scenes with a moving base colour is measured against the trained model at every Gaussian and frame, from the opening camera of the viewer and as the largest of the three channels, after clamping to $[0,1]$.
+Playback is measured in headless Chrome with hardware WebGL2 on the integrated GPU of the same desktop processor, at $1200\times900$ pixels for $10$\,s after the first frame.
+Each selection runs on one core with one thread and $3$\,GiB of working memory; the measurements are kept in \code{docs/benchmarks/splat-sequences}.
+
 \paragraph{Tolerances.}
 For meshes and tiled fields $\epsilon$ is a fraction of $D_0$, and tables give it as $10^{4}\,\epsilon/D_0$.
 The study uses five \emph{strict} tolerances ($1$, $2$, $5$, $7.5$ and $10$ in that unit) and eight \emph{coarse} ones ($\epsilon/D_0$ from $0.002$ to $0.5$); for GrowFields the strict tolerances are $0.125$ to $2$ data units.
@@ -819,7 +867,7 @@ We use the following names throughout.
 \item \emph{The MDZ list with HRTC}, for point fields: five native rows, plain MDZ, its three compositions and HRTC, ten candidates (profile \code{balanced}); with the linear base under MDZ in the given and in Morton order, twelve candidates (profile \code{with-bases}).
 \item \emph{Sparse corrections at fixed ranks 16, 32 and 64}: lists without an installed program in which the linear base stands at those three ranks: six paths for a mesh (the three ranks and three stacks with a rig), seven rows for a point field.
 \item \emph{Four paths with rigs fitted on all vertices}: the mesh list \code{sparse-thorough} (the linear base at its computed rank, a rig of $64$ bones, and rigs of $32$ and $64$ bones under a linear base of rank $64$, all with sparse corrections), with every rig fitted on all vertices.
-\item \emph{The default}: for a mesh, two of those four paths with the rig fitted on a subset of the vertices (\cref{sec:rig}); for a point field, four rows (\cref{sup:overview}).
+\item \emph{The default}: for a mesh, two of those four paths with the rig fitted on a subset of the vertices (\cref{sec:rig}); for a point field, four rows (\cref{sup:catalogue}).
 \end{itemize}
 The point-field default is the same in the last two configurations.
 
@@ -1018,7 +1066,7 @@ Taken with \cref{tab:holdout}, the two bases under MDZ bring these sixteen chara
 \paragraph{Cost.}
 Fitting is slow.
 In the test a selection with the rig takes a median of $37$\,s per field against $9$\,s without it, on one core that is not controlled as in the study; with 128 bones single fields come within a second of the $88$\,s limit.
-Under the conditions of the study the fit is faster than in these runs; the cost section of the main paper gives those times.
+Under the conditions of the study the fit is faster than in these runs (\cref{sup:time}).
 The times of the design comparison include an overloaded run (\cref{sup:repro}), so only the medians of the test are quoted.
 
 \paragraph{The fit on a subset of the vertices.}
@@ -1426,6 +1474,27 @@ The selector with four paths is not larger than its computed-rank row alone and 
 The default equals the series with four paths to the byte on cloth and on GrowFields, and wherever both choose the linear base alone; on the characters its dataset totals are between $0.0\%$ and $0.8\%$ larger; and the single path writes the same archives in both series.
 The number of samples that carry a correction in each of the $169$ archives (\cref{tab:corrections}), and the computed ranks, are read from the archives of the two series with sparse corrections and are kept as \code{sparse\_corrections.csv} and \code{spectrum\_corrections.csv}.
 
+\subsection{Time}
+\label{sup:time}
+
+\begin{figure*}
+\centering
+\includegraphics[width=\linewidth]{generated/rd_time.pdf}
+\caption{Rate against time for the methods of the rate figure of the main paper; lower left is better. Top: verified encoding time, which for every method covers encoding, a fresh decode and the audit. Bottom: time of one cold decode. Times are totals over the fields of a dataset, on one CPU core. A selector pays for all of its candidates when encoding and only for the winner when decoding.}
+\label{fig:time}
+\end{figure*}
+
+A selection encodes, decodes and audits every path, so its time is roughly the sum over its paths (\cref{fig:time}).
+At the middle tolerance it takes $3.3$\,s, $90$\,s and $36$\,s for GrowFields, for the six garments and for the six characters, on one CPU core: about $15$\,s and $6$\,s for a garment and for a character.
+The single path of \code{fast} takes $40$\,s and $16$\,s on the two mesh datasets, a little under half.
+The MDZ compositions take $12.9$\,s, $103$\,s and $66$\,s, and plain MDZ alone $9.0$\,s and $7.1$\,s on the two mesh datasets; MDZ is compiled, while our paths are Python with NumPy \cite{harris2020numpy} and Numba \cite{lam2015numba}.
+Over all $169$ selections of the study the default takes $1{,}372$ core-seconds and the MDZ compositions $2{,}247$.
+A tile of a large field is allowed $120$\,s for all its paths; the slowest tile of all tiled runs took $52$\,s.
+
+Decoding costs what the winning format costs: $0.08$\,s, $0.93$\,s and $0.77$\,s for the three datasets at the middle tolerance, against $0.33$\,s, $1.61$\,s and $1.46$\,s for the MDZ compositions and $0.8$\,s and $0.7$\,s for plain MDZ on the mesh datasets.
+Most of the time goes into rebuilding the base, so it follows the rank: a garment, whose base has a rank of $64$ to $192$ at this tolerance, decodes in $0.15$\,s.
+\Cref{sup:repro} states the conditions of these times.
+
 \subsection{Gaussian scenes, fluid particles and classic meshes under MDZ}
 \label{sup:further}
 
@@ -1545,6 +1614,54 @@ Bound & Moved & Mean error & Saved & PSNR\\
 \Cref{tab:fever4d-bounds} measures the position bound.
 The images of the centres hold $3.95$\,MB of the archive, and half-precision floats already space the coordinates about $0.001$ apart there, so a bound small enough to leave the renders close to the original clears few bits.
 
+\subsection{Dynamic Gaussian scenes}
+\label{sup:splats-results}
+
+\begin{table*}
+\caption{The $32$ dynamic Gaussian scenes, one by one, as written by the default profile, which chose blocks of $60$ frames on every scene. Kept: Gaussians stored; an asterisk marks a scene cut to the box around the room (\cref{sup:protocol}). Static: share of Gaussians that never leave half a bound of the first frame, in \%. The file and its parts in MB: centres, rotations, the scale and base-colour fields together, and the appearance; the static rows, the row order and the index make up the rest. b/Gf: bits per Gaussian and frame for the whole file. Enc.: seconds of one selection, both block lengths, on one core.}
+\label{tab:splats-scenes}
+\footnotesize
+\begin{tabular}{@{}lrrrrrrrrrr@{}}
+\toprule
+Scene & Kept & Frames & Static & File & Centres & Rot. & Sc.+col. & App. & b/Gf & Enc.\\
+\midrule
+\tableinput{generated/table_splats_scenes}
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}
+\caption{The eight scenes with a moving base colour: the base-colour field in MB, and how far the displayed colour departs from the trained model's, median / $99$th percentile over every Gaussian and frame, seen from the opening camera, in $1/255$. Held: degrees $1$ to $3$ held at their mean over time; DC: the bound of the base colour; palette: the palette that codes degrees $1$ to $3$; total: the file against the model.}
+\label{tab:splats-colour}
+\footnotesize
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Scene & MB & Held & DC & Palette & Total\\
+\midrule
+\tableinput{generated/table_splats_colour}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:splats-scenes} lists the scenes one by one.
+Where the bytes go depends on the source more than on the format.
+The appearance is $1$ to $42\%$ of a file: most of a short synthetic scene with few frames to share it, almost nothing of a long captured one.
+The row order, the price of storing the Gaussians along a Morton curve, is $0.5$ to $10.8\%$.
+Where the Gaussians change size, the scale field is the largest part, $36$ to $46\%$ of a file, at a bound of a third of the position bound.
+Rotations cost $0.71$ to $1.43$ times as much as the centres on D-NeRF, but $1.75$ to $3.37$ times as much in the captured rooms.
+There the rotation bound, which follows the largest Gaussians, is $0.0010$ to $0.0021$\,rad, at its floor in the two scenes with windows, against $0.0038$ to $0.0171$\,rad on D-NeRF.
+
+Blocks of $60$ frames win on every scene that measured both lengths, and blocks of $30$ are $1.13$ to $1.65$ times larger: least on lego, whose $67$ frames make a second block of $7$, and most on chickchicken, with $455$ frames.
+The longest two scenes were measured with blocks of $60$ alone (\code{docs/benchmarks/splat-sequences/blocks.csv}).
+A longer block is also slower to start: the viewer forms a frame in $2.2$ to $20.7$\,ms at the median, and decoding a block takes at most $12$ to $50\%$ of the time the block plays, so blocks of $60$ leave room to spare on these scenes.
+
+\Cref{tab:splats-colour} splits the colour error of the eight scenes with a moving base colour.
+The bound of the base colour costs least, at most $0.6/255$ at the median; holding the higher harmonics still costs more in a few Gaussians, $6.8$ to $26.3/255$ at the $99$th percentile.
+The largest term is the palette, which every \code{.tgs} file uses: a median of $7.4$ to $14.7/255$ and a $99$th percentile of $34.6$ to $73.7/255$.
+These are errors of single Gaussians seen from one direction; a rendered pixel blends many Gaussians, and the error of the rendered images is not measured here.
+A larger palette, or one with sparse corrections as for 4D ellipsoids (\cref{sup:negative}), is the obvious next step.
+
 \section{Data Used for Design and for Testing}
 \label{sup:design-test}
 
@@ -1569,6 +1686,8 @@ Sparse corrections (the stage, the choices inside a row, the profiles) & The thi
 Rank estimate & Form fixed before any comparison, no fitted constant; grid and early stop set after comparing with archives of the twelve mesh fields; the thirteen fields of the study & As for sparse corrections & All are test fields of sparse corrections; the nineteen further fields also enter a comparison of the estimate with recorded sizes, without encoding\\
 \addlinespace
 Archive of scenes of 4D ellipsoids (size of the palette, order) & The seventeen scenes of the 4EVER release, measured in full & None & --\\
+\addlinespace
+File of dynamic Gaussian scenes (static rule, palette size, block lengths, base-colour field) & hellwarrior (tri-planes), flame salmon 1 and coffee martini; sear steak for the base colour & The other $28$ scenes & From the same project and trained the same way; not new data\\
 \addlinespace
 Rig fitted on a subset of the vertices; two paths as the mesh default & 47 mesh fields used before: the twelve of the study, the nineteen further fields, the sixteen ranges & Seventeen further DeformingThings4D sequences & None; chosen by a rule from names and headers among the sequences no encoder had read. They are new motions of characters used before\\
 \bottomrule
@@ -1610,6 +1729,10 @@ The six garments are design data in every comparison.
 There is no test data for them.
 The seventeen scenes are the only scenes of 4D ellipsoids we measure, and the size of the palette was chosen on them.
 
+\paragraph{Dynamic Gaussian scenes.}
+The format and its settings were chosen on four of the $32$ scenes.
+The other $28$ come from the same models trained the same way, so they test the settings on further scenes of one project, not on unseen data.
+
 \paragraph{What did not help.}
 The components of \cref{sup:negative} are measured on the fields named there and have no separate test.
 
@@ -1621,10 +1744,41 @@ Sizes count the complete archive, as everywhere.
 
 \subsection{Refinements of single encoders}
 
-\paragraph{Byte-optimal breakpoints, shared breakpoints, lossy video.}
-The main paper reports three refinements: byte-optimal breakpoints (\code{dp-mixed}, \cref{sup:native}) on windows of cloth, shared breakpoints (\code{shared-temporal}) on four DeformingThings4D subjects that no other comparison uses, and lossy video in a sweep with 12-bit samples (\cref{sup:video}).
-None changes which family of encoders wins, and the lossy video configurations fail the bound.
-These three measurements have their own source snapshots and records in the repository's evidence folder, indexed by \code{docs/evidence.md}; they are not series of the study driver and are not run again for this report.
+Unless stated otherwise the reference is the list of published MDZ compositions, which was the strongest list when these were measured; against the default every gap is larger.
+The first three measurements have their own source snapshots and records in the repository's evidence folder, indexed by \code{docs/evidence.md}; they are not series of the study driver and are not run again for this report.
+
+\paragraph{Byte-optimal breakpoints.}
+\emph{Tried:} given a set of admissible polynomial pieces, dynamic programming finds the chain with the fewest stored bytes (\code{dp-mixed}, \cref{sup:native}), where the greedy pass only extends each piece as far as it can.
+\emph{Data:} six small windows of cloth.
+\emph{Result:} $3.3\%$ smaller ($10{,}301$ against $10{,}651$ bytes), and a refinement with linear programming saves five more bytes at about $73$ times the encoding cost.
+On complete fields the gain disappears behind the entropy coder, whose output size is not the sum of the per-piece costs the optimizer minimizes.
+
+\paragraph{Shared breakpoints.}
+\emph{Tried:} a group of tracks shares its breakpoints (\code{shared-temporal}), which removes most of their storage.
+\emph{Data:} four DeformingThings4D subjects that no other comparison uses.
+\emph{Result:} one difficult track forces extra breakpoints on its whole group, and the archives are $5.00$\,MB where the reference list produces $1.31$\,MB.
+
+\paragraph{Lossy video.}
+\emph{Tried:} the grid-and-video route of \cref{sup:video} with the codec's own loss, at 8-, 10- and 12-bit samples.
+\emph{Data:} the three datasets of the study; $78$ cases with 12-bit samples, and the 8-bit study of \cref{tab:video}.
+\emph{Result:} with lossless video the only loss is the quantization to image samples, and the worst error stays close to the RMS error.
+As soon as the codec may lose information (any CRF setting, including $0$), the RMS error grows gently and the worst error jumps by an order of magnitude: on cloth, from $0.72\%$ to $7.0\%$ of the object size at CRF~$0$, and to $215\%$ at CRF~$32$.
+A video codec spreads its error budget to look good on average, and a few vertices pay for it.
+With 12-bit samples all $65$ lossy cases violate the loosest strict tolerance and only the $13$ lossless ones pass.
+The lossless route gives archives $2.1$, $6.3$ and $7.0$ times the selector's on cloth, GrowFields and DeformingThings4D at the middle tolerance, and stays in the catalogue for applications that bound only the average error.
+
+\begin{table}
+\caption{Eight-bit grid with HEVC (gray planes): rate, RMS error and worst error, both in percent of $D_0$. ``Lossless'' means lossless video on the quantized grid.}
+\label{tab:video}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Dataset & Video setting & b/p & RMS & Worst\\
+\midrule
+\tableinput{generated/table_video}
+\bottomrule
+\end{tabular}
+\end{table}
 
 \paragraph{A per-tile choice of the motion model.}
 \emph{Tried:} the per-tile mix of \cref{sup:native}, in which five native motion models compete tile by tile inside one archive.
@@ -1647,6 +1801,35 @@ Not built.
 \emph{Tried:} the palette entries numbered by their first use in the archive, by the mean place of the primitives that use them, or along a Morton curve of their first-degree codes, so that neighbouring primitives get nearby labels; the decoded scene is unchanged.
 \emph{Data:} Coffee Martini.
 \emph{Result:} at best $0.7\%$ of the archive (first use); the labels are close to random in any numbering.
+Not built.
+
+\subsection{Dynamic Gaussian scenes}
+
+\paragraph{Grouping the Gaussians by how far they move.}
+\emph{Tried:} before the Morton order, the moving Gaussians are split into groups by their largest excursion from the first frame, measured in bounds, so that large and small motions do not share a tile: one edge at $4$; four edges at $2$, $8$, $32$ and $128$; or nine powers of two from $1$ to $256$.
+\emph{Data:} four scenes, blocks of $60$ frames, each against its own file.
+\emph{Result:} sear steak, in a box closed at the back, is $3.7$, $6.9$ and $7.6\%$ smaller; lego (ResFields) $2.6$ and $2.5\%$, hellwarrior (tri-planes) $1.5$ and $1.1\%$, and chickchicken $0.1\%$ larger and $0.4\%$ smaller (\code{design/motion-order} of the evidence).
+Every variant passed the audit.
+It would be a measured choice inside the row; not built.
+
+\paragraph{Every harmonic as a field.}
+\emph{Tried:} all $48$ coefficients of the spherical harmonics as bounded block fields, so that the displayed colour moves by at most $2/255$.
+\emph{Data:} sear steak, frames $0$ to $60$, every fifth Gaussian (\code{design/sh-trial}).
+\emph{Result:} $12.9$ bits per Gaussian and frame for the harmonics alone, $5.6$ for degrees $0$ to $2$; degree $3$ is $46\%$ of their bytes.
+Forming all $48$ in the viewer takes $39.6$\,ms per frame for those $21{,}897$ Gaussians, more CPU time per second of playback than its four decoding workers have for the whole scene.
+Dropping degree $3$ instead moves the displayed colour by a median of $78$ to $135/255$ in that measurement.
+Holding degrees $1$ to $3$ at their mean over time and moving only the base colour costs a median of $0.1$ to $4.4/255$ (\cref{tab:splats-colour}); that is the shipped choice.
+
+\paragraph{Rotations against a key frame.}
+\emph{Tried:} each rotation stored relative to the first frame, or to a key frame of its block.
+\emph{Data:} a pilot on one D-NeRF scene, blocks of $50$ frames.
+\emph{Result:} $132$\,kB per block against $177$\,kB, but each Gaussian then needs a stored reference, about $100$\,kB in all: a net loss on short scenes, and a saving of about $12\%$ on long ones.
+Not built.
+
+\paragraph{Lossless images for the appearance.}
+\emph{Tried:} the appearance as lossless WebP planes \cite{zern2024webp} in Morton order, as the 4EVER archive stores it.
+\emph{Data:} hellwarrior.
+\emph{Result:} only the base colour shrinks, from $86.8$ to $72.8$\,kB; the codebooks and labels are already small.
 Not built.
 
 \subsection{Variants of the bases and of the sparse rows}
@@ -1718,11 +1901,16 @@ These measurements use one architecture and one training schedule; they show tha
 The complete study is one command and takes under two hours, running its cases one at a time.
 Because every encoder is deterministic and every case runs under the same limits, repeating the study must reproduce the published sizes and errors exactly, and it does: three complete runs on different revisions of the implementation each pass all 1{,}021 cases and match all 201 aggregated points in archive size and in measured RMS and maximum error.
 Those three runs are of the baseline series; each other series of \cref{sup:results} ran once.
-The test suite has 105 modules, each run in its own process under a memory and CPU cap.
+The test suite has $108$ modules, each run in its own process under a memory and CPU cap, and runs on every change under Python $3.10$ and $3.12$ with the linear algebra of the NumPy wheels.
 We use the pair as the acceptance test for any change that is meant to leave results alone.
 
+\paragraph{Bytes across machines.}
+Decoding is exact everywhere, but encoding is not: the fit of a base is a floating-point computation whose last bits follow the linear-algebra library.
+The default mesh selection of one small fixture, $600$ vertices over nine frames, writes $6{,}914$ bytes with NumPy built on MKL and $6{,}897$ bytes with OpenBLAS, under NumPy $1.24$ and $2$ alike, at the same largest error; each of the two archives decodes to the same positions, bit for bit, in all four environments (\code{docs/benchmarks/linear-algebra-bytes}).
+A rerun on another library therefore reproduces the bound and, to within a few bytes, the sizes, but not the bytes; the published sizes come from the MKL build of the study's machine.
+
 \paragraph{Timing of the study.}
-The point file of the baseline series records encoding time for only two series, so the times in the main paper and its rate--time figure come from one complete run of that series, whose point file is kept as \code{paper/data/timing\_points.csv}.
+The point file of the baseline series records encoding time for only two series, so the times of \cref{sup:time} and of \cref{fig:time} come from one complete run of that series, whose point file is kept as \code{paper/data/timing\_points.csv}.
 That run reproduces all 201 archive sizes exactly, and \code{make\_assets.py} checks this before plotting.
 It uses one core of an Intel Core i9-14900K with Turbo Boost disabled, one case at a time.
 Verified encoding time covers the search or encoder, formation of the complete archive, the fresh decode and the audit; imports and input loading are outside the timer but inside the resource limits.
@@ -1737,6 +1925,7 @@ Time depends on what else the machine does: with $21$ selections running at once
 The tiled comparisons with sparse corrections therefore run eight selections at a time on those cores and the cells at the tightest tolerance on the faster cores, with no limit changed.
 That cells at tight tolerances pass is a statement about that load.
 The scenes of 4D ellipsoids are encoded on another machine, a Mac with an Apple M2 and $24$\,GB of memory, three scenes at a time; the times of Bike 1 in the main paper are single runs alone on that machine.
+The dynamic Gaussian scenes are encoded on the study's machine, several at a time, each pinned to its own efficiency core; their times are comparable among themselves, not with the study.
 
 \paragraph{Selections that exceeded a limit under load.}
 In the design comparison of the rig (\cref{sup:rig-study}), one run starts twenty processes at once, and $54$ selections exceed the $88$\,s wall limit.

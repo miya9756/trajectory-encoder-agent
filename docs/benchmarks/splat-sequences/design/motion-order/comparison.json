@@ -1,0 +1,82 @@
+{
+ "baselines": {
+  "dnerf__sf_tri_planes/hellwarrior": "tgs-px/dnerf__sf_tri_planes/hellwarrior.tgs.run/summary.json",
+  "dnerf__sf_resfields/lego": "tgs-px/dnerf__sf_resfields/lego.tgs.run/summary.json",
+  "neu3d__sf_tri_planes/sear_steak": "tgs-px-closedbox/neu3d__sf_tri_planes/sear_steak.tgs.run/summary.json",
+  "hyper__sf_resfields/chickchicken": "tgs-px/hyper__sf_resfields/chickchicken.tgs.run/summary.json"
+ },
+ "rows": [
+  {
+   "scene": "dnerf__sf_tri_planes/hellwarrior",
+   "variant": "motion4",
+   "total": 1113566,
+   "baseline": 1131036,
+   "change_percent": -1.54,
+   "status": "pass"
+  },
+  {
+   "scene": "dnerf__sf_tri_planes/hellwarrior",
+   "variant": "motionf2",
+   "total": 1118655,
+   "baseline": 1131036,
+   "change_percent": -1.09,
+   "status": "pass"
+  },
+  {
+   "scene": "dnerf__sf_resfields/lego",
+   "variant": "motion4",
+   "total": 4137323,
+   "baseline": 4245915,
+   "change_percent": -2.56,
+   "status": "pass"
+  },
+  {
+   "scene": "dnerf__sf_resfields/lego",
+   "variant": "motionf2",
+   "total": 4138194,
+   "baseline": 4245915,
+   "change_percent": -2.54,
+   "status": "pass"
+  },
+  {
+   "scene": "neu3d__sf_tri_planes/sear_steak",
+   "variant": "motion2",
+   "total": 5237474,
+   "baseline": 5440875,
+   "change_percent": -3.74,
+   "status": "pass"
+  },
+  {
+   "scene": "neu3d__sf_tri_planes/sear_steak",
+   "variant": "motion4",
+   "total": 5064109,
+   "baseline": 5440875,
+   "change_percent": -6.92,
+   "status": "pass"
+  },
+  {
+   "scene": "neu3d__sf_tri_planes/sear_steak",
+   "variant": "motionf2",
+   "total": 5029547,
+   "baseline": 5440875,
+   "change_percent": -7.56,
+   "status": "pass"
+  },
+  {
+   "scene": "hyper__sf_resfields/chickchicken",
+   "variant": "motion4",
+   "total": 13662932,
+   "baseline": 13650692,
+   "change_percent": 0.09,
+   "status": "pass"
+  },
+  {
+   "scene": "hyper__sf_resfields/chickchicken",
+   "variant": "motionf2",
+   "total": 13600441,
+   "baseline": 13650692,
+   "change_percent": -0.37,
+   "status": "pass"
+  }
+ ]
+}

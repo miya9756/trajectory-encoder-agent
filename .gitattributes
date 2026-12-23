@@ -1,5 +1,7 @@
 # Preserve archived evidence byte identities and encoded binary payloads.
 docs/** -text
+# The paper's hash-pinned inputs keep their bytes too.
+paper/data/** -text
 *.tview -text
 # Keep third-party license notices byte-for-byte, including upstream whitespace.
 benchmarks/reference_drivers/licenses/* -text -whitespace

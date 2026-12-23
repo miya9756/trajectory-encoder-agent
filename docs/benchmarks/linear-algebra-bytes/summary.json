@@ -1,0 +1,12 @@
+{
+  "schema": "linear-algebra-bytes-v1",
+  "what": "The default staged-mesh archive (profiles fast and sparse) of the 600-vertex jointed fixture of tests/test_integer_rig.py at epsilon 0.005, encoded in four environments and decoded in all four. probe.py writes one line of results.jsonl per environment; archives/ holds the archive of profile fast as written with MKL (e15be29b...) and with OpenBLAS (743f8011...).",
+  "environments": [
+    "Python 3.11.5, NumPy 1.24.3 with MKL (the workstation's conda base)",
+    "Python 3.10.12, NumPy 1.24.4 with OpenBLAS (pip wheel)",
+    "Python 3.10.12, NumPy 2.2.6 with OpenBLAS (pip wheel)",
+    "Python 3.12.9, NumPy 2.5.5 with OpenBLAS (pip wheel)"
+  ],
+  "code": "trajectory-encoder-agent master at 26beb03, from the repository root, one thread",
+  "finding": "Both profiles choose basis+sparse everywhere. With MKL the archive is 6,914 bytes, with OpenBLAS 6,897 bytes under NumPy 1.24 and 2.x alike, at the same largest error (0.0049997). Both archives decode to bit-identical positions in all four environments: the encoder's floating-point fit follows the linear-algebra library, the decoder does not."
+}

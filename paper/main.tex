@@ -13,259 +13,189 @@
 \affiliation{\institution{OpenAI}\country{USA}}
 
 \begin{abstract}
-Dense trajectories, meaning the positions of many points over many frames, appear as animated meshes, tracked points and the moving primitives of dynamic scenes.
-We describe a method and a system that store them within a hard bound on the error of every position.
-An archive is written by a path of three stages.
-An order arranges the points.
-A base describes the motion they share: the principal components of the field, at a rank that an entropy estimate with no fitted constant reads from its spectrum, and beneath them a fitted rig where the motion is articulated; both are stored as integers, so that every machine decodes the same numbers.
-Corrections are then stored for only those samples that the base leaves outside the tolerance.
-A short list of such paths is measured on the field at hand: each result is decoded from its stored bytes and checked against every original observation, and the smallest archive that passes is kept.
-The system around this loop has one record type, one table of candidates, one adapter, one search loop with explicit failure rules, and one decoder registry in which archive bytes never choose which code runs, so that a failed, partial or unverified result cannot win.
-The default paths need no external program.
-On thirteen fields from three datasets the archives take $1.3$ to $3.4$ bits per point per frame at a tolerance of $0.05\%$ of the object size, which is $47\%$, $68\%$ and $65\%$ of the size reached by the strongest lists built on the published encoder MDZ.
-On sixteen animated characters outside the design data they take $2.2$ bits where the published compositions take $8.5$; on captured Gaussian scenes, classic mesh animations and fluid particles, $2.3$, $3.6$ and $5.2$ bits where those take $4.7$, $8.8$ and $7.3$.
-On seventeen sequences that nothing had read before the defaults were fixed, the two default mesh paths are within $0.5\%$ of four paths with rigs fitted on all vertices, in a third of the time.
-The same loop stores scenes of 4D ellipsoids as archives that a player can stream: by default every geometric value is kept, the appearance coefficients are taken from a shared palette, and seventeen released scenes take $27.7\%$ of their original size.
-We also report what does not help under a hard bound: optimal and shared breakpoints, lossy video coding, a per-tile choice of motion model, and two learned components.
+Dense trajectories, the positions of many points over many frames, appear as animated meshes, tracked points, simulated particles and the moving primitives of dynamic scenes.
+We store them within a hard bound on the error of every position.
+Under such a bound most samples need no stored residual at all: once an exact base has captured the motion that many points share, corrections are stored only for the samples it leaves outside the tolerance.
+The base is the principal components of the field, at a rank that an entropy estimate with no fitted constant reads from its spectrum, with a fitted rig beneath them where the motion is articulated; both are stored as integers, so every machine decodes the same numbers.
+A short list of such paths is measured on each field, every result is decoded from its bytes and checked against every original observation, and the smallest archive that passes is kept, by one search loop in which a failed, partial or unverified result cannot win.
+On thirteen fields from three datasets the archives take $1.3$ to $3.4$ bits per position at a tolerance of $0.05\%$ of the object size, $47$ to $68\%$ of the size reached by the strongest lists built on the published encoder MDZ, and the method carries over to unseen characters, captured Gaussian scenes, classic mesh animations and fluid particles.
+With a contract per attribute, the same loop writes dynamic scenes that a browser streams: scenes of 4D ellipsoids at $27.7\%$ of their size with every geometric value exact, and $32$ dynamic Gaussian scenes at $1.93$ bits per Gaussian and frame with every position within half a pixel.
+We also report what did not help.
 \end{abstract}
 
-\keywords{trajectory compression, animated meshes, error-bounded compression, encoder selection}
+\keywords{trajectory compression, animated meshes, dynamic Gaussian splatting, error-bounded compression, encoder selection}
 
 \maketitle
 
 \section{Introduction}
 
-A \emph{dense trajectory field} stores where each of $M$ points is at each of $T$ times.
-An animated mesh with fixed connectivity is such a field; so is a set of tracked surface points, or the centers of the primitives in a dynamic Gaussian scene \cite{kerbl2023gaussian}.
-Stored as raw 32-bit floats, each position costs 96 bits, and a few thousand points over a few hundred frames already reach tens of megabytes.
+A \emph{dense trajectory field} records where each of $M$ points is at each of $T$ times.
+An animated mesh is one; so are tracked surface points, the particles of a fluid simulation and the Gaussians of a dynamic scene \cite{kerbl2023gaussian}.
+Stored as 32-bit floats a position costs 96 bits, and a scene of a hundred thousand Gaussians over three hundred frames needs $720$\,MB for its centres and rotations alone.
 
-There is no shortage of encoders for this kind of data.
-Scientific computing offers error-bounded compressors built for particle simulations \cite{zhao2022mdz,huwald2016hrtc} and for general floating-point arrays \cite{liang2023sz3,li2023sperr,fallin2025pfpl}.
-The time-series literature offers piecewise-polynomial approximation \cite{cox1971curve,imai1986polygonal,kitsios2024mixpiece,cecchi2025spop}.
-Computer graphics offers animated-mesh compression \cite{lengyel1999compression,alexa2000pca,ibarria2003dynapack,karni2004softbody,maglo2015survey}, and recent work on Gaussian scenes sorts attributes into a grid and compresses the grid with an image codec \cite{morgenstern2024sog}.
+There is no shortage of encoders for such data.
+Scientific computing offers error-bounded compressors for particle simulations \cite{zhao2022mdz,huwald2016hrtc} and floating-point arrays \cite{liang2023sz3,li2023sperr,fallin2025pfpl}, the time-series literature piecewise polynomials \cite{cox1971curve,kitsios2024mixpiece,cecchi2025spop}, and computer graphics animated-mesh codecs \cite{lengyel1999compression,alexa2000pca,maglo2015survey} and image codecs for sorted Gaussian attributes \cite{morgenstern2024sog}.
+Which of them is smallest depends on the data and on the tolerance: on the thirteen fields of our study, a list of published encoders and compositions of them has eight different winners in $169$ selections, none in a majority, while refining any single encoder moves its size by a few percent.
 
-Which of them gives the smallest archive depends on the data and on the tolerance.
-On the thirteen fields of our study, a list of published encoders and compositions of them has eight different winners across 169 selections, none of them in a majority, and the best single candidate of one dataset is up to $2.9$ times larger than the selection on another (supplement).
-Refining one encoder moves its size by a few percent at most (\cref{sec:negative}).
+We start from a property of the contract rather than of the data.
+The bound we keep is on every position, not on the average, and under such a bound a sample whose prediction already lies within the tolerance needs nothing stored at all.
+A conventional residual coder nevertheless spends bits on every coordinate of every sample, making good values slightly better.
+If a compact model of the shared motion places most samples within the tolerance, the others can be corrected one by one and the rest left alone (\cref{fig:sparse}).
 
-This paper describes a representation that removes most of that dependence, and a system that settles the rest by measurement.
-The representation has three stages (\cref{sec:method}).
-A \emph{base} captures the motion that many points share: the principal components of the field, and for articulated motion a fitted rig beneath them.
-Both are stored as integers and rebuilt with exact arithmetic, so that every machine decodes the same numbers.
-The rank of the principal components is not a setting: an entropy estimate reads it from the spectrum of the field before anything is encoded, and it ranges from one curve at a coarse tolerance to several hundred for cloth and fluids at a tight one.
-\emph{Sparse corrections} then store a small correction for exactly the samples that the decoded base leaves outside the tolerance, and nothing for the others.
-An \emph{order} of the points, as given or along a Morton curve, completes a path.
-With these stages one path wins $154$ of the $169$ selections of the study, and the archives are $47\%$, $68\%$ and $65\%$ of the size reached by the strongest lists built on a published encoder (\cref{sec:rd}).
+\begin{figure}
+\centering
+\input{fig_sparse}
+\caption{Sparse corrections, for one coordinate of one point. The decoded base (line) follows the motion that many points share; where it lies within $\epsilon$ of the source (dots), nothing is stored. Only where the point does something of its own does the archive hold a small integer correction (arrows).}
+\label{fig:sparse}
+\end{figure}
 
-What remains open on a given field, whether a rig lies under the base and how the points are ordered, is decided by measurement:
+This gives a representation in three stages (\cref{sec:method}).
+A \emph{base} captures what many points share: the principal components of the field, and for articulated motion a fitted rig beneath them.
+Its rank is not a setting: an entropy estimate reads it from the spectrum of the field, and it ranges from one curve at a coarse tolerance to several hundred for cloth and fluids at a tight one.
+The base is stored as integers and rebuilt by exact arithmetic, so corrections bounded against the decoded base hold on every machine.
+\emph{Sparse corrections} then store a small integer for exactly the samples the base misses, and an \emph{order} of the points completes a path.
+One such path wins $154$ of the $169$ selections of the study, and the archives are $47\%$, $68\%$ and $65\%$ of those of the strongest lists built on a published encoder.
 
+What remains open on a given field, whether a rig helps and how the points are ordered, is settled by measurement:
 \begin{quote}
 \emph{Run a fixed list of candidates. Decode each result from its stored bytes. Check every original observation against the tolerance. Keep the smallest complete archive that passes.}
 \end{quote}
+This is easy to state and easy to get subtly wrong.
+A size comparison means nothing if one archive counts its permutation table and another does not, and a candidate that crashed or stopped halfway must not look like a small one.
+The system around the loop (\cref{sec:design}) is built so that such mistakes are hard to express: one record type, one table of candidates, one adapter, one search loop with written failure rules, and one decoder registry in which archive bytes never choose which code runs.
 
-This procedure is easy to state and easy to get subtly wrong.
-A size comparison is meaningless if one archive counts its permutation table and another does not, or if one candidate's error was measured and another's was only promised.
-A candidate that crashed, timed out or stopped halfway must not look like a small result.
-The system is built so that those mistakes are hard to make.
-It has five parts, each of which exists exactly once (\cref{sec:design}):
+The loop does not care what a trial measures, and so it also serves dynamic scenes (\cref{sec:beyond}).
+A scene of 4D ellipsoids \cite{hahlbohm2026fever} has no tracks for a base to share; its archive keeps every geometric code under a contract per attribute.
+A dynamic Gaussian scene does have tracks, the centres and rotations of its Gaussians at every frame, and its file holds them as the bounded fields of this paper, cut into blocks of time that a browser fetches as it plays.
 
+In summary, we contribute
 \begin{itemize}
-\item one \textbf{record}, \code{Field}, for every input field and every decoded output;
-\item one \textbf{catalogue} of candidates, stored as plain data, in which a candidate is a path through a few stages;
-\item one \textbf{adapter} that runs any catalogue row on any field;
-\item one \textbf{search loop} whose failure and timeout rules are written down;
-\item one \textbf{decoder registry}, so that the bytes of an archive never decide which module or program is executed.
-\end{itemize}
-
-Around these sit a small number of rules that we treat as non-negotiable: sizes count everything the decoder needs; a candidate that fails, times out or is only partly finished can never win; resource limits are explicit and are never raised to rescue a candidate.
-Published encoders remain in the catalogue as optional candidates, and they are the comparisons of the evaluation.
-
-The loop does not depend on what a trial measures.
-A scene of 4D ellipsoids, as 4EVER \cite{hahlbohm2026fever} writes it for its viewer, is not a trajectory field: each primitive is one set of parameters, drawn for a span of time, and there are no tracks for a base to share.
-Its candidates are built from known parts, an order of the primitives, a palette of appearance coefficients and lossless images, arranged in blocks by the time in which the primitives are drawn; the same loop decodes and audits each of them, against a contract that names what every attribute must keep (\cref{sec:primitives}).
-
-In summary, the contributions are:
-\begin{itemize}
-\item a three-stage representation for dense trajectories under a hard bound on every position: an exact shared base, sparse corrections, and an order;
-\item an estimate that computes the rank of the base from the spectrum of the field, with no fitted constant;
+\item a three-stage representation under a hard bound on every position: an exact shared base whose rank is read from the spectrum, sparse corrections, and an order;
 \item integer formats for a linear base and for a fitted rig that decode to the same bits on every machine, the rig without evaluating a trigonometric function;
 \item a selection system in which a failed, partial or unverified candidate cannot win and archive bytes cannot select code;
-\item a streamable archive for scenes of 4D ellipsoids that keeps every geometric value, or moves the centres within a bound the caller sets, selected and audited by the same loop;
-\item an evaluation on six kinds of data, including what did not help.
+\item streamable archives for scenes of 4D ellipsoids and of dynamic Gaussians, selected and audited by the same loop;
+\item an evaluation across meshes, point fields, fluids and dynamic scenes, including what did not help.
 \end{itemize}
-
-\Cref{sec:contract} states the problem and what an archive guarantees, \cref{sec:method} describes the stages, \cref{sec:design} the system, and \cref{sec:primitives} the scenes of 4D ellipsoids.
-Formats, parameters and implementation details are in the supplementary material.
-\Cref{sec:results} reports the measurements, and \cref{sec:limits} states what the evidence does and does not support.
+Formats, parameters, component studies and all further tables are in the supplementary material.
 
 
 \section{Related Work}
 
 \paragraph{Error-bounded scientific compression.}
-SZ3 \cite{liang2023sz3} composes prediction, quantization and entropy coding under a point-wise error bound.
-MDZ \cite{zhao2022mdz} specializes this to molecular dynamics, choosing between spatial and temporal prediction per block; it is the strongest of the published encoders in our mesh experiments.
-HRTC \cite{huwald2016hrtc} stores each particle track as linear pieces with quantized support points.
-SPERR \cite{li2023sperr} uses wavelets and then corrects only the values that still violate the bound, an idea our sparse coder applies to a different base (\cref{sec:sparse}); PFPL \cite{fallin2025pfpl} is a fast portable floating-point compressor.
-We use these through their authors' implementations, pinned to a specific revision, and credit their numerical cores to their authors.
-FAZ \cite{liu2023faz} is closest in spirit to our work: it auto-tunes a modular compressor.
-We differ in that our candidates are whole, unrelated programs, and the selection criterion is the audited size of the complete archive.
+SZ3 \cite{liang2023sz3} composes prediction, quantization and entropy coding under a point-wise bound, and MDZ \cite{zhao2022mdz} specializes it to molecular dynamics; MDZ is the strongest published encoder in our mesh experiments.
+HRTC \cite{huwald2016hrtc} stores particle tracks as linear pieces, and PFPL \cite{fallin2025pfpl} is a fast portable floating-point compressor.
+SPERR \cite{li2023sperr} codes wavelets and then corrects only the values that still violate the bound; our sparse corrections apply that idea to an exact base.
+FAZ \cite{liu2023faz} auto-tunes a modular compressor; our candidates are whole programs, and the criterion is the audited size of the complete archive.
+We run all of these through their authors' implementations at pinned revisions.
 
-\paragraph{Piecewise approximation of curves and time series.}
-Choosing breakpoints for piecewise polynomials is a classical problem \cite{cox1971curve,imai1986polygonal}.
-Mix-Piece \cite{kitsios2024mixpiece}, like Sim-Piece before it \cite{kitsios2023simpiece}, groups similar linear segments to save storage, and SPOP \cite{cecchi2025spop} fits quadratic splines by dynamic programming.
-Our native temporal encoder belongs to this family, and our negative results in \cref{sec:negative} concern it.
+\paragraph{Curves, time series and animated meshes.}
+Breakpoints of piecewise polynomials are a classical problem \cite{cox1971curve,imai1986polygonal}; Mix-Piece \cite{kitsios2024mixpiece,kitsios2023simpiece} groups similar segments, and SPOP \cite{cecchi2025spop} fits quadratic splines optimally.
+Animated meshes have been predicted from clustered rigid motions \cite{lengyel1999compression}, principal components \cite{alexa2000pca,karni2004softbody} and space-time neighbours \cite{ibarria2003dynapack}, as Maglo et al.\ \cite{maglo2015survey} survey.
+Our linear base is the representation of Alexa and M\"uller \cite{alexa2000pca}, and our rig a skinning decomposition \cite{james2005skinning,le2012ssdr}; we store both exactly and close them with a bounded residual.
+Mesh codecs are mostly evaluated on average or perceptual error; we enforce the worst case.
 
-\paragraph{Animated meshes.}
-Early work predicts vertex motion from clustered rigid or affine transforms \cite{lengyel1999compression}, from principal components \cite{alexa2000pca,karni2004softbody}, or from space-time neighbors \cite{ibarria2003dynapack}; Maglo et al.\ \cite{maglo2015survey} survey the field.
-Several of our native candidates (affine motion, rigid groups, a low-rank basis) are simple members of these families.
-The linear base of \cref{sec:linear} is the principal-component representation of Alexa and M\"uller \cite{alexa2000pca}, stored so that every machine decodes the same numbers and followed by an error-bounded residual.
-The rig of \cref{sec:rig} is a skinning decomposition in the sense of James and Twigg \cite{james2005skinning} and of Le and Deng \cite{le2012ssdr}, who fit bones and weights to a mesh animation; we store such a fit exactly and close it with a bounded residual.
-Most mesh codecs are evaluated on average or perceptual error.
-We instead enforce a hard maximum on every vertex at every frame, which is the guarantee the scientific compressors give.
+\paragraph{Gaussian scenes and grids.}
+Self-Organizing Gaussians \cite{morgenstern2024sog} sort the attributes of a Gaussian scene into a smooth grid and compress it as images, and the SOG format \cite{playcanvas2026sog} stores each attribute of a static scene as a lossless image.
+Dynamic scenes are commonly modelled as canonical Gaussians moved by a learned deformation field \cite{wu2024gaussians}, or as primitives in space and time such as the 4D ellipsoids of 4EVER \cite{hahlbohm2026fever}.
+A compact deformation model needs a network to play; we store instead the state the renderer receives at every frame, which any model produces and a small decoder can stream.
 
-\paragraph{Grids and video codecs.}
-Self-Organizing Gaussians \cite{morgenstern2024sog} sort the attributes of a Gaussian scene into a smooth 2D grid (PLAS) and compress the grid as images.
-We adapt the idea to positions over time with HEVC \cite{sullivan2012hevc}, and measure where it helps and where a hard error bound defeats it.
-The SOG format of PlayCanvas \cite{playcanvas2026sog} stores each attribute of a static Gaussian scene as a lossless image, positions in two images of eight bits each and the higher spherical harmonics as labels into a palette.
-
-\paragraph{Dynamic primitives.}
-A dynamic scene can also be represented by primitives in space and time.
-4EVER \cite{hahlbohm2026fever} uses 4D ellipsoids, renders them exactly with a rasterizer, and plays its scenes in a WebGL viewer; its scenes are released as files of quantized textures \cite{fever4ddata}.
-We store those files in the manner of SOG, with a clock added: the primitives are cut into blocks by the time in which they are drawn, so that a player can start anywhere.
-
-\paragraph{Learned compression.}
-Neural networks enter error-bounded compression in two ways: as the representation itself, a network that maps coordinates to values \cite{sitzmann2020siren}, or as an enhancer trained during compression to predict the error of a conventional compressor from its decoded output, as in NeurLZ \cite{jia2025neurlz}.
-Both are measured on our data in \cref{sec:negative}.
-
-\paragraph{Algorithm selection.}
-Choosing an algorithm per input is an old idea \cite{rice1976algorithm}, usually approached by predicting performance from features of the input.
-We take the least clever form on purpose: run the candidates and measure.
-For compression this is affordable, because the decoder runs only the winner and the result can be verified exactly.
+\paragraph{Learned compression and algorithm selection.}
+A network can be the representation itself \cite{sitzmann2020siren} or an enhancer that predicts the error of a conventional archive \cite{jia2025neurlz}; we measure both.
+Choosing an algorithm per input is an old idea \cite{rice1976algorithm}, usually by predicting performance from features.
+We take its least clever form on purpose: run the candidates and measure, which is affordable because the decoder runs only the winner and the result can be verified exactly.
 
 \section{The Problem and the Contract}
 \label{sec:contract}
 
 \paragraph{Input.}
-A field is an array $X$ of shape $(M, T, 3)$: $M$ tracks, $T$ shared sample times, three coordinates.
-Optional members describe what else the application knows:
-a visibility mask $V$ of shape $(M,T)$ for points that are born late, retire early or are hidden for a while;
-a triangle list for a mesh;
-integer track identities and labels.
+A field is an array $X$ of shape $(M, T, 3)$: $M$ tracks at $T$ shared times.
+Optional members describe what else is known: a visibility mask $V$ of shape $(M,T)$ for points that are born late, retire early or hide for a while; a triangle list; integer identities and labels.
 
 \paragraph{Error.}
-The user gives one number, $\epsilon$, in the units of the data.
-An archive is acceptable only if every observed position is reproduced to within $\epsilon$ in Euclidean distance, after the decoded value has been cast back to the original number type:
+The caller gives one number, $\epsilon$, in the units of the data.
+An archive is acceptable only if every observed position comes back within $\epsilon$ in Euclidean distance, after the decoded value is cast back to the original number type:
 \begin{equation}
 \max_{(i,j)\,:\,V_{ij}=1}\ \bigl\lVert X_{ij}-\widehat{X}_{ij}\bigr\rVert_2 \;\le\; \epsilon .
 \label{eq:bound}
 \end{equation}
-This is a bound on the worst point, not on the average.
-It is also a bound on the vector, which is stricter than bounding each coordinate: three coordinate errors of $0.009$ give a vector error of $0.0156$ and violate $\epsilon=0.01$.
-Encoders that bound coordinates are therefore run with a tightened tolerance and still audited against \cref{eq:bound}.
+This bounds the worst point, not the average, and the vector, not each coordinate: three coordinate errors of $0.009$ violate $\epsilon=0.01$.
+Encoders that bound coordinates run with a tightened tolerance and are audited against \cref{eq:bound} all the same.
 
 \paragraph{What must come back unchanged.}
-Times, visibility, identities, labels, triangle indices, the number type and the order of tracks are returned exactly.
-Hidden samples come back as ``not a number''; they are never filled in.
-Dropping tracks or samples is not a compression technique here.
-It is possible only when the caller explicitly allows it, and is then reported separately.
+Times, visibility, identities, labels, triangles, the number type and the order of tracks are returned exactly, and hidden samples come back as ``not a number''.
+Dropping tracks is not a compression technique here; it needs the caller's explicit permission and is reported separately.
 
 \paragraph{Size.}
-The size of a result is the size of the complete archive: coefficients, but also clocks, masks, identities, triangles, permutations, shared models and headers.
-We report the rate in bits per observed position,
-\begin{equation}
-R = \frac{8\,\sum_i B_i}{\sum_i n_i},
-\end{equation}
-where $B_i$ is the archive size of field $i$ in bytes and $n_i$ its number of observed XYZ positions.
-A method that looks small because its permutation table was not counted is not small.
+The size of a result is that of the complete archive: coefficients, but also clocks, masks, identities, triangles, permutations, shared models and headers.
+We report bits per observed position, $R = 8\sum_i B_i / \sum_i n_i$, for archives of $B_i$ bytes holding $n_i$ observed positions.
 
 \paragraph{What is not promised.}
-The bound covers positions at the original sample times.
-It says nothing about velocities, normals, self-intersection or motion between samples.
-And a finite search over a fixed list finds the best candidate on the list, not the best possible encoding.
+The bound covers positions at the original times, not velocities, normals or motion between samples.
+A finite search finds the best candidate on its list, not the best possible encoding.
 
 \section{Method}
 \label{sec:method}
 
-An archive is written by one \emph{path} with three stages.
-An \emph{order} arranges the points, as given or along a space-filling curve.
-A stack of \emph{bases} describes the motion that many points share, and is stored as integers so that every machine rebuilds the same numbers.
-\emph{Sparse corrections} then store a small integer correction for exactly those samples that the decoded bases leave outside the tolerance.
-The system measures a short list of such paths on the field at hand and keeps the smallest archive that passes the audit of \cref{eq:bound} (\cref{sec:design}).
-This section describes the stages; \cref{sec:defaults} lists the paths that are measured by default.
+An archive is written by one \emph{path} of three stages: an order of the points, a stack of bases that describes the motion they share, and sparse corrections for what the bases leave outside the tolerance.
+This section describes the stages; \cref{sec:defaults} lists the paths measured by default.
 
 \subsection{Bases and a bounded last layer}
 \label{sec:residual}
 
-A \emph{base} describes motion that many points share: a set of shared curves, a rig, a lattice.
 A base promises nothing about its error.
 What it leaves is handed to the next layer, and the last layer is always a coder that bounds the error of what it is given.
-The audit checks the sum of all layers against the source, so a poor base costs bytes and never correctness.
-This is what lets a base be an ordinary candidate: a path with it is one more row whose archive is larger or smaller than the others.
-In a field with births and retirement, a base is fitted separately to each group of tracks that are visible over the same interval, so it never has to describe a point that is not there.
+The audit checks the sum of all layers against the source, so a poor base costs bytes and never correctness, and a path with a base is simply one more candidate whose archive is larger or smaller than the others.
 
-One rule makes layering safe.
-Each layer is serialized and decoded \emph{first}, and the next layer is formed against the decoded result.
-Forming a residual against a model as it was fitted, at higher precision than it is stored, would leave the decoder with a slightly different prediction than the encoder assumed, and the bound would silently no longer hold.
-
-For the bases of the default paths the rule is stricter: the decoded base must be the same on every machine, to the last bit, because the corrections are bounded against exactly those numbers.
-These bases are therefore stored as integers and rebuilt from products and sums of integers small enough to be exact in whatever order they are formed, followed by a fixed, short sequence of double-precision operations that the IEEE standard defines exactly.
+One rule makes layering safe: each layer is serialized and decoded \emph{first}, and the next layer is formed against the decoded result.
+A residual formed against a model as it was fitted, at higher precision than it is stored, would leave the decoder with a slightly different prediction than the encoder assumed, and the bound would silently fail.
+For the bases of the default paths the rule is stricter still: the decoded base must be the same on every machine to the last bit, because the corrections are bounded against exactly those numbers.
+These bases are therefore stored as integers and rebuilt from sums of products small enough to be exact in any order, followed by a short, fixed sequence of correctly rounded double-precision operations.
 No decoder of a base calls a library function whose result may differ between systems.
-The audit would catch a violation of either rule on the machine that encodes; the rules prevent it on the machines that decode.
 
 \subsection{Linear base}
 \label{sec:linear}
 
 Subtract from every point the mean position of its frame, and approximate what remains by $k$ curves in time that all points share, with one coefficient per point and curve: the principal components of the field \cite{alexa2000pca}.
-Curves and coefficients are stored as integers, each curve at a precision chosen so that rounding it moves no point by more than a quarter of $\epsilon$, the coefficients in steps of $\epsilon$ or coarser.
-A row serializes its one fit at a few coefficient steps and keeps the smallest total.
-It stores the coefficients of a point either as they are or as differences from those of neighbouring points, along the triangles of a mesh or among the nearest points the decoder has already read.
-These choices are made inside the row, by measured bytes, and add no rows.
-For point fields the base is fitted to each group of tracks that are visible together.
+Each curve is stored as integers at a precision chosen so that rounding it moves no point by more than a quarter of $\epsilon$, and the coefficients in steps of $\epsilon$ or coarser.
+Inside the row, by measured bytes, one fit is serialized at a few coefficient steps, and the coefficients of a point are stored as they are or as differences from those of its neighbours along the triangles of a mesh or among the nearest points already read; none of these choices adds a row.
+In a field with births and retirement, a base is fitted to each group of tracks that are visible over the same interval, so it never has to describe a point that is not there.
 
 \subsection{The rank, from the spectrum}
 \label{sec:rank}
 
-A linear base under sparse corrections trades a model for exceptions: every further curve costs coefficients and saves corrections.
-Where the sum is smallest depends on how fast the singular values of the field fall and on the tolerance, and no fixed rank is right everywhere: at a tolerance of $0.01\%$ of the object size a garment is smallest at a rank of up to $384$ and a tile of fluid particles at $256$, while at a coarse tolerance two or three curves suffice.
-The decomposition that fits the base gives its truncation at every rank.
-Before anything is encoded, the row therefore estimates the total for ranks from $1$ to $512$ in half-octave steps: the entropy of the quantized coefficients and curves, of the choice of samples the truncated base leaves outside $\epsilon$, and of the corrections those samples would get.
+Under sparse corrections, a linear base trades a model for exceptions: every further curve costs coefficients and saves corrections.
+Where the sum is smallest depends on how fast the singular values fall and on the tolerance, and no fixed rank is right everywhere: at $0.01\%$ of the object size a garment is smallest at a rank of up to $384$, while at a coarse tolerance two or three curves suffice.
+The decomposition that fits the base gives its truncation at every rank, so before anything is encoded the row estimates the total for ranks from $1$ to $512$ in half-octave steps: the entropy of the quantized coefficients and curves, of which samples the truncated base leaves outside $\epsilon$, and of the corrections those samples would get.
 The estimate has no fitted constant.
-It overstates the bytes, but it orders ranks as measured archives do: on the twelve mesh fields of \cref{tab:data} at three tolerances it named the rank of the smallest of six or eight real archives in $31$ of $36$ cases, and its worst miss cost $4.4\%$ (supplement).
-The rank is stored in the model, so the decoder does not repeat the estimate.
+It overstates the bytes, but it orders ranks as real archives do: on the twelve mesh fields at three tolerances it named the rank of the smallest of six or eight measured archives in $31$ of $36$ cases, and its worst miss cost $4.4\%$.
 
 \subsection{Fitted rig}
 \label{sec:rig}
 
 A character animated by a skeleton can be described by the skeleton.
-We fit one to the field, as skinning decomposition does \cite{james2005skinning,le2012ssdr}: $32$ or $64$ rigid bones, and for every vertex up to four of them with weights that are positive and sum to one, with the first frame as rest pose.
+We fit one, as skinning decomposition does \cite{james2005skinning,le2012ssdr}: $32$ or $64$ rigid bones, and for every vertex up to four of them with positive weights that sum to one, with the first frame as rest pose.
 No rig has to come with the data; when the fit is poor the path is simply large.
-Rest pose and translations are stored in steps of half the tolerance, weights in 255ths, and each rotation as a quaternion with integer components that is not normalized.
-A rotation matrix multiplied by the squared length of its quaternion has integer entries, so the decoder rotates a rest position with an integer product and never evaluates a sine or a cosine.
-A linear base of rank $64$ can then be fitted to what the decoded rig leaves.
-
-The fit alternates between the bones' rigid motions \cite{kabsch1976solution} and the vertices' weights, and it is the most expensive step of a path that contains a rig.
-The motions of the bones are therefore fitted on every fourth vertex of a mesh, as long as at least $512$ vertices remain, and every vertex then takes its bones and its weights once against those motions.
-A fit on all vertices takes about twice as long and makes the archives of such a path $0.6$ to $4\%$ smaller, depending on the data (\cref{sec:ablation}).
+Rest pose and translations are stored in steps of half the tolerance, weights in 255ths, and each rotation as an unnormalized quaternion with integer components.
+A rotation matrix multiplied by the squared length of its quaternion has integer entries, so the decoder rotates a rest position with an integer product and never evaluates a sine.
+A linear base of rank $64$ is then fitted to what the decoded rig leaves.
+The fit alternates between the bones' rigid motions \cite{kabsch1976solution} and the vertices' weights, and the motions are fitted on every fourth vertex (keeping at least $512$): a fit on all vertices takes twice as long and makes the archives of such a path only $0.6$ to $4\%$ smaller.
 
 \subsection{Sparse corrections}
 \label{sec:sparse}
 
-A coder that quantizes a residual spends bits on every coordinate of every sample.
-A bound on the worst point does not ask for that: where the decoded base already lies within $\epsilon$ of the source, nothing has to be stored.
-The sparse coder stores a small integer correction for exactly the other samples, together with their positions.
-The encoder tests the 32-bit value the decoder will form, so the bound holds without a safety margin.
-SPERR \cite{li2023sperr} corrects the outliers of a wavelet approximation in the same spirit; here the approximation is a base that decodes to the same bits everywhere, which the coder requires.
-Because a sample the base misses costs only one correction, the base itself can be stored coarsely, and a base that explains less is penalized gently.
+For every sample the decoder forms the 32-bit value of the decoded base plus an integer vector times a step $s$, the side of a cube that fits in the sphere of radius $\epsilon$.
+The encoder sets the vector to zero wherever the base already lies within $\epsilon$ of the source, and elsewhere corrects one coordinate after another until the sample passes.
+Only the nonzero vectors are stored, with their positions.
+Because the encoder tests the very 32-bit value the decoder will form, the bound holds without a safety margin and none of the tolerance is held in reserve.
+Because a sample the base misses costs only one small correction, the base itself can be stored coarsely, and a base that explains less is penalized gently: on the characters of the study at the middle tolerance of \cref{sec:setup}, $99\%$ of the samples need nothing, and the corrections are $7\%$ of the archive.
 The coder needs no external program.
 
 \subsection{Order, groups and tiles}
 \label{sec:order}
 
 Predictors of coefficients work better when neighbours in the array are neighbours in space.
-A Morton order \cite{morton1966} sorts the tracks along a space-filling curve computed from their first positions; it changes nothing about the values and costs one stored permutation, which is counted.
-A mesh keeps its given order, and its triangles tell the coder which vertices are neighbours.
-Points with births and retirement are grouped by the interval over which they are visible, and each group has its own base.
-A field too large for one selection is cut into \emph{tiles} of spatial neighbours along the same curve, each tile is one complete selection, and a mesh above the limits stores its triangle list once, uncut (\cref{sec:loop}).
+A Morton order \cite{morton1966} sorts tracks along a space-filling curve through their first positions, at the price of one stored and counted permutation; a mesh keeps its order, and its triangles name the neighbours.
+A field too large for one selection is cut into \emph{tiles} of spatial neighbours along the same curve, each tile a complete selection, and a mesh above the limits stores its triangle list once, uncut.
 
 \subsection{The paths measured by default}
 \label{sec:defaults}
@@ -291,39 +221,11 @@ Either & \code{fast} & \code{basis+sparse}\\
 \end{tabular}
 \end{table}
 
-\Cref{tab:profiles} lists the paths a selection measures when the caller names nothing else.
-A mesh gets two: the linear base at its computed rank, and a rig of $32$ bones under a linear base of rank $64$, both closed by sparse corrections.
-A point field gets four: differences in time, polynomial pieces in time, and the linear base with sparse corrections in the given order and in Morton order.
-None needs an installed program, so the archives of the default system are written and read by one body of deterministic code.
-The profile \code{fast} holds the one path that is chosen most often and measures nothing else; \code{sparse-thorough} adds two paths with a rig of $64$ bones.
-\Cref{sec:choice} measures what each profile costs and gives up.
-
-\subsection{Other candidates}
-\label{sec:encoders}
-
-The catalogue holds further candidates, which serve as comparisons in \cref{sec:results} and can be named in a profile.
-
-\paragraph{Differences in time.}
-Round every coordinate to a grid fine enough for $\epsilon$, then store each value as its difference from the previous frame (\code{delta}) or the difference of differences (\code{delta2}).
-Smooth motion gives small numbers, which a general-purpose entropy coder \cite{collet2021zstd} stores cheaply.
-
-\paragraph{Polynomial pieces in time.}
-Replace each track by a chain of constant, linear, quadratic or cubic pieces between chosen breakpoints, and store only the breakpoints and control values (\code{temporal}).
-A greedy pass extends each piece as far as the tolerance allows.
-The stored integers are split into bit planes before entropy coding.
-
-\paragraph{Shared motion.}
-The common motion of a region can also be an affine map (\code{affine}), a few rigid groups (\code{rigid}), a coarse lattice of control points (\code{control}), or a local low-rank basis; these are small versions of classical animated-mesh ideas \cite{lengyel1999compression,alexa2000pca}.
-
-\paragraph{Published encoders.}
-MDZ \cite{zhao2022mdz}, HRTC \cite{huwald2016hrtc}, SPERR \cite{li2023sperr}, PFPL \cite{fallin2025pfpl} and Mix-Piece \cite{kitsios2024mixpiece} run as external programs built from their authors' sources at a pinned revision.
-The adapter converts the vector tolerance to what each program expects, adds the framing a complete archive needs (exact clock, triangles, identities), and audits the result like any other candidate.
-MDZ can also take the place of the sparse coder as the last stage of a path, after any order and any stack of bases, or after a lattice; these \emph{MDZ compositions} are the strongest candidates that are built on a published encoder.
-
-\paragraph{Grid and video.}
-Following Self-Organizing Gaussians \cite{morgenstern2024sog}, the tracks can be arranged on a square grid so that neighbours are similar, written as one image per frame, and compressed as an image sequence with HEVC \cite{sullivan2012hevc} through FFmpeg \cite{ffmpeg} and x265 \cite{x265}.
-To respect \cref{eq:bound}, the quantization to image samples carries the loss and the video itself is coded losslessly.
-The grid sort is the only part of the system that can use a GPU, and decoding never needs one.
+A mesh gets two paths by default, the linear base at its computed rank and a rig of $32$ bones under a linear base of rank $64$; a point field gets four, among them the linear base in the given and in Morton order (\cref{tab:profiles}).
+None needs an installed program, so the default archives are written and read by one body of deterministic code.
+The profile \code{fast} measures only the path chosen most often.
+The catalogue holds further candidates that serve as comparisons and can be named in a profile: differences and polynomial pieces in time, small motion models (affine maps, rigid groups, a control lattice), a grid of the tracks coded as lossless video \cite{morgenstern2024sog,sullivan2012hevc}, and the published encoders, run from their authors' sources and framed so that their archives are complete.
+MDZ can also take the place of sparse corrections after any order and stack of bases; these \emph{MDZ compositions} are the strongest candidates built on a published encoder.
 
 \section{System Design}
 \label{sec:design}
@@ -336,71 +238,15 @@ The grid sort is the only part of the system that can use a GPU, and decoding ne
 \end{figure*}
 
 \Cref{fig:overview} shows the whole system.
-The guiding idea is that anything two workflows have in common should exist once, and anything that could let a wrong result win should be impossible to express.
+Its guiding idea is that anything two workflows share exists once, and anything that could let a wrong result win is impossible to express.
 
-\subsection{One record}
-
-Every encoder accepts, and every decoder returns, the same immutable record:
-positions and times, plus whichever optional members the data has (visibility, triangles, identities, labels).
-The record knows its own \emph{scope}: a field with triangles is a mesh, a field with identities is an observed field, anything else is a plain point field.
-
-This sounds trivial.
-Its value is that nothing is converted: every conversion between record types is a place where an identity array or a number type can be lost.
-With one record, ``the decoder returned what the encoder was given'' is a single comparison.
-A decoder never invents a member the archive does not hold: a point archive decodes to a field without triangles, not to one with an empty triangle list.
-A scene of 4D ellipsoids (\cref{sec:primitives}) is not a field and has a record of its own, which holds the integer codes of every primitive; the loop, the adapter and the registry treat it like the first.
-
-\subsection{One catalogue}
-
-The candidates are rows of a table, written as plain data:
-\begin{quote}
-\footnotesize
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lll@{}}
-label & engine & settings\\
-\midrule
-\code{native-temporal} & native & polynomial pieces\\
-\code{mdz-morton} & MDZ, spatial & Morton order\\
-\code{hrtc} & author & its quantization profile\\
-\code{plas-hevc} & video & grid sorted on the CPU\\
-\code{basis+sparse} & staged & linear base, sparse\\
-\code{morton+rig64+mdz} & staged & Morton order, rig, MDZ\\
-\end{tabular}
-\end{quote}
-A \emph{profile} such as \code{balanced}, \code{sparse} or \code{with-sparse} is an ordered list of labels.
-The order is the trial order, and it also breaks ties: of two archives with the same size, the earlier candidate wins, so a run is reproducible.
-A profile has at most twelve members.
-
-Not every row is a method with a name.
-The last two rows above are \emph{paths}: an order of the points, a stack of bases, and the coder that closes what the bases leave within the tolerance (\cref{sec:method}).
-Each of these stages has a few values, the table holds a row for every combination that is defined, and the label spells the path.
-A catalogue built this way grows by adding a value to a stage, not by adding a method, and a new value meets every value of the other stages at once.
-
-The table contains no code and imports none.
-Two consumers read it.
-The selector runs its rows.
-The \emph{capability listing}, which answers ``what could run on my data?'', prints them.
-Because both read the same table, the description of what the system can do and what it actually does cannot drift apart.
-Listing capabilities also loads no numerical library and starts no external program, so it is safe to call before any resource limit is in place.
-
-\subsection{One adapter}
-
-The encoders are a mixed group.
-Some are Python modules in this repository, some are external programs written by other authors, and one needs a GPU.
-Their calling conventions differ.
-A single function, \code{encode(row, field, $\epsilon$)}, hides this: it looks at the row's engine and the field's scope and calls the right encoder in the right way.
-The selectors never import an encoder themselves.
-
-Two details matter.
-First, the adapter only encodes.
-It returns bytes that nobody has checked yet, and says so.
-Second, a companion function reports \emph{why} a row cannot run, without running it: a missing program, an input in 64-bit floats where an external encoder accepts only 32-bit, a GPU helper that was not configured.
-An unavailable candidate is recorded as skipped with its reason.
-It is never replaced by something similar.
-In particular, if the GPU ordering was requested and is unavailable, the CPU version is not substituted, because the two do not produce the same bytes.
-
-\subsection{One search loop}
-\label{sec:loop}
+\paragraph{One record, one catalogue, one adapter.}
+Every encoder accepts and every decoder returns the same immutable record, \code{Field}: positions and times plus whichever optional members the data has.
+Nothing is converted between record types, so no identity array or number type can be lost on the way, and ``the decoder returned what the encoder was given'' is a single comparison.
+The candidates are rows of a table written as plain data, and a \emph{profile} is an ordered list of at most twelve labels whose order also breaks ties, so a run is reproducible.
+Most rows are paths, and the table holds a row for every combination of stage values, so the catalogue grows by adding a value to a stage, which then meets every value of the others under the same audit.
+The selector runs the rows and a capability listing prints them from the same table, without loading a numerical library, so what the system says it can do and what it does cannot drift apart.
+One adapter, \code{encode(row, field, $\epsilon$)}, hides the calling conventions of Python modules, external programs and a GPU helper; a companion function says \emph{why} a row cannot run, and an unavailable candidate is recorded as skipped, never replaced by something similar.
 
 \begin{algorithm}[t]
 \caption{The search loop. Every selector in the system is this loop with a different \textsc{Trial}.}
@@ -426,111 +272,75 @@ In particular, if the GPU ordering was requested and is unavailable, the CPU ver
 \end{algorithmic}
 \end{algorithm}
 
-\Cref{alg:search} is the entire selection method.
-The rules it encodes are simple.
-We list them because each closes a specific way for a wrong result to win.
-
-\begin{description}
-\item[A candidate wins only after a fresh decode.]
-The archive is decoded from its serialized bytes by the same decoder a user would run, and the result is compared with the source.
-The encoder's own estimate of its error is not trusted.
-\item[Failure is evidence.]
-Any error inside a trial fails that candidate and only that candidate.
-The failure is written into the result with its reason, and the search continues.
-\item[Partial results do not exist.]
-A trial returns a complete archive or raises an error.
-There is no state in which a half-finished candidate has a size that could be compared.
-\item[Timeouts are attributed correctly.]
-An external encoder that exceeds its own allowance fails as a candidate.
-Only when the deadline of the \emph{whole} search has passed does the search stop, and then it reports that it is incomplete and names no winner.
-\item[The evidence always survives.]
-The rows measured so far travel with every outcome, including failures and timeouts.
-\item[The code must hold still.]
-A fingerprint of the source files is taken before and after a search; a run during which the implementation changed is rejected.
-\end{description}
-
-The result of a search is therefore two things: the winning archive, and a table of every candidate with its size, measured error, time, or reason for failing.
+\paragraph{One search loop.}
+\Cref{alg:search} is the entire selection method, and each of its rules closes one way for a wrong result to win.
+A candidate wins only after a fresh decode by the decoder a user would run; the encoder's own estimate of its error is not trusted.
+Failure is evidence: an error fails that candidate alone, is written down with its reason, and the search goes on.
+A trial returns a complete archive or raises, so a half-finished candidate never has a size.
+An encoder that exceeds its own allowance fails as a candidate; only when the deadline of the whole search has passed does the search stop, and then it names no winner.
+The rows measured so far travel with every outcome, and a fingerprint of the source files taken before and after rejects a run during which the code changed.
+The result is two things: the winning archive, and a table of every candidate with its size, error and time or its reason for failing.
 The second is what makes the first believable.
 
-\paragraph{Three scopes, one loop.}
-The system serves three kinds of input, and they differ only in what a trial measures.
-For a \emph{mesh} and for an \emph{observed field} (points with identities, births and retirement), the fields are small enough to try every candidate on the complete data, so the winner is exact for the list.
-A field too large for that is cut into pieces that are not.
-An observed field above the limits is cut into \emph{tiles} of spatial neighbours along a Morton curve, and each tile is one complete selection, so different tiles of one field may end up with different encoders; the archive is a container of the tile archives and the rows each tile holds, and every tile is decoded from the container and audited again before it is returned.
-A mesh above the limits is cut the same way: its vertices are tiled as points, and its triangle list is stored once, uncut.
-Long mesh sequences are cut into blocks of frames, each of which is a small mesh problem.
-Only a \emph{point field} that is processed as a stream is treated differently: a trial runs on a sample of tracks, the loop picks a method, the stream is then encoded in batches with that method, and every batch is decoded and audited as it is written.
-There the pilot proposes; it does not certify.
-Scenes of 4D ellipsoids are a fourth kind of input, and a trial runs on the complete scene (\cref{sec:primitives}).
+\paragraph{One decoder registry, explicit budgets.}
+An archive begins with a short header that names its format, and decoding looks that name up in a fixed table that maps it to one decoder in this code base.
+An archive cannot name a module to import or a program to run, and one header parser checks lengths and a checksum before allocating anything.
+Every action runs under stated limits: one CPU and one numerical thread, a cap on working memory, to which the incumbent archive is charged too, and a deadline.
+Limits are part of the question: ``the smallest archive these candidates produce in two minutes with 256\,MiB'' is well defined, and a limit is never raised so that a favoured candidate can finish, because a selection whose budget depends on who is winning is no longer a measurement.
 
-\subsection{One decoder registry}
+\paragraph{Scopes.}
+The kinds of input differ only in what a trial measures.
+A mesh and a field with births and retirement are small enough to try every candidate on the complete data, so the winner is exact for the list; larger ones are cut into tiles, each a complete selection, and every tile is decoded from the container and audited again before it is returned.
+Long mesh sequences are cut into blocks of frames.
+Only a point field processed as a stream is chosen on a sample of tracks, and there every batch is audited as it is written: the pilot proposes, it does not certify.
+The scenes of \cref{sec:beyond} are measured whole.
+One command, \code{trajectory}, decides the scope from its inputs, and one viewer opens every archive through the same registry.
 
-An archive begins with a short header that names its format.
-Decoding looks that name up in a fixed table that maps each known format to exactly one decoder in this code base.
-That is the only way a decoder is ever chosen.
-An archive cannot name a module to import or a program to run.
-External decoders are used only when the caller supplies the path to the program, and the adapter checks the program's identity before trusting its output.
+\section{Beyond Trajectory Fields}
+\label{sec:beyond}
 
-All archive formats share one header parser.
-It reads the fixed-size prefix, checks lengths and a checksum before allocating anything, and does this without loading a numerical library, so a file can be identified and rejected cheaply.
-Because there is one parser, every format gets the same checks.
+Two kinds of dynamic scene reach the same loop with a contract of their own.
+Both are files that a browser plays while it downloads them, so both cut time into blocks that a player fetches in order.
 
-\subsection{Explicit budgets}
-
-Every action runs under stated limits: one CPU and one numerical thread by default, a cap on working memory (256\,MiB by default), a cap on the address space of the process, and a deadline.
-External programs get their own caps.
-The incumbent archive that the loop is holding counts against the working memory like everything else.
-
-Limits are part of the question being asked.
-``The smallest archive that these candidates can produce in two minutes with 256\,MiB'' is a well-defined result.
-If a candidate hits a limit, that is recorded, and the answer stands.
-Limits are never raised automatically so that a favored candidate can finish, because a selection whose budget depends on who is winning is no longer a measurement.
-
-\subsection{One command}
-
-The user-facing surface is one program with a handful of verbs: \code{inspect}, \code{compress}, \code{decode}, and a few more for sequences and for viewing.
-The viewer, \code{player}, opens every archive through the decoder registry of \cref{sec:design}, so there is no second decoder to keep in step.
-\code{compress} decides the scope from the inputs it is given (triangles mean a mesh, identities mean an observed field, the first bytes of a 4EVER file a scene of ellipsoids); \code{decode} reads the format name from the file.
-Each run writes into a new directory and refuses to overwrite an old one, so the evidence of an earlier decision is never lost by accident.
-
-\section{Scenes of 4D Ellipsoids}
+\subsection{Scenes of 4D ellipsoids}
 \label{sec:primitives}
 
-The loop of \cref{alg:search} also serves an input that is not a trajectory field: a scene of 4D ellipsoids, as 4EVER \cite{hahlbohm2026fever} writes it for its viewer.
-
-\paragraph{The input.}
-Each primitive is an ellipsoid in space and time.
-Cut at a frame it is a 3D ellipsoid whose centre moves along a straight line, and the viewer draws it only near its temporal mean.
-The file stores for every primitive a centre in half-precision floats, a temporal mean and extent, two rotations, three scales, a base colour with opacity and up to $45$ codes of spherical harmonics, all as integers in the textures the viewer uploads.
-A primitive is one set of parameters, not a sequence of positions, so the bases of \cref{sec:method} have nothing to share, and the viewer needs its codes back, not positions within a tolerance.
-
-\paragraph{The contract.}
-Acceptance is per attribute, not by $\epsilon$.
-The header and every code of the centre, the time, the rotations, the scales, the colour and the opacity come back bit for bit.
-The codes of the spherical harmonics come back exactly or, by default, as the palette entry the encoder assigned; their error is measured in the units of the viewer and reported, not bounded.
-A caller may relax one attribute under a contract of its own: with a position bound, each centre may move by at most a given distance, in scene units or as a fraction of the primitive's smallest scale.
-The rest of a primitive's motion follows from codes kept exactly, so its centre moves by the same vector at every time.
-The order of the primitives is not kept.
-Like dropping tracks in the other scopes (\cref{sec:contract}), this needs the caller's explicit permission, and it is not without effect: the viewer's stochastic transparency draws its samples in primitive order, so a reordered scene renders with other sampling noise.
+\paragraph{Input and contract.}
+4EVER \cite{hahlbohm2026fever} represents a scene by ellipsoids in space and time.
+Cut at a frame, each is a 3D ellipsoid whose centre moves along a line, drawn only near its temporal mean; the file stores its centre in half-precision floats, its time, rotations, scales, colour and opacity, and up to $45$ codes of spherical harmonics, all as integers in the textures the viewer uploads.
+A primitive is one set of parameters, not a sequence of positions, so the bases have nothing to share, and the viewer needs its codes back, not positions within a tolerance.
+Acceptance is therefore per attribute: every code of the geometry, the motion, the colour and the opacity comes back bit for bit, and the spherical harmonics exactly or, by default, as the entry of a palette, with their error measured and reported.
+A caller may relax the centres under a bound of its own.
+The order of the primitives is not kept, which needs explicit permission, as dropping tracks does.
 
 \paragraph{The archive.}
-An archive is a short index followed by the data it points to.
-Time is cut into segments of $30$ frames.
-A primitive belongs to the segments in which the viewer draws it, and the primitives that begin and end in the same segments form a block; a block of fewer than $4{,}096$ primitives joins one that begins in the same segment and lasts longer.
-A player that starts at a segment reads the blocks that cover it, and then at each new segment only the blocks that begin there.
-This is the grouping by the interval of visibility that the archives of observed fields use, at the grain of segments.
-Inside a block the primitives follow a Morton curve \cite{morton1966} over the three coordinates and the temporal mean and are laid out in Z order on a square, so that neighbours in the image are neighbours in space and time.
-As in SOG \cite{playcanvas2026sog}, each attribute becomes a lossless WebP image \cite{zern2024webp}, and the centre takes two, for the high and the low byte of its codes.
-By default the spherical harmonics are replaced by labels into a palette of $65{,}536$ entries, fitted to all primitives of the scene by five Lloyd iterations \cite{lloyd1982least}: each primitive stores a 16-bit label, and the palette is stored once beside the header, both deflated \cite{deutsch1996deflate}.
-The exact mode stores the codes themselves as images.
-The format is shared with a stand-alone compressor and a browser decoder written for the 4EVER viewer, and for the same input the two compressors write the same bytes.
+Time is cut into segments of $30$ frames, and the primitives that are drawn in the same segments form a block, so that a player that starts at a segment reads only the blocks that cover it.
+Inside a block the primitives follow a Morton curve over space and time, laid out on a square so that neighbours in the image are neighbours in the scene, and as in SOG \cite{playcanvas2026sog} each attribute becomes a lossless WebP image \cite{zern2024webp}.
+The spherical harmonics become 16-bit labels into a palette of $65{,}536$ entries fitted by Lloyd iterations \cite{lloyd1982least}.
+The candidates differ in the order inside a block (Morton, or Morton refined by PLAS \cite{morgenstern2024sog}); a trial writes the archive, decodes it, packs the file the viewer reads, parses it again and compares every primitive with its source.
+The format is shared with a stand-alone compressor for the 4EVER viewer, which writes the same bytes.
 
-\paragraph{Candidates and the audit.}
-Reading the file, fitting the palette and forming the blocks happen once per selection, in the source order, so the candidates differ only in the order inside each block: the Morton order (\code{morton}, the default), or that order with every aligned square of $64\times64$ primitives sorted again by PLAS \cite{morgenstern2024sog} on their centres (\code{morton+plas}).
-A trial writes the archive and decodes it from its bytes, packs the result into the file the viewer reads, parses that file again, and compares every primitive with its source through the permutation the encoder wrote.
-Under a position bound it also checks that the archive holds exactly the centres the encoder assigned and that each lies within its bound of the source.
-It also checks that every primitive lies in a block that holds it in every segment in which it is drawn.
-The registry maps the archive's magic bytes to one decoder like any other format, and the budgets of \cref{sec:design} apply: scenes are unpacked, packed and audited in slices of $32{,}768$ primitives, so that the memory a selection needs is known before it starts.
+\subsection{Dynamic Gaussian scenes}
+\label{sec:splats}
+
+\paragraph{Input.}
+A dynamic Gaussian scene trained with a deformation field \cite{wu2024gaussians} is a fixed set of Gaussians whose state changes over time.
+Evaluated at every frame it gives a dense field per attribute: the centres and rotations of all Gaussians, and in some scenes their scales or the base colour of their spherical harmonics, while the opacity and the higher harmonics stay fixed.
+Each moving attribute is a trajectory field in the sense of \cref{sec:contract}, the rotations written as rotation vectors unwrapped along time.
+
+\paragraph{Contract.}
+Every moving field has its own Euclidean bound at every Gaussian and frame: the centre in scene units, the rotation vector in radians, which also bounds the rotation angle, the scale and the base colour in theirs.
+The fixed appearance is coded once, with small codebooks for scale and base colour, eight bits of opacity and a palette of the higher harmonics, and its error is reported, not bounded.
+Gaussians are stored in an order of the encoder's choosing, which the caller must allow; the permutation is stored, counted and undone by the decoder.
+
+\paragraph{The file.}
+A \code{.tgs} file is an index followed by parts that a player fetches by range request, each with its own checksum.
+The first part is the appearance.
+A Gaussian whose every field stays within half its bound of the first frame is \emph{static}: its state is stored there once, and the blocks hold nothing for it.
+Time is then cut into blocks, and each block holds, for every moving field, a tiled field of the moving Gaussians in Morton order, every tile the linear base at its computed rank with sparse corrections, or raw samples where a tile is too small for a base.
+That subset of the system's formats is deliberately small, so that a decoder in the browser reproduces every sample bit for bit.
+The open choice is the block length: a longer block shares each base across more frames, a shorter one lets a player start sooner.
+The default list measures blocks of $30$ and $60$ frames, each candidate a complete file that is decoded from its bytes and audited at every Gaussian and frame of every field.
 
 \section{Evaluation}
 \label{sec:results}
@@ -539,7 +349,7 @@ The registry maps the archive's magic bytes to one decoder like any other format
 \label{sec:setup}
 
 \begin{table}
-\caption{The thirteen fields. $D_0$ is the diagonal of the bounding box in the first frame, in the units of the data.}
+\caption{The thirteen fields of the study. $D_0$ is the diagonal of the bounding box in the first frame, in the units of the data.}
 \label{tab:data}
 \small
 \begin{tabular}{@{}lrrrr@{}}
@@ -570,35 +380,21 @@ Arissa, attack & 4{,}887 & 70 & 8{,}970 & 2.25\\
 
 \paragraph{Study fields.}
 The main comparison uses thirteen fields from three sources (\cref{tab:data}).
-\emph{Cloth} is six simulated garments with fixed connectivity from the ClothTransformer dataset \cite{zhang2026clothtransformer,clothtransformerdata}, which was simulated with GIPC \cite{huang2024gipc}.
+\emph{Cloth} is six simulated garments with fixed connectivity from the ClothTransformer dataset \cite{zhang2026clothtransformer,clothtransformerdata}, simulated with GIPC \cite{huang2024gipc}.
 \emph{DeformingThings4D} \cite{li2021dt4d} is six animated animals and humanoids.
-\emph{GrowFields} is one field of 2{,}981 points on a growing maize plant, with organ labels.
-It is not a measurement: the tracks are integrated from a GrowFields model \cite{gajardo2026growfields} that we trained in reduced form on one sequence of the processed TrackPlant3D release \cite{gajardo2026trackplantdata,li2024trackplant3d}, whose scans come from Pheno4D \cite{schunck2021pheno4d}.
-In it, 933 points are born after the first frame, in two later groups, so it exercises visibility.
-All positions are 32-bit floats.
+\emph{GrowFields} is $2{,}981$ points on a growing maize plant, $933$ of them born after the first frame, integrated from a GrowFields model \cite{gajardo2026growfields} that we trained in reduced form on one sequence of TrackPlant3D \cite{gajardo2026trackplantdata,li2024trackplant3d}; it exercises visibility, and it is not a measurement.
 
 \paragraph{Further fields.}
-Five more sources test what carries over.
-\emph{Characters}: $19$ further DeformingThings4D fields ($16$ characters that appear nowhere else in this paper, and $3$ new motions of the animals of \cref{tab:data}), and $17$ sequences that no encoder of ours had read before the default paths were fixed (\cref{sec:choice}).
-\emph{Gaussian scenes}: the centres of all foreground Gaussians of five captured scenes of Dynamic 3D Gaussians \cite{luiten2024dynamic}, which were reconstructed from the Panoptic Studio capture \cite{joo2015panoptic}, over $150$ frames; between $59{,}298$ and $112{,}592$ tracks per scene and $393{,}883$ in all.
-\emph{Classic meshes}: five animations from Sumner and Popovi\'c \cite{sumner2004deformation}, the gallop and the collapse of a horse and of a camel and the gallop of an elephant, with $8{,}431$ to $42{,}321$ vertices over $48$ or $53$ frames.
-\emph{Captured sequences}: ten sequences of people recorded by a camera array \cite{vlasic2008ama}, about $10{,}000$ vertices each.
-\emph{Fluid particles}: the first four test trajectories of the Water-3D simulations of Sanchez-Gonzalez et al.\ \cite{sanchezgonzalez2020learning}, $5{,}712$ to $9{,}504$ particles over $801$ frames.
-The scenes, the fluids and the larger meshes do not fit one selection and are cut into tiles (\cref{sec:order}).
-\Cref{sec:limits} states which of these fields were also used to design a component.
+Five more sources test what carries over: $19$ further DeformingThings4D fields ($16$ characters that appear nowhere else) and $17$ sequences that no encoder had read before the defaults were fixed; the foreground Gaussian centres of five captured scenes of Dynamic 3D Gaussians \cite{luiten2024dynamic,joo2015panoptic}, $393{,}883$ tracks over $150$ frames; five classic animations of Sumner and Popovi\'c \cite{sumner2004deformation}; ten captured performances \cite{vlasic2008ama}; and four Water-3D fluid simulations \cite{sanchezgonzalez2020learning} of $801$ frames.
+The scenes, the fluids and the larger meshes are cut into tiles.
 
-\paragraph{Tolerances.}
-For the meshes, $\epsilon$ is a fraction of $D_0$, the diagonal of the bounding box in the first frame: five \emph{strict} settings from $10^{-4}$ to $10^{-3}$ and eight \emph{coarse} settings from $2\times10^{-3}$ to $0.5$.
-For GrowFields the strict settings are $0.125$ to $2$ data units, a comparable relative range.
-We call $\epsilon = 5\times10^{-4}D_0$ (and $0.5$ units) the \emph{middle} tolerance; it is $0.05\%$ of the object size.
-
-\paragraph{Protocol.}
-One driver runs every case, each in its own process with one CPU, one thread and fixed memory caps.
-Every reported point passed the audit of \cref{eq:bound} on every observation, unless marked otherwise.
-On the study fields the default selectors are run at all thirteen tolerances ($169$ selections), and each comparison encoder at its own settings; a point of a figure or table is the sum over the fields of a dataset.
-For the further fields, the fields, tolerances, limits and comparisons were fixed and hashed before an encoder read the data; every cell is reported, and a failure or a timeout would be a failed cell.
-None occurred.
-``The selector'' means the default profile of \cref{tab:profiles}, called with no profile and no program named.
+\paragraph{Tolerances and protocol.}
+For meshes $\epsilon$ is a fraction of $D_0$: five \emph{strict} settings from $10^{-4}$ to $10^{-3}$ and eight \emph{coarse} ones from $2\times10^{-3}$ to $0.5$, with a comparable range for GrowFields.
+The \emph{middle} tolerance, $\epsilon = 5\times10^{-4}D_0$, is $0.05\%$ of the object size.
+One driver runs every case in its own process with one CPU, one thread and fixed memory caps, and records hashes of inputs, programs and sources; a rerun reproduces every size and error exactly, and every table of this paper is generated from those records by a script that also checks the numbers the text quotes.
+Every reported archive passed the audit of \cref{eq:bound} on every observation.
+For the further fields, fields, tolerances, limits and comparisons were fixed and hashed before an encoder read the data, every cell is reported, and none failed.
+``The selector'' is the default profile of \cref{tab:profiles}.
 
 \subsection{Rate and error against published encoders}
 \label{sec:rd}
@@ -606,7 +402,7 @@ None occurred.
 \begin{figure*}
 \centering
 \includegraphics[width=\linewidth]{generated/rd_rms.pdf}
-\caption{Rate against measured RMS error for the selector, for the MDZ compositions with both bases, and for each comparison encoder run on its own. Each point is a complete, audited archive (the sum of six for the mesh datasets); lines join measured settings and imply nothing in between. The selector and the MDZ compositions are evaluated at thirteen tolerances, the other encoders at the five strict ones. Crosses are video configurations whose \emph{worst} error is large (\cref{sec:video}). Our native encoders are listed in \cref{tab:middle} and plotted in the supplement.}
+\caption{Rate against measured RMS error for the selector, for the MDZ compositions with both bases, and for each comparison encoder run on its own. Each point is a complete, audited archive (the sum of six for the mesh datasets); lines join measured settings. The selector and the MDZ compositions are evaluated at thirteen tolerances, the other encoders at the five strict ones. Crosses are video configurations whose \emph{worst} error is large (\cref{sec:negative}).}
 \label{fig:rd}
 \end{figure*}
 
@@ -626,18 +422,11 @@ Method & MB & b/p & MB & b/p & MB & b/p\\
 \end{tabular}
 \end{table}
 
-\Cref{fig:rd} plots rate against measured error, and \cref{tab:middle} lists every method at the middle tolerance.
-
-At the middle tolerance the selector needs $1.29$, $3.40$ and $1.87$ bits per position on the three datasets, which is $75\times$, $28\times$ and $51\times$ smaller than the raw positions.
-Of the published encoders run on their own, MDZ is the strongest on meshes at every strict tolerance, and its archives are $2.0$ and $4.3$ times the selector's on cloth and on DeformingThings4D.
-The strongest candidates built on a published encoder are the MDZ compositions, in which the same two bases are followed by MDZ and, for points, HRTC is on the list.
-The selector's archives are $47\%$, $68\%$ and $65\%$ of theirs on the three datasets at the middle tolerance, and the gap widens as the tolerance loosens: at $\epsilon = 10^{-2}D_0$ they are $44\%$ on all three.
-In no selection of the study is the MDZ list smaller: every archive of the selector is at most $94\%$ of its size.
-
-On GrowFields our polynomial encoder and HRTC trade places as the tolerance changes: the polynomial archive is $23\%$ smaller at the tightest strict tolerance and HRTC's is $16\%$ smaller at the loosest.
-The selector's archive is less than a third of the smaller of the two at every strict tolerance, because it picks neither; it picks the linear base.
-Among our native encoders, the polynomial pieces with a bit-plane layout match plain MDZ on cloth ($4.404$ against $4.403$\,MB) and are $59\%$ larger on DeformingThings4D.
-The same encoder with an automatic layout is $23\%$ larger than the bit-plane version on cloth: how the integers are laid out for the entropy coder matters more than how the breakpoints are chosen.
+At the middle tolerance the selector needs $1.29$, $3.40$ and $1.87$ bits per position on the three datasets, $75$, $28$ and $51$ times less than the raw positions (\cref{fig:rd,tab:middle}).
+Of the published encoders on their own, MDZ is the strongest on meshes, and its archives are $2.0$ and $4.3$ times the selector's on cloth and on DeformingThings4D.
+The strongest lists built on a published encoder are the MDZ compositions, in which the same two bases are followed by MDZ and, for points, HRTC is on the list.
+The selector's archives are $47\%$, $68\%$ and $65\%$ of theirs, and the gap widens as the tolerance loosens, to $44\%$ on all three at $\epsilon = 10^{-2}D_0$; in no selection of the study is the MDZ list smaller.
+On GrowFields our polynomial encoder and HRTC trade places as the tolerance changes, and the selector picks neither: the linear base is less than a third of the smaller of the two at every strict tolerance.
 
 \subsection{Which path is chosen, and what a profile costs}
 \label{sec:choice}
@@ -668,31 +457,22 @@ Profile & Size & Worst & Time\\
 \end{tabular}
 \end{table}
 
-\Cref{tab:choices} counts the winners on the study fields.
-One path, the linear base at its computed rank followed by sparse corrections, takes $154$ of the $169$ selections: every garment at every tolerance, GrowFields at ten of thirteen, and the characters in $66$ of $78$.
-The rest is what the selection still decides.
-On DeformingThings4D a rig of $32$ bones lies under the base in $10$ of the $30$ strict selections and in $2$ of the $48$ coarse ones.
-These characters are animated by a skeleton, so the motion of several thousand vertices is a combination of the motions of far fewer bones; a garment has no bones to find, and no garment chooses a rig.
-On GrowFields the tracks are sorted along a Morton curve at two of the five strict settings and at one coarse one, and stay in their given order at the other ten.
+One path, the linear base at its computed rank, takes $154$ of the $169$ selections: every garment at every tolerance, GrowFields at ten of thirteen and the characters in $66$ of $78$ (\cref{tab:choices}).
+The rest is what selection still decides.
+A rig of $32$ bones lies under the base on DeformingThings4D in $10$ of the $30$ strict selections: these characters are animated by skeletons, so the motion of thousands of vertices is a combination of far fewer bones, while a garment has no bones to find and never chooses a rig.
+On GrowFields a Morton order wins three times.
 
-How much the selection is worth depends on the data, and \cref{tab:profiles-cost} measures it on sequences that had no part in any design decision.
-The single path of the profile \code{fast} takes $36\%$ of the default's time, and its archives are $3.3\%$ larger in total and $35\%$ larger on the sequence a rig describes best.
-On cloth, on the Gaussian scenes and on the fluids it gives up nothing or next to nothing, since no rig is chosen there (\cref{sec:further}).
-The two further paths of \code{sparse-thorough} change no archive on these sequences and cost $1.8$ times the default's time; on the fields the profiles were chosen on they gain $0.1\%$.
-Fitting the rigs on all vertices, in the four paths, makes the archives $0.5\%$ smaller in total at $3.2$ times the time; the largest gain on one selection is $7.4\%$, and on $10$ of the $136$ selections the quick fit is the smaller one.
+How much selection is worth, \cref{tab:profiles-cost} measures on sequences that had no part in any design decision.
+The single path of \code{fast} takes $36\%$ of the default's time; its archives are $3.3\%$ larger in total and $35\%$ larger on the sequence a rig describes best.
+The two further paths of \code{sparse-thorough} change no archive at $1.8$ times the time, and fitting the rigs on all vertices saves $0.5\%$ at $3.2$ times.
 The default is the point on this curve at which another path buys less than half a percent.
-
-We also examined whether the choice between the linear base and a rig can be made without encoding both.
-An entropy estimate of each path picks the smaller archive well once the coefficients are counted in the form the coder stores them (within $0.25\%$ of the best of four paths on $436$ recorded selections, with no fitted constant), but it needs the fitted rig, and the fit is most of the cost of a path with a rig.
-Estimates from a rig fitted to a fraction of the vertices were not reliable enough to replace the encoding.
-The selection therefore measures, and the quick fit makes the measurement cheap (supplement).
-
+An entropy estimate of each path can also pick between the base and a rig (within $0.25\%$ of the best of four paths), but it needs the fitted rig, which is most of the cost of encoding the path; the selection therefore measures, and the quick fit keeps the measurement cheap.
 
 \subsection{What each stage contributes}
 \label{sec:ablation}
 
 \begin{table}
-\caption{Four configurations of the mesh selector on nineteen DeformingThings4D fields outside the study: the published MDZ compositions (plain, with a lattice, in Morton order, both); the same with the linear base as a further candidate; with the rig as well; and the default, in which sparse corrections replace MDZ. Bits per position; the tolerance is $10^{4}\,\epsilon/D_0$. Sixteen fields are characters that appear nowhere else, three are new motions of the animal rigs of \cref{tab:data}.}
+\caption{Four configurations of the mesh selector on nineteen DeformingThings4D fields outside the study: the published MDZ compositions; the same with the linear base as a further candidate; with the rig as well; and the default, in which sparse corrections replace MDZ. Bits per position; the tolerance is $10^{4}\,\epsilon/D_0$. Sixteen fields are characters that appear nowhere else, three are new motions of the animal rigs of \cref{tab:data}.}
 \label{tab:ablation}
 \small
 \setlength{\tabcolsep}{3.2pt}
@@ -707,29 +487,12 @@ Tol. & MDZ & +base & +rig & default & MDZ & +base & +rig & default\\
 \end{tabular}
 \end{table}
 
-\Cref{tab:ablation} removes the stages one at a time, on nineteen fields that were chosen by a written rule from file names and headers before any of their geometry was read.
-
-\paragraph{The bases.}
-With MDZ as the last stage, adding the linear base to the published compositions roughly halves the archives of the sixteen new characters at every tolerance, and the rig removes a further $16$ to $19\%$ at the middle tolerance and the three next looser ones.
-On the six characters of the study the two steps take the middle-tolerance archive from $7.46$ bits per position to $3.41$ and $2.90$.
-On cloth they gain $2\%$ ($5.09$ to $4.99$), and on the ten captured sequences the rig removes $11\%$.
-
-\paragraph{Sparse corrections.}
-Replacing MDZ by sparse corrections removes about a third on the new characters at the middle tolerance ($3.43$ bits per position to $2.24$), and more as the tolerance loosens: about half at $\epsilon = 10^{-2}D_0$ and $64\%$ at the loosest, where almost every sample is within the tolerance of its base and costs nothing.
-From the published compositions to the default, the middle-tolerance archive of a new character goes from $8.49$ bits per position to $2.24$.
-No field becomes larger: across all $152$ selections the default archive is between $21\%$ and $78\%$ of the one with both bases under MDZ.
-The default archives also store the triangle list in a compact exact packet; that packet alone accounts for $12\%$ of the MDZ archives here at the middle tolerance.
-With both lists measured together on these fields and on the classic meshes, six MDZ compositions and six sparse paths, no MDZ composition won one of $140$ selections, which is why the default profiles hold none and need nothing installed.
-
-\paragraph{The rank.}
-With sparse corrections over a linear base of rank $16$, $32$ or $64$, each as a path of its own, the six garments of the study need $4.11$ bits per position at the middle tolerance; with the rank computed they need $3.40$, in one path instead of three.
-At the tightest tolerance two thirds of all cloth samples lie outside the tolerance of a base of rank $64$ and need a correction; at the computed ranks of $128$ to $384$ a quarter do, and the archives are $16\%$ smaller.
-The new characters gain $17\%$ at the tightest tolerance and $2\%$ or less from the middle tolerance on, where the computed rank is close to $64$.
-The fluid particles gain most, as \cref{sec:further} describes.
-
-\paragraph{The fit of the rig.}
-Fitting the bones on every fourth vertex makes a path with a rig $0.6$ to $4\%$ larger than fitting them on all (medians of five sources), and cuts the fit to less than half of its time (supplement).
-In the selection the loss is smaller, because the rig is chosen only where it wins clearly (\cref{tab:profiles-cost}).
+\Cref{tab:ablation} adds the stages one at a time on nineteen fields chosen by a written rule from file names and headers, before any geometry was read.
+With MDZ as the last stage, the linear base roughly halves the archives of the sixteen new characters, and the rig removes a further $16$ to $19\%$ around the middle tolerance.
+Replacing MDZ by sparse corrections removes another third at the middle tolerance and more as the tolerance loosens, $64\%$ at the loosest, where almost every sample lies within the tolerance of its base and costs nothing.
+From the published compositions to the default, a new character goes from $8.49$ to $2.24$ bits per position, and across all $152$ selections no field becomes larger.
+Computing the rank matters most where a fixed rank is too low: the garments of the study need $4.11$ bits per position at the middle tolerance with three paths of rank $16$, $32$ and $64$, and $3.40$ with one path at the computed rank, $64$ to $192$ at this tolerance.
+Measured together on these fields and on the classic meshes, six MDZ compositions never beat six sparse paths in $140$ selections, which is why the default needs nothing installed.
 
 \subsection{Other kinds of data}
 \label{sec:further}
@@ -749,29 +512,12 @@ Source & Tol. & published & +bases & default & size\\
 \end{table}
 
 \Cref{tab:further} compares the default with the lists built on published encoders on three sources of other kinds.
-
-\paragraph{Gaussian scenes.}
-This is the data the system is meant for.
-At the middle tolerance the five scenes need $2.29$ bits per position, where the published candidates need $4.69$ and the MDZ list with the bases $3.64$; at the two looser tolerances the default archives are $55\%$ and $27\%$ of the latter.
-Every scene gains, between a third and two fifths at the middle tolerance.
-The linear base with sparse corrections wins all $115$ tiles there, $77$ of them with its tracks in Morton order; at the loosest tolerance the given order wins $112$.
-A tile of some $3{,}400$ neighbouring Gaussians moves almost as one piece and has no use for a rig: under MDZ a rig was larger than the linear base on all $115$ tiles, and the point-field profile holds none.
-The tightest tolerance is the one place where a published encoder still adds something: there most samples need a correction, and a list that keeps the MDZ compositions beside the sparse paths is $1.8\%$ smaller than the default.
-
-\paragraph{Classic meshes.}
-The default archives are $66\%$ of those of the MDZ list with the bases at the middle tolerance, $3.57$ bits per position where the published compositions need $8.81$.
-Gallops and collapses gain alike.
-Under MDZ the rig wins $13$ of the $16$ ranges at the middle tolerance; with sparse corrections the linear base alone wins $15$.
-A cheap correction makes the simpler base good enough.
-Sent whole through the tiled selector, which stores the triangle list once, the five meshes need $2.78$ bits per position at the middle tolerance, and the ten captured sequences $2.60$.
-
-\paragraph{Fluid particles.}
-A fluid has no low-rank motion at a strict tolerance in the usual sense, and with bases of rank up to $64$ nothing is gained over the polynomial encoder.
-The rank estimate of \cref{sec:rank} asks for much more: on a tile of $614$ particles, $256$, $192$ and $128$ at the three strict tolerances.
-With these ranks the linear base wins $149$ of the $150$ strict tiles, and the fluids cost $10.9$, $5.2$ and $3.6$ bits per position where the lists built on published encoders need $13.4$, $7.3$ and $5.5$.
-At such ranks the base is not a description of a few degrees of freedom; it is a transform of the tile that keeps a fifth to two fifths of its coefficients.
-At the loosest tolerance, $1\%$ of the box, the rank on that tile falls to $64$ and the fluids cost $1.01$ bits per position against $2.29$: seen that coarsely, water sloshing in a box is a smooth motion of low rank.
-The fluids remain the most expensive data in this paper at every strict tolerance.
+On the Gaussian centres the default needs $2.29$ bits per position at the middle tolerance where the published candidates need $4.69$; the linear base wins all $115$ tiles, since a tile of some $3{,}400$ neighbouring Gaussians moves almost as one piece and has no use for a rig.
+Only at the tightest tolerance, where most samples need a correction, does a list that keeps the MDZ compositions remain $1.8\%$ smaller.
+On the classic meshes the default needs $3.57$ bits per position where the published compositions need $8.81$; under MDZ the rig wins $13$ of $16$ ranges, with sparse corrections the linear base alone wins $15$, because a cheap correction makes the simpler base good enough.
+Fluids are the surprise.
+With a base of rank $64$ at most, nothing beats the polynomial encoder at a strict tolerance, but on a tile of $614$ particles the estimate of \cref{sec:rank} asks for ranks of $128$ to $256$, and at such ranks the linear base wins $149$ of the $150$ strict tiles, at $10.9$, $5.2$ and $3.6$ bits per position where the published lists need $13.4$, $7.3$ and $5.5$.
+The base is then no longer a description of a few degrees of freedom but a transform of the tile; at the loosest tolerance the rank falls to $64$, and water sloshing in a box becomes a smooth motion of low rank.
 
 \subsection{Scenes of 4D ellipsoids}
 \label{sec:primitives-results}
@@ -790,154 +536,96 @@ Source & Sc. & Prim. & File & Archive & Ratio & Start & PSNR\\
 \end{tabular}
 \end{table}
 
-\Cref{tab:fever4d} reports the seventeen scenes of the 4EVER release \cite{fever4ddata}: six of Neural 3D Video \cite{li2022n3dv}, three of the immersive light-field videos of Google \cite{broxton2020immersive}, two of SelfCap \cite{xu2024longvolcap} and six one-second windows of SelfCap sequences, with $1.0$ to $3.0$ million primitives each.
-With the default settings the archives hold $349.2$\,MB where the files hold $1{,}260.8$\,MB, $27.7\%$ or a factor of $3.61$, and a player needs $8.2$ to $15.8$\,MB before the first frame.
-Every geometric code is kept; the palette is the only loss.
+\Cref{tab:fever4d} reports the seventeen scenes of the 4EVER release \cite{fever4ddata}, from Neural 3D Video \cite{li2022n3dv}, the immersive light-field videos of Google \cite{broxton2020immersive} and SelfCap \cite{xu2024longvolcap}, with $1.0$ to $3.0$ million primitives each.
+The archives hold $349.2$\,MB where the files hold $1{,}260.8$\,MB, a factor of $3.61$, and a player reads $8.2$ to $15.8$\,MB before the first frame.
+Every geometric code is kept, and the palette is the only loss: rendered by the 4EVER viewer at ten test views, decoded and original files agree at $35.0$ to $44.0$\,dB.
+That includes the noise of stochastic transparency, which draws its samples in primitive order: on Coffee Martini the exact mode, which differs from the source only in that order, scores $55.2$\,dB.
+There the codes of geometry and motion are $69\%$ of the archive, and a bound on the centres buys little of it, since half-precision floats already space their coordinates about $0.001$ apart: at most $4.4\%$.
 
-Quality is measured by rendering.
-The decoded file and the original are rendered at ten test views of each scene by the 4EVER viewer, and the PSNR between the two images is $35.0$ to $44.0$\,dB as the mean of a scene.
-This is a comparison with the original model, not with the captured video, and it includes the noise of the stochastic transparency: on Coffee Martini the exact mode, whose primitives differ from the source only in their order, scores $55.2$\,dB with an archive of $27.4$\,MB, and that is the highest score this measurement gives a reordered scene.
-There the spherical harmonics are $45\%$ of the exact archive; the palette brings them to $17\%$ of an $18.0$\,MB archive and the score to $38.2$\,dB.
-The codes of geometry and motion, all exact, are then $69\%$ of the archive.
-A bound on the centres buys little of that, since half-precision floats already space their coordinates about $0.001$ apart: moving only the centres saves at most $4.4\%$ of the archive, and the renders then differ from the original's at $45.1$\,dB; a bound of $0.001$ units saves $0.9\%$ at $59.1$\,dB.
-With the palette, a bound of a quarter of each primitive's smallest scale gives $17.64$\,MB, $2.2\%$ less, at $37.9$\,dB, and a bound of $0.004$ units gives $17.24$\,MB, $4.4\%$ less, at $37.5$\,dB.
-
-A selection on Bike 1, a scene of one million primitives, takes $396$\,s on one core of an Apple M2, $278$\,s of it in the fit of the palette, with a peak of $1.04$\,GB of resident memory against an estimate of $1.35$\,GB made before it starts.
-The stand-alone compressor writes the same bytes in $652$\,s and peaks at $2.59$\,GB, because it unpacks the whole scene at once.
-
-\subsection{Time}
-\label{sec:cost}
-
-\begin{figure*}
-\centering
-\includegraphics[width=\linewidth]{generated/rd_time.pdf}
-\caption{Rate against time for the methods of \cref{fig:rd}; lower left is better. Top: verified encoding time, which for every method covers encoding, a fresh decode and the audit. Bottom: time of one cold decode. Times are totals over the fields of a dataset, on one CPU core. A selector pays for all of its candidates when encoding and only for the winner when decoding.}
-\label{fig:time}
-\end{figure*}
-
-A selection encodes, decodes and audits every path, so its time is roughly the sum over its paths (\cref{fig:time}).
-At the middle tolerance it takes $3.3$\,s, $90$\,s and $36$\,s for GrowFields, for the six garments and for the six characters, on one CPU core: about $15$\,s and $6$\,s for a garment and for a character.
-The single path of \code{fast} takes $40$\,s and $16$\,s on the two mesh datasets, a little under half.
-For comparison, the MDZ compositions take $12.9$\,s, $103$\,s and $66$\,s, and plain MDZ alone $9.0$\,s and $7.1$\,s on the two mesh datasets; MDZ is compiled, while our paths are Python with NumPy \cite{harris2020numpy} and Numba \cite{lam2015numba}.
-Over all $169$ selections of the study the default takes $1{,}372$ core-seconds and the MDZ compositions $2{,}247$.
-A tile of a large field is allowed $120$\,s for all its paths; the slowest tile of all tiled runs took $52$\,s.
-
-Decoding costs what the winning format costs, since the decoder runs only the winner: $0.08$\,s, $0.93$\,s and $0.77$\,s for the three datasets at the middle tolerance, against $0.33$\,s, $1.61$\,s and $1.46$\,s for the MDZ compositions and $0.8$\,s and $0.7$\,s for plain MDZ on the mesh datasets.
-No external decoder is started.
-Most of the time goes into rebuilding the base, so it follows the rank: a garment, whose base has a rank of $64$ to $192$ at this tolerance, decodes in $0.15$\,s.
-The system is meant for encode-once data; it is not a real-time encoder.
-
-\subsection{What did not help}
-\label{sec:negative}
-
-Several plausible improvements were measured and are not part of the method.
-Unless stated otherwise the reference is the list of published MDZ compositions, which was the strongest list when they were measured; against the default every gap is larger.
-
-\paragraph{Optimal breakpoints.}
-Given a set of admissible polynomial pieces, dynamic programming finds the chain with the fewest stored bytes, where the greedy pass only extends each piece as far as it can.
-On six small cloth windows this saves $3.3\%$ ($10{,}301$ against $10{,}651$ bytes), and a refinement with linear programming five more bytes at about $73$ times the encoding cost.
-On complete fields the gains disappear behind the entropy coder, whose output size is not the sum of the per-piece costs the optimizer minimizes.
-
-\paragraph{Shared breakpoints.}
-Forcing a group of tracks to share breakpoints removes most of the breakpoint storage, but one difficult track forces extra breakpoints on its whole group: on four DeformingThings4D subjects the archives are $5.00$\,MB where the reference list produces $1.31$\,MB.
-
-\paragraph{Lossy video.}
-\label{sec:video}
-\Cref{tab:video} shows why the grid-and-video route cannot use the video codec's own loss under a hard bound.
-With lossless video, the only loss is the quantization to image samples, and the worst error stays close to the RMS error.
-As soon as the codec may lose information (any CRF setting, including 0), the average error grows gently and the worst error jumps by an order of magnitude: on cloth, from $0.72\%$ to $7.0\%$ of the object size at CRF~0, and to $215\%$ at CRF~32.
-A video codec spreads its error budget to look good on average, and a few vertices pay for it.
-With 12-bit samples, all 65 lossy cases violate the loosest strict tolerance and only the 13 lossless ones pass.
-The route that remains, lossless coding of quantized byte planes, gives archives $2.1$, $6.3$ and $7.0$ times the selector's on cloth, GrowFields and DeformingThings4D at the middle tolerance (last row of \cref{tab:middle}).
-It stays in the catalogue as an optional candidate for applications that bound only the average error.
+\subsection{Dynamic Gaussian scenes}
+\label{sec:splats-results}
 
 \begin{table}
-\caption{Eight-bit grid with HEVC (gray planes): rate, RMS error and worst error, both in percent of $D_0$. ``Lossless'' means lossless video on the quantized grid.}
-\label{tab:video}
-\small
-\begin{tabular}{@{}llrrr@{}}
+\caption{Thirty-two dynamic Gaussian scenes as \code{.tgs} files. Gaussians kept (thousands) and frames per scene, the number of bounded fields (centre and rotation; with scale or base colour, three; with both, four), the files in MB, the whole file in bits per Gaussian and frame (b/Gf), the moving fields as 32-bit floats over the file (ratio), the share of static Gaussians in \%, and the size with blocks of $30$ frames over that with $60$. Ranges are over the scenes of a group; the HyperNeRF scenes have ResFields only.}
+\label{tab:splats}
+\footnotesize
+\setlength{\tabcolsep}{1.9pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
-Dataset & Video setting & b/p & RMS & Worst\\
+Source & Sc. & k & Frames & F. & MB & b/Gf & Ratio & Static & 30/60\\
 \midrule
-\tableinput{generated/table_video}
+\tableinput{generated/table_splats}
 \bottomrule
 \end{tabular}
 \end{table}
 
-\paragraph{Mixing motion models per tile.}
-Five of our native encoders are one codec with five motion models (affine, lattice, local basis, anchors, rigid groups): each cuts the vertices into tiles of $128$ neighbours, predicts a tile with its model and stores a bounded correction.
-Letting all five compete tile by tile inside one archive gives the smallest native archive, $2\%$ below the best single model on cloth and $9\%$ below it on DeformingThings4D, and is still $1.7$ and $1.3$ times the size of the reference list's archives at $45$ and $26$ times the encoding time.
+We encoded $32$ dynamic Gaussian scenes that we had trained with two deformation fields, one on tri-planes \cite{chan2022eg3d} and one with ResFields \cite{mihajlovic2024resfields}: the eight synthetic scenes of D-NeRF \cite{pumarola2021dnerf} with both, four captured scenes of HyperNeRF \cite{park2021hypernerf} with ResFields, and the six of Neural 3D Video (N3DV) \cite{li2022n3dv} with both.
+The position bound is half a pixel: half the median depth of the moving Gaussians over the focal length of the scene's first test camera.
+The rotation bound moves the $3\sigma$ edge of all but the largest Gaussians by no more, the scale bound is a third of the position bound, and the base colour is bounded so that it moves the displayed colour by at most $2/255$.
+The N3DV scenes are first cut to a box around the room; the far floaters outside it are not stored, and are counted apart.
 
-\paragraph{Learned components.}
-A neural network can serve as the base, fitted to one field with its weights stored \cite{sitzmann2020siren}, or as an enhancer trained during compression to predict the error of a looser archive from its decoded positions \cite{jia2025neurlz}.
-As a base, a coordinate network of width 128 gives archives $2.0$ times the reference size on cloth and $1.35$ times on DeformingThings4D at the middle tolerance: the residual of a smooth base is as expensive as the original signal at this tolerance, and the weights come on top.
-As an enhancer, a small convolutional network (about $8{,}300$ weights, $33$\,kB) lowers the RMS error, on single fields by up to a third at $\epsilon = 0.05\,D_0$, but the reference reaches the same RMS error with fewer bytes by tightening its tolerance: the enhanced archives are $1.10$ to $1.23$ times its size at equal RMS error.
-The enhancer is our reimplementation of the published description, on fields of a few megabytes; the published gains are on far larger arrays, over which the weights amortize.
+All $32$ files pass the audit, every field of every kept Gaussian at every frame within its bound.
+They hold $313.6$\,MB, $1.93$ bits per Gaussian and frame for the whole file, $138$ times less than the moving fields as 32-bit floats (\cref{tab:splats}).
+Captured rooms are cheapest: $15$ to $80\%$ of the Gaussians of an N3DV scene never move by half a bound and cost nothing after the first part.
+Blocks of $60$ frames win on every scene; blocks of $30$ are $1.13$ to $1.65$ times larger, the longest scenes losing most.
+A WebGL viewer written for the format, in headless Chrome on the integrated GPU of a desktop processor, plays every file at $29.4$ to $30.2$ frames per second, with three stalls in all, after $0.5$ to $2.2$\,s.
+The colour is the weaker part.
+In the eight scenes whose colour changes, holding the higher harmonics at their time mean moves the displayed colour of a Gaussian by a median of $0.1$ to $4.4/255$, and the bounded base colour by a median of $0.6$ at most, but the palette that codes those harmonics moves it by a median of $7.4$ to $14.7/255$: the largest colour error of the files (supplement).
 
-\paragraph{Estimates in place of encoding.}
-As \cref{sec:choice} reports, an entropy estimate can choose between the linear base and a rig, but not more cheaply than encoding the two paths once the rig is fitted quickly.
-The same estimate, used to choose the rank of the linear base with the coefficients counted as stored, changes the total size by $0.01\%$, so the simpler count of \cref{sec:rank} is kept.
+\subsection{Time}
+\label{sec:cost}
 
-Taken together, the differences between encoder families (\cref{tab:middle}, a factor of two and more) dwarf anything gained by refining one family, and the stages of \cref{sec:method} are where the gains are.
+A selection encodes, decodes and audits every path, so its time is roughly the sum over its paths.
+At the middle tolerance it takes $3.3$\,s for GrowFields and about $15$\,s and $6$\,s for a garment and a character on one core, where the MDZ compositions take $12.9$\,s, $17$\,s and $11$\,s; over all $169$ selections the default takes $1{,}372$ core-seconds and the MDZ compositions $2{,}247$, although MDZ is compiled and our paths are Python with NumPy \cite{harris2020numpy} and Numba \cite{lam2015numba}.
+Decoding runs only the winner and starts no external program: $0.08$\,s, $0.93$\,s and $0.77$\,s for the three datasets, against $0.33$\,s, $1.61$\,s and $1.46$\,s for the MDZ compositions.
+Large scenes are another matter: a \code{.tgs} selection takes from $216$\,s to $4.8$ hours on one core, and a 4EVER scene of a million primitives $396$\,s.
+The system is meant for data that is encoded once and played often.
 
-\subsection{Reproducibility}
-\label{sec:repro}
+\subsection{What did not help}
+\label{sec:negative}
 
-Every number in this section comes from one driver that can be rerun with one command.
-It records hashes of the inputs, the external programs and the source files, and refuses to continue if a source file changes while it runs.
-The encoders are deterministic on one machine, so a rerun reproduces sizes and errors exactly, and a change to the implementation that is meant to be neutral must leave every point unchanged.
-The tables and figures are generated by a script from hash-pinned records of the runs, and the same script asserts every number that the text quotes.
-The history of the experiments, including the comparisons that led to each design decision, is kept in the repository beside the code.
+Several plausible refinements were measured and are not part of the method; the supplement gives each in full.
+\emph{Optimal breakpoints} for polynomial pieces save $3.3\%$ on small windows and vanish behind the entropy coder on complete fields.
+\emph{Shared breakpoints} let one difficult track force breakpoints on its whole group, and their archives are nearly four times larger.
+\emph{Lossy video} cannot respect a hard bound: as soon as the codec may lose information, the RMS error grows gently and the worst error jumps by an order of magnitude, from $0.72\%$ to $7.0\%$ of the object size on cloth at CRF~0, because a video codec spreads its error to look good on average and a few vertices pay for it; the lossless route stays $2.1$ to $7.0$ times the selector's size.
+\emph{A per-tile choice among five motion models} is $1.3$ to $1.7$ times the size of the published compositions at $26$ to $45$ times the time.
+\emph{Learned components} lose as well: a coordinate network as the base gives archives $1.35$ to $2.0$ times the reference, because the residual of a smooth base costs as much as the signal at this tolerance and the weights come on top, and an enhancer trained to predict the error of a looser archive \cite{jia2025neurlz} is $1.10$ to $1.23$ times the reference at equal RMS error.
+Taken together, differences between encoder families, a factor of two and more, dwarf anything gained by refining one family, and the stages of \cref{sec:method} are where the gains are.
 
 \section{Limitations}
 \label{sec:limits}
 
 \paragraph{Design data and test data.}
-The thirteen study fields were available while every part of the system was designed; the results on them show what the system does there and are not an estimate of performance on unseen data.
-The components were tested on further data as follows.
-The linear base and the rig were each run, unchanged, on the nineteen further characters, and with the bases the three further sources (Gaussian scenes, classic meshes, fluids) were each run once under a plan fixed in advance.
-The sparse coder and the rank estimate were then run on those same fields, which had no part in their design apart from one of the sixteen characters, two fluid tiles and a sixth Gaussian scene that is not counted, but which were no longer new.
-The two default mesh paths and the quick fit of the rig were chosen on the mesh fields above and then tested on seventeen sequences that nothing had read before (\cref{tab:profiles-cost}); these are new motions of characters seen before, not new characters.
+The thirteen study fields were available while every part of the system was designed, so the results on them describe the system there and do not estimate performance on unseen data.
+The linear base and the rig were each run unchanged on the nineteen further characters, and the three further sources were each run once under a plan fixed in advance; sparse corrections and the rank estimate were then run on the same fields, which were no longer new.
+The two default mesh paths were tested on seventeen sequences no encoder had read, new motions of characters seen before.
 There is no held-out cloth, and all sources were picked by us, not sampled.
-The seventeen scenes of 4D ellipsoids are design data: the size of the palette was chosen on them, and there is no test data for them.
+The scenes of 4D ellipsoids and the dynamic Gaussian scenes are design data, and there is no test data for them.
 The supplement lists, for every component, the fields it was designed on and those it was tested on.
 
-\paragraph{Best on the list, not best possible.}
-The search is finite, and a better encoder that is not in the catalogue will not be found.
-The default lists are short on purpose.
-They leave out the published encoders so that nothing has to be installed, and in one place a longer list is smaller: on the Gaussian scenes at the tightest tolerance, by $1.8\%$.
-They leave out two paths with a larger rig and fit the rig on a part of the vertices, which costs $0.5\%$ on the test sequences and up to $8\%$ on one selection.
-The rank estimate is an estimate: it missed the best of the measured ranks in $5$ of $36$ cases, by up to $4.4\%$.
-The rank of the base above a rig is fixed at $64$.
+\paragraph{Best on the list.}
+A better encoder that is not in the catalogue will not be found.
+The default lists are short on purpose: they leave out the published encoders, which costs $1.8\%$ on the Gaussian centres at the tightest tolerance, and two paths with larger rigs, which costs $0.5\%$ on the test sequences and up to $8\%$ on one selection.
+The rank estimate missed the best measured rank in $5$ of $36$ cases, by up to $4.4\%$, and the rank above a rig is fixed at $64$.
 
-\paragraph{Positions only.}
-The bound covers positions at sample times.
-Normals, velocities and contact are not bounded, and nothing is promised between samples.
+\paragraph{Positions, not everything.}
+The bound covers positions at sample times; normals, velocities and contact are not bounded.
+In both kinds of dynamic scene the appearance is approximated without a bound on its error and measured against the trained model rather than the captured video.
+For dynamic Gaussians the palette of the higher harmonics is the largest error of the files; for 4D ellipsoids a bound on the appearance of each primitive in every direction of view would need a correction for most primitives (supplement).
+The N3DV scenes are stored without the Gaussians outside a box around the room.
 
 \paragraph{Scale and time.}
-Complete-field selection is limited to moderate sizes (about a million point-frames per field for observed fields, $8{,}192$ vertices for a mesh).
-Larger fields and meshes are cut into tiles, and a model that would be shared by the whole field, such as a rig, is then stored once per tile.
-Fitting a base and searching its corrections in Python is slower than running a compiled encoder (\cref{sec:cost}).
-A tile is allowed $120$ seconds; longer clocks, tighter tolerances or a busier machine would begin to fail on time, and a tile that fails takes its field with it.
-
-\paragraph{Timing.}
-Times are single runs on one core with Turbo Boost disabled, and include process start-up for external programs.
-They are indicative, not a benchmark of the underlying encoders.
-
-\paragraph{Toward dynamic Gaussians.}
-The motivating application is the compression of dynamic Gaussian scenes, where positions with births and retirement are one attribute among several.
-We handle that attribute, and \cref{sec:further} measures it on captured scenes, for the foreground only.
-For scenes of 4D ellipsoids every attribute is stored, but by another route: the geometry is kept exactly unless the caller bounds the centres, the appearance is approximated without a bound on its error, and quality is measured against renders of the original model rather than the captured video.
-The geometry is most of those archives, yet a bound on the centres saves little of it (\cref{sec:primitives-results}); the larger gap is in appearance, between the palette and the exact codes, and a bound on the appearance error of each primitive in every direction of view would need a correction for most primitives (supplement).
+Complete-field selection is limited to moderate sizes; larger fields are cut into tiles, and a model that the whole field could share, such as a rig, is then stored once per tile.
+A tile is allowed $120$\,s, and longer clocks, tighter tolerances or a busier machine would begin to fail on time.
+Times are single runs on one core and are indicative.
+Encoders fit their models in floating point, so the bytes they write follow the linear-algebra library, while decoding is exact everywhere (supplement).
 
 \section{Conclusion}
 
-Dense trajectories can be stored within a hard bound on every position by three stages: an exact base that many points share, at a rank read from the spectrum of the field; where the motion is articulated, a fitted rig beneath it; and corrections for only those samples that the base leaves outside the tolerance.
-A short list of such paths is measured on each field, every result is decoded from its bytes and audited against the source, and the smallest archive that passes is kept.
-The archives need $1.29$, $3.40$ and $1.87$ bits per position on the three datasets of the study at a tolerance of $0.05\%$ of the object size, which is $47\%$, $68\%$ and $65\%$ of what the strongest lists built on published encoders need, and the method carries over to characters it was not designed on, to captured Gaussian scenes, to classic mesh animations and, through high ranks, to fluid particles.
-The structure around the paths is what makes the result trustworthy: one record, one catalogue, one adapter, one loop and one registry, with rules that keep failed, partial or unverified results from ever looking like winners.
-It also makes the system easy to extend, because a new value of one stage meets every value of the others under the same audit, and it carries a different kind of input: with a contract per attribute, the same loop stores scenes of 4D ellipsoids in archives that a player can stream, at $27.7\%$ of their size, with every geometric value exact.
-What the selection still decides by encoding is whether a rig lies under the base and how the points are ordered, and at the tightest tolerance on Gaussian scenes a published encoder is still slightly ahead; both are places for further work.
+Dense trajectories can be stored within a hard bound on every position by an exact base that many points share, at a rank read from the spectrum and with a fitted rig beneath it where the motion is articulated, and by corrections for only those samples that the base leaves outside the tolerance.
+Measuring a short list of such paths, decoding every result and auditing it against the source, the archives need $47\%$, $68\%$ and $65\%$ of what the strongest lists built on published encoders need on the three datasets of the study, and the method carries over to unseen characters, Gaussian scenes, classic meshes and, through high ranks, to fluids.
+The structure around the paths is what makes the result trustworthy, and it is also what makes the system easy to extend: with a contract per attribute the same loop writes streamable scenes of 4D ellipsoids with every geometric value exact, and dynamic Gaussian scenes at under two bits per Gaussian and frame with every position within half a pixel.
+What the selection still decides by encoding, whether a rig lies under the base and how points are ordered, and the appearance of dynamic scenes, which is still coded without a bound, are the places for further work.
 
 \paragraph{Acknowledgments.}
 The mesh data used in this project was made available by Robert Sumner and Jovan Popovi\'c from the Computer Graphics Group at MIT.
@@ -948,6 +636,7 @@ Mingyang Song proposed the project, chose the methods to combine, set the direct
 GPT wrote the original implementation and ran the first experiments.
 Claude restructured the implementation into the design described here, implemented and measured the staged paths under that direction, and drafted this text.
 For the scenes of 4D ellipsoids, Mingyang Song chose the format to target, the streaming layout and the size of the palette; Claude wrote the compressor and its place in the system.
+For the dynamic Gaussian scenes, Mingyang Song provided the trained models and chose the half-pixel bound, the box around the room and that only the base colour moves; Claude wrote the format, its selector and the browser viewer.
 
 \bibliographystyle{ACM-Reference-Format}
 \bibliography{refs}

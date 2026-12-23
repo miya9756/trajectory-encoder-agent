@@ -373,6 +373,70 @@ QUOTED_FEVER4D = {
     ],
     'Bike 1 by the 4EVER script: s, GB': ['652', '2.59'],
 }
+# Dynamic 3D Gaussian scenes as ``.tgs`` files (``docs/benchmarks/splat-sequences``):
+# the 24 scenes whose positions and rotations move, the 8 whose base colour moves
+# too, and the size of every block length a selection measured.
+SPLATS_SHA256 = {
+    'splats_scenes.csv': '5fd5c2fe724a9f7207edccd1b9b636af3ed8e67efed77ce335bd6ede34eaa196',
+    'splats_base_colour.csv': '24a6eeb8cf728794b840235b60ea2c3f4a7f3598ffdcebfc4b7dff6feb40ca0f',
+    'splats_blocks.csv': 'c2428512c7d9bdb643eac7802b221a9c4d1699f6069c49457c1c594c9e84d6d6',
+}
+SPLATS_GROUPS = (
+    ('dnerf__sf_tri_planes', 'D-NeRF, tri-planes'),
+    ('dnerf__sf_resfields', 'D-NeRF, ResFields'),
+    ('hyper__sf_resfields', 'HyperNeRF'),
+    ('neu3d__sf_tri_planes', 'N3DV, tri-planes'),
+    ('neu3d__sf_resfields', 'N3DV, ResFields'),
+)
+# Every number the text quotes for them; checked by ``splats_tables``.
+QUOTED_SPLATS = {
+    'scenes, MB': [32, '313.6'],
+    'bits per Gaussian and frame, dense fields over the file': ['1.93', '138'],
+    'bits per Gaussian and frame, one scene': ['1.03', '3.56'],
+    'blocks of 30 frames over 60: scenes, range': [30, '1.13', '1.65'],
+    'static share of an N3DV scene, percent': ['15', '80'],
+    'appearance share of a file, percent': ['1', '42'],
+    'frames per second, stalls, preroll s': ['29.4', '30.2', 3, '0.5', '2.2'],
+    'encode s, longest h': ['216', '4.8'],
+    'base colour, median shift of the palette, of the DC, held: 1/255': [
+        '7.4',
+        '14.7',
+        '0.6',
+        '0.1',
+        '4.4',
+    ],
+    'base colour field, percent of a file': ['8', '16'],
+    'base colour, 99th percentile of the palette and the held shift: 1/255': [
+        '34.6',
+        '73.7',
+        '6.8',
+        '26.3',
+    ],
+    'box: Gaussians dropped, percent, kitchens and the two window scenes': [
+        '5.6',
+        '8.4',
+        '15.0',
+        '17.3',
+    ],
+    'row order, percent of a file': ['0.5', '10.8'],
+    'scale field, percent of a file': ['36', '46'],
+    'rotations over centres, bytes; rotation bound, rad: D-NeRF, N3DV': [
+        '0.71',
+        '1.43',
+        '1.75',
+        '3.37',
+        '0.0038',
+        '0.0171',
+        '0.0010',
+        '0.0021',
+    ],
+    'frame formed, ms at the median; block decoding, largest share of playing time, percent': [
+        '2.2',
+        '20.7',
+        '12',
+        '50',
+    ],
+}
 # The sparse residual stage on the fields outside the thirteen-field study:
 # the shipped defaults under ``sparse_plan.json`` (``adopt-nov16``), and the
 # profiles that keep the author rows, from the runs the two other plans describe.
@@ -2554,6 +2618,189 @@ def fever4d_tables():
         raise AssertionError(sorted(k for k in q if q[k] != QUOTED_FEVER4D.get(k)))
 
 
+def splats_tables():
+    """The ``.tgs`` scenes per group (main text), per scene and their colour (supplement)."""
+    for name, digest in SPLATS_SHA256.items():
+        assert hashlib.sha256((DATA / name).read_bytes()).hexdigest() == digest, name
+    blocks = {r['scene']: r for r in _table('splats_blocks.csv')}
+    scenes = []
+    for name, batch in (
+        ('splats_scenes.csv', 'half-pixel'),
+        ('splats_base_colour.csv', 'base-colour'),
+    ):
+        for r in _table(name):
+            b = blocks.pop(r['scene'])
+            assert b['batch'] == batch and b['selected'] == r['block'] == 'blocks60', r['scene']
+            assert int(b['total']) == int(r['bytes']) == int(b['blocks60']), r['scene']
+            assert r['audits_passed'] == 'True', r['scene']
+            r['fields'] = 2 + bool(r['eps_scale']) + bool(r.get('eps_dc'))
+            r['blocks30'] = int(b['blocks30']) if b['blocks30'] else None
+            for key in ('source_rows', 'rows', 'frames', 'static_rows', 'bytes', 'appearance'):
+                r[key] = int(r[key])
+            r['samples'] = r['rows'] * r['frames']
+            scenes.append(r)
+    assert not blocks, sorted(blocks)
+    groups = [
+        (g, t, [r for r in scenes if r['scene'].startswith(g + '/')]) for g, t in SPLATS_GROUPS
+    ]
+    assert sum(len(p) for _, _, p in groups) == len(scenes)
+    mb = 1e6
+
+    def dense(part):
+        return sum(r['samples'] * r['fields'] * 12 for r in part)
+
+    def row(title, part):
+        q = [r['blocks30'] / r['bytes'] for r in part if r['blocks30']]
+        return '%s & %d & %s & %s & %s & %.1f & %.2f & %.0f & %s & %s \\\\' % (
+            title,
+            len(part),
+            _range([r['rows'] / 1e3 for r in part], '%.0f'),
+            _range([r['frames'] for r in part], '%d'),
+            _range([r['fields'] for r in part], '%d'),
+            sum(r['bytes'] for r in part) / mb,
+            8 * sum(r['bytes'] for r in part) / sum(r['samples'] for r in part),
+            dense(part) / sum(r['bytes'] for r in part),
+            _range([100 * r['static_rows'] / r['rows'] for r in part], '%.0f'),
+            _range(q, '%.2f'),
+        )
+
+    lines = [row(t, p) for _, t, p in groups] + [r'\midrule', row('All', scenes)]
+    (OUT / 'table_splats.tex').write_text('\n'.join(lines) + '\n')
+    lines = []
+    for _, title, part in groups:
+        if lines:
+            lines.append(r'\midrule')
+        lines.append(r'\multicolumn{11}{@{}l}{\emph{%s}}\\' % title)
+        for r in part:
+            kept = '{:,}'.format(r['rows']).replace(',', '{,}')
+            if r['rows'] != r['source_rows']:
+                kept += r'$^*$'
+            lines.append(
+                '%s & %s & %d & %.0f & %.2f & %.2f & %.2f & %.2f & %.2f & %.2f & %d \\\\'
+                % (
+                    r['scene'].split('/')[1].replace('_', ' '),
+                    kept,
+                    r['frames'],
+                    100 * r['static_rows'] / r['rows'],
+                    r['bytes'] / mb,
+                    int(r['position']) / mb,
+                    int(r['rotvec']) / mb,
+                    (int(r['scale']) + int(r.get('dc') or 0)) / mb,
+                    r['appearance'] / mb,
+                    8 * r['bytes'] / r['samples'],
+                    int(r['encode_seconds']),
+                )
+            )
+    (OUT / 'table_splats_scenes.tex').write_text('\n'.join(lines) + '\n')
+    colour = [r for r in scenes if r.get('eps_dc')]
+    lines = []
+    for r in colour:
+        lines.append(
+            '%s & %.2f & %s & %s & %s & %s \\\\'
+            % (
+                r['scene'].split('/')[1].replace('_', ' '),
+                int(r['dc']) / mb,
+                *(
+                    '%.1f / %.1f'
+                    % (float(r['camera_%s_median' % k]), float(r['camera_%s_p99' % k]))
+                    for k in ('hold', 'dc', 'palette', 'total')
+                ),
+            )
+        )
+    (OUT / 'table_splats_colour.tex').write_text('\n'.join(lines) + '\n')
+    neu3d = [r for r in scenes if r['scene'].startswith('neu3d')]
+    windows = [r for r in neu3d if r['scene'].split('/')[1] in ('coffee_martini', 'flame_salmon_1')]
+    kitchens = [r for r in neu3d if r not in windows]
+    scaled = [r for r in scenes if int(r['scale'])]
+    dnerf = [r for r in scenes if r['scene'].startswith('dnerf')]
+    q30 = [r['blocks30'] / r['bytes'] for r in scenes if r['blocks30']]
+    seconds = [int(r['encode_seconds']) for r in scenes]
+    q = {
+        'scenes, MB': [len(scenes), '%.1f' % (sum(r['bytes'] for r in scenes) / mb)],
+        'bits per Gaussian and frame, dense fields over the file': [
+            '%.2f' % (8 * sum(r['bytes'] for r in scenes) / sum(r['samples'] for r in scenes)),
+            '%.0f' % (dense(scenes) / sum(r['bytes'] for r in scenes)),
+        ],
+        'bits per Gaussian and frame, one scene': [
+            '%.2f' % min(8 * r['bytes'] / r['samples'] for r in scenes),
+            '%.2f' % max(8 * r['bytes'] / r['samples'] for r in scenes),
+        ],
+        'blocks of 30 frames over 60: scenes, range': [
+            len(q30),
+            '%.2f' % min(q30),
+            '%.2f' % max(q30),
+        ],
+        'static share of an N3DV scene, percent': [
+            '%.0f' % min(100 * r['static_rows'] / r['rows'] for r in neu3d),
+            '%.0f' % max(100 * r['static_rows'] / r['rows'] for r in neu3d),
+        ],
+        'appearance share of a file, percent': [
+            '%.0f' % min(100 * r['appearance'] / r['bytes'] for r in scenes),
+            '%.0f' % max(100 * r['appearance'] / r['bytes'] for r in scenes),
+        ],
+        'frames per second, stalls, preroll s': [
+            '%.1f' % min(float(r['shown_fps']) for r in scenes),
+            '%.1f' % max(float(r['shown_fps']) for r in scenes),
+            sum(int(r['stalls']) for r in scenes),
+            '%.1f' % (min(float(r['preroll_ms']) for r in scenes) / 1e3),
+            '%.1f' % (max(float(r['preroll_ms']) for r in scenes) / 1e3),
+        ],
+        'encode s, longest h': ['%d' % min(seconds), '%.1f' % (max(seconds) / 3600)],
+        'base colour, median shift of the palette, of the DC, held: 1/255': [
+            '%.1f' % min(float(r['camera_palette_median']) for r in colour),
+            '%.1f' % max(float(r['camera_palette_median']) for r in colour),
+            '%.1f' % max(float(r['camera_dc_median']) for r in colour),
+            '%.1f' % min(float(r['camera_hold_median']) for r in colour),
+            '%.1f' % max(float(r['camera_hold_median']) for r in colour),
+        ],
+        'base colour field, percent of a file': [
+            '%.0f' % min(100 * int(r['dc']) / r['bytes'] for r in colour),
+            '%.0f' % max(100 * int(r['dc']) / r['bytes'] for r in colour),
+        ],
+        'base colour, 99th percentile of the palette and the held shift: 1/255': [
+            '%.1f' % min(float(r['camera_palette_p99']) for r in colour),
+            '%.1f' % max(float(r['camera_palette_p99']) for r in colour),
+            '%.1f' % min(float(r['camera_hold_p99']) for r in colour),
+            '%.1f' % max(float(r['camera_hold_p99']) for r in colour),
+        ],
+        'box: Gaussians dropped, percent, kitchens and the two window scenes': [
+            '%.1f' % min(100 * (1 - r['rows'] / r['source_rows']) for r in kitchens),
+            '%.1f' % max(100 * (1 - r['rows'] / r['source_rows']) for r in kitchens),
+            '%.1f' % min(100 * (1 - r['rows'] / r['source_rows']) for r in windows),
+            '%.1f' % max(100 * (1 - r['rows'] / r['source_rows']) for r in windows),
+        ],
+        'row order, percent of a file': [
+            '%.1f' % min(100 * int(r['row_order']) / r['bytes'] for r in scenes),
+            '%.1f' % max(100 * int(r['row_order']) / r['bytes'] for r in scenes),
+        ],
+        'scale field, percent of a file': [
+            '%.0f' % min(100 * int(r['scale']) / r['bytes'] for r in scaled),
+            '%.0f' % max(100 * int(r['scale']) / r['bytes'] for r in scaled),
+        ],
+        'rotations over centres, bytes; rotation bound, rad: D-NeRF, N3DV': [
+            '%.2f' % min(int(r['rotvec']) / int(r['position']) for r in dnerf),
+            '%.2f' % max(int(r['rotvec']) / int(r['position']) for r in dnerf),
+            '%.2f' % min(int(r['rotvec']) / int(r['position']) for r in neu3d),
+            '%.2f' % max(int(r['rotvec']) / int(r['position']) for r in neu3d),
+            '%.4f' % min(float(r['eps_rotvec']) for r in dnerf),
+            '%.4f' % max(float(r['eps_rotvec']) for r in dnerf),
+            '%.4f' % min(float(r['eps_rotvec']) for r in neu3d),
+            '%.4f' % max(float(r['eps_rotvec']) for r in neu3d),
+        ],
+        'frame formed, ms at the median; block decoding, largest share of playing time, percent': [
+            '%.1f' % min(float(r['eval_ms_p50']) for r in scenes),
+            '%.1f' % max(float(r['eval_ms_p50']) for r in scenes),
+            '%.0f' % (100 * min(float(r['block_share_max']) for r in scenes)),
+            '%.0f' % (100 * max(float(r['block_share_max']) for r in scenes)),
+        ],
+    }
+    if q != QUOTED_SPLATS:
+        import pprint
+
+        pprint.pprint(q, width=96)
+        raise AssertionError(sorted(k for k in q if q[k] != QUOTED_SPLATS.get(k)))
+
+
 def fever4d_memory():
     """Peak resident memory against the estimate: a supplement table and the quoted numbers."""
     for name, digest in FEVER4D_MEMORY_SHA256.items():
@@ -2757,6 +3004,7 @@ def main():
     further_mesh_tables(meshes, meta)
     further_dev_table(dev)
     fever4d_tables()
+    splats_tables()
     fever4d_bounds()
     fever4d_memory()
     print('wrote', sorted(p.name for p in OUT.iterdir()))

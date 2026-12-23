@@ -1,0 +1,138 @@
+{
+ "appearance": {
+  "opacity_max_error": 0.0019607817237561886,
+  "sh_rest_max_error": 0.6854556202888489,
+  "sh_rest_rms_error": 0.0308323669544492
+ },
+ "audit": "every row and frame decoded afresh and checked; see decision.json",
+ "candidates": {
+  "blocks60": 44108112
+ },
+ "cpu_seconds": 5229.062133,
+ "dc": {
+  "epsilon": 0.027803197661262997,
+  "max_error": 0.02780316730523373,
+  "passed": true,
+  "rms_error": 0.011494074299878419,
+  "samples": 151190995,
+  "worst_row_frame": [
+   118536,
+   519
+  ]
+ },
+ "elapsed_seconds": 6690.842366854893,
+ "epsilon": {
+  "dc": 0.027803197661262997,
+  "position": 0.0005983988468092515,
+  "rotvec": 0.00664515878769403,
+  "scale": 0.0001994662822697505
+ },
+ "frames": 695,
+ "input": {
+  "ply": {
+   "bytes": 53951699,
+   "mtime_ns": 1735287768004181000,
+   "path": "/media/disk1/experiments/experiments_siggraph_25/hyper_interp/sf_resfields/sf_pe_resfields_w_acc/torchocolate/point_cloud/iteration_30000/point_cloud.ply"
+  },
+  "position": {
+   "bytes": 1814292068,
+   "mtime_ns": 1798025842090429213,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh/hyper__sf_resfields/torchocolate/position.npy"
+  },
+  "rotvec": {
+   "bytes": 1814292068,
+   "mtime_ns": 1798025842118429668,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh/hyper__sf_resfields/torchocolate/rotvec.npy"
+  },
+  "scale": {
+   "bytes": 1814292068,
+   "mtime_ns": 1798025842132429895,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh/hyper__sf_resfields/torchocolate/scale.npy"
+  },
+  "sh": {
+   "bytes": 29028671168,
+   "mtime_ns": 1798025842205431080,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh/hyper__sf_resfields/torchocolate/sh.npy"
+  },
+  "times": {
+   "bytes": 5688,
+   "mtime_ns": 1798025544324573596,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh/hyper__sf_resfields/torchocolate/times.npy"
+  }
+ },
+ "limits": {
+  "cpu_seconds": 86400,
+  "memory_mib": 24576,
+  "threads": 1,
+  "wall_seconds": 86400.0,
+  "work_mib": 3072
+ },
+ "output": {
+  "bytes": 44108112,
+  "path": "/media/disk1/experiments/siggraph25-tea/tgs-sh/hyper__sf_resfields/torchocolate.tgs",
+  "sha256": "9b89e257dc7121c4adf6354c1955eed9292ecd315d686f4daea23a68a4277103"
+ },
+ "peak_rss_mib": 8175.6328125,
+ "platform_limits": {
+  "mode": "strict",
+  "not_enforced": {},
+  "platform": "linux"
+ },
+ "position": {
+  "epsilon": 0.0005983988468092515,
+  "max_error": 0.0005983987510378923,
+  "passed": true,
+  "rms_error": 0.00024187179934360222,
+  "samples": 151190995,
+  "worst_row_frame": [
+   192155,
+   3
+  ]
+ },
+ "rotvec": {
+  "epsilon": 0.00664515878769403,
+  "max_angle_radians": 0.006505502364457078,
+  "max_error": 0.006639373420170518,
+  "passed": true,
+  "rms_error": 0.0026203043237263642,
+  "samples": 151190995,
+  "worst_row_frame": [
+   208693,
+   7
+  ]
+ },
+ "rows": 217541,
+ "scale": {
+  "epsilon": 0.0001994662822697505,
+  "max_error": 0.00019946627423859625,
+  "passed": true,
+  "rms_error": 8.368243574498918e-05,
+  "samples": 151190995,
+  "worst_row_frame": [
+   184477,
+   121
+  ]
+ },
+ "scope": "splats",
+ "selected": "blocks60",
+ "sh_held": {
+  "rest_max_departure": 0.5629368286516195,
+  "rest_rms_departure": 0.007978393133651413,
+  "rest_row_max_departure_median": 0.04433329330502653,
+  "rest_row_max_departure_p90": 0.09327530849108592,
+  "rule": "SH rest coefficients held at their time mean; the SH DC is a field"
+ },
+ "static_rows": 0,
+ "status": "pass",
+ "storage": {
+  "appearance": 626981,
+  "dc": 6976015,
+  "index": 22205,
+  "position": 10193537,
+  "rotvec": 9948822,
+  "row_order": 499605,
+  "scale": 15840947,
+  "static": 0,
+  "total": 44108112
+ }
+}

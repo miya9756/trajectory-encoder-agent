@@ -1,0 +1,122 @@
+{
+ "appearance": {
+  "log_scale_max_error": 2.5534238815307617,
+  "opacity_max_error": 0.001960748687440339,
+  "sh_rest_max_error": 1.2956704795360565,
+  "sh_rest_rms_error": 0.04941283365424702
+ },
+ "audit": "every row and frame decoded afresh and checked; see decision.json",
+ "candidates": {
+  "blocks30": 14598935,
+  "blocks60": 9772929
+ },
+ "cpu_seconds": 2626.649041,
+ "dc": {
+  "epsilon": 0.027803197661262997,
+  "max_error": 0.027803189905113164,
+  "passed": true,
+  "rms_error": 0.010739093595579008,
+  "samples": 33583800,
+  "worst_row_frame": [
+   68832,
+   202
+  ]
+ },
+ "elapsed_seconds": 2737.354497156106,
+ "epsilon": {
+  "dc": 0.027803197661262997,
+  "position": 0.012217671725917392,
+  "rotvec": 0.0014062151918900242
+ },
+ "frames": 300,
+ "input": {
+  "ply": {
+   "bytes": 27764139,
+   "mtime_ns": 1798028805948024636,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/cook_spinach/point_cloud.ply"
+  },
+  "position": {
+   "bytes": 403005728,
+   "mtime_ns": 1798028724469921482,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/cook_spinach/position.npy"
+  },
+  "rotvec": {
+   "bytes": 403005728,
+   "mtime_ns": 1798028728597138340,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/cook_spinach/rotvec.npy"
+  },
+  "sh": {
+   "bytes": 6448089728,
+   "mtime_ns": 1798028803010882933,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/cook_spinach/sh.npy"
+  },
+  "times": {
+   "bytes": 2528,
+   "mtime_ns": 1798028805804017696,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/cook_spinach/times.npy"
+  }
+ },
+ "limits": {
+  "cpu_seconds": 43200,
+  "memory_mib": 12288,
+  "threads": 1,
+  "wall_seconds": 43200.0,
+  "work_mib": 3072
+ },
+ "output": {
+  "bytes": 9772929,
+  "path": "/media/disk1/experiments/siggraph25-tea/tgs-sh/neu3d__sf_resfields/cook_spinach.tgs",
+  "sha256": "da99fcad7a6ed3effb91133f8a097818568c6c6d33e23c42c0ef9abe6d1452bb"
+ },
+ "peak_rss_mib": 2280.28125,
+ "platform_limits": {
+  "mode": "strict",
+  "not_enforced": {},
+  "platform": "linux"
+ },
+ "position": {
+  "epsilon": 0.012217671725917392,
+  "max_error": 0.012217665914545171,
+  "passed": true,
+  "rms_error": 0.004505945809228629,
+  "samples": 33583800,
+  "worst_row_frame": [
+   41456,
+   60
+  ]
+ },
+ "rotvec": {
+  "epsilon": 0.0014062151918900242,
+  "max_angle_radians": 0.0014060198406779568,
+  "max_error": 0.0014062151775481799,
+  "passed": true,
+  "rms_error": 0.0005696807151036688,
+  "samples": 33583800,
+  "worst_row_frame": [
+   72264,
+   299
+  ]
+ },
+ "rows": 111946,
+ "scope": "splats",
+ "selected": "blocks60",
+ "sh_held": {
+  "rest_max_departure": 2.255368730550011,
+  "rest_rms_departure": 0.008814221238733315,
+  "rest_row_max_departure_median": 0.019603193998336793,
+  "rest_row_max_departure_p90": 0.06274090161547063,
+  "rule": "SH rest coefficients held at their time mean; the SH DC is a field"
+ },
+ "static_rows": 16252,
+ "status": "pass",
+ "storage": {
+  "appearance": 729636,
+  "dc": 1428208,
+  "index": 7994,
+  "position": 2056227,
+  "rotvec": 5136412,
+  "row_order": 252694,
+  "static": 161758,
+  "total": 9772929
+ }
+}

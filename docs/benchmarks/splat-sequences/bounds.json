@@ -1,0 +1,669 @@
+{
+ "rule": "eps_pos = 0.5 px x median moving depth / f_px at the first held-out camera",
+ "scenes": {
+  "dnerf__sf_resfields/bouncingballs": {
+   "epsilon": {
+    "position": 0.0018143898236207278,
+    "rotvec": 0.003924439945536263
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/bouncingballs",
+   "rows": 63837,
+   "moving_rows": 61931,
+   "median_moving_depth": 4.031977095821412,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 3,
+   "p99_canonical_max_scale": 0.1541102975881906,
+   "old": {
+    "position": 0.0017521839436470954,
+    "pixels": 0.4828576309336059
+   }
+  },
+  "dnerf__sf_resfields/hellwarrior": {
+   "epsilon": {
+    "position": 0.001775781299994631,
+    "rotvec": 0.010652237998645654
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/hellwarrior",
+   "rows": 44182,
+   "moving_rows": 44182,
+   "median_moving_depth": 3.9461803828232886,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.05556833222027794,
+   "old": {
+    "position": 0.001402472432088732,
+    "pixels": 0.3948888390966197
+   }
+  },
+  "dnerf__sf_resfields/hook": {
+   "epsilon": {
+    "position": 0.0016510290767377958,
+    "rotvec": 0.011883340437605411
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/hook",
+   "rows": 101668,
+   "moving_rows": 101668,
+   "median_moving_depth": 3.668953239970054,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.04631214837855507,
+   "old": {
+    "position": 0.0012242420567190248,
+    "pixels": 0.3707512102506266
+   }
+  },
+  "dnerf__sf_resfields/jumpingjacks": {
+   "epsilon": {
+    "position": 0.0017601142042601731,
+    "rotvec": 0.011336094331273493
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/jumpingjacks",
+   "rows": 54956,
+   "moving_rows": 54956,
+   "median_moving_depth": 3.9113646170286387,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.051755456298102354,
+   "old": {
+    "position": 0.0013582734053490988,
+    "pixels": 0.3858480893062335
+   }
+  },
+  "dnerf__sf_resfields/lego": {
+   "epsilon": {
+    "position": 0.0018316916366624661,
+    "rotvec": 0.010103212137306769
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/lego",
+   "rows": 201382,
+   "moving_rows": 86125,
+   "median_moving_depth": 4.070425566482067,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 5,
+   "p99_canonical_max_scale": 0.06043264959595789,
+   "old": {
+    "position": 0.0012953230277108956,
+    "pixels": 0.3535865431124394
+   }
+  },
+  "dnerf__sf_resfields/mutant": {
+   "epsilon": {
+    "position": 0.0018806878712341025,
+    "rotvec": 0.016452160939065884
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/mutant",
+   "rows": 107130,
+   "moving_rows": 100447,
+   "median_moving_depth": 4.179306079921072,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 4,
+   "p99_canonical_max_scale": 0.03810417120279081,
+   "old": {
+    "position": 0.001036596640289287,
+    "pixels": 0.27558976057230455
+   }
+  },
+  "dnerf__sf_resfields/standup": {
+   "epsilon": {
+    "position": 0.0019304891390352428,
+    "rotvec": 0.01303953651352304
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/standup",
+   "rows": 58236,
+   "moving_rows": 58236,
+   "median_moving_depth": 4.289975555963636,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.04934963593307609,
+   "old": {
+    "position": 0.0009638449916074262,
+    "pixels": 0.24963750691938763
+   }
+  },
+  "dnerf__sf_resfields/trex": {
+   "epsilon": {
+    "position": 0.0015995050281815881,
+    "rotvec": 0.008639823703535906
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_resfields/trex",
+   "rows": 113603,
+   "moving_rows": 89595,
+   "median_moving_depth": 3.5544553625249224,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 5,
+   "p99_canonical_max_scale": 0.061710558111156055,
+   "old": {
+    "position": 0.001160931098045373,
+    "pixels": 0.3629032349354938
+   }
+  },
+  "dnerf__sf_tri_planes/bouncingballs": {
+   "epsilon": {
+    "position": 0.0017905826235117286,
+    "rotvec": 0.0037938212028123313
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/bouncingballs",
+   "rows": 52319,
+   "moving_rows": 51415,
+   "median_moving_depth": 3.9790722104955183,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 3,
+   "p99_canonical_max_scale": 0.1573244606418091,
+   "old": {
+    "position": 0.0017526840480986225,
+    "pixels": 0.48941725030851174
+   }
+  },
+  "dnerf__sf_tri_planes/hellwarrior": {
+   "epsilon": {
+    "position": 0.0017779019667451788,
+    "rotvec": 0.011070467678686476
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/hellwarrior",
+   "rows": 28923,
+   "moving_rows": 28923,
+   "median_moving_depth": 3.9508929752633275,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.05353287739198534,
+   "old": {
+    "position": 0.0014057619514720415,
+    "pixels": 0.3953429316593824
+   }
+  },
+  "dnerf__sf_tri_planes/hook": {
+   "epsilon": {
+    "position": 0.0016437333148480722,
+    "rotvec": 0.012975612984759147
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/hook",
+   "rows": 72118,
+   "moving_rows": 72118,
+   "median_moving_depth": 3.652740436936784,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.04222622126545551,
+   "old": {
+    "position": 0.0012196467273760678,
+    "pixels": 0.37099896812908423
+   }
+  },
+  "dnerf__sf_tri_planes/jumpingjacks": {
+   "epsilon": {
+    "position": 0.0017422438023410318,
+    "rotvec": 0.011938967624405562
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/jumpingjacks",
+   "rows": 36952,
+   "moving_rows": 36952,
+   "median_moving_depth": 3.8716526156201905,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.04864306130845987,
+   "old": {
+    "position": 0.0013604419722392474,
+    "pixels": 0.3904281279150593
+   }
+  },
+  "dnerf__sf_tri_planes/lego": {
+   "epsilon": {
+    "position": 0.0018172101710743139,
+    "rotvec": 0.009702310667729886
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/lego",
+   "rows": 156773,
+   "moving_rows": 139666,
+   "median_moving_depth": 4.038244534156369,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 4,
+   "p99_canonical_max_scale": 0.06243221274145885,
+   "old": {
+    "position": 0.0012962090740987725,
+    "pixels": 0.35664809022405713
+   }
+  },
+  "dnerf__sf_tri_planes/mutant": {
+   "epsilon": {
+    "position": 0.0018758389016724122,
+    "rotvec": 0.01707600772023614
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/mutant",
+   "rows": 88770,
+   "moving_rows": 84664,
+   "median_moving_depth": 4.168530592781238,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 4,
+   "p99_canonical_max_scale": 0.036617436823351196,
+   "old": {
+    "position": 0.0010317688816212668,
+    "pixels": 0.27501532266480583
+   }
+  },
+  "dnerf__sf_tri_planes/standup": {
+   "epsilon": {
+    "position": 0.0019283050374588715,
+    "rotvec": 0.01344933701641007
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/standup",
+   "rows": 37762,
+   "moving_rows": 37762,
+   "median_moving_depth": 4.285121997254128,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.047791823867255064,
+   "old": {
+    "position": 0.0009562850645282396,
+    "pixels": 0.24796000787002975
+   }
+  },
+  "dnerf__sf_tri_planes/trex": {
+   "epsilon": {
+    "position": 0.0016241549572473919,
+    "rotvec": 0.007934931605197641
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/trex",
+   "rows": 93158,
+   "moving_rows": 78922,
+   "median_moving_depth": 3.6092329787312396,
+   "f_px": 1111.111031193768,
+   "height": 800.0,
+   "fov_y_degrees": 39.597755335771296,
+   "camera": "transforms_test.json frames[0]",
+   "iterations": 5,
+   "p99_canonical_max_scale": 0.06822805950772225,
+   "old": {
+    "position": 0.0011970468887795036,
+    "pixels": 0.36851375647316664
+   }
+  },
+  "hyper__sf_resfields/chickchicken": {
+   "epsilon": {
+    "position": 0.0004791194091139014,
+    "rotvec": 0.005354184939625356
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/chickchicken",
+   "rows": 164091,
+   "moving_rows": 164091,
+   "median_moving_depth": 0.7781179353175977,
+   "f_px": 812.0292358398438,
+   "height": 960.0,
+   "fov_y_degrees": 61.17566262393426,
+   "camera": "camera/000003.json (first of ids[2::4]) with scene.json",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.029828343903975943,
+   "old": {
+    "position": 0.0008689458307224566,
+    "pixels": 0.906815518421089
+   }
+  },
+  "hyper__sf_resfields/cut-lemon1": {
+   "epsilon": {
+    "position": 0.00025689788158447503,
+    "rotvec": 0.004920756692177873,
+    "scale": 8.563262719482502e-05
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/cut-lemon1",
+   "rows": 165566,
+   "moving_rows": 165566,
+   "median_moving_depth": 0.4063268683054525,
+   "f_px": 790.8334350585938,
+   "height": 536.0,
+   "fov_y_degrees": 37.44129114127161,
+   "camera": "camera/000003.json (first of ids[2::4]) with scene.json",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.0174023290627127,
+   "old": {
+    "position": 0.0005246143301419757,
+    "pixels": 1.021056162289661
+   }
+  },
+  "hyper__sf_resfields/hand1-dense-v2": {
+   "epsilon": {
+    "position": 0.00039738321887614053,
+    "rotvec": 0.002845349319231463,
+    "scale": 0.0001324610729587135
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/hand1-dense-v2",
+   "rows": 228073,
+   "moving_rows": 228073,
+   "median_moving_depth": 0.6074111159995718,
+   "f_px": 764.2636718749998,
+   "height": 960.0,
+   "fov_y_degrees": 64.26220256697776,
+   "camera": "camera/000003.json (first of ids[2::4]) with scene.json",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.04655353634909461,
+   "old": {
+    "position": 0.0008455667091577186,
+    "pixels": 1.0639184910086394
+   }
+  },
+  "hyper__sf_resfields/slice-banana": {
+   "epsilon": {
+    "position": 0.0003362225171327137,
+    "rotvec": 0.004801167277088427,
+    "scale": 0.00011207417237757124
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/slice-banana",
+   "rows": 113082,
+   "moving_rows": 113082,
+   "median_moving_depth": 0.576996665876935,
+   "f_px": 858.0577392578126,
+   "height": 960.0,
+   "fov_y_degrees": 58.44555279932907,
+   "camera": "camera/000003.json (first of ids[2::4]) with scene.json",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.02334310927103052,
+   "old": {
+    "position": 0.0005899335764815774,
+    "pixels": 0.8772963534871147
+   }
+  },
+  "hyper__sf_resfields/torchocolate": {
+   "epsilon": {
+    "position": 0.0005983988468092515,
+    "rotvec": 0.00664515878769403,
+    "scale": 0.0001994662822697505
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/hyper__sf_resfields/torchocolate",
+   "rows": 217541,
+   "moving_rows": 217541,
+   "median_moving_depth": 0.8864982345738086,
+   "f_px": 740.7252197265623,
+   "height": 960.0,
+   "fov_y_degrees": 65.88757072635033,
+   "camera": "camera/000003.json (first of ids[2::4]) with scene.json",
+   "iterations": 2,
+   "p99_canonical_max_scale": 0.030016781937421293,
+   "old": {
+    "position": 0.002091848794823013,
+    "pixels": 1.7478716795470535
+   }
+  },
+  "neu3d__sf_resfields/coffee_martini": {
+   "epsilon": {
+    "position": 0.009705819122434617,
+    "rotvec": 0.001
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/coffee_martini",
+   "rows": 209178,
+   "moving_rows": 16342,
+   "median_moving_depth": 14.177817410392215,
+   "f_px": 730.3771702081667,
+   "height": 1014.0,
+   "fov_y_degrees": 69.53381615872269,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 21.974483536650244,
+   "old": {
+    "position": 0.8708638672293197,
+    "pixels": 44.862976336348176
+   }
+  },
+  "neu3d__sf_resfields/cook_spinach": {
+   "epsilon": {
+    "position": 0.012217671725917392,
+    "rotvec": 0.0014062151918900242
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/cook_spinach",
+   "rows": 119035,
+   "moving_rows": 44378,
+   "median_moving_depth": 17.86582088499742,
+   "f_px": 731.1467064178271,
+   "height": 1014.0,
+   "fov_y_degrees": 69.47729915041825,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 2.8961123912327684,
+   "old": {
+    "position": 0.02312374335292942,
+    "pixels": 0.9463236478958974
+   }
+  },
+  "neu3d__sf_resfields/cut_roasted_beef": {
+   "epsilon": {
+    "position": 0.010391306656788387,
+    "rotvec": 0.0014565592563229321
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/cut_roasted_beef",
+   "rows": 117528,
+   "moving_rows": 54930,
+   "median_moving_depth": 15.199762499666186,
+   "f_px": 731.3691627864986,
+   "height": 1014.0,
+   "fov_y_degrees": 69.46097626333457,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 11,
+   "p99_canonical_max_scale": 2.3780487272041206,
+   "old": {
+    "position": 0.02195198288960524,
+    "pixels": 1.0562667244193271
+   }
+  },
+  "neu3d__sf_resfields/flame_salmon_1": {
+   "epsilon": {
+    "position": 0.009434328022202535,
+    "rotvec": 0.001
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/flame_salmon_1",
+   "rows": 211794,
+   "moving_rows": 22110,
+   "median_moving_depth": 13.759967121360999,
+   "f_px": 729.2499841524802,
+   "height": 1014.0,
+   "fov_y_degrees": 69.61674524555224,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 3,
+   "p99_canonical_max_scale": 8.661626018570495,
+   "old": {
+    "position": 0.26563606450560295,
+    "pixels": 14.078165603340324
+   }
+  },
+  "neu3d__sf_resfields/flame_steak": {
+   "epsilon": {
+    "position": 0.012212062789360332,
+    "rotvec": 0.0018151537738220352
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/flame_steak",
+   "rows": 110519,
+   "moving_rows": 44433,
+   "median_moving_depth": 17.854855604978844,
+   "f_px": 731.0335654568839,
+   "height": 1014.0,
+   "fov_y_degrees": 69.48560351876617,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 2.242613080588813,
+   "old": {
+    "position": 0.02205442416221036,
+    "pixels": 0.9029770212705225
+   }
+  },
+  "neu3d__sf_resfields/sear_steak": {
+   "epsilon": {
+    "position": 0.012170692310268958,
+    "rotvec": 0.00200340451697418
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports/neu3d__sf_resfields/sear_steak",
+   "rows": 109481,
+   "moving_rows": 38664,
+   "median_moving_depth": 17.795076727798804,
+   "f_px": 731.0626328456394,
+   "height": 1014.0,
+   "fov_y_degrees": 69.48346985253403,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 2.025001642146445,
+   "old": {
+    "position": 0.021906451159923512,
+    "pixels": 0.8999673396327692
+   }
+  },
+  "neu3d__sf_tri_planes/coffee_martini": {
+   "epsilon": {
+    "position": 0.009858928019183899,
+    "rotvec": 0.001
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/coffee_martini",
+   "rows": 175633,
+   "moving_rows": 22981,
+   "median_moving_depth": 14.401471895875085,
+   "f_px": 730.3771702081667,
+   "height": 1014.0,
+   "fov_y_degrees": 69.53381615872269,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 5,
+   "p99_canonical_max_scale": 3.4289085237487837,
+   "old": {
+    "position": 0.47234081970083425,
+    "pixels": 23.954978613381417
+   }
+  },
+  "neu3d__sf_tri_planes/cook_spinach": {
+   "epsilon": {
+    "position": 0.012200027646807941,
+    "rotvec": 0.0018133163923528819
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/cook_spinach",
+   "rows": 111588,
+   "moving_rows": 45500,
+   "median_moving_depth": 17.84002006434012,
+   "f_px": 731.1467064178271,
+   "height": 1014.0,
+   "fov_y_degrees": 69.47729915041825,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 2.2426730930240857,
+   "old": {
+    "position": 0.022941858158747247,
+    "pixels": 0.9402379577701137
+   }
+  },
+  "neu3d__sf_tri_planes/cut_roasted_beef": {
+   "epsilon": {
+    "position": 0.012003733853153576,
+    "rotvec": 0.001914154932256172
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/cut_roasted_beef",
+   "rows": 110766,
+   "moving_rows": 49605,
+   "median_moving_depth": 17.558321556985764,
+   "f_px": 731.3691627864986,
+   "height": 1014.0,
+   "fov_y_degrees": 69.46097626333457,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 4,
+   "p99_canonical_max_scale": 2.0903452224745886,
+   "old": {
+    "position": 0.023979520037643594,
+    "pixels": 0.9988358760280154
+   }
+  },
+  "neu3d__sf_tri_planes/flame_salmon_1": {
+   "epsilon": {
+    "position": 0.009956598280503721,
+    "rotvec": 0.001
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/flame_salmon_1",
+   "rows": 180890,
+   "moving_rows": 31692,
+   "median_moving_depth": 14.521698276539901,
+   "f_px": 729.2499841524802,
+   "height": 1014.0,
+   "fov_y_degrees": 69.61674524555224,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 6,
+   "p99_canonical_max_scale": 3.5210472124106813,
+   "old": {
+    "position": 0.34598035195692856,
+    "pixels": 17.374425592443647
+   }
+  },
+  "neu3d__sf_tri_planes/flame_steak": {
+   "epsilon": {
+    "position": 0.012225800539946614,
+    "rotvec": 0.0020857579686468677
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/flame_steak",
+   "rows": 102923,
+   "moving_rows": 45168,
+   "median_moving_depth": 17.87494111856374,
+   "f_px": 731.0335654568839,
+   "height": 1014.0,
+   "fov_y_degrees": 69.48560351876617,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 3,
+   "p99_canonical_max_scale": 1.953854142191145,
+   "old": {
+    "position": 0.02146592539999408,
+    "pixels": 0.8778944711986858
+   }
+  },
+  "neu3d__sf_tri_planes/sear_steak": {
+   "epsilon": {
+    "position": 0.01206379959834425,
+    "rotvec": 0.0020729074759753743
+   },
+   "source": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/sear_steak",
+   "rows": 106334,
+   "moving_rows": 43213,
+   "median_moving_depth": 17.638786192975427,
+   "f_px": 731.0626328456394,
+   "height": 1014.0,
+   "fov_y_degrees": 69.48346985253403,
+   "camera": "poses_bounds.npy cam00",
+   "iterations": 5,
+   "p99_canonical_max_scale": 1.939916074107105,
+   "old": {
+    "position": 0.021890643994023212,
+    "pixels": 0.9072864571220037
+   }
+  }
+ }
+}

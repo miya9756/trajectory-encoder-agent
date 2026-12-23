@@ -1,0 +1,122 @@
+{
+ "appearance": {
+  "log_scale_max_error": 3.6460025310516357,
+  "opacity_max_error": 0.0019607813352937598,
+  "sh_rest_max_error": 1.9431262016296387,
+  "sh_rest_rms_error": 0.08119709968754334
+ },
+ "audit": "every row and frame decoded afresh and checked; see decision.json",
+ "candidates": {
+  "blocks30": 9033729,
+  "blocks60": 7131243
+ },
+ "cpu_seconds": 993.636672,
+ "dc": {
+  "epsilon": 0.027803197661262997,
+  "max_error": 0.027803181837799354,
+  "passed": true,
+  "rms_error": 0.008956887164722345,
+  "samples": 52425300,
+  "worst_row_frame": [
+   152506,
+   0
+  ]
+ },
+ "elapsed_seconds": 1162.1514917558525,
+ "epsilon": {
+  "dc": 0.027803197661262997,
+  "position": 0.009705819122434617,
+  "rotvec": 0.001
+ },
+ "frames": 300,
+ "input": {
+  "ply": {
+   "bytes": 43339779,
+   "mtime_ns": 1798029581559587600,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/coffee_martini/point_cloud.ply"
+  },
+  "position": {
+   "bytes": 629103728,
+   "mtime_ns": 1798029232606003270,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/coffee_martini/position.npy"
+  },
+  "rotvec": {
+   "bytes": 629103728,
+   "mtime_ns": 1798029281478612107,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/coffee_martini/rotvec.npy"
+  },
+  "sh": {
+   "bytes": 10065657728,
+   "mtime_ns": 1798029577673479281,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/coffee_martini/sh.npy"
+  },
+  "times": {
+   "bytes": 2528,
+   "mtime_ns": 1798029581293580191,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-sh-pruned-open/neu3d__sf_resfields/coffee_martini/times.npy"
+  }
+ },
+ "limits": {
+  "cpu_seconds": 43200,
+  "memory_mib": 12288,
+  "threads": 1,
+  "wall_seconds": 43200.0,
+  "work_mib": 3072
+ },
+ "output": {
+  "bytes": 7131243,
+  "path": "/media/disk1/experiments/siggraph25-tea/tgs-sh/neu3d__sf_resfields/coffee_martini.tgs",
+  "sha256": "f5b3eec9b33c82610dda43f787eeb9acefb4475d0430a9b871c6756f7741a922"
+ },
+ "peak_rss_mib": 3104.3984375,
+ "platform_limits": {
+  "mode": "strict",
+  "not_enforced": {},
+  "platform": "linux"
+ },
+ "position": {
+  "epsilon": 0.009705819122434617,
+  "max_error": 0.009705795122895875,
+  "passed": true,
+  "rms_error": 0.002999823677414664,
+  "samples": 52425300,
+  "worst_row_frame": [
+   160966,
+   180
+  ]
+ },
+ "rotvec": {
+  "epsilon": 0.001,
+  "max_angle_radians": 0.0009998710747090088,
+  "max_error": 0.000999999282865558,
+  "passed": true,
+  "rms_error": 0.0003466462064160235,
+  "samples": 52425300,
+  "worst_row_frame": [
+   128886,
+   182
+  ]
+ },
+ "rows": 174751,
+ "scope": "splats",
+ "selected": "blocks60",
+ "sh_held": {
+  "rest_max_departure": 1.3998731646935145,
+  "rest_rms_departure": 0.008625654906959533,
+  "rest_row_max_departure_median": 0.002980266412099253,
+  "rest_row_max_departure_p90": 0.03363541920979818,
+  "rule": "SH rest coefficients held at their time mean; the SH DC is a field"
+ },
+ "static_rows": 140415,
+ "status": "pass",
+ "storage": {
+  "appearance": 1068006,
+  "dc": 553758,
+  "index": 7980,
+  "position": 842885,
+  "rotvec": 2779093,
+  "row_order": 393057,
+  "static": 1486464,
+  "total": 7131243
+ }
+}

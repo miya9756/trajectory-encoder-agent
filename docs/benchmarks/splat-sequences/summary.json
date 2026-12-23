@@ -1,0 +1,30 @@
+{
+  "schema": "splat-sequence-measurements-v1",
+  "what": "Dynamic 3D Gaussian scenes written as .tgs files by `trajectory compress --scope splats`: 33 scenes trained by the owner in an earlier project (canonical Gaussians moved by a learned deformation field, one variant on tri-planes and one with ResFields, on D-NeRF, HyperNeRF interp and Neural 3D Video scenes), evaluated at every frame time and exported as dense fields. 24 move their positions and rotations (one, hand1-dense-v2, also its scales); 8 also change their spherical harmonics, of which the base colour (SH DC) moves as a bounded field and degrees 1 to 3 are held at each Gaussian's time mean. cut-lemon1 was stopped by the owner and is not reported.",
+  "files": {
+    "scenes.csv": "the 24 scenes without a moving colour (tgs_table.py over tgs-px/): rows kept, frames, static rows, bounds, the file by part, the audit, encode time and peak memory, and the play check",
+    "scenes_base_colour.csv": "the 8 scenes with a moving base colour (tgs_table.py --dir tgs-sh), with the displayed-colour shift against the trained model (colour-shift/, sh_colour_shift.py)",
+    "blocks.csv": "the complete file size of each block length a selection measured (scripts/blocks.py over runs/)",
+    "runs/": "the summary.json written beside every .tgs, unchanged",
+    "bounds.json": "the half-pixel bounds of every scene (pixel_bounds.py solve)",
+    "playcheck*.jsonl": "one line per scene from playcheck.mjs, in the order of the batch's scenes.json"
+  },
+  "bounds": {
+    "position": "0.5 x the median depth of the moving Gaussians, seen from the scene's first held-out camera, / the focal length in pixels at the training height: half a pixel",
+    "rotvec": "clip(eps_position / (3 x the 99th percentile of the canonical largest scale), 0.001, 0.05) rad; the Euclidean rotation-vector error bounds the rotation angle",
+    "scale": "eps_position / 3, so a 3-sigma edge moves by at most eps_position",
+    "dc": "(2/255) / 0.28209 = 0.0278, so the base colour alone moves the displayed colour by at most 2/255 per channel"
+  },
+  "pruning": "The 12 Neural 3D Video scenes are cut to a box around the room, open at the back (prune_box.py --open-back): a Gaussian is kept when it lies inside at every frame. Rows dropped are counted per scene (source_rows against rows); every other scene keeps every Gaussian.",
+  "encoder": {
+    "repository": "trajectory-encoder-agent",
+    "snapshots": {
+      "cad3b5d": "the 23 half-pixel scenes without a scale field, profile balanced (blocks30, blocks60)",
+      "1f89157": "hand1-dense-v2 with its scale field, candidate blocks60 only",
+      "63c66cb": "the 8 scenes with a moving base colour: profile balanced, torchocolate candidate blocks60 only"
+    },
+    "limits": "one thread and one pinned efficiency core of an Intel Core i9-14900K per job, 3 GiB of working memory; the address-space and time limits of each job are in its summary under runs/"
+  },
+  "playback": "TEA splat viewer in headless Chrome with hardware WebGL2 on the Intel integrated GPU of the same machine, 1200 x 900, 10 s after the preroll (playcheck.mjs)",
+  "design_data": "The format and its settings were designed on hellwarrior, flame_salmon_1 and coffee_martini (and sear_steak for the base colour). The other scenes come from the same project and are not new data for it."
+}

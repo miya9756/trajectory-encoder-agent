@@ -1,0 +1,98 @@
+{
+ "appearance": {
+  "dc_max_error": 3.110470771789551,
+  "log_scale_max_error": 2.9154410362243652,
+  "opacity_max_error": 0.0019607886024954335,
+  "sh_rest_max_error": 1.9752899408340454,
+  "sh_rest_rms_error": 0.07965823753469811
+ },
+ "audit": "every row and frame decoded afresh and checked; see decision.json",
+ "candidates": {
+  "blocks30": 13923435,
+  "blocks60": 9645667
+ },
+ "cpu_seconds": 1834.605049,
+ "elapsed_seconds": 1839.6982008840423,
+ "epsilon": {
+  "position": 0.009858928019183899,
+  "rotvec": 0.001
+ },
+ "frames": 300,
+ "input": {
+  "ply": {
+   "bytes": 43558515,
+   "mtime_ns": 1797955840187984405,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/coffee_martini/point_cloud.ply"
+  },
+  "position": {
+   "bytes": 632278928,
+   "mtime_ns": 1797955812272459864,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/coffee_martini/position.npy"
+  },
+  "rotvec": {
+   "bytes": 632278928,
+   "mtime_ns": 1797955838569954013,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/coffee_martini/rotvec.npy"
+  },
+  "times": {
+   "bytes": 2528,
+   "mtime_ns": 1797955839870978451,
+   "path": "/media/disk1/experiments/siggraph25-tea/exports-pruned-open/neu3d__sf_tri_planes/coffee_martini/times.npy"
+  }
+ },
+ "limits": {
+  "cpu_seconds": 43200,
+  "memory_mib": 6144,
+  "threads": 1,
+  "wall_seconds": 43200.0,
+  "work_mib": 3072
+ },
+ "output": {
+  "bytes": 9645667,
+  "path": "/media/disk1/experiments/siggraph25-tea/tgs-px/neu3d__sf_tri_planes/coffee_martini.tgs",
+  "sha256": "8310cf9b5b96259b346b192753dbc1b5d964f6e396ba5f6b4734ee89a8257d1f"
+ },
+ "peak_rss_mib": 2439.34375,
+ "platform_limits": {
+  "mode": "strict",
+  "not_enforced": {},
+  "platform": "linux"
+ },
+ "position": {
+  "epsilon": 0.009858928019183899,
+  "max_error": 0.009858893617515107,
+  "passed": true,
+  "rms_error": 0.0034222082426071682,
+  "samples": 52689900,
+  "worst_row_frame": [
+   61766,
+   77
+  ]
+ },
+ "rotvec": {
+  "epsilon": 0.001,
+  "max_angle_radians": 0.0009997312081537276,
+  "max_error": 0.0009999996680021273,
+  "passed": true,
+  "rms_error": 0.0003918684844869714,
+  "samples": 52689900,
+  "worst_row_frame": [
+   147721,
+   152
+  ]
+ },
+ "rows": 175633,
+ "scope": "splats",
+ "selected": "blocks60",
+ "static_rows": 67918,
+ "status": "pass",
+ "storage": {
+  "appearance": 1584856,
+  "index": 7198,
+  "position": 2085533,
+  "rotvec": 5072098,
+  "row_order": 395739,
+  "static": 500243,
+  "total": 9645667
+ }
+}
