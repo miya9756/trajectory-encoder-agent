@@ -384,6 +384,23 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Test: `tests/test_splats_codec.py` (round trips with and without scale, the container, every part's refusal), `tests/test_splats_selector.py` (selection, the command line, the viewer's decoder); the whole suite passes on Linux (108 modules).
 - Designed on hellwarrior, flame_salmon_1 and coffee_martini; the other scenes come from the same project and are not new data for it.
 
+### D6. A moving base colour (23 December)
+- Asked: the nine scenes whose spherical harmonics change over time (the ResFields fields of the six Neu3D scenes and of three HyperNeRF scenes), then: "We can drop 3rd order if it is not compressible, and say it explicitly". Their SH were exported again per frame (16 coefficients per colour); the six Neu3D scenes were cut to the room box open at the back, derived from each ResFields model, which drops 6.0% to 8.4% of the kitchen scenes' Gaussians and 15.0% and 16.5% of the window scenes'.
+- Measured before building, on sear_steak (frames 0 to 60, every fifth Gaussian), with fields bounded so that the displayed colour moves by at most 2/255:
+  - all 48 SH values as tiled fields took 12.9 bits per Gaussian-frame, degrees 0 to 2 5.6; degree 3 was 46% of the SH bytes. The viewer's decoder formed all 48 in 39.6 ms per frame for those 21,897 Gaussians, about 5.6 CPU-seconds per second of playback for the whole scene at 30 frames per second, more than its four decoding workers have;
+  - dropping degree 3 outright moved the displayed colour by a median of 78 to 135/255; holding it at each Gaussian's time mean, by 0.4 to 20;
+  - holding degrees 1 to 3 at the time mean and moving only the DC: a median of 1.0 to 20.2/255 over the nine scenes (each Gaussian's worst of 64 directions and all frames, sampled Gaussians).
+- The owner chose the base colour only. Built: an optional fourth block field, `dc` (the SH DC, r g b), bounded and coded like the scale field and part of the static rule. `trajectory compress` takes `sh.npy` (Gaussians, frames, 1 + k, 3) with `--epsilon-dc`, reads it a chunk of Gaussians at a time (so a source larger than the address-space limit works), holds the rest coefficients at their time mean in the palette and reports their departure as `sh_held`. Files without the field are unchanged byte for byte; the viewer decodes the field bit for bit (a third fixture) and uploads the moving Gaussians' DC every frame. The bound: ε_dc = (2/255) / 0.28209 = 0.0278, so the DC alone moves the displayed colour by at most 2/255 per channel.
+- cut-lemon1 (165,566 Gaussians, 1,661 frames) was stopped after two hours at frame 711 at the owner's request: its HyperNeRF data is considered wrong.
+- Results: eight scenes, 110.3 MB, every position, rotation, scale and DC sample within its bound. The six Neu3D scenes take 6.16 to 10.33 MB (static Gaussians 14% to 80%), slice-banana 16.55 MB and torchocolate 44.11 MB (no static Gaussians; the scale field 36% to 39%). The DC field is 7.8% to 15.8% of a file. Blocks of 60 frames won on every scene measured with both; blocks of 30 were 1.27 to 1.49 times larger.
+- The displayed colour against the trained model, measured on every Gaussian and frame from the opening camera (`sh_colour_shift.py` of the experiment directory), median and 99th percentile in 1/255:
+  - holding degrees 1 to 3 still: 0.1 to 0.5 and 6.8 to 21.3 on Neu3D, 4.4 and 26.3 on slice-banana, 2.2 and 18.6 on torchocolate;
+  - the DC's bound: at most 0.6 and 1.4;
+  - the palette that codes degrees 1 to 3 (in every `.tgs` file, the 24 earlier scenes included): 7.4 to 14.7 and 34.6 to 73.7. It explains 61% to 80% of those coefficients' variance (hellwarrior, lego, the tri-plane coffee_martini), and is the largest colour error of the files. It is measured per Gaussian, not in rendered images, where Gaussians blend; open.
+- Played in headless Chrome on the integrated GPU (6 CPUs, 10 s after the preroll): all eight at 29.4 to 30.1 fps, with 2 stalls on torchocolate, whose frames take longest to form (20.7 ms at the median and 31.2 ms at p95: four fields of 217,541 moving Gaussians), and 1 on cut_roasted_beef; through the bundled page and a token gate all eight at 30 fps with none. On the private Space, sear_steak played at 30 fps and torchocolate at 29.2 fps with 2 stalls.
+- Tests: the field's round trip, the static rule and refusals (`tests/test_splats_codec.py`), the command line with `sh.npy` and the viewer's decoder on a file with the field (`tests/test_splats_selector.py`); the whole suite passes on Linux (108 modules, 968 tests).
+- Designed on sear_steak; the other scenes come from the same project and are not new data for it.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -418,6 +435,7 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 | Working-memory estimate | Bike 1, Coffee Martini | Flames and Face Paint 1, measured once the estimate was fixed, but scenes of the same release (D3) |
 | Splat sequences (`splats`) | the hellwarrior pilot, flame_salmon_1, coffee_martini | no: the other 21 scenes come from the same project, and the bound and the box were derived on them (D5) |
 | Half-pixel bound | the first held-out camera of each of the 33 scenes | no: derived on the scenes it is used on (D5) |
+| Moving base colour (`dc` field) | sear_steak | no: the other seven scenes come from the same project (D6) |
 
 There is no held-out cloth in any round.
 
@@ -457,6 +475,8 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 22 Dec | "will this time we solve the issue when large scale trajectories and small scales ones exist in on scene?" (shortened) and "Yes, test motion-grouped tiles on sear_steak" | Motion-grouped row order measured on four scenes; not built (D5) |
 | 22 Dec | "Yes, check if the outliers are visible" and "Keep it as is" | The appearance errors rendered; the codebook kept (D5) |
 | 22 Dec | "do we have any way to fix the darkened and semitransparent background sheet in sear_steak?" (shortened) and "All six scenes" | The box opened at the back on the six Neu3D scenes (D5) |
+| 23 Dec | "now do the nine moving-SH scenes" and "We can drop 3rd order if it is not compressible, and say it explicitly in the hugging face" (shortened), then "Base colour only" | The SH DC as a bounded block field, degrees 1 to 3 held at their time mean and the cost stated on the gallery (D6) |
+| 23 Dec | "we can skip cut lemon, since hyper-nerf this dataset is somehow wrong" and "keep slice-banana and torchocolate" | cut-lemon1 stopped; eight scenes (D6) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 
