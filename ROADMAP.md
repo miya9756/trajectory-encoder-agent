@@ -431,6 +431,11 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - The stream writer of `trajectory compress` moved to `point_stream.py`, and the command line's pilot defaults (256 tracks in tiles of 128, against the selector's own 128 in tiles of 32) became named constants that the Python call uses too: a point field from Python is the command line's stream byte for byte, which a test checks.
 - Found while building it, both before this change: (1) the tiled containers had no route in the decoder registry, so `trajectory decode` and the player, whose documents said they open a tiled field, refused one ("Unsupported archive decoder kind"). They now have routes, `decode_archive` sends them to their decoders, and the tiles share one deadline. (2) A workspace above 256 MiB made every sparse row fail, because the selector passed its whole budget to the base models, which refuse more than their own cap: an observed field selected with 512 MiB got `native-temporal` at 11,411 bytes instead of `basis+sparse` at 5,805, and a mesh run with `--work-mib 512` would have had no passing staged row. The models now get at most their cap; a run that passed before is unchanged.
 
+### D11. The budget as a ceiling (24 December)
+- Asked again for the next step; a sweep of every scope through `compress` under a 256 MiB and a 1 GiB budget showed that D10 passed a budget straight to each selector, and three valid budgets failed: a mesh sequence refused 1 GiB (its writer admits 256 MiB), an observed field refused any wall time above 120 s, and a tiled mesh failed at 256 MiB, because one tile always took 256 MiB and left nothing for the tiles already kept. The owner said "Yes, fix budgets".
+- Each selector now receives the smaller of the budget and its own maximum, and the caps are named in their modules (`observed.MAX_WALL_SECONDS`, `mesh_sequence.MAX_WORK_BYTES`, `tiled_field.MAX_TILE_WORK_BYTES`). A tiled selector without a named tile workspace gives one tile half the field's, up to that cap (`tiled_field.tile_workspace`): the default 1 GiB field and the splat selector's 3 GiB still give 256 MiB, so no default result changed. `Result.limits` records what the selector received.
+- Measured on the test fixtures, every scope gives the same file under 256 MiB and 1 GiB; a test checks it for the whole field, the tiled field and mesh, the mesh sequence and a Gaussian scene. Smaller budgets still fail honestly: 64 MiB is too little for a tile of the tiled field (32 MiB), and the 9,000-primitive example scene states that it needs 541 MiB.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -511,6 +516,7 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 23 Dec | "Hey~ do you think if we need any code review for the health of this project?" (shortened), "Yes, quick fixes", "GitHub CI" | Profiles discoverable in every scope, per-module test budgets, a GitHub Actions workflow (D8) |
 | 23 Dec | "main paper should be high-level (under 12 page) and human-readable (not dry), and feel free to put your interesting findings in supp" (shortened) | The paper rewritten, dynamic Gaussian scenes added, supplement pruned (D9) |
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, entry point" | `compress` and `decode` for every scope; tiled containers routed; the workspace of the base models capped (D10) |
+| 24 Dec | "GJ, what is the next step you think will help?" and "Yes, fix budgets" | The budget of `compress` as a ceiling for every selector; one tile takes half the field's workspace (D11) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 

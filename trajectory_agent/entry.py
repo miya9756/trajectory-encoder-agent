@@ -28,7 +28,7 @@ from pathlib import Path
 import tempfile
 import time
 
-from trajectory_common.budget import Budget
+from trajectory_common.budget import MAX_WORK_BYTES, Budget
 
 SCOPES = ('trajectory', 'observed-field', 'mesh', 'mesh-sequence', 'primitives', 'splats')
 FEVER_MAGIC = b'4EVER\0\0\0'
@@ -52,7 +52,9 @@ class Result:
     bounded field for a Gaussian scene, and None for a 4EVER scene, whose
     geometry is kept exactly (or within ``position_bound``) and whose palette
     error is measured in ``audit``, not bounded. ``audit`` and ``plan`` are the
-    selector's own records, in the saved formats of that scope.
+    selector's own records, in the saved formats of that scope. ``limits`` is
+    the workspace and wall time the selector received from the budget, each
+    at most that selector's maximum; it is empty without a budget.
     """
 
     scope: str
@@ -63,6 +65,7 @@ class Result:
     max_error: object
     audit: dict = field(repr=False)
     plan: dict = field(repr=False)
+    limits: dict = field(default_factory=dict)
 
     @property
     def size(self):
@@ -172,18 +175,24 @@ def _epsilon(value, scope):
     return float(value)
 
 
-def _limits(budget, scope):
-    """The selector's workspace and wall time from a :class:`Budget`; none without one."""
+def _limits(budget, scope, *, work=MAX_WORK_BYTES, wall=None):
+    """What the selector receives from a :class:`Budget`; nothing without one.
+
+    The budget is a ceiling. A selector never receives more than the caller
+    declared, nor more than it admits (``work``, ``wall``), so a budget above a
+    selector's maximum runs as that maximum instead of failing. A tiled
+    selector gives one tile its share itself (``tiled_field.tile_workspace``).
+    """
     if budget is None:
         return {}
     if not isinstance(budget, Budget):
         raise TypeError('budget must be a trajectory_common.budget.Budget')
     if budget.threads != 1 and scope != 'trajectory':
         raise ValueError('Only the trajectory scope encodes with more than one thread')
-    limits = dict(max_work_bytes=budget.work_bytes)
+    limits = dict(max_work_bytes=min(budget.work_bytes, work))
     left = budget.remaining()
     if left is not None:
-        limits['wall_seconds'] = left
+        limits['wall_seconds'] = left if wall is None else min(left, wall)
     return limits
 
 
@@ -296,6 +305,7 @@ def _trajectory(X, epsilon, times, valid, profile, budget, options):
         stats['max_error'],
         stats,
         plan,
+        limits,
     )
 
 
@@ -315,6 +325,11 @@ def _observed(X, epsilon, times, valid, track_ids, labels, decoders, profile, bu
     managed = ('X', 'times', 'valid', 'epsilon', 'track_ids', 'organ_labels', 'decoder_binaries')
     managed += ('profile', 'max_work_bytes', 'wall_seconds')
     options = _options(selector, options, managed, 'observed-field')
+    limits = _limits(
+        budget,
+        'observed-field',
+        wall=tiled_field.MAX_WALL_SECONDS if tiled else observed.MAX_WALL_SECONDS,
+    )
     blob, plan = selector(
         X,
         None if times is None else _clock(times, frames),
@@ -324,7 +339,7 @@ def _observed(X, epsilon, times, valid, track_ids, labels, decoders, profile, bu
         organ_labels=labels,
         decoder_binaries=decoders,
         profile=profile or observed.DEFAULT_PROFILE,
-        **_limits(budget, 'observed-field'),
+        **limits,
         **options,
     )
     if tiled:
@@ -334,7 +349,15 @@ def _observed(X, epsilon, times, valid, track_ids, labels, decoders, profile, bu
         audit = plan['selected']['independent_audit']
         winner = plan['selected']['label']
     return Result(
-        'observed-field', _name(selector), 'trc', blob, winner, audit['max_error'], audit, plan
+        'observed-field',
+        _name(selector),
+        'trc',
+        blob,
+        winner,
+        audit['max_error'],
+        audit,
+        plan,
+        limits,
     )
 
 
@@ -364,6 +387,12 @@ def _mesh(X, epsilon, times, triangles, decoders, profile, budget, options):
         extra = dict(decoder_binaries=decoders)
         managed += ('decoder_binaries',)
     options = _options(selector, options, managed, 'mesh')
+    if tiled:
+        from .tiled_field import MAX_WALL_SECONDS
+
+        limits = _limits(budget, 'mesh', wall=MAX_WALL_SECONDS)
+    else:
+        limits = _limits(budget, 'mesh')
     blob, plan = selector(
         X,
         _clock(times, frames),
@@ -371,19 +400,21 @@ def _mesh(X, epsilon, times, triangles, decoders, profile, budget, options):
         epsilon,
         profile=profile,
         **extra,
-        **_limits(budget, 'mesh'),
+        **limits,
         **options,
     )
     if tiled:
         audit, winner = plan['independent_audit'], _counts(plan['winners'])
     else:
         audit, winner = plan['selected'], plan['selected']['label']
-    return Result('mesh', _name(selector), 'trc', blob, winner, audit['max_error'], audit, plan)
+    return Result(
+        'mesh', _name(selector), 'trc', blob, winner, audit['max_error'], audit, plan, limits
+    )
 
 
 def _sequence(X, epsilon, times, triangles, decoders, profile, budget, options):
     import numpy as np
-    from .mesh_sequence import compress_file
+    from .mesh_sequence import MAX_WORK_BYTES as SEQUENCE_WORK_BYTES, compress_file
 
     if profile is not None:
         raise ValueError('A mesh sequence names its block codec with codec=, not a profile')
@@ -397,6 +428,7 @@ def _sequence(X, epsilon, times, triangles, decoders, profile, budget, options):
     managed = ('input', 'output', 'triangles', 'times', 'epsilon', 'codec', 'binary')
     managed += ('max_work_bytes', 'wall_seconds', 'summary_path')
     options = _options(compress_file, options, managed, 'mesh-sequence')
+    limits = _limits(budget, 'mesh-sequence', work=SEQUENCE_WORK_BYTES)
     with tempfile.TemporaryDirectory(prefix='trajectory-sequence-') as folder:
         folder = Path(folder)
 
@@ -416,7 +448,7 @@ def _sequence(X, epsilon, times, triangles, decoders, profile, budget, options):
             epsilon=epsilon,
             codec=codec,
             binary=binary,
-            **_limits(budget, 'mesh-sequence'),
+            **limits,
             **options,
         )
         data = output.read_bytes()
@@ -430,11 +462,12 @@ def _sequence(X, epsilon, times, triangles, decoders, profile, budget, options):
         summary['max_error'],
         summary,
         summary,
+        limits,
     )
 
 
 def _primitives(source, allow_reorder, profile, budget, options):
-    from .primitives import DEFAULT_PROFILE, select_primitive_encoder
+    from .primitives import DEFAULT_PROFILE, MAX_WALL_SECONDS, select_primitive_encoder
 
     if isinstance(source, (str, os.PathLike)):
         source = Path(source).read_bytes()
@@ -442,11 +475,12 @@ def _primitives(source, allow_reorder, profile, budget, options):
         source = bytes(source)
     managed = ('source', 'allow_reorder', 'profile', 'max_work_bytes', 'wall_seconds')
     options = _options(select_primitive_encoder, options, managed, 'primitives')
+    limits = _limits(budget, 'primitives', wall=MAX_WALL_SECONDS)
     blob, plan = select_primitive_encoder(
         source,
         allow_reorder=allow_reorder,
         profile=profile or DEFAULT_PROFILE,
-        **_limits(budget, 'primitives'),
+        **limits,
         **options,
     )
     selected = plan['selected']
@@ -459,12 +493,13 @@ def _primitives(source, allow_reorder, profile, budget, options):
         None,
         selected['audit'],
         plan,
+        limits,
     )
 
 
 def _splats(position, epsilon, times, rotvec, ply, allow_reorder, profile, budget, options):
     from trajectory_codec.splats import ply as ply_reader
-    from .splats import DEFAULT_PROFILE, select_splat_encoder
+    from .splats import DEFAULT_PROFILE, MAX_WALL_SECONDS, select_splat_encoder
 
     if rotvec is None or ply is None:
         raise ValueError('A Gaussian scene needs rotvec= (rows, frames, 3) and ply= (its cloud)')
@@ -472,6 +507,7 @@ def _splats(position, epsilon, times, rotvec, ply, allow_reorder, profile, budge
     managed = ('position', 'rotvec', 'ply', 'epsilon', 'times', 'allow_reorder', 'profile')
     managed += ('max_work_bytes', 'wall_seconds')
     options = _options(select_splat_encoder, options, managed, 'splats')
+    limits = _limits(budget, 'splats', wall=MAX_WALL_SECONDS)
     position = _array(position, 'positions')
     blob, plan = select_splat_encoder(
         position,
@@ -481,14 +517,22 @@ def _splats(position, epsilon, times, rotvec, ply, allow_reorder, profile, budge
         times=None if times is None else _clock(times, position.shape[1]),
         allow_reorder=allow_reorder,
         profile=profile or DEFAULT_PROFILE,
-        **_limits(budget, 'splats'),
+        **limits,
         **options,
     )
     row = next(c for c in plan['candidates'] if c['label'] == plan['selected'])
     audit = row['audit']
     errors = {name: audit[name]['max_error'] for name in plan['epsilon'] if name in audit}
     return Result(
-        'splats', _name(select_splat_encoder), 'tgs', blob, plan['selected'], errors, audit, plan
+        'splats',
+        _name(select_splat_encoder),
+        'tgs',
+        blob,
+        plan['selected'],
+        errors,
+        audit,
+        plan,
+        limits,
     )
 
 

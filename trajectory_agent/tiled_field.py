@@ -33,7 +33,12 @@ from __future__ import annotations
 
 import time
 
-from trajectory_common.budget import DEFAULT_WORK_BYTES, wall_seconds as _wall, work_bytes
+from trajectory_common.budget import (
+    DEFAULT_WORK_BYTES,
+    MAX_WALL_SECONDS,
+    wall_seconds as _wall,
+    work_bytes,
+)
 from trajectory_common.validation import bounded_int as _integer
 from trajectory_codec.field import Field
 from . import observed
@@ -51,10 +56,22 @@ MAX_ROWS_BYTES = 16 << 20
 # including the MDZ compositions, fits the default tile workspace.
 TILE_SLOTS = 524_288
 DEFAULT_FIELD_WORK_BYTES = 1 << 30
+# One tile is one complete field selection, with that selector's limits.
+MAX_TILE_WORK_BYTES = DEFAULT_WORK_BYTES
+MAX_TILE_WALL_SECONDS = observed.MAX_WALL_SECONDS
 _METADATA = ('schema', 'kind', 'shape', 'dtype', 'order', 'tiles')
 # Identities that are the row numbers themselves, stored once as the row placement.
 PLACED = 'row-placement'
 _OWNERS = dict(schema=2, kind='tiled-field-rows', coding='tile-of-each-row-in-byte-planes')
+
+
+def tile_workspace(max_work_bytes):
+    """The workspace of one tile when the caller names none: half, up to a tile's cap.
+
+    The other half holds the tile archives kept so far and one tile's source.
+    With the default field workspace this is the tile's cap, as it always was.
+    """
+    return min(MAX_TILE_WORK_BYTES, work_bytes(max_work_bytes) // 2)
 
 
 def tile_tracks_for(frames, tile_slots=TILE_SLOTS):
@@ -253,7 +270,7 @@ def iter_tiles(
     from .archive import decode_archive
 
     work_bytes(max_work_bytes)
-    work_bytes(tile_work_bytes, maximum=DEFAULT_WORK_BYTES)
+    work_bytes(tile_work_bytes, maximum=MAX_TILE_WORK_BYTES)
     meta, tiles, archives = _open(blob, max_work_bytes - tile_work_bytes)
     for rows, archive in zip(tiles, archives):
         wall = tile_wall_seconds
@@ -358,7 +375,7 @@ def select_tiled_field(
     objective='plain',
     batch_tracks=128,
     max_work_bytes=DEFAULT_FIELD_WORK_BYTES,
-    tile_work_bytes=DEFAULT_WORK_BYTES,
+    tile_work_bytes=None,
     tile_wall_seconds=120,
     wall_seconds=3600,
     progress=None,
@@ -369,16 +386,19 @@ def select_tiled_field(
 
     Returns ``(blob, plan)``. ``max_work_bytes`` covers the tile archives kept
     so far, one tile's source copy and one tile selection; the caller's own
-    ``X`` is not counted. A tile without an accepted winner raises
-    ``observed.FieldSelectionFailure`` (or the timeout) with the plan so far.
+    ``X`` is not counted; ``tile_work_bytes`` defaults to :func:`tile_workspace`.
+    A tile without an accepted winner raises ``observed.FieldSelectionFailure``
+    (or the timeout) with the plan so far.
     """
     import numpy as np
     from trajectory_codec import container
 
     started = time.monotonic()
-    deadline = started + _wall(wall_seconds)
+    deadline = started + _wall(wall_seconds, maximum=MAX_WALL_SECONDS)
     work_bytes(max_work_bytes)
-    work_bytes(tile_work_bytes, maximum=DEFAULT_WORK_BYTES)
+    if tile_work_bytes is None:
+        tile_work_bytes = tile_workspace(max_work_bytes)
+    work_bytes(tile_work_bytes, maximum=MAX_TILE_WORK_BYTES)
     if (
         not isinstance(X, np.ndarray)
         or X.ndim != 3
@@ -450,7 +470,7 @@ def select_tiled_field(
                     objective=objective,
                     batch_tracks=batch_tracks,
                     max_work_bytes=tile_work_bytes,
-                    wall_seconds=min(left, _wall(tile_wall_seconds, maximum=120)),
+                    wall_seconds=min(left, _wall(tile_wall_seconds, maximum=MAX_TILE_WALL_SECONDS)),
                     identity_storage=identity_storage,
                 )[:2]
             except (observed.FieldSelectionFailure, observed.FieldSelectionTimeout) as error:

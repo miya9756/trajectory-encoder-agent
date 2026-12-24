@@ -47,6 +47,8 @@ MAX_ARCHIVE_BYTES = 64 << 20
 MAX_TRACKS = 8192
 MAX_FRAMES = 4096
 MAX_SAMPLES = 1_048_576
+# The longest selection of one complete field.
+MAX_WALL_SECONDS = 120
 MAX_CANDIDATES = 12
 MAX_METRICS_BYTES = 256 << 10
 MAX_PLAN_BYTES = 120 << 10
@@ -85,9 +87,9 @@ def _wall(value):
         isinstance(value, bool)
         or not isinstance(value, (int, float))
         or not math.isfinite(value)
-        or not 0 < value <= 120
+        or not 0 < value <= MAX_WALL_SECONDS
     ):
-        raise ValueError('wall_seconds must be finite and in (0,120]')
+        raise ValueError('wall_seconds must be finite and in (0,%d]' % MAX_WALL_SECONDS)
     return float(value)
 
 

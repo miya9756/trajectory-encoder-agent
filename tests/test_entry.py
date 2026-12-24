@@ -221,6 +221,61 @@ class Meshes(unittest.TestCase):
             self.assertEqual(sorted(p.name for p in Path(folder).iterdir()), ['sequence.mseq'])
 
 
+class Budgets(unittest.TestCase):
+    """A budget is a ceiling: above a selector's maximum it runs as that maximum."""
+
+    def same_under(self, run, budgets=((256 << 20, 600), (1 << 30, 3600))):
+        results = [run(Budget.start(work, wall=wall)) for work, wall in budgets]
+        self.assertEqual(len({result.data for result in results}), 1)
+        return results
+
+    def test_every_scope_gives_the_same_file_under_a_small_and_a_large_budget(self):
+        x, valid = point_field()
+        ids = np.arange(len(x), dtype=np.uint64)
+        fast = dict(epsilon=0.01, valid=valid, track_ids=ids, candidates=['native-delta'])
+        # A whole field selects for at most two minutes.
+        for result in self.same_under(lambda budget: compress(x, budget=budget, **fast)):
+            self.assertLessEqual(result.limits['wall_seconds'], observed.MAX_WALL_SECONDS)
+        # Tiles share the field's workspace: half for one tile, up to its cap.
+        small, large = self.same_under(
+            lambda budget: compress(x, tile_tracks=64, budget=budget, **fast)
+        )
+        self.assertEqual(small.plan['tile_work_bytes'], 128 << 20)
+        self.assertEqual(large.plan['tile_work_bytes'], 256 << 20)
+        mesh, clock, faces = mesh_fixture()
+        options = dict(epsilon=0.005, triangles=faces, times=clock)
+        self.same_under(
+            lambda budget: compress(
+                mesh, tile_tracks=6, candidates=['native-delta'], budget=budget, **options
+            )
+        )
+        # The indexed sequence admits at most 256 MiB, and runs as that.
+        for result in self.same_under(
+            lambda budget: compress(mesh, block_frames=4, budget=budget, **options)
+        ):
+            self.assertEqual(result.limits['max_work_bytes'], 256 << 20)
+        position, rotvec, _, times, ply = example('make_splat_example').scene(300, 20)
+        self.same_under(
+            lambda budget: compress(
+                position,
+                rotvec=rotvec,
+                ply=ply,
+                times=times,
+                epsilon=dict(position=0.002, rotvec=0.004),
+                allow_reorder=True,
+                profile='fast',
+                palette_entries=32,
+                kmeans_iters=1,
+                budget=budget,
+            )
+        )
+
+    def test_without_a_budget_the_selector_keeps_its_defaults(self):
+        x, valid = point_field()
+        result = compress(x, epsilon=0.01, valid=valid, candidates=['native-delta'])
+        self.assertEqual(result.limits, {})
+
+
 class Scenes(unittest.TestCase):
     def test_a_gaussian_scene_reports_one_error_per_field(self):
         position, rotvec, _, times, ply = example('make_splat_example').scene(600, 64)

@@ -129,11 +129,12 @@ record = decode('out.trc')                                           # or decode
 | `winner` | the accepted candidate; a tiled field or a mesh sequence lists one winner per tile or block as `label xN` |
 | `max_error` | the largest error measured on the file decoded afresh; one number per bounded field for a Gaussian scene; `None` for a 4EVER scene, whose geometry is exact and whose palette error is in `audit` |
 | `audit`, `plan` | the selector's own audit and plan, in that scope's saved format |
+| `limits` | the workspace and wall time the selector received from `budget`; empty without one |
 
 - A field above the observed-field selector's limits (8,192 tracks or 1,048,576 samples) and a mesh above 8,192 vertices (or 1,048,576 vertex samples) go to the tiled selector of the scope; a tile option (`tile_tracks`, `order`) chooses it too, and `tiled=True` or `False` decides it outright. A tiled mesh's `profile` is an observed-field profile, applied to every tile.
 - For a mesh, `profile` names a staged profile (default `sparse`) or a native one (`balanced`, `quick`, `thorough`).
 - Other options go to the selector by name. A name it does not take, or an input of another scope, is refused with the names it does take.
-- `budget=Budget.start(max_work_bytes, wall=seconds)` sets the selector's workspace and deadline; without it each selector keeps its own. The pilot of a streamed point field has no deadline of its own: the stream checks it before each batch. The process limits that the command line installs (address space, CPU time, one CPU) are the caller's to set around a library call.
+- `budget=Budget.start(max_work_bytes, wall=seconds)` sets the selector's workspace and deadline; without it each selector keeps its own. The budget is a ceiling: each selector receives the smaller of the budget and its own maximum (an observed field selects for at most 120 s, a mesh sequence's writer and reader admit 256 MiB), so a larger budget never fails where a smaller one passes, and `result.limits` says what it received. A tiled selector gives one tile half the workspace, up to 256 MiB. A budget too small for an input still fails, with the selector's error (a 4EVER scene states the workspace it needs). The pilot of a streamed point field has no deadline of its own: the stream checks it before each batch. The process limits that the command line installs (address space, CPU time, one CPU) are the caller's to set around a library call.
 - A point field compressed from Python is the same stream, byte for byte, as `trajectory compress` with the same options writes.
 - A failure raises the selector's own error; where the selector keeps a plan, it travels as `error.plan`.
 

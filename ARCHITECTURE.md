@@ -101,7 +101,8 @@ in front of this table. `scope_of` picks the scope from the inputs by the rules
 of the command line (`main.compress_scope`). `compress` then chooses the row,
 taking the tiled selector above a selector's limits and a native mesh profile by
 its name, passes the caller's options to it by name, and wraps the bytes and the
-plan in a `Result`. It adds no candidate and changes no default; a point field
+plan in a `Result`. A `Budget` reaches the selector as a ceiling, never more
+than that selector admits. It adds no candidate and changes no default; a point field
 goes through the stream writer the command line uses
 ([point_stream.py](trajectory_agent/point_stream.py)), so both write the same bytes.
 

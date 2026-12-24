@@ -22,8 +22,10 @@ import time
 
 from trajectory_common import platform_limits
 from trajectory_common.archive_registry import decoder_route
-from trajectory_common.budget import work_bytes
+from trajectory_common.budget import DEFAULT_WORK_BYTES, work_bytes
 
+# The workspace the indexed writer and reader admit (trajectory_codec.mesh.mesh_sequence).
+MAX_WORK_BYTES = DEFAULT_WORK_BYTES
 CODECS = (
     'temporal',
     'delta',

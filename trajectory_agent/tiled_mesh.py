@@ -160,7 +160,7 @@ def select_tiled_mesh(
     tile_tracks=None,
     order=None,
     max_work_bytes=tiled_field.DEFAULT_FIELD_WORK_BYTES,
-    tile_work_bytes=DEFAULT_WORK_BYTES,
+    tile_work_bytes=None,
     tile_wall_seconds=120,
     wall_seconds=3600,
     progress=None,
@@ -213,6 +213,8 @@ def select_tiled_mesh(
         order = min(tiled_field.ORDERS, key=lambda name: crossing[name])
     elif order not in tiled_field.ORDERS:
         raise ValueError('Unknown tile order: ' + str(order))
+    if tile_work_bytes is None:
+        tile_work_bytes = tiled_field.tile_workspace(max_work_bytes - held)
     field, field_plan = tiled_field.select_tiled_field(
         X,
         clock,
