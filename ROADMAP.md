@@ -436,6 +436,12 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Each selector now receives the smaller of the budget and its own maximum, and the caps are named in their modules (`observed.MAX_WALL_SECONDS`, `mesh_sequence.MAX_WORK_BYTES`, `tiled_field.MAX_TILE_WORK_BYTES`). A tiled selector without a named tile workspace gives one tile half the field's, up to that cap (`tiled_field.tile_workspace`): the default 1 GiB field and the splat selector's 3 GiB still give 256 MiB, so no default result changed. `Result.limits` records what the selector received.
 - Measured on the test fixtures, every scope gives the same file under 256 MiB and 1 GiB; a test checks it for the whole field, the tiled field and mesh, the mesh sequence and a Gaussian scene. Smaller budgets still fail honestly: 64 MiB is too little for a tile of the tiled field (32 MiB), and the 9,000-primitive example scene states that it needs 541 MiB.
 
+### D12. The Python call on real inputs (24 December)
+- Asked again for the next step; D10 and D11 had run `compress` on fixtures only, so the answer was a check on real data, and the owner said "Yes, real data".
+- One input per scope, all measured before: the basketball foreground of Dynamic 3D Gaussians (112,592 tracks by 150 frames) as a stream and as an observed field, which `compress` tiles above 8,192 tracks; AMA D_bouncing.p0 (5,001 vertices by 175 frames) as a staged mesh, a native mesh and a mesh sequence; the three vertex ranges of Sumner camel-gallop joined into 21,887 vertices, which `compress` tiles; and the D-NeRF hellwarrior export behind the gallery (28,923 Gaussians by 100 frames). No real 4EVER scene is on the machine, so `primitives` was not checked. Results, scripts and a generated summary are in [docs/benchmarks/python-entry-real-data](docs/benchmarks/python-entry-real-data/summary.json).
+- Every Python file equals, byte for byte, the command line's on the same files or the tiled selector's called directly. `decode` opened each at its default budget (the 33-tile field in 3.4 s), every position is within ε, and the fresh audit equals the selector's own (the stream's to the last place). Nothing needed fixing.
+- What it showed: a field without identities streams through the native encoders only. On the basketball tracks the stream was 15.1 MB in 157 s; the same positions as an observed field (bases with sparse corrections, 33 tiles) were 2.9 MB in 450 s. The scope rule is the command line's and stays as it is; the README now says how to ask for the bases.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -517,6 +523,7 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 23 Dec | "main paper should be high-level (under 12 page) and human-readable (not dry), and feel free to put your interesting findings in supp" (shortened) | The paper rewritten, dynamic Gaussian scenes added, supplement pruned (D9) |
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, entry point" | `compress` and `decode` for every scope; tiled containers routed; the workspace of the base models capped (D10) |
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, fix budgets" | The budget of `compress` as a ceiling for every selector; one tile takes half the field's workspace (D11) |
+| 24 Dec | "GJ, what is the next step you think will help?" and "Yes, real data" | `compress` and `decode` checked on one real input per scope: the command line's bytes, every position audited (D12) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 

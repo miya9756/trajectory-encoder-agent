@@ -1,0 +1,35 @@
+{
+ "job": "observed_tiled",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559288,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/dyn3dgs/basketball/X.npy",
+   "bytes": 202665728,
+   "sha256": "74d5bd95dbb3ceb1ad45bf90db72080da78eb8e0bea796208e297a08173bfe21"
+  }
+ ],
+ "epsilon": 0.00422195305374968,
+ "shape": [
+  112592,
+  150,
+  3
+ ],
+ "python": {
+  "scope": "observed-field",
+  "selector": "trajectory_agent.tiled_field.select_tiled_field",
+  "format": "trc",
+  "bytes": 2891765,
+  "sha256": "b5d05e974a46f1e8fb120e1c662fca75caa40b59e44d243479ff85360b4193e9",
+  "winner": "basis+sparse x18, morton+basis+sparse x15",
+  "reported_max_error": 0.004221952512370896,
+  "limits": {},
+  "seconds": 450.3728756250348,
+  "decode_seconds": 3.4111380001995713,
+  "audit_max_error": 0.004221952512370896,
+  "identities_kept": true,
+  "tiles": 33
+ },
+ "status": "done",
+ "wall_seconds": 454.2559007748496
+}

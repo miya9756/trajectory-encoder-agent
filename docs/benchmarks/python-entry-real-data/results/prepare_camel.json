@@ -1,0 +1,71 @@
+{
+ "job": "prepare_camel",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559281,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p0/X.npy",
+   "bytes": 4202048,
+   "sha256": "6a5b2ad8f297ca6c7444ff5de89ec71ad6522036f7bfe94ab449cac84a275909"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p0/triangles.npy",
+   "bytes": 171836,
+   "sha256": "0ad9c593b78443b460aa0db87852b1511ef0edb13b899dadbb97389a4d038026"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p0/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p1/X.npy",
+   "bytes": 4202624,
+   "sha256": "414dcac4855d7cd908b0c07cde5fcd2c967b5f017a35bb0e36a372357431f308"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p1/triangles.npy",
+   "bytes": 167852,
+   "sha256": "19ae8011aaaf2f6b1e9c1fd0eb27a826381c680de7175d37b7661e0715c94da7"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p1/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p2/X.npy",
+   "bytes": 4202624,
+   "sha256": "043a60b822b574eae2e877e62c06d17e70c176dad7f2da27dd38b2387c8b1f4e"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p2/triangles.npy",
+   "bytes": 169640,
+   "sha256": "343af763e415da5088c90bad414d239cd9f089bca7861dd41d274d552c52de2c"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/sumner/prepared/camel-gallop.p2/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  }
+ ],
+ "made": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/X.npy",
+   "bytes": 12607040,
+   "sha256": "9f5afacd9d2344ca3e1947c66c436c9409723ff545098618119fb4c11a8442c0"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/triangles.npy",
+   "bytes": 509072,
+   "sha256": "db02dc21902747d581b16b72a61a909236b28f3be07be1d3d622045e77c937ea"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  }
+ ],
+ "status": "done",
+ "wall_seconds": 0.08985989401116967
+}

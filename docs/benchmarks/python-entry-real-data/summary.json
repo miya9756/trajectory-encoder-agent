@@ -1,0 +1,180 @@
+{
+ "schema": "python-entry-real-data-v1",
+ "what": "trajectory_agent.compress and decode on one real input per scope, each against the command line on the same files or, where only the Python call tiles, against the tiled selector called directly; every Python file decoded afresh with decode and audited against every source position. epsilon is 1e-3 of the sequence scale for the point fields and meshes, and the recorded bounds of the gallery export for the Gaussian scene.",
+ "inputs_seen_before": "Every input was measured in November or December; this checks the calls and is not a new or held-out measurement of the encoders.",
+ "code": [
+  "f610243e778e37df7460b9a0c359a3a2fcbca7ff"
+ ],
+ "resources": "One job per pinned CPU (0-7), one numerical thread, hard memory caps (scripts/run.sh).",
+ "not_covered": "primitives: no real 4EVER scene is on this machine.",
+ "rows": [
+  {
+   "job": "stream",
+   "input": "dyn3dgs basketball foreground",
+   "shape": [
+    112592,
+    150,
+    3
+   ],
+   "epsilon": 0.00422195305374968,
+   "scope": "trajectory",
+   "selector": "trajectory_agent.selection.select_encoder",
+   "python_bytes": 15125495,
+   "python_sha256": "6650515dafc6013c82d93470b964e3bba190ba22660cdb17f0a4f0989f178b6c",
+   "reference": "command line",
+   "reference_bytes": 15125495,
+   "same_bytes": true,
+   "winner": "temporal",
+   "audit_over_epsilon": 0.9999997083486887,
+   "reported_minus_audit": 8.673617379884035e-19,
+   "python_seconds": 157.2,
+   "reference_seconds": 162.8,
+   "decode_seconds": 8.3
+  },
+  {
+   "job": "observed_tiled",
+   "input": "dyn3dgs basketball foreground",
+   "shape": [
+    112592,
+    150,
+    3
+   ],
+   "epsilon": 0.00422195305374968,
+   "scope": "observed-field",
+   "selector": "trajectory_agent.tiled_field.select_tiled_field",
+   "python_bytes": 2891765,
+   "python_sha256": "b5d05e974a46f1e8fb120e1c662fca75caa40b59e44d243479ff85360b4193e9",
+   "reference": "tiled_field.select_tiled_field",
+   "reference_bytes": 2891765,
+   "same_bytes": true,
+   "winner": "basis+sparse x18, morton+basis+sparse x15",
+   "audit_over_epsilon": 0.9999998717705344,
+   "reported_minus_audit": 0.0,
+   "python_seconds": 450.4,
+   "reference_seconds": 450.4,
+   "decode_seconds": 3.4
+  },
+  {
+   "job": "mesh_staged",
+   "input": "AMA D_bouncing.p0",
+   "shape": [
+    5001,
+    175,
+    3
+   ],
+   "epsilon": 0.0021612520395133928,
+   "scope": "mesh",
+   "selector": "trajectory_agent.staged_mesh.select_staged_mesh",
+   "python_bytes": 354950,
+   "python_sha256": "3c1b97d031a6c0df20f2b8c1f4655d2a030e8beacf4fa262694f70b2ade37170",
+   "reference": "command line",
+   "reference_bytes": 354950,
+   "same_bytes": true,
+   "winner": "basis+sparse",
+   "audit_over_epsilon": 0.9999985909587191,
+   "reported_minus_audit": 0.0,
+   "python_seconds": 19.7,
+   "reference_seconds": 20.6,
+   "decode_seconds": 0.2
+  },
+  {
+   "job": "mesh_native",
+   "input": "AMA D_bouncing.p0",
+   "shape": [
+    5001,
+    175,
+    3
+   ],
+   "epsilon": 0.0021612520395133928,
+   "scope": "mesh",
+   "selector": "trajectory_agent.mesh.select_mesh_encoder",
+   "python_bytes": 1610630,
+   "python_sha256": "9374ffc843efc061d874df032ba9f98662af6153072b67b6e31d8fb06ab5da63",
+   "reference": "command line",
+   "reference_bytes": 1610630,
+   "same_bytes": true,
+   "winner": "mesh-graph",
+   "audit_over_epsilon": 0.9438984405355496,
+   "reported_minus_audit": 0.0,
+   "python_seconds": 163.5,
+   "reference_seconds": 236.8,
+   "decode_seconds": 0.1
+  },
+  {
+   "job": "sequence",
+   "input": "AMA D_bouncing.p0",
+   "shape": [
+    5001,
+    175,
+    3
+   ],
+   "epsilon": 0.0021612520395133928,
+   "scope": "mesh-sequence",
+   "selector": "trajectory_agent.mesh_sequence.compress_file",
+   "python_bytes": 2601491,
+   "python_sha256": "ea366377a34f4cea93937dbcfc5854bdc582fc7496a9a5ad341c01bdcfb88e66",
+   "reference": "command line",
+   "reference_bytes": 2601491,
+   "same_bytes": true,
+   "winner": "temporal x3",
+   "audit_over_epsilon": 0.9999946170876925,
+   "reported_minus_audit": 0.0,
+   "python_seconds": 13.5,
+   "reference_seconds": 13.8,
+   "decode_seconds": 1.1
+  },
+  {
+   "job": "mesh_tiled",
+   "input": "Sumner camel-gallop, three ranges joined",
+   "shape": [
+    21887,
+    48,
+    3
+   ],
+   "epsilon": 0.0012677157955523159,
+   "scope": "mesh",
+   "selector": "trajectory_agent.tiled_mesh.select_tiled_mesh",
+   "python_bytes": 321836,
+   "python_sha256": "be1ffec7e0439d3df9dbc6b2092baa51111d1ea663b99e7d97878f0861123c35",
+   "reference": "tiled_mesh.select_tiled_mesh",
+   "reference_bytes": 321836,
+   "same_bytes": true,
+   "winner": "basis+sparse x3",
+   "audit_over_epsilon": 0.9999941855910841,
+   "reported_minus_audit": 0.0,
+   "python_seconds": 52.8,
+   "reference_seconds": 52.6,
+   "decode_seconds": 1.1
+  },
+  {
+   "job": "splats",
+   "input": "D-NeRF hellwarrior, tri-planes export",
+   "shape": [
+    28923,
+    100,
+    3
+   ],
+   "epsilon": {
+    "position": 0.0014057619514720415,
+    "rotvec": 0.008753261997651038
+   },
+   "scope": "splats",
+   "selector": "trajectory_agent.splats.select_splat_encoder",
+   "python_bytes": 1214760,
+   "python_sha256": "0805ad0b519a674472c7e3bcedf6a4205ae662c3ca4fe77c44bcda4b85715c1f",
+   "reference": "command line",
+   "reference_bytes": 1214760,
+   "same_bytes": true,
+   "winner": "blocks60",
+   "audit_over_epsilon": {
+    "position": 0.9999932864170286
+   },
+   "reported_minus_audit": {
+    "position": 0.0
+   },
+   "python_seconds": 144.2,
+   "reference_seconds": 144.6,
+   "decode_seconds": 3.0
+  }
+ ]
+}

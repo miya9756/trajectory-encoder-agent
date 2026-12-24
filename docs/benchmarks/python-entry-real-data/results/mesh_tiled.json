@@ -1,0 +1,46 @@
+{
+ "job": "mesh_tiled",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559299,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/X.npy",
+   "bytes": 12607040,
+   "sha256": "9f5afacd9d2344ca3e1947c66c436c9409723ff545098618119fb4c11a8442c0"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/triangles.npy",
+   "bytes": 509072,
+   "sha256": "db02dc21902747d581b16b72a61a909236b28f3be07be1d3d622045e77c937ea"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  }
+ ],
+ "epsilon": 0.0012677157955523159,
+ "shape": [
+  21887,
+  48,
+  3
+ ],
+ "python": {
+  "scope": "mesh",
+  "selector": "trajectory_agent.tiled_mesh.select_tiled_mesh",
+  "format": "trc",
+  "bytes": 321836,
+  "sha256": "be1ffec7e0439d3df9dbc6b2092baa51111d1ea663b99e7d97878f0861123c35",
+  "winner": "basis+sparse x3",
+  "reported_max_error": 0.0012677084245342914,
+  "limits": {},
+  "seconds": 52.785620934097096,
+  "decode_seconds": 1.0739320621360093,
+  "audit_max_error": 0.0012677084245342914,
+  "triangles_kept": true,
+  "times_kept": true
+ },
+ "reference": null,
+ "status": "done",
+ "wall_seconds": 53.90188709786162
+}

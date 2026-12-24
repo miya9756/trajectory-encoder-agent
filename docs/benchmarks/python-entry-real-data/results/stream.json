@@ -1,0 +1,39 @@
+{
+ "job": "stream",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559294,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/newdata-nov15/prepared/dyn3dgs/basketball/X.npy",
+   "bytes": 202665728,
+   "sha256": "74d5bd95dbb3ceb1ad45bf90db72080da78eb8e0bea796208e297a08173bfe21"
+  }
+ ],
+ "epsilon": 0.00422195305374968,
+ "shape": [
+  112592,
+  150,
+  3
+ ],
+ "python": {
+  "scope": "trajectory",
+  "selector": "trajectory_agent.selection.select_encoder",
+  "format": "trc-stream",
+  "bytes": 15125495,
+  "sha256": "6650515dafc6013c82d93470b964e3bba190ba22660cdb17f0a4f0989f178b6c",
+  "winner": "temporal",
+  "reported_max_error": 0.004221951822411536,
+  "limits": {},
+  "seconds": 157.15620565693825,
+  "decode_seconds": 8.277004044037312,
+  "audit_max_error": 0.004221951822411535
+ },
+ "reference": {
+  "returncode": 0,
+  "seconds": 162.84927720110863,
+  "bytes": 15125495,
+  "sha256": "6650515dafc6013c82d93470b964e3bba190ba22660cdb17f0a4f0989f178b6c"
+ },
+ "status": "done",
+ "wall_seconds": 328.8975100098178
+}

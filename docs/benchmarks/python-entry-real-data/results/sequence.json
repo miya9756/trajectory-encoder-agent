@@ -1,0 +1,51 @@
+{
+ "job": "sequence",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3560151,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/X.npy",
+   "bytes": 10502228,
+   "sha256": "e39f1c980356204f60a17e499ab0f0ac3771a1b12d89f342c71a52334207b543"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/triangles.npy",
+   "bytes": 113996,
+   "sha256": "a67b59bbbad50759bbd1a44b6dba72702f255c2b80cace0311c5de2ef0e8deb3"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/times.npy",
+   "bytes": 1528,
+   "sha256": "48de3ddeed83b88589d8048e856fe90af4aafeb745220f25c8f101fefcbd5be2"
+  }
+ ],
+ "epsilon": 0.0021612520395133928,
+ "shape": [
+  5001,
+  175,
+  3
+ ],
+ "python": {
+  "scope": "mesh-sequence",
+  "selector": "trajectory_agent.mesh_sequence.compress_file",
+  "format": "mseq",
+  "bytes": 2601491,
+  "sha256": "ea366377a34f4cea93937dbcfc5854bdc582fc7496a9a5ad341c01bdcfb88e66",
+  "winner": "temporal x3",
+  "reported_max_error": 0.0021612404056831898,
+  "limits": {},
+  "seconds": 13.54381871689111,
+  "decode_seconds": 1.0521267571020871,
+  "audit_max_error": 0.0021612404056831898,
+  "triangles_kept": true,
+  "times_kept": true
+ },
+ "reference": {
+  "returncode": 0,
+  "seconds": 13.78614834905602,
+  "bytes": 2601491,
+  "sha256": "ea366377a34f4cea93937dbcfc5854bdc582fc7496a9a5ad341c01bdcfb88e66"
+ },
+ "status": "done",
+ "wall_seconds": 28.433581965975463
+}

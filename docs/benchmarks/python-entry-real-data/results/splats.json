@@ -1,0 +1,63 @@
+{
+ "job": "splats",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559296,
+ "inputs": [
+  {
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/hellwarrior/position.npy",
+   "bytes": 34707728,
+   "sha256": "c07dee9a55961a91695e12e6a10f2a9f305d5c97148e29c42a2a5678cae99bb2"
+  },
+  {
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/hellwarrior/rotvec.npy",
+   "bytes": 34707728,
+   "sha256": "c9fc3abebf0e2027a31a59613600d531bdb34a20e808c4460eac9b9293689440"
+  },
+  {
+   "path": "/media/disk1/experiments/siggraph25-tea/exports/dnerf__sf_tri_planes/hellwarrior/times.npy",
+   "bytes": 928,
+   "sha256": "c630dfac6f256138dcf2eda7810afbbcff7eb358628353d6beff23ec0ebbd021"
+  },
+  {
+   "path": "/media/disk1/experiments/experiments_siggraph_25/dnerf/sf_tri_planes/exp_3/hellwarrior/point_cloud/iteration_50000/point_cloud.ply",
+   "bytes": 7174434,
+   "sha256": "d36ff90fca8b44000d286e82be2c7038989dfe424225557d0d82b677ed40d7a9"
+  }
+ ],
+ "epsilon": {
+  "position": 0.0014057619514720415,
+  "rotvec": 0.008753261997651038
+ },
+ "shape": [
+  28923,
+  100,
+  3
+ ],
+ "python": {
+  "scope": "splats",
+  "selector": "trajectory_agent.splats.select_splat_encoder",
+  "format": "tgs",
+  "bytes": 1214760,
+  "sha256": "0805ad0b519a674472c7e3bcedf6a4205ae662c3ca4fe77c44bcda4b85715c1f",
+  "winner": "blocks60",
+  "reported_max_error": {
+   "position": 0.0014057525137725422,
+   "rotvec": 0.008752952670462175
+  },
+  "limits": {},
+  "seconds": 144.23374561802484,
+  "decode_seconds": 2.957939416868612,
+  "audit_max_error": {
+   "position": 0.0014057525137725422
+  },
+  "rows": 28923,
+  "frames": 100
+ },
+ "rotvec_shape": [
+  28923,
+  100,
+  3
+ ],
+ "status": "done",
+ "wall_seconds": 147.38142485683784
+}

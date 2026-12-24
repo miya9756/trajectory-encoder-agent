@@ -1,0 +1,33 @@
+{
+ "job": "mesh_tiled_direct",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559300,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/X.npy",
+   "bytes": 12607040,
+   "sha256": "9f5afacd9d2344ca3e1947c66c436c9409723ff545098618119fb4c11a8442c0"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/triangles.npy",
+   "bytes": 509072,
+   "sha256": "db02dc21902747d581b16b72a61a909236b28f3be07be1d3d622045e77c937ea"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/entry-check-dec24/inputs/camel-gallop/times.npy",
+   "bytes": 512,
+   "sha256": "7e4826950635fb157f6d0f03d371c284cb22d561f1a87d75c8b705553d4ce7cc"
+  }
+ ],
+ "epsilon": 0.0012677157955523159,
+ "direct": {
+  "bytes": 321836,
+  "sha256": "be1ffec7e0439d3df9dbc6b2092baa51111d1ea663b99e7d97878f0861123c35",
+  "winners": {
+   "basis+sparse": 3
+  },
+  "seconds": 52.60419078404084
+ },
+ "status": "done",
+ "wall_seconds": 52.656212724978104
+}

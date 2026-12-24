@@ -1,0 +1,51 @@
+{
+ "job": "mesh_native",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559433,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/X.npy",
+   "bytes": 10502228,
+   "sha256": "e39f1c980356204f60a17e499ab0f0ac3771a1b12d89f342c71a52334207b543"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/triangles.npy",
+   "bytes": 113996,
+   "sha256": "a67b59bbbad50759bbd1a44b6dba72702f255c2b80cace0311c5de2ef0e8deb3"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/times.npy",
+   "bytes": 1528,
+   "sha256": "48de3ddeed83b88589d8048e856fe90af4aafeb745220f25c8f101fefcbd5be2"
+  }
+ ],
+ "epsilon": 0.0021612520395133928,
+ "shape": [
+  5001,
+  175,
+  3
+ ],
+ "python": {
+  "scope": "mesh",
+  "selector": "trajectory_agent.mesh.select_mesh_encoder",
+  "format": "trc",
+  "bytes": 1610630,
+  "sha256": "9374ffc843efc061d874df032ba9f98662af6153072b67b6e31d8fb06ab5da63",
+  "winner": "mesh-graph",
+  "reported_max_error": 0.0020400024297009675,
+  "limits": {},
+  "seconds": 163.5170042910613,
+  "decode_seconds": 0.10047843283973634,
+  "audit_max_error": 0.0020400024297009675,
+  "triangles_kept": true,
+  "times_kept": true
+ },
+ "reference": {
+  "returncode": 0,
+  "seconds": 236.7829632589128,
+  "bytes": 1610630,
+  "sha256": "9374ffc843efc061d874df032ba9f98662af6153072b67b6e31d8fb06ab5da63"
+ },
+ "status": "done",
+ "wall_seconds": 400.441863832064
+}

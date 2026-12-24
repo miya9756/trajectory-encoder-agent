@@ -1,0 +1,17 @@
+{
+ "job": "splats_cli",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559291,
+ "epsilon": {
+  "position": 0.0014057619514720415,
+  "rotvec": 0.008753261997651038
+ },
+ "reference": {
+  "returncode": 0,
+  "seconds": 144.56739100581035,
+  "bytes": 1214760,
+  "sha256": "0805ad0b519a674472c7e3bcedf6a4205ae662c3ca4fe77c44bcda4b85715c1f"
+ },
+ "status": "done",
+ "wall_seconds": 144.5692943308968
+}

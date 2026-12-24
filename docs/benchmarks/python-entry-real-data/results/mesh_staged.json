@@ -1,0 +1,51 @@
+{
+ "job": "mesh_staged",
+ "code": "f610243e778e37df7460b9a0c359a3a2fcbca7ff",
+ "pid": 3559298,
+ "inputs": [
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/X.npy",
+   "bytes": 10502228,
+   "sha256": "e39f1c980356204f60a17e499ab0f0ac3771a1b12d89f342c71a52334207b543"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/triangles.npy",
+   "bytes": 113996,
+   "sha256": "a67b59bbbad50759bbd1a44b6dba72702f255c2b80cace0311c5de2ef0e8deb3"
+  },
+  {
+   "path": "/home/mingyang/Documents/Codex/2026-10-27/i-s/work/realdata-nov14/ama-prepared/D_bouncing.p0/times.npy",
+   "bytes": 1528,
+   "sha256": "48de3ddeed83b88589d8048e856fe90af4aafeb745220f25c8f101fefcbd5be2"
+  }
+ ],
+ "epsilon": 0.0021612520395133928,
+ "shape": [
+  5001,
+  175,
+  3
+ ],
+ "python": {
+  "scope": "mesh",
+  "selector": "trajectory_agent.staged_mesh.select_staged_mesh",
+  "format": "trc",
+  "bytes": 354950,
+  "sha256": "3c1b97d031a6c0df20f2b8c1f4655d2a030e8beacf4fa262694f70b2ade37170",
+  "winner": "basis+sparse",
+  "reported_max_error": 0.0021612489942200506,
+  "limits": {},
+  "seconds": 19.679422789951786,
+  "decode_seconds": 0.2153337700292468,
+  "audit_max_error": 0.0021612489942200506,
+  "triangles_kept": true,
+  "times_kept": true
+ },
+ "reference": {
+  "returncode": 0,
+  "seconds": 20.55723308492452,
+  "bytes": 354950,
+  "sha256": "3c1b97d031a6c0df20f2b8c1f4655d2a030e8beacf4fa262694f70b2ade37170"
+ },
+ "status": "done",
+ "wall_seconds": 40.50373375415802
+}
