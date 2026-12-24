@@ -244,6 +244,33 @@ class SparseStageArchives(unittest.TestCase):
         record = decode_archive(blob)
         self.assertEqual(record.triangles.tobytes(), faces.tobytes())
 
+    def test_a_workspace_above_the_base_models_cap_changes_nothing(self):
+        # The base models admit 256 MiB; a larger budget once failed every sparse row.
+        def select(work, **options):
+            with mock.patch.object(
+                observed, 'source_fingerprints', return_value={'test': 'stable'}
+            ):
+                return observed.select_field_encoder(
+                    self.x,
+                    self.times,
+                    self.valid,
+                    EPSILON,
+                    track_ids=self.ids,
+                    candidates=['basis+sparse', 'rig16+sparse'],
+                    max_work_bytes=work,
+                    **options,
+                )
+
+        blob, plan = select(256 << 20)
+        for work in (512 << 20, 2 << 30):
+            with self.subTest(work_mib=work >> 20):
+                larger, larger_plan = select(work)
+                self.assertEqual(larger, blob)
+                self.assertEqual([r['status'] for r in larger_plan['candidates']], ['pass'] * 2)
+                self.assertEqual(
+                    decode_archive(larger, max_work_bytes=work).positions.shape, self.x.shape
+                )
+
     def test_the_fast_profile_is_one_self_contained_row(self):
         def select(**options):
             with mock.patch.object(

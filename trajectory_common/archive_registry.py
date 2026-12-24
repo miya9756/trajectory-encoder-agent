@@ -53,6 +53,9 @@ class DecoderRoute:
     record_scope: str
     sequence_block: bool = False
     mdz_portfolio: bool = False
+    # A container of archives (a tiled field or mesh): its decoder takes the
+    # author binaries, a workspace and tile workspace, and a whole deadline.
+    container: bool = False
 
 
 _NATIVE_PACKET = DecoderRoute(None, 'trajectory_codec.api', 'decode', None, 'points')
@@ -198,6 +201,24 @@ _ROUTES = (
         'decode_archive',
         'hevc',
         'mesh',
+    ),
+    # Containers of the tile archives of one large field or mesh. Each tile
+    # reaches its own decoder through this registry again.
+    DecoderRoute(
+        'tiled-observed-field-v1',
+        'trajectory_agent.tiled_field',
+        'decode_tiled_field',
+        None,
+        'observed',
+        container=True,
+    ),
+    DecoderRoute(
+        'tiled-mesh-v1',
+        'trajectory_agent.tiled_mesh',
+        'decode_tiled_mesh',
+        None,
+        'mesh',
+        container=True,
     ),
     # A .4evs file is not a container archive: ``trajectory decode`` recognises
     # its magic and names this kind, so the file still never names a module.

@@ -13,8 +13,9 @@ raw because its corners fell into different tiles.
 The archive is a container of the tiled field and the triangle packet, both
 unchanged and both counted. After packing, the complete archive is decoded
 again and every vertex sample and the triangle bytes are compared with the
-source. Like a tiled field, this format has its own entry points and is not
-an in-memory archive of ``trajectory_agent.archive``.
+source. Like a tiled field, it is a container of archives: the decoder registry
+routes it to :func:`decode_tiled_mesh`, so ``trajectory_agent.archive`` and the
+player open it too.
 
 No numerical package is imported at module level.
 """
@@ -115,8 +116,12 @@ def decode_tiled_mesh(
     max_work_bytes=tiled_field.DEFAULT_FIELD_WORK_BYTES,
     tile_work_bytes=DEFAULT_WORK_BYTES,
     tile_wall_seconds=88,
+    deadline=None,
 ):
-    """Assemble the mesh; the declared workspace must hold the dense positions."""
+    """Assemble the mesh; the declared workspace must hold the dense positions.
+
+    ``deadline`` (``time.monotonic()``) bounds the decode of all the tiles together.
+    """
     import numpy as np
 
     work_bytes(max_work_bytes)
@@ -129,6 +134,7 @@ def decode_tiled_mesh(
         max_work_bytes=max_work_bytes - held,
         tile_work_bytes=tile_work_bytes,
         tile_wall_seconds=tile_wall_seconds,
+        deadline=deadline,
     )
     n = meta['shape'][0]
     if (

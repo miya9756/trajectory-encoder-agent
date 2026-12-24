@@ -2,8 +2,10 @@
 
 Native packets keep their existing records, including optional coverage fields.
 Optional author formats require caller-supplied pinned executables; archive data
-cannot choose Python imports or executable paths. File streams and indexed
-mesh sequences retain their separate entry points.
+cannot choose Python imports or executable paths. A container of archives (a
+tiled field or tiled mesh) goes to its registered decoder, which decodes every
+tile through this function again. File streams, indexed mesh sequences and
+the scene files (.4evs, .tgs) are read by ``trajectory_agent.decode``.
 
 The wall budget is cumulative through framing and optional author dispatch.
 Native libraries cannot be preempted safely in-process: library callers install
@@ -59,6 +61,43 @@ def _header(blob, available_work):
     return meta, size, header['raw_bytes']
 
 
+def _container_route(blob, available_work):
+    """The registry route of a container of archives (a tiled field or mesh), or None.
+
+    Anything else, including a malformed header, returns None and is left to
+    the ordinary path, which reports it.
+    """
+    from trajectory_codec import container
+
+    if not blob.startswith(container.MAGIC):
+        return None
+    try:
+        header_bytes, _ = container.frame(blob, check=False)
+        if len(header_bytes) * 32 + (64 << 10) > available_work:
+            return None
+        route = decoder_route(container.parse(header_bytes)['metadata'])
+    except ValueError:
+        return None
+    return route if route.container else None
+
+
+def _decode_container(route, blob, decoder_binaries, work, deadline):
+    """Decode a tiled container; its tiles share the workspace and the deadline."""
+    if work // 2 < 1 << 20:
+        raise MemoryError('Archive framing leaves insufficient tile workspace')
+    decoder = getattr(importlib.import_module(route.module), route.entrypoint)
+    record = decoder(
+        blob,
+        decoder_binaries=decoder_binaries,
+        max_work_bytes=work,
+        tile_work_bytes=min(DEFAULT_WORK_BYTES, work // 2),
+        deadline=deadline,
+    )
+    if time.monotonic() > deadline:
+        raise TimeoutError('Whole archive decode wall budget exhausted')
+    return record
+
+
 def decode_archive(
     blob, *, decoder_binaries=None, max_work_bytes=DEFAULT_WORK_BYTES, wall_seconds=88, threads=1
 ):
@@ -96,12 +135,21 @@ def decode_archive(
         blob, reserve = wrapped.inner, wrapped.workspace_bytes
         if envelope.is_envelope(blob):
             raise ValueError('Nested archive envelopes are unsupported')
+    if isinstance(blob, bytes):
+        route = _container_route(blob, max_work_bytes - reserve)
+        if route is not None:
+            # The container's decoder charges its own copies of ``blob``.
+            work = max_work_bytes - reserve + len(blob)
+            return _decode_container(route, blob, decoder_binaries, work, deadline)
     meta, header_size, raw_bytes = _header(blob, max_work_bytes - reserve)
     # The caller's archive/envelope buffers stay alive during inner decoding.
     # Reserve them and bounded JSON/header copies before allocating outputs.
     remaining = max_work_bytes - reserve - header_size * 32 - (64 << 10)
     if remaining < 1 << 20 or raw_bytes > remaining:
         raise MemoryError('Archive framing leaves insufficient inner decoder workspace')
+    # One archive's decoder admits at most the default workspace; only a
+    # container of archives (above) is given more, for its dense field.
+    remaining = min(remaining, DEFAULT_WORK_BYTES)
     wall = deadline - time.monotonic()
     if wall <= 0:
         raise TimeoutError('Whole archive decode wall budget exhausted')

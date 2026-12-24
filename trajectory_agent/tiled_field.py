@@ -21,10 +21,10 @@ the original numbers back. The placement itself is then the smaller of two
 packets: every tile's ascending rows, or the tile of every row.
 
 Tiles are decoded one at a time (``iter_tiles``); ``decode_tiled_field``
-assembles the dense field when the caller declares room for it. This format
-has its own entry points: it is not an in-memory archive of
-``trajectory_agent.archive`` and tile bytes still reach a decoder only
-through that module's registry.
+assembles the dense field when the caller declares room for it. The decoder
+registry routes this container kind to ``decode_tiled_field``, so
+``trajectory_agent.archive.decode_archive`` and the player open it too; tile
+bytes reach a decoder only through that module's registry.
 
 No numerical package is imported at module level.
 """
@@ -241,8 +241,13 @@ def iter_tiles(
     max_work_bytes=DEFAULT_FIELD_WORK_BYTES,
     tile_work_bytes=DEFAULT_WORK_BYTES,
     tile_wall_seconds=88,
+    deadline=None,
 ):
-    """Yield ``(rows, field)`` per tile: original row indices and the decoded tile."""
+    """Yield ``(rows, field)`` per tile: original row indices and the decoded tile.
+
+    ``deadline``, a ``time.monotonic()`` value, bounds all the tiles together:
+    each tile gets the smaller of ``tile_wall_seconds`` and what is left.
+    """
     import numpy as np
 
     from .archive import decode_archive
@@ -251,11 +256,16 @@ def iter_tiles(
     work_bytes(tile_work_bytes, maximum=DEFAULT_WORK_BYTES)
     meta, tiles, archives = _open(blob, max_work_bytes - tile_work_bytes)
     for rows, archive in zip(tiles, archives):
+        wall = tile_wall_seconds
+        if deadline is not None:
+            wall = min(wall, deadline - time.monotonic())
+            if wall <= 0:
+                raise TimeoutError('Tiled field decode wall budget exhausted')
         record = decode_archive(
             archive,
             decoder_binaries=decoder_binaries,
             max_work_bytes=tile_work_bytes,
-            wall_seconds=tile_wall_seconds,
+            wall_seconds=wall,
         )
         y = record.positions
         if (
@@ -286,8 +296,12 @@ def decode_tiled_field(
     max_work_bytes=DEFAULT_FIELD_WORK_BYTES,
     tile_work_bytes=DEFAULT_WORK_BYTES,
     tile_wall_seconds=88,
+    deadline=None,
 ):
-    """Assemble the dense field; the declared workspace must hold it."""
+    """Assemble the dense field; the declared workspace must hold it.
+
+    ``deadline`` (``time.monotonic()``) bounds the whole decode, as in :func:`iter_tiles`.
+    """
     import numpy as np
 
     options = dict(
@@ -295,6 +309,7 @@ def decode_tiled_field(
         max_work_bytes=max_work_bytes,
         tile_work_bytes=tile_work_bytes,
         tile_wall_seconds=tile_wall_seconds,
+        deadline=deadline,
     )
     positions = valid = ids = labels = clock = None
     for rows, record in iter_tiles(blob, **options):

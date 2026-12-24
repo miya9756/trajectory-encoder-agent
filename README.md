@@ -44,7 +44,14 @@ trajectory player serve --archive-dir archives
 
 The seven archives in [archives/](archives/README.md) are stored with Git LFS (`git lfs pull` fetches them); they are also [on Hugging Face](https://huggingface.co/datasets/Misong9756/trajectory-encoder-agent-archives).
 
-Meshes, fields with births, long sequences, 4EVER scenes and dynamic Gaussian scenes have their own commands; [README.agent.md](README.agent.md) lists them all.
+Meshes, fields with births, long sequences, 4EVER scenes and dynamic Gaussian scenes have their own commands; [README.agent.md](README.agent.md) lists them all. From Python, one call covers every kind:
+
+```python
+from trajectory_agent import compress, decode
+
+result = compress(X, epsilon=0.005)   # add triangles=, track_ids=, ... for the other kinds
+record = decode(result.data)
+```
 
 ## What you can rely on
 

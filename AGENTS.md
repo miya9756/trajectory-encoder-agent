@@ -13,7 +13,7 @@ This is a bounded compression tool for dense trajectories: it chooses an encoder
 
 Ownership: `trajectory_codec` owns representations, author adapters and compositions; `trajectory_agent` owns selection, file workflows and publication; `trajectory_common` owns shared contracts, static discovery, decoder routes and runtime helpers; `benchmarks` owns experiments and imports the product adapters directly.
 
-Discover compatible capabilities before importing numerical implementations:
+From Python, `trajectory_agent.compress` runs every scope and `trajectory_agent.decode` opens every file it writes ([one call](README.agent.md#python)). Discover compatible capabilities before importing numerical implementations:
 
 ```bash
 python -m trajectory_agent capabilities --scope trajectory

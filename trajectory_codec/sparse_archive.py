@@ -63,6 +63,9 @@ STEP_FRACTION = 0.999
 COEFFICIENT_FACTORS = (1.0, 2.0, 3.0, 4.0, 6.0)
 # Different exact formulas for a Euclidean norm may differ in the last bit.
 LIMIT_FRACTION = 1 - 1e-9
+# The base models admit at most this workspace. A larger declared budget is
+# not an error: the model is given its own cap, the rest stays the caller's.
+MODEL_WORK_BYTES = DEFAULT_WORK_BYTES
 _NAMES = ('cells', 'kx', 'ky', 'kz')
 
 
@@ -82,6 +85,7 @@ def _codec(base):
 
 def _decode_model(codec, model, shape, base, work, near):
     """A base model, with the row neighbours a mesh gives its linear part."""
+    work = min(work, MODEL_WORK_BYTES)
     if near is None:
         return codec.decode_model(model, shape, base, work)
     return codec.decode_model(model, shape, base, work, near)
@@ -360,7 +364,7 @@ def encode_candidate(
                 raise ValueError('Row order must name each row of its group exactly once')
             permutations.append(permutation)
             part = np.ascontiguousarray(part[permutation])
-        room = work - X.nbytes * 2
+        room = min(work - X.nbytes * 2, MODEL_WORK_BYTES)
         options = dict(max_work_bytes=room)
         if base not in integer_rig.PROFILES:
             # The linear base may predict coefficients from rows the decoder finds itself.

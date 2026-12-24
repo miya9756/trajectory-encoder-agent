@@ -9,6 +9,11 @@ import argparse, hashlib, html, json, math, os, sys, tempfile, time
 from pathlib import Path
 from trajectory_common import platform_limits
 
+# The pilot of a streamed field; ``trajectory_agent.compress`` takes the same.
+PILOT_TRACKS = 256
+TILE_TRACKS = 128
+BATCH_TRACKS = 128
+
 
 def parser():
     from trajectory_common.capabilities import SCOPES, MATURITIES
@@ -31,8 +36,8 @@ def parser():
         s.add_argument('--times', type=Path)
         s.add_argument('--valid', type=Path)
         s.add_argument('--output-dir', type=Path)
-        s.add_argument('--pilot-tracks', type=int, default=256)
-        s.add_argument('--tile-tracks', type=int, default=128)
+        s.add_argument('--pilot-tracks', type=int, default=PILOT_TRACKS)
+        s.add_argument('--tile-tracks', type=int, default=TILE_TRACKS)
         s.add_argument('--max-pilot-samples', type=int, default=65536)
         s.add_argument('--threads', type=int, choices=range(1, 9), default=1)
         s.add_argument('--memory-mib', type=int, default=2048)
@@ -55,7 +60,7 @@ def parser():
                 default=0.0,
                 help='explicit maximum nonempty-track removal per packet, default 0',
             )
-            s.add_argument('--batch-tracks', type=int, default=128)
+            s.add_argument('--batch-tracks', type=int, default=BATCH_TRACKS)
             s.add_argument(
                 '--search-cache-mib',
                 type=int,
@@ -243,9 +248,9 @@ def _code_unchanged(plan):
 
 def _compress(args, run, plan, h, v, times, ids, started):
     import numpy as np
-    from trajectory_codec import api, container
-    from trajectory_codec.cli import NpyReader, ARCHIVE_MAGIC, U64
-    from .selection import audit_packet
+    from trajectory_codec import api
+    from trajectory_codec.cli import NpyReader
+    from .point_stream import write_stream
 
     M, T, D = h['shape']
     method = plan['selected']['method']
@@ -259,39 +264,11 @@ def _compress(args, run, plan, h, v, times, ids, started):
     os.close(fd)
     temporary = Path(name)
     source = mask_source = None
-    stats = dict(
-        status='complete',
-        method=method,
-        options=options,
-        tracks=M,
-        source_visible_samples=0,
-        retained_visible_samples=0,
-        source_nonempty_tracks=0,
-        retained_nonempty_tracks=0,
-        packets=0,
-        max_error=0.0,
-        epsilon=args.epsilon,
-        selected_codecs={},
-        all_retained_audits_passed=True,
-        full_coverage=True,
-        error_scope='original-visible-sample-times',
-    )
     try:
         source = NpyReader(args.input)
         mask_source = NpyReader(args.valid) if args.valid else None
-        with temporary.open('wb') as out:
-            identity = json.dumps(
-                dict(
-                    version=1,
-                    shape=list(h['shape']),
-                    dtype=h['dtype'].str,
-                    batch_tracks=args.batch_tracks,
-                ),
-                separators=(',', ':'),
-            ).encode()
-            out.write(ARCHIVE_MAGIC)
-            out.write(U64.pack(len(identity)))
-            out.write(identity)
+
+        def batches():
             for first in range(0, M, args.batch_tracks):
                 count = min(args.batch_tracks, M - first)
                 x = source.read(count * T * D).reshape(count, T, D)
@@ -300,42 +277,27 @@ def _compress(args, run, plan, h, v, times, ids, started):
                     if mask_source
                     else np.isfinite(x).all(axis=2)
                 )
-                opts = dict(options)
-                if not np.any(mask):
-                    opts.pop('drop_fraction', None)
-                packet = api.encode(
-                    x,
-                    times,
-                    mask,
-                    args.epsilon,
-                    method,
-                    threads=args.threads,
-                    max_work_bytes=args.work_mib << 20,
-                    verify=True,
-                    **opts,
-                )
-                record = api.decode(
-                    packet, threads=args.threads, max_work_bytes=args.work_mib << 20
-                )
-                # The same complete check the pilot applied to its tiles.
-                try:
-                    kept, covered, quality = audit_packet(
-                        x, times, mask, record, args.epsilon, args.drop_fraction
-                    )
-                except ValueError as error:
-                    raise ValueError('Final packet audit failed: ' + str(error)) from error
-                stats['max_error'] = max(stats['max_error'], quality['max_error'])
-                stats['source_visible_samples'] += int(mask.sum())
-                stats['retained_visible_samples'] += int(covered.sum())
-                stats['source_nonempty_tracks'] += int(mask.any(axis=1).sum())
-                stats['retained_nonempty_tracks'] += int(covered.any(axis=1).sum())
-                stats['full_coverage'] &= bool(np.all(kept))
-                stats['packets'] += 1
-                actual = container.packet_info(packet)['metadata']['method']
-                stats['selected_codecs'][actual] = stats['selected_codecs'].get(actual, 0) + 1
-                out.write(U64.pack(len(packet)))
-                out.write(packet)
-                print(json.dumps(dict(phase='compress', tracks=first + count, of=M)), flush=True)
+                yield x, mask
+
+        def progress(done):
+            print(json.dumps(dict(phase='compress', tracks=done, of=M)), flush=True)
+
+        with temporary.open('wb') as out:
+            stats = write_stream(
+                out.write,
+                batches(),
+                shape=h['shape'],
+                dtype=h['dtype'],
+                times=times,
+                epsilon=args.epsilon,
+                method=method,
+                options=options,
+                batch_tracks=args.batch_tracks,
+                threads=args.threads,
+                max_work_bytes=args.work_mib << 20,
+                drop_fraction=args.drop_fraction,
+                progress=progress,
+            )
             out.flush()
             os.fsync(out.fileno())
         _unchanged(ids)
@@ -356,15 +318,7 @@ def _compress(args, run, plan, h, v, times, ids, started):
         output=str(output.resolve()),
         bytes=output.stat().st_size,
         seconds_including_pilot=time.monotonic() - started,
-        track_coverage=stats['retained_nonempty_tracks'] / stats['source_nonempty_tracks']
-        if stats['source_nonempty_tracks']
-        else 1.0,
-        sample_coverage=stats['retained_visible_samples'] / stats['source_visible_samples']
-        if stats['source_visible_samples']
-        else 1.0,
     )
-    if not stats['full_coverage']:
-        stats['error_scope'] = 'retained-original-visible-sample-times'
     return stats
 
 

@@ -9,7 +9,7 @@ This is the complete reference for driving the tool: every command, scope, profi
 2. **Discover before importing.** `trajectory capabilities --scope SCOPE` and `trajectory capabilities --describe SCOPE/PROFILE` list the candidates and profiles without loading any codec. Use them, not the code, to learn what can run.
 3. **Settle the contract with the caller.** `--epsilon` is the largest Euclidean error of any observed position, in the units of the data. Losing tracks or samples, reordering primitives (`--allow-reorder`) and author encoders (`--decoder NAME=PATH`) are the caller's decisions. Never assume them.
 4. **State the limits.** Pass `--memory-mib`, `--work-mib`, `--cpu-seconds` and `--wall-seconds`. A candidate that hits a limit fails; it is never rescued by a larger budget.
-5. **Run into a new directory.** `trajectory compress ... -o OUT --output-dir RUN`. Outputs must not exist; a run never overwrites evidence.
+5. **Run into a new directory.** `trajectory compress ... -o OUT --output-dir RUN`. Outputs must not exist; a run never overwrites evidence. From Python, [`compress`](#python) returns the accepted file with its audit instead.
 6. **Read the outcome from the files, not from the exit message.** `summary.json` with `status: pass` names the accepted archive. A run that ended in `failure.json`, a timeout or an empty selection has no result; report it as it is.
 7. **Report the complete size.** Archive bytes include every model, index, permutation and side table. Quote `summary.json`, not a candidate's partial size.
 
@@ -100,6 +100,45 @@ A profile is named `SCOPE/NAME`, and `selector_default` marks the one a selector
 
 Each workflow keeps its own options; `trajectory compress --scope mesh --help` shows them. Every run takes explicit limits (`--memory-mib`, `--work-mib`, `--cpu-seconds`, `--wall-seconds`), and a limit is never raised to rescue a candidate.
 
+<a id="python"></a>
+### From Python
+
+One call compresses in every scope, and another opens every file it writes:
+
+```python
+from trajectory_agent import compress, decode
+from trajectory_common.budget import Budget
+
+result = compress(X, epsilon=0.005, times=times, valid=valid)        # a streamed point field
+result = compress(X, epsilon=0.5, valid=valid, track_ids=ids)        # an observed field
+result = compress(X, epsilon=0.002, triangles=faces, times=times)    # a mesh
+result = compress('scene.4ever', allow_reorder=True)                 # a 4EVER scene
+result = compress(position, rotvec=rotvec, ply='point_cloud.ply', allow_reorder=True,
+                  epsilon=dict(position=0.0014, rotvec=0.0087))      # a Gaussian scene
+result.save('out.trc')                                               # a new path only
+record = decode('out.trc')                                           # or decode(result.data)
+```
+
+`compress` chooses the scope from its inputs as `trajectory compress` does: a `.4ever` scene, then `ply` or `rotvec`, then `block_frames` or `codec`, then `triangles`, then identities, labels, `decoders`, `candidates` or `objective`, and otherwise a streamed point field. `scope_of(...)` says which it will be, and `scope=` names one. It runs that scope's selector, with the selector's defaults, and returns a `Result`:
+
+| Member | Holds |
+| --- | --- |
+| `scope`, `selector` | the scope, and the function that ran (for example `trajectory_agent.staged_mesh.select_staged_mesh`) |
+| `format` | `trc` (one archive or a tiled container), `trc-stream`, `mseq`, `4evs` or `tgs` |
+| `data`, `size`, `sha256` | the complete file, every model, index and permutation included |
+| `winner` | the accepted candidate; a tiled field or a mesh sequence lists one winner per tile or block as `label xN` |
+| `max_error` | the largest error measured on the file decoded afresh; one number per bounded field for a Gaussian scene; `None` for a 4EVER scene, whose geometry is exact and whose palette error is in `audit` |
+| `audit`, `plan` | the selector's own audit and plan, in that scope's saved format |
+
+- A field above the observed-field selector's limits (8,192 tracks or 1,048,576 samples) and a mesh above 8,192 vertices (or 1,048,576 vertex samples) go to the tiled selector of the scope; a tile option (`tile_tracks`, `order`) chooses it too, and `tiled=True` or `False` decides it outright. A tiled mesh's `profile` is an observed-field profile, applied to every tile.
+- For a mesh, `profile` names a staged profile (default `sparse`) or a native one (`balanced`, `quick`, `thorough`).
+- Other options go to the selector by name. A name it does not take, or an input of another scope, is refused with the names it does take.
+- `budget=Budget.start(max_work_bytes, wall=seconds)` sets the selector's workspace and deadline; without it each selector keeps its own. The pilot of a streamed point field has no deadline of its own: the stream checks it before each batch. The process limits that the command line installs (address space, CPU time, one CPU) are the caller's to set around a library call.
+- A point field compressed from Python is the same stream, byte for byte, as `trajectory compress` with the same options writes.
+- A failure raises the selector's own error; where the selector keeps a plan, it travels as `error.plan`.
+
+`decode` takes the bytes of a file or its path and reads its format from its first bytes: a native stream, one archive or a tiled container, or a mesh sequence decodes to a `Field` (positions, times and the members the file holds: visibility, identities, labels, triangles); a `.4evs` file to a `PrimitiveSet`; a `.tgs` file to a `SplatSequence`. An author encoder's archive needs `decoders={'mdz': PATH}`. Its `budget` defaults to 1 GiB and ten minutes. Decoding checks a file's integrity; it cannot audit against a source it does not have.
+
 <a id="point-fields"></a>
 ### Point fields
 
@@ -119,13 +158,11 @@ trajectory decode observed.run/archive.trc --output-dir decoded-observed
 
 The default profile, `sparse`, has four rows: differences in time, polynomial pieces, and an integer linear base with sparse corrections in two row orders. The rank of the base is not a list of rows: it is [computed from the spectrum](#the-rank-of-the-base) of each group of tracks. `with-sparse` puts the author encoders beside them and needs their binaries (`--decoder mdz=/abs/path/mdz_transport --decoder hrtc=/abs/path/hrtc_binary_io`, repeated when decoding); `with-video` and `with-video-cuda` add the PLAS + HEVC route. `--profile fast` runs the one row `basis+sparse` and nothing else ([what that costs](#the-fast-profile)).
 
-A field above the selector's limits (about a million point-frames) is cut into tiles of spatial neighbours, each a complete selection:
+A field above the selector's limits (about a million point-frames) is cut into tiles of spatial neighbours, each a complete selection. [`compress`](#python) does this by itself; the selector is `trajectory_agent.tiled_field.select_tiled_field`:
 
 ```python
-from trajectory_agent.tiled_field import select_tiled_field, decode_tiled_field
-
-blob, plan = select_tiled_field(X, times, valid, epsilon)   # the default profile
-field = decode_tiled_field(blob)
+result = compress(X, epsilon=0.5, valid=valid, track_ids=ids)   # tiled above the limits
+field = decode(result.data)
 ```
 
 <a id="meshes"></a>
@@ -143,14 +180,11 @@ trajectory compress mesh-example/X.npy \
 
 The default measures the two `sparse` pipelines: a linear base at the rank its spectrum asks for, and a fitted rig of 32 bones under a linear base of rank 64, each closed by sparse corrections. `--pipelines sparse-thorough` adds a rig of 64 bones, alone and under the linear base, for about 1.8 times the time. `--pipelines with-sparse --decoder mdz=/abs/path/mdz_transport` adds the six MDZ pipelines. `--pipelines fast` measures only the linear base with sparse corrections, in under half of the time ([what that costs](#the-fast-profile)). `--profile balanced` measures the older native mesh codecs instead and accepts float64.
 
-From Python, and for a mesh above 8,192 vertices (its vertices are tiled, its triangle list is stored once):
+From Python, [`compress`](#python) runs the staged pipelines (`trajectory_agent.staged_mesh.select_staged_mesh`). A mesh above 8,192 vertices is tiled instead (`trajectory_agent.tiled_mesh.select_tiled_mesh`): its vertices are cut into tiles, and its triangle list is stored once:
 
 ```python
-from trajectory_agent.staged_mesh import select_staged_mesh
-from trajectory_agent.tiled_mesh import select_tiled_mesh, decode_tiled_mesh
-
-blob, plan = select_staged_mesh(X, times, triangles, epsilon)
-blob, plan = select_tiled_mesh(X, times, triangles, epsilon)
+result = compress(X, epsilon=0.002, triangles=triangles, times=times)
+result = compress(X, epsilon=0.002, triangles=triangles, profile='quick')   # native codecs
 ```
 
 <a id="long-mesh-sequences"></a>
@@ -232,9 +266,9 @@ The selection measures block lengths of 15, 30 and 60 frames (`--profile fast` m
 `trajectory decode` reads the format name from the file and looks it up in a fixed registry; a `.4evs` file decodes to the `.4ever` file it came from, in another primitive order. A `.tgs` file decodes to dense positions, rotation vectors, its clock and its appearance, in the original row order. An archive written by an author encoder needs that encoder's binary named again (`--decoder NAME=PATH`); archives of the default profiles need nothing. With `--output-dir` it writes `X.npy`, `times.npy` and `metadata.json`, plus visibility, identities, labels or triangles when the archive holds them.
 
 ```python
-from trajectory_agent.archive import decode_archive
+from trajectory_agent import decode
 
-record = decode_archive(open('example.trc', 'rb').read())
+record = decode('example.trc')
 ```
 
 ### Viewing an archive

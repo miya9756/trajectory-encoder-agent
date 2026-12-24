@@ -41,7 +41,7 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | --- | --- |
 | `trajectory_common` | Static tables and shared runtime. No numerical imports at module import time. |
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
-| `trajectory_agent` | Selection loops, file workflows, CLIs and the local player, which opens every archive through the decoder registry (`player.py`, `player_fields.py`). |
+| `trajectory_agent` | Selection loops, file workflows, CLIs, the one Python call of each direction (`compress`, `decode`) and the local player, which opens every archive through the decoder registry (`player.py`, `player_fields.py`). |
 | `benchmarks` | One rate-distortion driver: `rd_study` (controller) runs every series through `rd_worker` (one supervised case) and `field_audit`. Also holds the build sources for the pinned author binaries. |
 | `scripts` | Example data, the offline build of the player page, data preparation (the cloth meshes, the GrowFields field of the study), the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
@@ -96,15 +96,27 @@ The mesh and observed-field selectors charge the retained incumbent to the
 workspace and freshly decode and audit the winner once more before returning it.
 The plans of different scopes are different saved formats and are not interchangeable.
 
-Complete archives decode through [archive.py](trajectory_agent/archive.py)
-`decode_archive`. Four paths have their own readers because their files are not
-single archives: native file streams (`trajectory_codec/cli.py`), indexed mesh
-sequences (`trajectory_codec/mesh/mesh_sequence.py`), `.4evs` scenes
-(`trajectory_codec/primitives/stream_archive.py`, through its registry route),
-`.tgs` scenes (`trajectory_codec/splats/archive.py`, through its registry route)
-and the local player.
-Tiled fields and tiled meshes are containers of archives with their own entry
-points, `tiled_field.decode_tiled_field` and `tiled_mesh.decode_tiled_mesh`.
+From Python, [entry.py](trajectory_agent/entry.py) `compress` is the one call
+in front of this table. `scope_of` picks the scope from the inputs by the rules
+of the command line (`main.compress_scope`). `compress` then chooses the row,
+taking the tiled selector above a selector's limits and a native mesh profile by
+its name, passes the caller's options to it by name, and wraps the bytes and the
+plan in a `Result`. It adds no candidate and changes no default; a point field
+goes through the stream writer the command line uses
+([point_stream.py](trajectory_agent/point_stream.py)), so both write the same bytes.
+
+[decoding.py](trajectory_agent/decoding.py) `decode` opens every file by its
+leading bytes: native streams, indexed mesh sequences
+(`trajectory_codec/mesh/mesh_sequence.py`), `.4evs` scenes
+(`trajectory_codec/primitives/stream_archive.py`) and `.tgs` scenes
+(`trajectory_codec/splats/archive.py`) have their own readers; everything else
+goes to [archive.py](trajectory_agent/archive.py) `decode_archive`. Tiled fields
+and tiled meshes are containers of archives with registry routes of their own
+(`container=True`): `decode_archive` sends them to `tiled_field.decode_tiled_field`
+and `tiled_mesh.decode_tiled_mesh`, which decode each tile through
+`decode_archive` again under one shared deadline, so the player and
+`trajectory decode` open them too. The command line keeps its file readers
+(`trajectory_codec/cli.py` for streams).
 
 ## `trajectory_codec` layout
 
@@ -216,6 +228,7 @@ the header, one integer row per primitive and the SH codes, in archive order.
 | Change how a candidate is encoded | `trajectory_agent/candidates.py` |
 | Change the 4EVER codec or add an order of the primitives | `trajectory_codec/primitives/`, the order in `ordering.py` and `catalogue.PRIMITIVE_ORDERS`; a new format is a new `.4evs` version, and `fast` must keep writing the bytes of the 4EVER repository's `compress_4ever.py` (`tests/test_primitives_codec.py`) |
 | Change the splat-sequence codec | `trajectory_codec/splats/` and the selector `trajectory_agent/splats.py`; a change to the bytes of an existing file is a new `.tgs` version (an optional block field, such as `scale` or `dc`, leaves the files without it byte for byte as they were, and older readers refuse it by its name), and the TEA splat viewer must decode it bit for bit (`tests/test_splats_selector.py` runs the viewer's decoder when `TEA_SPLAT_VIEWER_DIR` is set) |
+| Change the Python call | [entry.py](trajectory_agent/entry.py) (`compress`, `scope_of`, one function per scope) and [decoding.py](trajectory_agent/decoding.py) (`decode`, one reader per magic); a new scope needs its case in both and in `main.compress_scope` |
 | Change the command line | [main.py](trajectory_agent/main.py) routes `trajectory <command>` to a workflow: `cli.py` (points), `mesh.py`, `mesh_sequence.py`, `observed_cli.py`, `primitives_cli.py` (4EVER scenes, by file magic), `splats_cli.py` (splat sequences, by file magic), `archive_cli.py`, `player.py`, `trajectory_codec/cli.py` (streams) |
 
 ## What not to read by default
