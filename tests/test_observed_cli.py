@@ -14,6 +14,14 @@ from trajectory_common import experiment_runtime as runtime
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def process_state(pid):
+    """The state letter of a process in /proc, or None once it is gone."""
+    try:
+        return Path(f'/proc/{pid}/stat').read_text().rpartition(')')[2].split()[0]
+    except (FileNotFoundError, ProcessLookupError):
+        return None
+
+
 class ObservedCLITests(unittest.TestCase):
     def run_cli(self, folder, *extra):
         return subprocess.run(
@@ -160,17 +168,14 @@ class ObservedCLITests(unittest.TestCase):
                 )
             self.assertLess(time.monotonic() - began, 5)
             pids = [int(value) for value in (folder / 'pids').read_text().split()]
+            # Ended: reaped (no entry), a zombie or dead. The orphaned child is
+            # reaped by another process at any moment, even between two reads.
+            ended = (None, 'Z', 'X')
             for pid in pids:
-                state = Path(f'/proc/{pid}/stat')
                 deadline = time.monotonic() + 1
-                while (
-                    state.exists()
-                    and state.read_text().split()[2] != 'Z'
-                    and time.monotonic() < deadline
-                ):
+                while process_state(pid) not in ended and time.monotonic() < deadline:
                     time.sleep(0.01)
-                if state.exists():
-                    self.assertEqual(state.read_text().split()[2], 'Z')
+                self.assertIn(process_state(pid), ended)
 
 
 if __name__ == '__main__':
