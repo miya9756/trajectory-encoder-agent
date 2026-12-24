@@ -43,8 +43,9 @@ source arrays ─► selector (trajectory_agent) ─► candidate encoders (traj
 | `trajectory_codec` | Representations, packet formats and source-free decoders. |
 | `trajectory_agent` | Selection loops, file workflows, CLIs, the one Python call of each direction (`compress`, `decode`) and the local player, which opens every archive through the decoder registry (`player.py`, `player_fields.py`). |
 | `benchmarks` | One rate-distortion driver: `rd_study` (controller) runs every series through `rd_worker` (one supervised case) and `field_audit`. Also holds the build sources for the pinned author binaries. |
-| `scripts` | Example data, the offline build of the player page, data preparation (the cloth meshes, the GrowFields field of the study), the test runner. |
+| `scripts` | Example data, the offline build of the player page and of the home page (`build_site.py`), data preparation (the cloth meshes, the GrowFields field of the study), the test runner. |
 | `tests` | One module per product or study module; run with `scripts/run_tests.py`. |
+| `site` | The home page's template, style and list of interactive results. `build_site.py` fills it from the paper, `archives/manifest.json` and `docs/benchmarks`, so no number on it is typed by hand; `.github/workflows/pages.yml` publishes it on GitHub Pages at each push to `master`. |
 
 ## The router: two static tables
 

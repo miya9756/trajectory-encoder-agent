@@ -1,0 +1,53 @@
+{
+  "about": "The interactive results of the home page, in order; the first plays when the page opens and the others when clicked. A player result names an archive of archives/ and plays in the trajectory player built beside the page; its numbers are read from archives/manifest.json. A scene result plays in the TEA splat viewer of the gallery on Hugging Face, with the camera of the gallery's own link; its numbers are read from docs/benchmarks/splat-sequences. seconds is how long one pass of the sequence takes on screen.",
+  "gallery": "https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer",
+  "space": "https://misong9756-trajectory-encoder-agent-viewer.static.hf.space",
+  "credits": [
+    "Cloth: the ClothTransformer dataset (Zhang et al., NeurIPS 2026), whose grasp garments come from the Dataset of 3D Garments with Sewing Patterns; CC BY 4.0.",
+    "Plant: a GrowFields model (Gajardo et al., ECCV 2026) trained on TrackPlant3D scans (Gajardo Castillo et al., ETH Zurich 2026), CC BY 4.0, which ask that TrackPlant3D (Li et al., 2024) and Pheno4D (Schunck et al., 2021) be cited as well. The field is a model's output, not measured data.",
+    "Captured Gaussian scene: trained on the Neural 3D Video dataset (Li et al., CVPR 2022), CC BY-NC 4.0; non-commercial use only.",
+    "Synthetic Gaussian scene: trained on the D-NeRF dataset (Pumarola et al., CVPR 2021), whose authors state no licence for the data; shown for research, with credit."
+  ],
+  "results": [
+    {
+      "kind": "player",
+      "archive": "cloth-collision-204.trc",
+      "title": "A sheet falls onto an obstacle",
+      "what": "Cloth simulation, a mesh with fixed triangles",
+      "seconds": 8,
+      "credit": "ClothTransformer dataset (Zhang et al., NeurIPS 2026), CC BY 4.0"
+    },
+    {
+      "kind": "player",
+      "archive": "cloth-grasp-437.trc",
+      "title": "A garment is picked up",
+      "what": "Cloth simulation, a mesh with fixed triangles",
+      "seconds": 8,
+      "credit": "ClothTransformer dataset (Zhang et al., NeurIPS 2026), garment from the Dataset of 3D Garments with Sewing Patterns, CC BY 4.0"
+    },
+    {
+      "kind": "player",
+      "archive": "growfields-bake.trc",
+      "title": "A maize plant grows",
+      "what": "Points born as the plant grows, coloured by organ",
+      "seconds": 10,
+      "credit": "A GrowFields model (Gajardo et al., ECCV 2026) trained on TrackPlant3D scans (Gajardo Castillo et al., ETH Zurich 2026), CC BY 4.0; not measured data"
+    },
+    {
+      "kind": "scene",
+      "scene": "neu3d__sf_tri_planes/flame_steak",
+      "title": "Flame steak, a captured scene",
+      "what": "Dynamic 3D Gaussians, every position within half a pixel",
+      "query": "src=scenes/neu3d__sf_tri_planes/flame_steak.tgs&name=flame_steak&eye=0.032312,-1.3286,-0.21558&target=0.49729,0.16732,14.402&up=0.02872,-0.99449,0.10086&fov=69.49",
+      "credit": "Neural 3D Video dataset (Li et al., CVPR 2022), CC BY-NC 4.0, non-commercial use only; Gaussians trained by the authors"
+    },
+    {
+      "kind": "scene",
+      "scene": "dnerf__sf_tri_planes/trex",
+      "title": "T. rex, a synthetic scene",
+      "what": "Dynamic 3D Gaussians, every position within half a pixel",
+      "query": "src=scenes/dnerf__sf_tri_planes/trex.tgs&name=trex&eye=0.21654,-0.50332,3.9937&target=0.017727,-0.041203,0.32694&up=-0.39154,0.91007,0.13592&fov=39.60",
+      "credit": "D-NeRF dataset (Pumarola et al., CVPR 2021), shown for research with credit (its authors state no licence for the data); Gaussians trained by the authors"
+    }
+  ]
+}

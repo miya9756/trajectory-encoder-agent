@@ -1,6 +1,7 @@
 # Trajectory Encoder Agent
 
 [![Tests](https://github.com/miya9756/trajectory-encoder-agent/actions/workflows/tests.yml/badge.svg)](https://github.com/miya9756/trajectory-encoder-agent/actions/workflows/tests.yml)
+[![Home page](https://img.shields.io/badge/home-page-0d6b62.svg)](https://miya9756.github.io/trajectory-encoder-agent/)
 [![Licence: Apache-2.0](https://img.shields.io/badge/licence-Apache--2.0-blue.svg)](LICENSE)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
 [![Paper (PDF)](https://img.shields.io/badge/paper-PDF-b31b1b.svg)](paper/trajectory-encoder-agent.pdf)
@@ -9,7 +10,7 @@
 
 **A compressor for moving points and meshes that keeps a promise on every point.** You give it positions over time and the largest error you accept. It tries a short list of encoders, decodes every result from its bytes, checks every original position against your bound, and keeps the smallest file that passes. Decoding needs only that file.
 
-It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound, and writes dynamic 3D Gaussian scenes as `.tgs` files that the [TEA splat viewer](https://github.com/miya9756/tea-splat-viewer) plays in a browser block by block. The [gallery on Hugging Face](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) plays seven animations and 32 dynamic Gaussian scenes compressed by it.
+It also packs scenes of 4D ellipsoids from [4EVER](https://fhahlbohm.github.io/4ever) into files that a player can stream, keeping every geometric value exact unless you allow the centres to move within a bound, and writes dynamic 3D Gaussian scenes as `.tgs` files that the [TEA splat viewer](https://github.com/miya9756/tea-splat-viewer) plays in a browser block by block. The [gallery on Hugging Face](https://huggingface.co/spaces/Misong9756/trajectory-encoder-agent-viewer) plays seven animations and 32 dynamic Gaussian scenes compressed by it, and the [home page](https://miya9756.github.io/trajectory-encoder-agent/) plays five of them beside the results.
 
 ![Rate against measured RMS error on the three datasets of the study.](paper/generated/rd_rms.png)
 

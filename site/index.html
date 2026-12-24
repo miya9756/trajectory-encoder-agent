@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>$name: error-bounded compression of moving points and meshes</title>
+  <meta name="description" content="$tagline">
+  <meta property="og:title" content="$name">
+  <meta property="og:description" content="$tagline">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2376e0cb'/%3E%3Cpath d='M7 19c3-7 6-7 9 0s6 7 9 0' fill='none' stroke='%230b111b' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#">$name</a>
+    <nav aria-label="Sections">
+      <a href="#results">Results</a>
+      <a href="#how">How it works</a>
+      <a href="#try">Try it</a>
+      <a href="#paper">Paper</a>
+      <a href="$repository">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>$tagline</h1>
+      <p class="lede">$lede</p>
+      <p class="actions">
+        <a class="button primary" href="trajectory-encoder-agent.pdf">Paper (PDF)</a>
+        <a class="button" href="$repository">Code on GitHub</a>
+        <a class="button" href="$gallery">Gallery</a>
+        <a class="button" href="$archives">Archives</a>
+      </p>
+    </section>
+
+    <section class="featured" aria-label="An interactive result">
+      $featured
+    </section>
+
+    <section id="results">
+      <h2>Results to explore</h2>
+      <p class="section-lede">Each file below was decoded from its bytes and checked against every original position before it was kept. Drag to orbit, scroll to zoom.</p>
+      <div class="cards">
+        $cards
+      </div>
+      <p class="more">More in the <a href="$gallery">gallery on Hugging Face</a>: $gallery_count.</p>
+    </section>
+
+    <section id="how">
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><strong>Measure a short list.</strong> Each field is encoded by a few paths: an exact linear base at a rank read from its spectrum, a fitted rig beneath it where the motion is articulated, and sparse corrections for the samples the base leaves outside the bound.</li>
+        <li><strong>Decode every result from its bytes.</strong> Nothing is judged from the encoder's own numbers: each candidate file is read back by the same decoder a user runs.</li>
+        <li><strong>Check every position.</strong> Every original observation is compared with its decoded value. A failed, partial or unverified candidate cannot win.</li>
+        <li><strong>Keep the smallest file that passes.</strong> Models, indices, permutations and side information all count towards its size. Decoding needs only that file, and gives the same numbers on every machine.</li>
+      </ol>
+    </section>
+
+    <section id="numbers">
+      <h2>On the data of the study</h2>
+      <figure class="plot">
+        <img src="rd_rms.png" width="1420" height="550" alt="Rate against measured RMS error on the three datasets of the study.">
+        <figcaption>Rate against measured RMS error on the three datasets of the study, from the paper.</figcaption>
+      </figure>
+      $table
+      <p class="note">$beyond</p>
+    </section>
+
+    <section id="try">
+      <h2>Try it</h2>
+      <p>Python 3.10 or newer, on Linux, macOS or Windows.</p>
+      <pre><code>git clone $repository
+cd trajectory-encoder-agent
+python -m pip install -e .</code></pre>
+      <p>From Python, one call for every kind of input. It picks the encoder by measurement and returns the accepted file with what was measured on it:</p>
+      <pre><code>import numpy as np
+from trajectory_agent import compress, decode
+
+positions = np.load('tracks.npy')          # (tracks, frames, 3)
+result = compress(positions, epsilon=0.005, scope='observed-field')
+print(result.winner, result.size, result.max_error)
+result.save('tracks.trc')
+field = decode('tracks.trc')               # positions, times, visibility</code></pre>
+      <p>Or from the command line, with a report of every candidate tried:</p>
+      <pre><code>trajectory compress tracks.npy --epsilon 0.005 -o tracks.trc --output-dir runs/compress
+trajectory decode tracks.trc -o restored.npy</code></pre>
+      <p>Meshes, long mesh sequences, 4EVER scenes and dynamic Gaussian scenes have their own inputs; <a href="$repository/blob/master/README.agent.md">the full reference</a> lists them, with what is guaranteed.</p>
+    </section>
+
+    <section id="paper">
+      <h2>Paper</h2>
+      <p class="paper-title"><a href="trajectory-encoder-agent.pdf">$paper_title</a></p>
+      <p class="authors">$authors</p>
+      <p class="abstract">$abstract</p>
+      <pre class="bibtex"><code>$bibtex</code></pre>
+    </section>
+
+    <section id="credits">
+      <h2>Credits and licences</h2>
+      <p>The code is under the <a href="$repository/blob/master/LICENSE">Apache License 2.0</a>. The results shown here are compressed versions of other people's data, under their terms:</p>
+      <ul class="credits">
+        $credits
+      </ul>
+    </section>
+  </main>
+
+  <footer class="bottom">
+    <span>$name</span>
+    <span>Built from <a href="$repository/commit/$commit">$commit_short</a> on $built.</span>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

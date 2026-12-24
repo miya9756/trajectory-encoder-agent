@@ -113,6 +113,16 @@ export function formatBytes(value) {
   return `${value.toLocaleString(undefined, {maximumFractionDigits: u ? 2 : 0})} ${units[u]}`;
 }
 
+// A page that embeds the player names ?embed=1: the view and its playback bar
+// only, playing once loaded unless the reader asks for reduced motion, the
+// whole sequence in `seconds` (1 to 120, 12 by default) whatever its time unit.
+export function embedOptions(search) {
+  const query = new URLSearchParams(search);
+  if (query.get('embed') !== '1') return null;
+  const seconds = Number(query.get('seconds') ?? 12);
+  return {seconds: Number.isFinite(seconds) && seconds >= 1 && seconds <= 120 ? seconds : 12};
+}
+
 export function embeddedPreviewBuffer(text) {
   if (typeof text !== 'string' || text.length > Math.ceil(LIMITS.bytes * 4 / 3) + 1024) fail('Embedded preview exceeds the display limit.');
   const encoded = text.replace(/\s/g, '');
@@ -275,6 +285,13 @@ function startPlayer() {
     }
   }
 
+  function playEmbedded({seconds}) {
+    const times = state.preview.times, span = times[times.length - 1] - times[0];
+    if (!(span > 0)) return;
+    const option = new Option(`${Number((span / seconds).toPrecision(2))}×`, String(span / seconds), true, true);
+    els.speed.append(option); els.speed.value = option.value;
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setPlaying(true);
+  }
   function applyPreview(preview, offline = false) {
     setPlaying(false); state.preview = preview; state.offline = offline;
     state.colors = preview.ids.map((id, i) => { const key = preview.labels ? preview.labels[i] : id; return {point:trackColor(key),trail:trackColor(key,.5)}; });
@@ -416,6 +433,8 @@ function startPlayer() {
   resetCamera(); resize();
   const previewUrl = new URLSearchParams(location.search).get('preview');
   state.hosted = Boolean(previewUrl);
+  const embed = embedOptions(location.search);
+  if (embed) document.body.classList.add('embed');
   const embedded = document.getElementById('trajectory-demo');
   let embeddedLoaded = false;
   if (embedded && !previewUrl) {
@@ -430,10 +449,11 @@ function startPlayer() {
     if (url.origin !== location.origin) status('Only same-origin portable preview URLs are accepted.',true);
     else {
       const {id,signal} = beginLoad();
-      request(url.href,{signal}).then(previewBuffer).then(b => { if (id === state.requestId) applyPreview(parsePreview(b),true); }).catch(e => loadError(e,id)).finally(() => completeLoad(id));
+      request(url.href,{signal}).then(previewBuffer).then(b => { if (id === state.requestId) { applyPreview(parsePreview(b),true); if (embed) playEmbedded(embed); } }).catch(e => loadError(e,id)).finally(() => completeLoad(id));
     }
   }
-  refreshArchives(null, !previewUrl && !embeddedLoaded);
+  // An embedded view has no archive list to fill and no local decoder to look for.
+  if (!embed) refreshArchives(null, !previewUrl && !embeddedLoaded);
 }
 
 if (typeof document !== 'undefined') startPlayer();

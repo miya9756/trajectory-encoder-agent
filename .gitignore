@@ -14,3 +14,4 @@ trajectory-agent-run/
 *.partial
 example-data/
 public/
+_site/

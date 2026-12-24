@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 
 const source = await readFile(new URL('../trajectory_agent/web/player/player.js', import.meta.url),'utf8');
-const {parsePreview,frameAtTime,trackColor,previewBounds,projectedPoint,formatBytes,embeddedPreviewBuffer,LIMITS} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
+const {parsePreview,frameAtTime,trackColor,previewBounds,projectedPoint,formatBytes,embeddedPreviewBuffer,embedOptions,LIMITS} = await import(`data:text/javascript;base64,${Buffer.from(source).toString('base64')}`);
 
 function fixture({n=2,t=3,d=3,header={},positions=null,valid=null,sourceValid=null,retained=null,times=null}={}) {
   const meta = {v:1,source_dtype:'float64',source_shape:[n,t,d],shape:[n,t,d],packet_row_start:100,packet_row_stop:100+n,original_ids:Array.from({length:n},(_,i)=>100+i),...header};
@@ -89,4 +89,10 @@ test('standalone embedded previews round-trip and reject corrupt or oversized in
   assert.deepEqual(p.ids,[100,101]);
   assert.throws(()=>embeddedPreviewBuffer('<script>'),/encoding/);
   assert.throws(()=>embeddedPreviewBuffer('A'.repeat(Math.ceil(LIMITS.bytes*4/3)+1025)),/limit/);
+});
+test('an embedded view is asked for by name and its pass length is bounded',()=>{
+  assert.equal(embedOptions(''),null); assert.equal(embedOptions('?preview=a.tview'),null); assert.equal(embedOptions('?embed=0'),null);
+  assert.deepEqual(embedOptions('?embed=1'),{seconds:12});
+  assert.deepEqual(embedOptions('?preview=previews/a.tview&embed=1&seconds=8'),{seconds:8});
+  for (const s of ['','0','0.5','121','x','-3','Infinity']) assert.deepEqual(embedOptions(`?embed=1&seconds=${s}`),{seconds:12},s);
 });

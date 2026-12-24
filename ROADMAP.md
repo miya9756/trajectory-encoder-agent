@@ -442,6 +442,12 @@ Commits from 3 to 11 November carry a Codex co-author line. The narrative report
 - Every Python file equals, byte for byte, the command line's on the same files or the tiled selector's called directly. `decode` opened each at its default budget (the 33-tile field in 3.4 s), every position is within ε, and the fresh audit equals the selector's own (the stream's to the last place). Nothing needed fixing.
 - What it showed: a field without identities streams through the native encoders only. On the basketball tracks the stream was 15.1 MB in 157 s; the same positions as an observed field (bases with sparse corrections, 33 tiles) were 2.9 MB in 450 s. The scope rule is the command line's and stays as it is; the README now says how to ask for the bases.
 
+### D13. A home page (24 December)
+- Asked for the next step or a home page; the repository had a paper, a gallery and archives but no page joining them, so the answer was the home page. The owner said "Yes, home page", then that it would be perfect if it held several representative interactive results.
+- `scripts/build_site.py` fills `site/index.html` from the repository: the paper's title, authors and abstract, its rate figure and the bits per position of its middle-tolerance table, the archives' manifest and the counts of the 4EVER and Gaussian-scene evidence, so no number on the page is typed by hand. `site/results.json` lists five interactive results. A falling sheet plays when the page opens. A grasped garment and the growing maize plant play in the trajectory player built beside the page, from previews exported at build time. Two Gaussian scenes, Neural 3D Video flame steak and D-NeRF T. rex, play in the gallery's viewer on Hugging Face with the gallery's cameras, so their data stays there. `.github/workflows/pages.yml` builds and publishes the page at each push to `master`.
+- The player gained `?embed=1`: the view and its playback bar only, the whole sequence once in `seconds`, and no lookup of a local decoder, which a static host answers with a 404.
+- Found while building it: the player frames the whole sequence, and two of the cloth archives travel about four units, so their cloth looks small; the page uses the two that stay in frame.
+
 ## Negative results in one list
 
 | Tried | Round | Outcome |
@@ -524,6 +530,7 @@ Quotes are the owner's words, shortened where marked. The date is that of the me
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, entry point" | `compress` and `decode` for every scope; tiled containers routed; the workspace of the base models capped (D10) |
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, fix budgets" | The budget of `compress` as a ceiling for every selector; one tile takes half the field's workspace (D11) |
 | 24 Dec | "GJ, what is the next step you think will help?" and "Yes, real data" | `compress` and `decode` checked on one real input per scope: the command line's bytes, every position audited (D12) |
+| 24 Dec | "Or we can pause a bit on improving and turn to build a home page for it?" (shortened), "Yes, home page" and "if a homepage can hold several representative interactive results, that would be perfect" | A home page on GitHub Pages built from the repository, with five interactive results (D13) |
 
 Two working rules came from the same conversations: changes are merged straight to `master` (12 November), and the search space grows by splitting methods into stages and measured in-row choices, not by adding candidates (15 November).
 
